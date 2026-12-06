@@ -1,0 +1,50 @@
+name: Curriculum feedback
+description: Suggest a correction or improvement to a course or lesson.
+title: "[Curriculum]: "
+labels:
+  - curriculum
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload student submissions, private lesson histories, student records, personal information, or private course material.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: "e.g. Go"
+    validations:
+      required: true
+  - type: input
+    id: language_version
+    attributes:
+      label: Language version
+      placeholder: "e.g. 1.22"
+    validations:
+      required: true
+  - type: input
+    id: course_lesson
+    attributes:
+      label: Course and lesson identifier
+      description: Use public identifiers only; do not include a learner's private course state.
+    validations:
+      required: true
+  - type: input
+    id: competency
+    attributes:
+      label: Concept or competency
+    validations:
+      required: false
+  - type: textarea
+    id: issue
+    attributes:
+      label: Nature of the issue
+      description: Describe inaccuracies, unclear explanations, accessibility issues, or other concerns without including student work.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: false

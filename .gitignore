@@ -1,0 +1,54 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+site/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+ENV/
+.env
+.env.*
+!.env.example
+.python-version.local
+
+# Local provider configuration and credentials
+.config/open-apprentice/
+.open-apprentice/
+*credentials*.json
+*service-account*.json
+
+# Student environments, submissions, assessments, and private records
+/student-data/
+/student_data/
+/student-records/
+/student_records/
+/learning-records/
+/learning_records/
+/submissions/
+/assessment-output/
+/assessment_output/
+/telemetry-queue/
+/telemetry_queue/
+
+# Local telemetry and temporary execution data
+*.telemetry
+*.assessment.tmp
+/tmp/
+/temp/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

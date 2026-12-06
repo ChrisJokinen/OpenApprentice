@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a reproducible problem in OpenApprentice.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal information, API credentials, private source code, student records, submissions, conversations, or private lesson histories. Sanitize all logs before sharing.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Core framework
+        - AI provider
+        - Language integration
+        - Curriculum
+        - CLI or user environment
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: framework_version
+    attributes:
+      label: Framework version
+      description: Include a release or commit identifier, if known.
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include operating system, Python version, and relevant provider/language/tool versions. Do not include credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or diagnostics
+      description: Optional. Remove secrets, paths or values that identify people, and all student or private learning data.
+    validations:
+      required: false

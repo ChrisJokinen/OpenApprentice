@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a capability or improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem being solved
+      description: Describe the user need, not only a proposed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Affected subsystem
+      options:
+        - Core framework
+        - AI provider
+        - Language integration
+        - Agent definitions
+        - Curriculum
+        - Assessment or competencies
+        - Privacy or security
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Expected benefit
+    validations:
+      required: true
+  - type: textarea
+    id: architecture
+    attributes:
+      label: Potential architectural impact
+      description: Mention new boundaries, dependencies, data flows, compatibility, or unresolved decisions.
+    validations:
+      required: false
