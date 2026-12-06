@@ -20,8 +20,8 @@ An ADR must record context, options considered, recommendation,
 consequences, and human approval requirements. It must not resolve an
 open charter question unless the charter is also changed and approved.
 
-The decisions below are proposed records. They do not constitute approval
-of the recommendations or the unresolved charter questions they cover.
+The decisions below are proposed records unless explicitly marked Accepted.
+They do not resolve unrelated charter questions.
 
 ## Proposed ADR index
 
@@ -37,6 +37,7 @@ of the recommendations or the unresolved charter questions they cover.
 | 0008 | Use canonical Markdown/YAML agent contracts and sequential fallback | Proposed | Architecture and provider review |
 | 0009 | Use Git and GitHub for framework distribution and course repositories | Proposed | Maintainer review |
 | 0010 | Define public educational material licensing and attribution | Proposed | Required charter and governance approval |
+| 0011 | Initial CLI and local environment | Accepted | Requester approval for initial CLI scope |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

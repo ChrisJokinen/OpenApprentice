@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/session.schema.json",
+  "title": "OpenApprentice learning session",
+  "type": "object",
+  "required": ["schema_version", "session_id", "started_at", "status", "language_id", "course_id", "learning_mode"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "session_id": {"type": "string", "format": "uuid"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "ended_at": {"type": ["string", "null"], "format": "date-time"},
+    "status": {"enum": ["active", "completed", "interrupted"]},
+    "language_id": {"type": "string"},
+    "language_version": {"type": ["string", "null"]},
+    "course_id": {"type": ["string", "null"]},
+    "learning_mode": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

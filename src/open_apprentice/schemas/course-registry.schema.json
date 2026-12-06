@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/course-registry.schema.json",
+  "title": "OpenApprentice course registry",
+  "type": "object",
+  "required": ["schema_version", "courses"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "language_id", "supported_versions", "name"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+          "path": {"type": "string", "minLength": 1},
+          "language_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+          "supported_versions": {"type": "array", "items": {"type": "string"}},
+          "name": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

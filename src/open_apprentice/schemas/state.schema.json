@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/state.schema.json",
+  "title": "OpenApprentice local framework state",
+  "type": "object",
+  "required": ["schema_version", "active_session_id"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "active_session_id": {"type": ["string", "null"], "format": "uuid"}
+  },
+  "additionalProperties": true
+}

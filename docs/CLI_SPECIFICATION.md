@@ -1,0 +1,283 @@
+# OpenApprentice CLI and local environment
+
+## Status and scope
+
+This specification describes the initial local CLI implementation. It follows
+the project charter and system architecture, and its CLI-specific decisions are
+recorded in [ADR 0011](architecture/decisions/0011-initial-cli-and-environment.md).
+The CLI manages configuration and local registrations; it is not a lesson
+engine, assessment system, or provider adapter.
+
+The CLI does not execute AI providers, run student code, generate courses,
+download packages, transmit telemetry, or infer proficiency. These features
+belong to later sections. In particular, a local session record does not imply
+that a learning activity took place.
+
+## Installation and invocation
+
+Python 3.11 or newer is required. Install the package with:
+
+```sh
+python -m pip install .
+```
+
+The primary executable is `apprentice`; `open-apprentice` is provided as an
+alias. Both support `--help` and `--version`. The CLI uses the Python standard
+library `argparse` for nested commands, validation, stable help, and low
+dependency overhead. The base package adds PyYAML for human-authored YAML and
+`jsonschema` for validation. No shell-completion dependency is included.
+
+## Command hierarchy
+
+The environment path is resolved from `--path`, then `OPEN_APPRENTICE_HOME`,
+then the current working directory. `--path` may be placed before a command or
+on its leaf command. The CLI does not search parent directories.
+
+```text
+apprentice --help
+apprentice --version
+apprentice [--path ENVIRONMENT] init [--workspace PATH] [--language go]
+                     [--provider copilot|claude] [--mode MODE] [--yes]
+apprentice [--path ENVIRONMENT] status
+apprentice [--path ENVIRONMENT] doctor
+apprentice [--path ENVIRONMENT] provider list|show
+apprentice [--path ENVIRONMENT] provider select copilot|claude|none
+apprentice [--path ENVIRONMENT] language list
+apprentice [--path ENVIRONMENT] language add go [--version VERSION]
+apprentice [--path ENVIRONMENT] language show LANGUAGE
+apprentice [--path ENVIRONMENT] language select LANGUAGE
+apprentice [--path ENVIRONMENT] language remove LANGUAGE [--yes]
+apprentice [--path ENVIRONMENT] course list
+apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
+apprentice [--path ENVIRONMENT] course show COURSE_ID
+apprentice [--path ENVIRONMENT] course switch COURSE_ID
+apprentice [--path ENVIRONMENT] course remove COURSE_ID [--yes]
+apprentice [--path ENVIRONMENT] mode list
+apprentice [--path ENVIRONMENT] mode select MODE
+apprentice [--path ENVIRONMENT] start
+apprentice [--path ENVIRONMENT] stop [--interrupted]
+apprentice [--path ENVIRONMENT] progress
+apprentice [--path ENVIRONMENT] profile show
+apprentice [--path ENVIRONMENT] config show|validate|export DESTINATION.yaml
+apprentice [--path ENVIRONMENT] records export DESTINATION.json
+apprentice [--path ENVIRONMENT] workspace show|set PATH [--yes]
+```
+
+Mutating removals confirm interactively. Noninteractive removal requires
+`--yes`. `--quiet` suppresses success notices, not command output or errors.
+`--verbose` adds diagnostic detail without exposing profile data or records in
+logs.
+
+### Initialization
+
+Interactive `init` asks for the environment directory and can optionally
+register Go or select a provider. `init --path PATH` is suitable for automation;
+it does not require an initial language, provider, or course. Optional initial
+settings can be supplied as options. Initialization also reports available
+development executables without invoking providers. An existing partial environment is
+resumed by creating missing files only. Existing valid files are preserved;
+invalid or conflicting files produce an error and are not overwritten.
+
+An environment may be initialized before any language or course is installed.
+The default workspace is `<environment>/workspace`; `--workspace PATH` selects
+an external workspace. Existing configuration is not rewritten if a later
+initialization uses a conflicting workspace path.
+Relative workspace paths resolve from the current working directory.
+
+When the environment is inside a Git repository, initialization adds scoped
+ignore entries for `.apprentice/` and an in-environment workspace. It creates
+a missing `.gitignore`; modifying an existing `.gitignore` requires interactive
+confirmation or `--yes`. If permission is declined, initialization warns that
+local data may be tracked. An external workspace is not automatically ignored.
+
+### Providers
+
+The built-in provider registry contains GitHub Copilot CLI (`copilot`) and
+Claude Code (`claude`). Selection is metadata-only. Availability is detected
+read-only from the executable and may be reported unavailable without
+preventing selection. No credentials are requested or stored, and no provider
+is invoked. `provider select none` clears the selection.
+
+### Languages
+
+Language IDs come from an in-tree metadata registry (initially Go). Adding a
+language records an optional user-supplied version and selects it only when no
+language is currently selected. `language select` explicitly changes selection.
+Removing a language removes its registration but preserves session history and
+workspace files. Executable availability is detected at command time; compiler
+introspection and automatic language discovery are not implemented.
+
+### Courses
+
+`course add COURSE_DIRECTORY` registers an existing local directory containing
+a valid version-1 `course.yaml`. The manifest must include `id`, `name`,
+`language_id`, and `supported_versions`; its language must already be
+registered. Registration stores the resolved path and metadata; it does not
+copy, download, or execute course content. Switching a course also selects its
+registered language to keep the environment consistent. Removing one deletes
+only its registration and clears active selection; it never deletes the course
+directory or student history.
+
+### Modes and sessions
+
+Supported mode IDs are:
+
+| ID | Display label |
+| --- | --- |
+| `learn_from_scratch` | Learn from scratch |
+| `language_refresher` | Language refresher |
+| `version_upgrade` | Version upgrade |
+| `proficiency_assessment` | Proficiency assessment |
+| `targeted_competency_improvement` | Targeted competency improvement |
+| `advanced_study` | Advanced study |
+
+`beginner` is not an alias. Selecting a mode changes configuration only.
+Starting a session requires a selected registered language; an active course is
+optional. Each session has a UUID and UTC start/end timestamps and is stored in
+its own JSON file. A concurrent active session is rejected. If interruption
+leaves a session active, `stop --interrupted` closes its record without
+inventing lesson progress. Plain `stop` records completion.
+
+### Status, progress, profile, and export
+
+`status` reports framework version, environment, config validity and issues,
+provider, language integration availability/version conflicts, active course,
+workspace, and record availability. It does not display profile values.
+`progress` shows selected mode, languages, courses, student-record availability,
+session count, and last session date; competency and mastery remain unavailable.
+`profile show` displays the optional local student profile. `records export`
+exports session records as JSON and refuses to overwrite an existing file.
+`workspace show` displays the configured source-workspace location;
+`workspace set PATH` creates and selects a separate directory, rejects paths
+inside or containing `.apprentice/`, and applies the same Git-ignore consent
+policy as initialization. Relative `workspace set` paths resolve from the
+current working directory. `doctor` can run without an initialized environment
+to report host tool availability and missing local structure.
+
+`config show` distinguishes user configuration, framework defaults, and
+environment-specific paths. Secret-like keys in unknown compatible fields are
+redacted. `config validate` validates configuration, registries, profile,
+framework state, and session records. `config export` writes a sanitized copy
+of the main user configuration and refuses to overwrite an existing file.
+
+## Local environment structure
+
+```text
+environment/
+├── .apprentice/
+│   ├── config.yaml
+│   ├── student.yaml
+│   ├── state.json
+│   ├── providers/providers.yaml
+│   ├── languages/registry.yaml
+│   ├── languages/<id>/language.yaml
+│   ├── courses/registry.yaml
+│   ├── records/sessions/<uuid>.json
+│   ├── cache/
+│   ├── logs/apprentice.log
+│   └── tmp/
+├── .gitignore                 # only when Git ignore protection is needed
+└── workspace/                 # default; may be external
+```
+
+Schemas are versioned JSON Schema documents bundled in the Python package under
+`open_apprentice/schemas/`. Safe synthetic examples are in `examples/`.
+Configuration and registries are YAML; generated session records and local
+state are JSON. Every persisted contract contains `schema_version: 1`.
+
+The environment root contains framework configuration, local registrations,
+profile, and records. Student source code belongs in the separate workspace,
+never under `.apprentice/`. The student profile is not a competency record.
+Personal profile fields are optional; no date of birth, address, employer, or
+proficiency declaration is collected.
+
+Unknown fields are retained by validation and ordinary load/save operations
+when the supported schema permits them. Unsupported schema versions are rejected
+with an actionable message. No migration is guessed or applied automatically;
+the CLI preserves the original file and asks for explicit migration.
+
+## Configuration and examples
+
+- `config.yaml`: workspace path, selected language, active course, learning mode.
+- `student.yaml`: optional display name and preferences, objectives, selected
+  modes, UTC creation timestamp, and schema version.
+- `providers/providers.yaml`: registered provider metadata and selection only.
+- `languages/registry.yaml`: registered language IDs and optional versions.
+- `courses/registry.yaml`: local course metadata and installation locations.
+- `state.json`: active session identifier.
+- `records/sessions/*.json`: lifecycle timestamps, language/course/mode IDs,
+  and lifecycle status only.
+
+No example contains personal information, credentials, or student records.
+
+## Environment detection
+
+Detection reports operating system, CPU architecture, Python, Git, Copilot CLI,
+Claude Code, and Go. It is read-only and uses `shutil.which` plus
+`subprocess.run` with fixed argument lists, captured output, and a four-second
+timeout. It does not invoke a shell or interpolate user input. Missing optional
+executables are warnings, not installation requests. No software is installed
+or system settings changed.
+
+For a registered language with an explicitly selected version, basic
+version-prefix comparison reports a conflict with detected Go. No compiler
+introspection or version discovery beyond the executable's version output is
+performed.
+
+## Exit codes and errors
+
+| Code | Meaning |
+| --- | --- |
+| 0 | Success |
+| 1 | Filesystem/internal operational failure or diagnostics errors |
+| 2 | Invalid input, unsafe path, or declined destructive action |
+| 3 | Missing/uninitialized environment |
+| 4 | Unsupported runtime or schema version |
+| 5 | External command failure |
+| 130 | User interruption |
+
+Expected failures are concise and actionable, with a diagnostic identifier.
+Python tracebacks are shown only with `--verbose`. Diagnostics distinguish
+errors from optional-tool warnings. Removal commands state that source files
+and learning history are preserved.
+
+## Extension interfaces
+
+The CLI depends on small typed Python `Protocol` interfaces for configuration
+validation, provider/language/course registries, environment detection, session
+management, and student record access. Initial implementations are in-tree.
+There is no dynamic plugin loader. Per the approved decision, revisit this
+boundary and transition to a general extension mechanism when Go language
+integration work begins.
+
+Provider selection does not implement the future `ProviderAdapter` execution
+contract. Language registration does not implement language discovery or
+introspection. Course registration does not implement `CurriculumStore`
+behavior beyond local metadata registration.
+
+## Logging, security, and privacy
+
+Logs are bounded (1 MB per file, three rotations) and contain only timestamp,
+level, event category, and diagnostic ID. They exclude credentials, profile
+contents, source code, student records, conversations, and session payloads.
+Student data stays local; the CLI has no telemetry transmission or network
+service.
+
+Managed paths reject traversal and symlinked control files/directories. Writes
+use same-directory atomic replacement. Initialization creates missing files
+only, with owner-only permissions where supported. Git ignore rules are scoped
+to the environment. Workspace source is never placed in `.apprentice/`.
+Permission guarantees vary by platform; the CLI does not claim Windows ACL
+equivalence to POSIX mode bits.
+
+Tool detection is read-only. The CLI does not install software, execute
+student code, invoke AI providers, request provider credentials, or send
+student information to a network service.
+
+## Deliberate limitations
+
+This release does not provide curriculum downloads or execution, lessons,
+assignments, assessments, competency scores, provider authentication or
+invocation, language introspection, student-code execution, telemetry,
+accounts, hosted services, IDE integrations, or automatic schema migration.
+These are not placeholders presented as operational features.

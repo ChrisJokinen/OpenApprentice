@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/provider-registry.schema.json",
+  "title": "OpenApprentice provider registry",
+  "type": "object",
+  "required": ["schema_version", "selected_provider", "providers"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "selected_provider": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]*$"},
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "executable"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+          "name": {"type": "string", "minLength": 1},
+          "executable": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
