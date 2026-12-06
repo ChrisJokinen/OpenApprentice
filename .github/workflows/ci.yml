@@ -32,4 +32,4 @@ jobs:
       - name: Type check
         run: mypy src/open_apprentice
       - name: Run tests with coverage
-        run: pytest --cov=open_apprentice --cov-report=term-missing
+        run: pytest --cov=open_apprentice --cov-config=pyproject.toml --cov-report=term-missing
