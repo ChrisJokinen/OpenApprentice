@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/course.schema.json",
+  "title": "OpenApprentice local course metadata",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "language_id", "supported_versions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "language_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+    "supported_versions": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

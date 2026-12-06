@@ -14,6 +14,8 @@ REQUIRED_FILES = (
     "CONTRIBUTING.md",
     "SECURITY.md",
     "docs/PROJECT_CHARTER.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CLI_SPECIFICATION.md",
     "docs/DEVELOPMENT.md",
     "pyproject.toml",
 )

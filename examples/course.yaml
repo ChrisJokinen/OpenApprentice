@@ -1,0 +1,6 @@
+schema_version: 1
+id: go_basics
+name: Go basics example metadata
+language_id: go
+supported_versions:
+  - "1.22"

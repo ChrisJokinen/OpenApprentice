@@ -27,6 +27,8 @@ ENV/
 *service-account*.json
 
 # Student environments, submissions, assessments, and private records
+/.apprentice/
+/workspace/
 /student-data/
 /student_data/
 /student-records/

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/config.schema.json",
+  "title": "OpenApprentice environment configuration",
+  "type": "object",
+  "required": ["schema_version", "workspace", "selected_language", "active_course", "learning_mode"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "workspace": {"type": "string", "minLength": 1},
+    "selected_language": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]*$"},
+    "active_course": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]*$"},
+    "learning_mode": {
+      "type": ["string", "null"],
+      "enum": [null, "learn_from_scratch", "language_refresher", "version_upgrade", "proficiency_assessment", "targeted_competency_improvement", "advanced_study"]
+    }
+  },
+  "additionalProperties": true
+}

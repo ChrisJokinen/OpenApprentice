@@ -1,0 +1,689 @@
+"""Command-line entry point for OpenApprentice."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import logging.handlers
+import os
+import sys
+import traceback
+from collections.abc import Sequence
+from pathlib import Path
+from uuid import uuid4
+
+from open_apprentice import __version__
+from open_apprentice.environment import (
+    LANGUAGE_METADATA,
+    MODE_LABELS,
+    MODES,
+    PROVIDER_METADATA,
+    LocalEnvironment,
+    atomic_write,
+    detect_environment,
+    detect_language,
+    initialize_environment,
+)
+from open_apprentice.errors import (
+    InvalidInputError,
+    OpenApprenticeError,
+    UnsafePathError,
+)
+from open_apprentice.local import LocalServices, export_session_records, format_yaml
+
+LOG = logging.getLogger("open_apprentice")
+
+
+def _add_common_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--path", dest="environment_path", default=argparse.SUPPRESS)
+    parser.add_argument(
+        "--quiet", dest="quiet", action="store_true", default=argparse.SUPPRESS
+    )
+    parser.add_argument(
+        "--verbose", dest="verbose", action="store_true", default=argparse.SUPPRESS
+    )
+
+
+def _confirm(prompt: str, *, yes: bool, interactive: bool) -> bool:
+    if yes:
+        return True
+    if not interactive:
+        return False
+    answer = input(f"{prompt} [y/N] ").strip().lower()
+    return answer in {"y", "yes"}
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="apprentice",
+        description=(
+            "Initialize and manage a local OpenApprentice learning environment."
+        ),
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {__version__}"
+    )
+    parser.add_argument("--path", dest="environment_path", default=None)
+    parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--verbose", action="store_true")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def command(name: str, help_text: str) -> argparse.ArgumentParser:
+        subparser = subparsers.add_parser(name, help=help_text)
+        _add_common_options(subparser)
+        return subparser
+
+    init_parser = command("init", "create or resume a local environment")
+    init_parser.add_argument("--workspace", type=Path)
+    init_parser.add_argument("--language", choices=sorted(LANGUAGE_METADATA))
+    init_parser.add_argument("--provider", choices=[p["id"] for p in PROVIDER_METADATA])
+    init_parser.add_argument("--mode", choices=MODES)
+    init_parser.add_argument("--yes", action="store_true")
+
+    command("status", "show local environment status")
+    command("doctor", "check the local environment and available tools")
+    command("progress", "show local registrations and session history")
+
+    provider_parser = command("provider", "manage provider selection")
+    provider_commands = provider_parser.add_subparsers(
+        dest="provider_command", required=True
+    )
+    for action, help_text in (
+        ("list", "list registered providers and availability"),
+        ("show", "show the selected provider"),
+    ):
+        leaf = provider_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+    provider_select = provider_commands.add_parser(
+        "select", help="select a registered provider"
+    )
+    provider_select.add_argument(
+        "provider_id", choices=["none", *[p["id"] for p in PROVIDER_METADATA]]
+    )
+    _add_common_options(provider_select)
+
+    language_parser = command("language", "manage language registrations")
+    language_commands = language_parser.add_subparsers(
+        dest="language_command", required=True
+    )
+    for action in ("list",):
+        leaf = language_commands.add_parser(action, help="list registered languages")
+        _add_common_options(leaf)
+    language_add = language_commands.add_parser("add", help="register a language")
+    language_add.add_argument("language_id", choices=sorted(LANGUAGE_METADATA))
+    language_add.add_argument("--version", dest="language_version")
+    _add_common_options(language_add)
+    language_show = language_commands.add_parser("show", help="show a language")
+    language_show.add_argument("language_id")
+    _add_common_options(language_show)
+    language_remove = language_commands.add_parser(
+        "remove", help="remove a registration"
+    )
+    language_remove.add_argument("language_id")
+    language_remove.add_argument("--yes", action="store_true")
+    _add_common_options(language_remove)
+    language_select = language_commands.add_parser(
+        "select", help="select the active language"
+    )
+    language_select.add_argument("language_id")
+    _add_common_options(language_select)
+
+    course_parser = command("course", "manage local course registrations")
+    course_commands = course_parser.add_subparsers(dest="course_command", required=True)
+    course_list = course_commands.add_parser("list", help="list registered courses")
+    _add_common_options(course_list)
+    course_add = course_commands.add_parser(
+        "add", help="register a local course directory"
+    )
+    course_add.add_argument(
+        "path", type=Path, help="existing directory containing course.yaml"
+    )
+    _add_common_options(course_add)
+    course_show = course_commands.add_parser("show", help="show a registered course")
+    course_show.add_argument("course_id")
+    _add_common_options(course_show)
+    course_remove = course_commands.add_parser(
+        "remove", help="remove a course registration"
+    )
+    course_remove.add_argument("course_id")
+    course_remove.add_argument("--yes", action="store_true")
+    _add_common_options(course_remove)
+    course_switch = course_commands.add_parser(
+        "switch", help="select the active course"
+    )
+    course_switch.add_argument("course_id")
+    _add_common_options(course_switch)
+
+    mode_parser = command("mode", "select a learning mode")
+    mode_commands = mode_parser.add_subparsers(dest="mode_command", required=True)
+    mode_list = mode_commands.add_parser("list", help="list supported learning modes")
+    _add_common_options(mode_list)
+    mode_select = mode_commands.add_parser("select", help="select a learning mode")
+    mode_select.add_argument("mode", choices=MODES)
+    _add_common_options(mode_select)
+
+    command("start", "start a local learning session")
+    stop_parser = command("stop", "end or recover the active session")
+    stop_parser.add_argument(
+        "--interrupted", action="store_true", help="record the session as interrupted"
+    )
+    profile_parser = command("profile", "inspect the local student profile")
+    profile_commands = profile_parser.add_subparsers(
+        dest="profile_command", required=True
+    )
+    profile_show = profile_commands.add_parser("show", help="show the student profile")
+    _add_common_options(profile_show)
+
+    config_parser = command("config", "inspect or validate configuration")
+    config_commands = config_parser.add_subparsers(dest="config_command", required=True)
+    for action, help_text in (
+        ("show", "show non-sensitive user configuration"),
+        ("validate", "validate all local configuration and records"),
+    ):
+        leaf = config_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+    config_export = config_commands.add_parser(
+        "export", help="export sanitized user configuration as YAML"
+    )
+    config_export.add_argument("destination", type=Path)
+    _add_common_options(config_export)
+
+    records_parser = command("records", "inspect or export local records")
+    records_commands = records_parser.add_subparsers(
+        dest="records_command", required=True
+    )
+    records_export = records_commands.add_parser(
+        "export", help="export local session records as JSON"
+    )
+    records_export.add_argument("destination", type=Path)
+    _add_common_options(records_export)
+
+    workspace_parser = command("workspace", "inspect or change the student workspace")
+    workspace_commands = workspace_parser.add_subparsers(
+        dest="workspace_command", required=True
+    )
+    workspace_show = workspace_commands.add_parser(
+        "show", help="show the configured student workspace"
+    )
+    _add_common_options(workspace_show)
+    workspace_set = workspace_commands.add_parser(
+        "set", help="change the student workspace"
+    )
+    workspace_set.add_argument("workspace_path", type=Path)
+    workspace_set.add_argument(
+        "--yes", action="store_true", help="approve updating an existing .gitignore"
+    )
+    _add_common_options(workspace_set)
+    return parser
+
+
+def _environment_path(args: argparse.Namespace) -> Path:
+    explicit = getattr(args, "environment_path", None)
+    selected = explicit or os.environ.get("OPEN_APPRENTICE_HOME") or os.getcwd()
+    return Path(selected).expanduser()
+
+
+def _setup_logging(environment: LocalEnvironment, verbose: bool) -> None:
+    logger = logging.getLogger("open_apprentice")
+    for existing_handler in logger.handlers[:]:
+        logger.removeHandler(existing_handler)
+        existing_handler.close()
+    if not environment.control.is_dir():
+        return
+    try:
+        log_path = environment.logs_path
+    except UnsafePathError:
+        return
+    if not log_path.parent.is_dir():
+        return
+    handler = logging.handlers.RotatingFileHandler(
+        log_path,
+        maxBytes=1_000_000,
+        backupCount=3,
+        encoding="utf-8",
+    )
+    handler.setFormatter(
+        logging.Formatter(
+            '{"time":"%(asctime)s","level":"%(levelname)s",'
+            '"event":"%(message)s","diagnostic_id":"%(diagnostic_id)s"}'
+        )
+    )
+    logger.addHandler(handler)
+    if os.name == "posix":
+        os.chmod(log_path, 0o600)
+    logger.setLevel(logging.DEBUG if verbose else logging.WARNING)
+    logger.propagate = False
+
+
+def _log_failure(message: str) -> str:
+    diagnostic_id = str(uuid4())
+    if LOG.handlers:
+        LOG.error(message, extra={"diagnostic_id": diagnostic_id})
+    return diagnostic_id
+
+
+def _print_key_values(items: dict[str, object]) -> None:
+    for key, value in items.items():
+        if isinstance(value, list):
+            value = ", ".join(str(entry) for entry in value) if value else "none"
+        print(f"{key.replace('_', ' ').capitalize()}: {value}")
+
+
+def _print_detection(report: dict[str, object]) -> None:
+    for key in ("operating_system", "architecture", "python"):
+        print(f"{key.replace('_', ' ').capitalize()}: {report[key]}")
+    for name in ("git", "copilot", "claude", "go"):
+        result = report[name]
+        assert isinstance(result, dict)
+        state = "available" if result["available"] else "not found"
+        version = f" — {result['version']}" if result.get("version") else ""
+        print(f"{name.capitalize()}: {state}{version}")
+
+
+def _run_init(args: argparse.Namespace, interactive: bool, quiet: bool) -> int:
+    chosen_path = getattr(args, "environment_path", None)
+    if chosen_path is None:
+        if not interactive:
+            raise InvalidInputError(
+                "Noninteractive initialization requires `--path PATH`."
+            )
+        response = input(
+            f"Environment directory [{Path.cwd() / 'my-learning'}]: "
+        ).strip()
+        chosen_path = response or str(Path.cwd() / "my-learning")
+    root = Path(chosen_path).expanduser()
+    already_initialized = (root / ".apprentice" / "config.yaml").is_file()
+    environment = initialize_environment(root, getattr(args, "workspace", None))
+    _setup_logging(environment, getattr(args, "verbose", False))
+    services = LocalServices(environment)
+
+    language = getattr(args, "language", None)
+    if language is None and interactive:
+        if _confirm("Register Go now?", yes=False, interactive=True):
+            language = "go"
+    if language:
+        services.add_language(language)
+
+    provider = getattr(args, "provider", None)
+    if provider is None and interactive:
+        provider_choice = (
+            input("Initial provider [none/copilot/claude] (default none): ")
+            .strip()
+            .lower()
+        )
+        if provider_choice:
+            if provider_choice not in {item["id"] for item in PROVIDER_METADATA}:
+                raise InvalidInputError(
+                    "Provider must be `copilot`, `claude`, or left blank."
+                )
+            provider = provider_choice
+    if provider:
+        services.select_provider(provider)
+
+    mode = getattr(args, "mode", None)
+    if mode:
+        services.select_mode(mode)
+
+    config = services.config()
+    workspace_path = Path(str(config["workspace"]))
+    ignore_warning = services.ensure_gitignore(
+        workspace_path,
+        approve_existing=getattr(args, "yes", False),
+        confirm=lambda: _confirm(
+            "Append local environment rules to the existing .gitignore?",
+            yes=False,
+            interactive=interactive,
+        ),
+    )
+    if ignore_warning:
+        print(f"Warning: {ignore_warning}", file=sys.stderr)
+    services.validate_all()
+    detection = detect_environment()
+    if not quiet:
+        action = "Resumed" if already_initialized else "Initialized"
+        print(f"{action} OpenApprentice environment at {environment.root}")
+        print(f"Workspace: {config['workspace']}")
+        available_tools: list[str] = []
+        for tool in ("git", "copilot", "claude", "go"):
+            result = detection[tool]
+            if isinstance(result, dict) and result.get("available"):
+                available_tools.append(tool)
+        print(f"Detected tools: {', '.join(available_tools) or 'none'}")
+        if not language and not already_initialized:
+            print(
+                "No language selected; register one later with "
+                "`apprentice language add`."
+            )
+        if not provider and not already_initialized:
+            print("No AI provider selected.")
+    return 0
+
+
+def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    command_name = args.command
+    quiet = getattr(args, "quiet", False)
+    verbose = getattr(args, "verbose", False)
+    interactive = sys.stdin.isatty() and sys.stdout.isatty()
+
+    if command_name == "init":
+        return _run_init(args, interactive, quiet)
+
+    environment = LocalEnvironment(_environment_path(args))
+    if command_name != "doctor":
+        environment.require_initialized()
+    _setup_logging(environment, verbose)
+    services = LocalServices(environment)
+
+    if command_name == "status":
+        status = services.status()
+        _print_key_values(status)
+        return 0 if status["configuration"] == "valid" else 1
+    elif command_name == "doctor":
+        report, errors, warnings = services.doctor()
+        _print_detection(report)
+        for warning in warnings:
+            print(f"WARNING: {warning}")
+        for error in errors:
+            print(f"ERROR: {error}")
+        if not errors and not quiet:
+            print("Environment diagnostics completed.")
+        return 1 if errors else 0
+    elif command_name == "provider":
+        providers = services.provider_status()
+        selected = services.providers()["selected_provider"]
+        if args.provider_command == "list":
+            for provider_item in providers:
+                marker = " (selected)" if provider_item["id"] == selected else ""
+                available = "available" if provider_item["available"] else "unavailable"
+                print(
+                    f"{provider_item['id']}: {provider_item['name']} — "
+                    f"{available}{marker}"
+                )
+        elif args.provider_command == "show":
+            selected_item: dict[str, object] | None = None
+            for candidate in providers:
+                if candidate["id"] == selected:
+                    selected_item = candidate
+                    break
+            if selected_item is None:
+                print("No AI provider selected.")
+            else:
+                _print_key_values(selected_item)
+        else:
+            provider_id = None if args.provider_id == "none" else args.provider_id
+            services.select_provider(provider_id)
+            if not quiet:
+                if provider_id is None:
+                    print("Cleared provider selection.")
+                else:
+                    print(f"Selected provider {provider_id}.")
+    elif command_name == "language":
+        if args.language_command == "list":
+            entries = services.languages()["languages"]
+            if not entries:
+                print("No languages registered.")
+            for language_list_item in entries:
+                language_id = str(language_list_item["id"])
+                metadata = LANGUAGE_METADATA.get(language_id, {})
+                tool_availability = detect_language(
+                    language_id,
+                    str(language_list_item["version"])
+                    if language_list_item.get("version")
+                    else None,
+                )
+                state = "available" if tool_availability["available"] else "unavailable"
+                if tool_availability["version_compatible"] is False:
+                    state += f"; version conflict ({tool_availability['version']})"
+                version = (
+                    f" version={language_list_item['version']}"
+                    if language_list_item.get("version")
+                    else ""
+                )
+                print(
+                    f"{language_id}: {metadata.get('name', language_id)} — "
+                    f"{state}{version}"
+                )
+        elif args.language_command == "add":
+            services.add_language(args.language_id, args.language_version)
+            if not quiet:
+                print(f"Registered language {args.language_id}.")
+        elif args.language_command == "show":
+            selected_language_entry: dict[str, object] | None = None
+            for entry in services.languages()["languages"]:
+                if entry["id"] == args.language_id:
+                    selected_language_entry = entry
+                    break
+            if selected_language_entry is None:
+                raise InvalidInputError(
+                    f"Language {args.language_id!r} is not registered."
+                )
+            config = services.config()
+            print(f"ID: {selected_language_entry['id']}")
+            language_id = str(selected_language_entry["id"])
+            language_name = str(
+                LANGUAGE_METADATA.get(language_id, {}).get("name", language_id)
+            )
+            print(f"Name: {language_name}")
+            print(
+                f"Version: {selected_language_entry.get('version') or 'not specified'}"
+            )
+            detection = detect_language(
+                language_id,
+                str(selected_language_entry["version"])
+                if selected_language_entry.get("version")
+                else None,
+            )
+            print(
+                "Integration: "
+                f"{'available' if detection['available'] else 'unavailable'}"
+            )
+            if detection.get("version"):
+                print(f"Installed version: {detection['version']}")
+            if detection["version_compatible"] is False:
+                print("Warning: selected and installed versions conflict.")
+            selected = config["selected_language"] == selected_language_entry["id"]
+            print(f"Selected: {'yes' if selected else 'no'}")
+        elif args.language_command == "select":
+            services.select_language(args.language_id)
+            if not quiet:
+                print(f"Selected language {args.language_id}.")
+        else:
+            if not any(
+                item["id"] == args.language_id
+                for item in services.languages()["languages"]
+            ):
+                raise InvalidInputError(
+                    f"Language {args.language_id!r} is not registered."
+                )
+            confirmed = _confirm(
+                f"Remove the {args.language_id} registration? "
+                "Source and history will be preserved.",
+                yes=args.yes,
+                interactive=interactive,
+            )
+            if not confirmed:
+                raise InvalidInputError(
+                    "Removal cancelled; use `--yes` to approve automation."
+                )
+            services.remove_language(args.language_id)
+            if not quiet:
+                print(
+                    f"Removed language registration {args.language_id}; "
+                    "records were preserved."
+                )
+    elif command_name == "course":
+        courses = services.courses()["courses"]
+        if args.course_command == "list":
+            if not courses:
+                print("No courses registered.")
+            for course in courses:
+                print(
+                    f"{course['id']}: {course['name']} "
+                    f"({course['language_id']}) — {course['path']}"
+                )
+        elif args.course_command == "add":
+            course = services.add_course(args.path)
+            if not quiet:
+                print(f"Registered course {course['id']} from {course['path']}.")
+        elif args.course_command == "show":
+            course = next(
+                (item for item in courses if item["id"] == args.course_id), None
+            )
+            if course is None:
+                raise InvalidInputError(f"Course {args.course_id!r} is not registered.")
+            print(format_yaml(course), end="")
+        elif args.course_command == "switch":
+            services.switch_course(args.course_id)
+            if not quiet:
+                print(f"Selected course {args.course_id}.")
+        else:
+            if not any(item["id"] == args.course_id for item in courses):
+                raise InvalidInputError(f"Course {args.course_id!r} is not registered.")
+            confirmed = _confirm(
+                f"Remove course registration {args.course_id}? "
+                "Course files and student history will be preserved.",
+                yes=args.yes,
+                interactive=interactive,
+            )
+            if not confirmed:
+                raise InvalidInputError(
+                    "Removal cancelled; use `--yes` to approve automation."
+                )
+            services.remove_course(args.course_id)
+            if not quiet:
+                print(
+                    f"Removed course registration {args.course_id}; "
+                    "files and history were preserved."
+                )
+    elif command_name == "mode":
+        if args.mode_command == "list":
+            selected = services.config()["learning_mode"]
+            for mode in MODES:
+                marker = " (selected)" if mode == selected else ""
+                print(f"{mode}: {MODE_LABELS[mode]}{marker}")
+        else:
+            services.select_mode(args.mode)
+            if not quiet:
+                print(f"Selected learning mode {args.mode}.")
+    elif command_name == "start":
+        session = services.start_session()
+        print(f"Started session {session['session_id']} for {session['language_id']}.")
+        if session["course_id"] is None:
+            print("No course selected; this is a local session record only.")
+    elif command_name == "stop":
+        session = services.stop_session(args.interrupted)
+        print(f"Session {session['session_id']} recorded as {session['status']}.")
+    elif command_name == "progress":
+        config = services.config()
+        sessions, last_session = services.sessions_summary()
+        language_ids = (
+            ", ".join(str(item["id"]) for item in services.languages()["languages"])
+            or "none"
+        )
+        course_ids = (
+            ", ".join(str(item["id"]) for item in services.courses()["courses"])
+            or "none"
+        )
+        print(f"Languages: {language_ids}")
+        print(f"Courses: {course_ids}")
+        print(f"Learning mode: {config['learning_mode'] or 'not selected'}")
+        print(f"Recorded sessions: {sessions}")
+        print(f"Last session: {last_session}")
+        print(
+            "Student record: "
+            f"{'available' if environment.profile_path.is_file() else 'missing'}"
+        )
+        print("Competency and mastery: not yet available")
+    elif command_name == "profile":
+        print(format_yaml(services.profile()), end="")
+    elif command_name == "config":
+        if args.config_command == "show":
+            print("User configuration:")
+            print(format_yaml(services.config()), end="")
+            print("Framework defaults:")
+            print(f"  schema_version: 1\n  workspace: {environment.root / 'workspace'}")
+            print("Environment-specific settings:")
+            print(f"  environment_root: {environment.root}")
+        elif args.config_command == "validate":
+            services.validate_all()
+            if not quiet:
+                print(
+                    "Configuration, registries, profile, state, and session "
+                    "records are valid."
+                )
+        else:
+            config = services.config()
+            destination = args.destination.expanduser()
+            atomic_write(
+                destination,
+                format_yaml(config),
+                overwrite=False,
+            )
+            if not quiet:
+                print(f"Exported sanitized user configuration to {destination}.")
+    elif command_name == "records":
+        export_session_records(environment, args.destination.expanduser())
+        if not quiet:
+            print(f"Exported local session records to {args.destination}.")
+    elif command_name == "workspace":
+        if args.workspace_command == "show":
+            print(f"Workspace: {services.config()['workspace']}")
+        else:
+            workspace_path, workspace_warning = services.set_workspace(
+                args.workspace_path,
+                approve_ignore_update=args.yes,
+                confirm_ignore_update=lambda: _confirm(
+                    "Append workspace protection to the existing .gitignore?",
+                    yes=False,
+                    interactive=interactive,
+                ),
+            )
+            if workspace_warning:
+                print(f"Warning: {workspace_warning}", file=sys.stderr)
+            if not quiet:
+                print(f"Workspace set to {workspace_path}.")
+    else:
+        parser.print_help()
+        return 2
+    return 0
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return _run(args, parser)
+    except OpenApprenticeError as exc:
+        diagnostic_id = _log_failure(type(exc).__name__)
+        print(f"Error: {exc} [diagnostic {diagnostic_id}]", file=sys.stderr)
+        if getattr(args, "verbose", False):
+            traceback.print_exc()
+        return exc.exit_code
+    except PermissionError as exc:
+        diagnostic_id = _log_failure("PermissionError")
+        print(
+            "Error: Permission denied while accessing local environment: "
+            f"{exc.filename} "
+            f"[diagnostic {diagnostic_id}]",
+            file=sys.stderr,
+        )
+        if getattr(args, "verbose", False):
+            traceback.print_exc()
+        return 1
+    except OSError as exc:
+        diagnostic_id = _log_failure("FilesystemError")
+        print(
+            f"Error: Local filesystem operation failed: {exc.strerror or exc} "
+            f"[diagnostic {diagnostic_id}]",
+            file=sys.stderr,
+        )
+        if getattr(args, "verbose", False):
+            traceback.print_exc()
+        return 1
+    except KeyboardInterrupt:
+        print("Interrupted.", file=sys.stderr)
+        return 130
+
+
+def entrypoint() -> None:
+    raise SystemExit(main())

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/student.schema.json",
+  "title": "OpenApprentice student profile",
+  "type": "object",
+  "required": ["schema_version", "created_at", "display_name", "preferred_language", "interaction_preferences", "learning_objectives", "selected_modes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "display_name": {"type": ["string", "null"]},
+    "preferred_language": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]*$"},
+    "interaction_preferences": {"type": "object"},
+    "learning_objectives": {"type": "array", "items": {"type": "string"}},
+    "selected_modes": {"type": "array", "items": {"type": "string", "enum": ["learn_from_scratch", "language_refresher", "version_upgrade", "proficiency_assessment", "targeted_competency_improvement", "advanced_study"]}}
+  },
+  "additionalProperties": true
+}
