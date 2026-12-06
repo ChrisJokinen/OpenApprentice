@@ -34,9 +34,28 @@ def isolate_external_tool_detection(monkeypatch: pytest.MonkeyPatch) -> None:
         }
 
     monkeypatch.setattr("open_apprentice.environment.detect_command", unavailable)
-    monkeypatch.setattr("open_apprentice.local.detect_command", unavailable)
     monkeypatch.setattr("open_apprentice.local.detect_environment", report)
     monkeypatch.setattr("open_apprentice.cli.detect_environment", report)
+    monkeypatch.setattr(
+        "open_apprentice.local.LocalServices.provider_status",
+        lambda _self: [
+            {
+                "id": provider_id,
+                "name": name,
+                "installed": False,
+                "executable_available": False,
+                "compatible_version": False,
+                "version": None,
+                "authentication_status": "unknown",
+                "operational_status": "unavailable",
+                "capabilities": [],
+            }
+            for provider_id, name in (
+                ("copilot", "GitHub Copilot CLI"),
+                ("claude", "Claude Code"),
+            )
+        ],
+    )
 
 
 def test_help_and_version(capsys: pytest.CaptureFixture[str]) -> None:

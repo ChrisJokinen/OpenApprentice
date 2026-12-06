@@ -93,10 +93,20 @@ local data may be tracked. An external workspace is not automatically ignored.
 ### Providers
 
 The built-in provider registry contains GitHub Copilot CLI (`copilot`) and
-Claude Code (`claude`). Selection is metadata-only. Availability is detected
-read-only from the executable and may be reported unavailable without
-preventing selection. No credentials are requested or stored, and no provider
-is invoked. `provider select none` clears the selection.
+Claude Code (`claude`). Selection is metadata-only. `provider list` and
+`provider show` perform read-only executable, version, help, and supported
+authentication-status checks. They report installation, executable
+availability, authentication/session status, operational status, and
+capabilities separately. An unknown authentication or operational status is
+not treated as available. These commands do not make a model request. No
+credentials are requested, read, or stored by OpenApprentice.
+
+Provider invocation is exposed through the typed Python adapter contract, not
+through this CLI. No provider test command is provided because it would make a
+real request and may consume a user's provider subscription. `provider select
+none` clears the selection. Provider settings live in the existing
+`.apprentice/providers/providers.yaml` registry; defaults are applied when that
+document is loaded, and existing settings are preserved.
 
 ### Languages
 
@@ -201,7 +211,8 @@ the CLI preserves the original file and asks for explicit migration.
 - `config.yaml`: workspace path, selected language, active course, learning mode.
 - `student.yaml`: optional display name and preferences, objectives, selected
   modes, UTC creation timestamp, and schema version.
-- `providers/providers.yaml`: registered provider metadata and selection only.
+- `providers/providers.yaml`: registered provider metadata, selected default,
+  executable overrides, permission profile, timeout, and bounded output limits.
 - `languages/registry.yaml`: registered language IDs and optional versions.
 - `courses/registry.yaml`: local course metadata and installation locations.
 - `state.json`: active session identifier.
@@ -250,10 +261,10 @@ There is no dynamic plugin loader. Per the approved decision, revisit this
 boundary and transition to a general extension mechanism when Go language
 integration work begins.
 
-Provider selection does not implement the future `ProviderAdapter` execution
-contract. Language registration does not implement language discovery or
-introspection. Course registration does not implement `CurriculumStore`
-behavior beyond local metadata registration.
+Provider invocation implements the Section 5 `ProviderAdapter` contract;
+selection remains metadata-only. Language registration does not implement
+language discovery or introspection. Course registration does not implement
+`CurriculumStore` behavior beyond local metadata registration.
 
 ## Logging, security, and privacy
 
@@ -272,7 +283,9 @@ equivalence to POSIX mode bits.
 
 Tool detection is read-only. The CLI does not install software, execute
 student code, invoke AI providers, request provider credentials, or send
-student information to a network service.
+student information to a network service. Provider adapter invocation is
+available to an explicit Python caller only; it uses the provider tool's
+supported authentication mechanism and may consume subscription resources.
 
 ## Deliberate limitations
 

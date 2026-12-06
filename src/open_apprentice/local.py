@@ -21,7 +21,6 @@ from open_apprentice.environment import (
     MODES,
     LocalEnvironment,
     atomic_write,
-    detect_command,
     detect_environment,
     detect_language,
     load_json,
@@ -40,6 +39,11 @@ from open_apprentice.errors import (
     MissingConfigurationError,
     UnsafePathError,
     UnsupportedEnvironmentError,
+)
+from open_apprentice.providers.registry import (
+    ProviderRegistry,
+    provider_configuration,
+    validate_provider_configuration,
 )
 
 
@@ -237,11 +241,37 @@ class LocalServices:
 
     def provider_status(self) -> list[dict[str, object]]:
         providers = self.providers()
+        validate_provider_configuration(providers)
+        registry = ProviderRegistry()
         results: list[dict[str, object]] = []
         for provider in providers["providers"]:
-            executable = str(provider["executable"])
-            detection = detect_command(executable, ["--version"])
-            results.append({**provider, **detection})
+            provider_id = str(provider["id"])
+            configuration = provider_configuration(providers, provider_id)
+            discovery = registry.get(provider_id).discover(configuration)
+            results.append(
+                {
+                    **provider,
+                    "installed": discovery.installed,
+                    "executable_available": discovery.executable_available,
+                    "compatible_version": discovery.compatible_version,
+                    "executable_path": discovery.executable_path,
+                    "version": discovery.version,
+                    "authentication_status": discovery.authentication_status.value,
+                    "operational_status": discovery.operational_status.value,
+                    "diagnostic": discovery.diagnostic,
+                    "capabilities": [
+                        {
+                            "id": item.capability.value,
+                            "status": item.status.value,
+                            "evidence": item.evidence,
+                            "source_url": item.source_url,
+                            "verified": item.verified,
+                            "limitations": item.limitations,
+                        }
+                        for item in discovery.capabilities
+                    ],
+                }
+            )
         return results
 
     def add_course(self, source: Path) -> dict[str, Any]:
@@ -454,6 +484,7 @@ class LocalServices:
         self.environment.require_initialized()
         self.profile()
         providers = self.providers()
+        validate_provider_configuration(providers)
         languages = self.languages()
         courses = self.courses()
         config = self.config()

@@ -280,6 +280,34 @@ def _print_detection(report: dict[str, object]) -> None:
         print(f"{name.capitalize()}: {state}{version}")
 
 
+def _print_provider_status(provider: dict[str, object]) -> None:
+    for key in (
+        "id",
+        "name",
+        "installed",
+        "executable_available",
+        "compatible_version",
+        "executable_path",
+        "version",
+        "authentication_status",
+        "operational_status",
+        "diagnostic",
+    ):
+        value = provider.get(key)
+        if value is not None:
+            print(f"{key.replace('_', ' ').capitalize()}: {value}")
+    capabilities = provider.get("capabilities")
+    if isinstance(capabilities, list):
+        print("Capabilities:")
+        for capability in capabilities:
+            if not isinstance(capability, dict):
+                continue
+            print(f"  {capability['id']}: {capability['status']}")
+            print(f"    Evidence: {capability['evidence']}")
+            if capability.get("limitations"):
+                print(f"    Limitation: {capability['limitations']}")
+
+
 def _run_init(args: argparse.Namespace, interactive: bool, quiet: bool) -> int:
     chosen_path = getattr(args, "environment_path", None)
     if chosen_path is None:
@@ -394,10 +422,19 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         if args.provider_command == "list":
             for provider_item in providers:
                 marker = " (selected)" if provider_item["id"] == selected else ""
-                available = "available" if provider_item["available"] else "unavailable"
+                installed = (
+                    "installed" if provider_item["installed"] else "not installed"
+                )
+                executable = (
+                    "executable available"
+                    if provider_item["executable_available"]
+                    else "executable unavailable"
+                )
                 print(
                     f"{provider_item['id']}: {provider_item['name']} — "
-                    f"{available}{marker}"
+                    f"{installed}; {executable}; authentication "
+                    f"{provider_item['authentication_status']}; operational "
+                    f"{provider_item['operational_status']}{marker}"
                 )
         elif args.provider_command == "show":
             selected_item: dict[str, object] | None = None
@@ -408,7 +445,7 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
             if selected_item is None:
                 print("No AI provider selected.")
             else:
-                _print_key_values(selected_item)
+                _print_provider_status(selected_item)
         else:
             provider_id = None if args.provider_id == "none" else args.provider_id
             services.select_provider(provider_id)

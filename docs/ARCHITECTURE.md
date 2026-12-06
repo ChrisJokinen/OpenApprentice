@@ -161,6 +161,13 @@ map canonical agent capabilities to provider mechanisms, invoke the provider
 CLI, normalize output, preserve provider diagnostics, and return typed
 capability or execution failures.
 
+Section 5 implements the contract in `open_apprentice.providers`. Its explicit
+registry supplies the Copilot CLI and Claude Code adapters, while a shared
+process runner uses argument lists, bounded output, timeouts, cancellation,
+and no shell. The existing provider registry YAML remains the configuration
+boundary; provider selection is not an invocation and the existing CLI does
+not perform a live provider test.
+
 Provider adapters must not:
 
 - access arbitrary student records;
@@ -168,6 +175,13 @@ Provider adapters must not:
 - modify student code or competency records outside an approved tool contract;
 - select a provider silently;
 - transmit private data to a provider unless the user and workflow authorize it.
+
+Provider permission profiles are explicit and fail closed. Both initial
+adapters support prompt-only and read-only profiles; workspace-write is
+available only for Copilot CLI and is rejected by Claude Code until
+workspace-scoped edit restrictions are verified. Neither adapter enables
+command or general tool execution: provider permission flags are not a
+sandbox, and the sandbox guarantee remains unresolved.
 
 The provider-independent interface is capability-based: detect, authenticate
 status, execute agent, cancel, inspect status, and normalized event handling.
