@@ -1,0 +1,3358 @@
+{
+  "schema_version": 1,
+  "language": {
+    "language_id": "go",
+    "name": "Go",
+    "description": "A general-purpose, statically typed programming language with garbage collection and explicit support for concurrent programming.",
+    "language_family": null,
+    "paradigms": [
+      "imperative",
+      "procedural",
+      "concurrent",
+      "generic"
+    ],
+    "typing_classification": "statically typed; type inference is available in defined contexts",
+    "execution_model": "compiled language with a garbage-collected runtime",
+    "specification_status": "formal specification",
+    "official_website": "https://go.dev/",
+    "primary_documentation": [
+      "https://go.dev/ref/spec",
+      "https://go.dev/doc/",
+      "https://go.dev/doc/devel/release",
+      "https://pkg.go.dev/std",
+      "https://pkg.go.dev/cmd/go"
+    ],
+    "known_implementations": [
+      "Go toolchain"
+    ],
+    "current_versions": [
+      "go1.26",
+      "go1.27"
+    ],
+    "metadata_version": "1.0.0",
+    "version_scheme": "Go language versions use major.minor identifiers; toolchain patch versions are separate identifiers."
+  },
+  "versions": [
+    {
+      "version_id": "go1.18",
+      "release_date": null,
+      "support_status": "end_of_life",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "Go toolchain"
+      ],
+      "documentation_refs": [
+        "go-release-118",
+        "go-release-history"
+      ],
+      "compatibility_notes": "Generics were added. Core language details outside the cited release changes are not reconstructed for this historical snapshot."
+    },
+    {
+      "version_id": "go1.23",
+      "release_date": null,
+      "support_status": "end_of_life",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "Go toolchain"
+      ],
+      "documentation_refs": [
+        "go-release-123",
+        "go-release-history"
+      ],
+      "compatibility_notes": "Range over iterator functions was added; Go 1.23 also documents timer behavior conditioned on the module go directive."
+    },
+    {
+      "version_id": "go1.26",
+      "release_date": "2026-02-10",
+      "support_status": "maintenance",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "Go toolchain"
+      ],
+      "documentation_refs": [
+        "go-release-126",
+        "go-release-history"
+      ],
+      "compatibility_notes": "The built-in new function accepts an initializer expression. The release also includes implementation and standard-library changes not exhaustively represented here."
+    },
+    {
+      "version_id": "go1.27",
+      "release_date": "2026-08-19",
+      "support_status": "current",
+      "specification_revision": "go1.27",
+      "applicable_implementations": [
+        "Go toolchain"
+      ],
+      "documentation_refs": [
+        "go-spec-127",
+        "go-release-127",
+        "go-stdlib-127",
+        "go-command-127",
+        "go-release-history"
+      ],
+      "compatibility_notes": "The specification and release notes support the selected current-version scope. This record does not imply complete Go 1.27 feature, API, or implementation coverage."
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "feature-program-structure",
+      "name": "Program structure and packages",
+      "kind": "feature",
+      "description": "Go programs are organized into packages; package declarations and imports define source organization and dependencies.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Source_file_organization",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-variables-constants",
+      "name": "Variables and constants",
+      "kind": "feature",
+      "description": "Declarations introduce variables and constants with types and scopes; Go also has untyped constants.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "declaration",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Declarations_and_scope",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-control-flow",
+      "name": "Control flow",
+      "kind": "feature",
+      "description": "Go provides if, switch, and for statements, including for-range iteration; it has no separate while statement.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "control_flow",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Statements",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-functions-methods",
+      "name": "Functions and methods",
+      "kind": "feature",
+      "description": "Functions have parameter and result types; methods associate a receiver with a function declaration.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "callable",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Function_declarations",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-structs-embedding",
+      "name": "Structs and embedding",
+      "kind": "feature",
+      "description": "Struct types compose named fields; embedded fields promote selectors according to the specification's rules.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "composite_type",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Struct_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-struct"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-interfaces",
+      "name": "Interfaces",
+      "kind": "feature",
+      "description": "An interface specifies a type set and method requirements; a non-interface type satisfies an interface when it implements its type set and methods.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Interface_types",
+      "semantics": "Interface satisfaction is implicit and depends on the applicable method set and type set.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-pointers",
+      "name": "Pointers",
+      "kind": "feature",
+      "description": "Pointer values refer to variables; Go supports address and indirection operators but no pointer arithmetic in ordinary Go.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "memory",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Pointer_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-pointer"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-error-handling",
+      "name": "Error handling",
+      "kind": "feature",
+      "description": "Go commonly returns error values as explicit function results; error is a predeclared interface rather than a special exception mechanism.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Errors",
+      "semantics": "Error values are handled through ordinary values and control flow; panic and recover are separate mechanisms.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-error-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-generics",
+      "name": "Type parameters and generics",
+      "kind": "feature",
+      "description": "Functions and types may declare type parameters constrained by interfaces and instantiated with type arguments.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": "Go 1.18 added the initial generic language features."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118",
+            "go-spec-127"
+          ],
+          "notes": "Exact 1.23 specification snapshot is not embedded."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118",
+            "go-spec-127"
+          ],
+          "notes": "Exact 1.26 specification snapshot is not embedded."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "category": "type_system",
+      "syntax": "Type parameter lists use square brackets on declarations and instantiations.",
+      "grammar_reference": "https://go.dev/ref/spec#Type_parameter_declarations",
+      "semantics": "Constraints describe permitted type arguments using interface type sets and methods.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-type-parameter",
+        "type-constraint"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-generic-methods",
+      "name": "Generic methods",
+      "kind": "feature",
+      "description": "A method declaration may declare its own type parameters; interface methods cannot declare type parameters.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Not introduced in Go 1.18."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Not introduced in Go 1.23."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Not introduced in Go 1.26."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-127"
+      ],
+      "category": "type_system",
+      "syntax": "A method declaration may include a type parameter list.",
+      "grammar_reference": "https://go.dev/ref/spec#Method_declarations",
+      "semantics": "Methods of interfaces may not declare type parameters.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-type-parameter"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-goroutines",
+      "name": "Goroutines",
+      "kind": "feature",
+      "description": "A go statement starts a function call as an independently executing goroutine.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "concurrency",
+      "syntax": "go FunctionCall",
+      "grammar_reference": "https://go.dev/ref/spec#Go_statements",
+      "semantics": "The call executes independently; synchronization and lifecycle coordination require other mechanisms.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-channels-select",
+      "name": "Channels and select",
+      "kind": "feature",
+      "description": "Channels communicate values between goroutines; select coordinates communication operations that can proceed.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "concurrency",
+      "syntax": "make(chan T), send and receive operations, and select statements",
+      "grammar_reference": "https://go.dev/ref/spec#Channel_types",
+      "semantics": "Channel operations can synchronize goroutines; buffering and direction affect communication behavior.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-channel"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-defer-panic-recover",
+      "name": "defer, panic, and recover",
+      "kind": "feature",
+      "description": "defer schedules a call for function exit; panic begins panic propagation and recover can stop propagation in the required deferred-call context.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "control_flow",
+      "syntax": "defer FunctionCall; panic(value); recover()",
+      "grammar_reference": "https://go.dev/ref/spec#Defer_statements",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-reflection",
+      "name": "Reflection",
+      "kind": "feature",
+      "description": "The reflect standard library package provides runtime reflection over Go values and types; reflection is not a separate syntax construct.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical package API boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical package API boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical package API boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-stdlib-127"
+      ],
+      "category": "runtime_introspection",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Library behavior, not a language-level reflection guarantee.",
+      "signature": null,
+      "package_id": "stdlib-reflect",
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-type-assertions-switches",
+      "name": "Type assertions and type switches",
+      "kind": "feature",
+      "description": "A type assertion tests or extracts a value's dynamic type; a type switch selects a case based on dynamic type.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented in this model."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "type_system",
+      "syntax": "x.(T) and switch x.(type)",
+      "grammar_reference": "https://go.dev/ref/spec#Type_assertions",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-range-over-functions",
+      "name": "Range over iterator functions",
+      "kind": "feature",
+      "description": "A for-range clause can iterate over supported iterator-function forms that yield zero, one, or two values.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Not available in Go 1.18."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-123"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-123",
+            "go-spec-127"
+          ],
+          "notes": "Exact 1.26 specification snapshot is not embedded."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-123",
+        "go-spec-127"
+      ],
+      "category": "iteration",
+      "syntax": "for value := range iterator",
+      "grammar_reference": "https://go.dev/ref/spec#For_range",
+      "semantics": "Iterator callbacks control continuation by returning bool.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-function"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-new-initializer",
+      "name": "new with an initializer expression",
+      "kind": "feature",
+      "description": "The built-in new function accepts an expression that initializes the newly allocated variable.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Not available in Go 1.18."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Not available in Go 1.23."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-126"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-126",
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-126",
+        "go-spec-127"
+      ],
+      "category": "allocation",
+      "syntax": "new(expression)",
+      "grammar_reference": "https://go.dev/ref/spec#Allocation",
+      "semantics": "The expression supplies the initial value for the allocated variable.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-pointer"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-package-import",
+      "name": "Package and import declarations",
+      "kind": "syntax",
+      "description": "A source file starts with a package clause and may declare imports.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "declaration",
+      "syntax": "package name; import (\"path\")",
+      "grammar_reference": "https://go.dev/ref/spec#Source_file_organization",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-declarations",
+      "name": "Variable, constant, and type declarations",
+      "kind": "syntax",
+      "description": "Go declarations define package, type, variable, constant, and function-level names.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "declaration",
+      "syntax": "var, const, and type declarations; short variable declarations use :=",
+      "grammar_reference": "https://go.dev/ref/spec#Declarations",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-control-statements",
+      "name": "Control statements",
+      "kind": "syntax",
+      "description": "Go statements include if, switch, for, select, defer, go, return, and branch statements.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "statement",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Statements",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-function-literal",
+      "name": "Function declarations and literals",
+      "kind": "syntax",
+      "description": "Go supports named function declarations and function literals that may form closures.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "declaration",
+      "syntax": "func name(parameters) results { ... }; func(parameters) results { ... }",
+      "grammar_reference": "https://go.dev/ref/spec#Function_declarations",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-function"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-type-declarations",
+      "name": "Type declarations",
+      "kind": "syntax",
+      "description": "Type declarations define named types and may declare type parameters.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": "Type parameter syntax is available from Go 1.18."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "category": "declaration",
+      "syntax": "type Name [TypeParameters] Type",
+      "grammar_reference": "https://go.dev/ref/spec#Type_declarations",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-interface-satisfaction",
+      "name": "Interface satisfaction and method sets",
+      "kind": "semantic",
+      "description": "Interface implementation is implicit and is determined by the method set and, for constraint interfaces, type-set membership.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type-set details are not reconstructed."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type-set details are not reconstructed."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type-set details are not reconstructed."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Implementing_an_interface",
+      "semantics": "Named method sets and interface type sets determine implementation; there is no explicit implements declaration.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-variable-scope",
+      "name": "Declaration scope",
+      "kind": "semantic",
+      "description": "The scope of a declared identifier is determined by its declaration form and location.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "scope",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Declarations_and_scope",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-error-values",
+      "name": "Error values",
+      "kind": "semantic",
+      "description": "Errors are ordinary values implementing the predeclared error interface; error handling is not automatically propagated by the language.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Errors",
+      "semantics": "The error interface and error values are language-supported types and values; wrapping APIs are library functionality.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-error-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-goroutine-communication",
+      "name": "Goroutine communication",
+      "kind": "semantic",
+      "description": "Channel communication and synchronization establish ordering described by the Go memory model; goroutine creation alone does not establish completion.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical memory-model revision is not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical memory-model revision is not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical memory-model revision is not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "concurrency",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Go_statements",
+      "semantics": "Synchronization guarantees must be reasoned about from the memory model and synchronization operations.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-channel"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-garbage-collection",
+      "name": "Memory management and garbage collection",
+      "kind": "semantic",
+      "description": "Go's implementation manages allocated objects with garbage collection; the language specification does not define implementation-specific collector timing or performance.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Implementation behavior varies by toolchain and is outside this language snapshot."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Implementation behavior varies by toolchain and is outside this language snapshot."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Implementation behavior varies by toolchain and is outside this language snapshot."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": "This description does not specify garbage-collector behavior."
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "memory_management",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Collector details and performance are implementation/runtime-specific and not represented as language guarantees.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-basic",
+      "name": "Basic types",
+      "kind": "type",
+      "description": "The specification defines boolean, numeric, string, and other predeclared basic types, including implementation-dependent integer widths where specified.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type details not reconstructed."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type details not reconstructed."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type details not reconstructed."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "predeclared",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-array",
+      "name": "Array",
+      "kind": "type",
+      "description": "An array is a fixed-length sequence of elements of one element type.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "composite",
+      "syntax": "[n]T",
+      "grammar_reference": "https://go.dev/ref/spec#Array_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-basic"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-slice",
+      "name": "Slice",
+      "kind": "type",
+      "description": "A slice describes a segment of an underlying array and has length and capacity.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "composite",
+      "syntax": "[]T",
+      "grammar_reference": "https://go.dev/ref/spec#Slice_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-basic"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-map",
+      "name": "Map",
+      "kind": "type",
+      "description": "A map is an unordered group of elements indexed by unique keys of a specified key type.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "composite",
+      "syntax": "map[K]V",
+      "grammar_reference": "https://go.dev/ref/spec#Map_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-basic"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-struct",
+      "name": "Struct",
+      "kind": "type",
+      "description": "A struct is a sequence of named fields; field names may be embedded according to struct type rules.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "composite",
+      "syntax": "struct { Field Type }",
+      "grammar_reference": "https://go.dev/ref/spec#Struct_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-pointer",
+      "name": "Pointer",
+      "kind": "type",
+      "description": "A pointer type denotes the set of pointers to variables of a given base type.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "reference",
+      "syntax": "*T",
+      "grammar_reference": "https://go.dev/ref/spec#Pointer_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-basic"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-interface",
+      "name": "Interface",
+      "kind": "type",
+      "description": "An interface type defines a type set; basic interfaces are implemented implicitly by types whose method sets satisfy the interface.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type-set changes not reconstructed."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type-set changes not reconstructed."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical type-set changes not reconstructed."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "abstract",
+      "syntax": "interface { MethodSignature }",
+      "grammar_reference": "https://go.dev/ref/spec#Interface_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-channel",
+      "name": "Channel",
+      "kind": "type",
+      "description": "A channel provides communication between concurrently executing goroutines.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "communication",
+      "syntax": "chan T, chan<- T, <-chan T",
+      "grammar_reference": "https://go.dev/ref/spec#Channel_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-function",
+      "name": "Function type",
+      "kind": "type",
+      "description": "Function types specify parameter and result types; function values may be assigned and passed as values.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "callable",
+      "syntax": "func(parameters) results",
+      "grammar_reference": "https://go.dev/ref/spec#Function_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-type-parameter",
+      "name": "Type parameter",
+      "kind": "type",
+      "description": "A type parameter is a named parameter in a generic function or type declaration, constrained by an interface.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.23",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "category": "generic",
+      "syntax": "[T Constraint]",
+      "grammar_reference": "https://go.dev/ref/spec#Type_parameter_declarations",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-constraint"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-constraint",
+      "name": "Type constraint",
+      "kind": "type",
+      "description": "An interface used as a type constraint limits the set of type arguments and can specify required methods.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.23",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "category": "generic",
+      "syntax": "interface { ~int | ~int64 }",
+      "grammar_reference": "https://go.dev/ref/spec#Interface_types",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-error-interface",
+      "name": "error interface",
+      "kind": "type",
+      "description": "The predeclared error interface has an Error method returning string.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "predeclared_interface",
+      "syntax": "interface { Error() string }",
+      "grammar_reference": "https://go.dev/ref/spec#Errors",
+      "semantics": null,
+      "signature": "Error() string",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [
+        "type-interface"
+      ],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-fmt",
+      "name": "fmt",
+      "kind": "library_package",
+      "description": "Formatting and scanning of values and text.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-errors",
+      "name": "errors",
+      "kind": "library_package",
+      "description": "Utilities for creating and inspecting errors; this package is separate from the language's error interface.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-context",
+      "name": "context",
+      "kind": "library_package",
+      "description": "Carries deadlines, cancellation signals, and request-scoped values across API boundaries and goroutines.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-net-http",
+      "name": "net/http",
+      "kind": "library_package",
+      "description": "HTTP client and server implementations.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-reflect",
+      "name": "reflect",
+      "kind": "library_package",
+      "description": "Runtime reflection over Go values and types.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package API history not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-slices",
+      "name": "slices",
+      "kind": "library_package",
+      "description": "Generic functions operating on slices; selected iterator-based functions were added in Go 1.23.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package introduced after this version."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-123"
+          ],
+          "notes": "Iterator-related additions are version-specific."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-123"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-123",
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-iter",
+      "name": "iter",
+      "kind": "library_package",
+      "description": "Defines iterator types used by range-over-function iteration.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package introduced after this version."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-123"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-123"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-stdlib-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-123",
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-json-v2",
+      "name": "encoding/json/v2",
+      "kind": "library_package",
+      "description": "A major revision of the JSON encoding API, available in the Go 1.27 standard library.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package introduced after this version."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package introduced after this version."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Package introduced after this version."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-127"
+          ],
+          "notes": "The release notes describe encoding/json/v2 and encoding/json/jsontext as newly available."
+        }
+      ],
+      "evidence_refs": [
+        "go-release-127",
+        "go-stdlib-127"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "tool-go",
+      "name": "go command",
+      "kind": "toolchain",
+      "description": "Official command-line tool for managing Go source, compiling, testing, dependency and module operations, and tool invocation.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Command behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Command behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Command behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-command-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-command-127"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Toolchain command for build, test, documentation, formatting, dependency management, and related operations."
+    },
+    {
+      "entity_id": "tool-gofmt",
+      "name": "gofmt",
+      "kind": "toolchain",
+      "description": "Formats Go source files according to the Go formatter.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Implementation behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Implementation behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Implementation behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-command-127"
+          ],
+          "notes": "Formatting implementation details are not language semantics."
+        }
+      ],
+      "evidence_refs": [
+        "go-command-127"
+      ],
+      "category": "formatter",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Source formatter; formatter output is not itself a language semantic rule."
+    },
+    {
+      "entity_id": "tool-go-test",
+      "name": "go test",
+      "kind": "toolchain",
+      "description": "Go command subcommand that builds and runs package tests.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Command behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Command behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Command behavior changes by toolchain release."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-command-127",
+            "go-release-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-command-127",
+        "go-release-127"
+      ],
+      "category": "test_runner",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Builds and runs Go package tests; specific vet checks and behavior depend on toolchain version."
+    },
+    {
+      "entity_id": "tool-go-vet",
+      "name": "go vet",
+      "kind": "toolchain",
+      "description": "Go command subcommand that reports likely mistakes in Go packages.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Analyzer coverage changes by toolchain release."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Analyzer coverage changes by toolchain release."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Analyzer coverage changes by toolchain release."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-command-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-command-127"
+      ],
+      "category": "static_analyzer",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Static analysis; reports likely mistakes rather than changing language rules."
+    },
+    {
+      "entity_id": "concept-packages",
+      "name": "Program organization",
+      "kind": "concept",
+      "description": "Organizing source code into packages and controlling package-level visibility and dependencies.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical boundary not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "shared_programming_concept",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Go-specific package rules are represented by feature-program-structure.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-abstraction",
+      "name": "Abstraction",
+      "kind": "concept",
+      "description": "Representing required behavior independently of a specific implementation; Go interfaces provide one language-specific mechanism.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "shared_programming_concept",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Interface_types",
+      "semantics": "This conceptual mapping does not assert that interfaces behave identically across languages.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-concurrency",
+      "name": "Concurrency",
+      "kind": "concept",
+      "description": "Structuring independently progressing work and coordinating communication and synchronization.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "shared_programming_concept",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Go_statements",
+      "semantics": "Go-specific concurrency mechanisms include goroutines and channels.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-error-handling",
+      "name": "Error handling",
+      "kind": "concept",
+      "description": "Representing, propagating, and responding to failures; Go's common approach uses explicit error results.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.23",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.26",
+          "state": "unknown",
+          "evidence_refs": [],
+          "notes": "Historical mapping not represented."
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "category": "shared_programming_concept",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Errors",
+      "semantics": "Go errors are values; this differs from exception-based mechanisms in some other languages.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-generic-programming",
+      "name": "Generic programming",
+      "kind": "concept",
+      "description": "Writing functions and data types that operate over sets of types subject to constraints.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "go1.18",
+          "state": "introduced",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.23",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.26",
+          "state": "available",
+          "evidence_refs": [
+            "go-release-118"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "go1.27",
+          "state": "available",
+          "evidence_refs": [
+            "go-spec-127"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "category": "shared_programming_concept",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Type_parameter_declarations",
+      "semantics": "Go type parameters and constraints are one language-specific realization of generic programming.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    }
+  ],
+  "relationships": [
+    {
+      "source_id": "feature-interfaces",
+      "target_id": "semantic-interface-satisfaction",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Interface satisfaction is defined by the language's interface and method-set rules."
+    },
+    {
+      "source_id": "semantic-interface-satisfaction",
+      "target_id": "concept-abstraction",
+      "relationship_type": "related_to",
+      "basis": "conceptual_prerequisite",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "verification_status": "inferred",
+      "confidence": 0.9,
+      "explanation": "This maps a shared abstraction concept to Go interface semantics; it is not a fixed learning order."
+    },
+    {
+      "source_id": "feature-goroutines",
+      "target_id": "concept-concurrency",
+      "relationship_type": "implements",
+      "basis": "conceptual_prerequisite",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Goroutines are a Go concurrency mechanism."
+    },
+    {
+      "source_id": "feature-channels-select",
+      "target_id": "feature-goroutines",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Channels communicate between concurrently executing goroutines; channels are not required for every concurrent program."
+    },
+    {
+      "source_id": "feature-generics",
+      "target_id": "type-type-parameter",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "go1.18",
+        "go1.23",
+        "go1.26",
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Type parameters are the syntax and type-system mechanism for generic declarations."
+    },
+    {
+      "source_id": "type-type-parameter",
+      "target_id": "type-constraint",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": [
+        "go1.18",
+        "go1.23",
+        "go1.26",
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A type parameter declaration has a constraint."
+    },
+    {
+      "source_id": "feature-program-structure",
+      "target_id": "concept-packages",
+      "relationship_type": "implements",
+      "basis": "conceptual_prerequisite",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Go packages implement program organization and dependency boundaries."
+    },
+    {
+      "source_id": "feature-error-handling",
+      "target_id": "concept-error-handling",
+      "relationship_type": "implements",
+      "basis": "conceptual_prerequisite",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-spec-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Explicit error values are Go's language-level mechanism for a shared error-handling concept."
+    },
+    {
+      "source_id": "feature-range-over-functions",
+      "target_id": "stdlib-iter",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "go1.23",
+        "go1.26",
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-release-123"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The iter package documents iterator function types used with range."
+    },
+    {
+      "source_id": "stdlib-json-v2",
+      "target_id": "stdlib-fmt",
+      "relationship_type": "related_to",
+      "basis": "historical",
+      "versions": [
+        "go1.27"
+      ],
+      "evidence_refs": [
+        "go-release-127"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Both are selected standard-library areas; this does not assert API compatibility."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "go-spec-127",
+      "source_type": "official_specification",
+      "source_identifier": "go_language_specification",
+      "source_url": "https://go.dev/ref/spec",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.27",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Current Go specification; sections on declarations, types, expressions, statements, concurrency, and language versions.",
+      "verification_method": "Official source retrieved and inspected; source page identifies language version go1.27.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "go-release-118",
+      "source_type": "official_documentation",
+      "source_identifier": "go_release_notes_1_18",
+      "source_url": "https://go.dev/doc/go1.18",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.18",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Changes to the language: Generics.",
+      "verification_method": "Official Go 1.18 release notes retrieved and inspected.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "go-release-123",
+      "source_type": "official_documentation",
+      "source_identifier": "go_release_notes_1_23",
+      "source_url": "https://go.dev/doc/go1.23",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.23",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Changes to the language: range over iterator functions; Standard library: iter package.",
+      "verification_method": "Official Go 1.23 release notes retrieved and inspected.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "go-release-126",
+      "source_type": "official_documentation",
+      "source_identifier": "go_release_notes_1_26",
+      "source_url": "https://go.dev/doc/go1.26",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.26",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": "2026-02-10",
+      "content_hash": null,
+      "excerpt_reference": "Changes to the language: new accepts an initializer expression.",
+      "verification_method": "Official Go 1.26 release notes retrieved and inspected.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "go-release-127",
+      "source_type": "official_documentation",
+      "source_identifier": "go_release_notes_1_27",
+      "source_url": "https://go.dev/doc/go1.27",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.27",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": "2026-08-19",
+      "content_hash": null,
+      "excerpt_reference": "Changes to the language: generic methods, struct literal field selectors, and generalized function type inference; Standard library: encoding/json/v2 and encoding/json/jsontext.",
+      "verification_method": "Official Go 1.27 release notes retrieved and inspected.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "go-release-history",
+      "source_type": "official_documentation",
+      "source_identifier": "go_release_history",
+      "source_url": "https://go.dev/doc/devel/release",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.27",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Release policy and stable release history; support follows the two-newer-major-releases policy.",
+      "verification_method": "Official Go release history retrieved and inspected.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "go-stdlib-127",
+      "source_type": "official_documentation",
+      "source_identifier": "go_standard_library",
+      "source_url": "https://pkg.go.dev/std",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.27",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": "2026-11-10",
+      "content_hash": null,
+      "excerpt_reference": "Standard library package index, rendered for go1.27.4.",
+      "verification_method": "Official Go standard-library index retrieved and inspected.",
+      "verification_result": "passed",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "evidence_id": "go-command-127",
+      "source_type": "official_documentation",
+      "source_identifier": "go_command_reference",
+      "source_url": "https://pkg.go.dev/cmd/go",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.27",
+      "toolchain_version": null,
+      "retrieved_at": null,
+      "publication_date": "2026-11-10",
+      "content_hash": null,
+      "excerpt_reference": "Go command reference; command overview including build, doc, fmt, test, and vet.",
+      "verification_method": "Official Go command documentation retrieved and inspected.",
+      "verification_result": "passed",
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "changes": [
+    {
+      "change_id": "change-go118-generics",
+      "language_id": "go",
+      "previous_version": null,
+      "target_version": "go1.18",
+      "affected_entity": "feature-generics",
+      "change_type": "added",
+      "description": "Go 1.18 introduced generic features including type parameters, type arguments, and constraint interfaces.",
+      "technical_impact": "Adds generic declarations and instantiation to the language type system.",
+      "compatibility_impact": "Release notes describe the changes as backward-compatible, while noting that early implementation limitations existed.",
+      "migration_relevance": "Feature adoption is optional; source requiring generics needs a toolchain and language version that supports Go 1.18 or later.",
+      "evidence_refs": [
+        "go-release-118"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-go123-range-functions",
+      "language_id": "go",
+      "previous_version": "go1.18",
+      "target_version": "go1.23",
+      "affected_entity": "feature-range-over-functions",
+      "change_type": "added",
+      "description": "Go 1.23 added range-over-function iteration for documented iterator function signatures.",
+      "technical_impact": "Adds iterator functions as permitted expressions in for-range clauses.",
+      "compatibility_impact": "Existing programs remain valid; code using the new range form requires Go 1.23 or later.",
+      "migration_relevance": "Use only when the selected language version and toolchain support iterator-function range.",
+      "evidence_refs": [
+        "go-release-123"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-go126-new-initializer",
+      "language_id": "go",
+      "previous_version": "go1.23",
+      "target_version": "go1.26",
+      "affected_entity": "feature-new-initializer",
+      "change_type": "modified",
+      "description": "The built-in new function was extended to accept an expression that initializes the allocated variable.",
+      "technical_impact": "Adds an expression form for initializing a value while obtaining a pointer.",
+      "compatibility_impact": "The new form requires a Go 1.26-or-later language version; older uses of new remain distinct.",
+      "migration_relevance": "May simplify some optional-value construction, but does not require existing code to change.",
+      "evidence_refs": [
+        "go-release-126"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-go127-generic-methods",
+      "language_id": "go",
+      "previous_version": "go1.26",
+      "target_version": "go1.27",
+      "affected_entity": "feature-generic-methods",
+      "change_type": "added",
+      "description": "Go 1.27 allows methods to declare type parameters; interface methods remain unable to declare type parameters.",
+      "technical_impact": "Extends generic declarations to methods with explicit interface-method limits.",
+      "compatibility_impact": "Code using generic methods requires Go 1.27 or later.",
+      "migration_relevance": "Existing package-level generic functions may be candidates for API redesign, but migration is not automatic.",
+      "evidence_refs": [
+        "go-release-127"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-go127-json-v2",
+      "language_id": "go",
+      "previous_version": "go1.26",
+      "target_version": "go1.27",
+      "affected_entity": "stdlib-json-v2",
+      "change_type": "added",
+      "description": "The Go 1.27 standard library includes encoding/json/v2 and encoding/json/jsontext.",
+      "technical_impact": "Introduces separate JSON APIs with changed behavior and option support.",
+      "compatibility_impact": "These are distinct package paths; the release notes describe stricter defaults for v2.",
+      "migration_relevance": "Selecting the v2 package is an API choice requiring review of its documented behavior.",
+      "evidence_refs": [
+        "go-release-127",
+        "go-stdlib-127"
+      ],
+      "verification_status": "documented"
+    }
+  ],
+  "examples": [],
+  "conflicts": [],
+  "scope": {
+    "declared_scope": [
+      "language_metadata",
+      "version_history",
+      "fundamental_features",
+      "syntax",
+      "semantics",
+      "type_system",
+      "standard_library",
+      "apis",
+      "toolchains",
+      "concepts_and_relationships",
+      "evidence",
+      "behavioral_verification",
+      "examples"
+    ],
+    "areas": [
+      {
+        "area_id": "language_metadata",
+        "status": "complete_for_declared_scope",
+        "notes": "Metadata is limited to cited high-level facts and one known Go toolchain implementation."
+      },
+      {
+        "area_id": "version_history",
+        "status": "partially_represented",
+        "notes": "Representative snapshots are Go 1.18, 1.23, 1.26, and 1.27; this is not a complete release history."
+      },
+      {
+        "area_id": "fundamental_features",
+        "status": "evidence_incomplete",
+        "notes": "Selected features are documented for Go 1.27; historical boundaries are explicitly unknown unless supported by release notes."
+      },
+      {
+        "area_id": "syntax",
+        "status": "partially_represented",
+        "notes": "Selected grammar references and illustrative syntax only; no complete grammar ingestion."
+      },
+      {
+        "area_id": "semantics",
+        "status": "partially_represented",
+        "notes": "Selected rules only; memory-model and runtime guarantees are not exhaustively modeled."
+      },
+      {
+        "area_id": "type_system",
+        "status": "partially_represented",
+        "notes": "Selected type entities and relationships; compatibility and inference rules are incomplete."
+      },
+      {
+        "area_id": "standard_library",
+        "status": "partially_represented",
+        "notes": "Selected package overviews only; this does not represent the full standard library or member API signatures."
+      },
+      {
+        "area_id": "apis",
+        "status": "not_started",
+        "notes": "Individual package members and complete signatures are not populated."
+      },
+      {
+        "area_id": "toolchains",
+        "status": "partially_represented",
+        "notes": "Roles of selected official Go tools are documented; implementation matrices and tool-specific behavior are not."
+      },
+      {
+        "area_id": "concepts_and_relationships",
+        "status": "partially_represented",
+        "notes": "Selected Go mappings to shared programming concepts; no fixed curriculum sequence is encoded."
+      },
+      {
+        "area_id": "evidence",
+        "status": "verified_for_selected_scope",
+        "notes": "Claims cite retrieved official sources; source hashes and source retrieval timestamps are unavailable."
+      },
+      {
+        "area_id": "behavioral_verification",
+        "status": "not_started",
+        "notes": "The current model has no canonical feature-specific test cases; Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."
+      },
+      {
+        "area_id": "examples",
+        "status": "not_started",
+        "notes": "No code examples are included until they can be independently validated and attributed."
+      }
+    ],
+    "limitations": [
+      "This model is an explicitly scoped subset, not a complete Go specification.",
+      "Only representative language-version snapshots are represented; unknown version state is returned rather than inferred.",
+      "Language version identifiers are distinct from compiler patch versions.",
+      "Official source content hashes, publication dates for some older releases, and exact retrieval timestamps were not exposed by the retrieval interface.",
+      "Compiler and runtime observations are environment-specific and are not embedded as universal language claims.",
+      "There are no student records, course/assessment logic, or AI-generated canonical claims in this model."
+    ]
+  }
+}

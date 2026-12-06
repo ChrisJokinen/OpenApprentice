@@ -270,6 +270,10 @@ class LocalEnvironment:
         return safe_child(self.control, "courses", "registry.yaml")
 
     @property
+    def curricula_path(self) -> Path:
+        return safe_child(self.control, "curricula")
+
+    @property
     def state_path(self) -> Path:
         return safe_child(self.control, "state.json")
 

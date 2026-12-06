@@ -8,8 +8,8 @@ recorded in [ADR 0011](architecture/decisions/0011-initial-cli-and-environment.m
 The CLI manages configuration and local registrations; it is not a lesson
 engine, assessment system, or provider adapter.
 
-The CLI does not execute AI providers, run student code, generate courses,
-download packages, transmit telemetry, or infer proficiency. These features
+The CLI does not execute AI providers, run student code, download packages,
+transmit telemetry, or infer proficiency. These features
 belong to later sections. In particular, a local session record does not imply
 that a learning activity took place.
 
@@ -62,6 +62,9 @@ apprentice knowledge feature LANGUAGE FEATURE_ID [--version VERSION]
 apprentice knowledge changes LANGUAGE
 apprentice knowledge diff LANGUAGE FROM_VERSION TO_VERSION
 apprentice knowledge refresh LANGUAGE
+apprentice curriculum list|generate|show|validate|completeness|paths|objectives
+apprentice curriculum diff|impact|history|review|approve|reject|publish|deprecate|archive
+apprentice curriculum export|import
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -182,6 +185,11 @@ human review. See the [Language Knowledge Model guide](LANGUAGE_KNOWLEDGE.md)
 for the model schema, validation, provenance, scope, and limitations.
 
 ### Courses
+
+Curriculum proposal generation, local review, snapshot-backed versioning and
+JSON interchange are separate from course registration. Their exact command
+arguments, review safeguards, and limitations are documented in the
+[Curriculum specification](CURRICULUM_SPECIFICATION.md).
 
 `course add COURSE_DIRECTORY` registers an existing local directory containing
 a valid version-1 `course.yaml`. The manifest must include `id`, `name`,
@@ -358,7 +366,7 @@ supported authentication mechanism and may consume subscription resources.
 
 ## Deliberate limitations
 
-This release does not provide curriculum downloads or execution, lessons,
+This release does not provide curriculum downloads or lesson delivery, lessons,
 assignments, assessments, competency scores, provider authentication or CLI
 invocation, student-code execution, telemetry, accounts, hosted services, IDE
 integrations, or automatic schema migration. Language introspection and

@@ -41,6 +41,7 @@ They do not resolve unrelated charter questions.
 | 0012 | Implement provider adapters without tool execution | Accepted | Explicit Section 5 implementation request |
 | 0013 | Evidence-based language discovery pipeline | Proposed | Architecture, security, and maintainer review |
 | 0014 | Canonical language knowledge model | Accepted | Explicit Section 8 implementation request |
+| 0015 | Local curriculum proposals and knowledge snapshots | Accepted | Explicit Section 9 design choices |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

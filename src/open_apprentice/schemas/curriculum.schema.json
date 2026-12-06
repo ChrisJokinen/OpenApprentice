@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/curriculum.schema.json",
+  "title": "OpenApprentice Curriculum Package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "curriculum_id",
+    "name",
+    "description",
+    "curriculum_version",
+    "status",
+    "language",
+    "audience",
+    "proficiency_target",
+    "learning_mode",
+    "scope_declaration",
+    "generation_scope",
+    "knowledge_model",
+    "provenance",
+    "license",
+    "attribution",
+    "objectives",
+    "topics",
+    "modules",
+    "learning_paths",
+    "relationships",
+    "coverage",
+    "extensions"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "curriculum_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "curriculum_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "generated",
+        "under_review",
+        "approved",
+        "published",
+        "deprecated",
+        "archived"
+      ]
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["language_id", "version", "source_version"],
+      "properties": {
+        "language_id": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "source_version": {"type": ["string", "null"]}
+      }
+    },
+    "audience": {"type": "string", "minLength": 1},
+    "proficiency_target": {
+      "enum": ["foundation", "beginner", "intermediate", "advanced", "professional"]
+    },
+    "learning_mode": {
+      "enum": [
+        "learn_from_scratch",
+        "language_refresher",
+        "version_upgrade",
+        "proficiency_assessment",
+        "targeted_competency_improvement",
+        "advanced_study"
+      ]
+    },
+    "scope_declaration": {"type": "string", "minLength": 1},
+    "generation_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["included_categories", "excluded_categories", "study_time_minutes"],
+      "properties": {
+        "included_categories": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "excluded_categories": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "study_time_minutes": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "knowledge_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "metadata_version", "fingerprint", "snapshot_ref"],
+      "properties": {
+        "schema_version": {"type": "integer", "minimum": 1},
+        "metadata_version": {"type": "string", "minLength": 1},
+        "fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "snapshot_ref": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator_version",
+        "created_at",
+        "updated_at",
+        "previous_version",
+        "ai_assisted"
+      ],
+      "properties": {
+        "generator_version": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "previous_version": {"type": ["string", "null"]},
+        "ai_assisted": {"type": "boolean"}
+      }
+    },
+    "license": {"type": ["string", "null"], "minLength": 1},
+    "attribution": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "objectives": {"type": "array", "items": {"$ref": "#/$defs/objective"}},
+    "topics": {"type": "array", "items": {"$ref": "#/$defs/topic"}},
+    "modules": {"type": "array", "items": {"$ref": "#/$defs/module"}},
+    "learning_paths": {"type": "array", "items": {"$ref": "#/$defs/path"}},
+    "relationships": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/relationship"}
+    },
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "extensions": {"type": "object"},
+    "knowledge_snapshot": {"type": "object"},
+    "review_history": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/review_event"}
+    }
+  },
+  "$defs": {
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "objective_id",
+        "title",
+        "outcome",
+        "proficiency_level",
+        "dimension",
+        "scope",
+        "importance",
+        "knowledge_refs",
+        "prerequisites",
+        "estimated_minutes"
+      ],
+      "properties": {
+        "objective_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "outcome": {"type": "string", "minLength": 1},
+        "proficiency_level": {
+          "enum": ["foundation", "beginner", "intermediate", "advanced", "professional"]
+        },
+        "dimension": {
+          "enum": [
+            "conceptual_understanding",
+            "syntax_and_language_mechanics",
+            "practical_implementation",
+            "application_and_problem_solving",
+            "troubleshooting_and_debugging",
+            "design_and_engineering_judgment",
+            "toolchain_and_development_workflow"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "language_specific",
+            "shared_programming_concept",
+            "language_ecosystem",
+            "tooling"
+          ]
+        },
+        "importance": {"enum": ["required", "recommended", "optional", "elective"]},
+        "knowledge_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/knowledge_reference"}
+        },
+        "prerequisites": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "estimated_minutes": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "knowledge_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "entity_kind",
+        "version_state",
+        "assertion_status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "entity_id": {"type": "string", "minLength": 1},
+        "entity_kind": {
+          "enum": [
+            "feature",
+            "syntax",
+            "semantic",
+            "type",
+            "library_package",
+            "api",
+            "toolchain",
+            "concept"
+          ]
+        },
+        "version_state": {
+          "enum": [
+            "introduced",
+            "available",
+            "changed",
+            "deprecated",
+            "removed",
+            "experimental",
+            "implementation_specific"
+          ]
+        },
+        "assertion_status": {
+          "enum": [
+            "documented",
+            "observed",
+            "behaviorally_verified",
+            "inferred",
+            "ai_interpretation",
+            "unverified",
+            "conflicting"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic_id", "title", "description", "objective_ids"],
+      "properties": {
+        "topic_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "objective_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_id",
+        "title",
+        "description",
+        "topic_ids",
+        "objective_ids",
+        "required_objective_ids",
+        "optional_objective_ids",
+        "order_hint",
+        "estimated_minutes",
+        "supporting_materials"
+      ],
+      "properties": {
+        "module_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "topic_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "objective_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "required_objective_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "optional_objective_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "order_hint": {"type": "integer", "minimum": 0},
+        "estimated_minutes": {"type": ["integer", "null"], "minimum": 1},
+        "supporting_materials": {"type": "array", "items": {"type": "string", "format": "uri"}}
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_id",
+        "title",
+        "description",
+        "learning_mode",
+        "proficiency_target",
+        "module_ids",
+        "objective_ids",
+        "required_objective_ids",
+        "optional_objective_ids"
+      ],
+      "properties": {
+        "path_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]+$"},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "learning_mode": {"$ref": "#/properties/learning_mode"},
+        "proficiency_target": {"$ref": "#/properties/proficiency_target"},
+        "module_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "objective_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "required_objective_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "optional_objective_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship_id",
+        "source_objective_id",
+        "target_objective_id",
+        "relationship_type",
+        "basis",
+        "justification",
+        "knowledge_relationship_ref",
+        "evidence_ids"
+      ],
+      "properties": {
+        "relationship_id": {"type": "string", "minLength": 1},
+        "source_objective_id": {"type": "string", "minLength": 1},
+        "target_objective_id": {"type": "string", "minLength": 1},
+        "relationship_type": {
+          "enum": [
+            "requires",
+            "recommended_before",
+            "alternative_to",
+            "extends",
+            "specializes",
+            "supports",
+            "optional_after",
+            "part_of"
+          ]
+        },
+        "basis": {"type": "string", "minLength": 1},
+        "justification": {"type": "string", "minLength": 1},
+        "knowledge_relationship_ref": {"type": ["string", "null"]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "covered_entity_ids",
+        "excluded_unknown_entity_ids",
+        "unresolved_knowledge_relationships",
+        "denominator",
+        "gaps"
+      ],
+      "properties": {
+        "covered_entity_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "excluded_unknown_entity_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "unresolved_knowledge_relationships": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "denominator": {"type": "integer", "minimum": 0},
+        "gaps": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "review_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "event_id",
+        "content_digest",
+        "curriculum_id",
+        "curriculum_version",
+        "event_type",
+        "from_status",
+        "to_status",
+        "reviewer_id",
+        "comment",
+        "created_at",
+        "validation",
+        "untrusted_review_history_present"
+      ],
+      "properties": {
+        "schema_version": {"const": 1},
+        "event_id": {"type": "string", "format": "uuid"},
+        "content_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "curriculum_id": {"type": "string", "minLength": 2},
+        "curriculum_version": {"type": "string", "minLength": 1},
+        "event_type": {
+          "enum": [
+            "review_comment",
+            "approved",
+            "rejected",
+            "published",
+            "deprecated",
+            "archived",
+            "imported"
+          ]
+        },
+        "from_status": {"$ref": "#/properties/status"},
+        "to_status": {"$ref": "#/properties/status"},
+        "reviewer_id": {"type": ["string", "null"]},
+        "comment": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "format": "date-time"},
+        "validation": {"type": ["object", "null"]},
+        "untrusted_review_history_present": {"type": "boolean"}
+      }
+    }
+  }
+}

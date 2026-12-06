@@ -1,0 +1,197 @@
+# Curriculum generation and management
+
+## Status and boundaries
+
+Section 9 provides a local, deterministic curriculum proposal mechanism. It
+does not teach, assess, grade, infer student competency, call AI providers,
+collect student data, or publish to a remote service. Generated objectives
+are proposals, not validated instructional content. In particular, the
+generator's generic wording and classification need human educational review.
+
+The Go proposal targets **only go1.27**. Its coverage is limited to the
+entities and evidence in the checked-in Language Knowledge Model (LKM); it
+does not establish coverage of all Go language rules or library APIs. See
+[Language Knowledge Model](LANGUAGE_KNOWLEDGE.md) for the source model and
+its limitations. The bundled proposal is unapproved and has no assigned
+curriculum license.
+
+## Domain and interchange
+
+`open_apprentice.curriculum.models` defines a curriculum, stable learning
+objectives, topics, modules, shared learning paths, and explicit relationships.
+Objectives carry observable outcome wording, target level, dimension,
+importance, language-specific/shared/ecosystem/tooling classification, exact
+knowledge entity and evidence identifiers, assertion and version states, and
+mandatory prerequisite IDs. A module groups topics and objectives; paths
+reference shared modules and objectives rather than copying content.
+
+The package uses JSON and `schemas/curriculum.schema.json`, schema version 1.
+Unsupported schema versions and unknown top-level properties are rejected;
+extension values are data, never executable instructions. IDs are stable
+within a curriculum, and curriculum versions are independent of language
+versions and LKM schema or metadata versions. Compatibility is exact, not a
+range inferred from a newer release. No automatic schema migration is
+implemented.
+
+`CurriculumStore` exposes `list()` and `get(id, version)` for future consumers;
+returned typed objects expose metadata, objectives, relationships, paths,
+evidence references, and status. This interface is not a competency profile
+or assessment API.
+
+## Proficiency and objective standards
+
+Curriculum target levels are **foundation** (recognition), **beginner**
+(basic working programs), **intermediate** (practical application),
+**advanced** (complex features and trade-offs), and **professional**
+(engineering judgment, maintainability, and reliability). These are goals,
+not certifications or evidence that a learner has reached a level.
+
+Write outcomes as observable, specific actions, reference the relevant LKM
+entities, avoid combining unrelated skills, and prefer independently
+assessable capabilities. Do not equate language-specific mechanisms merely
+because they map to a shared programming concept. The generated wording is
+a conservative template based on entity type, not a complete objective-writing
+or educational-quality validator. The generator assigns the requested level
+to its objectives; it does **not** infer a pedagogically sound depth or
+filter content by level. Human reviewers must check appropriateness.
+
+Supported generation context values are `learn_from_scratch`,
+`language_refresher`, `version_upgrade`, `proficiency_assessment`,
+`targeted_competency_improvement`, and `advanced_study`. They are curriculum
+contexts only. Except for version-upgrade filtering, these values label a
+request and do not yet change the selected material. No individual gaps or
+student history are used. Version-upgrade generation requires a source
+version and uses recorded LKM changes; changes not representable at the
+target version are reported as gaps, not silently treated as covered.
+
+## Generation, sequencing and validation
+
+`generate_curriculum(knowledge, request)` checks the requested language and
+exact version, filters supported entity states and source-backed assertions,
+groups entities by kind, builds shared paths, and records the model fingerprint
+and known gaps. Included/excluded category filters match LKM category or entity
+kind. A supplied study-time value is recorded but not used to invent effort
+estimates. No network or AI access is required.
+
+Only documented, observed, or behaviorally verified LKM assertions with
+recognized evidence are included. Unknown and removed version states are not
+treated as available. An LKM technical dependency is not automatically a
+teaching prerequisite: its identifier is retained as unresolved for review.
+An explicitly version-scoped, evidence-backed LKM learning-sequence
+`requires` or `depends_on` edge becomes a mandatory curriculum relationship.
+Paths include mandatory prerequisite closure, and prerequisite ordering is
+topological. Cycles cause an explicit error. Other relationship types and
+unsupported or missing sequencing decisions require review.
+
+Structural validation checks schema, duplicate IDs, references, topic/module
+membership, required/optional partitions, prerequisites, and cycles.
+Knowledge validation checks language/version, knowledge and evidence
+references, assertion and version states, unreachable objectives, path
+prerequisites, and coverage against eligible entities in the declared
+categories and version. A report contains `invalid`, `incomplete`, `valid`,
+or `valid_with_warnings` plus individual errors, warnings, entity IDs, the
+eligible-entity denominator, and unknown-version exclusions. This denominator
+is **not** the size of the language. It does not evaluate factual correctness
+of prose, pedagogical suitability, duplicate skills, all conflict conditions,
+or whether a curriculum achieves professional readiness. A human must review
+warnings and inspect knowledge evidence.
+
+## Revisions, provenance and review
+
+Each revision records the LKM schema version, language metadata version,
+and SHA-256 fingerprint of canonical, sorted JSON. The exact LKM snapshot is
+archived locally under `.apprentice/curricula/knowledge-snapshots/`; the
+bundled Go proposal has its own packaged snapshot. This is a curriculum
+snapshot identity, **not** a new LKM revision number. Generated revisions use
+new patch versions and link to their prior version; no existing revision is
+overwritten. A comparison reports changed objective, module, path, and
+relationship IDs. The impact report compares the archived snapshot with the
+current LKM for referenced entities, evidence, and relationships and reports
+affected objectives, modules, and paths. It is advisory and does not rewrite
+or republish a curriculum.
+
+The local lifecycle is `draft`/`generated` → `under_review` → `approved` →
+`published` → `deprecated`/`archived`. A reviewer can reject a proposal under
+review back to `generated`; comments and decisions are append-only local
+events. Each event binds the revision's content digest, local reviewer ID,
+comment, time, and, for approval, the validation report. Modified content after
+review is rejected by the store. A reviewer ID is a local identifier, **not**
+authenticated identity or proof of human consent. Local files are not a
+tamper-proof governance system. Concurrent writers and operating-system-level
+access control are not coordinated by this release.
+
+Approval requires review and no validation errors; warnings remain visible to
+the reviewer. Publication requires an explicit license and approval. Published
+means approved for distribution, not transmitted or hosted. Consequential CLI
+actions require interactive confirmation or `--yes`. A later change must use
+a new revision. Actual organizational review and licensing governance remain
+outside this local workflow.
+
+## Import, export, and privacy
+
+Export writes one inspectable JSON package including the curriculum, review
+history, and its exact fingerprinted LKM snapshot. It refuses to overwrite a
+file. Import accepts an existing non-symlink JSON file up to 5 MiB, validates
+the schema, references, and snapshot fingerprint, preserves the source file,
+and stores a new local **draft**. Imported review history is retained as
+untrusted metadata and never confers local approval. Unsupported snapshots or
+invalid structures are rejected. No imported commands, links, or instructions
+are executed.
+
+Package text is untrusted and may contain private information or unsuitable
+claims. There is no automatic secret or personal-data detection: authors and
+reviewers must not place credentials or student records in curricula, comments,
+extensions, or shared exports. This subsystem adds no telemetry. The license
+for original curriculum material must be explicitly provided; LKM source
+attribution and source-license limitations are retained in the snapshot.
+Public availability is not permission to republish third-party material.
+
+## CLI
+
+All commands use an initialized local environment and support `--path`.
+
+```text
+apprentice curriculum list
+apprentice curriculum show ID [--version REVISION]
+apprentice curriculum generate --language go --language-version go1.27
+apprentice curriculum validate ID [--version REVISION]
+apprentice curriculum completeness ID [--version REVISION]
+apprentice curriculum objectives ID [--version REVISION]
+apprentice curriculum paths ID [--version REVISION]
+apprentice curriculum impact ID [--version REVISION]
+apprentice curriculum diff ID REVISION_A REVISION_B
+apprentice curriculum history ID [--version REVISION]
+apprentice curriculum review ID --reviewer LOCAL_ID --comment TEXT
+apprentice curriculum approve ID --reviewer LOCAL_ID --comment TEXT --yes
+apprentice curriculum reject ID --reviewer LOCAL_ID --comment TEXT --yes
+apprentice curriculum publish ID --reviewer LOCAL_ID --comment TEXT --yes
+apprentice curriculum deprecate ID --reviewer LOCAL_ID --comment TEXT --yes
+apprentice curriculum archive ID --reviewer LOCAL_ID --comment TEXT --yes
+apprentice curriculum export ID PATH [--version REVISION]
+apprentice curriculum import PATH
+```
+
+`generate` also accepts `--level`, `--mode`, `--from-version`,
+`--include-category`, `--exclude-category`, `--audience`,
+`--study-time-minutes`, `--license`, and `--attribution`. Consult command help
+for exact values. If no version is supplied, generation chooses the final
+declared current version; it never infers applicability to other versions.
+The `review`, `approve`, and related commands operate on the latest revision
+unless `--version` is supplied.
+
+## Go proposal coverage
+
+The bundled draft contains 56 objectives mapped one-to-one to 56 known Go
+1.27 LKM entities, grouped into six modules: shared concepts, language
+mechanics/semantics, types, language features, standard library, and toolchain.
+It has six paths, including shared core and concept-focused alternatives.
+Referenced evidence is limited to the LKM's official specification and
+documentation records; their source retrieval timestamps and hashes are
+missing. No feature-level behavioral verification or independently validated
+examples are present. Package overviews are not full API knowledge.
+
+Entire grammar coverage, complete standard-library APIs, detailed testing and
+debugging skills, synchronization patterns, performance guarantees,
+historical version boundaries, and unsupported or unmodeled topics remain
+gaps. Generic template outcomes do not turn those gaps into supported
+instruction. The proposal requires human review and is not published.
