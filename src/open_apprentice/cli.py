@@ -6,10 +6,12 @@ import argparse
 import logging
 import logging.handlers
 import os
+import shutil
 import sys
 import traceback
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Any, cast
 from uuid import uuid4
 
 from open_apprentice import __version__
@@ -31,6 +33,7 @@ from open_apprentice.errors import (
     OpenApprenticeError,
     UnsafePathError,
 )
+from open_apprentice.language_intelligence import LanguageDiscoveryEngine
 from open_apprentice.local import LocalServices, export_session_records, format_yaml
 
 LOG = logging.getLogger("open_apprentice")
@@ -153,6 +156,40 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     language_select.add_argument("language_id")
     _add_common_options(language_select)
+    language_discover = language_commands.add_parser(
+        "discover", help="discover a language and installed toolchains"
+    )
+    language_discover.add_argument("language_id", nargs="?", choices=("go",))
+    language_discover.add_argument(
+        "--project",
+        type=Path,
+        help="project directory to inspect (default: current directory)",
+    )
+    language_discover.add_argument(
+        "--network",
+        action="store_true",
+        help="retrieve public official documentation over the network",
+    )
+    _add_common_options(language_discover)
+    for action, help_text in (
+        ("inspect", "show a cached language discovery result"),
+        ("sources", "list registered documentation sources"),
+        ("evidence", "show cached discovery evidence"),
+        ("status", "show discovery completeness and gaps"),
+    ):
+        leaf = language_commands.add_parser(action, help=help_text)
+        leaf.add_argument("language_id", choices=("go",))
+        _add_common_options(leaf)
+    language_refresh = language_commands.add_parser(
+        "refresh", help="refresh discovery and public documentation"
+    )
+    language_refresh.add_argument("language_id", choices=("go",))
+    language_refresh.add_argument(
+        "--project",
+        type=Path,
+        help="project directory to inspect (default: current directory)",
+    )
+    _add_common_options(language_refresh)
 
     course_parser = command("course", "manage local course registrations")
     course_commands = course_parser.add_subparsers(dest="course_command", required=True)
@@ -597,6 +634,87 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
             services.select_language(args.language_id)
             if not quiet:
                 print(f"Selected language {args.language_id}.")
+        elif args.language_command == "discover":
+            project_path = args.project or Path.cwd()
+            registered = tuple(
+                str(item["id"]) for item in services.languages()["languages"]
+            )
+            result = LanguageDiscoveryEngine(environment).discover(
+                project_path=project_path,
+                language_id=args.language_id,
+                registered_language_ids=registered,
+                network=args.network,
+            )
+            _print_language_discovery(cast(dict[str, Any], result.to_dict()))
+            if args.network:
+                print("Network retrieval was explicitly enabled.")
+        elif args.language_command == "refresh":
+            print("Refreshing official documentation over the network.")
+            registered = tuple(
+                str(item["id"]) for item in services.languages()["languages"]
+            )
+            result = LanguageDiscoveryEngine(environment).discover(
+                project_path=args.project or Path.cwd(),
+                language_id=args.language_id,
+                registered_language_ids=registered,
+                network=True,
+                refresh=True,
+            )
+            _print_language_discovery(cast(dict[str, Any], result.to_dict()))
+        elif args.language_command == "sources":
+            engine = LanguageDiscoveryEngine(environment)
+            for source in engine.documentation_sources(args.language_id):
+                print(
+                    f"{source.source_id}: {source.title} "
+                    f"({source.category.value}; {source.authority.value})"
+                )
+                print(f"  URL: {source.canonical_url}")
+                print(f"  License: {source.license or 'unknown'}")
+        elif args.language_command in {"inspect", "evidence", "status"}:
+            cached = LanguageDiscoveryEngine(environment).cache.load(args.language_id)
+            is_registered = any(
+                item["id"] == args.language_id
+                for item in services.languages()["languages"]
+            )
+            if args.language_command == "status":
+                print(f"Language: {args.language_id}")
+                print(f"Registered: {'yes' if is_registered else 'no'}")
+                if cached is None:
+                    print(
+                        f"Detected toolchain executable: "
+                        f"{'yes' if shutil.which(args.language_id) else 'no'}"
+                    )
+                    print("Discovery: not yet performed")
+                    print("Outstanding gaps: no cached discovery evidence")
+                else:
+                    print(f"Discovery: {cached['status']}")
+                    print(
+                        "Installed version: "
+                        f"{cached.get('toolchain_version') or 'unknown'}"
+                    )
+                    gaps = cached.get("unresolved_questions", [])
+                    print(
+                        "Outstanding gaps: "
+                        + ("; ".join(str(item) for item in gaps) if gaps else "none")
+                    )
+            elif cached is None:
+                raise InvalidInputError(
+                    f"No cached discovery for {args.language_id}; run "
+                    f"`apprentice language discover {args.language_id}` first."
+                )
+            elif args.language_command == "evidence":
+                evidence = cached.get("evidence", [])
+                if not evidence:
+                    print("No evidence has been recorded.")
+                for item in evidence:
+                    print(
+                        f"{item['evidence_id']}: {item['evidence_type']} — "
+                        f"{item['description']}"
+                    )
+                    if item.get("source_url"):
+                        print(f"  Source: {item['source_url']}")
+            else:
+                _print_language_discovery(cached)
         else:
             if not any(
                 item["id"] == args.language_id
@@ -758,6 +876,43 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         parser.print_help()
         return 2
     return 0
+
+
+def _print_language_discovery(result: dict[str, Any]) -> None:
+    language = result["language"]
+    print(f"Language: {language['display_name']} ({language['language_id']})")
+    print(f"Discovery: {result['status']}")
+    print(f"Detection method: {language['detection_method']}")
+    print(
+        f"Installed toolchain version: {result['toolchain_version'] or 'not detected'}"
+    )
+    print(
+        "Project-declared version: "
+        f"{result['project_declared_version'] or 'not declared'}"
+    )
+    for tool in result["toolchains"]:
+        print(
+            f"Tool: {tool['name']} — {tool['status']}"
+            + (f" version {tool['version']}" if tool.get("version") else "")
+        )
+    print(f"Documentation sources registered: {len(result['documentation_sources'])}")
+    retrieved = result["retrieved_sources"]
+    print(
+        "Documentation retrieval: "
+        + (
+            ", ".join(
+                f"{item['source_id']}={item['retrieval_status']}" for item in retrieved
+            )
+            if retrieved
+            else "none"
+        )
+    )
+    print(f"Behavioral checks: {len(result['behavioral_verifications'])}")
+    gaps = result["unresolved_questions"]
+    print(
+        "Unresolved questions: "
+        + ("; ".join(str(item) for item in gaps) if gaps else "none")
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:

@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/language-discovery.schema.json",
+  "title": "OpenApprentice language discovery result",
+  "type": "object",
+  "required": [
+    "schema_version", "discovery_id", "language", "status",
+    "installed_versions", "project_declared_version", "toolchain_version",
+    "toolchains", "environment", "project", "documentation_sources",
+    "retrieved_sources", "introspection", "behavioral_verifications",
+    "evidence", "findings", "conflict_details", "ai_analysis_references", "stages",
+    "unresolved_questions", "conflicts", "started_at", "completed_at",
+    "engine_version"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "discovery_id": {"type": "string", "format": "uuid"},
+    "language": {"$ref": "#/$defs/language"},
+    "status": {"enum": ["complete", "partial", "failed"]},
+    "installed_versions": {"type": "array", "items": {"type": "string"}},
+    "project_declared_version": {"type": ["string", "null"]},
+    "toolchain_version": {"type": ["string", "null"]},
+    "toolchains": {"type": "array", "items": {"$ref": "#/$defs/toolchain"}},
+    "environment": {
+      "type": "object",
+      "additionalProperties": {"type": ["string", "null"]}
+    },
+    "project": {"type": "object"},
+    "documentation_sources": {
+      "type": "array", "items": {"$ref": "#/$defs/documentation_source"}
+    },
+    "retrieved_sources": {
+      "type": "array", "items": {"$ref": "#/$defs/retrieved_source"}
+    },
+    "introspection": {"type": "array", "items": {"$ref": "#/$defs/introspection"}},
+    "behavioral_verifications": {
+      "type": "array", "items": {"$ref": "#/$defs/verification"}
+    },
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "conflict_details": {"type": "array", "items": {"$ref": "#/$defs/conflict"}},
+    "ai_analysis_references": {"type": "array", "items": {"type": "object"}},
+    "stages": {"type": "array", "items": {"$ref": "#/$defs/stage"}},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "engine_version": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "language": {
+      "type": "object",
+      "required": ["language_id", "display_name", "detection_method", "evidence", "confidence", "detected_at"],
+      "properties": {
+        "language_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "display_name": {"type": "string", "minLength": 1},
+        "detection_method": {
+          "enum": ["explicit", "registration", "project_manifest", "file_extension", "toolchain"]
+        },
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "detected_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "toolchain": {
+      "type": "object",
+      "required": ["tool_id", "name", "category", "executable", "executable_path", "status", "version", "version_method", "detected_at", "diagnostic"],
+      "properties": {
+        "tool_id": {"type": "string"},
+        "name": {"type": "string"},
+        "category": {"enum": ["compiler", "interpreter", "runtime", "package_manager", "build_system", "formatter", "linter", "static_analyzer", "debugger", "test_runner"]},
+        "executable": {"type": "string"},
+        "executable_path": {"type": ["string", "null"]},
+        "status": {"enum": ["not_installed", "not_executable", "version_unknown", "available", "incompatible", "failed"]},
+        "version": {"type": ["string", "null"]},
+        "version_method": {"type": "string"},
+        "detected_at": {"type": "string", "format": "date-time"},
+        "diagnostic": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "documentation_source": {
+      "type": "object",
+      "required": ["source_id", "language_id", "category", "publisher", "title", "canonical_url", "applicable_versions", "publication_revision", "retrieval_method", "license", "attribution", "usage_restrictions", "authority", "last_verified_at"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "language_id": {"type": "string"},
+        "category": {"enum": ["formal_specification", "official_reference", "official_documentation", "standard_library", "compiler_documentation", "runtime_documentation", "release_notes", "migration_guide", "official_api_documentation", "official_tutorial", "supplementary"]},
+        "publisher": {"type": "string"},
+        "title": {"type": "string"},
+        "canonical_url": {"type": "string", "format": "uri"},
+        "applicable_versions": {"type": "array", "items": {"type": "string"}},
+        "publication_revision": {"type": ["string", "null"]},
+        "retrieval_method": {"type": "string"},
+        "license": {"type": ["string", "null"]},
+        "attribution": {"type": ["string", "null"]},
+        "usage_restrictions": {"type": ["string", "null"]},
+        "authority": {"enum": ["official", "secondary", "unknown"]},
+        "last_verified_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "retrieved_source": {
+      "type": "object",
+      "required": ["source_id", "requested_url", "canonical_url", "title", "publisher", "retrieved_at", "applicable_version", "publication_revision", "content_hash", "retrieval_status", "license", "attribution", "usage_restrictions", "content_type", "excerpt", "diagnostic"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "requested_url": {"type": "string", "format": "uri"},
+        "canonical_url": {"type": "string", "format": "uri"},
+        "title": {"type": "string"},
+        "publisher": {"type": "string"},
+        "retrieved_at": {"type": "string", "format": "date-time"},
+        "applicable_version": {"type": ["string", "null"]},
+        "publication_revision": {"type": ["string", "null"]},
+        "content_hash": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "retrieval_status": {"enum": ["retrieved", "not_modified", "cached", "unavailable", "failed"]},
+        "license": {"type": ["string", "null"]},
+        "attribution": {"type": ["string", "null"]},
+        "usage_restrictions": {"type": ["string", "null"]},
+        "content_type": {"type": ["string", "null"]},
+        "excerpt": {"type": ["string", "null"], "maxLength": 4000},
+        "diagnostic": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "introspection": {
+      "type": "object",
+      "required": ["name", "value", "supported", "method", "applicable_version", "evidence_id", "diagnostic"],
+      "properties": {
+        "name": {"type": "string"},
+        "value": {"type": ["string", "null"]},
+        "supported": {"type": "boolean"},
+        "method": {"type": "string"},
+        "applicable_version": {"type": ["string", "null"]},
+        "evidence_id": {"type": ["string", "null"]},
+        "diagnostic": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": ["verification_id", "claim", "language_id", "language_version", "toolchain_id", "fixture_id", "execution_method", "expected_result", "actual_result", "status", "output", "observed_at"],
+      "properties": {
+        "verification_id": {"type": "string"},
+        "claim": {"type": "string"},
+        "language_id": {"type": "string"},
+        "language_version": {"type": ["string", "null"]},
+        "toolchain_id": {"type": ["string", "null"]},
+        "fixture_id": {"type": "string"},
+        "execution_method": {"type": "string"},
+        "expected_result": {"type": "string"},
+        "actual_result": {"type": ["string", "null"]},
+        "status": {"enum": ["passed", "failed", "indeterminate"]},
+        "output": {"type": "string", "maxLength": 16384},
+        "observed_at": {"type": "string", "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "evidence_type", "description", "source_id", "source_url", "applicable_version", "observed_at", "confidence"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "evidence_type": {"enum": ["official_specification", "official_documentation", "toolchain_observation", "behavioral_verification", "secondary_source", "ai_inference", "unknown"]},
+        "description": {"type": "string"},
+        "source_id": {"type": ["string", "null"]},
+        "source_url": {"type": ["string", "null"], "format": "uri"},
+        "applicable_version": {"type": ["string", "null"]},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "required": ["claim", "evidence_type", "evidence_ids", "applicable_version", "confidence", "detail"],
+      "properties": {
+        "claim": {"type": "string"},
+        "evidence_type": {"enum": ["official_specification", "official_documentation", "toolchain_observation", "behavioral_verification", "secondary_source", "ai_inference", "unknown"]},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "applicable_version": {"type": ["string", "null"]},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "detail": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "conflict": {
+      "type": "object",
+      "required": ["description", "claims", "evidence_ids", "applicable_versions"],
+      "properties": {
+        "description": {"type": "string"},
+        "claims": {"type": "array", "items": {"type": "string"}},
+        "evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "applicable_versions": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "stage": {
+      "type": "object",
+      "required": ["stage_id", "status", "started_at", "completed_at", "detail"],
+      "properties": {
+        "stage_id": {"type": "string"},
+        "status": {"enum": ["complete", "partial", "unavailable", "failed", "skipped"]},
+        "started_at": {"type": "string", "format": "date-time"},
+        "completed_at": {"type": "string", "format": "date-time"},
+        "detail": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

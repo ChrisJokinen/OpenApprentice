@@ -39,6 +39,7 @@ They do not resolve unrelated charter questions.
 | 0010 | Define public educational material licensing and attribution | Proposed | Required charter and governance approval |
 | 0011 | Initial CLI and local environment | Accepted | Requester approval for initial CLI scope |
 | 0012 | Implement provider adapters without tool execution | Accepted | Explicit Section 5 implementation request |
+| 0013 | Evidence-based language discovery pipeline | Proposed | Architecture, security, and maintainer review |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

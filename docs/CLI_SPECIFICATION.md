@@ -49,6 +49,9 @@ apprentice [--path ENVIRONMENT] language add go [--version VERSION]
 apprentice [--path ENVIRONMENT] language show LANGUAGE
 apprentice [--path ENVIRONMENT] language select LANGUAGE
 apprentice [--path ENVIRONMENT] language remove LANGUAGE [--yes]
+apprentice [--path ENVIRONMENT] language discover [go] [--project PATH] [--network]
+apprentice [--path ENVIRONMENT] language inspect|sources|evidence|status go
+apprentice [--path ENVIRONMENT] language refresh go [--project PATH]
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -132,8 +135,25 @@ Language IDs come from an in-tree metadata registry (initially Go). Adding a
 language records an optional user-supplied version and selects it only when no
 language is currently selected. `language select` explicitly changes selection.
 Removing a language removes its registration but preserves session history and
-workspace files. Executable availability is detected at command time; compiler
-introspection and automatic language discovery are not implemented.
+workspace files. Registration, project detection, installed toolchain
+availability, and completed discovery are distinct states.
+
+The Go-only Language Intelligence Engine supports `language discover`,
+`inspect`, `sources`, `evidence`, `status`, and `refresh`. Discovery uses local
+tools and cache by default; `discover --network` explicitly enables public
+documentation retrieval, and `refresh` always reports that it is retrieving
+official documentation over the network. The engine records partial results,
+version differences, provenance, and missing evidence instead of treating
+registration or executable detection as complete intelligence. It inspects
+projects declaratively and does not execute project scripts. Its behavioral
+check uses only a generated fixture. See the [Language Intelligence Engine
+guide](LANGUAGE_INTELLIGENCE.md) for retrieval limits, evidence classes,
+caching, and current limitations.
+
+Language discovery does not invoke AI from the CLI. Optional AI analysis is
+available through the typed AgentRuntime-backed Python integration and keeps
+model output classified as inference. Neither CLI command performs a live
+provider request.
 
 ### Courses
 
@@ -313,7 +333,9 @@ supported authentication mechanism and may consume subscription resources.
 ## Deliberate limitations
 
 This release does not provide curriculum downloads or execution, lessons,
-assignments, assessments, competency scores, provider authentication or
-invocation, language introspection, student-code execution, telemetry,
-accounts, hosted services, IDE integrations, or automatic schema migration.
-These are not placeholders presented as operational features.
+assignments, assessments, competency scores, provider authentication or CLI
+invocation, student-code execution, telemetry, accounts, hosted services, IDE
+integrations, or automatic schema migration. Language introspection and
+discovery are limited to the Go adapter documented in the
+[Language Intelligence Engine guide](LANGUAGE_INTELLIGENCE.md); other
+languages are not presented as supported.
