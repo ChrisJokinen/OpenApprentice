@@ -327,6 +327,9 @@ def default_documents(workspace: Path) -> dict[str, dict[str, object]]:
         "providers/providers.yaml": {
             "schema_version": SCHEMA_VERSION,
             "selected_provider": None,
+            "default_timeout_seconds": 120,
+            "output_limit_bytes": 1_048_576,
+            "default_permission_profile": "prompt_only",
             "providers": [dict(provider) for provider in PROVIDER_METADATA],
         },
         "languages/registry.yaml": {"schema_version": SCHEMA_VERSION, "languages": []},

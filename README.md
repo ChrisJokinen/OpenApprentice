@@ -27,3 +27,10 @@ apprentice init --path ./my-learning
 `open-apprentice` is also available as an executable alias. See the
 [CLI specification](docs/CLI_SPECIFICATION.md) for setup, commands, local
 storage, and current scope.
+
+## AI provider adapters
+
+Provider discovery, capabilities, configuration, and the typed invocation
+contract are documented in
+[Provider Adapters](docs/PROVIDER_ADAPTERS.md). The CLI currently discovers
+providers and manages selection; it does not invoke them.

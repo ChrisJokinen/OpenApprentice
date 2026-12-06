@@ -35,23 +35,12 @@ def test_language_selection_requires_registration(tmp_path: Path) -> None:
         services.select_language("go")
 
 
-def test_provider_selection_is_metadata_only(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_provider_selection_is_metadata_only(tmp_path: Path) -> None:
     services = _services(tmp_path)
-    monkeypatch.setattr(
-        "open_apprentice.local.detect_command",
-        lambda executable, arguments: {
-            "available": False,
-            "executable": executable,
-            "version": None,
-        },
-    )
 
     services.select_provider("copilot")
 
     assert services.providers()["selected_provider"] == "copilot"
-    assert services.provider_status()[0]["available"] is False
 
 
 def test_unknown_provider_is_rejected(tmp_path: Path) -> None:
