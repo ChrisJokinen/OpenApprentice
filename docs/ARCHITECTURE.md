@@ -280,10 +280,13 @@ schema, update boundary, Go coverage, and limitations.
 
 ### 4.7 Curriculum Engine
 
-The curriculum engine generates proposed curricula, validates course
-structure, maps competencies and prerequisites, tracks package versions,
-and validates examples and assignments. It supports human-authored,
-AI-generated, verified, and unverified material.
+The implemented local curriculum engine creates deterministic, LKM-backed
+proposals, checks structure and knowledge references, stores revision
+snapshots, and records local review decisions. It does not yet generate
+assignments or perform competency mapping, AI-assisted curriculum generation,
+or pedagogical verification. See the
+[Curriculum specification](CURRICULUM_SPECIFICATION.md) for the actual
+interface and limitations.
 
 Course packages are content artifacts and can be distributed independently
 of core releases. The initial package mechanism should remain simple:

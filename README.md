@@ -34,6 +34,8 @@ known limitations are described in the
 The canonical, version-aware knowledge model and its deliberately limited Go
 coverage are documented in the
 [Language Knowledge Model guide](docs/LANGUAGE_KNOWLEDGE.md).
+The local, reviewable curriculum proposal format and its Go limitations are
+described in the [Curriculum specification](docs/CURRICULUM_SPECIFICATION.md).
 
 ## AI provider adapters
 
