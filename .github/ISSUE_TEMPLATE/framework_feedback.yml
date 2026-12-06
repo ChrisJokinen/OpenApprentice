@@ -1,0 +1,41 @@
+name: Framework feedback
+description: Share a framework usability problem or feedback.
+title: "[Feedback]: "
+labels:
+  - feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal information, API credentials, private source code, student records, submissions, conversations, or private lesson histories. Diagnostic information is optional and must be sanitized.
+  - type: input
+    id: component
+    attributes:
+      label: Affected framework component
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User experience problem
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Optional sanitized diagnostics
+      description: Remove secrets, identifying data, and all student/private learning data.
+    validations:
+      required: false

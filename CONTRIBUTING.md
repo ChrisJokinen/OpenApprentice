@@ -1,0 +1,82 @@
+# Contributing to OpenApprentice
+
+Thank you for helping improve OpenApprentice. Contributions to the framework,
+agent definitions, language integrations, curriculum, documentation, and
+security controls all follow the same review and privacy expectations.
+
+## Before you start
+
+1. Read `README.md`, `docs/PROJECT_CHARTER.md`, and the applicable sections of
+   [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
+2. Check for an existing issue or specification and inspect the affected code,
+   tests, and configuration. The architecture document and ADRs referenced by
+   the charter are not yet present; do not treat an unapproved design choice as
+   settled.
+3. For substantial work, propose a feature specification and implementation
+   plan before coding. Ask maintainers to resolve architectural or policy
+   questions rather than making unapproved changes.
+
+## Make a change
+
+- Keep changes focused and avoid unrelated reformatting or modules.
+- Add or update tests for behavior changed, and documentation for changed
+  interfaces, workflows, configuration, or limitations.
+- Do not commit credentials, personal information, student records, private
+  learning histories, student submissions, or real user conversations.
+  Examples and fixtures must use synthetic data.
+- Do not introduce dependencies without explaining the need, licensing, and
+  runtime impact. Provider-specific dependencies must remain optional.
+- Do not weaken security or privacy controls to simplify implementation.
+- Do not create branches or commits automatically in an AI-assisted session
+  unless the contributor explicitly authorizes it.
+
+## Run checks
+
+Use Python 3.11 or newer. From the repository root, install the development
+extras and run:
+
+```sh
+python -m pip install -e ".[dev]"
+ruff check .
+ruff format --check .
+mypy src/open_apprentice
+pytest
+python scripts/validate_repository.py
+```
+
+Run the documentation workflow's Markdown and local-link checks when editing
+documentation. Record only checks that were actually executed and report
+failures and skipped checks honestly.
+
+## Pull requests
+
+Open a pull request using the repository template. Include a concise summary,
+related issue/specification, affected components, executed tests, documentation
+updates, security/privacy impact, breaking changes, and known limitations.
+Keep reviewable changes small. Respond to feedback and update the change
+without obscuring the original scope.
+
+Reviewers should verify behavior and tests, compatibility, architectural
+boundaries, attribution, and privacy. A green check does not replace review.
+Maintainers control merges, release tags, and publication; contributors should
+not assume their branch will be merged automatically.
+
+## Issues and feedback
+
+Use the closest issue form for bug reports, feature requests, curriculum
+feedback, or framework feedback. Share sanitized diagnostics only. Never
+include API credentials, private source code, student work, student records,
+personal information, conversations, or private lesson histories.
+
+## License and attribution
+
+Software is provided under the repository's MIT License. Curriculum and other
+educational material may have separate terms; CC BY 4.0 is only a proposed
+default pending approval. Contributors must have the right to submit their
+work, identify its license when requested, and provide attribution and source
+licensing information for third-party material. Do not copy public web content
+without confirming its redistribution terms.
+
+By submitting a contribution, you agree that it may be distributed under the
+license applicable to the contributed material. Ask maintainers before
+submitting material whose licensing is unclear.
