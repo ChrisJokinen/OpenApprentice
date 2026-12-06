@@ -239,24 +239,28 @@ incompatibility.
 
 ### 4.5 Language Intelligence Engine
 
-The engine coordinates four independent operations:
+The engine produces versioned discovery evidence for the Language Knowledge
+Model; it is not itself that model. Its stages cover conservative language
+identification, toolchain and environment inspection, official source
+registration and optional retrieval, compiler/runtime introspection,
+generated-fixture behavioral verification, optional AgentRuntime-backed
+analysis, evidence validation, and local caching. Each stage reports
+completion, partial availability, failure, or skip so one unavailable source
+does not invalidate independent evidence.
 
-- **source retrieval:** retrieve official specifications, documentation,
-  release notes, migration guides, and their provenance;
-- **language inspection:** detect executables, versions, toolchains,
-  standard libraries, packages, and capabilities;
-- **AI analysis:** explain and relate discovered facts while preserving
-  source and uncertainty metadata;
-- **validation:** execute examples and tests and compare observed behavior
-  to claims.
+Language adapters expose typed, version-aware results and explicit
+unsupported or unavailable states. Evidence provenance and classification
+remain separate from confidence and AI interpretation. Conflicting claims
+are retained with source/version references, and a partial result is not
+reported as complete intelligence.
 
-Language discovery is exposed through a versioned adapter interface.
-Capabilities are returned explicitly rather than inferred from absent
-data. A discovery adapter may report partial results and must identify
-unsupported operations.
-
-The Go proof-of-concept adapter is the first implementation but is not
-imported by core learning logic.
+The initial implementation supports Go only. Its adapter uses bounded,
+shell-free Go commands and declaratively reads project metadata; it does not
+execute project scripts. Documentation retrieval is opt-in, bounded, and
+provenance-preserving. Behavioral verification uses generated fixtures only.
+AI analysis uses the existing AgentRuntime/provider framework and cannot
+promote its interpretations to verified facts. Implementation boundaries and
+limitations are documented in the [Language Intelligence Engine guide](LANGUAGE_INTELLIGENCE.md).
 
 ### 4.6 Language Knowledge Model
 
@@ -473,22 +477,22 @@ assignment may continue with deterministic tools or cached explanations.
 
 ```mermaid
 flowchart TD
-    A[Start discovery] --> B[Enumerate supported language adapters]
-    B --> C[Run source retrieval]
-    C --> D[Run local toolchain inspection]
-    D --> E[Classify capabilities and versions]
-    E --> F[Build version-scoped facts]
-    F --> G[Provider-independent AI interpretation]
-    G --> H[Execute validation examples]
-    H --> I{Validation result}
-    I -->|Verified| J[Store verified knowledge]
-    I -->|Mismatch or uncertainty| K[Store uncertain or implementation-specific result]
-    I -->|Failure| L[Typed unsupported or source unavailable result]
+    A[Identify language and project evidence] --> B[Inspect tools and versions]
+    B --> C[Inspect environment and project metadata]
+    C --> D[Register sources and optionally retrieve]
+    D --> E[Run safe generated-fixture checks]
+    E --> F[Optional AI interpretation]
+    F --> G[Validate evidence links and conflicts]
+    G --> H[Persist structured discovery result]
+    H --> I[Section 8 Language Knowledge Model]
 ```
 
 Discovery source retrieval and local inspection happen before AI
 interpretation. Retrieval failure is recorded as unavailable; it must not
-be replaced with an assumed fact.
+be replaced with an assumed fact. The discovery result is evidence input to
+Section 8, not a complete knowledge graph. See the
+[Language Intelligence Engine guide](LANGUAGE_INTELLIGENCE.md) for contracts
+and the Go implementation's current limits.
 
 ### 7.3 Curriculum generation workflow
 

@@ -28,6 +28,10 @@ apprentice init --path ./my-learning
 [CLI specification](docs/CLI_SPECIFICATION.md) for setup, commands, local
 storage, and current scope.
 
+The initial Go-only language discovery pipeline, its evidence contract, and
+known limitations are described in the
+[Language Intelligence Engine guide](docs/LANGUAGE_INTELLIGENCE.md).
+
 ## AI provider adapters
 
 Provider discovery, capabilities, configuration, and the typed invocation
