@@ -52,6 +52,16 @@ apprentice [--path ENVIRONMENT] language remove LANGUAGE [--yes]
 apprentice [--path ENVIRONMENT] language discover [go] [--project PATH] [--network]
 apprentice [--path ENVIRONMENT] language inspect|sources|evidence|status go
 apprentice [--path ENVIRONMENT] language refresh go [--project PATH]
+apprentice knowledge list
+apprentice knowledge show LANGUAGE
+apprentice knowledge validate LANGUAGE
+apprentice knowledge completeness LANGUAGE
+apprentice knowledge versions LANGUAGE
+apprentice knowledge features LANGUAGE [--version VERSION]
+apprentice knowledge feature LANGUAGE FEATURE_ID [--version VERSION]
+apprentice knowledge changes LANGUAGE
+apprentice knowledge diff LANGUAGE FROM_VERSION TO_VERSION
+apprentice knowledge refresh LANGUAGE
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -154,6 +164,22 @@ Language discovery does not invoke AI from the CLI. Optional AI analysis is
 available through the typed AgentRuntime-backed Python integration and keeps
 model output classified as inference. Neither CLI command performs a live
 provider request.
+
+### Language knowledge
+
+`knowledge list`, `show`, `validate`, `completeness`, `versions`, `features`,
+`feature`, `changes`, and `diff` read the bundled canonical Language
+Knowledge Model. These commands do not require a registered language, student
+profile, or live provider. Queries use exact language-version identifiers:
+unknown versions fail explicitly, and entities with unknown availability are
+not reported as available for that version.
+
+`knowledge refresh LANGUAGE` requires an initialized environment and a cached
+Section 7 discovery result. It writes a local reconciliation proposal under
+`.apprentice/cache/language-knowledge/`. The command does not retrieve sources,
+invoke AI, or update the bundled model; candidate claims and conflicts require
+human review. See the [Language Knowledge Model guide](LANGUAGE_KNOWLEDGE.md)
+for the model schema, validation, provenance, scope, and limitations.
 
 ### Courses
 

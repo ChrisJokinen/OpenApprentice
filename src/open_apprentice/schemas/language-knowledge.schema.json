@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/language-knowledge.schema.json",
+  "title": "OpenApprentice Language Knowledge Model",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "language",
+    "versions",
+    "entities",
+    "relationships",
+    "evidence",
+    "changes",
+    "examples",
+    "conflicts",
+    "scope"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "language": {"$ref": "#/$defs/language"},
+    "versions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/version"}
+    },
+    "entities": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/entity"}
+    },
+    "relationships": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/relationship"}
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "changes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/change"}
+    },
+    "examples": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/example"}
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/conflict"}
+    },
+    "scope": {"$ref": "#/$defs/scope"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "language": {
+      "type": "object",
+      "required": [
+        "language_id",
+        "name",
+        "description",
+        "language_family",
+        "paradigms",
+        "typing_classification",
+        "execution_model",
+        "specification_status",
+        "official_website",
+        "primary_documentation",
+        "known_implementations",
+        "current_versions",
+        "metadata_version",
+        "version_scheme"
+      ],
+      "properties": {
+        "language_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "language_family": {"type": ["string", "null"]},
+        "paradigms": {"type": "array", "items": {"type": "string"}},
+        "typing_classification": {"type": "string", "minLength": 1},
+        "execution_model": {"type": "string", "minLength": 1},
+        "specification_status": {"type": "string", "minLength": 1},
+        "official_website": {"type": "string", "format": "uri"},
+        "primary_documentation": {
+          "type": "array",
+          "items": {"type": "string", "format": "uri"}
+        },
+        "known_implementations": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "current_versions": {"type": "array", "items": {"type": "string"}},
+        "metadata_version": {"type": "string", "minLength": 1},
+        "version_scheme": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "version": {
+      "type": "object",
+      "required": [
+        "version_id",
+        "release_date",
+        "support_status",
+        "specification_revision",
+        "applicable_implementations",
+        "documentation_refs",
+        "compatibility_notes"
+      ],
+      "properties": {
+        "version_id": {"type": "string", "minLength": 1},
+        "release_date": {"type": ["string", "null"], "format": "date"},
+        "support_status": {
+          "enum": ["current", "maintenance", "end_of_life", "experimental", "unknown"]
+        },
+        "specification_revision": {"type": ["string", "null"]},
+        "applicable_implementations": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "documentation_refs": {"type": "array", "items": {"type": "string"}},
+        "compatibility_notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "version_state": {
+      "type": "object",
+      "required": ["version_id", "state", "evidence_refs", "notes"],
+      "properties": {
+        "version_id": {"type": "string"},
+        "state": {
+          "enum": [
+            "introduced",
+            "available",
+            "changed",
+            "deprecated",
+            "removed",
+            "experimental",
+            "implementation_specific",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "notes": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "entity_id",
+        "name",
+        "kind",
+        "description",
+        "assertion_status",
+        "versions",
+        "evidence_refs",
+        "category",
+        "syntax",
+        "grammar_reference",
+        "semantics",
+        "signature",
+        "package_id",
+        "standard_library",
+        "type_refs",
+        "replacement_ids",
+        "tool_role"
+      ],
+      "properties": {
+        "entity_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {
+          "enum": [
+            "feature",
+            "syntax",
+            "semantic",
+            "type",
+            "library_package",
+            "api",
+            "toolchain",
+            "concept"
+          ]
+        },
+        "description": {"type": "string", "minLength": 1},
+        "assertion_status": {
+          "enum": [
+            "documented",
+            "observed",
+            "behaviorally_verified",
+            "inferred",
+            "ai_interpretation",
+            "unverified",
+            "conflicting"
+          ]
+        },
+        "versions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/version_state"}
+        },
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "category": {"type": ["string", "null"]},
+        "syntax": {"type": ["string", "null"]},
+        "grammar_reference": {"type": ["string", "null"]},
+        "semantics": {"type": ["string", "null"]},
+        "signature": {"type": ["string", "null"]},
+        "package_id": {"type": ["string", "null"]},
+        "standard_library": {"type": ["boolean", "null"]},
+        "type_refs": {"type": "array", "items": {"type": "string"}},
+        "replacement_ids": {"type": "array", "items": {"type": "string"}},
+        "tool_role": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "source_type",
+        "source_identifier",
+        "source_url",
+        "publisher",
+        "applicable_version",
+        "toolchain_version",
+        "retrieved_at",
+        "publication_date",
+        "content_hash",
+        "excerpt_reference",
+        "verification_method",
+        "verification_result",
+        "license"
+      ],
+      "properties": {
+        "evidence_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "source_type": {
+          "enum": [
+            "official_specification",
+            "official_documentation",
+            "toolchain_observation",
+            "behavioral_verification",
+            "secondary_source",
+            "ai_inference",
+            "unknown"
+          ]
+        },
+        "source_identifier": {"type": "string", "minLength": 1},
+        "source_url": {"type": ["string", "null"], "format": "uri"},
+        "publisher": {"type": ["string", "null"]},
+        "applicable_version": {"type": ["string", "null"]},
+        "toolchain_version": {"type": ["string", "null"]},
+        "retrieved_at": {"type": ["string", "null"], "format": "date-time"},
+        "publication_date": {"type": ["string", "null"], "format": "date"},
+        "content_hash": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "excerpt_reference": {"type": ["string", "null"]},
+        "verification_method": {"type": "string", "minLength": 1},
+        "verification_result": {
+          "enum": ["passed", "failed", "indeterminate", "not_run"]
+        },
+        "license": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "target_id",
+        "relationship_type",
+        "basis",
+        "versions",
+        "evidence_refs",
+        "verification_status",
+        "confidence",
+        "explanation"
+      ],
+      "properties": {
+        "source_id": {"type": "string"},
+        "target_id": {"type": "string"},
+        "relationship_type": {
+          "enum": [
+            "requires",
+            "depends_on",
+            "extends",
+            "implements",
+            "uses",
+            "related_to",
+            "alternative_to",
+            "introduced_by",
+            "replaced_by",
+            "deprecated_by",
+            "removed_by",
+            "compatible_with",
+            "incompatible_with",
+            "supersedes",
+            "commonly_confused_with"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "technical_dependency",
+            "conceptual_prerequisite",
+            "learning_sequence",
+            "historical"
+          ]
+        },
+        "versions": {"type": "array", "items": {"type": "string"}},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "verification_status": {
+          "enum": [
+            "documented",
+            "observed",
+            "behaviorally_verified",
+            "inferred",
+            "ai_interpretation",
+            "unverified",
+            "conflicting"
+          ]
+        },
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "explanation": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "change": {
+      "type": "object",
+      "required": [
+        "change_id",
+        "language_id",
+        "previous_version",
+        "target_version",
+        "affected_entity",
+        "change_type",
+        "description",
+        "technical_impact",
+        "compatibility_impact",
+        "migration_relevance",
+        "evidence_refs",
+        "verification_status"
+      ],
+      "properties": {
+        "change_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "language_id": {"type": "string"},
+        "previous_version": {"type": ["string", "null"]},
+        "target_version": {"type": "string"},
+        "affected_entity": {"type": "string"},
+        "change_type": {
+          "enum": [
+            "added",
+            "modified",
+            "deprecated",
+            "removed",
+            "replaced",
+            "behavior_changed",
+            "api_changed",
+            "implementation_changed",
+            "documentation_clarified"
+          ]
+        },
+        "description": {"type": "string", "minLength": 1},
+        "technical_impact": {"type": ["string", "null"]},
+        "compatibility_impact": {"type": ["string", "null"]},
+        "migration_relevance": {"type": "string", "minLength": 1},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "verification_status": {
+          "enum": [
+            "documented",
+            "observed",
+            "behaviorally_verified",
+            "inferred",
+            "ai_interpretation",
+            "unverified",
+            "conflicting"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "example": {
+      "type": "object",
+      "required": [
+        "example_id",
+        "version_id",
+        "related_entity",
+        "purpose",
+        "code",
+        "expected_behavior",
+        "source_attribution",
+        "ownership",
+        "verification_status",
+        "test_reference",
+        "license",
+        "evidence_refs"
+      ],
+      "properties": {
+        "example_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "version_id": {"type": "string"},
+        "related_entity": {"type": "string"},
+        "purpose": {"type": "string", "minLength": 1},
+        "code": {"type": "string"},
+        "expected_behavior": {"type": "string"},
+        "source_attribution": {"type": "string"},
+        "ownership": {"type": "string"},
+        "verification_status": {
+          "enum": ["passed", "failed", "indeterminate", "not_run"]
+        },
+        "test_reference": {"type": ["string", "null"]},
+        "license": {"type": ["string", "null"]},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "conflict": {
+      "type": "object",
+      "required": [
+        "conflict_id",
+        "entity_id",
+        "evidence_refs",
+        "claims",
+        "applicable_versions",
+        "resolved",
+        "resolution"
+      ],
+      "properties": {
+        "conflict_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+        "entity_id": {"type": "string"},
+        "evidence_refs": {"type": "array", "items": {"type": "string"}},
+        "claims": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+        "applicable_versions": {"type": "array", "items": {"type": "string"}},
+        "resolved": {"type": "boolean"},
+        "resolution": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "scope_area": {
+      "type": "object",
+      "required": ["area_id", "status", "notes"],
+      "properties": {
+        "area_id": {"type": "string"},
+        "status": {
+          "enum": [
+            "not_started",
+            "discovered",
+            "partially_represented",
+            "evidence_incomplete",
+            "verified_for_selected_scope",
+            "complete_for_declared_scope",
+            "not_applicable"
+          ]
+        },
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "scope": {
+      "type": "object",
+      "required": ["declared_scope", "areas", "limitations"],
+      "properties": {
+        "declared_scope": {"type": "array", "items": {"type": "string"}},
+        "areas": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/scope_area"}
+        },
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,286 @@
+# Language Knowledge Model
+
+## Status and boundary
+
+The Language Knowledge Model (LKM) is the canonical, provider-independent
+representation of reusable language facts. It consumes evidence from the
+[Language Intelligence Engine](LANGUAGE_INTELLIGENCE.md); it does not replace
+discovery and does not implement curriculum, lessons, assignments, assessment,
+student profiles, or learning analytics.
+
+The implementation provides typed Python contracts, a JSON Schema 2020-12
+interchange document, a file-backed store interface, validation, version-aware
+queries, completeness reporting, and proposal-only reconciliation. Schema
+version is `1`. Unsupported schema versions are rejected; there is no automatic
+migration.
+
+```mermaid
+flowchart LR
+    D[Section 7 DiscoveryResult] --> R[Reconciliation proposal]
+    O[Official documentation] --> E[Evidence records]
+    E --> K[Canonical versioned knowledge model]
+    R --> H[Human review]
+    H -->|explicitly accepted evidence| K
+    K --> Q[Typed KnowledgeStore API]
+    Q --> C[Future consumers]
+```
+
+Discovery cache documents remain separate and unchanged. Reconciliation
+retains discovery provenance and candidate claims in a local proposal; it does
+not silently promote findings, overwrite verified assertions, or mutate the
+packaged Go model. `append_approved_evidence` is an explicit typed API for
+adding reviewed provenance to an in-memory model. The current CLI does not
+provide an approval or publication workflow.
+
+## Architecture and serialization
+
+The model is stored as JSON under `src/open_apprentice/knowledge/`; the
+packaged Go model is `go.json`. Its contract is
+`schemas/language-knowledge.schema.json`. Python data classes and string
+enums in `open_apprentice.knowledge.models` are the typed application
+representation. `KnowledgeStore` is the consumer boundary;
+`JsonKnowledgeStore` loads packaged models, validates imports, and exports
+validated JSON.
+
+Each model contains:
+
+| Model section | Meaning |
+| --- | --- |
+| `language` | Stable ID, identity, paradigms, typing/execution model, specification status, sources, implementations, metadata version, and version scheme |
+| `versions` | Language release identifiers and support metadata, independent of compiler/runtime patch versions |
+| `entities` | Features, syntax, semantics, types, library packages/APIs, toolchains, and concepts |
+| `relationships` | Version-scoped graph edges with relationship basis and evidence |
+| `evidence` | Source, observation, verification, retrieval, license, and provenance data |
+| `changes` | Language or API changes between identified language versions |
+| `examples` | Attributed and version-scoped examples with verification status |
+| `conflicts` | Competing claims and whether they have been resolved |
+| `scope` | Declared areas, completeness states, and limitations |
+
+Entity identifiers are stable within a language model. Shared programming
+concepts use reusable concept IDs; language-specific features map to concepts
+through relationships instead of assuming similarly named constructs have
+equivalent semantics.
+
+The JSON Schema permits additive unknown fields. The typed model preserves
+unknown top-level fields in `extensions` during a load/save round trip.
+Consumers should treat schema version as a compatibility boundary and should
+not assume arbitrary future fields have known meaning.
+
+## Entities and version applicability
+
+`KnowledgeEntity.kind` identifies a feature, syntax construct, semantic rule,
+type, standard-library package, API, toolchain, or shared concept. Optional
+typed fields carry syntax, grammar references, semantics, signatures, package
+references, type references, replacement IDs, and tool roles. Standard
+library packages are distinct from language constructs; third-party package
+inventory is not implied.
+
+Each entity has an `assertion_status`: documented, observed, behaviorally
+verified, inferred, AI interpretation, unverified, or conflicting. Each
+version-state entry records an exact known language version and a state:
+introduced, available, changed, deprecated, removed, experimental,
+implementation-specific, or unknown. Unknown boundaries are represented
+explicitly and are never filled by numeric guessing or cross-version
+inheritance.
+
+Go identifiers such as `go1.27` are language versions. A compiler observation
+such as `1.27.3` is retained as `toolchain_version`, not mistaken for a
+language-version ID. The core model does not prescribe semantic-version
+comparison; a model declares its own version scheme and ordered snapshots.
+Queries for a version absent from a model raise an actionable error. For a
+known version, entities with no established state return `unknown`.
+
+## Types, libraries, tools, and concepts
+
+Type entities may describe primitive, composite, user-defined, interface,
+generic, constraint, conversion, or inference concepts. `type_refs` must
+resolve to type entities. API entities may reference a standard-library
+package; package references must resolve to `library_package` entities.
+Signatures are represented as source-level text and references, not parsed
+into a language-specific type checker in this release.
+
+Library entities identify standard-library packages separately from language
+features. The Go seed includes a selected set of package overviews, not every
+package or member signature. Toolchain entities describe the role of tools
+such as the `go` command, `gofmt`, `go test`, and `go vet`; their behavior is
+not asserted to be language semantics.
+
+Relationships use explicit kinds (`requires`, `depends_on`, `extends`,
+`implements`, `uses`, `related_to`, `alternative_to`, `introduced_by`,
+`replaced_by`, `deprecated_by`, `removed_by`, compatibility, supersession,
+and common-confusion links). Their basis distinguishes technical dependency,
+conceptual prerequisite, learning sequence, and historical relationship.
+Only technical `requires`/`depends_on` edges are cycle-checked. A conceptual
+relationship is not automatically a curriculum order.
+
+```mermaid
+flowchart LR
+    F[Go feature: interfaces] -->|uses, technical| S[Method-set semantics]
+    S -->|related_to, conceptual| C[Shared concept: abstraction]
+    G[Go feature: goroutines] -->|implements| CC[Shared concept: concurrency]
+    CH[Go feature: channels] -->|uses| G
+```
+
+These are knowledge relationships, not student prerequisites or a curriculum
+graph.
+
+## Evidence and provenance
+
+Evidence uses the existing Section 7 taxonomy without a competing evidence
+classification: official specification, official documentation, toolchain
+observation, behavioral verification, secondary source, AI inference, and
+unknown. Evidence records identify source, URL, publisher, applicable language
+version or toolchain version, retrieval/publication details, content hash,
+reference location, verification method/result, and license where known.
+
+An official source record is not a license grant. Unknown license terms,
+missing timestamps, and unavailable hashes remain gaps. A behaviorally
+verified entity requires a passing Section 7 behavioral-verification record.
+An AI interpretation may cite only AI-inference evidence; it cannot be
+promoted to documented or verified by schema validation.
+
+```mermaid
+flowchart TD
+    S[Official spec or docs] --> E[Evidence record with source and version]
+    T[Toolchain observation] --> E
+    B[Generated-fixture verification] --> E
+    A[Agent/AI finding] --> AI[AI inference evidence]
+    E --> C[Knowledge claim references]
+    AI --> P[Candidate proposal only]
+    X[Conflicting claims] --> H[Explicit review and resolution]
+```
+
+When sources conflict, both claims and evidence references are retained in a
+conflict record. The current seed has no unresolved source conflicts.
+
+## Version changes and reconciliation
+
+A `VersionChange` records the affected entity, previous/target version,
+change type, technical and compatibility impacts, migration relevance,
+evidence, and verification state. It distinguishes language/API changes from
+toolchain/runtime implementation changes through separate entity and change
+types. Version order is taken from the declared model sequence, not a global
+semantic-version parser.
+
+`reconcile_discovery(model, discovery_result)` maps Section 7 evidence into
+provenance records, separates toolchain versions from language versions,
+deduplicates equivalent evidence, and emits unchanged evidence, candidate
+claims, and conflicts. The proposal keeps AI findings classified as
+`ai_inference`. No candidate assertion is merged into `entities`.
+
+`apprentice knowledge refresh go` requires a cached Section 7 discovery result
+and writes a new proposal under the local `.apprentice/cache/` tree. It does
+not retrieve documents, invoke AI, overwrite canonical facts, or write student
+records. A repeated proposal path is not overwritten.
+
+## Validation and API
+
+Loading/importing validates schema version, required fields and enumerations,
+then verifies:
+
+- unique version, entity, evidence, change, example, and conflict IDs;
+- entity/version/evidence and relationship references;
+- type and library-package references;
+- evidence-type requirements for documented, observed, behaviorally verified,
+  inferred, and AI-interpreted claims;
+- version-state uniqueness, change language/version references, and ordered
+  change boundaries;
+- example language/entity/evidence references and attribution or ownership;
+- technical dependency cycles, while allowing conceptual cycles.
+
+Validation reports a specific location/reference and does not repair input.
+Function and API signatures are stored as descriptions and are not yet
+language-parser validated.
+
+Example consumer queries:
+
+```python
+from open_apprentice.knowledge.models import EntityKind
+from open_apprentice.knowledge.store import JsonKnowledgeStore
+
+knowledge = JsonKnowledgeStore().get("go")
+generics = knowledge.feature("feature-generics")
+go_118_state = next(
+    state for state in generics.versions if state.version_id == "go1.18"
+)
+go_127_features = knowledge.entities_at("go1.27", kind=EntityKind.FEATURE)
+changes = knowledge.changes_between("go1.18", "go1.27")
+```
+
+Other query methods retrieve relationships, evidence, examples, entity kinds,
+and changes between declared versions. `completeness_report` returns
+coverage-area statuses, known counts, unverified claims, conflicts, stale
+sources, sources without retrieval dates, and limitations. It intentionally
+does not collapse coverage into a percentage.
+
+## CLI
+
+The model inspection commands are independent of student registrations and do
+not invoke an AI provider:
+
+```text
+apprentice knowledge list
+apprentice knowledge show go
+apprentice knowledge validate go
+apprentice knowledge completeness go
+apprentice knowledge versions go
+apprentice knowledge features go [--version go1.18]
+apprentice knowledge feature go feature-generics [--version go1.18]
+apprentice knowledge changes go
+apprentice knowledge diff go go1.18 go1.27
+apprentice knowledge refresh go
+```
+
+`refresh` is the exception to read-only behavior: it writes only a local
+reconciliation proposal, and it requires an initialized environment with a
+cached discovery result.
+
+## Go model coverage and limitations
+
+The checked-in Go model is based on retrieved official sources: the Go
+specification, release notes for Go 1.18, 1.23, 1.26, and 1.27, release
+history, the standard-library index, and the `cmd/go` reference. The discovery
+engine was also run offline with the installed Go 1.27.3 toolchain; its
+generated integer-addition test passed. That smoke test verifies only that
+the toolchain compiled and ran that generated test; it does not verify the
+modeled language features and is not embedded as a universal fact.
+
+| Area | State | Notes |
+| --- | --- | --- |
+| Language metadata | Populated, evidence-backed | High-level facts from the Go specification |
+| Selected Go 1.18, 1.23, 1.26, 1.27 history | Populated, evidence-backed | Representative snapshots, not every release |
+| Generics, iterator functions, generic methods, `new` initializer | Populated, evidence-backed | Release boundaries follow official release notes |
+| Fundamentals, syntax, semantics, and types | Partially represented | Current Go 1.27 specification references; earlier boundaries remain unknown unless release notes establish them |
+| Standard library | Partially represented | Selected package overviews only; no complete member API inventory |
+| Tooling | Populated, evidence-backed | Selected official tool roles; no compiler/implementation matrix |
+| Concepts and relationships | Partially represented | Selected mappings; no fixed learning sequence |
+| Behavioral verification | Not represented as feature evidence | Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
+| Examples | Not represented | No canonical code sample is marked verified or redistributed |
+| Deprecations/removals | Supported by schema, not populated in the selected Go scope | Do not infer absence from the empty change list |
+
+The source retrieval interface did not expose exact retrieval timestamps or
+content hashes for the web-retrieved pages, so those fields remain `null` and
+the completeness report calls out the missing freshness data. The Go model
+does not claim full language knowledge. The model contains no student data,
+curriculum, assessment, or AI-authored canonical claim.
+
+## Adding another language
+
+1. Add a JSON document under `src/open_apprentice/knowledge/` using the
+   language's stable ID and this schema; add a focused source-backed scope.
+2. Preserve the language's original release identifiers and define its
+   version-scheme semantics. Do not assume SemVer or compare versions
+   numerically without an explicit language-specific rule.
+3. Add evidence records using Section 7's source taxonomy and leave unknown
+   provenance fields unset instead of fabricating them.
+4. Model features, syntax, semantics, types, libraries, APIs, tools, concepts,
+   and relationships as distinct entity kinds where appropriate.
+5. Add explicit version states and changes only where sources support them;
+   represent unknown boundaries as `unknown`.
+6. Declare completeness area statuses and limitations. Do not claim the
+   language is complete because the file validates.
+7. Add deterministic tests for language identity, references, version
+   queries, relationships, and evidence. Do not require network or live AI
+   access in CI.
+8. Add the JSON asset to package data if the package configuration does not
+   already include `knowledge/*.json`.

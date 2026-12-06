@@ -2,8 +2,8 @@
 
 ## Scope and status
 
-The Language Intelligence Engine collects version-aware evidence for later
-consumption by a Language Knowledge Model. It is not that model: it does not
+The Language Intelligence Engine collects version-aware evidence consumed by
+the Section 8 Language Knowledge Model. It is not that model: it does not
 produce curricula, lessons, assignments, competency assessments, or student
 profiles. Go is the only implemented language adapter. Language registration
 alone does not mean that discovery has run or that a language is fully
@@ -163,7 +163,9 @@ toolchains, minimized environment values, project/module metadata, source
 inventory and retrieval records, introspection, behavioral checks, evidence,
 findings, conflicts, AI execution references, stage statuses, unresolved
 questions, timestamps, and engine version. It is a discovery-evidence
-contract for Section 8, not the Language Knowledge Model.
+contract for Section 8, not the canonical Language Knowledge Model. The
+model's Go seed, typed query API, schema, and proposal-only reconciliation are
+described in the [Language Knowledge Model guide](LANGUAGE_KNOWLEDGE.md).
 
 Results and source metadata are stored under the local `.apprentice/cache/`
 tree, separate from student records and workspace source. Discovery cache

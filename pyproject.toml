@@ -40,6 +40,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 open_apprentice = [
   "schemas/*.json",
+  "knowledge/*.json",
   "agent_definitions/*.yaml",
   "workflows/*.yaml",
 ]

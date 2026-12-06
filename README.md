@@ -31,6 +31,9 @@ storage, and current scope.
 The initial Go-only language discovery pipeline, its evidence contract, and
 known limitations are described in the
 [Language Intelligence Engine guide](docs/LANGUAGE_INTELLIGENCE.md).
+The canonical, version-aware knowledge model and its deliberately limited Go
+coverage are documented in the
+[Language Knowledge Model guide](docs/LANGUAGE_KNOWLEDGE.md).
 
 ## AI provider adapters
 
