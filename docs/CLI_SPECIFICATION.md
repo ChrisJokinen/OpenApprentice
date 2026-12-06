@@ -42,6 +42,8 @@ apprentice [--path ENVIRONMENT] status
 apprentice [--path ENVIRONMENT] doctor
 apprentice [--path ENVIRONMENT] provider list|show
 apprentice [--path ENVIRONMENT] provider select copilot|claude|none
+apprentice [--path ENVIRONMENT] agent list|show AGENT_ID|validate|history
+apprentice [--path ENVIRONMENT] workflow list|validate
 apprentice [--path ENVIRONMENT] language list
 apprentice [--path ENVIRONMENT] language add go [--version VERSION]
 apprentice [--path ENVIRONMENT] language show LANGUAGE
@@ -107,6 +109,22 @@ real request and may consume a user's provider subscription. `provider select
 none` clears the selection. Provider settings live in the existing
 `.apprentice/providers/providers.yaml` registry; defaults are applied when that
 document is loaded, and existing settings are preserved.
+
+### Agent definitions and orchestration
+
+`agent list`, `agent show AGENT_ID`, and `agent validate` inspect the
+provider-independent built-in definitions. `workflow list` and `workflow
+validate` inspect the built-in sequential workflow. `agent history` lists
+minimized local execution metadata under
+`.apprentice/records/agent-executions/`. These commands do not call a provider.
+
+Agent and workflow execution are exposed through typed Python runtime and
+orchestration contracts in this release. The CLI does not offer `agent run`,
+`workflow run`, or approval commands because the current CLI boundary excludes
+live provider invocation. An explicit Python invocation may consume provider
+resources and transmit the task/context passed by its caller. See the
+[Agent Framework](AGENT_FRAMEWORK.md) for the API, approval interface, data
+handling, and limitations.
 
 ### Languages
 
@@ -183,6 +201,8 @@ environment/
 │   ├── languages/<id>/language.yaml
 │   ├── courses/registry.yaml
 │   ├── records/sessions/<uuid>.json
+│   ├── records/agent-executions/<uuid>.json
+│   ├── records/agent-approvals/<uuid>.json
 │   ├── cache/
 │   ├── logs/apprentice.log
 │   └── tmp/
@@ -218,6 +238,9 @@ the CLI preserves the original file and asks for explicit migration.
 - `state.json`: active session identifier.
 - `records/sessions/*.json`: lifecycle timestamps, language/course/mode IDs,
   and lifecycle status only.
+- `records/agent-executions/*.json` and `records/agent-approvals/*.json`:
+  minimized framework lifecycle and approval metadata; no prompts or
+  provider-response payloads.
 
 No example contains personal information, credentials, or student records.
 

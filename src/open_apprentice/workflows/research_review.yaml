@@ -1,0 +1,41 @@
+schema_version: 1
+id: research_review
+name: Research then Review
+version: 1.0.0
+description: Runs research synthesis followed by a review of those findings.
+inputs:
+  type: object
+  properties:
+    question:
+      type: string
+      minLength: 1
+    sources:
+      type: array
+      items:
+        type: object
+        properties:
+          title: {type: string}
+          content: {type: string}
+        required: [title, content]
+        additionalProperties: false
+  required: [question, sources]
+  additionalProperties: false
+steps:
+  - id: research
+    agent_id: research_assistant
+    input_mapping:
+      task: input.question
+      sources: input.sources
+    required_capabilities: [text_interaction]
+    permissions: [read_context]
+    approval_required: false
+    on_failure: stop
+  - id: review
+    agent_id: review_assistant
+    input_mapping:
+      task: input.question
+      artifact: steps.research.output
+    required_capabilities: [text_interaction]
+    permissions: [read_context]
+    approval_required: false
+    on_failure: stop

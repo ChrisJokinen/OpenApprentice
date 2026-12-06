@@ -69,6 +69,8 @@ SCHEMAS = {
     "course": "course.schema.json",
     "session": "session.schema.json",
     "state": "state.schema.json",
+    "agent_execution": "agent-execution.schema.json",
+    "agent_approval": "agent-approval.schema.json",
 }
 
 
@@ -275,6 +277,14 @@ class LocalEnvironment:
         return safe_child(self.control, "records", "sessions")
 
     @property
+    def agent_executions_path(self) -> Path:
+        return safe_child(self.control, "records", "agent-executions")
+
+    @property
+    def agent_approvals_path(self) -> Path:
+        return safe_child(self.control, "records", "agent-approvals")
+
+    @property
     def logs_path(self) -> Path:
         return safe_child(self.control, "logs", "apprentice.log")
 
@@ -366,6 +376,8 @@ def initialize_environment(
         "languages",
         "courses",
         "records/sessions",
+        "records/agent-executions",
+        "records/agent-approvals",
         "cache",
         "logs",
         "tmp",

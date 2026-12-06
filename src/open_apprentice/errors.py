@@ -37,3 +37,25 @@ class UnsafePathError(InvalidInputError):
 
 class ConfigurationError(InvalidInputError):
     """A configuration document is invalid or incompatible."""
+
+
+class AgentFrameworkError(OpenApprenticeError):
+    """Base class for expected agent-framework failures."""
+
+
+class AgentDefinitionError(AgentFrameworkError):
+    """An agent definition or workflow is invalid."""
+
+    exit_code = 2
+
+
+class AgentNotFoundError(AgentFrameworkError):
+    """An agent or workflow is not registered."""
+
+    exit_code = 2
+
+
+class ApprovalError(AgentFrameworkError):
+    """An approval is invalid, expired, or unavailable."""
+
+    exit_code = 2

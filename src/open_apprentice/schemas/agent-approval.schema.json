@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local agent action approval",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "approval_id",
+    "execution_id",
+    "action",
+    "context_digest",
+    "status",
+    "created_at",
+    "expires_at",
+    "resolved_at",
+    "lifecycle_history"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "approval_id": {"type": "string", "format": "uuid"},
+    "execution_id": {"type": "string", "format": "uuid"},
+    "action": {"type": "string", "minLength": 1},
+    "context_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "status": {"enum": ["pending", "approved", "rejected", "expired", "consumed"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "resolved_at": {"type": ["string", "null"], "format": "date-time"},
+    "lifecycle_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["status", "timestamp"],
+        "properties": {
+          "status": {
+            "enum": ["pending", "approved", "rejected", "expired", "consumed"]
+          },
+          "timestamp": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
