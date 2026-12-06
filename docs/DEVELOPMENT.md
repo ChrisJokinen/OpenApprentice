@@ -30,7 +30,8 @@ until there is an approved design and concrete content.
 | `src/open_apprentice/` | Framework contributors own the installable Python package. Keep provider, language, curriculum, learning, and security boundaries explicit as those components are approved and implemented. |
 | `tests/unit/` | Contributors own deterministic tests for individual behavior. Add integration, contract, security, and end-to-end areas when those test suites have concrete responsibilities. |
 | `scripts/` | Maintainers own repository-only validation and maintenance helpers; these are not application APIs. |
-| `agent_definitions/` (future) | Canonical provider-independent agent contracts, reviewed by framework and agent maintainers. |
+| `src/open_apprentice/agent_definitions/` | Canonical packaged provider-independent agent contracts; do not duplicate them in provider directories or runtime caches. |
+| `src/open_apprentice/workflows/` | Canonical packaged sequential workflow definitions. |
 | `adapters/` (future) | Provider-specific translation/configuration, owned by adapter maintainers; never duplicate canonical responsibilities here. |
 | `schemas/` (future) | Versioned machine-readable contracts, jointly owned by the contract's subsystem maintainers. |
 | `courses/` (future) | Independently distributable curriculum packages, owned by course contributors and maintainers. Do not put student records or submissions here. |

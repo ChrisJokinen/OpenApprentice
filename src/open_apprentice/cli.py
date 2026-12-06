@@ -13,6 +13,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from open_apprentice import __version__
+from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
+from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
 from open_apprentice.environment import (
     LANGUAGE_METADATA,
     MODE_LABELS,
@@ -83,6 +85,30 @@ def _build_parser() -> argparse.ArgumentParser:
     command("status", "show local environment status")
     command("doctor", "check the local environment and available tools")
     command("progress", "show local registrations and session history")
+
+    agent_parser = command("agent", "inspect registered agent definitions")
+    agent_commands = agent_parser.add_subparsers(dest="agent_command", required=True)
+    for action, help_text in (
+        ("list", "list registered agents"),
+        ("validate", "validate registered agent definitions"),
+        ("history", "show local agent execution history"),
+    ):
+        leaf = agent_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+    agent_show = agent_commands.add_parser("show", help="show agent metadata")
+    agent_show.add_argument("agent_id")
+    _add_common_options(agent_show)
+
+    workflow_parser = command("workflow", "inspect registered workflows")
+    workflow_commands = workflow_parser.add_subparsers(
+        dest="workflow_command", required=True
+    )
+    for action, help_text in (
+        ("list", "list registered sequential workflows"),
+        ("validate", "validate registered workflow definitions"),
+    ):
+        leaf = workflow_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
 
     provider_parser = command("provider", "manage provider selection")
     provider_commands = provider_parser.add_subparsers(
@@ -416,6 +442,53 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         if not errors and not quiet:
             print("Environment diagnostics completed.")
         return 1 if errors else 0
+    elif command_name == "agent":
+        registry = AgentRegistry()
+        if args.agent_command == "list":
+            for definition in registry.list():
+                print(
+                    f"{definition.agent_id}: {definition.name} ({definition.version})"
+                )
+        elif args.agent_command == "show":
+            definition = registry.get(args.agent_id)
+            print(f"ID: {definition.agent_id}")
+            print(f"Name: {definition.name}")
+            print(f"Version: {definition.version}")
+            print(f"Description: {definition.description}")
+            print(f"Purpose: {definition.purpose}")
+            print(f"Capabilities: {', '.join(definition.capabilities) or 'none'}")
+            permissions = (
+                ", ".join(sorted(item.value for item in definition.permissions))
+                or "none"
+            )
+            print(f"Permissions: {permissions}")
+            print(f"Handoffs: {', '.join(sorted(definition.handoffs)) or 'none'}")
+            print("Constraints:")
+            for constraint in definition.constraints:
+                print(f"- {constraint}")
+        elif args.agent_command == "validate":
+            agent_definitions = registry.validate()
+            print(f"Validated {len(agent_definitions)} agent definitions.")
+        else:
+            records = LocalExecutionStore(environment).list()
+            if not records:
+                print("No agent executions recorded.")
+            for record in records:
+                print(
+                    f"{record['execution_id']}: {record['agent_id']} "
+                    f"({record['agent_version'] or 'unknown'}) — "
+                    f"{record['status']}; provider "
+                    f"{record['provider_id'] or 'not selected'}"
+                )
+    elif command_name == "workflow":
+        agents = AgentRegistry()
+        workflows = WorkflowRegistry(agents)
+        if args.workflow_command == "validate":
+            workflow_definitions = workflows.validate()
+            print(f"Validated {len(workflow_definitions)} workflow definitions.")
+        else:
+            for workflow in workflows.list():
+                print(f"{workflow.workflow_id}: {workflow.name} ({workflow.version})")
     elif command_name == "provider":
         providers = services.provider_status()
         selected = services.providers()["selected_provider"]
@@ -643,10 +716,12 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
             print(f"  environment_root: {environment.root}")
         elif args.config_command == "validate":
             services.validate_all()
+            LocalExecutionStore(environment).list()
+            ApprovalStore(environment).list()
             if not quiet:
                 print(
-                    "Configuration, registries, profile, state, and session "
-                    "records are valid."
+                    "Configuration, registries, profile, session, agent execution, "
+                    "and approval records are valid."
                 )
         else:
             config = services.config()

@@ -190,7 +190,31 @@ representations. Unsupported capabilities produce an explicit result.
 
 ### 4.4 Agent framework
 
-The initial canonical roles are:
+The infrastructure demonstration agents are implemented under the Section 6
+framework. Their canonical, provider-independent YAML definitions live in
+`src/open_apprentice/agent_definitions/`; the sequential workflow definition
+lives in `src/open_apprentice/workflows/`. The `AgentRegistry` validates
+definitions and rejects duplicate IDs, invalid targets, and static handoff
+cycles. `AgentRuntime` uses the Section 5 `ProviderAdapter` contract, validates
+inputs and outputs, and records minimized execution metadata locally.
+
+The initial framework permission set is `read_context` and
+`delegate_agents`. It always requests the provider's `prompt_only` profile.
+No framework permission enables workspace access, file modification, command
+execution, network retrieval, student records, or provider-specific tools.
+These orchestration checks are not a sandbox and do not guarantee immunity to
+prompt injection. The runtime does not retain prompts, inputs, source code, or
+provider responses in execution records.
+
+Sequential workflows map only initial inputs or previous-step outputs and
+stop on failed required steps. Handoffs require an allowed destination,
+explicit context and permissions, bounded execution state, and a
+single-action human approval. The coordinator proposes plans but cannot
+dispatch during its model invocation. See
+[`AGENT_FRAMEWORK.md`](AGENT_FRAMEWORK.md) for executable contracts and
+limitations.
+
+The initial educational roles remain future work:
 
 | Role | Primary responsibility | May directly modify |
 | --- | --- | --- |
@@ -206,11 +230,8 @@ The initial canonical roles are:
 | Examiner | Conduct independent assessment | Exam protocol and evidence |
 | Curriculum Evaluator | Review curriculum efficacy and weaknesses | Evaluation reports |
 
-Canonical agent definitions are provider-independent, versioned Markdown or
-YAML contracts. Each contract declares identifier, semantic version, role,
-responsibilities, inputs, outputs, permissions, constraints, handoffs,
-failure behavior, and human approval requirements. JSON Schema validates
-structured outputs.
+Future educational agent definitions use the same provider-independent,
+versioned contracts. JSON Schema validates structured outputs.
 
 An agent may not broaden its permission set through prose. A provider
 adapter that cannot faithfully represent a permission or handoff reports

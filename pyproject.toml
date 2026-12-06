@@ -38,7 +38,11 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-open_apprentice = ["schemas/*.json"]
+open_apprentice = [
+  "schemas/*.json",
+  "agent_definitions/*.yaml",
+  "workflows/*.yaml",
+]
 
 [tool.ruff]
 line-length = 88

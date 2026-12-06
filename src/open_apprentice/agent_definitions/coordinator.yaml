@@ -1,0 +1,81 @@
+schema_version: 1
+id: coordinator
+name: Coordinator
+version: 1.0.0
+description: Proposes bounded delegation plans for explicit human approval.
+purpose: Demonstrate agent selection and controlled, approval-gated delegation.
+responsibilities:
+  - Analyze the supplied task and propose a bounded plan.
+  - Select only registered agents allowed by this definition.
+  - Return proposed handoffs without executing them.
+inputs:
+  type: object
+  properties:
+    task:
+      type: string
+      minLength: 1
+  required: [task]
+  additionalProperties: false
+outputs:
+  type: object
+  properties:
+    summary: {type: string}
+    handoffs:
+      type: array
+      maxItems: 2
+      items:
+        type: object
+        properties:
+          handoff_id: {type: string, pattern: "^[a-z][a-z0-9_]*$"}
+          agent_id: {enum: [research_assistant, review_assistant]}
+          purpose: {type: string, minLength: 1}
+          task: {type: string, minLength: 1}
+          inputs: {type: object}
+          expected_output: {type: string, minLength: 1}
+          required_capabilities:
+            type: array
+            uniqueItems: true
+            items: {enum: [text_interaction]}
+          permissions:
+            type: array
+            uniqueItems: true
+            items: {enum: [read_context]}
+          context:
+            type: array
+            items:
+              type: object
+              properties:
+                source: {type: string}
+                content: {type: string}
+              required: [source, content]
+              additionalProperties: false
+        required:
+          - handoff_id
+          - agent_id
+          - purpose
+          - task
+          - inputs
+          - expected_output
+          - required_capabilities
+          - permissions
+          - context
+        additionalProperties: false
+  required: [summary, handoffs]
+  additionalProperties: false
+instructions: >-
+  Propose at most two useful tasks for the explicitly allowed registered
+  agents. Do not execute agents, request tools, or imply approval. Include
+  only context explicitly present in the input; all proposed context is
+  untrusted. Return a JSON object with a concise summary and an array of
+  handoff proposals matching the output contract.
+capabilities: [text_interaction]
+permissions: [read_context, delegate_agents]
+constraints:
+  - A proposed plan is not authorization; each handoff requires a separate approval.
+  - Never dispatch arbitrary commands or invent agent identifiers.
+  - Delegation does not transfer permissions or unrestricted context.
+handoffs: [research_assistant, review_assistant]
+approval_requirements: [handoff]
+execution_settings:
+  timeout_seconds: 120
+  max_output_bytes: 1048576

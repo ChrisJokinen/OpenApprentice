@@ -34,3 +34,11 @@ Provider discovery, capabilities, configuration, and the typed invocation
 contract are documented in
 [Provider Adapters](docs/PROVIDER_ADAPTERS.md). The CLI currently discovers
 providers and manages selection; it does not invoke them.
+
+## Agent framework
+
+The provider-independent agent runtime, local execution records, sequential
+workflow, handoff controls, and approval API are documented in the
+[Agent Framework guide](docs/AGENT_FRAMEWORK.md). The CLI can inspect agent
+definitions and history; execution is currently available through the typed
+Python API and does not implement educational workflows.

@@ -96,6 +96,33 @@ def test_init_status_config_and_profile(
     assert "display_name: null" in capsys.readouterr().out
 
 
+def test_agent_and_workflow_inspection_commands_are_metadata_only(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "learning"
+    initialize_environment(root)
+
+    assert main(["agent", "list", "--path", str(root)]) == 0
+    agents = capsys.readouterr().out
+    assert "general_assistant" in agents
+    assert "coordinator" in agents
+
+    assert main(["agent", "show", "review_assistant", "--path", str(root)]) == 0
+    details = capsys.readouterr().out
+    assert "Version: 1.0.0" in details
+    assert "read_context" in details
+    assert "file modification" in details
+
+    assert main(["agent", "validate", "--path", str(root)]) == 0
+    assert "Validated 4 agent definitions" in capsys.readouterr().out
+    assert main(["workflow", "list", "--path", str(root)]) == 0
+    assert "research_review" in capsys.readouterr().out
+    assert main(["workflow", "validate", "--path", str(root)]) == 0
+    assert "Validated 1 workflow definitions" in capsys.readouterr().out
+    assert main(["agent", "history", "--path", str(root)]) == 0
+    assert "No agent executions recorded" in capsys.readouterr().out
+
+
 def test_provider_language_mode_and_session_commands(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

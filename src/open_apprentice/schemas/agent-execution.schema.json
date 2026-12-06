@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local agent execution metadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "execution_id",
+    "agent_id",
+    "agent_version",
+    "provider_id",
+    "provider_version",
+    "status",
+    "lifecycle_history",
+    "requested_at",
+    "started_at",
+    "completed_at",
+    "duration_seconds",
+    "failure_kind",
+    "validation_errors",
+    "effective_permissions",
+    "handoff_history",
+    "approval_history",
+    "workflow_id",
+    "workflow_step_id",
+    "configuration_version"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "execution_id": {"type": "string", "format": "uuid"},
+    "agent_id": {"type": "string"},
+    "agent_version": {"type": ["string", "null"]},
+    "provider_id": {"type": ["string", "null"]},
+    "provider_version": {"type": ["string", "null"]},
+    "status": {
+      "enum": [
+        "requested",
+        "pending_approval",
+        "approved",
+        "running",
+        "completed",
+        "failed",
+        "timed_out",
+        "cancelled",
+        "rejected"
+      ]
+    },
+    "lifecycle_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["status", "timestamp"],
+        "properties": {
+          "status": {
+            "enum": [
+              "requested",
+              "pending_approval",
+              "approved",
+              "running",
+              "completed",
+              "failed",
+              "timed_out",
+              "cancelled",
+              "rejected"
+            ]
+          },
+          "timestamp": {"type": "string", "format": "date-time"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "requested_at": {"type": "string", "format": "date-time"},
+    "started_at": {"type": ["string", "null"], "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"},
+    "duration_seconds": {"type": ["number", "null"], "minimum": 0},
+    "failure_kind": {"type": ["string", "null"]},
+    "validation_errors": {"type": "array", "items": {"type": "string"}},
+    "effective_permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["read_context", "delegate_agents"]}
+    },
+    "handoff_history": {"type": "array", "items": {"type": "object"}},
+    "approval_history": {"type": "array", "items": {"type": "object"}},
+    "workflow_id": {"type": ["string", "null"]},
+    "workflow_step_id": {"type": ["string", "null"]},
+    "configuration_version": {"const": 1}
+  },
+  "additionalProperties": false
+}
