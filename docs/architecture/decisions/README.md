@@ -1,5 +1,7 @@
 # Architecture Decision Records
 
+<!-- markdownlint-configure-file {"MD024": {"siblings_only": true}} -->
+
 This directory records expensive or difficult-to-reverse architecture
 choices. ADRs are required for architecture changes under
 `docs/DEVELOPMENT.md`.
