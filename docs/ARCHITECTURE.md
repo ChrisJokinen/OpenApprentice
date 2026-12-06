@@ -1,0 +1,857 @@
+# OpenApprentice System Architecture
+
+## Status
+
+This document translates the approved
+[project charter](PROJECT_CHARTER.md) into a technical architecture.
+It is a design specification, not an implementation plan. It does not
+change requirements in the charter, and it does not approve the charter's
+open questions.
+
+## 1. Scope and goals
+
+OpenApprentice is a local-first CLI framework for discovering programming
+languages and toolchains, constructing and adapting curricula, teaching
+through practical assignments, collecting competency evidence, and
+maintaining student progress over time.
+
+The architecture has four primary quality goals:
+
+1. **Predictable core behavior:** configuration, files, schemas,
+   toolchain detection, test execution, record storage, permissions,
+   and privacy filtering use ordinary application code.
+2. **Replaceable external capabilities:** AI providers, language
+   integrations, runtimes, test tools, courses, and execution environments
+   interact through explicit interfaces.
+3. **Local student control:** student records remain on the student's
+   system and are not required for repository feedback or framework
+   operation.
+4. **Evidence over AI opinion:** test results and deterministic
+   observations are stored separately from AI explanations and
+   recommendations. No single AI assessment grants mastery.
+
+The initial implementation boundary is a Python 3.11 CLI, GitHub Copilot
+CLI integration, Go discovery and assessment, and a minimal local record
+store. Claude Code and additional languages must be implementable through
+the same interfaces.
+
+## 2. Architectural principles
+
+### 2.1 Local-first
+
+The default data plane is the student-controlled workstation. The framework
+may cache public knowledge, but it must not require a hosted account,
+centralized student database, or network service for core learning
+operations.
+
+Student profile and history data are never placed in framework, course,
+or telemetry repositories. Filesystem locations for private records are
+explicitly excluded from repository validation and Git ignore rules are
+not treated as a security boundary.
+
+### 2.2 Provider independence
+
+Canonical agents and learning workflows do not depend on a provider SDK or
+vendor model. Provider adapters translate canonical contracts into the
+supported mechanisms of a provider CLI. The provider adapter is the only
+component that knows vendor-specific authentication and invocation details.
+
+Provider capabilities are capabilities, not assumptions. Native subagents
+are optional. If a provider cannot represent a required handoff or tool
+permission, the core may execute that role sequentially or reject the
+workflow with an explainable capability error.
+
+### 2.3 Language independence
+
+Core learning logic contains no Go-specific or other language-specific
+assumptions. Discovery, documentation source selection, version semantics,
+toolchain inspection, and native test execution belong to language
+adapters. Their capabilities are explicit and typed.
+
+### 2.4 Deterministic verification
+
+Compilers, runtimes, static analyzers, test runners, and test fixtures are
+the sources of truth for executable behavior. AI may explain results and
+recommend remediation, but may not convert uncertain or failed execution
+into competency evidence.
+
+### 2.5 Separation of concerns
+
+The framework separates:
+
+- canonical agents from provider implementations;
+- language discovery from assessment;
+- student records from public and aggregate data;
+- AI-generated teaching content from verified facts;
+- deterministic test evidence from AI observations;
+- curriculum packages from framework release cycles;
+- student adaptation from framework and curriculum improvement.
+
+## 3. System context
+
+```mermaid
+flowchart LR
+    Student[Student] --> CLI[OpenApprentice CLI]
+    CLI --> Core[Core Orchestrator]
+
+    Core --> Provider[AI Provider Adapters]
+    Core --> Language[Language Intelligence]
+    Core --> Curriculum[Curriculum Engine]
+    Core --> Learning[Learning and Assignment]
+    Core --> Competency[Competency and Assessment]
+    Core --> Intelligence[Learning Intelligence]
+    Core --> Records[Student Records]
+    Core --> Sandbox[Execution Sandbox]
+    Core --> Telemetry[Telemetry Filter and Queue]
+
+    Provider --> AI[Local AI CLI]
+    Language --> Sources[Official Documentation and Release Sources]
+    Language --> Tools[Compilers, Interpreters and Runtimes]
+    Curriculum --> Courses[Local or Distributed Course Packages]
+    Sandbox --> Isolated[Isolated Execution Environment]
+    Telemetry --> OptIn[Opt-in Transmission Destination]
+
+    Records -. private boundary .- Core
+    OptIn -. public aggregate only .- Telemetry
+```
+
+The CLI is the sole human interface in the initial architecture. It may
+read configuration and present progress, but it does not implement learning
+policy. The core orchestrator coordinates subsystems and owns workflow state,
+permissions, and lifecycle management.
+
+## 4. Major subsystems
+
+### 4.1 CLI and user environment
+
+The CLI owns command parsing, process exit behavior, human-readable
+diagnostics, prompts, and workspace selection. It initializes the framework,
+loads typed configuration, selects providers and languages, starts and
+resumes sessions, runs assessments, reports progress, and invokes
+diagnostics.
+
+The CLI must not read or infer secrets, execute student code, modify
+competency records directly, or publish telemetry. Those operations belong
+to their owning subsystems behind interfaces.
+
+### 4.2 Core application and orchestration
+
+The core owns configuration validation, session state transitions,
+component lifecycle, canonical agent requests, event handoffs, permission
+enforcement, and recoverable error handling.
+
+Agent execution follows a staged request:
+
+1. Validate the agent contract and provider capability.
+2. Construct an input envelope containing only permitted data.
+3. Request provider execution.
+4. Observe status and timeout or cancellation behavior.
+5. Validate output against the agent's versioned JSON Schema.
+6. Apply handoff permission checks.
+7. Persist status and evidence through authorized subsystems.
+
+The core does not interpret agent prose as authoritative output. Structured
+recommendations remain recommendations until deterministic verification or
+the authorized assessment component records them as evidence.
+
+### 4.3 AI provider adapters
+
+Provider adapters have no learning policy. They detect provider availability,
+map canonical agent capabilities to provider mechanisms, invoke the provider
+CLI, normalize output, preserve provider diagnostics, and return typed
+capability or execution failures.
+
+Provider adapters must not:
+
+- access arbitrary student records;
+- bypass agent tool permissions;
+- modify student code or competency records outside an approved tool contract;
+- select a provider silently;
+- transmit private data to a provider unless the user and workflow authorize it.
+
+The provider-independent interface is capability-based: detect, authenticate
+status, execute agent, cancel, inspect status, and normalized event handling.
+Each provider declares supported native subagent behavior and tool
+representations. Unsupported capabilities produce an explicit result.
+
+### 4.4 Agent framework
+
+The initial canonical roles are:
+
+| Role | Primary responsibility | May directly modify |
+| --- | --- | --- |
+| Instructor | Explain concepts and guide work | Workspace lesson presentation |
+| Assignment Designer | Propose assignments | Proposals only |
+| Code Reviewer | Review evidence and code for specified purposes | Review output only |
+| Test Evaluator | Interpret deterministic test results | Assessment evidence proposals |
+| Learning Analyst | Analyze learning evidence | Analysis output only |
+| Competency Assessor | Compare evidence against competency dimensions | Competency records |
+| Curriculum Planner | Recommend a next learning path | Planning output only |
+| Remediation Designer | Propose targeted remediation | Remediation proposals |
+| Retention Analyst | Analyze recalled knowledge and retention | Retention analysis |
+| Examiner | Conduct independent assessment | Exam protocol and evidence |
+| Curriculum Evaluator | Review curriculum efficacy and weaknesses | Evaluation reports |
+
+Canonical agent definitions are provider-independent, versioned Markdown or
+YAML contracts. Each contract declares identifier, semantic version, role,
+responsibilities, inputs, outputs, permissions, constraints, handoffs,
+failure behavior, and human approval requirements. JSON Schema validates
+structured outputs.
+
+An agent may not broaden its permission set through prose. A provider
+adapter that cannot faithfully represent a permission or handoff reports
+incompatibility.
+
+### 4.5 Language Intelligence Engine
+
+The engine coordinates four independent operations:
+
+- **source retrieval:** retrieve official specifications, documentation,
+  release notes, migration guides, and their provenance;
+- **language inspection:** detect executables, versions, toolchains,
+  standard libraries, packages, and capabilities;
+- **AI analysis:** explain and relate discovered facts while preserving
+  source and uncertainty metadata;
+- **validation:** execute examples and tests and compare observed behavior
+  to claims.
+
+Language discovery is exposed through a versioned adapter interface.
+Capabilities are returned explicitly rather than inferred from absent
+data. A discovery adapter may report partial results and must identify
+unsupported operations.
+
+The Go proof-of-concept adapter is the first implementation but is not
+imported by core learning logic.
+
+### 4.6 Language Knowledge Model
+
+The model is a version-aware graph or structured collection of concepts,
+syntax and semantics, standard-library facts, prerequisites, competency
+relationships, sources, validation evidence, and deprecation or removal
+metadata.
+
+Initial facts may be stored as versioned JSON documents or YAML packages.
+The model must distinguish:
+
+- verified official fact;
+- implementation-specific behavior;
+- version-specific behavior;
+- AI-generated interpretation;
+- unverified or uncertain fact.
+
+Every fact carries applicable language and version ranges, provenance,
+validation status, and source retrieval metadata. Facts from one version
+are never automatically inherited outside their declared range.
+
+### 4.7 Curriculum Engine
+
+The curriculum engine generates proposed curricula, validates course
+structure, maps competencies and prerequisites, tracks package versions,
+and validates examples and assignments. It supports human-authored,
+AI-generated, verified, and unverified material.
+
+Course packages are content artifacts and can be distributed independently
+of core releases. The initial package mechanism should remain simple:
+versioned metadata plus Markdown lessons and structured JSON or YAML
+assignment records. A package registry or package dependency resolver is
+not approved without a demonstrated need.
+
+Official publication requires human review and approval. AI-generated
+material is a proposal until validation and review are complete.
+
+### 4.8 Learning and Assignment Engine
+
+The engine manages a learning session, presents lessons, assigns exercises,
+tracks attempts and hints, collects student responses, and coordinates
+feedback and reassessment. It supports guided and independent modes.
+
+Assistance is classified and recorded, including whether the student wrote,
+modified, or explained submitted code and whether an AI generated or
+reviewed portions. This record is evidence for independence analysis, not
+an accusation or automatically a disqualifying conclusion.
+
+### 4.9 Competency and Assessment Engine
+
+The engine maintains versioned competency definitions and records
+historical evidence across the dimensions of understanding,
+implementation, application, troubleshooting, explanation, independence,
+engineering, testing, and retention.
+
+Deterministic evidence includes compiler success, test output, static
+analysis, execution traces, and replayable fixtures. AI observations are
+separate recommendations or interpretations. The authorized assessor
+agent may propose competency conclusions, but cannot bypass the
+deterministic evidence contract or modify historical results silently.
+
+Reassessment is independent from initial assignment completion. A student
+may receive practice and feedback without receiving a mastery award.
+
+### 4.10 Learning Intelligence Engine
+
+The engine analyzes evidence across multiple assessments to identify
+strengths, gaps, learning preferences, retention decay, and dependence on
+AI assistance. It distinguishes observed facts from inferred conclusions
+and writes recommendations for the curriculum planner.
+
+The engine does not transmit private evidence to telemetry and does not
+make framework-wide decisions from one assessment.
+
+### 4.11 Student Records
+
+Student records are a local, versioned, append-oriented store:
+
+- profile and preferences;
+- selected languages and versions;
+- competency records;
+- assessment evidence;
+- attempts and hint/assistance levels;
+- learning progress;
+- retention results;
+- independent reassessment history.
+
+Historical assessment records are immutable or append-only in normal
+operation. Corrections add a supersession or correction record rather than
+rewriting evidence and should preserve source and provenance.
+
+The initial format is YAML or JSON with JSON Schema validation. The
+system may add a local database later only if demonstrated requirements
+for querying or integrity justify it.
+
+### 4.12 Repository Feedback and Telemetry
+
+The telemetry subsystem collects only opt-in, predeclared aggregate
+metrics. It validates an allowlisted transfer contract, performs local
+aggregation, applies suppression thresholds, inspects and optionally
+redacts small cohorts or high-risk combinations, maintains a retry queue,
+and exposes outgoing data to the user for review.
+
+Repository feedback is separate from telemetry and may include framework
+bug reports, feature requests, usability feedback, and reviewed curriculum
+proposals. Student-private data is never included by this interface.
+
+The telemetry component has no direct access to the Student Records store.
+It consumes a minimized, aggregate result produced by a privacy-filtering
+boundary.
+
+### 4.13 Execution and Security Sandbox
+
+All student code, downloaded dependencies, packages, and AI-generated code
+are untrusted. Execution occurs in an isolated environment with filesystem,
+network, process, timeout, CPU, memory, user, and dependency controls.
+
+The sandbox interface provides:
+
+- prepare and verify an isolated workspace;
+- install dependencies from pinned or controlled sources when authorized;
+- execute the configured compiler/test process;
+- capture structured output and resource usage;
+- enforce limits and terminate on violation;
+- dispose of temporary state.
+
+Container isolation is the initial preferred option where available, but
+the guarantee is part of an approved sandbox contract. Documentation must
+not claim stronger guarantees than the implementation and platform enforce.
+
+## 5. Component responsibility matrix
+
+| Component | Produces | Consumes | Validates | Stores | May modify |
+| --- | --- | --- | --- | --- | --- |
+| CLI | Commands, human output | Configuration, session and progress state | CLI arguments and workspace | Configuration display only | Workspace selection |
+| Core Orchestrator | Workflow events, execution requests | Validated configuration and workflow state | Contracts and permissions | Session state | Component lifecycle and workflow state |
+| Provider Adapter | Canonical-normalized agent results | Canonical agent request | Provider availability and output | Provider run diagnostics | Provider config; adapter-generated config |
+| Agent Framework | Agent definitions and structured plans | Evidence and task context | Agent contracts and permissions | Agent status and history | Approved agent-owned output |
+| Language Engine | Language facts and toolchain reports | Official sources and local tools | Provenance and version applicability | Language cache | Public cache only |
+| Knowledge Model | Verified and uncertain facts | Discovery and validation evidence | Schemas and version ranges | Language knowledge | Knowledge records |
+| Curriculum Engine | Proposed courses and assignments | Knowledge and learning evidence | Curriculum and assignment schemas | Course cache | Course packages under approved rules |
+| Learning Engine | Sessions, attempts, hints, feedback | Curriculum and student evidence | Assignment and submission metadata | Attempt state | Attempt and lesson state |
+| Competency Engine | Competency conclusions and gaps | Assessment evidence | Evidence completeness and thresholds | Competency/evidence records | Authorized competency records |
+| Learning Intelligence | Strength, weakness and next-step analysis | Multiple assessment records | Evidence sufficiency | Analysis results | Private analysis results |
+| Student Records | Student-local records | Subsystem results | JSON Schema and record versions | Profile and all private history | Student-private data |
+| Telemetry | Aggregate transfer payload | Aggregate metrics only | Allowlist and thresholds | Queue | Queue and opt-in settings |
+| Sandbox | Test output and resource diagnostics | Workspace and test commands | Sandbox policy | Temporary evidence | Isolated workspace only |
+
+## 6. Permission model
+
+At minimum, every agent request carries:
+
+- `agent_id`;
+- `agent_semantic_version`;
+- `request_id`;
+- `workflow_id`;
+- `input_scope`;
+- `allowed_tools`;
+- `filesystem_scope`;
+- `network_policy`;
+- `record_permissions`;
+- `human_approval_requirement`;
+- `provider_capability_requirements`;
+- `timeout`;
+
+Permissions are deny-by-default. The framework does not grant an agent
+access based on its role name alone. Student source code is included only
+if required by the task and authorization policy.
+
+For example, the Code Reviewer receives student code and assessment context
+for review but cannot change records or publish data. The Competency Assessor
+may propose and write authorized competency evidence but cannot execute
+network requests or change curriculum. The Curriculum Planner may recommend
+paths but cannot publish curricula or change historical assessments.
+
+## 7. System workflows
+
+### 7.1 Learning session workflow
+
+```mermaid
+sequenceDiagram
+    actor Student
+    participant CLI
+    participant Core
+    participant Learning
+    participant Curriculum
+    participant Provider
+    participant Sandbox
+    participant Assessment
+    participant Records
+
+    Student->>CLI: Start or resume session
+    CLI->>Core: SessionRequest
+    Core->>Records: Load authorized student state
+    Records-->>Core: Profile and progress
+    Core->>Curriculum: Resolve learning path
+    Curriculum-->>Learning: Lesson and assignment
+    Learning-->>Student: Present task and hints
+    Student->>Learning: Submit response
+    Learning->>Provider: Request review if authorized
+    Provider-->>Learning: Explanation and observations
+    Learning->>Sandbox: Execute assignment tests
+    Sandbox-->>Assessment: Deterministic test evidence
+    Assessment->>Records: Store evidence and independence metadata
+    Assessment-->>Core: Result and gaps
+    Core-->>Student: Feedback and next action
+```
+
+Resume operations must reconstruct session state from validated records.
+If provider execution fails, the session remains resumable and the
+assignment may continue with deterministic tools or cached explanations.
+
+### 7.2 Language discovery workflow
+
+```mermaid
+flowchart TD
+    A[Start discovery] --> B[Enumerate supported language adapters]
+    B --> C[Run source retrieval]
+    C --> D[Run local toolchain inspection]
+    D --> E[Classify capabilities and versions]
+    E --> F[Build version-scoped facts]
+    F --> G[Provider-independent AI interpretation]
+    G --> H[Execute validation examples]
+    H --> I{Validation result}
+    I -->|Verified| J[Store verified knowledge]
+    I -->|Mismatch or uncertainty| K[Store uncertain or implementation-specific result]
+    I -->|Failure| L[Typed unsupported or source unavailable result]
+```
+
+Discovery source retrieval and local inspection happen before AI
+interpretation. Retrieval failure is recorded as unavailable; it must not
+be replaced with an assumed fact.
+
+### 7.3 Curriculum generation workflow
+
+```mermaid
+flowchart LR
+    K[Verified Language Knowledge] --> P[Curriculum Planner]
+    C[Course and Competency Metadata] --> P
+    E[Assessment Evidence] --> P
+    P --> G[Generated Curriculum Proposal]
+    G --> V[Schema and Source Validation]
+    V --> T[Example and Assignment Validation]
+    T --> H[Human Review]
+    H -->|Approved| Pub[Published Course Package]
+    H -->|Rejected or changed| P
+    Pub --> D[Independent Course Distribution]
+```
+
+Curriculum generation consumes learning evidence only within the local
+student improvement boundary. Framework-wide aggregate evidence is not
+allowed to contain student identities or records.
+
+### 7.4 Assessment and adaptive learning workflow
+
+```mermaid
+flowchart TD
+    A[Attempt submitted] --> B[Collect assistance metadata]
+    B --> C[Deterministic test execution]
+    C --> D[Structured test evidence]
+    D --> E[Competency evidence store]
+    E --> F[AI code or explanation review]
+    F --> G[AI observations and uncertainty]
+    G --> H[Competency Assessor]
+    D --> H
+    H --> I[Evidence-based competency result]
+    I --> J[Learning Intelligence]
+    J --> K[Observed facts and inferred gaps]
+    K --> L[Curriculum Planner]
+    L --> M[Adapted next assignment]
+```
+
+The assessor must receive assistance metadata and historical evidence.
+It must not create a competency award solely from AI prose or assignment
+completion.
+
+### 7.5 Privacy and telemetry information flow
+
+```mermaid
+flowchart LR
+    subgraph PrivateDevice[Student-controlled boundary]
+        Records[Student Records]
+        Sessions[Learning Sessions]
+        Evidence[Assessment Evidence]
+        Aggregate[Local Metric Aggregation]
+        Filter[Privacy Filter and Reviewer]
+        Queue[Telemetry Queue]
+    end
+
+    subgraph Public[Public repository boundary]
+        Repo[GitHub Issues and Approved Channels]
+        PubStats[Aggregate Statistics]
+    end
+
+    Records --> Aggregate
+    Sessions --> Aggregate
+    Evidence --> Aggregate
+    Aggregate --> Filter
+    Filter -->|Explicit opt-in and review| Queue
+    Queue -->|Minimized aggregate contract| PubStats
+    Filter -. user-submitted only .-> Repo
+
+    Records -. prohibited direct access .-> PubStats
+    Queue -. no source code or AI conversations .-> PubStats
+```
+
+## 8. Data architecture
+
+| Data category | Default location | Sharing |
+| --- | --- | --- |
+| Framework configuration | Local workspace and user config | No |
+| Provider configuration | Local provider config or provider CLI | No |
+| Student profile | Local student records | No |
+| Competency records | Local student records | No |
+| Assessment evidence | Local student records | No |
+| Assignment history | Local student records | No |
+| Retention and assistance history | Local student records | No |
+| Language knowledge | Local cache or distributed package | Public material where licensed |
+| Curriculum | Local course installation or course repository | According to course license |
+| Agent definitions | Framework or provider adapter package | Public project material |
+| Aggregate telemetry | Local queue before opt-in transmission | Opt-in only |
+| Framework feedback | GitHub or approved repository channel | User-submitted |
+
+### 8.1 Record formats
+
+- YAML: human-authored configuration and curricula.
+- JSON: machine-generated records, provider interchange, telemetry
+  payloads, and assignment metadata.
+- Markdown: human-readable lessons and canonical agent definitions.
+- JSON Schema or an equivalent: versioned external and persisted contracts.
+
+JSON Schema or equivalent validation is required for:
+
+- framework and provider configuration;
+- agent contracts;
+- agent outputs;
+- language facts;
+- curriculum package metadata;
+- assignment, attempt, and evidence records;
+- competency records;
+- telemetry payloads.
+
+Every persisted and distributed versioned contract contains a stable
+identifier and semantic or schema version. Unsupported versions must
+produce an actionable error. New fields should be additive where possible.
+Record migrations must preserve historical evidence and provide a
+compatibility report.
+
+### 8.2 Storage boundaries
+
+No database server or hosted service is required initially. The local
+record store is responsible for atomic writes, backup or repair behavior,
+schema migration, data export, and deletion.
+
+Package metadata and public source facts may be cached or distributed.
+Student records, private lessons, submissions, source code, AI
+conversation data, and telemetry queues must remain outside public
+repositories.
+
+The framework should support export and complete deletion of a student's
+records. Export must be deterministic and include evidence provenance
+where available. Deletion must remove private records and not leave
+copies in the provider, sandbox, or telemetry components unless a separate
+authorized retention behavior is explicitly disclosed.
+
+## 9. Information ownership and access
+
+| Information | Owner | Read | Write | Prohibited readers |
+| --- | --- | --- | --- | --- |
+| Framework configuration | Local user | CLI, Core | CLI or config service | Providers, telemetry |
+| Provider credentials | Provider CLI or local secret mechanism | Provider Adapter | Provider credential mechanism | Core, agents, telemetry |
+| Student profile | Student | Authorized learning components | Student Records | Telemetry, course packages |
+| Competency records | Student | Assessment and Learning Intelligence | Competency Engine | Provider Adapter by default, telemetry |
+| Assessment evidence | Student | Assessment, Learning, authorized agents | Assessment Engine | Telemetry, course packages |
+| Assignment submissions | Student | Learning, Sandbox, authorized reviewer | Learning and Sandbox | Telemetry, public repositories |
+| AI conversations | Student unless provider policy differs | Authorized provider and workflow | Provider mechanism | Telemetry, course packages |
+| Language knowledge | Public package owner | Language Engine, Curriculum | Language Intelligence | No restriction for licensed public material |
+| Course material | Course owner | Curriculum and Learning | Human-authorized publisher | Student records |
+| Aggregate telemetry | Opt-in user and project | Telemetry, user reviewer, destination | Telemetry aggregation | Core student-record APIs |
+
+## 10. Learning and telemetry loops
+
+### 10.1 Student improvement loop
+
+Student activity produces assignment attempts and deterministic and
+assessed evidence. The Learning Intelligence Engine identifies observed
+strengths and gaps, including knowledge, implementation, reasoning,
+testing, engineering, independence, and retention gaps. It distinguishes
+facts from inference and recommends a teaching approach. The Curriculum
+Planner uses that evidence to adapt the next learning activity.
+
+Student-private evidence does not leave the local device for this loop.
+
+### 10.2 Framework and curriculum improvement loop
+
+Locally filtered, opt-in aggregate metrics identify difficult concepts,
+ineffective assignments, unclear explanations, assessment inconsistency,
+curriculum weaknesses, and framework usability problems. This loop can
+produce proposed issues or curriculum improvements, but official changes
+require human review and approval.
+
+The two loops are isolated: the framework loop cannot query individual
+student records or retrieve submissions, histories, or AI conversations.
+
+## 11. Extensibility
+
+Extensions must use stable interfaces and versioned contracts. Initially,
+implementations may be in-tree; a generalized plugin loader should not be
+introduced until there is a demonstrated need.
+
+| Extension | Interface | Distribution | Framework change |
+| --- | --- | --- | --- |
+| AI provider | Provider adapter contract | Optional package or adapter repository | Add registration and contract support if not already generic |
+| Language discovery | Language adapter contract | Optional package or course repository | No core change for conforming adapter |
+| Runtime/compiler | Toolchain adapter contract | Optional package or system discovery | No core change for conforming adapter |
+| Assessment tool | Evidence collector contract | Optional package | No core change for conforming tool |
+| Curriculum | Versioned course package | Independent repository or package | No core change for compatible package |
+| Agent definition | Canonical agent contract | Framework or agent package | Framework change only for new core permissions or handoffs |
+| Learning mode | Workflow definition and policy contract | Course/framework package | Core change only for a new workflow primitive |
+| Telemetry destination | Destination and payload contract | Optional adapter | No core change for compatible aggregate payload |
+| Execution environment | Sandbox contract | Optional package or platform integration | No core change for conforming environment |
+
+An extension is independently distributable only if it declares compatible
+framework and language versions, licensing and attribution, permissions,
+supported capabilities, and a schema. Community additions require
+documented tests and review.
+
+## 12. Defined interfaces
+
+The architecture requires, at minimum, the following interfaces:
+
+- `ConfigurationStore`: load, validate, merge, export, and migrate
+  configuration.
+- `ProviderAdapter`: detect, inspect capabilities, authenticate status,
+  execute agent, normalize output, cancel, and report typed failures.
+- `AgentRuntime`: request execution, track status, enforce timeout,
+  validate output, and execute handoffs.
+- `AgentDefinitionRegistry`: discover and validate canonical versioned
+  agent contracts.
+- `LanguageAdapter`: detect languages and versions, inspect toolchains,
+  retrieve sources, map features, and declare capabilities.
+- `SourceRetriever`: retrieve official sources and return provenance,
+  licensing metadata, retrieval status, and content.
+- `KnowledgeModelStore`: read and write version-scoped facts, provenance,
+  validation evidence, and deprecation metadata.
+- `CurriculumStore`: discover, validate, install, switch, and report
+  curriculum package compatibility.
+- `LearningSessionStore`: manage session state, attempts, hints,
+  submissions, and session recovery.
+- `EvidenceCollector`: collect deterministic evidence and normalized test
+  output without interpreting competency.
+- `CompetencyStore`: manage versioned competency definitions and
+  append-only historical evidence.
+- `LearningIntelligence`: analyze evidence across enough history to
+  distinguish observation from inference and recommend a learning action.
+- `StudentRecordStore`: export, delete, validate, migrate, and read
+  authorized student data.
+- `Sandbox`: prepare, execute, limit, capture, terminate, and dispose.
+- `TelemetryFilter`: validate opt-in state, aggregate, suppress,
+  minimize, present outgoing data, and queue retries.
+- `TelemetryDestination`: send one approved transfer contract and report
+  retryable or permanent failure.
+
+Interface implementations must raise specific typed errors. Provider
+adapters must not expose provider-native exceptions as protocol failures.
+Core and domain services should not depend on concrete provider or
+language packages.
+
+## 13. Error handling and reliability
+
+| Failure | Required behavior |
+| --- | --- |
+| AI provider unavailable | Preserve session and local state; offer deterministic tools or retry; do not award mastery |
+| Authentication failure | Return provider-specific remediation without logging credentials or tokens |
+| Agent execution failure | Preserve partial status, classify failure, stop unsafe handoffs, and remain resumable |
+| Invalid agent output | Reject output, report contract violations, and require retry or human review |
+| Missing compiler/runtime | Return a capability result and diagnostics; never synthesize successful tests |
+| Unsupported language version | Reject or isolate unsupported claims with a typed version-compatibility error |
+| Documentation unavailable | Preserve prior cache provenance and mark facts unverified or stale |
+| Curriculum validation failure | Reject publication and preserve the proposed package separately |
+| Assignment test failure | Record deterministic failure and assistance metadata; do not interpret it as an AI success |
+| Sandbox failure | Mark execution invalid, do not award competency, and preserve safe diagnostics |
+| Invalid student record | Reject loading or migration, offer export/repair paths, and avoid silent defaults |
+| Telemetry transmission failure | Keep the queue, back off, expose status, and never resend private data |
+
+The framework should use local caching and explicit stale data markers.
+Provider outages must not corrupt or delete assignment history.
+Structural errors must fail closed for security, privacy, publication, and
+competency decisions.
+
+## 14. Security boundaries
+
+- The default filesystem boundary is local to the student's workspace.
+- Student private records are readable only by authorized local
+  learning components.
+- Provider adapters receive the minimum task context and no credential
+  access beyond the provider CLI mechanism.
+- Agents receive deny-by-default permissions and cannot change their own
+  tool scope.
+- Sandboxes receive no default access to the student's private record
+  store or provider credentials.
+- Network access is disabled unless the active workflow, package source,
+  or provider mechanism explicitly requires it.
+- Curriculum packages are untrusted content for security purposes.
+  Publication modifies public material only after human approval.
+- Telemetry never receives student source, submissions, private histories,
+  AI conversations, or unapproved public feedback.
+- Secrets are read from provider-supported mechanisms or environment
+  variables. They are never persisted in records or logs.
+- A provider adapter is not allowed to change student competency records
+  or publish curriculum content unless the canonical agent contract and
+  core permission policy explicitly permit that operation.
+
+Sandbox guarantees and resource limits require a security-specific
+architecture decision and verification. The implementation must not claim
+container isolation or "safe" execution until those guarantees are tested.
+
+## 15. Technology evaluation
+
+### Baseline recommendation
+
+| Area | Recommendation | Rationale |
+| --- | --- | --- |
+| Core CLI | Python 3.11 | Existing package and development baseline; strong typing, CLI, schema, and test ecosystem |
+| Agent definitions | Markdown with structured YAML/JSON metadata | Human-readable and reviewable; provider adapters translate canonical contracts |
+| Configuration | YAML | Appropriate for human-authored, explicitly validated configuration |
+| Interchange and records | JSON | Stable machine-generated interchange and straightforward JSON Schema support |
+| Schemas | JSON Schema or approved equivalent | Existing standards, versioning support, and machine validation |
+| Course material | Markdown plus JSON/YAML metadata | Separates prose from structured course and assignment contracts |
+| Student records | Local YAML/JSON files | Adequate for one local student and avoids premature database complexity |
+| Testing | Python plus native language tools | Deterministic unit and integration tests plus real compiler/runtime behavior |
+| Distribution | Git, GitHub, and optional course packages | Matches existing open-source workflow and independent content distribution |
+| Execution isolation | Container or equivalent sandbox | Stronger isolation than unrestricted subprocess execution |
+| AI execution | Official provider CLIs | Matches charter requirement and provider-supported authentication |
+
+Alternatives:
+
+- Go could be used for the CLI and gain static binaries, but the repository
+  is already established as a Python 3.11 project and has a Python package
+  baseline. No requirement justifies a rewrite.
+- SQLite is preferable to a database server once local query, integrity,
+  migration, or large-history requirements are demonstrated. It would be
+  a storage implementation change, not a core domain redesign.
+- TOML may be used for a tool-native configuration file in a future
+  implementation, but YAML is already the development convention and
+  human-authored course configuration.
+- A plugin loader or web service is not recommended initially. Both add
+  lifecycle, security, discovery, and deployment requirements before
+  demonstrated needs exist.
+- WASM or OS sandbox APIs may supplement containers if platform
+  requirements demonstrate lower-level or cross-platform isolation needs.
+  They do not replace a reviewed sandbox policy.
+
+## 16. Initial proof-of-concept boundary
+
+The proof of concept should add only the components needed to demonstrate:
+
+- CLI initialization and configuration validation;
+- GitHub Copilot CLI integration using provider-supported authentication;
+- Go executable and version detection;
+- retrieval and provenance recording for official Go documentation;
+- construction of a small version-aware Go knowledge model;
+- generation of a basic proposed curriculum;
+- creation of one practical assignment;
+- execution of student tests in a sandbox;
+- local recording of deterministic evidence and assistance metadata;
+- a basic recommendation for the next learning activity.
+
+The POC must prove that Claude Code and another language can be added
+through provider and language interfaces. It must not require the provider
+to implement native subagents or require language-specific logic in the core.
+
+## 17. Risks and unresolved decisions
+
+### Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Provider CLI capabilities differ | Capability declarations, typed incompatibility, and sequential fallback |
+| Official sources change or have unclear applicability | Provenance, retrieval timestamps, version ranges, cache staleness, and validation |
+| AI produces plausible but false language facts | Separate AI prose from verified facts and require deterministic validation |
+| A sandbox is treated as safe without verification | Explicit sandbox guarantee ADR, platform tests, and resource-limit verification |
+| Student records leak into telemetry or GitHub | Separate stores and interfaces, allowlisted payload contract, no direct telemetry-record access |
+| Small cohorts allow re-identification | Suppression, local review, cohort thresholds, and combination safeguards |
+| Curriculum publication bypasses oversight | Human approval state and no direct agent publication permission |
+| Historical assessments are overwritten | Append-only evidence and explicit correction/supersession records |
+| A plugin system becomes a dependency/security burden | Start with explicit optional packages and adapters, no dynamic loader |
+| Local files are interpreted as durable or consistent | Atomic writes, schema migration, repair/export, and backup guidance |
+
+### Overengineering indicators
+
+The architecture should be simplified if no requirement demonstrates:
+
+- hosted services or centralized accounts;
+- a database server;
+- dynamic third-party plugin loading;
+- distributed course dependency resolution;
+- real-time multi-user orchestration;
+- provider-specific concepts in core workflow code;
+- arbitrary general-purpose agent tool creation.
+
+### Unresolved charter decisions
+
+These decisions require human approval and must not be inferred by
+implementation:
+
+- initial POC provider and minimum provider capabilities;
+- ownership and default license for original educational material;
+- attribution and licensing rules for third-party material;
+- competency thresholds and sufficient evidence;
+- assistance disclosure and independent-mastery criteria;
+- telemetry definitions, small-cohort thresholds, re-identification
+  safeguards, destination approval, and review;
+- sandbox guarantee and resource limits;
+- curriculum, source, and governance review process;
+- public repository and framework governance roles.
+
+## 18. Architecture review criteria
+
+The architecture is complete only if implementation:
+
+- preserves explicit subsystem boundaries;
+- introduces minimal dependencies;
+- provides provider-independent agent execution;
+- keeps language discovery out of core learning logic;
+- retains records locally by default;
+- filters private data before telemetry;
+- uses deterministic verification;
+- provides testable contracts and fixture-based provider/language tests;
+- supports schema and record version evolution;
+- recovers sessions after provider and network failures;
+- distributes curricula independently;
+- keeps student adaptation separate from framework improvement.
