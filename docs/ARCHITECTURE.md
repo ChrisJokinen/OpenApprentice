@@ -264,23 +264,19 @@ limitations are documented in the [Language Intelligence Engine guide](LANGUAGE_
 
 ### 4.6 Language Knowledge Model
 
-The model is a version-aware graph or structured collection of concepts,
-syntax and semantics, standard-library facts, prerequisites, competency
-relationships, sources, validation evidence, and deprecation or removal
-metadata.
+Section 8 implements the canonical model as a typed Python API backed by
+versioned, validated JSON documents. `KnowledgeStore` separates consumers
+from packaged JSON storage. Entities cover features, syntax, semantics,
+types, standard-library packages and APIs, toolchains, and shared concepts;
+version states and graph relationships retain their own evidence references.
 
-Initial facts may be stored as versioned JSON documents or YAML packages.
-The model must distinguish:
-
-- verified official fact;
-- implementation-specific behavior;
-- version-specific behavior;
-- AI-generated interpretation;
-- unverified or uncertain fact.
-
-Every fact carries applicable language and version ranges, provenance,
-validation status, and source retrieval metadata. Facts from one version
-are never automatically inherited outside their declared range.
+The model reuses Section 7's evidence taxonomy and validates entity/version/
+evidence references, API package and type references, version ordering, and
+technical dependency cycles. Unknown version state remains explicit. The Go
+model is a declared, incomplete subset; discovery observations are reconciled
+as local proposals and are not silently promoted to canonical assertions.
+See the [Language Knowledge Model guide](LANGUAGE_KNOWLEDGE.md) for the
+schema, update boundary, Go coverage, and limitations.
 
 ### 4.7 Curriculum Engine
 
@@ -400,7 +396,7 @@ not claim stronger guarantees than the implementation and platform enforce.
 | Provider Adapter | Canonical-normalized agent results | Canonical agent request | Provider availability and output | Provider run diagnostics | Provider config; adapter-generated config |
 | Agent Framework | Agent definitions and structured plans | Evidence and task context | Agent contracts and permissions | Agent status and history | Approved agent-owned output |
 | Language Engine | Language facts and toolchain reports | Official sources and local tools | Provenance and version applicability | Language cache | Public cache only |
-| Knowledge Model | Verified and uncertain facts | Discovery and validation evidence | Schemas and version ranges | Language knowledge | Knowledge records |
+| Knowledge Model | Versioned facts and review proposals | Discovery and validation evidence | Schemas, references, versions, provenance | Packaged knowledge and local proposals | Explicitly reviewed knowledge only |
 | Curriculum Engine | Proposed courses and assignments | Knowledge and learning evidence | Curriculum and assignment schemas | Course cache | Course packages under approved rules |
 | Learning Engine | Sessions, attempts, hints, feedback | Curriculum and student evidence | Assignment and submission metadata | Attempt state | Attempt and lesson state |
 | Competency Engine | Competency conclusions and gaps | Assessment evidence | Evidence completeness and thresholds | Competency/evidence records | Authorized competency records |

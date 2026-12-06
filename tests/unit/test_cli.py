@@ -70,6 +70,75 @@ def test_help_and_version(capsys: pytest.CaptureFixture[str]) -> None:
     assert "0.1.0" in capsys.readouterr().out
 
 
+def test_knowledge_cli_queries_versioned_go_model(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "unused-environment"
+
+    assert main(["knowledge", "list", "--path", str(root)]) == 0
+    assert "go: Go" in capsys.readouterr().out
+
+    assert main(["knowledge", "validate", "go", "--path", str(root)]) == 0
+    assert "Validated go:" in capsys.readouterr().out
+
+    assert (
+        main(
+            [
+                "knowledge",
+                "feature",
+                "go",
+                "feature-generics",
+                "--version",
+                "go1.18",
+                "--path",
+                str(root),
+            ]
+        )
+        == 0
+    )
+    feature = capsys.readouterr().out
+    assert "State in go1.18: introduced" in feature
+    assert "go-release-118" in feature
+
+    assert (
+        main(
+            [
+                "knowledge",
+                "features",
+                "go",
+                "--version",
+                "go1.18",
+                "--path",
+                str(root),
+            ]
+        )
+        == 0
+    )
+    features = capsys.readouterr().out
+    assert "feature-generics" in features
+    assert "feature-generic-methods" not in features
+    assert "feature states unknown" in features
+
+    assert (
+        main(
+            [
+                "knowledge",
+                "diff",
+                "go",
+                "go1.18",
+                "go1.27",
+                "--path",
+                str(root),
+            ]
+        )
+        == 0
+    )
+    diff = capsys.readouterr().out
+    assert "feature-range-over-functions: added" in diff
+    assert "feature-generic-methods: added" in diff
+    assert "feature-generics: introduced -> available" in diff
+
+
 def test_noninteractive_init_requires_path(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["init"]) == 2
     assert "--path" in capsys.readouterr().err
