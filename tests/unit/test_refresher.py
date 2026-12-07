@@ -203,9 +203,7 @@ def test_version_aware_refresher_selects_recorded_changes_only(knowledge, curric
 
 
 def test_version_comparison_preserves_intermediate_go_releases(knowledge, curriculum):
-    comparison = compare_language_versions(
-        knowledge, "go1.18", "go1.27", curriculum
-    )
+    comparison = compare_language_versions(knowledge, "go1.18", "go1.27", curriculum)
     assert comparison.release_sequence == ("go1.23", "go1.26", "go1.27")
     assert [item.release for item in comparison.changes] == [
         "go1.23",
@@ -268,9 +266,7 @@ def test_change_classifications_keep_impact_uncertainty_and_evidence(
         ),
     )
     model = replace(knowledge, changes=(*knowledge.changes, *changes))
-    comparison = compare_language_versions(
-        model, "go1.26", "go1.27", curriculum
-    )
+    comparison = compare_language_versions(model, "go1.26", "go1.27", curriculum)
     by_id = {item.change_id: item for item in comparison.changes}
     assert by_id["test-deprecated"].impact_level.value == "moderate"
     assert by_id["test-deprecated"].action_requirement.value == "recommended"

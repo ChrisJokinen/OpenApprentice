@@ -141,10 +141,7 @@ def build_refresher_baseline(
             state = FamiliarityState.REQUIRES_REFRESH
             rationale = "Evidence or self-report indicates this area needs review."
             confirm, revisit, skip = True, True, False
-        elif (
-            FamiliarityState.NOT_PREVIOUSLY_COVERED in states
-            and len(states) > 1
-        ):
+        elif FamiliarityState.NOT_PREVIOUSLY_COVERED in states and len(states) > 1:
             state = FamiliarityState.REQUIRES_REFRESH
             rationale = (
                 "Familiarity evidence conflicts; revisit and confirm rather than "

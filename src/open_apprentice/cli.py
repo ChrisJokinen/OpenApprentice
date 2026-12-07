@@ -521,9 +521,7 @@ def _run_refresher(args: argparse.Namespace) -> None:
         raise InvalidInputError(
             f"No target language version is declared for {args.language_id}."
         )
-    curriculum_store = LocalCurriculumStore(
-        LocalEnvironment(_environment_path(args))
-    )
+    curriculum_store = LocalCurriculumStore(LocalEnvironment(_environment_path(args)))
     curriculum = next(
         (
             item
@@ -712,9 +710,7 @@ def _run_migration(args: argparse.Namespace, environment: LocalEnvironment) -> N
             previous_revision=plan.revision,
         )
         path = store.save_revision(updated)
-        print(
-            f"Recorded migration plan {updated.plan_id}@{updated.revision}: {path}"
-        )
+        print(f"Recorded migration plan {updated.plan_id}@{updated.revision}: {path}")
         return
 
     raise InvalidInputError(f"Unsupported migration command {action!r}.")
@@ -994,9 +990,7 @@ def _build_parser() -> argparse.ArgumentParser:
         default="go",
     )
     refresher_parser.add_argument("--target-version")
-    refresher_parser.add_argument(
-        "--previous-version", action="append", default=[]
-    )
+    refresher_parser.add_argument("--previous-version", action="append", default=[])
     refresher_parser.add_argument("--last-used")
     refresher_parser.add_argument("--experience")
     refresher_parser.add_argument("--familiar", action="append", default=[])

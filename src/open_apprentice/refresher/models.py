@@ -141,12 +141,9 @@ class RefresherRequest:
         ):
             raise InvalidInputError("Refresher areas and topics must not be empty.")
         if (
-            self.mode == RefresherMode.TOPICS
-            or self.scope == RefresherScope.TOPICS
+            self.mode == RefresherMode.TOPICS or self.scope == RefresherScope.TOPICS
         ) and not self.topics:
-            raise InvalidInputError(
-                "Topic mode requires at least one requested topic."
-            )
+            raise InvalidInputError("Topic mode requires at least one requested topic.")
 
 
 @dataclass(frozen=True)
@@ -169,9 +166,8 @@ class FamiliarityEvidence:
             raise InvalidInputError(
                 "Only assessments may mark knowledge independently verified."
             )
-        if (
-            self.state == FamiliarityState.INDEPENDENTLY_VERIFIED
-            and (not self.reference or not self.reference.strip())
+        if self.state == FamiliarityState.INDEPENDENTLY_VERIFIED and (
+            not self.reference or not self.reference.strip()
         ):
             raise InvalidInputError(
                 "Independently verified familiarity requires an assessment reference."
@@ -356,9 +352,7 @@ class MigrationPlan:
                 )
                 for item in tasks
             ),
-            unresolved_questions=tuple(
-                cast(list[str], raw["unresolved_questions"])
-            ),
+            unresolved_questions=tuple(cast(list[str], raw["unresolved_questions"])),
             known_risks=tuple(cast(list[str], raw["known_risks"])),
             human_decisions=tuple(cast(list[str], raw["human_decisions"])),
         )

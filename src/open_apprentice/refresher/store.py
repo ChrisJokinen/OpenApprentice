@@ -149,10 +149,7 @@ class LocalMigrationPlanStore:
         document = cast(dict[str, object], value)
         self._validate(document)
         plan = MigrationPlan.from_dict(document)
-        if (
-            path.parent.name != plan.plan_id
-            or path.name != f"{plan.revision}.json"
-        ):
+        if path.parent.name != plan.plan_id or path.name != f"{plan.revision}.json":
             raise ConfigurationError("Migration plan path and revision do not match.")
         return plan
 
