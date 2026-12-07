@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/adaptive-learning-record.schema.json",
+  "title": "OpenApprentice local adaptive learning records",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "learning_paths",
+    "recommendations",
+    "adaptation_decisions",
+    "learner_actions",
+    "retention_records",
+    "interventions"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "learning_paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["schema_version", "path_id", "learner_reference"],
+        "properties": {
+          "schema_version": {"const": 1},
+          "path_id": {"$ref": "#/$defs/id"},
+          "learner_reference": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "recommendation_id",
+          "learner_reference",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "schema_version": {"const": 1},
+          "recommendation_id": {"$ref": "#/$defs/id"},
+          "learner_reference": {"type": "string", "minLength": 1},
+          "status": {
+            "enum": [
+              "proposed",
+              "available",
+              "accepted",
+              "rejected",
+              "deferred",
+              "completed",
+              "expired",
+              "superseded"
+            ]
+          },
+          "evidence_refs": {"$ref": "#/$defs/strings"}
+        }
+      }
+    },
+    "adaptation_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "decision_id",
+          "learner_reference",
+          "new_path_id",
+          "trigger_evidence_refs"
+        ],
+        "properties": {
+          "schema_version": {"const": 1},
+          "decision_id": {"$ref": "#/$defs/id"},
+          "learner_reference": {"type": "string", "minLength": 1},
+          "new_path_id": {"$ref": "#/$defs/id"},
+          "trigger_evidence_refs": {"$ref": "#/$defs/strings"}
+        }
+      }
+    },
+    "learner_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "recommendation_id",
+          "status",
+          "explanation",
+          "occurred_at"
+        ],
+        "properties": {
+          "recommendation_id": {"$ref": "#/$defs/id"},
+          "status": {
+            "enum": ["accepted", "rejected", "deferred"]
+          },
+          "explanation": {"type": "string", "minLength": 1},
+          "occurred_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "retention_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "retention_id",
+          "learner_reference",
+          "competency_id",
+          "original_evidence_refs",
+          "reviews",
+          "status"
+        ],
+        "properties": {
+          "schema_version": {"const": 1},
+          "retention_id": {"$ref": "#/$defs/id"},
+          "learner_reference": {"type": "string", "minLength": 1},
+          "competency_id": {"$ref": "#/$defs/id"},
+          "original_evidence_refs": {"$ref": "#/$defs/strings"},
+          "reviews": {"type": "array", "items": {"type": "object"}},
+          "status": {
+            "enum": [
+              "not_scheduled",
+              "scheduled",
+              "due",
+              "overdue",
+              "completed",
+              "reassessment_required",
+              "insufficient_evidence",
+              "deferred"
+            ]
+          }
+        }
+      }
+    },
+    "interventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "intervention_id",
+          "target_gap",
+          "selected_activity_reference"
+        ],
+        "properties": {
+          "schema_version": {"const": 1},
+          "intervention_id": {"$ref": "#/$defs/id"},
+          "target_gap": {"type": "string", "minLength": 1},
+          "selected_activity_reference": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._:-]*$"},
+    "strings": {"type": "array", "items": {"type": "string"}}
+  }
+}

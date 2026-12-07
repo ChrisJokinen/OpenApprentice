@@ -13,11 +13,19 @@ import sys
 import traceback
 from collections.abc import Sequence
 from dataclasses import asdict, replace
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, cast
 from uuid import uuid4
 
 from open_apprentice import __version__
+from open_apprentice.adaptive_learning import (
+    LocalAdaptiveLearningStore,
+    RecommendationStatus,
+    build_learning_state,
+    learning_path_from_dict,
+    retention_record_from_dict,
+)
 from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
 from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
 from open_apprentice.assessment import (
@@ -743,6 +751,312 @@ def _run_assignment(
     raise InvalidInputError(f"Unsupported assignment command {action!r}.")
 
 
+def _run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    store = LocalAdaptiveLearningStore(environment)
+    action = args.learning_command
+    profile = LocalCompetencyStore(environment).load()
+
+    if action == "export":
+        store.export_file(args.destination.expanduser())
+        print(f"Exported local adaptive learning records to {args.destination}.")
+        return 0
+    if action == "import":
+        store.import_file(args.source.expanduser())
+        print(
+            "Imported local adaptive learning records; existing records were preserved."
+        )
+        return 0
+
+    if action in {"plan", "recommend"}:
+        if profile is None:
+            raise InvalidInputError(
+                "Adaptive planning requires a local competency profile."
+            )
+        curricula = LocalCurriculumStore(environment)
+        curriculum = curricula.get(args.curriculum_id, args.curriculum_version)
+        document = store.load()
+        stored_paths = cast(list[dict[str, object]], document["learning_paths"])
+        previous_raw = next(
+            (
+                item
+                for item in reversed(stored_paths)
+                if item.get("learner_reference") == profile.student_id
+                and item.get("curriculum_id") == curriculum.curriculum_id
+            ),
+            None,
+        )
+        previous = learning_path_from_dict(previous_raw) if previous_raw else None
+        previous_retention = tuple(
+            retention_record_from_dict(item)
+            for item in cast(list[dict[str, object]], document["retention_records"])
+            if item.get("learner_reference") == profile.student_id
+        )
+
+        assignment_store = LocalAssignmentStore(environment)
+        assignment_definitions = {
+            (item.assignment_id, item.version): item
+            for item in assignment_store.list_assignments()
+        }
+        assignment_records = tuple(
+            (
+                assignment_definitions[
+                    (instance.assignment_id, instance.assignment_version)
+                ],
+                instance,
+            )
+            for instance in assignment_store.list_instances()
+            if (instance.assignment_id, instance.assignment_version)
+            in assignment_definitions
+        )
+        assessment_store = LocalAssessmentStore(environment)
+        assessment_definitions = {
+            (item.assessment_id, item.version): item
+            for item in assessment_store.list_assessments()
+        }
+        assessment_records = tuple(
+            (
+                assessment_definitions[
+                    (instance.assessment_id, instance.assessment_version)
+                ],
+                instance,
+            )
+            for instance in assessment_store.list_instances()
+            if (instance.assessment_id, instance.assessment_version)
+            in assessment_definitions
+        )
+        state = build_learning_state(
+            profile,
+            curriculum,
+            curriculum_path_id=args.curriculum_path,
+            assignments=assignment_records,
+            assessments=assessment_records,
+            previous_path=previous,
+            previous_retention=previous_retention,
+        )
+        store.save_state(state)
+        print(
+            f"Proposed path {state.current_path.path_id} for "
+            f"{curriculum.curriculum_id}@{curriculum.curriculum_version} "
+            f"({curriculum.language_id} {curriculum.language_version})."
+        )
+        if state.current_objective_ids:
+            print(f"Next objective: {state.current_objective_ids[0]}")
+        else:
+            print("All required objectives have qualifying evidence.")
+        if state.recommendations:
+            print("Recommendations:")
+            for recommendation in state.recommendations:
+                print(
+                    f"- {recommendation.recommendation_id}: "
+                    f"{recommendation.kind.value} {recommendation.objective_id} "
+                    f"[{recommendation.priority.value}; "
+                    f"{recommendation.confidence.value}]"
+                )
+                print(f"  {recommendation.explanation}")
+        else:
+            print("No new recommendations; current evidence supports this path.")
+        print("The path is a proposal; competency records were not changed.")
+        return 0
+
+    document = store.load()
+    if profile is None:
+        raise InvalidInputError("No local competency profile exists.")
+    learner_id = profile.student_id
+    if action == "path":
+        paths = cast(list[dict[str, object]], document["learning_paths"])
+        path = next(
+            (
+                item
+                for item in reversed(paths)
+                if item.get("learner_reference") == learner_id
+            ),
+            None,
+        )
+        if path is None:
+            print("No proposed learning path; use `apprentice learning plan`.")
+            return 0
+        print(
+            f"Path {path['path_id']}: {path['curriculum_id']}@"
+            f"{path['curriculum_version']} ({path['language_id']} "
+            f"{path['language_version']})"
+        )
+        for item in cast(list[dict[str, object]], path["activities"]):
+            marker = "required" if item["required"] else "optional"
+            print(f"- {item['objective_id']} [{item['state']}; {marker}]")
+            print(f"  {item['explanation']}")
+        return 0
+    if action in {"next", "history"}:
+        if action == "history":
+            decisions = cast(list[dict[str, object]], document["adaptation_decisions"])
+            learner_decisions = [
+                item
+                for item in decisions
+                if item.get("learner_reference") == learner_id
+            ]
+            if not learner_decisions:
+                print("No adaptation decisions have been recorded.")
+                return 0
+            for decision in learner_decisions:
+                previous_path_ref = decision["previous_path_id"] or "initial"
+                print(
+                    f"{decision['decided_at']}: {previous_path_ref} -> "
+                    f"{decision['new_path_id']} [{decision['confidence']}]"
+                )
+                print(f"  {decision['explanation']}")
+                print(
+                    "  Evidence: "
+                    + (
+                        ", ".join(cast(list[str], decision["trigger_evidence_refs"]))
+                        or "none"
+                    )
+                )
+            return 0
+        recommendations = cast(list[dict[str, object]], document["recommendations"])
+        learner_actions = cast(list[dict[str, object]], document["learner_actions"])
+        latest_status = {
+            str(item["recommendation_id"]): str(item["status"])
+            for item in learner_actions
+        }
+        filtered = [
+            item
+            for item in recommendations
+            if item.get("learner_reference") == learner_id
+            and (
+                action == "history"
+                or latest_status.get(
+                    str(item["recommendation_id"]), str(item["status"])
+                )
+                not in {
+                    RecommendationStatus.REJECTED.value,
+                    RecommendationStatus.DEFERRED.value,
+                    RecommendationStatus.COMPLETED.value,
+                    RecommendationStatus.EXPIRED.value,
+                }
+            )
+        ]
+        if not filtered:
+            print("No stored recommendations.")
+            return 0
+        for recommendation_entry in filtered:
+            status = latest_status.get(
+                str(recommendation_entry["recommendation_id"]),
+                str(recommendation_entry["status"]),
+            )
+            print(
+                f"{recommendation_entry['recommendation_id']}: "
+                f"{recommendation_entry['kind']} "
+                f"{recommendation_entry['objective_id']} "
+                f"[{status}]"
+            )
+            print(f"  {recommendation_entry['explanation']}")
+        return 0
+    if action == "gaps":
+        if profile is None:
+            raise InvalidInputError("No local competency profile exists.")
+        insights = analyze_profile(profile)
+        if not insights:
+            print("Insufficient evidence to identify a competency gap.")
+            return 0
+        for insight in insights:
+            print(
+                f"{insight.kind.value}: {insight.competency_id} / "
+                f"{insight.dimension.value} [{insight.confidence.value}]"
+            )
+            print(f"  Evidence: {', '.join(insight.evidence_ids) or 'none'}")
+            print(f"  {insight.rationale}")
+        return 0
+    if action == "explain":
+        recommendation_id = args.recommendation_id
+        recommendations = cast(list[dict[str, object]], document["recommendations"])
+        recommendation_record = next(
+            (
+                value
+                for value in recommendations
+                if value.get("recommendation_id") == recommendation_id
+                and value.get("learner_reference") == learner_id
+            ),
+            None,
+        )
+        if recommendation_record is None:
+            raise InvalidInputError(f"Recommendation {recommendation_id!r} not found.")
+        print(f"Recommendation: {recommendation_id}")
+        print(f"Activity: {recommendation_record['activity_reference']}")
+        print(f"Reason: {recommendation_record['explanation']}")
+        print(
+            "Evidence: "
+            + (
+                ", ".join(cast(list[str], recommendation_record["evidence_refs"]))
+                or "none"
+            )
+        )
+        print(f"Review condition: {recommendation_record['review_condition']}")
+        return 0
+    if action in {"accept", "reject", "defer"}:
+        status = {
+            "accept": RecommendationStatus.ACCEPTED,
+            "reject": RecommendationStatus.REJECTED,
+            "defer": RecommendationStatus.DEFERRED,
+        }[action]
+        store.set_recommendation_status(
+            args.recommendation_id,
+            status,
+            learner_reference=learner_id,
+            explanation=args.note or f"Learner {action}ed this recommendation.",
+        )
+        print(f"Recorded learner decision: {status.value}.")
+        return 0
+    raise InvalidInputError(f"Unsupported learning command {action!r}.")
+
+
+def _run_retention(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    profile = LocalCompetencyStore(environment).load()
+    if profile is None:
+        print("No local competency profile exists.")
+        return 0
+    records = cast(
+        list[dict[str, object]],
+        LocalAdaptiveLearningStore(environment).load()["retention_records"],
+    )
+    learner_records = [
+        item for item in records if item.get("learner_reference") == profile.student_id
+    ]
+    if args.retention_command == "status":
+        print(f"Retention records: {len(learner_records)}")
+        for item in learner_records:
+            print(
+                f"{item['competency_id']}: {item['status']}; "
+                f"next review {item['next_review_at'] or 'not scheduled'}"
+            )
+        print("Retention status is separate from competency proficiency.")
+        return 0
+    today = datetime.now(UTC).date()
+    selected = learner_records
+    if args.retention_command == "due":
+        selected = [
+            item
+            for item in learner_records
+            if item.get("next_review_at") is not None
+            and date.fromisoformat(str(item["next_review_at"])) <= today
+        ]
+    if not selected:
+        print(
+            "No retention reviews are due."
+            if args.retention_command == "due"
+            else "No retention records."
+        )
+        return 0
+    for item in selected:
+        due = item.get("next_review_at")
+        overdue = due is not None and date.fromisoformat(str(due)) < today
+        status = "overdue" if overdue else str(item["status"])
+        print(
+            f"{item['retention_id']}: {item['competency_id']} [{status}; "
+            f"next review {due or 'not scheduled'}]"
+        )
+        print(f"  {item['explanation']}")
+    return 0
+
+
 def _run_assessment(
     args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
 ) -> int:
@@ -1270,6 +1584,63 @@ def _build_parser() -> argparse.ArgumentParser:
     command("status", "show local environment status")
     command("doctor", "check the local environment and available tools")
     command("progress", "show local registrations and session history")
+
+    learning_parser = command(
+        "learning", "inspect and propose an adaptive learning path"
+    )
+    learning_commands = learning_parser.add_subparsers(
+        dest="learning_command", required=True
+    )
+    for action, help_text in (
+        ("path", "show the latest proposed learning path"),
+        ("next", "show available next-activity recommendations"),
+        ("gaps", "show evidence-backed potential competency gaps"),
+        ("history", "show recorded adaptation decisions"),
+    ):
+        leaf = learning_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+    for action, help_text in (
+        ("plan", "derive and save a proposed path from local evidence"),
+        ("recommend", "generate recommendations for an approved curriculum"),
+    ):
+        leaf = learning_commands.add_parser(action, help=help_text)
+        leaf.add_argument("curriculum_id")
+        leaf.add_argument("--version", dest="curriculum_version")
+        leaf.add_argument("--curriculum-path")
+        _add_common_options(leaf)
+    learning_export = learning_commands.add_parser(
+        "export", help="export local adaptive records as JSON"
+    )
+    learning_export.add_argument("destination", type=Path)
+    _add_common_options(learning_export)
+    learning_import = learning_commands.add_parser(
+        "import", help="import local adaptive records without overwriting history"
+    )
+    learning_import.add_argument("source", type=Path)
+    _add_common_options(learning_import)
+    for action, help_text in (
+        ("explain", "explain a stored recommendation and its evidence"),
+        ("accept", "accept a recommendation"),
+        ("reject", "reject a recommendation"),
+        ("defer", "defer a recommendation"),
+    ):
+        leaf = learning_commands.add_parser(action, help=help_text)
+        leaf.add_argument("recommendation_id")
+        if action in {"accept", "reject", "defer"}:
+            leaf.add_argument("--note", help="optional learner decision note")
+        _add_common_options(leaf)
+
+    retention_parser = command("retention", "inspect local retention schedules")
+    retention_commands = retention_parser.add_subparsers(
+        dest="retention_command", required=True
+    )
+    for action, help_text in (
+        ("status", "show retention state and due dates"),
+        ("list", "list scheduled retention reviews"),
+        ("due", "list retention reviews due today or overdue"),
+    ):
+        leaf = retention_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
 
     agent_parser = command("agent", "inspect registered agent definitions")
     agent_commands = agent_parser.add_subparsers(dest="agent_command", required=True)
@@ -2327,6 +2698,10 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
 
     if command_name == "knowledge":
         _run_knowledge(args, environment)
+    elif command_name == "learning":
+        return _run_learning(args, environment)
+    elif command_name == "retention":
+        return _run_retention(args, environment)
     elif command_name == "assignment":
         return _run_assignment(args, environment, interactive)
     elif command_name == "assessment":

@@ -74,6 +74,9 @@ apprentice curriculum export|import
 apprentice [--path ENVIRONMENT] assignment list|generate|show|approve|start
                      |status|hint|question|explain|assistance|submit|complete
                      |pause|resume|retry|abandon|history
+apprentice [--path ENVIRONMENT] learning path|next|gaps|history|explain
+                     |plan|recommend|accept|reject|defer|import|export
+apprentice [--path ENVIRONMENT] retention status|list|due
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -321,6 +324,20 @@ redacted. `config validate` validates configuration, registries, profile,
 framework state, and session records. `config export` writes a sanitized copy
 of the main user configuration and refuses to overwrite an existing file.
 
+`learning plan CURRICULUM_ID` derives and stores a proposed path using an
+approved local curriculum and existing competency, assessment, and assignment
+records. Select an alternate curriculum route with `--curriculum-path`; choose
+a curriculum revision with `--version`. Planning does not make the path active
+or change competency records. `learning path|next|gaps|history|explain` inspect
+local results. `learning accept|reject|defer RECOMMENDATION_ID` appends the
+learner's decision and optional `--note`. Adaptive records can be explicitly
+exported and imported; import refuses to overwrite existing adaptive history.
+
+`retention list|status|due` shows locally scheduled reviews. Retention review
+activities are not executed by the CLI because there is no assessment runner
+for them yet. Review outcomes can be recorded through the typed adaptive
+learning API; they do not alter competency proficiency.
+
 ## Local environment structure
 
 ```text
@@ -338,6 +355,7 @@ environment/
 │   ├── records/agent-approvals/<uuid>.json
 │   ├── assignments/definitions/<assignment-id>/<version>.json
 │   ├── assignments/instances/<instance-id>.json
+│   ├── adaptive_learning/records.json
 │   ├── cache/
 │   ├── logs/apprentice.log
 │   └── tmp/
