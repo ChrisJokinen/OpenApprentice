@@ -23,7 +23,7 @@ open charter question unless the charter is also changed and approved.
 The decisions below are proposed records unless explicitly marked Accepted.
 They do not resolve unrelated charter questions.
 
-## Proposed ADR index
+## ADR index
 
 | ID | Decision title | Status | Human approval |
 | --- | --- | --- | --- |
@@ -42,6 +42,7 @@ They do not resolve unrelated charter questions.
 | 0013 | Evidence-based language discovery pipeline | Proposed | Architecture, security, and maintainer review |
 | 0014 | Canonical language knowledge model | Accepted | Explicit Section 8 implementation request |
 | 0015 | Local curriculum proposals and knowledge snapshots | Accepted | Explicit Section 9 design choices |
+| 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

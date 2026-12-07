@@ -29,6 +29,7 @@ until there is an approved design and concrete content.
 | `docs/` | Contributors maintain project specifications and development documentation; charter changes require maintainer review. |
 | `src/open_apprentice/` | Framework contributors own the installable Python package. Keep provider, language, curriculum, learning, and security boundaries explicit as those components are approved and implemented. |
 | `src/open_apprentice/knowledge/` | Canonical typed language knowledge contracts and the storage interface; keep discovery evidence and learner data separate. |
+| `src/open_apprentice/refresher/` | Section 10 refresher and migration planning; consume the canonical knowledge and curriculum APIs and keep migration records local. |
 | `tests/unit/` | Contributors own deterministic tests for individual behavior. Add integration, contract, security, and end-to-end areas when those test suites have concrete responsibilities. |
 | `scripts/` | Maintainers own repository-only validation and maintenance helpers; these are not application APIs. |
 | `src/open_apprentice/agent_definitions/` | Canonical packaged provider-independent agent contracts; do not duplicate them in provider directories or runtime caches. |
