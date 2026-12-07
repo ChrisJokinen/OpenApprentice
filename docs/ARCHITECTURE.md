@@ -345,20 +345,35 @@ assistance; provenance; evidence quality; confidence; and historical
 interpretations. Deterministic analysis is advisory and does not create
 evaluations. See the [Competency specification](COMPETENCY_SPECIFICATION.md).
 
-Assessment execution and competency-evidence production remain future work.
-The current CLI inspects profiles and reports but does not award competency.
-No Go competency taxonomy is inferred from the partial language knowledge
-model. Assignment completion evidence is explicitly unverified until a future
-assessment subsystem validates it.
+Section 13 implements schema-versioned assessment definitions, plans,
+instances, attempts, evidence references, verification records, criterion
+findings, results, and append-only human review decisions in
+`open_apprentice.assessment`. Local data is stored under
+`.apprentice/assessments/`. Plans are validated against the existing
+competency profile and objective mappings; results retain the assessment
+version and do not assign proficiency levels.
 
-Deterministic evidence includes compiler success, test output, static
-analysis, execution traces, and replayable fixtures. AI observations are
-separate recommendations or interpretations. The authorized assessor
-agent may propose competency conclusions, but cannot bypass the
-deterministic evidence contract or modify historical results silently.
+The evaluator checks explicit criterion findings, evidence references,
+required evidence kinds, caller-supplied verification records, conflicts,
+confidence, assistance, and declared pass criteria. An assessment outcome is
+not a competency proficiency or mastery decision. Validated evidence may be
+appended to the existing Competency Model, but no competency evaluation or
+proficiency is created automatically. Section 12 assignment completion is
+adapted as unverified evidence only.
 
-Reassessment is independent from initial assignment completion. A student
-may receive practice and feedback without receiving a mastery award.
+The current CLI imports, validates, publishes, starts, submits, reports,
+reviews, retakes, exports, and deletes local assessment records. Typed APIs
+record evidence, verification, assistance, explanations, and criterion
+findings. Verification records are supplied by callers: no compiler, tests,
+static analyzer, or learner code is executed by this repository. No approved
+sandbox, packaged Go competency taxonomy, assessment catalog, or
+assessment-specific AI agent is implemented. The generic Review Assistant is
+not an assessor. AI-attributed findings are advisory and require review.
+
+Reassessment appends an attempt and preserves previous results. The engine
+does not implement retention or adaptive scheduling. See the
+[Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,
+CLI behavior, privacy boundaries, examples, and known limitations.
 
 ### 4.10 Learning Intelligence Engine
 
@@ -376,8 +391,9 @@ The Section 11 implementation stores competency definitions, evidence,
 evaluations, and profile metadata separately from existing student preference
 YAML under `.apprentice/competency/profile.json`. It uses schema version 1,
 atomic local writes, append APIs, and confirmed deletion of that one profile
-file. Assignment attempts, retention records, and assessment producers do
-not yet exist.
+file. Assessment definitions and attempts live separately under
+`.apprentice/assessments/`; validated assessment findings may append
+competency evidence without mutating earlier evidence or evaluations.
 
 Student records are a local, versioned, append-oriented store:
 
@@ -417,8 +433,9 @@ boundary.
 ### 4.13 Execution and Security Sandbox
 
 All student code, downloaded dependencies, packages, and AI-generated code
-are untrusted. Execution occurs in an isolated environment with filesystem,
-network, process, timeout, CPU, memory, user, and dependency controls.
+are untrusted. The sandbox contract below is an architectural requirement,
+not an implemented capability in this checkout; assessment commands do not
+execute learner code.
 
 The sandbox interface provides:
 

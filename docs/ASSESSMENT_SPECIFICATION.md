@@ -1,0 +1,278 @@
+# Assessment and Verification Engine
+
+## Status and boundaries
+
+Section 13 adds local, schema-version-1 assessment definitions and learner
+instances in `open_apprentice.assessment`. It consumes the Section 11
+competency profile and the Section 12 assignment evidence contracts. It does
+not replace the competency model, award proficiency, manage retention or
+adaptive scheduling, execute learner code, or connect an AI grader.
+
+The assessment package separates reusable definitions and plans, instance
+attempt history, evidence references, verification records, criterion
+findings, human review decisions, and competency-evidence submission. The
+machine-generated outcome remains distinct from an appended human
+finalization decision. Passing an assessment does not imply that a competency
+was mastered.
+
+| Dependency | Current use | Limitation |
+| --- | --- | --- |
+| Section 8 Language Knowledge Model | Exact language IDs and versions can be recorded by the definition and attempt. | No assessment-level language-version cross-check is wired to `KnowledgeStore`. |
+| Section 11 Competency Model | Plan targets are validated against a local competency profile. Validated criterion evidence can be appended through `LocalCompetencyStore`. | Evidence submission does not create proficiency evaluations; there is no packaged Go taxonomy. |
+| Section 12 Assignment Engine | `assignment_evidence_record` adapts assignment evidence into an assessment reference. | Imported assignment completion is always `unverified`; it does not prove correctness or independence. |
+| Agent Framework and providers | No assessment integration is enabled. | The generic Review Assistant output does not satisfy the assessment-specific evidence/rubric contract. |
+| Sandbox and execution | Verification results can be recorded as structured inputs. | No approved sandbox exists. The assessment engine never runs compilers, tests, scripts, or submitted code. |
+| CLI | Local import, validation, publication, start, submission references, status, history, results, review, retake, export, and deletion are exposed. | Adding evidence, verification results, criterion findings, and assistance events is currently a typed Python API workflow. |
+
+These are implementation boundaries rather than claims that future systems
+exist. In particular, provider permission profiles are not an execution
+sandbox and do not authorize learner-code execution.
+
+## Definitions, plans, rubrics, and validation
+
+`Assessment` is a reusable versioned definition. Its `AssessmentPlan` declares
+target competency dimensions, curriculum objective IDs, tasks, evidence
+requirements, verification requirements, observable rubric criteria, pass
+conditions, and limitations. A criterion records what it measures, why it is
+relevant, how it is observed, and which competency dimension and evidence
+requirements it maps to. Criterion outcomes are categorical; there are no
+aggregate percentages or inferred proficiency levels.
+
+The current assessment taxonomy supports diagnostic, formative, summative,
+practical implementation, debugging, code review, conceptual, interactive or
+oral, independent challenge, and version compatibility assessments. A
+definition may combine types. A rubric measures only the criteria explicitly
+declared by its plan; it does not claim that one assessment covers every
+competency dimension.
+
+Plan validation checks internal references and, when provided, target
+competencies, dimensions, objective mappings, language IDs, and versions
+against the local profile or caller-provided reference sets. The CLI
+`assessment validate` checks the current local profile. A definition cannot
+be published or started unless competency and objective references validate.
+The framework does not infer a competency taxonomy from a curriculum or
+language knowledge model.
+
+Rubric outcomes are `not_evaluated`, `insufficient_evidence`,
+`not_demonstrated`, `partially_demonstrated`, `demonstrated`,
+`exceeded_expectations`, and `requires_human_review`. Pass criteria explicitly
+name required criteria and whether required verification, human review, and
+independence are required. No rubric outcome is automatically converted to a
+Section 11 proficiency level.
+
+Assessment definitions and learner instances are JSON Schema 2020-12
+documents under `src/open_apprentice/schemas/`. Unsupported schema versions
+are rejected. Definitions are saved once per semantic version. Changing a
+rubric requires a new assessment version; attempts retain the exact ID and
+version evaluated.
+
+## Lifecycle and attempt history
+
+Assessment definitions use `draft`, `review_required`, `available`, and
+`deprecated` lifecycle values. Instances separately track scheduled,
+in-progress, submitted, verification, review, additional-evidence, completed,
+cancelled, and abandoned states. Outcomes are recorded in an
+`AssessmentResult`, not in the instance lifecycle field.
+
+Each learner instance contains sequential attempts. Retakes append a new
+attempt and retain previous evidence, verification results, findings,
+assistance records, and review decisions. Submissions store references only;
+the assessment store does not open referenced files or copy source trees.
+
+Assessment records are stored privately under:
+
+```text
+.apprentice/assessments/definitions/<assessment-id>/<version>.json
+.apprentice/assessments/instances/<instance-id>.json
+```
+
+Writes use the existing atomic local-write helper and mutation lock. Export
+refuses to overwrite a file. Deletion removes one explicitly named instance
+after confirmation; assessment definitions and competency records are not
+deleted as a side effect.
+
+## Evidence and provenance
+
+`EvidenceRecord` stores a stable reference, origin, timestamp, assessment,
+instance and attempt IDs, competency and dimension, language/version,
+verifier/reviewer identity where known, method, assistance level, reliability
+class, original/derived/interpreted relationship, observation, and
+limitations. It does not duplicate learner code or conversations. Reliability
+classes distinguish deterministic machine results, direct demonstrations,
+learner explanations, AI interpretations, human observations, historical
+evidence, and unverified evidence.
+
+Conflicts are explicit records referencing at least two evidence IDs. They
+remain in the attempt and require review; the evaluator does not select one
+observation and discard the other. Missing assistance is represented as
+unknown. A0/A1 performance is not considered independently demonstrated
+merely because no assistance was logged. Independent pass conditions require
+complete explicit assistance records and a subsequent independent
+demonstration record.
+
+`assignment_evidence_record` references an existing Section 12
+`AssignmentEvidence` by its owning instance, attempt, and evidence IDs. It
+preserves the original timestamp, language, objective, competency, assistance,
+and limitations, but classifies the record as unverified. Assignment
+completion alone cannot satisfy correctness, test, or independence claims.
+
+## Verification
+
+`VerificationResult` records the declared method and requirement, verifier,
+toolchain and version, inputs, environment, diagnostics, timestamp, exit
+status, timeout/resource-limit state, reproducibility, evidence references,
+and limitations. Distinct states include not run, passed, failed, timed out,
+resource limited, execution failure, infrastructure failure, and unsupported.
+A passed record requires exit status zero and no timeout or resource limit.
+Infrastructure failures and checks not run cannot be described as learner
+failures.
+
+The engine only records verification results supplied by a caller. It does
+not execute or authenticate the named verifier, confirm reproducibility, or
+claim that a command ran. An embedding verifier must enforce the approved
+execution boundary and provide trustworthy records. Since this repository
+does not yet implement the approved sandbox, the CLI provides no
+`assessment verify run` command and the assessment package does not provide
+an unsafe subprocess fallback.
+
+## Evaluation, assistance, and review
+
+`evaluate_attempt` accepts explicit criterion findings and checks that they
+reference defined criteria and available evidence with matching competency
+and dimension. It checks required evidence kinds, required verification
+status, configured pass criteria, conflicts, AI interpretation markers, and
+assistance policy. Missing or unsupported verification yields additional
+evidence rather than a pass. An actual failed required verification or
+not-demonstrated required criterion yields a failed outcome. Conflicts,
+low-confidence findings, and AI interpretations require human review.
+
+The outcome includes individual criterion findings, evidence and verification
+references, assistance classification, categorical confidence, limitations,
+unresolved issues, rationale, and recommendations. It does not expose
+internal AI reasoning. The deterministic evaluator is a decision function
+over supplied records; it does not observe learner behavior or independently
+validate caller-supplied evidence.
+
+Human reviewers can append decisions to accept or reject a finding, request
+evidence, require reassessment, or finalize an outcome with an override
+rationale. The original findings and original machine outcome remain
+unchanged. A reviewer ID is a local audit label, not authentication or proof
+of reviewer authority.
+
+The A0-A4 assistance levels are imported from Section 11. Per-task
+restrictions are validated when assistance is recorded. AI-generated or
+AI-modified code must be recorded as A4 from an AI provider. Assisted
+performance remains distinguishable from subsequent independent
+reproduction; formative assistance is recorded but not inherently a failure.
+
+## Competency integration
+
+`submit_competency_evidence` appends criterion evidence through the existing
+`LocalCompetencyStore`. It requires referenced profile competencies and
+evidence, excludes AI-interpreted findings, and requires final human review
+when the assessment result is review-gated. It does not create a
+`CompetencyEvaluation`, set a proficiency level, or mark mastery. The
+Competency Model remains the only owner of proficiency and evidence history.
+Duplicate submissions are rejected by the existing evidence-ID uniqueness
+check rather than silently replacing records.
+
+## AI and provider limitations
+
+No live AI assessment is implemented. The repository's Review Assistant
+returns general review findings but does not produce criterion IDs,
+assessment evidence references, confidence, limitations, and follow-up
+verification in the contract required here. The runtime has no assessment
+agent definition, and the CLI intentionally does not invoke providers. The
+assessment evaluator treats AI-attributed findings as advisory and requires
+human review; it does not award competency mastery.
+
+An eventual AI integration must use `AgentRuntime` and the existing provider
+adapters, preserve evidence references, distinguish observations from
+interpretations, validate output against an assessment-specific contract, and
+never claim execution without a real verifier result. It must not upload
+assessment material without the existing provider disclosure/permission
+flow.
+
+## CLI
+
+```text
+apprentice assessment list
+apprentice assessment import DEFINITION.json
+apprentice assessment show ASSESSMENT_ID [--version VERSION]
+apprentice assessment plan ASSESSMENT_ID [--version VERSION]
+apprentice assessment validate ASSESSMENT_ID [--version VERSION]
+apprentice assessment publish ASSESSMENT_ID [--version VERSION] [--yes]
+apprentice assessment start ASSESSMENT_ID [--version VERSION]
+apprentice assessment submit INSTANCE_ID --deliverable NAME=REFERENCE
+apprentice assessment status [INSTANCE_ID]
+apprentice assessment history [ASSESSMENT_ID]
+apprentice assessment results INSTANCE_ID
+apprentice assessment review INSTANCE_ID --reviewer ID --decision DECISION --explanation TEXT
+apprentice assessment retake INSTANCE_ID
+apprentice assessment export INSTANCE_ID DESTINATION
+apprentice assessment delete INSTANCE_ID [--yes]
+```
+
+`import` accepts a schema-valid draft JSON definition, not an already
+published assessment. `submit` stores references and does not read or execute
+them. Results and criterion details are available after an embedding Python
+caller records evidence, verification, and findings through the typed API.
+There is no CLI command that fabricates missing evaluation data.
+
+## Example typed workflow
+
+The complete synthetic definition and lifecycle fixtures live in
+`tests/unit/test_assessment.py`. A caller first creates an `Assessment` whose
+plan contains explicit tasks, evidence requirements, verification
+requirements, rubric, and pass criteria; saves it; validates its competency
+references against a local profile; publishes it; starts an instance; then
+records learner and verifier evidence. The following illustrates a
+verification record only; constructing this object does not run a test:
+
+```python
+VerificationResult(
+    verification_id="verify-unit-tests-01",
+    requirement_id="run-tests",
+    method="tests",
+    verifier_id="approved-local-verifier",
+    toolchain="go test",
+    toolchain_version="go1.27.3",
+    input_references=("workspace/main.go",),
+    environment="caller-provided execution environment",
+    status=VerificationStatus.PASSED,
+    diagnostics="",
+    occurred_at="2026-12-07T00:15:00Z",
+    exit_status=0,
+    timed_out=False,
+    resource_limited=False,
+    reproducible=None,
+    evidence_ids=(),
+    limitations=("The assessment engine did not execute this verifier.",),
+)
+```
+
+After evidence has been recorded, `evaluate_attempt` consumes criterion
+findings and returns an `AssessmentResult` such as:
+
+```text
+outcome: additional_evidence_required
+criterion implementation: demonstrated (evidence: evidence-source-01)
+verification run-tests: not_run
+confidence: moderate
+limitations: required verification was not completed successfully
+```
+
+This is a report shape, not a claim that the example check ran. A `passed`
+assessment outcome means only that the plan's explicit criteria and pass
+conditions were met using the supplied records; it is not competency mastery.
+
+## Known limitations
+
+- There is no approved sandbox, execution, compiler, test, or static-analysis integration.
+- Verification results are caller-supplied records; verifier identity is not authenticated.
+- There is no shipped assessment catalog, Go competency taxonomy, or assessment-specific AI agent.
+- The CLI cannot yet collect rubric evidence or criterion findings; use the typed API.
+- Language versions can be recorded but are not checked against the Language Knowledge Model automatically.
+- Human reviewer IDs are labels; there is no identity or authorization service.
+- Result confidence is categorical and is not a probability.
+- Retention, decay, spaced repetition, and adaptive scheduling are excluded.

@@ -7,6 +7,7 @@ import json
 import logging
 import logging.handlers
 import os
+import platform
 import shutil
 import sys
 import traceback
@@ -19,6 +20,14 @@ from uuid import uuid4
 from open_apprentice import __version__
 from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
 from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
+from open_apprentice.assessment import (
+    AssessmentLifecycle,
+    AssessmentOutcome,
+    LocalAssessmentStore,
+    ReviewDecision,
+    ReviewDecisionKind,
+)
+from open_apprentice.assessment.models import assessment_from_dict
 from open_apprentice.assignments import (
     AssignmentRequest,
     AssignmentType,
@@ -62,8 +71,10 @@ from open_apprentice.environment import (
     initialize_environment,
     safe_child,
     utc_now,
+    validate_document,
 )
 from open_apprentice.errors import (
+    ConfigurationError,
     InvalidInputError,
     OpenApprenticeError,
     UnsafePathError,
@@ -732,6 +743,297 @@ def _run_assignment(
     raise InvalidInputError(f"Unsupported assignment command {action!r}.")
 
 
+def _run_assessment(
+    args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
+) -> int:
+    store = LocalAssessmentStore(environment)
+    action = args.assessment_command
+    if action == "import":
+        source = args.source
+        if source.is_symlink() or not source.is_file():
+            raise InvalidInputError(
+                "Assessment source must be a regular, non-symlink file."
+            )
+        try:
+            if source.stat().st_size > 2 * 1024 * 1024:
+                raise InvalidInputError("Assessment definition exceeds 2 MiB.")
+            raw: object = json.loads(source.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ConfigurationError(
+                f"Could not read assessment definition: {exc}"
+            ) from exc
+        if not isinstance(raw, dict):
+            raise ConfigurationError("Assessment definition must be a JSON object.")
+        validate_document(raw, "assessment_definition")
+        assessment = assessment_from_dict(cast(dict[str, object], raw))
+        if assessment.lifecycle == AssessmentLifecycle.AVAILABLE:
+            raise InvalidInputError(
+                "Imported assessments must be drafts or require review."
+            )
+        store.save_assessment(assessment)
+        print(
+            f"Imported draft {assessment.assessment_id}@{assessment.version}; "
+            "it is not available until validated and published."
+        )
+        return 0
+    if action == "list":
+        definitions = store.list_assessments()
+        if not definitions:
+            print("No local assessment definitions.")
+        for item in definitions:
+            types = ", ".join(
+                assessment_type.value for assessment_type in item.assessment_types
+            )
+            print(
+                f"{item.assessment_id}@{item.version}: {item.name} "
+                f"({item.lifecycle.value}; {types})"
+            )
+        return 0
+    if action in {"show", "plan", "validate", "publish"}:
+        assessment = store.get_assessment(args.assessment_id, args.version)
+        if action == "show":
+            print(f"Assessment: {assessment.assessment_id}@{assessment.version}")
+            print(f"Name: {assessment.name}")
+            print(f"Lifecycle: {assessment.lifecycle.value}")
+            print(
+                "Types: "
+                + ", ".join(item.value for item in assessment.assessment_types)
+            )
+            print(f"Language: {assessment.language_id or 'not language-specific'}")
+            print(f"Objectives: {', '.join(assessment.plan.curriculum_objective_ids)}")
+            print(
+                "Competencies: "
+                + ", ".join(
+                    item.competency_id for item in assessment.plan.target_competencies
+                )
+            )
+            print("Instructions:")
+            for instruction in assessment.instructions:
+                print(f"- {instruction}")
+            print(f"Deliverables: {', '.join(assessment.deliverables)}")
+            return 0
+        if action == "plan":
+            print(f"Assessment plan: {assessment.assessment_id}@{assessment.version}")
+            for task in assessment.plan.tasks:
+                print(f"Task {task.task_id}: {task.description}")
+            print("Rubric:")
+            for criterion in assessment.plan.rubric:
+                print(
+                    f"- {criterion.criterion_id}: {criterion.title} "
+                    f"({criterion.competency_id}/{criterion.dimension.value})"
+                )
+                print(f"  Measures: {criterion.measures}")
+                print(f"  Observable: {'; '.join(criterion.observable_indicators)}")
+            print(
+                "Required pass criteria: "
+                + ", ".join(assessment.plan.pass_criteria.required_criterion_ids)
+            )
+            print(
+                "Limitations: "
+                + ("; ".join(assessment.plan.limitations) or "none declared")
+            )
+            return 0
+        if action == "validate":
+            profile = LocalCompetencyStore(environment).load()
+            issues = store.validate_assessment(
+                assessment.assessment_id, assessment.version, profile
+            )
+            if issues:
+                raise InvalidInputError(
+                    "Assessment validation failed: " + " ".join(issues)
+                )
+            print(
+                f"Validated {assessment.assessment_id}@{assessment.version}; "
+                "competency and objective references are available."
+            )
+            return 0
+        if not _confirm(
+            f"Publish assessment {assessment.assessment_id}@{assessment.version}?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Assessment publication was not confirmed.")
+        profile = LocalCompetencyStore(environment).load()
+        if profile is None:
+            raise InvalidInputError(
+                "Publishing an assessment requires a reviewed competency profile."
+            )
+        published = store.publish_assessment(
+            assessment.assessment_id, assessment.version, profile
+        )
+        print(f"Published {published.assessment_id}@{published.version}.")
+        return 0
+    if action == "start":
+        profile = LocalCompetencyStore(environment).load()
+        if profile is None:
+            raise InvalidInputError(
+                "Starting an assessment requires a local competency profile."
+            )
+        instance = store.start(
+            args.assessment_id,
+            args.version,
+            profile,
+            environment_description=(
+                f"{platform.system()} {platform.machine()}; "
+                f"Python {platform.python_version()}"
+            ),
+            language_version=args.language_version,
+        )
+        print(
+            f"Started {instance.assessment_id}@{instance.assessment_version}; "
+            f"instance {instance.instance_id}, attempt 1."
+        )
+        return 0
+    if action == "submit":
+        parsed: list[tuple[str, str]] = []
+        for value in args.deliverable:
+            name, separator, reference = value.partition("=")
+            if not separator or not name.strip() or not reference.strip():
+                raise InvalidInputError("Deliverables must use name=reference syntax.")
+            parsed.append((name.strip(), reference.strip()))
+        if len({name for name, _ in parsed}) != len(parsed):
+            raise InvalidInputError("Deliverable names must be unique.")
+        for name, reference in parsed:
+            store.add_deliverable(args.instance_id, name, reference)
+        instance = store.submit(args.instance_id)
+        print(
+            f"Submitted assessment attempt {instance.current_attempt.number}. "
+            "References were recorded; no code was executed or verified."
+        )
+        return 0
+    if action == "status":
+        instances = (
+            (store.get_instance(args.instance_id),)
+            if args.instance_id
+            else store.list_instances()
+        )
+        if not instances:
+            print("No local assessment instances.")
+        for instance in instances:
+            result = instance.current_attempt.result
+            print(
+                f"{instance.instance_id}: {instance.status.value}; "
+                f"assessment={instance.assessment_id}@{instance.assessment_version}; "
+                f"attempt={instance.current_attempt.number}; "
+                f"outcome={result.outcome.value if result else 'not evaluated'}"
+            )
+        return 0
+    if action == "history":
+        instances = store.list_instances()
+        if args.assessment_id:
+            instances = tuple(
+                item for item in instances if item.assessment_id == args.assessment_id
+            )
+        if not instances:
+            print("No matching assessment history.")
+        for instance in instances:
+            print(
+                f"{instance.assessment_id}@{instance.assessment_version}: "
+                f"{instance.instance_id} ({instance.status.value})"
+            )
+            for attempt in instance.attempts:
+                result = attempt.result
+                print(
+                    f"  Attempt {attempt.number}: {attempt.status.value}; "
+                    f"evidence={len(attempt.evidence)}; "
+                    f"verifications={len(attempt.verifications)}; "
+                    f"outcome={result.outcome.value if result else 'not evaluated'}"
+                )
+        return 0
+    if action == "results":
+        instance = store.get_instance(args.instance_id)
+        for attempt in instance.attempts:
+            result = attempt.result
+            if result is None:
+                print(f"Attempt {attempt.number}: no assessment result recorded.")
+                continue
+            print(
+                f"Attempt {attempt.number}: {result.outcome.value} "
+                f"(confidence: {result.confidence.value})"
+            )
+            print(result.explanation)
+            for finding in result.criterion_findings:
+                print(
+                    f"- {finding.criterion_id}: {finding.outcome.value}; "
+                    f"evidence={', '.join(finding.evidence_ids) or 'none'}"
+                )
+                print(f"  {finding.explanation}")
+            if result.limitations:
+                print("Limitations:")
+                for limitation in result.limitations:
+                    print(f"- {limitation}")
+            if result.review_decisions:
+                print("Human review decisions:")
+                for decision in result.review_decisions:
+                    print(
+                        f"- {decision.reviewer_id}: {decision.decision.value}"
+                        + (
+                            f" -> {decision.final_outcome.value}"
+                            if decision.final_outcome
+                            else ""
+                        )
+                    )
+        return 0
+    if action == "review":
+        instance = store.get_instance(args.instance_id)
+        result = instance.current_attempt.result
+        if result is None:
+            raise InvalidInputError("No assessment result is available for review.")
+        decision_kind = ReviewDecisionKind(args.decision)
+        final_outcome = (
+            AssessmentOutcome(args.outcome) if args.outcome is not None else None
+        )
+        decision = ReviewDecision(
+            decision_id=f"review-{uuid4()}",
+            reviewer_id=args.reviewer,
+            decided_at=utc_now(),
+            decision=decision_kind,
+            explanation=args.explanation,
+            evidence_ids=tuple(args.evidence_id or ()),
+            criterion_id=args.criterion_id,
+            override_rationale=args.override_rationale,
+            final_outcome=final_outcome,
+        )
+        updated = store.append_review_decision(args.instance_id, decision)
+        print(
+            f"Recorded {decision_kind.value} by {args.reviewer}. "
+            "Original assessment findings and outcome remain in history."
+        )
+        if updated.current_attempt.result is not None:
+            final_decisions = [
+                item
+                for item in updated.current_attempt.result.review_decisions
+                if item.final_outcome is not None
+            ]
+            if final_decisions:
+                final_outcome = final_decisions[-1].final_outcome
+                if final_outcome is not None:
+                    print(f"Human-finalized outcome: {final_outcome.value}")
+        return 0
+    if action == "retake":
+        instance = store.retake(args.instance_id)
+        print(
+            f"Started attempt {instance.current_attempt.number}; earlier assessment "
+            "attempts and results remain preserved."
+        )
+        return 0
+    if action == "export":
+        store.export_instance(args.instance_id, args.destination)
+        print(f"Exported assessment instance to {args.destination}.")
+        return 0
+    if action == "delete":
+        if not _confirm(
+            f"Delete assessment instance {args.instance_id}?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Assessment deletion was not confirmed.")
+        store.delete_instance(args.instance_id, confirmed=True)
+        print(f"Deleted assessment instance {args.instance_id}.")
+        return 0
+    raise InvalidInputError(f"Unsupported assessment command {action!r}.")
+
+
 def _run_refresher(args: argparse.Namespace) -> None:
     knowledge = JsonKnowledgeStore().get(args.language_id)
     target_version = args.target_version or (
@@ -1299,6 +1601,99 @@ def _build_parser() -> argparse.ArgumentParser:
         elif action == "submit":
             leaf.add_argument("work_reference")
         _add_common_options(leaf)
+
+    assessment_parser = command(
+        "assessment", "manage local assessment definitions and learner attempts"
+    )
+    assessment_commands = assessment_parser.add_subparsers(
+        dest="assessment_command", required=True
+    )
+    assessment_list = assessment_commands.add_parser(
+        "list", help="list local assessment definitions"
+    )
+    _add_common_options(assessment_list)
+    assessment_import = assessment_commands.add_parser(
+        "import", help="validate and import a local JSON assessment definition"
+    )
+    assessment_import.add_argument("source", type=Path)
+    _add_common_options(assessment_import)
+    for action, help_text in (
+        ("show", "show assessment metadata and instructions"),
+        ("plan", "show assessment objectives, tasks, evidence, and rubric"),
+        ("validate", "validate assessment references against the local profile"),
+        ("publish", "publish a validated draft assessment"),
+    ):
+        leaf = assessment_commands.add_parser(action, help=help_text)
+        leaf.add_argument("assessment_id")
+        leaf.add_argument("--version", default="1.0.0")
+        if action == "publish":
+            leaf.add_argument("--yes", action="store_true")
+        _add_common_options(leaf)
+    assessment_start = assessment_commands.add_parser(
+        "start", help="start an available assessment for the local learner"
+    )
+    assessment_start.add_argument("assessment_id")
+    assessment_start.add_argument("--version", default="1.0.0")
+    assessment_start.add_argument("--language-version")
+    _add_common_options(assessment_start)
+    assessment_submit = assessment_commands.add_parser(
+        "submit", help="record deliverable references and submit the current attempt"
+    )
+    assessment_submit.add_argument("instance_id")
+    assessment_submit.add_argument(
+        "--deliverable", action="append", required=True, metavar="NAME=REFERENCE"
+    )
+    _add_common_options(assessment_submit)
+    assessment_status = assessment_commands.add_parser(
+        "status", help="show assessment instance states"
+    )
+    assessment_status.add_argument("instance_id", nargs="?")
+    _add_common_options(assessment_status)
+    assessment_history = assessment_commands.add_parser(
+        "history", help="show attempts and results, optionally filtered by assessment"
+    )
+    assessment_history.add_argument("assessment_id", nargs="?")
+    _add_common_options(assessment_history)
+    assessment_results = assessment_commands.add_parser(
+        "results", help="show criterion results, evidence, and limitations"
+    )
+    assessment_results.add_argument("instance_id")
+    _add_common_options(assessment_results)
+    assessment_review = assessment_commands.add_parser(
+        "review", help="append an explicit local human review decision"
+    )
+    assessment_review.add_argument("instance_id")
+    assessment_review.add_argument("--reviewer", required=True)
+    assessment_review.add_argument(
+        "--decision",
+        choices=[item.value for item in ReviewDecisionKind],
+        required=True,
+    )
+    assessment_review.add_argument("--explanation", required=True)
+    assessment_review.add_argument("--criterion")
+    assessment_review.add_argument("--evidence-id", action="append", default=[])
+    assessment_review.add_argument("--override-rationale")
+    assessment_review.add_argument(
+        "--outcome", choices=[item.value for item in AssessmentOutcome]
+    )
+    _add_common_options(assessment_review)
+    assessment_retake = assessment_commands.add_parser(
+        "retake", help="start a new attempt without replacing earlier results"
+    )
+    assessment_retake.add_argument("instance_id")
+    _add_common_options(assessment_retake)
+    assessment_export = assessment_commands.add_parser(
+        "export", help="export a local assessment instance without overwriting"
+    )
+    assessment_export.add_argument("instance_id")
+    assessment_export.add_argument("destination", type=Path)
+    _add_common_options(assessment_export)
+    assessment_delete = assessment_commands.add_parser(
+        "delete", help="delete one local assessment instance"
+    )
+    assessment_delete.add_argument("instance_id")
+    assessment_delete.add_argument("--yes", action="store_true")
+    _add_common_options(assessment_delete)
 
     refresher_parser = command("refresh", "create a language refresher plan")
     refresher_parser.add_argument(
@@ -1934,6 +2329,8 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         _run_knowledge(args, environment)
     elif command_name == "assignment":
         return _run_assignment(args, environment, interactive)
+    elif command_name == "assessment":
+        return _run_assessment(args, environment, interactive)
     elif command_name == "curriculum":
         _run_curriculum(args, environment)
     elif command_name == "refresh":

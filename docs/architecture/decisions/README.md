@@ -44,6 +44,7 @@ They do not resolve unrelated charter questions.
 | 0015 | Local curriculum proposals and knowledge snapshots | Accepted | Explicit Section 9 design choices |
 | 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |
 | 0017 | Local competency evidence and student profile | Proposed | Maintainer and privacy review |
+| 0018 | Local assessment plans, evidence, and outcomes | Proposed | Maintainer, education, and privacy review |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

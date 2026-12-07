@@ -73,6 +73,8 @@ SCHEMAS = {
     "agent_approval": "agent-approval.schema.json",
     "language_discovery": "language-discovery.schema.json",
     "competency_profile": "competency-profile.schema.json",
+    "assessment_definition": "assessment-definition.schema.json",
+    "assessment_instance": "assessment-instance.schema.json",
 }
 
 

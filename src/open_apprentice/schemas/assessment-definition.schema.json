@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/assessment-definition.schema.json",
+  "title": "OpenApprentice assessment definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "assessment_id", "version", "name", "description",
+    "assessment_types", "language_id", "language_versions", "difficulty",
+    "instructions", "constraints", "deliverables", "plan", "lifecycle",
+    "created_at", "author", "provenance", "expected_duration_minutes"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "assessment_id": {"$ref": "#/$defs/id"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "assessment_types": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": [
+        "diagnostic", "formative", "summative", "practical_implementation",
+        "debugging", "code_review", "conceptual", "interactive_oral",
+        "independent_challenge", "version_compatibility"
+      ]}
+    },
+    "language_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "language_versions": {"$ref": "#/$defs/strings"},
+    "difficulty": {"type": "string", "minLength": 1},
+    "instructions": {"$ref": "#/$defs/nonEmptyStrings"},
+    "constraints": {"$ref": "#/$defs/strings"},
+    "deliverables": {"$ref": "#/$defs/nonEmptyStrings"},
+    "plan": {"$ref": "#/$defs/plan"},
+    "lifecycle": {"enum": ["draft", "review_required", "available", "deprecated"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "author": {"type": "string", "minLength": 1},
+    "provenance": {"type": "string", "minLength": 1},
+    "expected_duration_minutes": {"type": ["integer", "null"], "minimum": 1}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._:-]*$"},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "nonEmptyStrings": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "dimension": {"enum": [
+      "understanding", "recognition", "recall", "implementation",
+      "application", "troubleshooting", "reasoning", "independence", "retention"
+    ]},
+    "assistanceLevel": {"enum": ["A0", "A1", "A2", "A3", "A4"]},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["competency_id", "dimensions", "required_level"],
+      "properties": {
+        "competency_id": {"$ref": "#/$defs/id"},
+        "dimensions": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/dimension"}},
+        "required_level": {"type": ["integer", "null"], "minimum": 1, "maximum": 7}
+      }
+    },
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_id", "description", "evidence_requirement_ids", "permitted_assistance"],
+      "properties": {
+        "task_id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string", "minLength": 1},
+        "evidence_requirement_ids": {"type": "array", "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}},
+        "permitted_assistance": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/assistanceLevel"}}
+      }
+    },
+    "evidenceRequirement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requirement_id", "description", "accepted_kinds", "required"],
+      "properties": {
+        "requirement_id": {"$ref": "#/$defs/id"},
+        "description": {"type": "string", "minLength": 1},
+        "accepted_kinds": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": [
+            "assignment_reference", "source_reference", "compiler_result", "test_result",
+            "static_analysis_result", "runtime_result", "learner_explanation",
+            "interactive_response", "debugging_observation", "code_review_finding",
+            "human_observation", "prior_assessment", "other"
+          ]}},
+        "required": {"type": "boolean"}
+      }
+    },
+    "verificationRequirement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requirement_id", "method", "description", "required"],
+      "properties": {
+        "requirement_id": {"$ref": "#/$defs/id"},
+        "method": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "required": {"type": "boolean"}
+      }
+    },
+    "criterion": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "criterion_id", "title", "description", "measures", "rationale",
+        "competency_id", "dimension", "observable_indicators",
+        "evidence_requirement_ids", "required"
+      ],
+      "properties": {
+        "criterion_id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "measures": {"type": "string", "minLength": 1},
+        "rationale": {"type": "string", "minLength": 1},
+        "competency_id": {"$ref": "#/$defs/id"},
+        "dimension": {"$ref": "#/$defs/dimension"},
+        "observable_indicators": {"$ref": "#/$defs/nonEmptyStrings"},
+        "evidence_requirement_ids": {"type": "array", "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}},
+        "required": {"type": "boolean"}
+      }
+    },
+    "passCriteria": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "required_criterion_ids", "require_required_verifications_pass",
+        "require_human_review", "require_independent_assistance"
+      ],
+      "properties": {
+        "required_criterion_ids": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}},
+        "require_required_verifications_pass": {"type": "boolean"},
+        "require_human_review": {"type": "boolean"},
+        "require_independent_assistance": {"type": "boolean"}
+      }
+    },
+    "plan": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "target_competencies", "curriculum_objective_ids", "tasks",
+        "evidence_requirements", "verification_requirements", "rubric",
+        "pass_criteria", "limitations", "human_review_reason"
+      ],
+      "properties": {
+        "target_competencies": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/target"}},
+        "curriculum_objective_ids": {"type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}},
+        "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}},
+        "evidence_requirements": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidenceRequirement"}},
+        "verification_requirements": {"type": "array", "items": {"$ref": "#/$defs/verificationRequirement"}},
+        "rubric": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/criterion"}},
+        "pass_criteria": {"$ref": "#/$defs/passCriteria"},
+        "limitations": {"$ref": "#/$defs/strings"},
+        "human_review_reason": {"type": ["string", "null"], "minLength": 1}
+      }
+    }
+  }
+}
