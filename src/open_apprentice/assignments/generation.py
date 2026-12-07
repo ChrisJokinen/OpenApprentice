@@ -4,6 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from open_apprentice.assignments.models import (
+    Assignment,
+    AssignmentDifficulty,
+    AssignmentStatus,
+    AssignmentType,
+    Hint,
+)
 from open_apprentice.competency.models import (
     AssistanceLevel,
     StudentCompetencyProfile,
@@ -13,17 +20,9 @@ from open_apprentice.competency.models import (
 )
 from open_apprentice.curriculum.generation import knowledge_fingerprint
 from open_apprentice.curriculum.models import Curriculum
+from open_apprentice.environment import utc_now
 from open_apprentice.errors import InvalidInputError
 from open_apprentice.knowledge.models import LanguageKnowledge, VersionState
-
-from open_apprentice.assignments.models import (
-    Assignment,
-    AssignmentDifficulty,
-    AssignmentType,
-    AssignmentStatus,
-    Hint,
-)
-from open_apprentice.environment import utc_now
 
 
 @dataclass(frozen=True)
@@ -57,12 +56,8 @@ def generate_assignment(
             "The supplied Language Knowledge Model does not match the curriculum "
             "snapshot. Load the exact curriculum snapshot before generating."
         )
-    validate_taxonomy_against_knowledge(
-        _profile_taxonomy(profile), knowledge
-    )
-    validate_taxonomy_against_curriculum(
-        _profile_taxonomy(profile), curriculum
-    )
+    validate_taxonomy_against_knowledge(_profile_taxonomy(profile), knowledge)
+    validate_taxonomy_against_curriculum(_profile_taxonomy(profile), curriculum)
     objective = next(
         (
             item
@@ -101,9 +96,7 @@ def generate_assignment(
             "Competencies are not mapped to objective "
             f"{objective.objective_id!r}: {', '.join(unmatched)}."
         )
-    entity_ids = tuple(
-        dict.fromkeys(ref.entity_id for ref in objective.knowledge_refs)
-    )
+    entity_ids = tuple(dict.fromkeys(ref.entity_id for ref in objective.knowledge_refs))
     known_entities = {item.entity_id: item for item in knowledge.entities}
     unknown_entities = set(entity_ids) - known_entities.keys()
     if unknown_entities:

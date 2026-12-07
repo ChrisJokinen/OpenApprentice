@@ -17,6 +17,8 @@ from typing import Any, cast
 from uuid import uuid4
 
 from open_apprentice import __version__
+from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
+from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
 from open_apprentice.assignments import (
     AssignmentRequest,
     AssignmentType,
@@ -27,8 +29,6 @@ from open_apprentice.assignments.models import (
     AssignmentDifficulty,
     EventType,
 )
-from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
-from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
 from open_apprentice.competency import (
     LocalCompetencyStore,
     StudentCompetencyProfile,
@@ -554,9 +554,7 @@ def _run_assignment(
                 "Assignment generation requires a reviewed local competency profile."
             )
         curriculum_store = LocalCurriculumStore(environment)
-        curriculum = curriculum_store.get(
-            args.curriculum_id, args.curriculum_version
-        )
+        curriculum = curriculum_store.get(args.curriculum_id, args.curriculum_version)
         knowledge = curriculum_store.knowledge_snapshot(curriculum)
         assignment = generate_assignment(
             curriculum,
@@ -578,8 +576,8 @@ def _run_assignment(
         )
         return 0
 
-    assignment_id = getattr(args, "assignment_id", None)
-    version = getattr(args, "assignment_version", None)
+    assignment_id = cast(str, getattr(args, "assignment_id", None))
+    version = cast(str, getattr(args, "assignment_version", None))
     if action == "show":
         assignment = store.get_assignment(assignment_id, version)
         print(f"ID: {assignment.assignment_id}@{assignment.version}")
@@ -594,14 +592,14 @@ def _run_assignment(
         print(f"Objectives: {', '.join(assignment.objective_ids)}")
         print(f"Competencies: {', '.join(assignment.competency_ids)}")
         print("Instructions:")
-        for item in assignment.instructions:
-            print(f"- {item}")
+        for instruction in assignment.instructions:
+            print(f"- {instruction}")
         print("Deliverables:")
-        for item in assignment.deliverables:
-            print(f"- {item}")
+        for deliverable in assignment.deliverables:
+            print(f"- {deliverable}")
         print("Acceptance criteria:")
-        for item in assignment.acceptance_criteria:
-            print(f"- {item}")
+        for criterion in assignment.acceptance_criteria:
+            print(f"- {criterion}")
         return 0
     if action == "approve":
         if not _confirm(
@@ -616,7 +614,9 @@ def _run_assignment(
     if action == "start":
         profile = LocalCompetencyStore(environment).load()
         if profile is None:
-            raise InvalidInputError("Create a local competency profile before starting.")
+            raise InvalidInputError(
+                "Create a local competency profile before starting."
+            )
         instance = store.start(
             assignment_id,
             version,
@@ -651,7 +651,8 @@ def _run_assignment(
                 for attempt in instance.attempts:
                     print(
                         f"  Attempt {attempt.number}: {attempt.status.value}; "
-                        f"events={len(attempt.events)}; evidence={len(attempt.evidence)}"
+                        f"events={len(attempt.events)}; "
+                        f"evidence={len(attempt.evidence)}"
                     )
                     for event in attempt.events:
                         assistance = (
@@ -664,7 +665,7 @@ def _run_assignment(
                             f"{assistance}"
                         )
         return 0
-    instance_id = getattr(args, "instance_id", None)
+    instance_id = cast(str, getattr(args, "instance_id", None))
     if action == "hint":
         content, level = store.provide_next_hint(instance_id)
         print(f"Hint ({level.value}): {content}")
@@ -1217,7 +1218,9 @@ def _build_parser() -> argparse.ArgumentParser:
     assignment_generate.add_argument("curriculum_id")
     assignment_generate.add_argument("objective_id")
     assignment_generate.add_argument("--curriculum-version")
-    assignment_generate.add_argument("--competency", dest="competency_id", action="append")
+    assignment_generate.add_argument(
+        "--competency", dest="competency_id", action="append"
+    )
     assignment_generate.add_argument(
         "--type",
         dest="assignment_type",
@@ -1279,7 +1282,11 @@ def _build_parser() -> argparse.ArgumentParser:
         if action in {"question", "explain"}:
             leaf.add_argument("text")
         elif action == "assistance":
-            leaf.add_argument("--level", choices=[item.value for item in AssistanceLevel], required=True)
+            leaf.add_argument(
+                "--level",
+                choices=[item.value for item in AssistanceLevel],
+                required=True,
+            )
             leaf.add_argument("--source", required=True)
             leaf.add_argument("--detail", required=True)
             leaf.add_argument("--ai-generated-code", action="store_true")

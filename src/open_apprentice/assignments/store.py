@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
-from typing import Callable
 from uuid import uuid4
 
 from open_apprentice.assignments.models import (
@@ -139,7 +139,9 @@ class LocalAssignmentStore:
     def get_instance(self, instance_id: str) -> AssignmentInstance:
         path = self._instance_path(instance_id)
         if not path.is_file() or path.is_symlink():
-            raise InvalidInputError(f"Assignment instance {instance_id!r} was not found.")
+            raise InvalidInputError(
+                f"Assignment instance {instance_id!r} was not found."
+            )
         return self._load_instance(path)
 
     def add_event(
@@ -445,8 +447,11 @@ class LocalAssignmentStore:
         return safe_child(self.definitions, assignment_id, f"{version}.json")
 
     def _instance_path(self, instance_id: str) -> Path:
-        if not instance_id or any(character not in "abcdefghijklmnopqrstuvwxyz"
-                                  "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for character in instance_id):
+        if not instance_id or any(
+            character not in "abcdefghijklmnopqrstuvwxyz"
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"
+            for character in instance_id
+        ):
             raise InvalidInputError("Invalid assignment instance identifier.")
         return safe_child(self.instances, f"{instance_id}.json")
 
@@ -506,9 +511,7 @@ def _highest_assistance(
     events: tuple[InteractionEvent, ...],
 ) -> AssistanceLevel | None:
     levels = [
-        event.assistance_level
-        for event in events
-        if event.assistance_level is not None
+        event.assistance_level for event in events if event.assistance_level is not None
     ]
     if not levels:
         return None

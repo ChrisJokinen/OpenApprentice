@@ -87,7 +87,9 @@ class Hint:
 
     def __post_init__(self) -> None:
         if self.level == AssistanceLevel.A0 or not self.content.strip():
-            raise InvalidInputError("Hints require a non-independent level and content.")
+            raise InvalidInputError(
+                "Hints require a non-independent level and content."
+            )
 
 
 @dataclass(frozen=True)
@@ -174,7 +176,9 @@ class Assignment:
             )
         levels = [hint.level for hint in self.hints]
         if levels != sorted(set(levels), key=lambda level: int(level[1])):
-            raise InvalidInputError("Assignment hint levels must be unique and ordered.")
+            raise InvalidInputError(
+                "Assignment hint levels must be unique and ordered."
+            )
 
     def to_dict(self) -> dict[str, JsonValue]:
         return {
@@ -359,7 +363,8 @@ class AssignmentEvidence:
         _require_timestamp(self.observed_at)
         if self.independently_verified and self.verification_method == "none":
             raise InvalidInputError(
-                "Evidence without a verification method cannot be independently verified."
+                "Evidence without a verification method cannot be independently "
+                "verified."
             )
 
     def to_dict(self) -> dict[str, JsonValue]:
@@ -400,7 +405,9 @@ class AssignmentAttempt:
         if self.completed_at is not None:
             _require_timestamp(self.completed_at)
         if self.status == AttemptStatus.COMPLETED and self.completed_at is None:
-            raise InvalidInputError("Completed attempts require a completion timestamp.")
+            raise InvalidInputError(
+                "Completed attempts require a completion timestamp."
+            )
         if self.status == AttemptStatus.SUBMITTED and not self.submitted_work_reference:
             raise InvalidInputError("Submitted attempts require a work reference.")
 
@@ -503,9 +510,7 @@ class AssignmentInstance:
                     language_id=_str(entry, "language_id"),
                     language_version=_str(entry, "language_version"),
                     verification_method=_str(entry, "verification_method"),
-                    independently_verified=cast(
-                        bool, entry["independently_verified"]
-                    ),
+                    independently_verified=cast(bool, entry["independently_verified"]),
                     assistance_level=(
                         AssistanceLevel(cast(str, entry["assistance_level"]))
                         if entry["assistance_level"] is not None
@@ -608,7 +613,5 @@ def _objects(raw: dict[str, object], key: str) -> list[dict[str, object]]:
     return cast(list[dict[str, object]], value)
 
 
-def _nested_objects(
-    raw: dict[str, object], key: str
-) -> list[dict[str, object]]:
+def _nested_objects(raw: dict[str, object], key: str) -> list[dict[str, object]]:
     return _objects(raw, key)

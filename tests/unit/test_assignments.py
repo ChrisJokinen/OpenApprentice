@@ -30,7 +30,7 @@ from open_apprentice.competency import (
     StudentCompetencyProfile,
 )
 from open_apprentice.curriculum.store import LocalCurriculumStore
-from open_apprentice.environment import LocalEnvironment, initialize_environment
+from open_apprentice.environment import initialize_environment
 from open_apprentice.errors import InvalidInputError
 
 
@@ -174,7 +174,9 @@ def test_assistance_event_rejects_misclassified_ai_code() -> None:
         )
 
 
-def test_assignment_cli_lists_local_store(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_assignment_cli_lists_local_store(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     root = tmp_path / "home"
     initialize_environment(root)
 
@@ -200,6 +202,8 @@ def test_start_requires_a_local_student_profile(tmp_path: Path) -> None:
     store.approve_assignment(assignment.assignment_id, assignment.version)
 
     # The lifecycle API accepts an explicit learner ID; CLI requires the profile.
-    instance = store.start(assignment.assignment_id, assignment.version, "local-learner")
+    instance = store.start(
+        assignment.assignment_id, assignment.version, "local-learner"
+    )
     assert instance.student_id == "local-learner"
     assert LocalCompetencyStore(environment).load() is None
