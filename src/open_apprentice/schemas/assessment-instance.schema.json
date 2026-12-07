@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/assessment-instance.schema.json",
+  "title": "OpenApprentice assessment instance and history",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "instance_id", "assessment_id", "assessment_version",
+    "learner_reference", "language_id", "language_version", "environment",
+    "status", "started_at", "completed_at", "attempts"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "instance_id": {"$ref": "#/$defs/id"},
+    "assessment_id": {"$ref": "#/$defs/id"},
+    "assessment_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "learner_reference": {"type": "string", "minLength": 1},
+    "language_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "language_version": {"type": ["string", "null"]},
+    "environment": {"type": "string", "minLength": 1},
+    "status": {"enum": [
+      "scheduled", "in_progress", "submitted", "verification_pending",
+      "verification_complete", "awaiting_review", "additional_evidence_required",
+      "completed", "cancelled", "abandoned"
+    ]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": ["string", "null"], "format": "date-time"},
+    "attempts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/attempt"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._:-]*$"},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "pairs": {
+      "type": "array", "items": {
+        "type": "array", "prefixItems": [{"type": "string"}, {"type": "string"}],
+        "minItems": 2, "maxItems": 2
+      }
+    },
+    "dimension": {"enum": [
+      "understanding", "recognition", "recall", "implementation",
+      "application", "troubleshooting", "reasoning", "independence", "retention"
+    ]},
+    "assistanceLevel": {"enum": ["A0", "A1", "A2", "A3", "A4"]},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "evidence_id", "kind", "reference", "origin", "observed_at",
+        "assessment_id", "instance_id", "attempt_id", "competency_id",
+        "dimension", "language_id", "language_version", "verifier_or_reviewer",
+        "verification_method", "assistance_level", "reliability", "relationship",
+        "limitations", "observation"
+      ],
+      "properties": {
+        "evidence_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": [
+          "assignment_reference", "source_reference", "compiler_result", "test_result",
+          "static_analysis_result", "runtime_result", "learner_explanation",
+          "interactive_response", "debugging_observation", "code_review_finding",
+          "human_observation", "prior_assessment", "other"
+        ]},
+        "reference": {"type": "string", "minLength": 1},
+        "origin": {"type": "string", "minLength": 1},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "assessment_id": {"$ref": "#/$defs/id"},
+        "instance_id": {"$ref": "#/$defs/id"},
+        "attempt_id": {"$ref": "#/$defs/id"},
+        "competency_id": {"$ref": "#/$defs/id"},
+        "dimension": {"$ref": "#/$defs/dimension"},
+        "language_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "language_version": {"type": ["string", "null"]},
+        "verifier_or_reviewer": {"type": ["string", "null"]},
+        "verification_method": {"type": "string", "minLength": 1},
+        "assistance_level": {"anyOf": [{"$ref": "#/$defs/assistanceLevel"}, {"type": "null"}]},
+        "reliability": {"enum": [
+          "deterministic_machine", "direct_demonstration", "learner_explanation",
+          "ai_interpretation", "human_observation", "historical", "unverified"
+        ]},
+        "relationship": {"enum": ["original", "derived", "interpreted"]},
+        "limitations": {"$ref": "#/$defs/strings"},
+        "observation": {"type": "string", "minLength": 1}
+      }
+    },
+    "conflict": {
+      "type": "object", "additionalProperties": false,
+      "required": ["conflict_id", "evidence_ids", "description", "requires_review"],
+      "properties": {
+        "conflict_id": {"$ref": "#/$defs/id"},
+        "evidence_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "description": {"type": "string", "minLength": 1},
+        "requires_review": {"type": "boolean"}
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "verification_id", "requirement_id", "method", "verifier_id",
+        "toolchain", "toolchain_version", "input_references", "environment",
+        "status", "diagnostics", "occurred_at", "exit_status", "timed_out",
+        "resource_limited", "reproducible", "evidence_ids", "limitations"
+      ],
+      "properties": {
+        "verification_id": {"$ref": "#/$defs/id"},
+        "requirement_id": {"$ref": "#/$defs/id"},
+        "method": {"type": "string", "minLength": 1},
+        "verifier_id": {"type": "string", "minLength": 1},
+        "toolchain": {"type": "string", "minLength": 1},
+        "toolchain_version": {"type": "string", "minLength": 1},
+        "input_references": {"$ref": "#/$defs/strings"},
+        "environment": {"type": "string", "minLength": 1},
+        "status": {"enum": [
+          "not_run", "passed", "failed", "timed_out", "resource_limited",
+          "execution_failure", "infrastructure_failure", "unsupported"
+        ]},
+        "diagnostics": {"type": "string"},
+        "occurred_at": {"type": "string", "format": "date-time"},
+        "exit_status": {"type": ["integer", "null"]},
+        "timed_out": {"type": "boolean"},
+        "resource_limited": {"type": "boolean"},
+        "reproducible": {"type": ["boolean", "null"]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "limitations": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "assistance": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "event_id", "occurred_at", "task_id", "criterion_id", "level", "source",
+        "description", "code_generated_or_modified", "accepted_suggestion",
+        "later_independent_demonstration"
+      ],
+      "properties": {
+        "event_id": {"$ref": "#/$defs/id"},
+        "occurred_at": {"type": "string", "format": "date-time"},
+        "task_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "criterion_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "level": {"anyOf": [{"$ref": "#/$defs/assistanceLevel"}, {"type": "null"}]},
+        "source": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "code_generated_or_modified": {"type": "boolean"},
+        "accepted_suggestion": {"type": ["boolean", "null"]},
+        "later_independent_demonstration": {"type": ["boolean", "null"]}
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "criterion_id", "outcome", "evidence_ids", "explanation", "confidence",
+        "limitations", "interpreted_by"
+      ],
+      "properties": {
+        "criterion_id": {"$ref": "#/$defs/id"},
+        "outcome": {"enum": [
+          "not_evaluated", "insufficient_evidence", "not_demonstrated",
+          "partially_demonstrated", "demonstrated", "exceeded_expectations",
+          "requires_human_review"
+        ]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "explanation": {"type": "string", "minLength": 1},
+        "confidence": {"enum": ["insufficient", "low", "moderate", "high"]},
+        "limitations": {"$ref": "#/$defs/strings"},
+        "interpreted_by": {"type": "string", "minLength": 1}
+      }
+    },
+    "reviewDecision": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "decision_id", "reviewer_id", "decided_at", "decision", "explanation",
+        "evidence_ids", "criterion_id", "override_rationale"
+      ],
+      "properties": {
+        "decision_id": {"$ref": "#/$defs/id"},
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "decided_at": {"type": "string", "format": "date-time"},
+        "decision": {"enum": [
+          "accept_finding", "reject_finding", "request_evidence",
+          "require_reassessment", "finalize"
+        ]},
+        "explanation": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "criterion_id": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "override_rationale": {"type": ["string", "null"]},
+        "final_outcome": {"anyOf": [
+          {"enum": [
+            "insufficient_evidence", "requires_human_review",
+            "additional_evidence_required", "passed", "partially_passed",
+            "failed", "reassessment_required"
+          ]},
+          {"type": "null"}
+        ]}
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "result_id", "assessment_id", "assessment_version",
+        "instance_id", "attempt_id", "outcome", "criterion_findings",
+        "verification_ids", "evidence_ids", "assistance_classification",
+        "confidence", "limitations", "unresolved_issues", "explanation",
+        "recommendations", "decided_by", "decided_at", "human_review_required",
+        "review_decisions"
+      ],
+      "properties": {
+        "schema_version": {"const": 1},
+        "result_id": {"$ref": "#/$defs/id"},
+        "assessment_id": {"$ref": "#/$defs/id"},
+        "assessment_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "instance_id": {"$ref": "#/$defs/id"},
+        "attempt_id": {"$ref": "#/$defs/id"},
+        "outcome": {"enum": [
+          "insufficient_evidence", "requires_human_review",
+          "additional_evidence_required", "passed", "partially_passed",
+          "failed", "reassessment_required"
+        ]},
+        "criterion_findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+        "verification_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "assistance_classification": {"type": "string", "minLength": 1},
+        "confidence": {"enum": ["insufficient", "low", "moderate", "high"]},
+        "limitations": {"$ref": "#/$defs/strings"},
+        "unresolved_issues": {"$ref": "#/$defs/strings"},
+        "explanation": {"type": "string", "minLength": 1},
+        "recommendations": {"$ref": "#/$defs/strings"},
+        "decided_by": {"type": "string", "minLength": 1},
+        "decided_at": {"type": "string", "format": "date-time"},
+        "human_review_required": {"type": "boolean"},
+        "review_decisions": {"type": "array", "items": {"$ref": "#/$defs/reviewDecision"}}
+      }
+    },
+    "attempt": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "attempt_id", "number", "started_at", "status", "submitted_at",
+        "deliverables", "evidence", "conflicts", "verifications",
+        "assistance_history", "learner_explanations", "result"
+      ],
+      "properties": {
+        "attempt_id": {"$ref": "#/$defs/id"},
+        "number": {"type": "integer", "minimum": 1},
+        "started_at": {"type": "string", "format": "date-time"},
+        "status": {"enum": ["in_progress", "submitted", "completed", "abandoned"]},
+        "submitted_at": {"type": ["string", "null"], "format": "date-time"},
+        "deliverables": {"$ref": "#/$defs/pairs"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "conflicts": {"type": "array", "items": {"$ref": "#/$defs/conflict"}},
+        "verifications": {"type": "array", "items": {"$ref": "#/$defs/verification"}},
+        "assistance_history": {"type": "array", "items": {"$ref": "#/$defs/assistance"}},
+        "learner_explanations": {"$ref": "#/$defs/pairs"},
+        "result": {"anyOf": [{"$ref": "#/$defs/result"}, {"type": "null"}]}
+      }
+    }
+  }
+}

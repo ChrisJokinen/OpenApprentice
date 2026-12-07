@@ -46,6 +46,9 @@ analysis limitations are described in the
 The local assignment definitions, learner attempts, assistance records, and
 execution limitations are described in the
 [Assignment specification](docs/ASSIGNMENT_SPECIFICATION.md).
+The local assessment plans, rubric outcomes, evidence provenance, verification
+record boundaries, and human review limitations are described in the
+[Assessment specification](docs/ASSESSMENT_SPECIFICATION.md).
 
 ## AI provider adapters
 

@@ -170,6 +170,31 @@ requires a locally authored/reviewed competency mapping and execution or
 provider-driven instruction is unavailable. See the
 [Assignment specification](ASSIGNMENT_SPECIFICATION.md).
 
+### Assessments
+
+`assessment` manages schema-versioned local definitions and learner attempts
+under `.apprentice/assessments/`. Definitions must declare objectives,
+competencies, tasks, evidence requirements, verification requirements,
+observable rubric criteria, pass criteria, and limitations. `validate` and
+`publish` require a local competency profile with matching objective mappings.
+Attempts preserve submissions, evidence references, verification records,
+assistance, criterion findings, human review decisions, and retakes.
+
+The current commands are `assessment list|import|show|plan|validate|publish
+|start|submit|status|history|results|review|retake|export|delete`. Import
+accepts draft JSON only. `submit` records `NAME=REFERENCE` values and does not
+open, copy, compile, or execute learner files. `review` appends a local
+reviewer label and decision; the label is not authenticated.
+
+Evidence, verification results, assistance events, explanations, and rubric
+findings are currently recorded through typed Python APIs. Caller-supplied
+verification records do not mean this CLI ran a check. No sandbox, assessment
+catalog, Go competency taxonomy, assessment-specific AI agent, or automated
+grader is available, so there is no `assessment verify run` command. Passing
+an assessment does not award competency proficiency or mastery. See the
+[Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,
+examples, privacy boundaries, and incomplete functionality.
+
 ### Languages
 
 Language IDs come from an in-tree metadata registry (initially Go). Adding a
