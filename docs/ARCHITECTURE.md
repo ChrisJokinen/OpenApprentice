@@ -30,10 +30,12 @@ The architecture has four primary quality goals:
    observations are stored separately from AI explanations and
    recommendations. No single AI assessment grants mastery.
 
-The initial implementation boundary is a Python 3.11 CLI, GitHub Copilot
-CLI integration, Go discovery and assessment, and a minimal local record
-store. Claude Code and additional languages must be implementable through
-the same interfaces.
+The current implementation is a Python 3.11 CLI with local agent and
+provider contracts, Go discovery and a bounded knowledge model, curriculum
+and migration planning, and a local competency evidence/profile contract.
+Assignment delivery and assessment execution are not implemented. Claude
+Code and additional languages must be implementable through the same
+interfaces.
 
 ## 2. Architectural principles
 
@@ -323,10 +325,17 @@ an accusation or automatically a disqualifying conclusion.
 
 ### 4.9 Competency and Assessment Engine
 
-The engine maintains versioned competency definitions and records
-historical evidence across the dimensions of understanding,
-implementation, application, troubleshooting, explanation, independence,
-engineering, testing, and retention.
+Section 11 implements the typed competency taxonomy and local student
+profile in `open_apprentice.competency`. Records distinguish language-specific,
+shared, and engineering capabilities; dimension-level evaluations; explicit
+assistance; provenance; evidence quality; confidence; and historical
+interpretations. Deterministic analysis is advisory and does not create
+evaluations. See the [Competency specification](COMPETENCY_SPECIFICATION.md).
+
+Assignment delivery and assessment execution/evidence production remain
+future work. The current CLI inspects profiles and reports but does not award
+competency. No Go competency taxonomy is inferred from the partial language
+knowledge model.
 
 Deterministic evidence includes compiler success, test output, static
 analysis, execution traces, and replayable fixtures. AI observations are
@@ -348,6 +357,13 @@ The engine does not transmit private evidence to telemetry and does not
 make framework-wide decisions from one assessment.
 
 ### 4.11 Student Records
+
+The Section 11 implementation stores competency definitions, evidence,
+evaluations, and profile metadata separately from existing student preference
+YAML under `.apprentice/competency/profile.json`. It uses schema version 1,
+atomic local writes, append APIs, and confirmed deletion of that one profile
+file. Assignment attempts, retention records, and assessment producers do
+not yet exist.
 
 Student records are a local, versioned, append-oriented store:
 

@@ -72,6 +72,7 @@ SCHEMAS = {
     "agent_execution": "agent-execution.schema.json",
     "agent_approval": "agent-approval.schema.json",
     "language_discovery": "language-discovery.schema.json",
+    "competency_profile": "competency-profile.schema.json",
 }
 
 

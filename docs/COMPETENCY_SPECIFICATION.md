@@ -1,0 +1,185 @@
+# Competency model and student profiles
+
+## Status and boundaries
+
+Section 11 adds a local, versioned competency record and a deterministic
+evidence-analysis API. It does not deliver instruction, execute assignments,
+grade assessments, invoke an AI provider, schedule reassessment, or declare
+mastery automatically. The CLI currently inspects these records; evidence is
+created through the typed Python API until Sections 12 and 13 provide verified
+producers.
+
+The existing student YAML remains environment preferences and learning
+objectives. Competency history is stored separately in
+`.apprentice/competency/profile.json`, not in course packages, curricula, or
+repository telemetry. No legal identity or contact information is required.
+
+## Dependencies and integration
+
+| Dependency | Current status | Use and limitation |
+| --- | --- | --- |
+| Section 7 language intelligence | Implemented, limited Go discovery | Not a competency or assessment source. |
+| Section 8 Language Knowledge Model | Implemented, Go-only selected scope | Competencies may reference stable knowledge entity IDs and exact language versions. |
+| Section 9 curriculum | Implemented deterministic proposals | Competencies may reference stable objective IDs; proposals are not evidence. |
+| Section 10 refresher and migration | Implemented planning contracts and local migration records | Prior familiarity and task completion are context only, not proficiency evidence. |
+| Assignment subsystem | Missing | No assignment evidence producer. |
+| Assessment subsystem | Missing | No verified assessment producer or grading. |
+| Agent framework | Implemented provider-independent runtime | Not integrated with learning analysis; AI analysis is not enabled here. |
+| Local persistence | Implemented atomic, private local-file writes | Competency data uses one versioned JSON record and preserves historical entries. |
+| CLI | Implemented local CLI | Adds profile and competency inspection, export/import, and explicit deletion. |
+
+Section 8 and 9 IDs are kept as references rather than copied content. The
+profile records refresher and migration references without inferring skill.
+Assessment integrations should create evidence with provenance and assistance
+disclosures; an assessment result is not trusted solely because of its source
+label.
+
+## Taxonomy and dimensions
+
+Competencies have stable IDs, category (`programming_language` or
+`software_engineering`), scope (`shared`, `language_specific`,
+`language_implementation`, or `engineering`), optional language/version,
+supported dimensions, knowledge-model entity references, curriculum objective
+references, prerequisite IDs, and independence requirements. Shared concepts
+and concrete language mechanisms are separate competencies; relationships
+express prerequisite, extension, specialization, association, shared concept,
+or implementation mapping. Taxonomy validation rejects duplicate IDs, missing
+relationship endpoints, and prerequisite cycles.
+
+The supported dimensions are understanding, recognition, recall,
+implementation, application, troubleshooting, reasoning, independence, and
+retention. A competency declares only the dimensions relevant to it. The
+initial implementation does not manufacture a universal language taxonomy:
+language-specific competencies must be defined from the applicable language
+knowledge model or by an explicit taxonomy author.
+
+## Proficiency and assistance
+
+Levels 0–7 are per competency and dimension. Level 0 means not assessed.
+Levels 1–7 describe observable awareness, foundational, developing,
+competent, proficient, advanced, and expert performance. They are descriptive
+anchors, not certifications. Confidence is recorded separately as
+insufficient, low, moderate, or high; confidence is not a probability.
+
+Evidence records one explicit assistance level: A0 independent, A1
+reference-assisted, A2 conceptual guidance, A3 guided troubleshooting, or A4
+AI-assisted implementation. Assistance source, kind, AI code generation and
+modification, ability to explain, later independent reproduction, and human
+help are separately recorded. Missing assistance disclosure remains unknown;
+it is never interpreted as A0. The evidence model allows A4 results to inform
+exposure or understanding without converting them into independent success.
+
+Independence requirements are competency-specific. The conservative default
+for an independent demonstration is A0 or A1. An evaluation must cite evidence
+IDs and method; AI-assisted evaluation is marked as a recommendation and is
+not a verified assessment.
+
+## Evidence, provenance, and evaluation history
+
+Evidence stores a source type and reference, optional assessment and curriculum
+objective references, language/version, dimension, observed outcome,
+assistance disclosure, verification method, confidence, quality attributes,
+human review, provenance, and limitations. It stores references, not source
+submissions or AI conversations. Self-report is explicitly represented and
+cannot establish a verified proficiency evaluation.
+
+Evaluations are immutable, dimension-specific interpretations with cited
+evidence, method, confidence, independence state, uncertainty, rationale, and
+optional previous-evaluation reference. Re-evaluation appends another
+evaluation; no record is silently rewritten. Absence of recent evidence does
+not lower a level. Regression requires new observed evidence.
+
+Evidence quality uses explicit categorical assessments for directness,
+independence, relevance, repeatability, verification, task difficulty,
+novelty, and source reliability; recency is recorded but not converted into a
+decay score. No numerical confidence or statistical probability is claimed.
+
+## Deterministic strengths and gaps
+
+`analyze_profile` considers only explicitly stored evaluations and their
+referenced evidence. It identifies dimension-specific strengths and possible
+gaps; it does not infer a numeric proficiency or automatically write an
+evaluation. A candidate is `possible` with one distinct referenced task,
+`strongly_indicated` with at least two distinct task references, and
+`confirmed_by_evidence` only with at least two distinct references and human
+reviewed evidence, a non-advisory evaluation, and high directness, relevance,
+repeatability, verification, and source reliability for every cited result.
+Multiple references to the same task do not meet the threshold. Missing or
+contradictory observations remain insufficient or conflicting.
+
+Successful implementation with substantial guidance is reported as assisted
+implementation success and a possible independence gap, not as independent
+implementation strength.
+
+Repeated failures map to knowledge, implementation, reasoning, testing,
+engineering, retention, independence, troubleshooting, or version-specific
+gap categories according to the competency scope, dimension, and exact
+language version. Contradictory latest outcomes are surfaced as inconsistent
+performance. These thresholds are transparent initial rules, not empirically
+validated measures. One failure is a possible signal, never an established
+deficiency. Strength and gap reports are advisory.
+
+## Cross-language transfer
+
+Mappings distinguish shared concepts, language-specific implementations,
+transferable prerequisites, and hypotheses. They may recommend target
+language verification, but never copy proficiency or create target-language
+evaluations. A Go concept and a Java mechanism remain distinct even when
+related.
+
+## Persistence, portability, and privacy
+
+The schema-versioned competency profile is local by default. Writes use the
+existing atomic, restrictive-permission file helper. Import validates the
+entire document, accepts only the current schema, and refuses to overwrite an
+existing profile; no speculative migration is attempted. Export omits evidence
+unless `--include-evidence` is explicitly supplied. Evidence references do not
+include submissions or conversations. Deletion requires `--yes` or interactive
+confirmation and removes only the one competency profile file; shared
+knowledge, curricula, course files, session records, and backups/exports are
+not removed.
+
+## CLI
+
+```text
+apprentice student profile init|show|validate|export|import|delete
+apprentice competency list|show|status|history|evidence
+apprentice strengths
+apprentice weaknesses
+apprentice gaps
+```
+
+`apprentice student profile` defaults to `show`. Commands report insufficient evidence explicitly. Structured JSON is
+available for exports; CLI reports never present averages as a global
+programming proficiency score.
+
+## Known limitations and future interfaces
+
+There are no assignment or assessment producers, no taxonomy bundle for Go,
+no automatic links from refresher/migration records, no AI-assisted summary
+integration, no schema migration beyond version 1, and no shipped complete
+competency taxonomy. The typed evidence and
+evaluation contracts are the future assignment/assessment integration
+boundary. Profile analysis is offline and deterministic. Sections 12–14 must
+consume these contracts without treating exposure, assisted success,
+self-report, inactivity, or cross-language hypotheses as demonstrated
+independent competency.
+
+The Python API accepts reviewed taxonomy entries when constructing a profile,
+then appends evidence and evaluations through `LocalCompetencyStore`:
+
+```python
+store = LocalCompetencyStore(environment)
+store.create(StudentCompetencyProfile(
+    student_id="local-learner",
+    created_at=utc_now(),
+    competencies=reviewed_taxonomy.competencies,
+    relationships=reviewed_taxonomy.relationships,
+))
+store.append_evidence(evidence_with_provenance_and_assistance)
+store.append_evaluation(evaluation_referencing_evidence_ids)
+```
+
+These are trusted application integration points, not a CLI grading workflow;
+future assessment code must validate its provenance and assistance disclosures
+before calling them.
