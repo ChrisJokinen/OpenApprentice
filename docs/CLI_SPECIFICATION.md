@@ -2,16 +2,16 @@
 
 ## Status and scope
 
-This specification describes the initial local CLI implementation. It follows
+This specification describes the local CLI implementation. It follows
 the project charter and system architecture, and its CLI-specific decisions are
 recorded in [ADR 0011](architecture/decisions/0011-initial-cli-and-environment.md).
-The CLI manages configuration and local registrations; it is not a lesson
-engine, assessment system, or provider adapter.
+The CLI manages configuration and local registrations and provides a bounded
+local assignment workflow; it is not an AI instructor, assessment system, or
+provider adapter.
 
-The CLI does not execute AI providers, run student code, download packages,
-transmit telemetry, or infer proficiency. These features
-belong to later sections. In particular, a local session record does not imply
-that a learning activity took place.
+The CLI does not execute AI providers or student code, download packages,
+transmit telemetry, or infer proficiency. An assignment record does not imply
+that code was tested or a competency demonstrated.
 
 ## Installation and invocation
 
@@ -71,6 +71,9 @@ apprentice [--path ENVIRONMENT] migrate list|show|status|validate|diff|update|ex
 apprentice curriculum list|generate|show|validate|completeness|paths|objectives
 apprentice curriculum diff|impact|history|review|approve|reject|publish|deprecate|archive
 apprentice curriculum export|import
+apprentice [--path ENVIRONMENT] assignment list|generate|show|approve|start
+                     |status|hint|question|explain|assistance|submit|complete
+                     |pause|resume|retry|abandon|history
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -147,6 +150,25 @@ live provider invocation. An explicit Python invocation may consume provider
 resources and transmit the task/context passed by its caller. See the
 [Agent Framework](AGENT_FRAMEWORK.md) for the API, approval interface, data
 handling, and limitations.
+
+### Assignments
+
+`assignment` manages local draft definitions and learner attempts. Generation
+requires an existing curriculum objective and a competency mapping in the
+local competency profile; it loads the exact archived Language Knowledge
+Model snapshot referenced by that curriculum. Drafts are not published and
+require explicit local approval before starting. The commands provide
+progressive static hints, record learner interactions and assistance, and
+preserve retries and evidence references under `.apprentice/assignments/`.
+
+These commands do not call an AI provider, modify or inspect workspace files,
+or run tests, compilers, scripts, or learner code. `submit` records only the
+learner-provided work reference; `complete` is an explicit workflow status and
+not a verification or competency result. The repository has no packaged Go
+competency taxonomy, sandbox, or educational agent definitions, so generation
+requires a locally authored/reviewed competency mapping and execution or
+provider-driven instruction is unavailable. See the
+[Assignment specification](ASSIGNMENT_SPECIFICATION.md).
 
 ### Languages
 
@@ -289,6 +311,8 @@ environment/
 │   ├── records/sessions/<uuid>.json
 │   ├── records/agent-executions/<uuid>.json
 │   ├── records/agent-approvals/<uuid>.json
+│   ├── assignments/definitions/<assignment-id>/<version>.json
+│   ├── assignments/instances/<instance-id>.json
 │   ├── cache/
 │   ├── logs/apprentice.log
 │   └── tmp/
