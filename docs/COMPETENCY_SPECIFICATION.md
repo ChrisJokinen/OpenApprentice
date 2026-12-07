@@ -170,12 +170,14 @@ then appends evidence and evaluations through `LocalCompetencyStore`:
 
 ```python
 store = LocalCompetencyStore(environment)
-store.create(StudentCompetencyProfile(
-    student_id="local-learner",
-    created_at=utc_now(),
-    competencies=reviewed_taxonomy.competencies,
-    relationships=reviewed_taxonomy.relationships,
-))
+store.create(
+    StudentCompetencyProfile(
+        student_id="local-learner",
+        created_at=utc_now(),
+        competencies=reviewed_taxonomy.competencies,
+        relationships=reviewed_taxonomy.relationships,
+    )
+)
 store.append_evidence(evidence_with_provenance_and_assistance)
 store.append_evaluation(evaluation_referencing_evidence_ids)
 ```

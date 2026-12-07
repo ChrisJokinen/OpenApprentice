@@ -11,8 +11,8 @@ from open_apprentice.competency.models import (
     CompetencyEvaluation,
     CompetencyEvidence,
     CompetencyScope,
-    EvidenceOutcome,
     EvaluationStatus,
+    EvidenceOutcome,
     HumanReviewStatus,
     IndependenceStatus,
     QualityRating,
@@ -59,8 +59,7 @@ class AnalysisThresholds:
     def __post_init__(self) -> None:
         if (
             self.possible_distinct_tasks < 1
-            or self.strongly_indicated_distinct_tasks
-            < self.possible_distinct_tasks
+            or self.strongly_indicated_distinct_tasks < self.possible_distinct_tasks
             or self.confirmed_distinct_tasks < self.strongly_indicated_distinct_tasks
         ):
             raise ValueError("Analysis task thresholds must be positive and ordered.")
@@ -193,7 +192,8 @@ def analyze_profile(
         assisted_implementation = tuple(
             item
             for item in successful
-            if dimension in {
+            if dimension
+            in {
                 CompetencyDimension.IMPLEMENTATION,
                 CompetencyDimension.APPLICATION,
             }
@@ -213,10 +213,7 @@ def analyze_profile(
                     InsightKind.INDEPENDENCE_GAP,
                     _confidence(
                         len(
-                            {
-                                item.source_reference
-                                for item in assisted_implementation
-                            }
+                            {item.source_reference for item in assisted_implementation}
                         ),
                         assisted_implementation,
                         thresholds,
@@ -231,7 +228,7 @@ def analyze_profile(
             )
         if successful:
             is_independent = evaluation.independence == IndependenceStatus.INDEPENDENT
-            assisted_implementation = dimension in {
+            has_assisted_implementation = dimension in {
                 CompetencyDimension.IMPLEMENTATION,
                 CompetencyDimension.APPLICATION,
             } and any(
@@ -240,11 +237,12 @@ def analyze_profile(
                 in {AssistanceLevel.A2, AssistanceLevel.A3, AssistanceLevel.A4}
                 for item in successful
             )
-            if assisted_implementation and not is_independent:
+            if has_assisted_implementation and not is_independent:
                 kind = InsightKind.ASSISTED_IMPLEMENTATION_SUCCESS
-            elif competency.scope == CompetencyScope.SHARED and len(
-                successful_languages
-            ) > 1:
+            elif (
+                competency.scope == CompetencyScope.SHARED
+                and len(successful_languages) > 1
+            ):
                 kind = InsightKind.TRANSFER_STRENGTH
             else:
                 kind = _strength_kind(dimension, is_independent)
@@ -293,9 +291,7 @@ def _gap_kind(
     }[dimension]
 
 
-def _strength_kind(
-    dimension: CompetencyDimension, independent: bool
-) -> InsightKind:
+def _strength_kind(dimension: CompetencyDimension, independent: bool) -> InsightKind:
     if independent:
         return InsightKind.CONSISTENT_INDEPENDENT_PERFORMANCE
     return {

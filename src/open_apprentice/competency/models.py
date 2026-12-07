@@ -374,9 +374,7 @@ class AssistanceRecord:
             self.level == AssistanceLevel.A4
             and AssistanceSource.AI_PROVIDER not in self.sources
         ):
-            raise InvalidInputError(
-                "A4 requires an AI provider assistance source."
-            )
+            raise InvalidInputError("A4 requires an AI provider assistance source.")
 
 
 @dataclass(frozen=True)
@@ -421,17 +419,13 @@ class CompetencyEvidence:
             _require_text(getattr(self, field_name), field_name)
         _require_timestamp(self.observed_at, "observed_at")
         if self.curriculum_objective_id is not None:
-            _require_identifier(
-                self.curriculum_objective_id, "curriculum_objective_id"
-            )
+            _require_identifier(self.curriculum_objective_id, "curriculum_objective_id")
         if self.language_id is not None and not _LANGUAGE_ID.fullmatch(
             self.language_id
         ):
             raise InvalidInputError("Evidence language_id is invalid.")
         if self.language_version is not None and self.language_id is None:
-            raise InvalidInputError(
-                "Evidence language_version requires a language_id."
-            )
+            raise InvalidInputError("Evidence language_version requires a language_id.")
         if self.outcome == EvidenceOutcome.SELF_REPORTED and (
             self.source_type != EvidenceSourceType.SELF_REPORT
         ):
@@ -469,9 +463,8 @@ class CompetencyEvaluation:
         _require_identifier(self.competency_id, "competency_id")
         _require_timestamp(self.evaluated_at, "evaluated_at")
         _require_text(self.rationale, "rationale")
-        if (
-            not self.evidence_ids
-            or len(set(self.evidence_ids)) != len(self.evidence_ids)
+        if not self.evidence_ids or len(set(self.evidence_ids)) != len(
+            self.evidence_ids
         ):
             raise InvalidInputError("Evaluations require unique evidence references.")
         if self.level == ProficiencyLevel.NOT_ASSESSED:
@@ -479,9 +472,7 @@ class CompetencyEvaluation:
         for evidence_id in self.evidence_ids:
             _require_identifier(evidence_id, "evaluation evidence_id")
         if self.previous_evaluation_id is not None:
-            _require_identifier(
-                self.previous_evaluation_id, "previous_evaluation_id"
-            )
+            _require_identifier(self.previous_evaluation_id, "previous_evaluation_id")
         if self.method == EvaluationMethod.AI_ASSISTED and (
             self.status == EvaluationStatus.VERIFIED
         ):
@@ -562,7 +553,8 @@ class StudentCompetencyProfile:
                     f"Evidence references unknown competency {item.competency_id!r}."
                 )
             competency = next(
-                competency for competency in self.competencies
+                competency
+                for competency in self.competencies
                 if competency.competency_id == item.competency_id
             )
             if item.dimension not in competency.dimensions:
@@ -587,32 +579,38 @@ class StudentCompetencyProfile:
                     "declared versions."
                 )
         evaluation_positions: dict[str, CompetencyEvaluation] = {}
-        for item in self.evaluations:
-            if item.competency_id not in competency_ids:
+        for evaluation in self.evaluations:
+            if evaluation.competency_id not in competency_ids:
                 raise InvalidInputError(
-                    f"Evaluation references unknown competency {item.competency_id!r}."
+                    "Evaluation references unknown competency "
+                    f"{evaluation.competency_id!r}."
                 )
             competency = next(
-                competency for competency in self.competencies
-                if competency.competency_id == item.competency_id
+                competency
+                for competency in self.competencies
+                if competency.competency_id == evaluation.competency_id
             )
-            if item.dimension not in competency.dimensions:
+            if evaluation.dimension not in competency.dimensions:
                 raise InvalidInputError(
                     "Evaluation dimension is not declared by its competency."
                 )
-            if any(reference not in evidence_by_id for reference in item.evidence_ids):
+            if any(
+                reference not in evidence_by_id for reference in evaluation.evidence_ids
+            ):
                 raise InvalidInputError("Evaluation references missing evidence.")
             if any(
-                evidence_by_id[reference].competency_id != item.competency_id
-                or evidence_by_id[reference].dimension != item.dimension
-                for reference in item.evidence_ids
+                evidence_by_id[reference].competency_id != evaluation.competency_id
+                or evidence_by_id[reference].dimension != evaluation.dimension
+                for reference in evaluation.evidence_ids
             ):
                 raise InvalidInputError(
                     "Evaluation evidence must match competency and dimension."
                 )
-            cited = tuple(evidence_by_id[reference] for reference in item.evidence_ids)
-            if item.status == EvaluationStatus.VERIFIED and (
-                item.method == EvaluationMethod.AI_ASSISTED
+            cited = tuple(
+                evidence_by_id[reference] for reference in evaluation.evidence_ids
+            )
+            if evaluation.status == EvaluationStatus.VERIFIED and (
+                evaluation.method == EvaluationMethod.AI_ASSISTED
                 or any(
                     evidence.source_type
                     in {
@@ -627,7 +625,7 @@ class StudentCompetencyProfile:
                     "Verified evaluations require verified evidence and cannot rely "
                     "on AI analysis, self-report, or lesson completion alone."
                 )
-            if item.independence == IndependenceStatus.INDEPENDENT and any(
+            if evaluation.independence == IndependenceStatus.INDEPENDENT and any(
                 evidence.assistance is None
                 or evidence.assistance.level
                 not in _allowed_independence_levels(competency.minimum_independence)
@@ -637,13 +635,13 @@ class StudentCompetencyProfile:
                     "Independent evaluations require disclosed assistance within the "
                     "competency's independence requirement."
                 )
-            if item.previous_evaluation_id is not None and (
-                item.previous_evaluation_id not in evaluation_positions
+            if evaluation.previous_evaluation_id is not None and (
+                evaluation.previous_evaluation_id not in evaluation_positions
             ):
                 raise InvalidInputError(
                     "Previous evaluation must reference an earlier record."
                 )
-            evaluation_positions[item.evaluation_id] = item
+            evaluation_positions[evaluation.evaluation_id] = evaluation
         for mapping in self.cross_language_mappings:
             if (
                 mapping.source_competency_id not in competency_ids
@@ -739,7 +737,7 @@ def profile_from_dict(raw: dict[str, object]) -> StudentCompetencyProfile:
             for item in cast(list[list[object]], raw["language_versions"])
         ),
         target_proficiency=tuple(
-            (str(item[0]), int(item[1]))
+            (str(item[0]), int(cast(int, item[1])))
             for item in cast(list[list[object]], raw["target_proficiency"])
         ),
         learning_preferences=tuple(
@@ -749,7 +747,7 @@ def profile_from_dict(raw: dict[str, object]) -> StudentCompetencyProfile:
         refresher_history_refs=tuple(cast(list[str], raw["refresher_history_refs"])),
         migration_history_refs=tuple(cast(list[str], raw["migration_history_refs"])),
         assessment_history_refs=tuple(cast(list[str], raw["assessment_history_refs"])),
-        schema_version=int(raw["schema_version"]),
+        schema_version=int(cast(int, raw["schema_version"])),
         taxonomy_version=str(raw["taxonomy_version"]),
         competencies=competencies,
         relationships=relationships,
@@ -844,7 +842,7 @@ def _evidence_from_dict(raw: dict[str, object]) -> CompetencyEvidence:
         quality=quality,
         assistance=assistance,
         observed_level=(
-            ProficiencyLevel(int(observed_level))
+            ProficiencyLevel(int(cast(int, observed_level)))
             if observed_level is not None
             else None
         ),
@@ -863,7 +861,7 @@ def _evaluation_from_dict(raw: dict[str, object]) -> CompetencyEvaluation:
         evaluation_id=str(raw["evaluation_id"]),
         competency_id=str(raw["competency_id"]),
         dimension=CompetencyDimension(str(raw["dimension"])),
-        level=ProficiencyLevel(int(raw["level"])),
+        level=ProficiencyLevel(int(cast(int, raw["level"]))),
         confidence=ProficiencyConfidence(str(raw["confidence"])),
         evidence_ids=tuple(cast(list[str], raw["evidence_ids"])),
         method=EvaluationMethod(str(raw["method"])),
@@ -977,9 +975,7 @@ def validate_taxonomy_against_curriculum(
                 f"Competency {competency.competency_id!r} maps objectives from a "
                 "different language curriculum."
             )
-        unknown_objectives = (
-            set(competency.curriculum_objective_ids) - objective_ids
-        )
+        unknown_objectives = set(competency.curriculum_objective_ids) - objective_ids
         if unknown_objectives:
             raise InvalidInputError(
                 f"Competency {competency.competency_id!r} references unknown "

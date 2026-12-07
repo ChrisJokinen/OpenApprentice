@@ -21,11 +21,11 @@ from open_apprentice.competency import (
     CompetencyRelationshipType,
     CompetencyScope,
     CrossLanguageMapping,
+    EvaluationMethod,
+    EvaluationStatus,
     EvidenceOutcome,
     EvidenceQuality,
     EvidenceSourceType,
-    EvaluationMethod,
-    EvaluationStatus,
     HumanReviewStatus,
     IndependenceStatus,
     InsightConfidence,
@@ -258,8 +258,7 @@ def test_analysis_distinguishes_independent_strength_and_assisted_gap() -> None:
         item.kind == InsightKind.ASSISTED_IMPLEMENTATION_SUCCESS for item in insights
     )
     assert all(
-        item.confidence != InsightConfidence.CONFIRMED_BY_EVIDENCE
-        for item in insights
+        item.confidence != InsightConfidence.CONFIRMED_BY_EVIDENCE for item in insights
     )
 
 
@@ -351,9 +350,9 @@ def test_export_omits_evidence_unless_explicitly_requested(tmp_path: Path) -> No
     assert payload["profile"]["evaluations"] == []
     assert payload["omitted_evidence_count"] == 1
     with pytest.raises(InvalidInputError, match="omitted evidence"):
-        LocalCompetencyStore(
-            LocalEnvironment(tmp_path / "import")
-        ).import_file(destination)
+        LocalCompetencyStore(LocalEnvironment(tmp_path / "import")).import_file(
+            destination
+        )
 
 
 def test_competency_profile_cli_shows_insufficient_evidence_and_confirms_delete(

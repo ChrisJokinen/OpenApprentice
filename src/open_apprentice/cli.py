@@ -25,9 +25,9 @@ from open_apprentice.competency import (
     analyze_profile,
 )
 from open_apprentice.competency.models import (
-    CompetencyEvaluation,
     PROFILE_SCHEMA_VERSION,
     TAXONOMY_VERSION,
+    CompetencyEvaluation,
 )
 from open_apprentice.curriculum.generation import (
     GenerationRequest,
@@ -1426,6 +1426,7 @@ def _run_student(
 ) -> int:
     store = LocalCompetencyStore(environment)
     action = args.student_profile_command
+    profile: StudentCompetencyProfile | None
     if action == "init":
         student_id = args.student_id or f"local-{uuid4().hex}"
         profile = StudentCompetencyProfile(
@@ -1442,8 +1443,7 @@ def _run_student(
         profile = store.load()
         if profile is None:
             print(
-                "No competency profile exists. "
-                "Use `apprentice student profile init`."
+                "No competency profile exists. Use `apprentice student profile init`."
             )
             return 1
         print(json.dumps(profile.to_dict(), indent=2, ensure_ascii=False))
@@ -1496,10 +1496,10 @@ def _run_competency(args: argparse.Namespace, environment: LocalEnvironment) -> 
         if not profile.competencies:
             print("No competency definitions are registered in this profile.")
             return 0
-        for competency in profile.competencies:
+        for listed_competency in profile.competencies:
             print(
-                f"{competency.competency_id}: {competency.name} "
-                f"[{competency.category.value}; {competency.scope.value}]"
+                f"{listed_competency.competency_id}: {listed_competency.name} "
+                f"[{listed_competency.category.value}; {listed_competency.scope.value}]"
             )
     elif action == "show":
         competency = next(

@@ -33,9 +33,7 @@ class LocalCompetencyStore:
 
     def __init__(self, environment: LocalEnvironment) -> None:
         self.environment = environment
-        self.path = safe_child(
-            environment.control, "competency", "profile.json"
-        )
+        self.path = safe_child(environment.control, "competency", "profile.json")
 
     def load(self) -> StudentCompetencyProfile | None:
         if not self.path.exists():
@@ -57,8 +55,7 @@ class LocalCompetencyStore:
             if current is None:
                 raise InvalidInputError("Create a student competency profile first.")
             if any(
-                item.evidence_id == evidence.evidence_id
-                for item in current.evidence
+                item.evidence_id == evidence.evidence_id for item in current.evidence
             ):
                 raise InvalidInputError(
                     f"Evidence {evidence.evidence_id!r} already exists."
@@ -98,9 +95,7 @@ class LocalCompetencyStore:
                 0 if include_evidence else len(current.evaluations)
             ),
             "profile": (
-                profile
-                if include_evidence
-                else _profile_without_evidence(profile)
+                profile if include_evidence else _profile_without_evidence(profile)
             ),
         }
         _validate_export(payload)
