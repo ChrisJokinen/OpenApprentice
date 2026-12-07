@@ -40,6 +40,9 @@ The language refresher and version migration planner, including its evidence
 and project-analysis limitations, are described in the
 [Refresher specification](docs/REFRESHER_SPECIFICATION.md) and
 [Version migration specification](docs/VERSION_MIGRATION_SPECIFICATION.md).
+The local competency evidence model, student profile contract, and current
+analysis limitations are described in the
+[Competency specification](docs/COMPETENCY_SPECIFICATION.md).
 
 ## AI provider adapters
 

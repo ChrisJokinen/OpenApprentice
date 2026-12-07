@@ -19,6 +19,16 @@ from uuid import uuid4
 from open_apprentice import __version__
 from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
 from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
+from open_apprentice.competency import (
+    LocalCompetencyStore,
+    StudentCompetencyProfile,
+    analyze_profile,
+)
+from open_apprentice.competency.models import (
+    PROFILE_SCHEMA_VERSION,
+    TAXONOMY_VERSION,
+    CompetencyEvaluation,
+)
 from open_apprentice.curriculum.generation import (
     GenerationRequest,
     generate_curriculum,
@@ -40,6 +50,7 @@ from open_apprentice.environment import (
     detect_language,
     initialize_environment,
     safe_child,
+    utc_now,
 )
 from open_apprentice.errors import (
     InvalidInputError,
@@ -1124,6 +1135,79 @@ def _build_parser() -> argparse.ArgumentParser:
     profile_show = profile_commands.add_parser("show", help="show the student profile")
     _add_common_options(profile_show)
 
+    student_parser = command("student", "manage the local competency profile")
+    student_commands = student_parser.add_subparsers(
+        dest="student_command", required=True
+    )
+    student_profile = student_commands.add_parser(
+        "profile", help="inspect and manage competency profile data"
+    )
+    _add_common_options(student_profile)
+    student_profile_commands = student_profile.add_subparsers(
+        dest="student_profile_command", required=False
+    )
+    student_profile.set_defaults(student_profile_command="show")
+    student_init = student_profile_commands.add_parser(
+        "init", help="create an empty local competency profile"
+    )
+    student_init.add_argument("--student-id")
+    student_init.add_argument("--display-name")
+    _add_common_options(student_init)
+    for action, help_text in (
+        ("show", "show the local competency profile"),
+        ("validate", "validate the local competency profile"),
+    ):
+        leaf = student_profile_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+    student_export = student_profile_commands.add_parser(
+        "export", help="export the local competency profile as JSON"
+    )
+    student_export.add_argument("destination", type=Path)
+    student_export.add_argument(
+        "--include-evidence",
+        action="store_true",
+        help="include evidence and evaluation records; omit them by default",
+    )
+    _add_common_options(student_export)
+    student_import = student_profile_commands.add_parser(
+        "import", help="import a complete competency profile export"
+    )
+    student_import.add_argument("source", type=Path)
+    _add_common_options(student_import)
+    student_delete = student_profile_commands.add_parser(
+        "delete", help="delete only the local competency profile and history"
+    )
+    student_delete.add_argument("--yes", action="store_true")
+    _add_common_options(student_delete)
+
+    competency_parser = command(
+        "competency", "inspect competency definitions and history"
+    )
+    competency_commands = competency_parser.add_subparsers(
+        dest="competency_command", required=True
+    )
+    for action, help_text in (
+        ("list", "list registered competencies"),
+        ("status", "show current dimension-level evaluations"),
+    ):
+        leaf = competency_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+    for action, help_text in (
+        ("show", "show one competency definition"),
+        ("history", "show evaluation history for a competency"),
+        ("evidence", "show evidence for a competency"),
+    ):
+        leaf = competency_commands.add_parser(action, help=help_text)
+        leaf.add_argument("competency_id")
+        _add_common_options(leaf)
+
+    for action, help_text in (
+        ("strengths", "identify evidence-backed strengths"),
+        ("weaknesses", "identify potential evidence-backed weaknesses"),
+        ("gaps", "show potential competency gaps"),
+    ):
+        command(action, help_text)
+
     config_parser = command("config", "inspect or validate configuration")
     config_commands = config_parser.add_subparsers(dest="config_command", required=True)
     for action, help_text in (
@@ -1337,6 +1421,191 @@ def _run_init(args: argparse.Namespace, interactive: bool, quiet: bool) -> int:
     return 0
 
 
+def _run_student(
+    args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
+) -> int:
+    store = LocalCompetencyStore(environment)
+    action = args.student_profile_command
+    profile: StudentCompetencyProfile | None
+    if action == "init":
+        student_id = args.student_id or f"local-{uuid4().hex}"
+        profile = StudentCompetencyProfile(
+            student_id=student_id,
+            created_at=utc_now(),
+            display_name=args.display_name,
+            competencies=(),
+            schema_version=PROFILE_SCHEMA_VERSION,
+            taxonomy_version=TAXONOMY_VERSION,
+        )
+        store.create(profile)
+        print(f"Created local competency profile {student_id}.")
+    elif action == "show":
+        profile = store.load()
+        if profile is None:
+            print(
+                "No competency profile exists. Use `apprentice student profile init`."
+            )
+            return 1
+        print(json.dumps(profile.to_dict(), indent=2, ensure_ascii=False))
+    elif action == "validate":
+        profile = store.load()
+        if profile is None:
+            print("No competency profile exists.", file=sys.stderr)
+            return 1
+        print(
+            f"Valid competency profile {profile.student_id}: "
+            f"{len(profile.competencies)} competencies, "
+            f"{len(profile.evidence)} evidence records, "
+            f"{len(profile.evaluations)} evaluations."
+        )
+    elif action == "export":
+        include_evidence = args.include_evidence
+        store.export_file(
+            args.destination.expanduser(), include_evidence=include_evidence
+        )
+        if include_evidence:
+            print(f"Exported profile and evidence records to {args.destination}.")
+        else:
+            print(
+                f"Exported profile without evidence or evaluations to "
+                f"{args.destination}; this privacy-reduced export cannot be imported."
+            )
+    elif action == "import":
+        profile = store.import_file(args.source.expanduser())
+        print(f"Imported local competency profile {profile.student_id}.")
+    elif action == "delete":
+        if not _confirm(
+            "Delete this local competency profile, evidence, and evaluations?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            print("Deletion not confirmed; profile was preserved.", file=sys.stderr)
+            return 2
+        store.delete()
+        print("Deleted only the local competency profile and its evidence history.")
+    return 0
+
+
+def _run_competency(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    profile = LocalCompetencyStore(environment).load()
+    if profile is None:
+        print("No competency profile; insufficient evidence is available.")
+        return 0
+    action = args.competency_command
+    if action == "list":
+        if not profile.competencies:
+            print("No competency definitions are registered in this profile.")
+            return 0
+        for listed_competency in profile.competencies:
+            print(
+                f"{listed_competency.competency_id}: {listed_competency.name} "
+                f"[{listed_competency.category.value}; {listed_competency.scope.value}]"
+            )
+    elif action == "show":
+        competency = next(
+            (
+                item
+                for item in profile.competencies
+                if item.competency_id == args.competency_id
+            ),
+            None,
+        )
+        if competency is None:
+            raise InvalidInputError(
+                f"Competency {args.competency_id!r} was not found in this profile."
+            )
+        print(_json_text(asdict(competency)))
+    elif action == "status":
+        if not profile.evaluations:
+            print("Insufficient evidence: no competency evaluations are recorded.")
+            return 0
+        latest: dict[tuple[str, str], CompetencyEvaluation] = {}
+        for evaluation in profile.evaluations:
+            latest[(evaluation.competency_id, evaluation.dimension.value)] = evaluation
+        for evaluation in latest.values():
+            print(
+                f"{evaluation.competency_id} / {evaluation.dimension.value}: "
+                f"level {evaluation.level.value} ({evaluation.level.name.lower()}), "
+                f"confidence {evaluation.confidence.value}, "
+                f"{evaluation.independence.value}; "
+                f"{evaluation.status.value}, "
+                f"{len(evaluation.evidence_ids)} evidence item(s)"
+            )
+    elif action == "history":
+        history = [
+            item
+            for item in profile.evaluations
+            if item.competency_id == args.competency_id
+        ]
+        if not history:
+            print(f"No evaluation history for {args.competency_id}.")
+            return 0
+        for evaluation in history:
+            print(
+                f"{evaluation.evaluated_at}: {evaluation.dimension.value} level "
+                f"{evaluation.level.value}, {evaluation.confidence.value}, "
+                f"{evaluation.status.value}; evidence: "
+                f"{', '.join(evaluation.evidence_ids)}"
+            )
+            if evaluation.previous_evaluation_id:
+                print(f"  supersedes: {evaluation.previous_evaluation_id}")
+            print(f"  rationale: {evaluation.rationale}")
+    elif action == "evidence":
+        evidence = [
+            item
+            for item in profile.evidence
+            if item.competency_id == args.competency_id
+        ]
+        if not evidence:
+            print(f"No evidence for {args.competency_id}.")
+            return 0
+        print(_json_text([asdict(item) for item in evidence]))
+    return 0
+
+
+def _run_insights(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    profile = LocalCompetencyStore(environment).load()
+    if profile is None:
+        print("Insufficient evidence: no competency profile exists.")
+        return 0
+    insights = analyze_profile(profile)
+    if args.command == "strengths":
+        insights = tuple(
+            item
+            for item in insights
+            if item.kind.value.endswith("_strength")
+            or item.kind.value == "consistent_independent_performance"
+        )
+    else:
+        insights = tuple(
+            item
+            for item in insights
+            if item.kind.value.endswith("_gap")
+            or item.kind.value == "inconsistent_performance"
+        )
+    if not insights:
+        print("Insufficient evidence for a strength or weakness conclusion.")
+        return 0
+    for insight in insights:
+        print(
+            f"{insight.kind.value}: {insight.competency_id} / "
+            f"{insight.dimension.value} [{insight.confidence.value}; "
+            f"{insight.distinct_task_count} distinct task(s)]"
+        )
+        print(f"  evidence: {', '.join(insight.evidence_ids)}")
+        print(f"  {insight.rationale}")
+    return 0
+
+
+def _json_text(value: object) -> str:
+    return json.dumps(
+        value,
+        indent=2,
+        ensure_ascii=False,
+        default=lambda item: item.value if hasattr(item, "value") else str(item),
+    )
+
+
 def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     command_name = args.command
     quiet = getattr(args, "quiet", False)
@@ -1362,6 +1631,12 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         _run_refresher(args)
     elif command_name == "migrate":
         _run_migration(args, environment)
+    elif command_name == "student":
+        return _run_student(args, environment, interactive)
+    elif command_name == "competency":
+        return _run_competency(args, environment)
+    elif command_name in {"strengths", "weaknesses", "gaps"}:
+        return _run_insights(args, environment)
     elif command_name == "status":
         status = services.status()
         _print_key_values(status)
@@ -1718,7 +1993,13 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
             "Student record: "
             f"{'available' if environment.profile_path.is_file() else 'missing'}"
         )
-        print("Competency and mastery: not yet available")
+        competency_profile = LocalCompetencyStore(environment).load()
+        if competency_profile is None:
+            print("Competency evidence: not yet recorded")
+        else:
+            print(f"Registered competencies: {len(competency_profile.competencies)}")
+            print(f"Dimension evaluations: {len(competency_profile.evaluations)}")
+            print("No aggregate language proficiency score is calculated.")
     elif command_name == "profile":
         print(format_yaml(services.profile()), end="")
     elif command_name == "config":
@@ -1731,12 +2012,13 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
             print(f"  environment_root: {environment.root}")
         elif args.config_command == "validate":
             services.validate_all()
+            LocalCompetencyStore(environment).load()
             LocalExecutionStore(environment).list()
             ApprovalStore(environment).list()
             if not quiet:
                 print(
-                    "Configuration, registries, profile, session, agent execution, "
-                    "and approval records are valid."
+                    "Configuration, registries, student profile, competency records, "
+                    "session, agent execution, and approval records are valid."
                 )
         else:
             config = services.config()
