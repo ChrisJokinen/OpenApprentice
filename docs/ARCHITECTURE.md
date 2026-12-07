@@ -297,6 +297,19 @@ not approved without a demonstrated need.
 Official publication requires human review and approval. AI-generated
 material is a proposal until validation and review are complete.
 
+### 4.7.1 Language refresher and version migration
+
+Section 10 adds deterministic refresher and migration planning in
+`open_apprentice.refresher`. It consumes exact-version LKM changes and existing
+Section 9 objectives; it does not create another curriculum or knowledge
+store. Familiarity evidence preserves source and uncertainty, while migration
+plans are local immutable JSON revisions under `.apprentice/migrations/`.
+No project source analysis, provider invocation, code rewriting, dependency
+upgrade, assessment, or mastery inference is implemented. See
+[ADR 0016](architecture/decisions/0016-language-refresher-and-version-migration.md)
+and the [refresher](REFRESHER_SPECIFICATION.md) and
+[migration](VERSION_MIGRATION_SPECIFICATION.md) specifications.
+
 ### 4.8 Learning and Assignment Engine
 
 The engine manages a learning session, presents lessons, assigns exercises,
@@ -401,6 +414,7 @@ not claim stronger guarantees than the implementation and platform enforce.
 | Language Engine | Language facts and toolchain reports | Official sources and local tools | Provenance and version applicability | Language cache | Public cache only |
 | Knowledge Model | Versioned facts and review proposals | Discovery and validation evidence | Schemas, references, versions, provenance | Packaged knowledge and local proposals | Explicitly reviewed knowledge only |
 | Curriculum Engine | Proposed courses and assignments | Knowledge and learning evidence | Curriculum and assignment schemas | Course cache | Course packages under approved rules |
+| Refresher and Migration | Refresher plans, change impact, migration plans | Canonical knowledge, curriculum objectives, optional familiarity evidence | Version order, evidence references, migration-plan schema | Local immutable migration revisions | Migration-plan revisions only; no project writes |
 | Learning Engine | Sessions, attempts, hints, feedback | Curriculum and student evidence | Assignment and submission metadata | Attempt state | Attempt and lesson state |
 | Competency Engine | Competency conclusions and gaps | Assessment evidence | Evidence completeness and thresholds | Competency/evidence records | Authorized competency records |
 | Learning Intelligence | Strength, weakness and next-step analysis | Multiple assessment records | Evidence sufficiency | Analysis results | Private analysis results |
@@ -579,6 +593,7 @@ flowchart LR
 | Retention and assistance history | Local student records | No |
 | Language knowledge | Local cache or distributed package | Public material where licensed |
 | Curriculum | Local course installation or course repository | According to course license |
+| Migration plans | Local `.apprentice/migrations/` revisions | Local export only; no automatic upload |
 | Agent definitions | Framework or provider adapter package | Public project material |
 | Aggregate telemetry | Local queue before opt-in transmission | Opt-in only |
 | Framework feedback | GitHub or approved repository channel | User-submitted |

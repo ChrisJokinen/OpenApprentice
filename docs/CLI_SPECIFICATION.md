@@ -62,6 +62,12 @@ apprentice knowledge feature LANGUAGE FEATURE_ID [--version VERSION]
 apprentice knowledge changes LANGUAGE
 apprentice knowledge diff LANGUAGE FROM_VERSION TO_VERSION
 apprentice knowledge refresh LANGUAGE
+apprentice [--path ENVIRONMENT] refresh [LANGUAGE] [--target-version VERSION]
+                     [--previous-version VERSION] [--topic TOPIC] [--mode MODE]
+                     [--scope SCOPE]
+apprentice [--path ENVIRONMENT] migrate plan LANGUAGE --from VERSION --to VERSION
+                     --goal GOAL [--topic TOPIC]
+apprentice [--path ENVIRONMENT] migrate list|show|status|validate|diff|update|export
 apprentice curriculum list|generate|show|validate|completeness|paths|objectives
 apprentice curriculum diff|impact|history|review|approve|reject|publish|deprecate|archive
 apprentice curriculum export|import
@@ -183,6 +189,32 @@ Section 7 discovery result. It writes a local reconciliation proposal under
 invoke AI, or update the bundled model; candidate claims and conflicts require
 human review. See the [Language Knowledge Model guide](LANGUAGE_KNOWLEDGE.md)
 for the model schema, validation, provenance, scope, and limitations.
+
+### Refresher and migration
+
+`refresh` selects objectives from the existing curriculum for an explicit or
+current model version, with optional topic, familiarity, mode, proficiency,
+and last-use context. It outputs a structured plan and does not save learner
+baseline data. When no exact bundled curriculum exists, the Section 9
+generator supplies an in-memory curriculum; no curriculum is published.
+Unknown familiarity is not treated as beginner knowledge, and self-reported
+familiarity is not verified.
+
+`migrate plan` requires exact `--from` and `--to` versions and an explicit
+goal. It uses Section 8's declared version order, represents intermediate
+releases, retains evidence IDs, and stores an immutable local plan revision.
+`migrate update` appends a revision for task progress, plan status, or human
+decision notes; completion is not an assessment or compatibility result.
+Recording approval requires `--reviewer`, `--decision`, and interactive
+confirmation or `--yes`; the reviewer ID is a local label, not authentication.
+`migrate validate` checks the saved plan contract and reports whether its
+knowledge fingerprint matches the current model. `migrate export` refuses
+overwrite. No project compatibility analyzer, AI invocation, build/test,
+source modification, or dependency upgrade is performed. See
+[Language refresher](REFRESHER_SPECIFICATION.md),
+[Version migration](VERSION_MIGRATION_SPECIFICATION.md),
+[change classifications](VERSION_CHANGE_CLASSIFICATION.md), and
+[project compatibility limits](PROJECT_COMPATIBILITY_ANALYSIS.md).
 
 ### Courses
 

@@ -36,6 +36,10 @@ coverage are documented in the
 [Language Knowledge Model guide](docs/LANGUAGE_KNOWLEDGE.md).
 The local, reviewable curriculum proposal format and its Go limitations are
 described in the [Curriculum specification](docs/CURRICULUM_SPECIFICATION.md).
+The language refresher and version migration planner, including its evidence
+and project-analysis limitations, are described in the
+[Refresher specification](docs/REFRESHER_SPECIFICATION.md) and
+[Version migration specification](docs/VERSION_MIGRATION_SPECIFICATION.md).
 
 ## AI provider adapters
 

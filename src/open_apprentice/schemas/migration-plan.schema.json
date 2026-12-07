@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/migration-plan.schema.json",
+  "title": "OpenApprentice Local Migration Plan Revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "revision",
+    "previous_revision",
+    "language_id",
+    "source_version",
+    "target_version",
+    "goal",
+    "status",
+    "created_at",
+    "updated_at",
+    "knowledge_schema_version",
+    "knowledge_metadata_version",
+    "knowledge_fingerprint",
+    "curriculum_id",
+    "curriculum_version",
+    "release_sequence",
+    "changes",
+    "tasks",
+    "unresolved_questions",
+    "known_risks",
+    "human_decisions"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "plan_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "previous_revision": {"type": ["integer", "null"], "minimum": 1},
+    "language_id": {"type": "string", "minLength": 1},
+    "source_version": {"type": "string", "minLength": 1},
+    "target_version": {"type": "string", "minLength": 1},
+    "goal": {
+      "enum": [
+        "compatibility_only",
+        "compatibility_and_recommended",
+        "modernization",
+        "comprehensive",
+        "targeted"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "ready_for_review",
+        "approved",
+        "in_progress",
+        "awaiting_verification",
+        "completed",
+        "blocked",
+        "abandoned"
+      ]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "knowledge_schema_version": {"type": "integer", "minimum": 1},
+    "knowledge_metadata_version": {"type": "string", "minLength": 1},
+    "knowledge_fingerprint": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "curriculum_id": {"type": ["string", "null"]},
+    "curriculum_version": {"type": ["string", "null"]},
+    "release_sequence": {"type": "array", "items": {"type": "string"}},
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "change_id",
+          "entity_id",
+          "entity_name",
+          "entity_kind",
+          "source_change_type",
+          "previous_version",
+          "release",
+          "classifications",
+          "description",
+          "impact_level",
+          "action_requirement",
+          "potential_code_impact",
+          "potential_behavior_impact",
+          "curriculum_objective_ids",
+          "evidence_ids",
+          "verification_status",
+          "rationale"
+        ],
+        "properties": {
+          "change_id": {"type": "string", "minLength": 1},
+          "entity_id": {"type": "string", "minLength": 1},
+          "entity_name": {"type": "string", "minLength": 1},
+          "entity_kind": {"type": "string", "minLength": 1},
+          "source_change_type": {
+            "enum": [
+              "added",
+              "modified",
+              "deprecated",
+              "removed",
+              "replaced",
+              "behavior_changed",
+              "api_changed",
+              "implementation_changed",
+              "documentation_clarified"
+            ]
+          },
+          "previous_version": {"type": ["string", "null"]},
+          "release": {"type": "string", "minLength": 1},
+          "classifications": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "added",
+                "changed",
+                "deprecated",
+                "removed",
+                "experimental",
+                "compatibility",
+                "toolchain",
+                "ecosystem",
+                "recommendation"
+              ]
+            }
+          },
+          "description": {"type": "string"},
+          "impact_level": {
+            "enum": [
+              "informational",
+              "low",
+              "moderate",
+              "high",
+              "critical",
+              "unknown"
+            ]
+          },
+          "action_requirement": {
+            "enum": [
+              "mandatory",
+              "recommended",
+              "optional",
+              "informational",
+              "investigate",
+              "unknown"
+            ]
+          },
+          "potential_code_impact": {"type": ["string", "null"]},
+          "potential_behavior_impact": {"type": ["string", "null"]},
+          "curriculum_objective_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "verification_status": {"type": "string", "minLength": 1},
+          "rationale": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "title",
+          "category",
+          "action",
+          "required",
+          "impact_level",
+          "change_ids",
+          "objective_ids",
+          "prerequisites",
+          "status",
+          "verification_reference"
+        ],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "category": {"type": "string", "minLength": 1},
+          "action": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "impact_level": {
+            "enum": [
+              "informational",
+              "low",
+              "moderate",
+              "high",
+              "critical",
+              "unknown"
+            ]
+          },
+          "change_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "objective_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "prerequisites": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "status": {
+            "enum": [
+              "not_started",
+              "in_progress",
+              "completed",
+              "blocked",
+              "deferred"
+            ]
+          },
+          "verification_reference": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
+    "known_risks": {"type": "array", "items": {"type": "string"}},
+    "human_decisions": {"type": "array", "items": {"type": "string"}}
+  }
+}
