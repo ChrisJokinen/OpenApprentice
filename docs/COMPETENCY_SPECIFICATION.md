@@ -22,7 +22,7 @@ repository telemetry. No legal identity or contact information is required.
 | Section 8 Language Knowledge Model | Implemented, Go-only selected scope | Competencies may reference stable knowledge entity IDs and exact language versions. |
 | Section 9 curriculum | Implemented deterministic proposals | Competencies may reference stable objective IDs; proposals are not evidence. |
 | Section 10 refresher and migration | Implemented planning contracts and local migration records | Prior familiarity and task completion are context only, not proficiency evidence. |
-| Assignment subsystem | Missing | No assignment evidence producer. |
+| Assignment subsystem | Partially implemented | Section 12 records unverified assignment completion evidence separately; it does not append `CompetencyEvidence` or award outcomes. |
 | Assessment subsystem | Missing | No verified assessment producer or grading. |
 | Agent framework | Implemented provider-independent runtime | Not integrated with learning analysis; AI analysis is not enabled here. |
 | Local persistence | Implemented atomic, private local-file writes | Competency data uses one versioned JSON record and preserves historical entries. |
@@ -166,7 +166,9 @@ self-report, inactivity, or cross-language hypotheses as demonstrated
 independent competency.
 
 The Python API accepts reviewed taxonomy entries when constructing a profile,
-then appends evidence and evaluations through `LocalCompetencyStore`:
+then appends assessment-owned evidence and evaluations through
+`LocalCompetencyStore`. Section 12 assignment evidence remains a separate,
+unverified record until Section 13 validates and translates it:
 
 ```python
 store = LocalCompetencyStore(environment)

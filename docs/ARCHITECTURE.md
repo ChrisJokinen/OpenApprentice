@@ -32,10 +32,11 @@ The architecture has four primary quality goals:
 
 The current implementation is a Python 3.11 CLI with local agent and
 provider contracts, Go discovery and a bounded knowledge model, curriculum
-and migration planning, and a local competency evidence/profile contract.
-Assignment delivery and assessment execution are not implemented. Claude
-Code and additional languages must be implementable through the same
-interfaces.
+and migration planning, a local competency evidence/profile contract, and a
+bounded local assignment definition/attempt workflow. Assessment execution,
+learner-code execution, and AI-driven educational workflows are not
+implemented. Claude Code and additional languages must be implementable
+through the same interfaces.
 
 ## 2. Architectural principles
 
@@ -314,14 +315,26 @@ and the [refresher](REFRESHER_SPECIFICATION.md) and
 
 ### 4.8 Learning and Assignment Engine
 
-The engine manages a learning session, presents lessons, assigns exercises,
-tracks attempts and hints, collects student responses, and coordinates
-feedback and reassessment. It supports guided and independent modes.
+Section 12 implements the local assignment core in
+`open_apprentice.assignments`: reusable versioned definitions, deterministic
+draft generation from curriculum objectives and an exact LKM snapshot,
+competency mappings from a local taxonomy, approved definitions, learner
+instances, multiple attempts, static progressive hints, interaction and
+assistance events, and unverified evidence references. Local assignment
+commands are documented in the
+[Assignment specification](ASSIGNMENT_SPECIFICATION.md).
 
 Assistance is classified and recorded, including whether the student wrote,
 modified, or explained submitted code and whether an AI generated or
 reviewed portions. This record is evidence for independence analysis, not
 an accusation or automatically a disqualifying conclusion.
+
+The implementation does not supply an educational agent, invoke a provider
+from the CLI, create or inspect assignment workspaces, execute code, or verify
+submissions. It does not publish generated proposals. A Go competency
+taxonomy is not packaged; generation requires a reviewed local competency
+profile mapping. Assignment evidence is not added to competency evidence or
+evaluations.
 
 ### 4.9 Competency and Assessment Engine
 
@@ -332,10 +345,11 @@ assistance; provenance; evidence quality; confidence; and historical
 interpretations. Deterministic analysis is advisory and does not create
 evaluations. See the [Competency specification](COMPETENCY_SPECIFICATION.md).
 
-Assignment delivery and assessment execution/evidence production remain
-future work. The current CLI inspects profiles and reports but does not award
-competency. No Go competency taxonomy is inferred from the partial language
-knowledge model.
+Assessment execution and competency-evidence production remain future work.
+The current CLI inspects profiles and reports but does not award competency.
+No Go competency taxonomy is inferred from the partial language knowledge
+model. Assignment completion evidence is explicitly unverified until a future
+assessment subsystem validates it.
 
 Deterministic evidence includes compiler success, test output, static
 analysis, execution traces, and replayable fixtures. AI observations are

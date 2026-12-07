@@ -43,6 +43,9 @@ and project-analysis limitations, are described in the
 The local competency evidence model, student profile contract, and current
 analysis limitations are described in the
 [Competency specification](docs/COMPETENCY_SPECIFICATION.md).
+The local assignment definitions, learner attempts, assistance records, and
+execution limitations are described in the
+[Assignment specification](docs/ASSIGNMENT_SPECIFICATION.md).
 
 ## AI provider adapters
 
@@ -57,4 +60,4 @@ The provider-independent agent runtime, local execution records, sequential
 workflow, handoff controls, and approval API are documented in the
 [Agent Framework guide](docs/AGENT_FRAMEWORK.md). The CLI can inspect agent
 definitions and history; execution is currently available through the typed
-Python API and does not implement educational workflows.
+Python API and does not implement AI-driven educational workflows.
