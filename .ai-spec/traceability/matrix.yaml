@@ -1,0 +1,81 @@
+# Traceability: feature -> rules -> code -> tests.
+#
+# One row per feature. Rules come from the feature (features/index.yaml or
+# features/FEATURE-###.yaml) and are not repeated here. Status vocabulary and
+# its order are defined in rules/build/git-workflow.md.
+#
+# Rows for FEATURE-004..015 were backfilled from the repository layout
+# (confidence: observed). Their tests passed in the baseline run recorded in
+# execution/current.yaml; no per-feature verification gate was run.
+links:
+  - feature: FEATURE-004
+    code: [src/open_apprentice/cli.py, src/open_apprentice/environment.py, src/open_apprentice/local.py, src/open_apprentice/interfaces.py]
+    tests: [tests/unit/test_cli.py, tests/unit/test_environment.py, tests/unit/test_local_services.py, tests/unit/test_schemas.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-005
+    code: [src/open_apprentice/providers/]
+    tests: [tests/unit/test_providers.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-006
+    code: [src/open_apprentice/agents/, src/open_apprentice/agent_definitions/, src/open_apprentice/workflows/]
+    tests: [tests/unit/test_agents.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-007
+    code: [src/open_apprentice/language_intelligence/]
+    tests: [tests/unit/test_language_intelligence.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-008
+    code: [src/open_apprentice/knowledge/]
+    tests: [tests/unit/test_knowledge.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-009
+    code: [src/open_apprentice/curriculum/, src/open_apprentice/curricula/]
+    tests: [tests/unit/test_curriculum.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-010
+    code: [src/open_apprentice/refresher/]
+    tests: [tests/unit/test_refresher.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-011
+    code: [src/open_apprentice/competency/]
+    tests: [tests/unit/test_competency.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-012
+    code: [src/open_apprentice/assignments/]
+    tests: [tests/unit/test_assignments.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-013
+    code: [src/open_apprentice/assessment/]
+    tests: [tests/unit/test_assessment.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-014
+    code: [src/open_apprentice/adaptive_learning.py]
+    tests: [tests/unit/test_adaptive_learning.py]
+    status: delivered
+    confidence: observed
+
+  - feature: FEATURE-015
+    code: [src/open_apprentice/feedback/]
+    tests: [tests/unit/test_feedback.py]
+    status: delivered
+    confidence: observed

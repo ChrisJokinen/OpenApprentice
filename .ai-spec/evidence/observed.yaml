@@ -1,0 +1,66 @@
+# Observed facts: verified by direct inspection or a real command run.
+# Facts only. Interpretation lives in work/ and features/; unknowns in questions/.
+metadata:
+  observed_on: "2026-12-08"
+  base_commit: 77048ab
+
+facts:
+  - id: F-001
+    statement: >-
+      The core learning loop cannot be completed from the CLI. In a fresh
+      environment, `apprentice student profile init` creates a profile with no
+      competency definitions, and `apprentice assignment generate
+      go-go1-27-curriculum objective-feature-program-structure` fails with
+      "No competency is mapped to this objective in the local profile." No Go
+      competency taxonomy ships, and the `competency` commands are read-only.
+    evidence: [src/open_apprentice/cli.py, docs/COMPETENCY_SPECIFICATION.md, src/open_apprentice/curricula/go-go1-27.json]
+    confidence: observed
+    how: "Real CLI run in a scratch environment, 2026-12-07."
+
+  - id: F-002
+    statement: >-
+      The bundled Go curriculum has status `generated` (not approved) and 56
+      objectives.
+    evidence: [src/open_apprentice/curricula/go-go1-27.json]
+    confidence: observed
+    how: "`apprentice curriculum show go-go1-27-curriculum`, 2026-12-07."
+
+  - id: F-003
+    statement: >-
+      No learning module imports the agents or providers packages:
+      assignments, assessment, competency, adaptive_learning, curriculum,
+      refresher, and feedback depend only on each other and on knowledge.
+      Only language_intelligence uses agents and providers.
+    evidence: [src/open_apprentice/assignments/generation.py, src/open_apprentice/assessment/evaluation.py, src/open_apprentice/adaptive_learning.py, src/open_apprentice/language_intelligence/engine.py]
+    confidence: observed
+    how: "Import scan of src/open_apprentice, 2026-12-07."
+
+  - id: F-004
+    statement: >-
+      Go is hard-coded outside the Go adapter: language checks against "go"
+      in language_intelligence/engine.py (lines 94, 272, 279),
+      language_intelligence/cache.py (line 42), and local.py (line 713). No
+      language adapter interface or registry exists; GoLanguageAdapter is a
+      concrete class.
+    evidence: [src/open_apprentice/language_intelligence/engine.py, src/open_apprentice/language_intelligence/cache.py, src/open_apprentice/local.py, src/open_apprentice/language_intelligence/go.py]
+    confidence: observed
+    relates_to: [ARCH-003]
+
+  - id: F-005
+    statement: >-
+      validate_document reads the schema file, runs check_schema, and builds a
+      new Draft202012Validator on every call. Profiling one assessment test
+      showed about 165,000 validator constructions; the slowest tests take 4-6
+      seconds each.
+    evidence: [src/open_apprentice/environment.py]
+    confidence: observed
+    how: "cProfile of tests/unit/test_assessment.py::test_pending_required_verification_blocks_evaluation, 2026-12-07."
+
+  - id: F-006
+    statement: >-
+      No code path executes learner code. Assignment completion is
+      learner-reported, and assessment verification results are supplied by
+      callers.
+    evidence: [src/open_apprentice/assignments/store.py, docs/ASSESSMENT_SPECIFICATION.md]
+    confidence: observed
+    relates_to: [BUSINESS-004, ARCH-004]

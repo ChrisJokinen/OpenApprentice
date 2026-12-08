@@ -1,0 +1,32 @@
+# TEMPLATE — not a feature. Copy to FEATURE-###.yaml (next free id in
+# index.yaml metadata.next_free_id) and replace every field.
+id: FEATURE-TEMPLATE
+name: "Short name of the capability"
+status: template            # draft -> approved -> implemented -> delivered
+approval: not-applicable    # in a real feature: pending | approved (blocking questions = 0)
+created: "YYYY-MM-DD"
+work_item: WORK-000         # the work/backlog.yaml item this delivers
+
+purpose: >
+  What the learner or contributor can do afterwards, and why. State only what
+  a source or a developer answer establishes.
+
+charter_success_criteria: []   # e.g. [7] if this delivers "execute and evaluate student code"
+
+blocking_questions: []         # Q-### ids that must be resolved before approval
+non_blocking_defaults: []      # Q-### ids whose default_if_unanswered is applied
+
+applicable_rules:              # cite by stable ID; never restate a rule here
+  business: []
+  security: []
+  architecture: []
+
+acceptance_criteria:           # each one needs a test that passes in the verification gate
+  - id: AC-1
+    given: ""
+    when: ""
+    then: ""
+
+out_of_scope: []               # what this feature deliberately does not do
+dependencies: []               # FEATURE-### or module paths it builds on
+decisions: []                  # ADRs this feature needs or creates

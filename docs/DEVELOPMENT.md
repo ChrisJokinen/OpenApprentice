@@ -211,6 +211,13 @@ These rules apply equally to people and AI coding assistants, including
 Copilot CLI and Claude Code. No provider is required for repository
 development.
 
+The charter's requirements are indexed as stable, cited rules in the
+[AI specification](../.ai-spec/README.md), which also records open questions,
+known conflicts, traceability, and proposed work. Follow its
+[workflow](../.ai-spec/WORKFLOW.md) and run `python scripts/check_ai_spec.py`
+after changing it. Assistant entry points are [AGENTS.md](../AGENTS.md) and
+[CLAUDE.md](../CLAUDE.md), which imports `AGENTS.md`.
+
 1. Read the charter and applicable specifications; note missing or conflicting
    authority before implementation.
 2. Inspect existing implementation, tests, and configuration before changing

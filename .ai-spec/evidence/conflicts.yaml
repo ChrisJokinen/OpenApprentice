@@ -1,0 +1,88 @@
+# Conflicts between documented claims and the repository.
+#
+# Per agent_policy.preserve_existing_behavior these are REPORTED, not fixed.
+# The developer chooses the outcome (rules/build/spec-governance.md section 5):
+#   update-spec | fix-code | accept-divergence | dismiss
+# status: open until an outcome is applied; then the outcome name, or
+# `resolved` once the follow-up change has landed. accept-divergence requires
+# `revisit_when`.
+metadata:
+  observed_on: "2026-12-08"
+  branch: chore/adopt-ai-framework
+  base_commit: 77048ab
+
+conflicts:
+  - id: C-001
+    topic: Development guide says the charter is the only specification
+    documented: "docs/DEVELOPMENT.md lines 9-13: the charter is the only project specification present; docs/ARCHITECTURE.md and ADRs are not present in this checkout."
+    observed: "docs/ARCHITECTURE.md exists, as do ADRs 0001-0020 and ten section specifications under docs/."
+    evidence: [docs/DEVELOPMENT.md, docs/ARCHITECTURE.md, docs/architecture/decisions/README.md]
+    confidence: confirmed
+    severity: high
+    proposed_outcome: update-spec
+    status: open
+    question: Q-012
+
+  - id: C-002
+    topic: Development guide describes the pre-implementation repository
+    documented: >-
+      docs/DEVELOPMENT.md: `adapters/` and `schemas/` are future directories
+      (lines 38-39); runtime dependencies are intentionally empty (line 89);
+      the CLI entry point is open_apprentice.cli:main and should not be
+      declared yet (lines 91-94); no schema or agent definition is present
+      (lines 104-105).
+    observed: >-
+      Provider adapters live in src/open_apprentice/providers/, schemas in
+      src/open_apprentice/schemas/, agent definitions in
+      src/open_apprentice/agent_definitions/; pyproject.toml declares
+      jsonschema and PyYAML and the entry point open_apprentice.cli:entrypoint.
+    evidence: [docs/DEVELOPMENT.md, pyproject.toml, src/open_apprentice/providers/adapters.py, src/open_apprentice/schemas/config.schema.json]
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: open
+    question: Q-012
+
+  - id: C-003
+    topic: CLI specification limitations predate Sections 11-14
+    documented: "docs/CLI_SPECIFICATION.md line 484: this release does not provide lessons, assignments, assessments, or competency scores."
+    observed: "The CLI provides assignment, assessment, competency, learning, and retention commands (src/open_apprentice/cli.py), and the same specification documents them from line 76."
+    evidence: [docs/CLI_SPECIFICATION.md, src/open_apprentice/cli.py]
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: open
+    question: Q-012
+
+  - id: C-004
+    topic: Merged sections rest on Proposed ADRs
+    documented: "ADR 0013 (evidence-based language discovery) and ADRs 0017-0020 have status Proposed."
+    observed: "Sections 7, 11, 13, 14 and 15 that these ADRs describe are merged to main (pull requests 7, 11, 13, 14, 15)."
+    evidence: [docs/architecture/decisions/0013-evidence-based-language-discovery.md, docs/architecture/decisions/0017-competency-and-student-profile.md, docs/architecture/decisions/0020-local-feedback-and-privacy-controls.md]
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: open
+    question: Q-008
+
+  - id: C-005
+    topic: Duplicate ADR number 0013
+    documented: "The ADR workflow requires sequential identifiers; the index lists 0013 once, as evidence-based language discovery."
+    observed: "Two files use 0013: 0013-agent-framework.md and 0013-evidence-based-language-discovery.md. The agent framework ADR is not in the index."
+    evidence: [docs/architecture/decisions/README.md, docs/architecture/decisions/0013-agent-framework.md]
+    confidence: confirmed
+    severity: low
+    proposed_outcome: update-spec
+    status: open
+    question: Q-009
+
+  - id: C-006
+    topic: Section 12 has no ADR
+    documented: "docs/DEVELOPMENT.md: architecture changes require an ADR."
+    observed: "Sections 4-11 and 13-15 each have an ADR; the assignment engine (Section 12) has none."
+    evidence: [docs/DEVELOPMENT.md, docs/ASSIGNMENT_SPECIFICATION.md]
+    confidence: confirmed
+    severity: low
+    proposed_outcome: accept-divergence
+    status: open
+    question: Q-011

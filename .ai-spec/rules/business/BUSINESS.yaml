@@ -1,0 +1,216 @@
+# Business rules — AUTHORITATIVE.
+#
+# Each rule restates a requirement from docs/PROJECT_CHARTER.md, which defines
+# itself as the project's confirmed purpose, requirements, and boundaries.
+# Wording stays close to the charter; where they differ, the charter wins and
+# the difference is a defect in this file.
+#
+# Charter PROPOSALS and OPEN QUESTIONS are not rules. They are recorded in
+# questions/open.yaml.
+#
+# A change that would violate a rule is raised as a question, not built.
+# IDs are stable: features and traceability rows cite them.
+#
+# severity follows ai-framework RULE-004: a change touching a `critical` or
+# `high` rule needs explicit human acknowledgement.
+metadata:
+  source: docs/PROJECT_CHARTER.md
+  extracted_on: "2026-12-08"
+  method: "Restated from the charter's requirement sections; no rule added without a charter source."
+  confidence: authoritative
+
+rules:
+  - id: BUSINESS-001
+    title: Evidence-based progression
+    severity: critical
+    statement: >
+      Progression depends on demonstrated competency, not on lesson completion
+      or time spent alone. Students must not be forced through material they
+      have already demonstrated they understand.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+      - docs/PROJECT_CHARTER.md#learning-modes
+    confidence: authoritative
+
+  - id: BUSINESS-002
+    title: Independent work is distinguished from AI-assisted work
+    severity: critical
+    statement: >
+      Distinguish independent work from work completed with substantial AI
+      assistance. Completion with AI assistance must not automatically be
+      treated as evidence that a student can independently perform the same
+      work.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+      - docs/PROJECT_CHARTER.md#competency-and-assessment
+    confidence: authoritative
+
+  - id: BUSINESS-003
+    title: AI is an instructor, not a replacement developer
+    severity: critical
+    statement: >
+      AI should explain, guide, question, review, and provide progressive
+      hints. It should not automatically complete assignments for students.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+    confidence: authoritative
+
+  - id: BUSINESS-004
+    title: Deterministic verification; AI opinion never establishes mastery
+    severity: critical
+    statement: >
+      Use actual compilers, runtimes, tests, static analysis, and other
+      deterministic tools wherever possible. AI opinion alone must not
+      establish mastery, and AI-generated grades are not treated as
+      authoritative without independent evidence.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+      - docs/PROJECT_CHARTER.md#explicit-initial-non-goals
+    confidence: authoritative
+
+  - id: BUSINESS-005
+    title: Language accuracy and provenance
+    severity: high
+    statement: >
+      Trace language facts to authoritative sources and applicable versions.
+      Generated curricula distinguish verified language facts,
+      implementation-specific behavior, version-specific behavior,
+      AI-generated teaching recommendations, and unverified or uncertain
+      information, and preserve source provenance and validation information.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+      - docs/PROJECT_CHARTER.md#language-intelligence-and-curriculum-discovery
+    confidence: authoritative
+
+  - id: BUSINESS-006
+    title: Provider independence
+    severity: critical
+    statement: >
+      The framework is not tied to one AI vendor or model. It uses each
+      provider's supported authentication and execution mechanisms and does
+      not require operating its own AI model or AI subscription service.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+      - docs/PROJECT_CHARTER.md#environment-and-extensibility-requirements
+    confidence: authoritative
+
+  - id: BUSINESS-007
+    title: Languages and providers are added without redesigning the core
+    severity: high
+    statement: >
+      The architecture must accommodate additional languages and providers
+      without redesigning the core framework. Proficiency in one language
+      must not automatically imply equivalent proficiency in another.
+    evidence:
+      - docs/PROJECT_CHARTER.md#environment-and-extensibility-requirements
+      - docs/PROJECT_CHARTER.md#users-and-learning-objectives
+    confidence: authoritative
+
+  - id: BUSINESS-008
+    title: Four learning objectives are tracked separately
+    severity: high
+    statement: >
+      Programming language proficiency, software engineering proficiency,
+      professional readiness, and demonstrated mastery are tracked separately.
+    evidence:
+      - docs/PROJECT_CHARTER.md#users-and-learning-objectives
+    confidence: authoritative
+
+  - id: BUSINESS-009
+    title: Supported learners and learning modes
+    severity: high
+    statement: >
+      The framework supports complete beginners through experienced
+      developers and teams, and the learning modes: from scratch, language
+      refreshers, version upgrades and migrations, initial proficiency
+      assessment, targeted competency improvement, advanced and expert study,
+      and general software engineering development.
+    evidence:
+      - docs/PROJECT_CHARTER.md#users-and-learning-objectives
+      - docs/PROJECT_CHARTER.md#learning-modes
+    confidence: authoritative
+
+  - id: BUSINESS-010
+    title: Human oversight
+    severity: critical
+    statement: >
+      AI augments rather than eliminates meaningful human assessment and
+      curriculum review.
+    evidence:
+      - docs/PROJECT_CHARTER.md#operating-principles
+      - docs/PROJECT_CHARTER.md#competency-and-assessment
+    confidence: authoritative
+
+  - id: BUSINESS-011
+    title: CLI-based and independent of any IDE
+    severity: high
+    statement: >
+      The initial framework is CLI-based and independent of any particular
+      IDE; students may use their preferred editor. IDE extensions are not
+      required.
+    evidence:
+      - docs/PROJECT_CHARTER.md#environment-and-extensibility-requirements
+      - docs/PROJECT_CHARTER.md#explicit-initial-non-goals
+    confidence: authoritative
+
+  - id: BUSINESS-012
+    title: No centralized hosted service
+    severity: critical
+    statement: >
+      Individual and organizational use must not require a centralized
+      hosted service or a centralized student account platform.
+    evidence:
+      - docs/PROJECT_CHARTER.md#users-and-learning-objectives
+      - docs/PROJECT_CHARTER.md#explicit-initial-non-goals
+    confidence: authoritative
+
+  - id: BUSINESS-013
+    title: Open source under MIT; contribution back is never required
+    severity: high
+    statement: >
+      The framework is open source and free to use, modify, and redistribute
+      for commercial and noncommercial purposes under the MIT license. Users
+      must not be required to contribute modifications, curricula, or
+      learning statistics back. Third-party documentation and examples keep
+      their original licensing and attribution requirements.
+    evidence:
+      - docs/PROJECT_CHARTER.md#open-source-and-licensing-commitments
+      - LICENSE
+    confidence: authoritative
+
+  - id: BUSINESS-014
+    title: Initial scope proves the architecture narrowly
+    severity: high
+    statement: >
+      The initial implementation proves the architecture with one language
+      and one AI provider before expanding. Go is the language proof of
+      concept; the initial provider targets are GitHub Copilot CLI and Claude
+      Code.
+    evidence:
+      - docs/PROJECT_CHARTER.md#initial-scope
+    confidence: authoritative
+
+  - id: BUSINESS-015
+    title: Initial non-goals
+    severity: high
+    statement: >
+      Out of scope: building a proprietary foundation model or a replacement
+      IDE; requiring IDE extensions or a centralized student account
+      platform; requiring students to upload their source code; selling
+      courses or requiring a paid AI subscription through OpenApprentice;
+      automatically certifying professional qualifications; treating
+      AI-generated grades as authoritative without independent evidence; and
+      requiring every language curriculum to be manually authored.
+    evidence:
+      - docs/PROJECT_CHARTER.md#explicit-initial-non-goals
+    confidence: authoritative
+
+  - id: BUSINESS-016
+    title: Success is measured by the charter's success criteria
+    severity: high
+    statement: >
+      Project progress is judged against the fourteen charter success
+      criteria. A feature claims a criterion only with verified evidence.
+    evidence:
+      - docs/PROJECT_CHARTER.md#success-criteria
+    confidence: authoritative

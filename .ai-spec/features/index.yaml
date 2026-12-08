@@ -1,0 +1,123 @@
+# Delivered features, backfilled from the repository's section history.
+#
+# Sections 4-15 were built before this specification existed. Their design
+# record is the specification document and ADR named on each entry; this
+# index does not restate them. IDs match section numbers so they are easy to
+# find. New features use the next free id, FEATURE-016, in their own
+# FEATURE-###.yaml file copied from TEMPLATE.yaml.
+#
+# applicable_rules on these entries were assigned while backfilling
+# (confidence: inferred). They were not checked by a verification gate.
+metadata:
+  backfilled_on: "2026-12-08"
+  method: "Merge history (pull requests 4-15), section specifications, and ADRs."
+  next_free_id: FEATURE-016
+
+features:
+  - id: FEATURE-004
+    name: CLI and local environment
+    status: delivered
+    pull_request: 4
+    specification: [docs/CLI_SPECIFICATION.md]
+    decisions: [docs/architecture/decisions/0011-initial-cli-and-environment.md]
+    applicable_rules: [BUSINESS-011, BUSINESS-012, SECURITY-001, SECURITY-002, ARCH-001]
+    rules_confidence: inferred
+
+  - id: FEATURE-005
+    name: AI provider adapters
+    status: delivered
+    pull_request: 5
+    specification: [docs/PROVIDER_ADAPTERS.md]
+    decisions: [docs/architecture/decisions/0012-provider-adapters.md]
+    applicable_rules: [BUSINESS-006, BUSINESS-007, SECURITY-005, SECURITY-010, ARCH-002]
+    rules_confidence: inferred
+
+  - id: FEATURE-006
+    name: Agent framework and orchestration
+    status: delivered
+    pull_request: 6
+    specification: [docs/AGENT_FRAMEWORK.md]
+    decisions: [docs/architecture/decisions/0013-agent-framework.md]
+    applicable_rules: [BUSINESS-006, BUSINESS-010, SECURITY-006, ARCH-002, ARCH-005]
+    rules_confidence: inferred
+
+  - id: FEATURE-007
+    name: Language intelligence (Go discovery)
+    status: delivered
+    pull_request: 7
+    specification: [docs/LANGUAGE_INTELLIGENCE.md]
+    decisions: [docs/architecture/decisions/0013-evidence-based-language-discovery.md]
+    applicable_rules: [BUSINESS-005, BUSINESS-014, SECURITY-008, ARCH-003, ARCH-004]
+    rules_confidence: inferred
+
+  - id: FEATURE-008
+    name: Language knowledge model
+    status: delivered
+    pull_request: 8
+    specification: [docs/LANGUAGE_KNOWLEDGE.md]
+    decisions: [docs/architecture/decisions/0014-language-knowledge-model.md]
+    applicable_rules: [BUSINESS-005, ARCH-003, ARCH-005]
+    rules_confidence: inferred
+
+  - id: FEATURE-009
+    name: Local curriculum proposals
+    status: delivered
+    pull_request: 9
+    specification: [docs/CURRICULUM_SPECIFICATION.md]
+    decisions: [docs/architecture/decisions/0015-local-curriculum-proposals.md]
+    applicable_rules: [BUSINESS-005, BUSINESS-010, BUSINESS-013, ARCH-005]
+    rules_confidence: inferred
+
+  - id: FEATURE-010
+    name: Language refresher and version migration planning
+    status: delivered
+    pull_request: 10
+    specification: [docs/REFRESHER_SPECIFICATION.md, docs/VERSION_MIGRATION_SPECIFICATION.md]
+    decisions: [docs/architecture/decisions/0016-language-refresher-and-version-migration.md]
+    applicable_rules: [BUSINESS-001, BUSINESS-005, BUSINESS-009]
+    rules_confidence: inferred
+
+  - id: FEATURE-011
+    name: Competency evidence and student profile
+    status: delivered
+    pull_request: 11
+    specification: [docs/COMPETENCY_SPECIFICATION.md]
+    decisions: [docs/architecture/decisions/0017-competency-and-student-profile.md]
+    applicable_rules: [BUSINESS-001, BUSINESS-002, BUSINESS-007, BUSINESS-008, SECURITY-001]
+    rules_confidence: inferred
+
+  - id: FEATURE-012
+    name: Assignment engine
+    status: delivered
+    pull_request: 12
+    specification: [docs/ASSIGNMENT_SPECIFICATION.md]
+    decisions: []
+    applicable_rules: [BUSINESS-002, BUSINESS-003, BUSINESS-010, SECURITY-001]
+    rules_confidence: inferred
+
+  - id: FEATURE-013
+    name: Assessment engine
+    status: delivered
+    pull_request: 13
+    specification: [docs/ASSESSMENT_SPECIFICATION.md]
+    decisions: [docs/architecture/decisions/0018-local-assessment-plans-evidence-and-outcomes.md]
+    applicable_rules: [BUSINESS-002, BUSINESS-004, BUSINESS-010, ARCH-004]
+    rules_confidence: inferred
+
+  - id: FEATURE-014
+    name: Adaptive learning and retention
+    status: delivered
+    pull_request: 14
+    specification: [docs/ADAPTIVE_LEARNING_SPECIFICATION.md]
+    decisions: [docs/architecture/decisions/0019-deterministic-adaptive-learning-and-retention.md]
+    applicable_rules: [BUSINESS-001, BUSINESS-002, BUSINESS-009, ARCH-004]
+    rules_confidence: inferred
+
+  - id: FEATURE-015
+    name: Local feedback and privacy controls
+    status: delivered
+    pull_request: 15
+    specification: [docs/PRIVACY_SPECIFICATION.md, docs/DATA_FLOW.md]
+    decisions: [docs/architecture/decisions/0020-local-feedback-and-privacy-controls.md]
+    applicable_rules: [SECURITY-001, SECURITY-002, SECURITY-003, SECURITY-004, BUSINESS-013]
+    rules_confidence: inferred

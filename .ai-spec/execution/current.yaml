@@ -1,0 +1,57 @@
+# Active execution state. Update while performing significant work.
+session:
+  id: bootstrap-2026-12-08
+  started: "2026-12-08"
+  goal: "Adopt the ai-framework .ai-spec practice so changes are checked against the charter's goals instead of drifting from them."
+  operator: developer
+  branch: chore/adopt-ai-framework
+  base_commit: 77048ab
+
+task:
+  name: framework-bootstrap
+  status: implemented
+  kind: framework-upkeep      # .ai-spec-only change, see rules/build/git-workflow.md
+  constraints:
+    - "No application code under src/ changed."
+    - "Reference repositories (ai-framework, SchrodingerPolicy) were read only."
+    - "No requirement invented: every rule cites the charter or the architecture document."
+    - "Documentation conflicts recorded (C-001..C-006), not corrected."
+
+produced:
+  - .ai-spec/            # manifest, workflow, rules, questions, evidence, features, traceability, work
+  - AGENTS.md            # provider-independent assistant instructions
+  - CLAUDE.md            # imports AGENTS.md only
+  - scripts/check_ai_spec.py
+  - tests/unit/test_ai_spec_check.py
+  - .github/workflows/repository_validation.yml   # runs check_ai_spec.py
+  - docs/DEVELOPMENT.md and README.md             # pointer paragraphs only
+
+not_produced:
+  - "Provider-specific agent files for the workflow roles (Q-010, default: none)."
+  - "Observed-behavior and BDD catalogues; acceptance criteria start with the next new feature."
+  - "Token or session metrics: provider-specific and not needed for drift control."
+
+verification:
+  run_on: "2026-12-08"
+  verified_by: implementer   # self-verification; an independent review is still recommended
+  results:
+    pytest: "226 passed, 0 failed, 0 skipped (.venv/bin/pytest -q), 91 s"
+    ruff_check: "All checks passed (ruff check .)"
+    ruff_format: "121 files already formatted (ruff format --check .)"
+    mypy: "no issues in 57 source files (mypy src/open_apprentice)"
+    validate_repository: "passed (python scripts/validate_repository.py)"
+    check_ai_spec: "Structural checks passed; also passed under a PyYAML-only environment as in CI"
+    markdown: >-
+      markdownlint-cli2 and lychee were NOT run (no Node.js locally): a missing reading.
+      A scratch check of headings, lists, fences, trailing space, and offline link and
+      fragment resolution passed for the 11 new or changed Markdown files. CI runs the real tools.
+  mutation_checks:
+    - "Disabling the heading-anchor check turns test_missing_cited_heading_is_drift red."
+    - "Disabling the untraced-feature check turns test_delivered_feature_needs_traceability_row red."
+
+open_questions: [Q-001, Q-002, Q-003, Q-004, Q-005, Q-006, Q-007, Q-008, Q-009, Q-010, Q-011, Q-012]
+
+next_steps:
+  - "Developer review of the extracted rules (BUSINESS, SECURITY, ARCH) against the charter and architecture."
+  - "Answer the non-blocking questions Q-007..Q-012, or accept their defaults."
+  - "Pick the first work item. WORK-014 and WORK-007 have no blocking question; WORK-001 and WORK-002 need Q-005 and Q-006."

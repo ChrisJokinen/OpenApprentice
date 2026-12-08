@@ -1,0 +1,80 @@
+# Architecture rules — CONFIRMED, not yet authoritative.
+#
+# Restated from docs/ARCHITECTURE.md section 2 (architectural principles).
+# The architecture document is a design specification derived from the
+# approved charter, and every delivered section follows it, but it does not
+# itself record approval. Until the developer promotes these rules
+# (questions/open.yaml Q-007), a change that conflicts with one is still
+# raised as a question before it is built.
+#
+# Architecture changes also need an ADR (docs/DEVELOPMENT.md).
+metadata:
+  source: docs/ARCHITECTURE.md
+  extracted_on: "2026-12-08"
+  confidence: confirmed
+
+rules:
+  - id: ARCH-001
+    title: Local-first data plane
+    severity: critical
+    statement: >
+      The default data plane is the student-controlled workstation. Core
+      learning operations must not require a hosted account, a centralized
+      student database, or a network service. Git ignore rules are not a
+      security boundary.
+    evidence:
+      - docs/ARCHITECTURE.md#21-local-first
+    confidence: confirmed
+
+  - id: ARCH-002
+    title: Provider adapters are the only vendor-aware component
+    severity: critical
+    statement: >
+      Canonical agents and learning workflows do not depend on a provider SDK
+      or vendor model. The provider adapter is the only component that knows
+      vendor-specific authentication and invocation details. A capability a
+      provider lacks produces sequential execution or an explainable
+      capability error, never a silent assumption.
+    evidence:
+      - docs/ARCHITECTURE.md#22-provider-independence
+      - src/open_apprentice/providers/models.py
+    confidence: confirmed
+
+  - id: ARCH-003
+    title: Core learning logic is language-independent
+    severity: high
+    statement: >
+      Core learning logic contains no Go-specific or other language-specific
+      assumptions. Discovery, documentation source selection, version
+      semantics, toolchain inspection, and native test execution belong to
+      language adapters with explicit, typed capabilities.
+    evidence:
+      - docs/ARCHITECTURE.md#23-language-independence
+      - docs/DEVELOPMENT.md#language-integrations
+    confidence: confirmed
+
+  - id: ARCH-004
+    title: Deterministic tools are the source of truth for executable behavior
+    severity: critical
+    statement: >
+      Compilers, runtimes, static analyzers, test runners, and fixtures are
+      the sources of truth for executable behavior. AI may explain results
+      and recommend remediation but may not convert uncertain or failed
+      execution into competency evidence.
+    evidence:
+      - docs/ARCHITECTURE.md#24-deterministic-verification
+    confidence: confirmed
+
+  - id: ARCH-005
+    title: Separation of concerns
+    severity: high
+    statement: >
+      Keep separate: canonical agents from provider implementations; language
+      discovery from assessment; student records from public and aggregate
+      data; AI-generated teaching content from verified facts; deterministic
+      test evidence from AI observations; curriculum packages from framework
+      release cycles; student adaptation from framework and curriculum
+      improvement.
+    evidence:
+      - docs/ARCHITECTURE.md#25-separation-of-concerns
+    confidence: confirmed
