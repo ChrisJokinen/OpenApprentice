@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/content-proposal.schema.json",
+  "title": "OpenApprentice local curriculum and knowledge proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "proposal_id", "proposal_type", "affected_id",
+    "language_id", "language_version", "current_knowledge_version",
+    "curriculum_id", "curriculum_version", "objective_id", "problem",
+    "proposed_change", "supporting_evidence", "authoritative_sources",
+    "expected_benefit", "potential_consequences", "validation_requirements",
+    "privacy_classification", "status", "created_at", "updated_at", "history"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "proposal_id": {"type": "string", "pattern": "^[a-f0-9-]{36}$"},
+    "proposal_type": {"enum": [
+      "knowledge_correction", "curriculum_improvement",
+      "assignment_review", "assessment_review"
+    ]},
+    "affected_id": {"$ref": "#/$defs/publicIdentifier"},
+    "language_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "language_version": {"anyOf": [{"$ref": "#/$defs/version"}, {"type": "null"}]},
+    "current_knowledge_version": {"anyOf": [{"$ref": "#/$defs/version"}, {"type": "null"}]},
+    "curriculum_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "curriculum_version": {"anyOf": [{"$ref": "#/$defs/version"}, {"type": "null"}]},
+    "objective_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "problem": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "proposed_change": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "supporting_evidence": {
+      "type": "array", "minItems": 1, "maxItems": 20,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["claim_classification", "reference"],
+        "properties": {
+          "claim_classification": {"enum": ["verified_fact", "interpretation"]},
+          "reference": {"type": "string", "minLength": 1, "maxLength": 500}
+        }
+      }
+    },
+    "authoritative_sources": {
+      "type": "array", "maxItems": 20,
+      "items": {"type": "string", "minLength": 1, "maxLength": 500}
+    },
+    "expected_benefit": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "potential_consequences": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "validation_requirements": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "privacy_classification": {"const": "potentially_sensitive_derived"},
+    "status": {"enum": [
+      "draft", "locally_recorded", "privacy_validation_pending",
+      "ready_for_user_review", "approved_for_submission", "exported",
+      "submitted", "under_review", "accepted", "rejected",
+      "needs_additional_information", "resolved", "withdrawn"
+    ]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "history": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["status", "occurred_at"],
+        "properties": {
+          "status": {"$ref": "#/properties/status"},
+          "occurred_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"proposal_type": {"const": "knowledge_correction"}}},
+      "then": {
+        "properties": {
+          "language_id": {"$ref": "#/$defs/publicIdentifier"},
+          "language_version": {"$ref": "#/$defs/version"},
+          "current_knowledge_version": {"$ref": "#/$defs/version"},
+          "authoritative_sources": {"minItems": 1}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "proposal_type": {
+            "enum": ["curriculum_improvement", "assignment_review", "assessment_review"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "curriculum_id": {"$ref": "#/$defs/publicIdentifier"},
+          "curriculum_version": {"$ref": "#/$defs/version"},
+          "objective_id": {"$ref": "#/$defs/publicIdentifier"}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "publicIdentifier": {"type": "string", "pattern": "^[a-z][a-z0-9._:/-]{0,127}$"},
+    "version": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}$"}
+  }
+}

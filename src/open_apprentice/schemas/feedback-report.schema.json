@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/feedback-report.schema.json",
+  "title": "OpenApprentice local repository feedback report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "feedback_id", "category", "purpose", "component",
+    "public_reference", "framework_version", "language_id", "language_version",
+    "description", "expected_behavior", "actual_behavior", "reproduction_steps",
+    "diagnostics", "privacy_classification", "status", "created_at",
+    "updated_at", "history", "destination", "external_reference"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "feedback_id": {"type": "string", "pattern": "^[a-f0-9-]{36}$"},
+    "category": {"enum": [
+      "framework_defect", "cli_usability", "documentation_problem",
+      "language_knowledge_correction", "curriculum_issue", "lesson_feedback",
+      "assignment_issue", "assessment_issue", "instructional_quality",
+      "feature_request", "privacy_security_concern"
+    ]},
+    "purpose": {"enum": [
+      "framework_diagnostics", "curriculum_feedback", "language_knowledge"
+    ]},
+    "component": {"$ref": "#/$defs/publicIdentifier"},
+    "public_reference": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "framework_version": {"$ref": "#/$defs/version"},
+    "language_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "language_version": {"anyOf": [{"$ref": "#/$defs/version"}, {"type": "null"}]},
+    "description": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "expected_behavior": {"type": ["string", "null"], "maxLength": 4000},
+    "actual_behavior": {"type": ["string", "null"], "maxLength": 4000},
+    "reproduction_steps": {
+      "type": "array", "maxItems": 20,
+      "items": {"type": "string", "maxLength": 4000}
+    },
+    "diagnostics": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "os_family": {"enum": ["linux", "macos", "windows", "other"]},
+        "python_version": {"type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"},
+        "toolchain_id": {"$ref": "#/$defs/publicIdentifier"},
+        "toolchain_version": {"$ref": "#/$defs/version"},
+        "provider_id": {"$ref": "#/$defs/publicIdentifier"},
+        "provider_version": {"$ref": "#/$defs/version"}
+      }
+    },
+    "privacy_classification": {"const": "potentially_sensitive_derived"},
+    "status": {"enum": [
+      "draft", "locally_recorded", "privacy_validation_pending",
+      "ready_for_user_review", "approved_for_submission", "exported",
+      "submitted", "under_review", "accepted", "rejected",
+      "needs_additional_information", "resolved", "withdrawn"
+    ]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "history": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["status", "occurred_at"],
+        "properties": {
+          "status": {"$ref": "#/properties/status"},
+          "occurred_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "destination": {"enum": ["github_issue", null]},
+    "external_reference": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "string",
+          "pattern": "^https://github\\.com/ChrisJokinen/OpenApprentice/issues/[1-9][0-9]*$"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "publicIdentifier": {"type": "string", "pattern": "^[a-z][a-z0-9._:/-]{0,127}$"},
+    "version": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_-]{0,63}$"}
+  }
+}

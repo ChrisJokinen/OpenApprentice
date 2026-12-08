@@ -10,8 +10,10 @@ local assignment workflow; it is not an AI instructor, assessment system, or
 provider adapter.
 
 The CLI does not execute AI providers or student code, download packages,
-transmit telemetry, or infer proficiency. An assignment record does not imply
-that code was tested or a competency demonstrated.
+automatically transmit telemetry, or infer proficiency. It supports local
+feedback reports, content proposals, purpose-specific privacy settings, and
+human-entered aggregate candidates. An assignment record does not imply that
+code was tested or a competency demonstrated.
 
 ## Installation and invocation
 
@@ -77,6 +79,14 @@ apprentice [--path ENVIRONMENT] assignment list|generate|show|approve|start
 apprentice [--path ENVIRONMENT] learning path|next|gaps|history|explain
                      |plan|recommend|accept|reject|defer|import|export
 apprentice [--path ENVIRONMENT] retention status|list|due
+apprentice [--path ENVIRONMENT] feedback list|create|show|edit|validate|approve
+                     |export|delete|record-status
+apprentice [--path ENVIRONMENT] feedback proposal list|create|show|edit
+                     |validate|approve|export|delete
+apprentice [--path ENVIRONMENT] statistics summary|language|curriculum
+                     |assignments|assessments|record
+apprentice [--path ENVIRONMENT] privacy status|inspect|settings|telemetry
+                     |pending|preview|clear-pending|export
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -356,6 +366,11 @@ environment/
 │   ├── assignments/definitions/<assignment-id>/<version>.json
 │   ├── assignments/instances/<instance-id>.json
 │   ├── adaptive_learning/records.json
+│   ├── feedback/
+│   │   ├── reports/
+│   │   ├── proposals/
+│   │   └── aggregates/
+│   ├── privacy/settings.json
 │   ├── cache/
 │   ├── logs/apprentice.log
 │   └── tmp/
@@ -447,8 +462,9 @@ language discovery or introspection. Course registration does not implement
 Logs are bounded (1 MB per file, three rotations) and contain only timestamp,
 level, event category, and diagnostic ID. They exclude credentials, profile
 contents, source code, student records, conversations, and session payloads.
-Student data stays local; the CLI has no telemetry transmission or network
-service.
+Student data stays local; the CLI has no telemetry transmission or external
+feedback submission service. Statistics are human-entered cohort aggregates,
+not analytics over private learner records.
 
 Managed paths reject traversal and symlinked control files/directories. Writes
 use same-directory atomic replacement. Initialization creates missing files
@@ -467,7 +483,7 @@ supported authentication mechanism and may consume subscription resources.
 
 This release does not provide curriculum downloads or lesson delivery, lessons,
 assignments, assessments, competency scores, provider authentication or CLI
-invocation, student-code execution, telemetry, accounts, hosted services, IDE
+invocation, student-code execution, telemetry transmission, accounts, hosted services, IDE
 integrations, or automatic schema migration. Language introspection and
 discovery are limited to the Go adapter documented in the
 [Language Intelligence Engine guide](LANGUAGE_INTELLIGENCE.md); other

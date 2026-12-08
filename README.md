@@ -49,6 +49,10 @@ execution limitations are described in the
 The local assessment plans, rubric outcomes, evidence provenance, verification
 record boundaries, and human review limitations are described in the
 [Assessment specification](docs/ASSESSMENT_SPECIFICATION.md).
+The local-only repository feedback, content proposals, aggregate candidate
+statistics, consent controls, and privacy limitations are described in the
+[Privacy specification](docs/PRIVACY_SPECIFICATION.md) and
+[data-flow assessment](docs/DATA_FLOW.md).
 
 ## AI provider adapters
 

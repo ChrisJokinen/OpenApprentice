@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/aggregate-feedback.schema.json",
+  "title": "OpenApprentice validated aggregate feedback candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "aggregate_id", "event_type", "purpose",
+    "framework_version", "language_id", "language_version", "curriculum_id",
+    "content_id", "aggregate_category", "aggregate_count", "time_window",
+    "privacy_classification", "validation_status", "consent_reference",
+    "provenance", "contributor_count_basis", "created_at"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "aggregate_id": {"type": "string", "pattern": "^[a-f0-9-]{36}$"},
+    "event_type": {"enum": [
+      "assignment_outcomes", "assignment_difficulty", "competency_gaps",
+      "language_feature_difficulty", "assessment_outcomes", "instruction_quality"
+    ]},
+    "purpose": {"const": "learning_statistics"},
+    "framework_version": {"type": "string", "minLength": 1, "maxLength": 64},
+    "language_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "language_version": {"type": ["string", "null"], "maxLength": 64},
+    "curriculum_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "content_id": {"anyOf": [{"$ref": "#/$defs/publicIdentifier"}, {"type": "null"}]},
+    "aggregate_category": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "completed": {"$ref": "#/$defs/count"},
+        "not_completed": {"$ref": "#/$defs/count"},
+        "infrastructure_failure": {"$ref": "#/$defs/count"},
+        "assistance_required": {"$ref": "#/$defs/count"},
+        "too_easy": {"$ref": "#/$defs/count"},
+        "appropriate": {"$ref": "#/$defs/count"},
+        "too_difficult": {"$ref": "#/$defs/count"},
+        "unclear": {"$ref": "#/$defs/count"},
+        "knowledge": {"$ref": "#/$defs/count"},
+        "implementation": {"$ref": "#/$defs/count"},
+        "reasoning": {"$ref": "#/$defs/count"},
+        "testing": {"$ref": "#/$defs/count"},
+        "engineering": {"$ref": "#/$defs/count"},
+        "retention": {"$ref": "#/$defs/count"},
+        "independence": {"$ref": "#/$defs/count"},
+        "syntax": {"$ref": "#/$defs/count"},
+        "semantics": {"$ref": "#/$defs/count"},
+        "types": {"$ref": "#/$defs/count"},
+        "standard_library": {"$ref": "#/$defs/count"},
+        "concurrency": {"$ref": "#/$defs/count"},
+        "tooling": {"$ref": "#/$defs/count"},
+        "version_migration": {"$ref": "#/$defs/count"},
+        "demonstrated": {"$ref": "#/$defs/count"},
+        "not_demonstrated": {"$ref": "#/$defs/count"},
+        "inconclusive": {"$ref": "#/$defs/count"},
+        "ambiguous_question": {"$ref": "#/$defs/count"},
+        "clear": {"$ref": "#/$defs/count"},
+        "needs_examples": {"$ref": "#/$defs/count"},
+        "missing_prerequisite": {"$ref": "#/$defs/count"},
+        "hint_too_vague": {"$ref": "#/$defs/count"},
+        "hint_too_revealing": {"$ref": "#/$defs/count"}
+      }
+    },
+    "aggregate_count": {"type": "integer", "minimum": 10},
+    "time_window": {"type": "string", "pattern": "^\\d{4}-W\\d{2}$"},
+    "privacy_classification": {"const": "potentially_sensitive_derived"},
+    "validation_status": {"const": "validated_locally"},
+    "consent_reference": {"type": ["string", "null"], "maxLength": 64},
+    "provenance": {"const": "human_entered_aggregate_counts"},
+    "contributor_count_basis": {"const": "human_attested"},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "publicIdentifier": {"type": "string", "pattern": "^[a-z][a-z0-9._:/-]{0,127}$"},
+    "count": {"type": "integer", "minimum": 0}
+  }
+}

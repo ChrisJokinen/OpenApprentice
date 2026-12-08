@@ -76,6 +76,11 @@ SCHEMAS = {
     "adaptive_learning": "adaptive-learning-record.schema.json",
     "assessment_definition": "assessment-definition.schema.json",
     "assessment_instance": "assessment-instance.schema.json",
+    "feedback_report": "feedback-report.schema.json",
+    "aggregate_feedback": "aggregate-feedback.schema.json",
+    "privacy_settings": "privacy-settings.schema.json",
+    "content_proposal": "content-proposal.schema.json",
+    "aggregate_payload": "aggregate-payload.schema.json",
 }
 
 
