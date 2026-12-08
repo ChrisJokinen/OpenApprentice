@@ -59,13 +59,20 @@ decisions_session:
     - "Applied Q-007: ARCH-001..005 and SECURITY-006..010 promoted to authoritative."
     - "Conflict statuses set to the decided outcomes; C-007 added for the existing ARCH-003 violation (fix-code via WORK-007)."
   not_yet_applied:
-    - "Q-008: ADR 0013 (discovery) and 0017-0020 status wording."
-    - "Q-009: renumber the discovery ADR to 0021 and index both."
     - "Q-010: thin agent wrappers in .claude/agents/ and .github/agents/."
-    - "Q-011: retroactive ADR 0022 for the assignment engine."
-    - "Q-012: correct the stale statements behind C-001..C-003."
+    - "C-007: fix-code through WORK-007 (needs an ADR first)."
+
+conflict_fix_session:
+  id: conflict-fixes-2026-12-08
+  status: complete
+  done:
+    - "C-001, C-002: corrected the stale statements in docs/DEVELOPMENT.md (Q-012)."
+    - "C-003: corrected the limitations paragraph in docs/CLI_SPECIFICATION.md (Q-012)."
+    - "C-004: ADRs 0017-0020 and 0021 Accepted for their scoped section implementations (Q-008)."
+    - "C-005: discovery ADR renumbered 0013 -> 0021; ADR index lists 0013 and 0021 (Q-009)."
+    - "C-006: retroactive ADR 0022 for the assignment engine (Q-011)."
 
 next_steps:
   - "Developer review of the extracted rules (BUSINESS, SECURITY, ARCH) against the charter and architecture."
-  - "Apply the documentation and ADR follow-ups listed under decisions_session.not_yet_applied."
+  - "Q-010 agent wrappers; WORK-007 (with an ADR) to resolve C-007."
   - "Pick the first work item. No work item is blocked by an open question now."

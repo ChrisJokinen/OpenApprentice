@@ -46,7 +46,7 @@ features:
     status: delivered
     pull_request: 7
     specification: [docs/LANGUAGE_INTELLIGENCE.md]
-    decisions: [docs/architecture/decisions/0013-evidence-based-language-discovery.md]
+    decisions: [docs/architecture/decisions/0021-evidence-based-language-discovery.md]
     applicable_rules: [BUSINESS-005, BUSINESS-014, SECURITY-008, ARCH-003, ARCH-004]
     rules_confidence: inferred
 
@@ -91,7 +91,7 @@ features:
     status: delivered
     pull_request: 12
     specification: [docs/ASSIGNMENT_SPECIFICATION.md]
-    decisions: []
+    decisions: [docs/architecture/decisions/0022-local-assignment-definitions-and-attempts.md]
     applicable_rules: [BUSINESS-002, BUSINESS-003, BUSINESS-010, SECURITY-001]
     rules_confidence: inferred
 

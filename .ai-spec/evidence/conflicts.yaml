@@ -20,8 +20,11 @@ conflicts:
     confidence: confirmed
     severity: high
     proposed_outcome: update-spec
-    status: update-spec
+    status: resolved
     question: Q-012
+    resolution: "DEVELOPMENT.md authority section now names the architecture document, the ADRs, the section specifications, and the AI specification (Q-012)."
+    resolved_on: "2026-12-08"
+
 
   - id: C-002
     topic: Development guide describes the pre-implementation repository
@@ -40,8 +43,11 @@ conflicts:
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
-    status: update-spec
+    status: resolved
     question: Q-012
+    resolution: "DEVELOPMENT.md now names src/open_apprentice/providers/ and src/open_apprentice/schemas/, the jsonschema and PyYAML runtime dependencies, the entrypoint function, and the existing schema tests (Q-012)."
+    resolved_on: "2026-12-08"
+
 
   - id: C-003
     topic: CLI specification limitations predate Sections 11-14
@@ -51,19 +57,25 @@ conflicts:
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
-    status: update-spec
+    status: resolved
     question: Q-012
+    resolution: "CLI_SPECIFICATION.md limitations now state that assignment, assessment, competency, learning, and retention commands manage local records only (Q-012)."
+    resolved_on: "2026-12-08"
+
 
   - id: C-004
     topic: Merged sections rest on Proposed ADRs
     documented: "ADR 0013 (evidence-based language discovery) and ADRs 0017-0020 have status Proposed."
     observed: "Sections 7, 11, 13, 14 and 15 that these ADRs describe are merged to main (pull requests 7, 11, 13, 14, 15)."
-    evidence: [docs/architecture/decisions/0013-evidence-based-language-discovery.md, docs/architecture/decisions/0017-competency-and-student-profile.md, docs/architecture/decisions/0020-local-feedback-and-privacy-controls.md]
+    evidence: [docs/architecture/decisions/0021-evidence-based-language-discovery.md, docs/architecture/decisions/0017-competency-and-student-profile.md, docs/architecture/decisions/0020-local-feedback-and-privacy-controls.md]
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
-    status: update-spec
+    status: resolved
     question: Q-008
+    resolution: "ADRs 0017-0020 and the discovery ADR (now 0021) are Accepted for their scoped section implementations (Q-008)."
+    resolved_on: "2026-12-08"
+
 
   - id: C-005
     topic: Duplicate ADR number 0013
@@ -73,8 +85,11 @@ conflicts:
     confidence: confirmed
     severity: low
     proposed_outcome: update-spec
-    status: update-spec
+    status: resolved
     question: Q-009
+    resolution: "The discovery ADR was renumbered to 0021; agent framework keeps 0013; the index lists both (Q-009)."
+    resolved_on: "2026-12-08"
+
 
   - id: C-006
     topic: Section 12 has no ADR
@@ -84,9 +99,11 @@ conflicts:
     confidence: confirmed
     severity: low
     proposed_outcome: update-spec
-    status: update-spec
+    status: resolved
     question: Q-011
-    decision: "Write retroactive ADR 0022 (Q-011)."
+    resolution: "Retroactive ADR 0022 records the Section 12 decisions (Q-011)."
+    resolved_on: "2026-12-08"
+
 
   - id: C-007
     topic: Go-specific logic outside the Go adapter violates ARCH-003

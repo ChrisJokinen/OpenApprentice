@@ -481,10 +481,12 @@ supported authentication mechanism and may consume subscription resources.
 
 ## Deliberate limitations
 
-This release does not provide curriculum downloads or lesson delivery, lessons,
-assignments, assessments, competency scores, provider authentication or CLI
-invocation, student-code execution, telemetry transmission, accounts, hosted services, IDE
-integrations, or automatic schema migration. Language introspection and
+This release does not provide curriculum downloads or lesson delivery,
+provider authentication or CLI invocation, student-code execution, telemetry
+transmission, accounts, hosted services, IDE integrations, or automatic schema
+migration. The assignment, assessment, competency, learning, and retention
+commands manage local records only: they do not execute code, invoke a
+provider, or treat a recorded result as demonstrated competency. Language introspection and
 discovery are limited to the Go adapter documented in the
 [Language Intelligence Engine guide](LANGUAGE_INTELLIGENCE.md); other
 languages are not presented as supported.

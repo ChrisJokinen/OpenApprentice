@@ -39,14 +39,16 @@ They do not resolve unrelated charter questions.
 | 0010 | Define public educational material licensing and attribution | Proposed | Required charter and governance approval |
 | 0011 | Initial CLI and local environment | Accepted | Requester approval for initial CLI scope |
 | 0012 | Implement provider adapters without tool execution | Accepted | Explicit Section 5 implementation request |
-| 0013 | Evidence-based language discovery pipeline | Proposed | Architecture, security, and maintainer review |
+| 0013 | [Provider-independent agent framework](0013-agent-framework.md) | Accepted | Explicit Section 6 implementation request |
 | 0014 | Canonical language knowledge model | Accepted | Explicit Section 8 implementation request |
 | 0015 | Local curriculum proposals and knowledge snapshots | Accepted | Explicit Section 9 design choices |
 | 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |
-| 0017 | Local competency evidence and student profile | Proposed | Maintainer and privacy review |
-| 0018 | Local assessment plans, evidence, and outcomes | Proposed | Maintainer, education, and privacy review |
-| 0019 | Deterministic adaptive learning and retention | Proposed | Maintainer, education, and privacy review |
-| 0020 | Local repository feedback and privacy controls | Proposed | Maintainer, privacy, security, and education review |
+| 0017 | Local competency evidence and student profile | Accepted | Maintainer, 2026-12-08, for Section 11 scope |
+| 0018 | Local assessment plans, evidence, and outcomes | Accepted | Maintainer, 2026-12-08, for Section 13 scope |
+| 0019 | Deterministic adaptive learning and retention | Accepted | Maintainer, 2026-12-08, for Section 14 scope |
+| 0020 | Local repository feedback and privacy controls | Accepted | Maintainer, 2026-12-08, for Section 15 scope |
+| 0021 | [Evidence-based language discovery pipeline](0021-evidence-based-language-discovery.md) (formerly a duplicate 0013) | Accepted | Maintainer, 2026-12-08, for Section 7 scope |
+| 0022 | [Local assignment definitions and attempts](0022-local-assignment-definitions-and-attempts.md) | Accepted | Maintainer, 2026-12-08, retroactive for Section 12 |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

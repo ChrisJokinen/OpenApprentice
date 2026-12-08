@@ -2,9 +2,10 @@
 
 ## Status
 
-Proposed. The Section 13 implementation request authorizes an initial
-implementation; maintainer, education, and privacy review are still required
-before treating this ADR as an approved architecture decision.
+Accepted for the scoped Section 13 implementation by the maintainer on
+2026-12-08. This decision does not approve learner-code execution, a sandbox,
+a shipped assessment catalog, or an AI assessor. Sandbox guarantees are
+decided separately in the AI specification (question Q-002).
 
 ## Context
 

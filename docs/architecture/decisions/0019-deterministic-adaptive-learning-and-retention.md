@@ -2,8 +2,9 @@
 
 ## Status
 
-Proposed. The Section 14 implementation request authorizes an initial
-implementation; maintainer, education, and privacy review remain required.
+Accepted for the scoped Section 14 implementation by the maintainer on
+2026-12-08. This decision does not approve automatic difficulty adjustment,
+intervention delivery, or AI-assisted adaptation.
 
 ## Context
 
