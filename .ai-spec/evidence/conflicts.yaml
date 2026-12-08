@@ -108,10 +108,64 @@ conflicts:
   - id: C-007
     topic: Go-specific logic outside the Go adapter violates ARCH-003
     documented: "ARCH-003 (authoritative since 2026-12-08): core learning logic contains no Go-specific assumptions; language behavior belongs to language adapters."
-    observed: "Checks against the language id \"go\" in language_intelligence/engine.py, language_intelligence/cache.py, and local.py; no language adapter interface or registry exists (F-004)."
-    evidence: [src/open_apprentice/language_intelligence/engine.py, src/open_apprentice/language_intelligence/cache.py, src/open_apprentice/local.py]
+    observed: >-
+      No language adapter interface or registry exists; the engine constructs
+      GoLanguageAdapter directly (language_intelligence/engine.py line 74).
+      Go is hard-coded in seven modules: engine.py (lines 94, 105, 220, 272,
+      279: `!= "go"` rejections, a `which("go")` fallback, a `tool_id == "go"`
+      completeness test); cache.py (line 42: cache namespace); identification.py
+      (lines 13-16, 52, 76-79: Go file markers); documentation.py (line 87:
+      Go-only source registry); environment.py (lines 49-57 LANGUAGE_METADATA,
+      line 519 detection); local.py (line 713: doctor tool list); cli.py
+      (lines 2523, 2542, 2547: `choices=("go",)`). Corrected on 2026-12-08:
+      the first record named only engine.py, cache.py, and local.py.
+    evidence:
+      - src/open_apprentice/language_intelligence/engine.py
+      - src/open_apprentice/language_intelligence/cache.py
+      - src/open_apprentice/language_intelligence/identification.py
+      - src/open_apprentice/language_intelligence/documentation.py
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/local.py
+      - src/open_apprentice/cli.py
     confidence: confirmed
     severity: high
     proposed_outcome: fix-code
     status: fix-code
-    decision: "Fixed by WORK-007 (language adapter interface and registry). Raised when Q-007 promoted ARCH-003."
+    decision: "Fixed by FEATURE-016 / WORK-007 under ADR 0023 (accepted 2026-12-08)."
+
+  - id: C-008
+    topic: Provider names hard-coded outside the provider adapters violate ARCH-002
+    documented: "ARCH-002 (authoritative since 2026-12-08): the provider adapter is the only component that knows vendor-specific details; providers/registry.py already registers the built-in adapters."
+    observed: >-
+      environment.py keeps a separate PROVIDER_METADATA table (lines 58-61)
+      and detect_environment() calls `copilot` and `claude` by name (lines
+      517-518); local.py doctor checks a fixed `("git", "copilot", "claude",
+      "go")` list (line 713). Adding a provider through ProviderRegistry.register
+      would not reach environment detection or doctor.
+    evidence:
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/local.py
+      - src/open_apprentice/providers/registry.py
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: fix-code
+    status: fix-code
+    decision: "Fixed by FEATURE-016 slice (b) under ADR 0023 (accepted 2026-12-08)."
+
+  - id: C-009
+    topic: Charter still lists questions the maintainer has answered
+    documented: "docs/PROJECT_CHARTER.md 'Open Questions and Decisions Required' lists the initial provider, content licensing, competency evidence, aggregate statistics, sandboxing, and governance as open, and the licensing section calls CC BY 4.0 a 'Proposed default'. The ADR workflow says an ADR must not resolve an open charter question unless the charter is also changed and approved."
+    observed: >-
+      The maintainer answered these on 2026-12-08 as Q-001 to Q-006, and
+      ADRs 0005, 0007, and 0010 were accepted on those answers. The charter
+      text was not changed.
+    evidence:
+      - docs/PROJECT_CHARTER.md
+      - .ai-spec/questions/resolved.yaml
+      - docs/architecture/decisions/README.md
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    resolution: "With the maintainer's explicit approval, the charter now marks each question answered with its Q-### and ADR, and states CC BY 4.0 as the approved default."
+    resolved_on: "2026-12-08"

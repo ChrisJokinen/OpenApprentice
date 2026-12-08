@@ -151,3 +151,40 @@ questions:
     decided_by: developer
     date: "2026-12-08"
     follow_up: [C-001, C-002, C-003]
+
+  - id: Q-013
+    category: scope
+    question: "How should a second language such as PHP fit, given that BUSINESS-014 says to prove the architecture with one language first?"
+    answer: >-
+      Design for it, build later. ADR 0023 uses PHP as the second-language
+      case, and a fake adapter in tests proves a new language needs no core
+      change. A real PHP adapter is built only after the Go proof of concept
+      works. Charter scope is unchanged.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-007, WORK-017]
+
+  - id: Q-014
+    category: architecture
+    question: "Where should language adapter code live?"
+    answer: >-
+      Core plus plugins. Go stays built into the core package; other
+      languages may ship as separately installable packages discovered
+      through the `open_apprentice.languages` Python entry-point group, with
+      a versioned adapter contract. Adding a language never requires a core
+      change.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-007]
+
+  - id: Q-015
+    category: architecture
+    question: "Where should language content (knowledge model, curriculum, competency taxonomy, assessments) live?"
+    answer: >-
+      In content packages separate from adapter code, treated as untrusted
+      data under CC BY 4.0 (ARCH-005, SECURITY-009, ADR 0006). Stores load
+      installed content packages in addition to the bundled Go content.
+      Adapters never ship content.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-013]

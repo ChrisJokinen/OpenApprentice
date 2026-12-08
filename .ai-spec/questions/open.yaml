@@ -6,7 +6,7 @@
 #                     the default was applied.
 #
 # Answered questions move to resolved.yaml with answer, decided_by, and date.
-# Q-001..Q-012 were answered on 2026-12-08. Next free id: Q-013.
+# Q-001..Q-015 were answered on 2026-12-08. Next free id: Q-016.
 metadata:
   updated_on: "2026-12-08"
 

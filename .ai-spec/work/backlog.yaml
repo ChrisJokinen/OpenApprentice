@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-08"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-017
+  next_free_id: WORK-019
 
 items:
   - id: WORK-001
@@ -70,13 +70,14 @@ items:
 
   - id: WORK-007
     title: Language adapter interface and registry
-    why: "Go is hard-coded outside the Go adapter (F-004), against ARCH-003."
+    why: "Go and provider names are hard-coded outside their adapters (C-007, C-008), against ARCH-003 and ARCH-002."
     success_criteria: [13]
-    rules: [BUSINESS-007, ARCH-003]
+    rules: [BUSINESS-007, ARCH-002, ARCH-003]
     blocked_by: []
     order: 2
-    status: proposed
-    note: "Needs an ADR before implementation (architecture change)."
+    status: ready
+    feature: FEATURE-016
+    note: "Specified as FEATURE-016 (approved) under ADR 0023, accepted on 2026-12-08."
 
   - id: WORK-008
     title: CLI entry of assessment rubric evidence and criterion findings
@@ -116,17 +117,17 @@ items:
     status: proposed
 
   - id: WORK-012
-    title: Opt-in aggregate telemetry sender
-    why: "TelemetryDestination is an interface only; counts are entered by hand."
+    title: Organization aggregate export for manual submission
+    why: "TelemetryDestination is an interface only; counts are entered by hand. Per Q-004 and ADR 0007 an organization or instructor aggregates its own cohort, the data owner approves each export, and submission is a manual issue or pull request. No automatic sender."
     success_criteria: [14]
     rules: [SECURITY-003, SECURITY-004]
-    blocked_by: [Q-004]
+    blocked_by: []
     order: 5
     status: proposed
 
   - id: WORK-013
     title: Course packaging, validation, and distribution tooling
-    why: "courses/ is marked future in the development guide."
+    why: "courses/ is marked future in the development guide. Per Q-015 this also covers loading installed content packages (knowledge models, curricula, taxonomies, assessments) into the stores alongside the bundled Go content."
     success_criteria: [5]
     rules: [BUSINESS-013, SECURITY-009]
     blocked_by: [Q-005, Q-006]
@@ -159,3 +160,24 @@ items:
     blocked_by: []
     order: 4
     status: proposed
+
+  - id: WORK-017
+    title: PHP language adapter plugin
+    why: "Second real language, proving ADR 0023 against a language with no formal specification, version constraints, multiple toolchains, and an external test runner."
+    success_criteria: [2, 13]
+    rules: [BUSINESS-007, BUSINESS-014, ARCH-003]
+    blocked_by: []
+    depends_on: [WORK-007]
+    order: 6
+    status: proposed
+    note: "Deferred until the Go proof of concept works (Q-013, BUSINESS-014). Ships as a separate adapter package with its content in a separate content package (Q-014, Q-015)."
+
+  - id: WORK-018
+    title: Apply the CC BY 4.0 content license
+    why: "ADR 0010 (accepted, Q-005) licenses project-original educational material under CC BY 4.0, but the repository has no CC BY 4.0 license text and the bundled Go curriculum and knowledge sources record `license: null`."
+    success_criteria: []
+    rules: [BUSINESS-013]
+    blocked_by: []
+    order: 2
+    status: proposed
+    note: "Add the license text, state the code (MIT) and content (CC BY 4.0) split in README and CONTRIBUTING, and fill the license fields: CC BY 4.0 for project-original material, the recorded source license or link-only for third-party sources."

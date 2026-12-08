@@ -60,7 +60,7 @@ decisions_session:
     - "Conflict statuses set to the decided outcomes; C-007 added for the existing ARCH-003 violation (fix-code via WORK-007)."
   not_yet_applied:
     - "Q-010: thin agent wrappers in .claude/agents/ and .github/agents/."
-    - "C-007: fix-code through WORK-007 (needs an ADR first)."
+    - "C-007, C-008: fix-code through FEATURE-016 (approved 2026-12-08)."
 
 conflict_fix_session:
   id: conflict-fixes-2026-12-08
@@ -72,7 +72,28 @@ conflict_fix_session:
     - "C-005: discovery ADR renumbered 0013 -> 0021; ADR index lists 0013 and 0021 (Q-009)."
     - "C-006: retroactive ADR 0022 for the assignment engine (Q-011)."
 
+language_modularity_session:
+  id: language-modularity-2026-12-08
+  status: spec-approved
+  done:
+    - "Corrected C-007 to all seven modules with Go hard-coding; recorded C-008 (provider names outside provider adapters, ARCH-002)."
+    - "Developer decided Q-013 (design for PHP, build later), Q-014 (core + entry-point plugins), Q-015 (separate content packages)."
+    - "Drafted ADR 0023 (Proposed) and FEATURE-016 (draft, 7 acceptance criteria, 3 slices); added WORK-017 (PHP adapter, deferred)."
+  awaiting: "Nothing; ADR 0023 accepted and FEATURE-016 approved in the ADR review session."
+
+adr_review_session:
+  id: adr-review-2026-12-08
+  status: complete
+  done:
+    - "Maintainer reviewed all eleven Proposed ADRs one by one; all accepted."
+    - "0001-0004 accepted with additions: Python floor follows CPython support; 0002 names C-008; 0003 corrects PyYAML and adds refuse-unsupported-version plus tested migration (WORK-011); 0004 adds a 5 MB / slow-write revisit trigger."
+    - "0005, 0006, 0007, 0010 amended to Q-002, Q-015, Q-004, Q-005; 0008 amended to ADR 0013 (YAML contracts, sequential-only); 0009 amended for Q-004, Q-006, Q-014, Q-015."
+    - "0023 accepted with loaded-adapter visibility in doctor and language list (FEATURE-016 AC-8); FEATURE-016 approved; WORK-007 ready."
+    - "WORK-012 rescoped to a manual organization export (Q-004); WORK-018 added to apply the CC BY 4.0 license."
+    - "C-009 recorded and resolved: with explicit maintainer approval, the charter marks Q-001..Q-006 answered and states CC BY 4.0 as the approved default."
+
 next_steps:
   - "Developer review of the extracted rules (BUSINESS, SECURITY, ARCH) against the charter and architecture."
-  - "Q-010 agent wrappers; WORK-007 (with an ADR) to resolve C-007."
+  - "Implement FEATURE-016 slice (a)."
+  - "Q-010 agent wrappers."
   - "Pick the first work item. No work item is blocked by an open question now."

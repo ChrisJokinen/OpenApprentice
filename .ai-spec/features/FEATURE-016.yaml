@@ -1,0 +1,87 @@
+id: FEATURE-016
+name: "Language adapter interface, registry, and plugin loading"
+status: approved
+approval: approved          # ADR 0023 accepted by the maintainer on 2026-12-08
+created: "2026-12-08"
+work_item: WORK-007
+
+purpose: >
+  Make adding a language a matter of installing an adapter package, with no
+  change to core code, and remove the Go-specific and provider-specific
+  hard-coding recorded in C-007 and C-008. Go stays the only real language
+  (BUSINESS-014); a fake adapter in tests stands in for the second language,
+  using PHP's differences as the design case (ADR 0023).
+
+charter_success_criteria: [13]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-013, Q-014, Q-015]
+
+applicable_rules:
+  business: [BUSINESS-007, BUSINESS-014]
+  security: [SECURITY-009]
+  architecture: [ARCH-002, ARCH-003, ARCH-005]
+
+resolves_conflicts: [C-007, C-008]
+
+slices:
+  - id: a
+    scope: >
+      LanguageAdapter contract (version 1), LanguageAdapterRegistry with the
+      built-in Go adapter and `open_apprentice.languages` entry points;
+      discovery engine, cache, identification, documentation lookup, and CLI
+      language choices read the registry. GoInspection becomes the
+      language-neutral inspection result.
+  - id: b
+    scope: >
+      Environment detection and doctor read the language and provider
+      registries; environment.py LANGUAGE_METADATA and PROVIDER_METADATA are
+      removed (C-008).
+  - id: c
+    scope: >
+      Fake second-language acceptance test and the language-literal guard
+      test, so CI enforces ARCH-003. `doctor` and `language list` report
+      loaded adapters and adapters that failed to load (AC-8).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the existing test suite"
+    when: "slices a and b are applied"
+    then: "every existing test passes unchanged and Go discovery output is identical"
+  - id: AC-2
+    given: "a language id with no registered adapter"
+    when: "discovery, documentation lookup, or cache access is requested"
+    then: "a typed unsupported-capability error names the language and the operation"
+  - id: AC-3
+    given: "a fake adapter registered in a test, with its own markers and toolchain"
+    when: "discovery runs on a project containing those markers"
+    then: "discovery, caching, and `language discover` succeed with no change to core or Go code"
+  - id: AC-4
+    given: "an adapter exposed through the `open_apprentice.languages` entry-point group"
+    when: "the registry loads"
+    then: "the adapter is registered; a duplicate language id or an unsupported contract_version is refused with an actionable error"
+  - id: AC-5
+    given: "a provider added through ProviderRegistry.register"
+    when: "environment detection and doctor run"
+    then: "the provider is detected and reported without any other code change"
+  - id: AC-6
+    given: "the source tree"
+    when: "the guard test runs"
+    then: "no module outside a language adapter or the registry seed compares a language id to a string literal"
+  - id: AC-7
+    given: "an adapter that does not declare a capability"
+    when: "that capability is called"
+    then: "a typed unsupported-capability error is raised; no partial result is reported as success"
+  - id: AC-8
+    given: "the built-in Go adapter, a third-party adapter, and an entry point whose adapter fails to import"
+    when: "`doctor` and `language list` run"
+    then: "each loaded adapter is shown with its language, distribution name and version, and built-in or third-party origin; the failing adapter is reported with its reason and skipped, and Go still works"
+
+out_of_scope:
+  - "A real PHP adapter (after the Go proof of concept, WORK-017)."
+  - "The test-execution capability (WORK-004, Q-002)."
+  - "Loading content packages into the knowledge and curriculum stores (WORK-013, ADR 0006)."
+
+dependencies: [FEATURE-007, FEATURE-005]
+decisions: [docs/architecture/decisions/0023-language-adapter-interface-and-plugins.md]
