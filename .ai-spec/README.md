@@ -5,6 +5,8 @@ and the working state of changes in progress. Its purpose is to stop drift:
 a change is checked against stable, cited rules instead of against memory.
 
 Start with [manifest.yaml](manifest.yaml), then [WORKFLOW.md](WORKFLOW.md).
+For a plain-language explanation of what this is and how it was set up, see
+the [AI specification guide](../docs/AI_SPEC.md).
 
 ## Layout
 
