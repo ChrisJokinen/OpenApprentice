@@ -46,6 +46,7 @@ They do not resolve unrelated charter questions.
 | 0017 | Local competency evidence and student profile | Proposed | Maintainer and privacy review |
 | 0018 | Local assessment plans, evidence, and outcomes | Proposed | Maintainer, education, and privacy review |
 | 0019 | Deterministic adaptive learning and retention | Proposed | Maintainer, education, and privacy review |
+| 0020 | Local repository feedback and privacy controls | Proposed | Maintainer, privacy, security, and education review |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

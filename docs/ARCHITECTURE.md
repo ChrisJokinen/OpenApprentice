@@ -33,7 +33,9 @@ The architecture has four primary quality goals:
 The current implementation is a Python 3.11 CLI with local agent and
 provider contracts, Go discovery and a bounded knowledge model, curriculum
 and migration planning, a local competency evidence/profile contract, and a
-bounded local assignment definition/attempt workflow. Assessment execution,
+bounded local assignment definition/attempt workflow. Section 15 adds local
+feedback reports, content proposals, consent controls, and user-entered
+aggregate candidates, but no telemetry transmission. Assessment execution,
 learner-code execution, and AI-driven educational workflows are not
 implemented. Claude Code and additional languages must be implementable
 through the same interfaces.
@@ -105,17 +107,17 @@ flowchart LR
     Core --> Intelligence[Learning Intelligence]
     Core --> Records[Student Records]
     Core --> Sandbox[Execution Sandbox]
-    Core --> Telemetry[Telemetry Filter and Queue]
+    Core --> Feedback[Local Feedback and Privacy Store]
 
     Provider --> AI[Local AI CLI]
     Language --> Sources[Official Documentation and Release Sources]
     Language --> Tools[Compilers, Interpreters and Runtimes]
     Curriculum --> Courses[Local or Distributed Course Packages]
     Sandbox --> Isolated[Isolated Execution Environment]
-    Telemetry --> OptIn[Opt-in Transmission Destination]
 
     Records -. private boundary .- Core
-    OptIn -. public aggregate only .- Telemetry
+    Records -. no data access .- Feedback
+    Feedback -->|explicit local export only| Review[User-controlled review]
 ```
 
 The CLI is the sole human interface in the initial architecture. It may
@@ -429,19 +431,25 @@ for querying or integrity justify it.
 
 ### 4.12 Repository Feedback and Telemetry
 
-The telemetry subsystem collects only opt-in, predeclared aggregate
-metrics. It validates an allowlisted transfer contract, performs local
-aggregation, applies suppression thresholds, inspects and optionally
-redacts small cohorts or high-risk combinations, maintains a retry queue,
-and exposes outgoing data to the user for review.
+Section 15 implements local structured feedback reports, evidence-referenced
+content proposals, manually entered aggregate candidates, separate consent
+settings, deterministic schema/privacy checks, review, preview, export, and
+local deletion. The default master telemetry switch and every purpose are
+disabled. No network sender, retry queue, destination, background reporting,
+or GitHub API integration exists.
 
 Repository feedback is separate from telemetry and may include framework
 bug reports, feature requests, usability feedback, and reviewed curriculum
 proposals. Student-private data is never included by this interface.
 
-The telemetry component has no direct access to the Student Records store.
-It consumes a minimized, aggregate result produced by a privacy-filtering
-boundary.
+The feedback and statistics stores have no dependency on or direct access to
+the Student Records store. Statistics accept only a strict, user-entered
+aggregate shape with fixed dimensions and broad time windows. Cohort and
+category suppression are local gates, not an anonymity guarantee; contributor
+independence is a human attestation, not verified by the application. The
+architecture does not authorize direct aggregation over individual learner
+records. A future sender requires a separately reviewed destination, consent
+policy, cohort accounting method, and security/privacy approval.
 
 ### 4.13 Execution and Security Sandbox
 
@@ -614,31 +622,28 @@ completion.
 
 ```mermaid
 flowchart LR
-    subgraph PrivateDevice[Student-controlled boundary]
-        Records[Student Records]
-        Sessions[Learning Sessions]
-        Evidence[Assessment Evidence]
-        Aggregate[Local Metric Aggregation]
-        Filter[Privacy Filter and Reviewer]
-        Queue[Telemetry Queue]
+    subgraph LocalEnvironment[Student-controlled boundary]
+        Records[Private Student Records]
+        Aggregate[Human-entered aggregate counts]
+        Feedback[Local feedback reports and proposals]
+        Consent[Local consent and allowlist validation]
+        Preview[Exact payload preview]
     end
 
-    subgraph Public[Public repository boundary]
-        Repo[GitHub Issues and Approved Channels]
-        PubStats[Aggregate Statistics]
-    end
-
-    Records --> Aggregate
-    Sessions --> Aggregate
-    Evidence --> Aggregate
-    Aggregate --> Filter
-    Filter -->|Explicit opt-in and review| Queue
-    Queue -->|Minimized aggregate contract| PubStats
-    Filter -. user-submitted only .-> Repo
-
-    Records -. prohibited direct access .-> PubStats
-    Queue -. no source code or AI conversations .-> PubStats
+    User[User] -->|manually entered totals| Aggregate
+    Aggregate --> Consent
+    Feedback -->|human review and explicit approval| Preview
+    Consent --> Preview
+    Preview -->|local file export only| User
+    Records -. no API or read path .- Feedback
+    Records -. no API or read path .- Aggregate
+    Preview -. no sender or destination .- Network[External destination]
 ```
+
+The implementation does not read or aggregate individual student records.
+Feedback and aggregate exports are local files only. A user may separately
+submit a reviewed export to a public repository; that manual action is outside
+the application and cannot be recalled here.
 
 ## 8. Data architecture
 
@@ -655,8 +660,8 @@ flowchart LR
 | Curriculum | Local course installation or course repository | According to course license |
 | Migration plans | Local `.apprentice/migrations/` revisions | Local export only; no automatic upload |
 | Agent definitions | Framework or provider adapter package | Public project material |
-| Aggregate telemetry | Local queue before opt-in transmission | Opt-in only |
-| Framework feedback | GitHub or approved repository channel | User-submitted |
+| Aggregate feedback candidates | Local `.apprentice/feedback/aggregates/` | No automatic transmission; reviewed local export only |
+| Framework feedback and proposals | Local `.apprentice/feedback/` | User-reviewed local export; manual submission only |
 
 ### 8.1 Record formats
 
@@ -713,7 +718,7 @@ authorized retention behavior is explicitly disclosed.
 | AI conversations | Student unless provider policy differs | Authorized provider and workflow | Provider mechanism | Telemetry, course packages |
 | Language knowledge | Public package owner | Language Engine, Curriculum | Language Intelligence | No restriction for licensed public material |
 | Course material | Course owner | Curriculum and Learning | Human-authorized publisher | Student records |
-| Aggregate telemetry | Opt-in user and project | Telemetry, user reviewer, destination | Telemetry aggregation | Core student-record APIs |
+| Aggregate candidates | Local user | Feedback/privacy CLI | Local human-entered aggregate recorder | Network destinations and student-record APIs |
 
 ## 10. Learning and telemetry loops
 
@@ -730,13 +735,14 @@ Student-private evidence does not leave the local device for this loop.
 
 ### 10.2 Framework and curriculum improvement loop
 
-Locally filtered, opt-in aggregate metrics identify difficult concepts,
-ineffective assignments, unclear explanations, assessment inconsistency,
-curriculum weaknesses, and framework usability problems. This loop can
-produce proposed issues or curriculum improvements, but official changes
-require human review and approval.
+User-entered aggregate counts and locally authored feedback can identify
+areas for review. Aggregate candidates require a minimum cohort and fixed
+dimensions; they are not derived from individual records and cannot be
+transmitted by the current implementation. Feedback may be exported only
+after local validation and explicit user review. Content proposals can
+recommend changes, but official changes require human review and approval.
 
-The two loops are isolated: the framework loop cannot query individual
+The two loops are isolated: the framework loop has no API to query individual
 student records or retrieve submissions, histories, or AI conversations.
 
 ## 11. Extensibility
@@ -799,9 +805,10 @@ The architecture requires, at minimum, the following interfaces:
   authorized student data.
 - `Sandbox`: prepare, execute, limit, capture, terminate, and dispose.
 - `TelemetryFilter`: validate opt-in state, aggregate, suppress,
-  minimize, present outgoing data, and queue retries.
-- `TelemetryDestination`: send one approved transfer contract and report
-  retryable or permanent failure.
+  minimize, and present an exact outgoing-data candidate. Current code has no
+  transmission or retry implementation.
+- `TelemetryDestination`: future interface only; no destination is currently
+  configured or called.
 
 Interface implementations must raise specific typed errors. Provider
 adapters must not expose provider-native exceptions as protocol failures.

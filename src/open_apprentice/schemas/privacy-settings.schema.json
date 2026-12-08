@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/privacy-settings.schema.json",
+  "title": "OpenApprentice local privacy and consent settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "telemetry_enabled", "minimum_cohort_size",
+    "purposes", "consent_history", "updated_at", "notice_version"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "telemetry_enabled": {"type": "boolean"},
+    "minimum_cohort_size": {"type": "integer", "minimum": 10, "maximum": 1000000},
+    "purposes": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "framework_diagnostics", "curriculum_feedback", "learning_statistics",
+        "language_knowledge", "feature_usage"
+      ],
+      "properties": {
+        "framework_diagnostics": {"$ref": "#/$defs/purpose"},
+        "curriculum_feedback": {"$ref": "#/$defs/purpose"},
+        "learning_statistics": {"$ref": "#/$defs/purpose"},
+        "language_knowledge": {"$ref": "#/$defs/purpose"},
+        "feature_usage": {"$ref": "#/$defs/purpose"}
+      }
+    },
+    "consent_history": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["consent_reference", "scope", "enabled", "occurred_at", "notice_version"],
+        "properties": {
+          "consent_reference": {"type": "string", "pattern": "^[a-f0-9-]{36}$"},
+          "scope": {"type": "string", "maxLength": 40},
+          "enabled": {"type": "boolean"},
+          "occurred_at": {"type": "string", "format": "date-time"},
+          "notice_version": {"const": 1}
+        }
+      }
+    },
+    "updated_at": {"type": "string", "format": "date-time"},
+    "notice_version": {"const": 1}
+  },
+  "$defs": {
+    "purpose": {
+      "type": "object", "additionalProperties": false,
+      "required": ["enabled", "consent_reference", "updated_at"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "consent_reference": {"type": ["string", "null"], "maxLength": 64},
+        "updated_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    }
+  }
+}

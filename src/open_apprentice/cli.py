@@ -87,6 +87,18 @@ from open_apprentice.errors import (
     OpenApprenticeError,
     UnsafePathError,
 )
+from open_apprentice.feedback.models import (
+    AGGREGATE_CATEGORIES,
+    AggregateType,
+    ConsentPurpose,
+    FeedbackCategory,
+    FeedbackStatus,
+    ProposalType,
+    aggregate_suppressed,
+    new_content_proposal,
+    new_feedback_report,
+)
+from open_apprentice.feedback.store import LocalFeedbackStore
 from open_apprentice.knowledge.models import EntityKind, VersionState
 from open_apprentice.knowledge.reconciliation import reconcile_discovery
 from open_apprentice.knowledge.store import JsonKnowledgeStore
@@ -1554,6 +1566,571 @@ def _run_migration(args: argparse.Namespace, environment: LocalEnvironment) -> N
     raise InvalidInputError(f"Unsupported migration command {action!r}.")
 
 
+def _run_feedback(
+    args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
+) -> int:
+    store = LocalFeedbackStore(environment)
+    action = args.feedback_command
+    if action == "proposal":
+        return _run_content_proposal(args, store, interactive)
+    if action == "create":
+        diagnostics = {
+            key: value
+            for key, value in {
+                "os_family": args.os_family,
+                "python_version": args.python_version,
+                "toolchain_id": args.toolchain_id,
+                "toolchain_version": args.toolchain_version,
+                "provider_id": args.provider_id,
+                "provider_version": args.provider_version,
+            }.items()
+            if value is not None
+        }
+        report = new_feedback_report(
+            feedback_id=str(uuid4()),
+            category=FeedbackCategory(args.category),
+            component=args.component,
+            public_reference=args.public_reference,
+            language_id=args.language_id,
+            language_version=args.language_version,
+            description=args.description,
+            expected_behavior=args.expected,
+            actual_behavior=args.actual,
+            reproduction_steps=tuple(args.step),
+            diagnostics=diagnostics,
+        )
+        store.create_report(report)
+        print(
+            f"Created local feedback draft {report.feedback_id}; nothing was submitted."
+        )
+        return 0
+    if action == "list":
+        reports = store.list_reports()
+        if not reports:
+            print("No local repository feedback reports.")
+            return 0
+        for report in reports:
+            print(
+                f"{report.feedback_id}  {report.category.value}  "
+                f"{report.status.value}  {report.component}"
+            )
+        return 0
+    if action == "show":
+        print(_json_text(store.get_report(args.feedback_id).to_dict()))
+        return 0
+    if action == "edit":
+        report = store.edit_report(
+            args.feedback_id,
+            description=args.description,
+            component=args.component,
+            expected_behavior=args.expected,
+            actual_behavior=args.actual,
+            reproduction_steps=tuple(args.step) if args.step else None,
+        )
+        print(
+            f"Updated local feedback {report.feedback_id}; validate it again "
+            "before review."
+        )
+        return 0
+    if action == "validate":
+        report, findings = store.validate_report(args.feedback_id)
+        print(_json_text(report.to_dict()))
+        if findings:
+            print("Known privacy findings:")
+            for finding in findings:
+                print(f"- {finding.field}: {finding.reason}")
+            print("Remove the finding and validate again.")
+        else:
+            print(
+                "No known identifier, credential, or local-path pattern was found. "
+                "Manual review is still required; this is not an anonymity guarantee."
+            )
+        return 0
+    if action == "approve":
+        report = store.get_report(args.feedback_id)
+        print("Review the complete report before approving this export:")
+        print(_json_text(report.to_dict()))
+        if not _confirm(
+            "Confirm this report contains no student data, submissions, conversations, "
+            "private learning history, personal identifiers, or secrets?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError(
+                "Feedback approval cancelled; inspect and validate the report first."
+            )
+        approved = store.approve_report(
+            args.feedback_id, confirmed_no_private_data=True
+        )
+        print(
+            f"Approved {approved.feedback_id} for user-controlled export only; "
+            "no external submission occurred."
+        )
+        return 0
+    if action == "export":
+        report = store.get_report(args.feedback_id)
+        print("Exact feedback document to be written:")
+        print(_json_text(report.to_dict()))
+        if not _confirm(
+            "Export this reviewed document to the specified local path?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Feedback export cancelled.")
+        exported = store.export_report(
+            args.feedback_id, args.destination, confirmed=True
+        )
+        print(
+            f"Exported {exported.feedback_id} to {args.destination}; "
+            "this did not submit it."
+        )
+        return 0
+    if action == "delete":
+        if not _confirm(
+            f"Delete local feedback draft {args.feedback_id}?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Feedback deletion cancelled.")
+        store.delete_report(args.feedback_id, confirmed=True)
+        print(
+            f"Deleted local feedback {args.feedback_id}. Any external copy, if "
+            "previously submitted, is unaffected."
+        )
+        return 0
+    if action == "record-status":
+        status = FeedbackStatus(args.status)
+        if not _confirm(
+            "Confirm this status reflects an action that already occurred at the "
+            "external destination? OpenApprentice will not contact that destination.",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("External status update cancelled.")
+        report = store.update_submission_status(
+            args.feedback_id,
+            status,
+            destination=args.destination,
+            external_reference=args.reference,
+        )
+        print(
+            f"Recorded {report.status.value} for {report.feedback_id}; "
+            "no external service was contacted."
+        )
+        return 0
+    raise InvalidInputError(f"Unsupported feedback command {action!r}.")
+
+
+def _run_content_proposal(
+    args: argparse.Namespace,
+    store: LocalFeedbackStore,
+    interactive: bool,
+) -> int:
+    action = args.proposal_command
+    if action == "create":
+        evidence = []
+        for item in args.evidence:
+            claim, separator, reference = item.partition("=")
+            if not separator or not reference:
+                raise InvalidInputError(
+                    "Proposal evidence must use CLAIM_CLASSIFICATION=PUBLIC_REFERENCE."
+                )
+            evidence.append({"claim_classification": claim, "reference": reference})
+        proposal = new_content_proposal(
+            proposal_id=str(uuid4()),
+            proposal_type=ProposalType(args.proposal_type),
+            affected_id=args.affected_id,
+            language_id=args.language_id,
+            language_version=args.language_version,
+            current_knowledge_version=args.knowledge_version,
+            curriculum_id=args.curriculum_id,
+            curriculum_version=args.curriculum_version,
+            objective_id=args.objective_id,
+            problem=args.problem,
+            proposed_change=args.proposed_change,
+            supporting_evidence=tuple(evidence),
+            authoritative_sources=tuple(args.source),
+            expected_benefit=args.expected_benefit,
+            potential_consequences=args.potential_consequences,
+            validation_requirements=args.validation_requirements,
+        )
+        store.create_proposal(proposal)
+        print(
+            f"Created local {proposal.proposal_type.value} proposal "
+            f"{proposal.proposal_id}; no curriculum or knowledge file was changed."
+        )
+        return 0
+    if action == "list":
+        proposals = store.list_proposals()
+        if not proposals:
+            print("No local curriculum or knowledge proposals.")
+            return 0
+        for proposal in proposals:
+            print(
+                f"{proposal.proposal_id}  {proposal.proposal_type.value}  "
+                f"{proposal.status.value}  {proposal.affected_id}"
+            )
+        return 0
+    if action == "show":
+        print(_json_text(store.get_proposal(args.proposal_id).to_dict()))
+        return 0
+    if action == "edit":
+        proposal = store.edit_proposal(
+            args.proposal_id,
+            problem=args.problem,
+            proposed_change=args.proposed_change,
+            expected_benefit=args.expected_benefit,
+            potential_consequences=args.potential_consequences,
+            validation_requirements=args.validation_requirements,
+        )
+        print(
+            f"Updated proposal {proposal.proposal_id}; validate it again before review."
+        )
+        return 0
+    if action == "validate":
+        proposal, findings = store.validate_proposal(args.proposal_id)
+        print(_json_text(proposal.to_dict()))
+        if findings:
+            for finding in findings:
+                print(f"Privacy finding: {finding.field}: {finding.reason}")
+        else:
+            print(
+                "No known privacy patterns found. Human review remains mandatory; "
+                "validation does not establish factual correctness."
+            )
+        return 0
+    if action == "approve":
+        proposal = store.get_proposal(args.proposal_id)
+        print("Review the complete proposal before approving its local export:")
+        print(_json_text(proposal.to_dict()))
+        if not _confirm(
+            "Confirm this proposal contains no student-specific information and "
+            "that the evidence and sources have been reviewed?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Proposal approval cancelled.")
+        approved = store.approve_proposal(
+            args.proposal_id, confirmed_no_private_data=True
+        )
+        print(
+            f"Approved {approved.proposal_id} for reviewed local export only; "
+            "no authoritative content changed."
+        )
+        return 0
+    if action == "export":
+        proposal = store.get_proposal(args.proposal_id)
+        print("Exact proposal to be written:")
+        print(_json_text(proposal.to_dict()))
+        if not _confirm(
+            "Export this reviewed proposal to the specified local path?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Proposal export cancelled.")
+        exported = store.export_proposal(
+            args.proposal_id, args.destination, confirmed=True
+        )
+        print(
+            f"Exported proposal {exported.proposal_id}; no repository submission "
+            "or content change occurred."
+        )
+        return 0
+    if action == "delete":
+        if not _confirm(
+            f"Delete local proposal {args.proposal_id}?",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Proposal deletion cancelled.")
+        store.delete_proposal(args.proposal_id, confirmed=True)
+        print(f"Deleted local proposal {args.proposal_id}.")
+        return 0
+    raise InvalidInputError(f"Unsupported proposal command {action!r}.")
+
+
+def _parse_aggregate_counts(values: list[str]) -> dict[str, int]:
+    result: dict[str, int] = {}
+    for item in values:
+        category, separator, raw_count = item.partition("=")
+        if not separator or not category or not raw_count:
+            raise InvalidInputError("Aggregate counts must use CATEGORY=INTEGER.")
+        if category in result:
+            raise InvalidInputError(f"Duplicate aggregate category {category!r}.")
+        try:
+            count = int(raw_count)
+        except ValueError as exc:
+            raise InvalidInputError(
+                f"Aggregate count for {category!r} must be an integer."
+            ) from exc
+        if count < 0:
+            raise InvalidInputError("Aggregate counts cannot be negative.")
+        result[category] = count
+    return result
+
+
+def _run_statistics(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    store = LocalFeedbackStore(environment)
+    if args.statistics_command == "record":
+        event_type = AggregateType(args.event_type)
+        counts = _parse_aggregate_counts(args.count)
+        expected = set(AGGREGATE_CATEGORIES[event_type])
+        if set(counts) != expected:
+            raise InvalidInputError(
+                f"Supply exactly one --count CATEGORY=INTEGER for each category: "
+                f"{', '.join(sorted(expected))}."
+            )
+        if not args.confirm_independent_contributors:
+            raise InvalidInputError(
+                "Recording requires --confirm-independent-contributors. Counts are "
+                "human-attested and cannot be verified by OpenApprentice."
+            )
+        event = store.create_aggregate(
+            aggregate_id=str(uuid4()),
+            event_type=event_type,
+            framework_version=__version__,
+            language_id=args.language_id,
+            language_version=args.language_version,
+            curriculum_id=args.curriculum_id,
+            content_id=args.content_id,
+            time_window=args.week,
+            cohort_size=args.cohort_size,
+            counts=counts,
+        )
+        print(
+            f"Recorded local aggregate {event.aggregate_id} for "
+            f"{event.time_window}; no individual records were read or transmitted."
+        )
+        return 0
+
+    events = store.list_aggregates()
+    filters: dict[str, set[AggregateType]] = {
+        "language": {AggregateType.LANGUAGE_FEATURE_DIFFICULTY},
+        "curriculum": {
+            AggregateType.COMPETENCY_GAPS,
+            AggregateType.INSTRUCTION_QUALITY,
+        },
+        "assignments": {
+            AggregateType.ASSIGNMENT_OUTCOMES,
+            AggregateType.ASSIGNMENT_DIFFICULTY,
+        },
+        "assessments": {AggregateType.ASSESSMENT_OUTCOMES},
+    }
+    if args.statistics_command != "summary":
+        events = tuple(
+            event
+            for event in events
+            if event.event_type in filters[args.statistics_command]
+        )
+    minimum = store.settings()["minimum_cohort_size"]
+    if not events:
+        print("No matching locally recorded aggregate statistics.")
+        return 0
+    reports = []
+    for event in events:
+        suppressed = aggregate_suppressed(event, minimum_cohort_size=minimum)
+        reports.append(
+            {
+                "aggregate_id": event.aggregate_id,
+                "event_type": event.event_type.value,
+                "time_window": event.time_window,
+                "language_id": event.language_id,
+                "language_version": event.language_version,
+                "curriculum_id": event.curriculum_id,
+                "content_id": event.content_id,
+                "status": "suppressed" if suppressed else "observed_aggregate",
+                "cohort_size": None if suppressed else event.cohort_size,
+                "counts": None if suppressed else event.counts,
+                "interpretation": (
+                    "This is an observation for human review, not evidence that "
+                    "content is defective."
+                ),
+            }
+        )
+    print(_json_text({"statistics": reports, "percentages": "not calculated"}))
+    return 0
+
+
+def _run_privacy(
+    args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
+) -> int:
+    store = LocalFeedbackStore(environment)
+    action = args.privacy_command
+    if action == "status":
+        settings = store.settings()
+        print(
+            _json_text(
+                {
+                    "telemetry_enabled": settings["telemetry_enabled"],
+                    "purposes": settings["purposes"],
+                    "minimum_cohort_size": settings["minimum_cohort_size"],
+                    "transmission_available": False,
+                    "automatic_uploads": False,
+                }
+            )
+        )
+        return 0
+    if action == "inspect":
+        print(_json_text(store.inventory()))
+        return 0
+    if action == "settings":
+        if args.purpose is None and args.minimum_cohort_size is None:
+            print(_json_text(store.settings()))
+            return 0
+        if args.purpose is not None and args.enable == args.disable:
+            raise InvalidInputError(
+                "Choose exactly one of --enable or --disable when changing a purpose."
+            )
+        if args.purpose is None and (args.enable or args.disable):
+            raise InvalidInputError("--enable/--disable requires --purpose.")
+        if args.purpose is not None:
+            purpose = ConsentPurpose(args.purpose)
+            enabled = args.enable
+            purpose_disclosure = {
+                ConsentPurpose.FRAMEWORK_DIAGNOSTICS: (
+                    "This purpose covers structured framework diagnostic reports; "
+                    "the user must inspect and manually export each report."
+                ),
+                ConsentPurpose.CURRICULUM_FEEDBACK: (
+                    "This purpose covers reviewed feedback about public curriculum "
+                    "content; no learner history is read."
+                ),
+                ConsentPurpose.LEARNING_STATISTICS: (
+                    "This purpose covers fixed-category cohort aggregates with a "
+                    "broad week and public IDs; contributor counts are unverified."
+                ),
+                ConsentPurpose.LANGUAGE_KNOWLEDGE: (
+                    "This purpose covers reviewed language-knowledge correction "
+                    "proposals and their public source references."
+                ),
+                ConsentPurpose.FEATURE_USAGE: (
+                    "Feature-usage collection is not implemented and no such data "
+                    "is currently recorded."
+                ),
+            }[purpose]
+            print(purpose_disclosure)
+            if not _confirm(
+                f"Record {purpose.value} consent as "
+                f"{'enabled' if enabled else 'disabled'}? "
+                "This does not authorize an automatic upload.",
+                yes=args.yes,
+                interactive=interactive,
+            ):
+                raise InvalidInputError("Purpose consent update cancelled.")
+            store.set_purpose(purpose, enabled)
+        if args.minimum_cohort_size is not None:
+            store.set_minimum_cohort_size(args.minimum_cohort_size)
+        print(_json_text(store.settings()))
+        return 0
+    if action == "telemetry":
+        enabled = args.state == "enable"
+        if not _confirm(
+            (
+                "Enable the local telemetry consent switch? No sender or destination "
+                "is configured, so no information will be transmitted."
+                if enabled
+                else "Disable telemetry consent? Locally retained aggregates will "
+                "remain blocked and can be deleted with privacy clear-pending."
+            ),
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Telemetry consent update cancelled.")
+        store.set_telemetry(enabled)
+        print(
+            f"Telemetry consent {'enabled' if enabled else 'disabled'}. "
+            "No external sender or destination is implemented."
+        )
+        return 0
+    if action == "pending":
+        pending = []
+        settings = store.settings()
+        for event in store.list_aggregates():
+            preview = store.aggregate_payload(event)
+            suppressed = aggregate_suppressed(
+                event,
+                minimum_cohort_size=settings["minimum_cohort_size"],
+            )
+            pending.append(
+                {
+                    "aggregate_id": event.aggregate_id,
+                    "event_type": event.event_type.value,
+                    "time_window": event.time_window,
+                    "cohort_size": None if suppressed else event.cohort_size,
+                    "status": "suppressed" if suppressed else "pending_local_review",
+                    "purpose": event.purpose.value,
+                    "purpose_consent_enabled": settings["purposes"][
+                        event.purpose.value
+                    ]["enabled"],
+                    "telemetry_enabled": settings["telemetry_enabled"],
+                    "will_transmit": preview["will_transmit"],
+                }
+            )
+        print(_json_text({"pending_local_aggregates": pending}))
+        return 0
+    if action == "preview":
+        events = store.list_aggregates()
+        if args.aggregate_id:
+            events = tuple(
+                item for item in events if item.aggregate_id == args.aggregate_id
+            )
+            if not events:
+                raise InvalidInputError(
+                    f"No aggregate event exists with ID {args.aggregate_id!r}."
+                )
+        print(
+            _json_text(
+                {"previews": [store.aggregate_payload(event) for event in events]}
+            )
+        )
+        return 0
+    if action == "clear-pending":
+        if not _confirm(
+            "Delete all locally stored aggregate feedback candidates? Student records "
+            "and feedback drafts will not be changed.",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Pending aggregate deletion cancelled.")
+        count = store.clear_aggregates(confirmed=True)
+        print(
+            f"Deleted {count} local aggregate candidate(s); student records unchanged."
+        )
+        return 0
+    if action == "export":
+        settings = store.settings()
+        payload = {
+            "schema_version": 1,
+            "privacy_settings": settings,
+            "aggregate_candidates": [
+                event.to_dict()
+                for event in store.list_aggregates()
+                if not aggregate_suppressed(
+                    event,
+                    minimum_cohort_size=settings["minimum_cohort_size"],
+                )
+            ],
+            "student_records_included": False,
+            "external_submissions_included": False,
+        }
+        destination = args.destination.expanduser()
+        if destination.exists():
+            raise InvalidInputError(
+                f"Refusing to overwrite existing export: {destination}"
+            )
+        atomic_write(
+            destination,
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+            overwrite=False,
+        )
+        print(
+            f"Exported privacy settings and aggregate candidates to "
+            f"{args.destination}; student records were not included."
+        )
+        return 0
+    raise InvalidInputError(f"Unsupported privacy command {action!r}.")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="apprentice",
@@ -1641,6 +2218,237 @@ def _build_parser() -> argparse.ArgumentParser:
     ):
         leaf = retention_commands.add_parser(action, help=help_text)
         _add_common_options(leaf)
+
+    feedback_parser = command("feedback", "create and manage local repository feedback")
+    feedback_commands = feedback_parser.add_subparsers(
+        dest="feedback_command", required=True
+    )
+    feedback_create = feedback_commands.add_parser(
+        "create", help="record a local framework feedback draft"
+    )
+    feedback_create.add_argument(
+        "--category", choices=[item.value for item in FeedbackCategory], required=True
+    )
+    feedback_create.add_argument("--component", required=True)
+    feedback_create.add_argument("--description", required=True)
+    feedback_create.add_argument("--public-reference")
+    feedback_create.add_argument("--language-id")
+    feedback_create.add_argument("--language-version")
+    feedback_create.add_argument("--expected")
+    feedback_create.add_argument("--actual")
+    feedback_create.add_argument("--step", action="append", default=[])
+    feedback_create.add_argument(
+        "--os-family", choices=["linux", "macos", "windows", "other"]
+    )
+    feedback_create.add_argument("--python-version")
+    feedback_create.add_argument("--toolchain-id")
+    feedback_create.add_argument("--toolchain-version")
+    feedback_create.add_argument("--provider-id")
+    feedback_create.add_argument("--provider-version")
+    _add_common_options(feedback_create)
+    for action, help_text in (
+        ("list", "list local feedback reports"),
+        ("show", "show the complete local feedback report"),
+        ("edit", "edit a local feedback report before export"),
+        ("validate", "check known privacy patterns and prepare user review"),
+        ("approve", "approve a report for explicit local export after review"),
+        ("delete", "delete one local feedback report"),
+    ):
+        leaf = feedback_commands.add_parser(action, help=help_text)
+        if action != "list":
+            leaf.add_argument("feedback_id")
+        if action == "edit":
+            leaf.add_argument("--description")
+            leaf.add_argument("--component")
+            leaf.add_argument("--expected")
+            leaf.add_argument("--actual")
+            leaf.add_argument("--step", action="append")
+        if action in {"approve", "delete"}:
+            leaf.add_argument("--yes", action="store_true")
+        _add_common_options(leaf)
+    feedback_export = feedback_commands.add_parser(
+        "export", help="export a reviewed report to a local JSON file"
+    )
+    feedback_export.add_argument("feedback_id")
+    feedback_export.add_argument("destination", type=Path)
+    feedback_export.add_argument("--yes", action="store_true")
+    _add_common_options(feedback_export)
+    feedback_status = feedback_commands.add_parser(
+        "record-status",
+        help="record a status confirmed to have occurred at an external destination",
+    )
+    feedback_status.add_argument("feedback_id")
+    feedback_status.add_argument(
+        "--status",
+        choices=[
+            item.value
+            for item in FeedbackStatus
+            if item
+            in {
+                FeedbackStatus.SUBMITTED,
+                FeedbackStatus.UNDER_REVIEW,
+                FeedbackStatus.ACCEPTED,
+                FeedbackStatus.REJECTED,
+                FeedbackStatus.NEEDS_ADDITIONAL_INFORMATION,
+                FeedbackStatus.RESOLVED,
+                FeedbackStatus.WITHDRAWN,
+            }
+        ],
+        required=True,
+    )
+    feedback_status.add_argument("--destination", choices=["github_issue"])
+    feedback_status.add_argument("--reference")
+    feedback_status.add_argument("--yes", action="store_true")
+    _add_common_options(feedback_status)
+
+    proposal_parser = feedback_commands.add_parser(
+        "proposal", help="create and review curriculum or language knowledge proposals"
+    )
+    proposal_commands = proposal_parser.add_subparsers(
+        dest="proposal_command", required=True
+    )
+    proposal_create = proposal_commands.add_parser(
+        "create", help="record a structured local content-improvement proposal"
+    )
+    proposal_create.add_argument(
+        "--type",
+        dest="proposal_type",
+        choices=[item.value for item in ProposalType],
+        required=True,
+    )
+    proposal_create.add_argument("--affected-id", required=True)
+    proposal_create.add_argument("--problem", required=True)
+    proposal_create.add_argument("--proposed-change", required=True)
+    proposal_create.add_argument("--evidence", action="append", default=[])
+    proposal_create.add_argument("--source", action="append", default=[])
+    proposal_create.add_argument("--language-id")
+    proposal_create.add_argument("--language-version")
+    proposal_create.add_argument("--knowledge-version")
+    proposal_create.add_argument("--curriculum-id")
+    proposal_create.add_argument("--curriculum-version")
+    proposal_create.add_argument("--objective-id")
+    proposal_create.add_argument("--expected-benefit", required=True)
+    proposal_create.add_argument("--potential-consequences", required=True)
+    proposal_create.add_argument("--validation-requirements", required=True)
+    _add_common_options(proposal_create)
+    for action, help_text in (
+        ("list", "list local content proposals"),
+        ("show", "show a complete local content proposal"),
+        ("validate", "validate proposal structure and known privacy patterns"),
+        ("approve", "approve a proposal for reviewed local export"),
+        ("delete", "delete one local content proposal"),
+    ):
+        leaf = proposal_commands.add_parser(action, help=help_text)
+        if action != "list":
+            leaf.add_argument("proposal_id")
+        if action in {"approve", "delete"}:
+            leaf.add_argument("--yes", action="store_true")
+        _add_common_options(leaf)
+    proposal_edit = proposal_commands.add_parser(
+        "edit", help="edit a draft proposal before approval"
+    )
+    proposal_edit.add_argument("proposal_id")
+    proposal_edit.add_argument("--problem")
+    proposal_edit.add_argument("--proposed-change")
+    proposal_edit.add_argument("--expected-benefit")
+    proposal_edit.add_argument("--potential-consequences")
+    proposal_edit.add_argument("--validation-requirements")
+    _add_common_options(proposal_edit)
+    proposal_export = proposal_commands.add_parser(
+        "export", help="export an approved proposal to a local JSON file"
+    )
+    proposal_export.add_argument("proposal_id")
+    proposal_export.add_argument("destination", type=Path)
+    proposal_export.add_argument("--yes", action="store_true")
+    _add_common_options(proposal_export)
+
+    statistics_parser = command(
+        "statistics", "inspect and record local aggregate framework statistics"
+    )
+    statistics_commands = statistics_parser.add_subparsers(
+        dest="statistics_command", required=True
+    )
+    statistics_record = statistics_commands.add_parser(
+        "record",
+        help="record a broad, human-entered cohort aggregate without learner records",
+    )
+    statistics_record.add_argument(
+        "--type",
+        dest="event_type",
+        choices=[item.value for item in AggregateType],
+        required=True,
+    )
+    statistics_record.add_argument(
+        "--week", required=True, help="broad ISO week, YYYY-Www"
+    )
+    statistics_record.add_argument("--cohort-size", type=int, required=True)
+    statistics_record.add_argument("--count", action="append", default=[])
+    statistics_record.add_argument("--language-id")
+    statistics_record.add_argument("--language-version")
+    statistics_record.add_argument("--curriculum-id")
+    statistics_record.add_argument("--content-id")
+    statistics_record.add_argument(
+        "--confirm-independent-contributors",
+        action="store_true",
+        help=(
+            "attest that counts represent distinct contributors; "
+            "not independently verified"
+        ),
+    )
+    _add_common_options(statistics_record)
+    for action, help_text in (
+        ("summary", "show recorded aggregate observations without percentages"),
+        ("language", "show language-feature difficulty aggregates"),
+        ("curriculum", "show curriculum and instruction aggregates"),
+        ("assignments", "show assignment aggregates"),
+        ("assessments", "show assessment aggregates"),
+    ):
+        leaf = statistics_commands.add_parser(action, help=help_text)
+        _add_common_options(leaf)
+
+    privacy_parser = command("privacy", "inspect local privacy settings and controls")
+    privacy_commands = privacy_parser.add_subparsers(
+        dest="privacy_command", required=True
+    )
+    for action, help_text in (
+        ("status", "show telemetry state and purpose-specific consent"),
+        ("inspect", "show local data locations and sharing boundaries"),
+        ("pending", "list local aggregate candidates awaiting review"),
+        ("clear-pending", "delete all local aggregate candidates"),
+    ):
+        leaf = privacy_commands.add_parser(action, help=help_text)
+        if action == "clear-pending":
+            leaf.add_argument("--yes", action="store_true")
+        _add_common_options(leaf)
+    privacy_settings = privacy_commands.add_parser(
+        "settings", help="inspect or change purpose-specific consent and threshold"
+    )
+    privacy_settings.add_argument(
+        "--purpose", choices=[item.value for item in ConsentPurpose]
+    )
+    privacy_settings_choice = privacy_settings.add_mutually_exclusive_group()
+    privacy_settings_choice.add_argument("--enable", action="store_true")
+    privacy_settings_choice.add_argument("--disable", action="store_true")
+    privacy_settings.add_argument("--minimum-cohort-size", type=int)
+    privacy_settings.add_argument("--yes", action="store_true")
+    _add_common_options(privacy_settings)
+    privacy_telemetry = privacy_commands.add_parser(
+        "telemetry",
+        help="explicitly enable or disable the local telemetry consent switch",
+    )
+    privacy_telemetry.add_argument("state", choices=["enable", "disable"])
+    privacy_telemetry.add_argument("--yes", action="store_true")
+    _add_common_options(privacy_telemetry)
+    privacy_preview = privacy_commands.add_parser(
+        "preview", help="show the exact aggregate payload and transmission blockers"
+    )
+    privacy_preview.add_argument("aggregate_id", nargs="?")
+    _add_common_options(privacy_preview)
+    privacy_export = privacy_commands.add_parser(
+        "export", help="export privacy settings and aggregate candidates locally"
+    )
+    privacy_export.add_argument("destination", type=Path)
+    _add_common_options(privacy_export)
 
     agent_parser = command("agent", "inspect registered agent definitions")
     agent_commands = agent_parser.add_subparsers(dest="agent_command", required=True)
@@ -2702,6 +3510,12 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return _run_learning(args, environment)
     elif command_name == "retention":
         return _run_retention(args, environment)
+    elif command_name == "feedback":
+        return _run_feedback(args, environment, interactive)
+    elif command_name == "statistics":
+        return _run_statistics(args, environment)
+    elif command_name == "privacy":
+        return _run_privacy(args, environment, interactive)
     elif command_name == "assignment":
         return _run_assignment(args, environment, interactive)
     elif command_name == "assessment":
