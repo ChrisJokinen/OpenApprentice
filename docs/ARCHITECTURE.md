@@ -377,13 +377,22 @@ CLI behavior, privacy boundaries, examples, and known limitations.
 
 ### 4.10 Learning Intelligence Engine
 
-The engine analyzes evidence across multiple assessments to identify
-strengths, gaps, learning preferences, retention decay, and dependence on
-AI assistance. It distinguishes observed facts from inferred conclusions
-and writes recommendations for the curriculum planner.
+Section 14 provides the deterministic local implementation in
+`open_apprentice.adaptive_learning`. It consumes approved curriculum paths,
+the Section 11 competency profile, existing assignment attempts, and
+assessment outcomes to derive a proposed path, explainable recommendations,
+prerequisite gaps, and configurable retention schedules. Existing competency
+evaluations remain authoritative; assignment completion and assessment
+outcomes never directly award or remove proficiency.
 
-The engine does not transmit private evidence to telemetry and does not
-make framework-wide decisions from one assessment.
+Learning state is derived, while versioned local path, recommendation,
+decision, and retention history is stored atomically under
+`.apprentice/adaptive_learning/records.json`. Learner decisions are appended
+separately. The engine is not an AI agent, does not execute assignments or
+assessments, and does not implement automatic difficulty changes or
+provider-based recommendations. See the
+[Adaptive Learning specification](ADAPTIVE_LEARNING_SPECIFICATION.md) for
+the evidence policy, supported CLI, and limitations.
 
 ### 4.11 Student Records
 
@@ -394,6 +403,10 @@ atomic local writes, append APIs, and confirmed deletion of that one profile
 file. Assessment definitions and attempts live separately under
 `.apprentice/assessments/`; validated assessment findings may append
 competency evidence without mutating earlier evidence or evaluations.
+Adaptive learning proposals, learner recommendation decisions, adaptation
+history, and retention review history are stored separately under
+`.apprentice/adaptive_learning/records.json`; they do not replace competency,
+assessment, or assignment records.
 
 Student records are a local, versioned, append-oriented store:
 
@@ -777,6 +790,11 @@ The architecture requires, at minimum, the following interfaces:
   append-only historical evidence.
 - `LearningIntelligence`: analyze evidence across enough history to
   distinguish observation from inference and recommend a learning action.
+- `AdaptiveLearningEngine`: derive a learner-specific proposed path and
+  traceable recommendations from curriculum and local learner evidence,
+  without writing competency outcomes.
+- `AdaptiveLearningStore`: atomically preserve path, learner-decision,
+  adaptation, and retention history locally.
 - `StudentRecordStore`: export, delete, validate, migrate, and read
   authorized student data.
 - `Sandbox`: prepare, execute, limit, capture, terminate, and dispose.
