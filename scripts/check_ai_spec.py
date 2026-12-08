@@ -91,12 +91,19 @@ class SpecChecker:
 
     def load(self, relative: str) -> Any:
         path = self.spec / relative
+        where = f"{SPEC_DIR}/{relative}"
         try:
-            return yaml.safe_load(path.read_text(encoding="utf-8"))
+            document = yaml.safe_load(path.read_text(encoding="utf-8"))
         except FileNotFoundError:
-            self.report.error(f"{SPEC_DIR}/{relative}", "file is missing")
+            self.report.error(where, "file is missing")
         except (OSError, UnicodeError, yaml.YAMLError) as exc:
-            self.report.error(f"{SPEC_DIR}/{relative}", f"cannot be read: {exc}")
+            self.report.error(where, f"cannot be read: {exc}")
+        else:
+            if isinstance(document, dict):
+                return document
+            # An empty or comment-only file loads as None; reject it rather
+            # than letting callers skip it as if it had been reported.
+            self.report.error(where, "must be a YAML mapping")
         return None
 
     def entries(self, document: Any, key: str, where: str) -> list[dict[str, Any]]:
@@ -226,8 +233,8 @@ class SpecChecker:
             documents[path] = document
             for entry in self.entries(document, key, path):
                 self.register(entry.get("id"), prefix, path)
-        for path in sorted((self.spec / "features").glob("FEATURE-*.yaml")):
-            relative = f"features/{path.name}"
+        for feature_file in sorted((self.spec / "features").glob("FEATURE-*.yaml")):
+            relative = f"features/{feature_file.name}"
             document = self.load(relative)
             documents[relative] = document
             if isinstance(document, dict):

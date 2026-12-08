@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -274,3 +276,47 @@ def test_heading_anchors_follow_github_slugs() -> None:
         "privacy-feedback-and-telemetry",
         "title-1",
     }
+
+
+@pytest.mark.parametrize(
+    "relative",
+    [
+        "manifest.yaml",
+        "evidence/observed.yaml",
+        "rules/business/BUSINESS.yaml",
+        "work/backlog.yaml",
+    ],
+)
+@pytest.mark.parametrize(
+    "content",
+    ["", "# only a comment\n", "- a list\n"],
+    ids=["empty", "comment", "list"],
+)
+def test_non_mapping_document_is_reported(
+    spec: Path, relative: str, content: str
+) -> None:
+    (spec / ".ai-spec" / relative).write_text(content, encoding="utf-8")
+
+    errors = _errors(spec)
+
+    assert any(relative in e and "must be a YAML mapping" in e for e in errors), errors
+
+
+def test_no_specification_file_is_gitignored() -> None:
+    """Every file under .ai-spec/ must be committable; CI never sees ignored ones."""
+    root = Path(check_ai_spec.__file__).resolve().parents[1]
+    git = shutil.which("git")
+    if git is None or not (root / ".git").exists():
+        pytest.skip("not a git checkout")
+    files = [
+        str(p.relative_to(root)) for p in (root / ".ai-spec").rglob("*") if p.is_file()
+    ]
+    result = subprocess.run(
+        [git, "check-ignore", "--no-index", *files],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.stdout.splitlines() == []

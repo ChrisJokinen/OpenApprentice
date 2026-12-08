@@ -97,3 +97,17 @@ next_steps:
   - "Implement FEATURE-016 slice (a)."
   - "Q-010 agent wrappers."
   - "Pick the first work item. No work item is blocked by an open question now."
+
+pr_16_review_fixes:
+  date: "2026-12-08"
+  done:
+    - "The unanchored `build/` pattern in .gitignore had hidden .ai-spec/rules/build/ from every commit, so CI failed on all five jobs. Anchored it to `/build/` and committed the three build-rule documents. New test: no .ai-spec file may be gitignored."
+    - "check_ai_spec.py now rejects empty, comment-only, and non-mapping YAML documents instead of skipping them (Copilot review). 12 parametrized regression tests."
+    - "Fixed two pre-existing mypy errors in check_ai_spec.py (a loop variable reused with a different type)."
+  verification:
+    pytest: "239 passed, 0 failed, 0 skipped (.venv/bin/pytest -q), 94 s"
+    ruff: "check and format clean"
+    mypy: "no issues in 58 source files (src/open_apprentice and scripts/check_ai_spec.py)"
+    check_ai_spec: "passed"
+    validate_repository: "passed"
+    markdown: "markdownlint and lychee not run locally (no Node.js); CI is the reading."
