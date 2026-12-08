@@ -1,17 +1,16 @@
-# Architecture rules — CONFIRMED, not yet authoritative.
+# Architecture rules — AUTHORITATIVE.
 #
 # Restated from docs/ARCHITECTURE.md section 2 (architectural principles).
-# The architecture document is a design specification derived from the
-# approved charter, and every delivered section follows it, but it does not
-# itself record approval. Until the developer promotes these rules
-# (questions/open.yaml Q-007), a change that conflicts with one is still
-# raised as a question before it is built.
+# Promoted from `confirmed` by the developer on 2026-12-08
+# (questions/resolved.yaml Q-007). A change that would violate one is raised
+# as a question, not built. Known existing violations are recorded in
+# evidence/conflicts.yaml.
 #
 # Architecture changes also need an ADR (docs/DEVELOPMENT.md).
 metadata:
   source: docs/ARCHITECTURE.md
   extracted_on: "2026-12-08"
-  confidence: confirmed
+  confidence: authoritative
 
 rules:
   - id: ARCH-001
@@ -24,7 +23,7 @@ rules:
       security boundary.
     evidence:
       - docs/ARCHITECTURE.md#21-local-first
-    confidence: confirmed
+    confidence: authoritative
 
   - id: ARCH-002
     title: Provider adapters are the only vendor-aware component
@@ -38,7 +37,7 @@ rules:
     evidence:
       - docs/ARCHITECTURE.md#22-provider-independence
       - src/open_apprentice/providers/models.py
-    confidence: confirmed
+    confidence: authoritative
 
   - id: ARCH-003
     title: Core learning logic is language-independent
@@ -51,7 +50,7 @@ rules:
     evidence:
       - docs/ARCHITECTURE.md#23-language-independence
       - docs/DEVELOPMENT.md#language-integrations
-    confidence: confirmed
+    confidence: authoritative
 
   - id: ARCH-004
     title: Deterministic tools are the source of truth for executable behavior
@@ -63,7 +62,7 @@ rules:
       execution into competency evidence.
     evidence:
       - docs/ARCHITECTURE.md#24-deterministic-verification
-    confidence: confirmed
+    confidence: authoritative
 
   - id: ARCH-005
     title: Separation of concerns
@@ -77,4 +76,4 @@ rules:
       improvement.
     evidence:
       - docs/ARCHITECTURE.md#25-separation-of-concerns
-    confidence: confirmed
+    confidence: authoritative

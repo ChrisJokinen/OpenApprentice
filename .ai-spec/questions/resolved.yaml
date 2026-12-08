@@ -1,3 +1,153 @@
 # Resolved questions, moved here from open.yaml once answered.
-# Each entry records: id, question, answer, decided_by, date.
-questions: []
+# Each entry records: id, question, answer, decided_by, date, and the
+# follow-up the answer requires (`follow_up`), so nothing decided is lost.
+questions:
+  - id: Q-001
+    category: scope
+    question: "Which AI provider is used first for the Go proof of concept, and what minimum capabilities must that proof demonstrate?"
+    answer: >-
+      Claude Code first, because its adapter supports schema-validated JSON
+      output and session continuation and is read-only by policy; Copilot CLI
+      follows once the proof works. The proof must demonstrate an Instructor
+      that gives progressive hints on a Go assignment without writing code,
+      and a Test Evaluator that explains real `go test` results. Both outputs
+      are schema-validated and recorded as advisory, never as competency
+      evidence (BUSINESS-003, BUSINESS-004).
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-005, WORK-006]
+
+  - id: Q-002
+    category: security
+    question: "What sandboxing and resource-isolation guarantees are required before executing untrusted student code?"
+    answer: >-
+      Container by default (rootless Podman or Docker) with these guarantees,
+      each tested before it is claimed: no network; the private record store
+      and provider credentials are never mounted; a disposable copy of the
+      workspace; CPU, memory, process-count, and wall-time limits; cleanup
+      verified after each run. Without a container runtime, the learner may
+      explicitly opt in to an unisolated host run, recorded as
+      `isolation: none`; course-provided code never runs unisolated. Go
+      module dependencies are fetched in a separate `go mod download` step
+      through the module proxy and checksum database, with network allowed;
+      tests then run offline.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-004]
+
+  - id: Q-003
+    category: assessment
+    question: "What evidence, assistance disclosures, human review, and thresholds are sufficient for each competency dimension and for independent mastery?"
+    answer: >-
+      Level 4 (competent) or higher requires two independent (A0 or A1)
+      passing deterministic demonstrations on different tasks at least seven
+      days apart, which also evidences retention, plus one explanation by the
+      learner. Human review is required only for levels 6-7 and for any
+      mastery claim. A2-A4 evidence informs understanding and exposure only,
+      never independence; missing disclosure is never treated as A0. Courses
+      may raise these thresholds per competency but never lower them.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-003, WORK-009]
+
+  - id: Q-004
+    category: privacy
+    question: "How are optional aggregate statistics defined and checked to prevent disclosure or re-identification, especially for small cohorts? Who approves what may be shared and where?"
+    answer: >-
+      Only an organization or instructor aggregates, over their own cohort.
+      The existing safeguards stay (minimum cohort 10, raisable not lowerable;
+      ISO-week buckets; fixed categories; complement suppression). The data
+      owner approves each export; project maintainers approve which
+      categories and schemas the project accepts. Submission is manual, as an
+      issue or pull request reviewed by maintainers. No automatic sender for
+      now.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-012]
+
+  - id: Q-005
+    category: licensing
+    question: "Which original educational materials does the project own, and is CC BY 4.0 approved as their default license? How are separately licensed and third-party materials identified and attributed?"
+    answer: >-
+      CC BY 4.0 for the project's original educational material (competency
+      taxonomy, assignments, assessments, curricula); code stays MIT.
+      Contributions are accepted under the same license (inbound = outbound).
+      Third-party material is copied only when its license is recorded and
+      permits it, with attribution; a source with an unknown license is cited
+      by link and never copied.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-001, WORK-003, WORK-013]
+
+  - id: Q-006
+    category: governance
+    question: "What governance and review process approves curricula, language sources, contributions, and changes to the requirements?"
+    answer: >-
+      Project content merges only through a pull request approved by a
+      maintainer (currently the project owner). AI-generated content needs a
+      named human reviewer recorded in its approval metadata. Charter and
+      rule changes need explicit approval in the pull request and a resolved
+      question. Move to two reviewers once there are additional maintainers.
+      A learner's local approval covers only their own use and never
+      publishes anything.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [WORK-001, WORK-002, WORK-013]
+
+  - id: Q-007
+    category: authority
+    question: "May the ARCH-### rules and SECURITY-006..010 (restated from docs/ARCHITECTURE.md) be promoted from `confirmed` to `authoritative`?"
+    answer: "Yes, all of them. Applied on 2026-12-08; ARCH-003's existing violation is recorded as C-007."
+    decided_by: developer
+    date: "2026-12-08"
+
+  - id: Q-008
+    category: authority
+    question: "ADR 0013 (evidence-based language discovery) and ADRs 0017-0020 are still `Proposed`, although the sections they describe are merged. Should their statuses change?"
+    answer: >-
+      Yes: "Accepted for the scoped Section N implementation", the wording
+      ADRs 0014-0016 already use. This accepts what was built without
+      approving the open questions those ADRs raise.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [C-004]
+
+  - id: Q-009
+    category: documentation
+    question: "Two ADRs share number 0013. Renumber one, or index both?"
+    answer: >-
+      Renumber evidence-based language discovery (committed second) to ADR
+      0021 with a note that it was formerly a duplicate 0013. Agent framework
+      keeps 0013. Index both.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [C-005]
+
+  - id: Q-010
+    category: process
+    question: "Should provider-specific adapters for the workflow roles be added?"
+    answer: >-
+      Yes, thin wrappers for both initial providers: Claude Code
+      (.claude/agents/) and Copilot CLI (.github/agents/). Each only points
+      to its role in .ai-spec/WORKFLOW.md and adds no rules.
+    decided_by: developer
+    date: "2026-12-08"
+
+  - id: Q-011
+    category: documentation
+    question: "Section 12 (assignment engine) has no ADR. Should one be written retroactively?"
+    answer: >-
+      Yes: ADR 0022, "Local assignment definitions and attempts", Accepted
+      for the scoped Section 12 implementation, summarizing
+      docs/ASSIGNMENT_SPECIFICATION.md.
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [C-006]
+
+  - id: Q-012
+    category: documentation
+    question: "Authorize updating the human-facing documents to match the repository for conflicts C-001 to C-003?"
+    answer: "Yes. Correct only the stale statements, with no other edits."
+    decided_by: developer
+    date: "2026-12-08"
+    follow_up: [C-001, C-002, C-003]

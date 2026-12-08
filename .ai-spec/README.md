@@ -13,8 +13,8 @@ Start with [manifest.yaml](manifest.yaml), then [WORKFLOW.md](WORKFLOW.md).
 | `manifest.yaml` | Entry point, agent policy, confidence scale | Framework |
 | `WORKFLOW.md` | The operating loop and its human gates | Framework |
 | `rules/business/BUSINESS.yaml` | `BUSINESS-###` rules extracted from the charter | Authoritative |
-| `rules/security/SECURITY.yaml` | `SECURITY-###` privacy and security rules | Authoritative or confirmed, per rule |
-| `rules/architecture/ARCHITECTURE.yaml` | `ARCH-###` rules from the architecture principles | Confirmed until promoted |
+| `rules/security/SECURITY.yaml` | `SECURITY-###` privacy and security rules | Authoritative |
+| `rules/architecture/ARCHITECTURE.yaml` | `ARCH-###` rules from the architecture principles | Authoritative |
 | `rules/build/` | Verification gate, git workflow, specification governance | Framework |
 | `features/` | Delivered sections (`index.yaml`) and new `FEATURE-###` specs | Per feature |
 | `questions/` | Open and resolved `Q-###` questions | State |

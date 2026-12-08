@@ -3,7 +3,7 @@
 # Per agent_policy.preserve_existing_behavior these are REPORTED, not fixed.
 # The developer chooses the outcome (rules/build/spec-governance.md section 5):
 #   update-spec | fix-code | accept-divergence | dismiss
-# status: open until an outcome is applied; then the outcome name, or
+# status: open until an outcome is decided; then the outcome name, or
 # `resolved` once the follow-up change has landed. accept-divergence requires
 # `revisit_when`.
 metadata:
@@ -20,7 +20,7 @@ conflicts:
     confidence: confirmed
     severity: high
     proposed_outcome: update-spec
-    status: open
+    status: update-spec
     question: Q-012
 
   - id: C-002
@@ -40,7 +40,7 @@ conflicts:
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
-    status: open
+    status: update-spec
     question: Q-012
 
   - id: C-003
@@ -51,7 +51,7 @@ conflicts:
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
-    status: open
+    status: update-spec
     question: Q-012
 
   - id: C-004
@@ -62,7 +62,7 @@ conflicts:
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
-    status: open
+    status: update-spec
     question: Q-008
 
   - id: C-005
@@ -73,7 +73,7 @@ conflicts:
     confidence: confirmed
     severity: low
     proposed_outcome: update-spec
-    status: open
+    status: update-spec
     question: Q-009
 
   - id: C-006
@@ -83,6 +83,18 @@ conflicts:
     evidence: [docs/DEVELOPMENT.md, docs/ASSIGNMENT_SPECIFICATION.md]
     confidence: confirmed
     severity: low
-    proposed_outcome: accept-divergence
-    status: open
+    proposed_outcome: update-spec
+    status: update-spec
     question: Q-011
+    decision: "Write retroactive ADR 0022 (Q-011)."
+
+  - id: C-007
+    topic: Go-specific logic outside the Go adapter violates ARCH-003
+    documented: "ARCH-003 (authoritative since 2026-12-08): core learning logic contains no Go-specific assumptions; language behavior belongs to language adapters."
+    observed: "Checks against the language id \"go\" in language_intelligence/engine.py, language_intelligence/cache.py, and local.py; no language adapter interface or registry exists (F-004)."
+    evidence: [src/open_apprentice/language_intelligence/engine.py, src/open_apprentice/language_intelligence/cache.py, src/open_apprentice/local.py]
+    confidence: confirmed
+    severity: high
+    proposed_outcome: fix-code
+    status: fix-code
+    decision: "Fixed by WORK-007 (language adapter interface and registry). Raised when Q-007 promoted ARCH-003."

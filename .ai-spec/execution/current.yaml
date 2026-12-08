@@ -49,9 +49,23 @@ verification:
     - "Disabling the heading-anchor check turns test_missing_cited_heading_is_drift red."
     - "Disabling the untraced-feature check turns test_delivered_feature_needs_traceability_row red."
 
-open_questions: [Q-001, Q-002, Q-003, Q-004, Q-005, Q-006, Q-007, Q-008, Q-009, Q-010, Q-011, Q-012]
+open_questions: []
+
+decisions_session:
+  id: questions-2026-12-08
+  status: complete
+  done:
+    - "Developer answered Q-001..Q-012 one by one; answers and follow-ups recorded in questions/resolved.yaml."
+    - "Applied Q-007: ARCH-001..005 and SECURITY-006..010 promoted to authoritative."
+    - "Conflict statuses set to the decided outcomes; C-007 added for the existing ARCH-003 violation (fix-code via WORK-007)."
+  not_yet_applied:
+    - "Q-008: ADR 0013 (discovery) and 0017-0020 status wording."
+    - "Q-009: renumber the discovery ADR to 0021 and index both."
+    - "Q-010: thin agent wrappers in .claude/agents/ and .github/agents/."
+    - "Q-011: retroactive ADR 0022 for the assignment engine."
+    - "Q-012: correct the stale statements behind C-001..C-003."
 
 next_steps:
   - "Developer review of the extracted rules (BUSINESS, SECURITY, ARCH) against the charter and architecture."
-  - "Answer the non-blocking questions Q-007..Q-012, or accept their defaults."
-  - "Pick the first work item. WORK-014 and WORK-007 have no blocking question; WORK-001 and WORK-002 need Q-005 and Q-006."
+  - "Apply the documentation and ADR follow-ups listed under decisions_session.not_yet_applied."
+  - "Pick the first work item. No work item is blocked by an open question now."

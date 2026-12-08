@@ -6,8 +6,8 @@ that would violate one is raised as a question before it is built.
 | Category | File | Confidence | Source |
 | --- | --- | --- | --- |
 | Business (`BUSINESS-###`) | `business/BUSINESS.yaml` | authoritative | Project charter |
-| Security (`SECURITY-###`) | `security/SECURITY.yaml` | authoritative or confirmed, per rule | Charter; architecture section 14 |
-| Architecture (`ARCH-###`) | `architecture/ARCHITECTURE.yaml` | confirmed | Architecture section 2 |
+| Security (`SECURITY-###`) | `security/SECURITY.yaml` | authoritative | Charter; architecture section 14 |
+| Architecture (`ARCH-###`) | `architecture/ARCHITECTURE.yaml` | authoritative | Architecture section 2 |
 | Verification gate | [build/verification-gate.md](build/verification-gate.md) | authoritative | Workflow |
 | Git workflow | [build/git-workflow.md](build/git-workflow.md) | authoritative | Workflow |
 | Specification governance | [build/spec-governance.md](build/spec-governance.md) | authoritative | Workflow |

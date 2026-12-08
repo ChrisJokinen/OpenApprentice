@@ -1,8 +1,8 @@
 # Security and privacy rules.
 #
 # SECURITY-001..005 restate charter requirements (authoritative).
-# SECURITY-006..010 restate docs/ARCHITECTURE.md section 14 (confirmed until
-# the architecture rules are promoted; see questions/open.yaml Q-007).
+# SECURITY-006..010 restate docs/ARCHITECTURE.md section 14 (authoritative;
+# promoted by the developer on 2026-12-08, questions/resolved.yaml Q-007).
 #
 # Every security rule is consequential under ai-framework RULE-004: a change
 # that touches one needs explicit human acknowledgement.
@@ -80,7 +80,7 @@ rules:
       it.
     evidence:
       - docs/ARCHITECTURE.md#14-security-boundaries
-    confidence: confirmed
+    confidence: authoritative
 
   - id: SECURITY-007
     title: No unverified safety claims for code execution
@@ -91,7 +91,7 @@ rules:
       isolation or safe execution until those guarantees are tested.
     evidence:
       - docs/ARCHITECTURE.md#14-security-boundaries
-    confidence: confirmed
+    confidence: authoritative
 
   - id: SECURITY-008
     title: Network access is off by default
@@ -101,7 +101,7 @@ rules:
       or provider mechanism explicitly requires it.
     evidence:
       - docs/ARCHITECTURE.md#14-security-boundaries
-    confidence: confirmed
+    confidence: authoritative
 
   - id: SECURITY-009
     title: Curriculum packages are untrusted content
@@ -111,7 +111,7 @@ rules:
       Publication modifies public material only after human approval.
     evidence:
       - docs/ARCHITECTURE.md#14-security-boundaries
-    confidence: confirmed
+    confidence: authoritative
 
   - id: SECURITY-010
     title: Secrets are never persisted
@@ -122,4 +122,4 @@ rules:
     evidence:
       - docs/ARCHITECTURE.md#14-security-boundaries
       - docs/DEVELOPMENT.md#configuration-and-structured-data
-    confidence: confirmed
+    confidence: authoritative
