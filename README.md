@@ -7,9 +7,16 @@ progress.
 
 ## Development
 
+New to the project? [Getting started](docs/GETTING_STARTED.md) sets up a local
+Go study environment and says what works today.
+
 Read the [project charter](docs/PROJECT_CHARTER.md) and
 [development guide](docs/DEVELOPMENT.md) before contributing. Contribution
 expectations and local checks are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Rules, open questions, and proposed work are tracked in the
+[AI specification](.ai-spec/README.md), explained in the
+[AI specification guide](docs/AI_SPEC.md); AI coding assistants start at
+[AGENTS.md](AGENTS.md).
 Do not submit student records, private learning data, credentials, or
 submissions to this repository; see [SECURITY.md](SECURITY.md) for private
 vulnerability reporting.

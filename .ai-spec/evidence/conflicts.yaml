@@ -1,0 +1,171 @@
+# Conflicts between documented claims and the repository.
+#
+# Per agent_policy.preserve_existing_behavior these are REPORTED, not fixed.
+# The developer chooses the outcome (rules/build/spec-governance.md section 5):
+#   update-spec | fix-code | accept-divergence | dismiss
+# status: open until an outcome is decided; then the outcome name, or
+# `resolved` once the follow-up change has landed. accept-divergence requires
+# `revisit_when`.
+metadata:
+  observed_on: "2026-12-08"
+  branch: chore/adopt-ai-framework
+  base_commit: 77048ab
+
+conflicts:
+  - id: C-001
+    topic: Development guide says the charter is the only specification
+    documented: "docs/DEVELOPMENT.md lines 9-13: the charter is the only project specification present; docs/ARCHITECTURE.md and ADRs are not present in this checkout."
+    observed: "docs/ARCHITECTURE.md exists, as do ADRs 0001-0020 and ten section specifications under docs/."
+    evidence: [docs/DEVELOPMENT.md, docs/ARCHITECTURE.md, docs/architecture/decisions/README.md]
+    confidence: confirmed
+    severity: high
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-012
+    resolution: "DEVELOPMENT.md authority section now names the architecture document, the ADRs, the section specifications, and the AI specification (Q-012)."
+    resolved_on: "2026-12-08"
+
+
+  - id: C-002
+    topic: Development guide describes the pre-implementation repository
+    documented: >-
+      docs/DEVELOPMENT.md: `adapters/` and `schemas/` are future directories
+      (lines 38-39); runtime dependencies are intentionally empty (line 89);
+      the CLI entry point is open_apprentice.cli:main and should not be
+      declared yet (lines 91-94); no schema or agent definition is present
+      (lines 104-105).
+    observed: >-
+      Provider adapters live in src/open_apprentice/providers/, schemas in
+      src/open_apprentice/schemas/, agent definitions in
+      src/open_apprentice/agent_definitions/; pyproject.toml declares
+      jsonschema and PyYAML and the entry point open_apprentice.cli:entrypoint.
+    evidence: [docs/DEVELOPMENT.md, pyproject.toml, src/open_apprentice/providers/adapters.py, src/open_apprentice/schemas/config.schema.json]
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-012
+    resolution: "DEVELOPMENT.md now names src/open_apprentice/providers/ and src/open_apprentice/schemas/, the jsonschema and PyYAML runtime dependencies, the entrypoint function, and the existing schema tests (Q-012)."
+    resolved_on: "2026-12-08"
+
+
+  - id: C-003
+    topic: CLI specification limitations predate Sections 11-14
+    documented: "docs/CLI_SPECIFICATION.md line 484: this release does not provide lessons, assignments, assessments, or competency scores."
+    observed: "The CLI provides assignment, assessment, competency, learning, and retention commands (src/open_apprentice/cli.py), and the same specification documents them from line 76."
+    evidence: [docs/CLI_SPECIFICATION.md, src/open_apprentice/cli.py]
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-012
+    resolution: "CLI_SPECIFICATION.md limitations now state that assignment, assessment, competency, learning, and retention commands manage local records only (Q-012)."
+    resolved_on: "2026-12-08"
+
+
+  - id: C-004
+    topic: Merged sections rest on Proposed ADRs
+    documented: "ADR 0013 (evidence-based language discovery) and ADRs 0017-0020 have status Proposed."
+    observed: "Sections 7, 11, 13, 14 and 15 that these ADRs describe are merged to main (pull requests 7, 11, 13, 14, 15)."
+    evidence: [docs/architecture/decisions/0021-evidence-based-language-discovery.md, docs/architecture/decisions/0017-competency-and-student-profile.md, docs/architecture/decisions/0020-local-feedback-and-privacy-controls.md]
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-008
+    resolution: "ADRs 0017-0020 and the discovery ADR (now 0021) are Accepted for their scoped section implementations (Q-008)."
+    resolved_on: "2026-12-08"
+
+
+  - id: C-005
+    topic: Duplicate ADR number 0013
+    documented: "The ADR workflow requires sequential identifiers; the index lists 0013 once, as evidence-based language discovery."
+    observed: "Two files use 0013: 0013-agent-framework.md and 0013-evidence-based-language-discovery.md. The agent framework ADR is not in the index."
+    evidence: [docs/architecture/decisions/README.md, docs/architecture/decisions/0013-agent-framework.md]
+    confidence: confirmed
+    severity: low
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-009
+    resolution: "The discovery ADR was renumbered to 0021; agent framework keeps 0013; the index lists both (Q-009)."
+    resolved_on: "2026-12-08"
+
+
+  - id: C-006
+    topic: Section 12 has no ADR
+    documented: "docs/DEVELOPMENT.md: architecture changes require an ADR."
+    observed: "Sections 4-11 and 13-15 each have an ADR; the assignment engine (Section 12) has none."
+    evidence: [docs/DEVELOPMENT.md, docs/ASSIGNMENT_SPECIFICATION.md]
+    confidence: confirmed
+    severity: low
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-011
+    resolution: "Retroactive ADR 0022 records the Section 12 decisions (Q-011)."
+    resolved_on: "2026-12-08"
+
+
+  - id: C-007
+    topic: Go-specific logic outside the Go adapter violates ARCH-003
+    documented: "ARCH-003 (authoritative since 2026-12-08): core learning logic contains no Go-specific assumptions; language behavior belongs to language adapters."
+    observed: >-
+      No language adapter interface or registry exists; the engine constructs
+      GoLanguageAdapter directly (language_intelligence/engine.py line 74).
+      Go is hard-coded in seven modules: engine.py (lines 94, 105, 220, 272,
+      279: `!= "go"` rejections, a `which("go")` fallback, a `tool_id == "go"`
+      completeness test); cache.py (line 42: cache namespace); identification.py
+      (lines 13-16, 52, 76-79: Go file markers); documentation.py (line 87:
+      Go-only source registry); environment.py (lines 49-57 LANGUAGE_METADATA,
+      line 519 detection); local.py (line 713: doctor tool list); cli.py
+      (lines 2523, 2542, 2547: `choices=("go",)`). Corrected on 2026-12-08:
+      the first record named only engine.py, cache.py, and local.py.
+    evidence:
+      - src/open_apprentice/language_intelligence/engine.py
+      - src/open_apprentice/language_intelligence/cache.py
+      - src/open_apprentice/language_intelligence/identification.py
+      - src/open_apprentice/language_intelligence/documentation.py
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/local.py
+      - src/open_apprentice/cli.py
+    confidence: confirmed
+    severity: high
+    proposed_outcome: fix-code
+    status: fix-code
+    decision: "Fixed by FEATURE-016 / WORK-007 under ADR 0023 (accepted 2026-12-08)."
+
+  - id: C-008
+    topic: Provider names hard-coded outside the provider adapters violate ARCH-002
+    documented: "ARCH-002 (authoritative since 2026-12-08): the provider adapter is the only component that knows vendor-specific details; providers/registry.py already registers the built-in adapters."
+    observed: >-
+      environment.py keeps a separate PROVIDER_METADATA table (lines 58-61)
+      and detect_environment() calls `copilot` and `claude` by name (lines
+      517-518); local.py doctor checks a fixed `("git", "copilot", "claude",
+      "go")` list (line 713). Adding a provider through ProviderRegistry.register
+      would not reach environment detection or doctor.
+    evidence:
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/local.py
+      - src/open_apprentice/providers/registry.py
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: fix-code
+    status: fix-code
+    decision: "Fixed by FEATURE-016 slice (b) under ADR 0023 (accepted 2026-12-08)."
+
+  - id: C-009
+    topic: Charter still lists questions the maintainer has answered
+    documented: "docs/PROJECT_CHARTER.md 'Open Questions and Decisions Required' lists the initial provider, content licensing, competency evidence, aggregate statistics, sandboxing, and governance as open, and the licensing section calls CC BY 4.0 a 'Proposed default'. The ADR workflow says an ADR must not resolve an open charter question unless the charter is also changed and approved."
+    observed: >-
+      The maintainer answered these on 2026-12-08 as Q-001 to Q-006, and
+      ADRs 0005, 0007, and 0010 were accepted on those answers. The charter
+      text was not changed.
+    evidence:
+      - docs/PROJECT_CHARTER.md
+      - .ai-spec/questions/resolved.yaml
+      - docs/architecture/decisions/README.md
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    resolution: "With the maintainer's explicit approval, the charter now marks each question answered with its Q-### and ADR, and states CC BY 4.0 as the approved default."
+    resolved_on: "2026-12-08"

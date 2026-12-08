@@ -1,0 +1,13 @@
+# Open questions. Do not resolve business ambiguity silently.
+#
+# blocking: true   -> the work items in `blocks` may not pass discovery until
+#                     the developer answers.
+# blocking: false  -> work may proceed on `default_if_unanswered`; record that
+#                     the default was applied.
+#
+# Answered questions move to resolved.yaml with answer, decided_by, and date.
+# Q-001..Q-015 were answered on 2026-12-08. Next free id: Q-016.
+metadata:
+  updated_on: "2026-12-08"
+
+questions: []

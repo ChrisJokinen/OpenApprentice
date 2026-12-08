@@ -1,7 +1,13 @@
-# ADR 0013: Evidence-based language discovery pipeline
+# ADR 0021: Evidence-based language discovery pipeline
 
-- **Status:** Proposed
-- **Human approval:** Architecture, security, and maintainer review required
+- **Status:** Accepted for the scoped Section 7 implementation by the
+  maintainer on 2026-12-08. This decision does not approve CLI-exposed AI
+  analysis, discovery for languages other than Go, or execution of untrusted
+  project code.
+- **Human approval:** Maintainer acceptance recorded on 2026-12-08; security
+  review of any expansion beyond the scoped implementation is still required.
+- **Numbering:** Formerly numbered 0013, which duplicated the agent framework
+  ADR; renumbered to 0021 on 2026-12-08.
 
 ## Context
 

@@ -152,10 +152,11 @@ The MIT license governs the software, including use in proprietary products,
 subject to its requirements. Users must not be required to contribute
 modifications, curricula, or learning statistics back to the project.
 
-Curriculum and educational material should be separately licensable. **Proposed
-default:** CC BY 4.0 for original educational materials owned by the project,
-subject to human approval. Third-party documentation, specifications, and
-examples retain their original licensing and attribution requirements.
+Curriculum and educational material should be separately licensable.
+**Approved default:** CC BY 4.0 for original educational materials owned by the
+project, approved by the maintainer on 2026-12-08 (ADR 0010). Third-party
+documentation, specifications, and examples retain their original licensing and
+attribution requirements.
 
 ## Scope and boundaries
 
@@ -210,17 +211,48 @@ The project should ultimately demonstrate that:
 
 ## Open Questions and Decisions Required
 
+The maintainer answered each question below on 2026-12-08. The full answers
+are recorded in `.ai-spec/questions/resolved.yaml` under the identifier shown;
+new open questions are recorded in `.ai-spec/questions/open.yaml`.
+
 - Which initial AI provider should be used for the first Go proof of concept,
   and what minimum capabilities should that proof demonstrate?
+  **Answered (Q-001):** Claude Code first, then Copilot CLI. The proof shows an
+  instructor giving progressive hints without writing code and a test evaluator
+  explaining real `go test` results; both outputs are advisory, never
+  competency evidence.
 - Which original educational materials will the project own, and should CC BY
   4.0 be approved as their default license? How will separately licensed and
   third-party materials be identified and attributed?
+  **Answered (Q-005, ADR 0010):** CC BY 4.0 for the project's original
+  educational material; software stays MIT. Third-party material is copied
+  only when its license is recorded and permits it, with attribution;
+  otherwise it is cited by link.
 - What evidence, assistance disclosures, human review, and thresholds are
   sufficient for each competency dimension and for independent mastery?
+  **Answered (Q-003):** competent or higher requires two independent passing
+  deterministic demonstrations on different tasks at least seven days apart,
+  plus one explanation by the learner. Human review is required for the top
+  two levels and any mastery claim. Courses may raise these thresholds, never
+  lower them.
 - How should optional aggregate statistics be defined and checked to prevent
   disclosure or re-identification, especially for small cohorts? Who approves
   what may be shared and where?
+  **Answered (Q-004, ADR 0007):** only an organization or instructor
+  aggregates its own cohort, with a minimum cohort of 10, ISO-week buckets,
+  fixed categories, and complement suppression. The data owner approves each
+  export; maintainers approve accepted categories. Submission is manual, by
+  issue or pull request.
 - What sandboxing and resource-isolation guarantees are required before executing
   untrusted student code?
+  **Answered (Q-002, ADR 0005):** a container by default with no network, no
+  access to records or credentials, a disposable workspace copy, resource and
+  time limits, and verified cleanup, each tested before it is claimed. A
+  learner may opt in to running only their own code unisolated, and the run is
+  recorded as such.
 - What governance and review process will approve curricula, language sources,
   contributions, and changes to these requirements?
+  **Answered (Q-006):** a pull request approved by a maintainer; AI-generated
+  content needs a named human reviewer; charter and rule changes need explicit
+  approval and a resolved question. A learner's local approval covers only
+  their own use.

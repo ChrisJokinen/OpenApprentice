@@ -2,9 +2,10 @@
 
 ## Status
 
-Proposed. The Section 15 implementation request authorizes an initial
-local-only implementation; maintainer, privacy, security, and education
-review remain required.
+Accepted for the scoped Section 15 local-only implementation by the
+maintainer on 2026-12-08. This decision does not approve a telemetry sender,
+network submission, or a central statistics store. Aggregate sharing policy is
+decided separately in the AI specification (question Q-004).
 
 ## Context
 

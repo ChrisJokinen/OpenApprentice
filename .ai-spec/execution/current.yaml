@@ -1,0 +1,113 @@
+# Active execution state. Update while performing significant work.
+session:
+  id: bootstrap-2026-12-08
+  started: "2026-12-08"
+  goal: "Adopt the ai-framework .ai-spec practice so changes are checked against the charter's goals instead of drifting from them."
+  operator: developer
+  branch: chore/adopt-ai-framework
+  base_commit: 77048ab
+
+task:
+  name: framework-bootstrap
+  status: implemented
+  kind: framework-upkeep      # .ai-spec-only change, see rules/build/git-workflow.md
+  constraints:
+    - "No application code under src/ changed."
+    - "Reference repositories (ai-framework, SchrodingerPolicy) were read only."
+    - "No requirement invented: every rule cites the charter or the architecture document."
+    - "Documentation conflicts recorded (C-001..C-006), not corrected."
+
+produced:
+  - .ai-spec/            # manifest, workflow, rules, questions, evidence, features, traceability, work
+  - AGENTS.md            # provider-independent assistant instructions
+  - CLAUDE.md            # imports AGENTS.md only
+  - scripts/check_ai_spec.py
+  - tests/unit/test_ai_spec_check.py
+  - .github/workflows/repository_validation.yml   # runs check_ai_spec.py
+  - docs/DEVELOPMENT.md and README.md             # pointer paragraphs only
+
+not_produced:
+  - "Provider-specific agent files for the workflow roles (Q-010, default: none)."
+  - "Observed-behavior and BDD catalogues; acceptance criteria start with the next new feature."
+  - "Token or session metrics: provider-specific and not needed for drift control."
+
+verification:
+  run_on: "2026-12-08"
+  verified_by: implementer   # self-verification; an independent review is still recommended
+  results:
+    pytest: "226 passed, 0 failed, 0 skipped (.venv/bin/pytest -q), 91 s"
+    ruff_check: "All checks passed (ruff check .)"
+    ruff_format: "121 files already formatted (ruff format --check .)"
+    mypy: "no issues in 57 source files (mypy src/open_apprentice)"
+    validate_repository: "passed (python scripts/validate_repository.py)"
+    check_ai_spec: "Structural checks passed; also passed under a PyYAML-only environment as in CI"
+    markdown: >-
+      markdownlint-cli2 and lychee were NOT run (no Node.js locally): a missing reading.
+      A scratch check of headings, lists, fences, trailing space, and offline link and
+      fragment resolution passed for the 11 new or changed Markdown files. CI runs the real tools.
+  mutation_checks:
+    - "Disabling the heading-anchor check turns test_missing_cited_heading_is_drift red."
+    - "Disabling the untraced-feature check turns test_delivered_feature_needs_traceability_row red."
+
+open_questions: []
+
+decisions_session:
+  id: questions-2026-12-08
+  status: complete
+  done:
+    - "Developer answered Q-001..Q-012 one by one; answers and follow-ups recorded in questions/resolved.yaml."
+    - "Applied Q-007: ARCH-001..005 and SECURITY-006..010 promoted to authoritative."
+    - "Conflict statuses set to the decided outcomes; C-007 added for the existing ARCH-003 violation (fix-code via WORK-007)."
+  not_yet_applied:
+    - "Q-010: thin agent wrappers in .claude/agents/ and .github/agents/."
+    - "C-007, C-008: fix-code through FEATURE-016 (approved 2026-12-08)."
+
+conflict_fix_session:
+  id: conflict-fixes-2026-12-08
+  status: complete
+  done:
+    - "C-001, C-002: corrected the stale statements in docs/DEVELOPMENT.md (Q-012)."
+    - "C-003: corrected the limitations paragraph in docs/CLI_SPECIFICATION.md (Q-012)."
+    - "C-004: ADRs 0017-0020 and 0021 Accepted for their scoped section implementations (Q-008)."
+    - "C-005: discovery ADR renumbered 0013 -> 0021; ADR index lists 0013 and 0021 (Q-009)."
+    - "C-006: retroactive ADR 0022 for the assignment engine (Q-011)."
+
+language_modularity_session:
+  id: language-modularity-2026-12-08
+  status: spec-approved
+  done:
+    - "Corrected C-007 to all seven modules with Go hard-coding; recorded C-008 (provider names outside provider adapters, ARCH-002)."
+    - "Developer decided Q-013 (design for PHP, build later), Q-014 (core + entry-point plugins), Q-015 (separate content packages)."
+    - "Drafted ADR 0023 (Proposed) and FEATURE-016 (draft, 7 acceptance criteria, 3 slices); added WORK-017 (PHP adapter, deferred)."
+  awaiting: "Nothing; ADR 0023 accepted and FEATURE-016 approved in the ADR review session."
+
+adr_review_session:
+  id: adr-review-2026-12-08
+  status: complete
+  done:
+    - "Maintainer reviewed all eleven Proposed ADRs one by one; all accepted."
+    - "0001-0004 accepted with additions: Python floor follows CPython support; 0002 names C-008; 0003 corrects PyYAML and adds refuse-unsupported-version plus tested migration (WORK-011); 0004 adds a 5 MB / slow-write revisit trigger."
+    - "0005, 0006, 0007, 0010 amended to Q-002, Q-015, Q-004, Q-005; 0008 amended to ADR 0013 (YAML contracts, sequential-only); 0009 amended for Q-004, Q-006, Q-014, Q-015."
+    - "0023 accepted with loaded-adapter visibility in doctor and language list (FEATURE-016 AC-8); FEATURE-016 approved; WORK-007 ready."
+    - "WORK-012 rescoped to a manual organization export (Q-004); WORK-018 added to apply the CC BY 4.0 license."
+    - "C-009 recorded and resolved: with explicit maintainer approval, the charter marks Q-001..Q-006 answered and states CC BY 4.0 as the approved default."
+
+next_steps:
+  - "Developer review of the extracted rules (BUSINESS, SECURITY, ARCH) against the charter and architecture."
+  - "Implement FEATURE-016 slice (a)."
+  - "Q-010 agent wrappers."
+  - "Pick the first work item. No work item is blocked by an open question now."
+
+pr_16_review_fixes:
+  date: "2026-12-08"
+  done:
+    - "The unanchored `build/` pattern in .gitignore had hidden .ai-spec/rules/build/ from every commit, so CI failed on all five jobs. Anchored it to `/build/` and committed the three build-rule documents. New test: no .ai-spec file may be gitignored."
+    - "check_ai_spec.py now rejects empty, comment-only, and non-mapping YAML documents instead of skipping them (Copilot review). 12 parametrized regression tests."
+    - "Fixed two pre-existing mypy errors in check_ai_spec.py (a loop variable reused with a different type)."
+  verification:
+    pytest: "239 passed, 0 failed, 0 skipped (.venv/bin/pytest -q), 94 s"
+    ruff: "check and format clean"
+    mypy: "no issues in 58 source files (src/open_apprentice and scripts/check_ai_spec.py)"
+    check_ai_spec: "passed"
+    validate_repository: "passed"
+    markdown: "markdownlint and lychee not run locally (no Node.js); CI is the reading."

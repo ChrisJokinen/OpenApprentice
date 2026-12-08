@@ -2,9 +2,10 @@
 
 ## Status
 
-Proposed. The Section 11 implementation request authorizes implementation of
-the initial local contract; maintainer and privacy review are still required
-before treating this ADR as an approved architecture decision.
+Accepted for the scoped Section 11 implementation by the maintainer on
+2026-12-08. This decision does not approve a shipped competency taxonomy or
+AI-assisted evaluation. Mastery evidence thresholds are decided separately in
+the AI specification (question Q-003).
 
 ## Context
 

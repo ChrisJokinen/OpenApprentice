@@ -20,35 +20,45 @@ An ADR must record context, options considered, recommendation,
 consequences, and human approval requirements. It must not resolve an
 open charter question unless the charter is also changed and approved.
 
-The decisions below are proposed records unless explicitly marked Accepted.
-They do not resolve unrelated charter questions.
+ADRs 0001 to 0010 are recorded inline below; later ADRs have their own
+files. The maintainer reviewed every Proposed ADR on 2026-12-08; amended
+ADRs record what changed in their Status section. Accepting an ADR does not
+resolve unrelated charter questions.
 
 ## ADR index
 
 | ID | Decision title | Status | Human approval |
 | --- | --- | --- | --- |
-| 0001 | Use Python 3.11 as the initial core implementation | Proposed | Maintainers |
-| 0002 | Use provider adapter and capability interfaces | Proposed | Architecture and maintainer review |
-| 0003 | Use versioned JSON and YAML contracts with JSON Schema | Proposed | Maintainer review |
-| 0004 | Store student records locally with append-oriented evidence | Proposed | Privacy and maintainer review |
-| 0005 | Use container-based sandboxing with explicitly tested guarantees | Proposed | Security and maintainer approval |
-| 0006 | Use modular, independently distributable curriculum packages | Proposed | Maintainer and licensing review |
-| 0007 | Separate aggregate telemetry from student records | Proposed | Privacy and maintainer approval |
-| 0008 | Use canonical Markdown/YAML agent contracts and sequential fallback | Proposed | Architecture and provider review |
-| 0009 | Use Git and GitHub for framework distribution and course repositories | Proposed | Maintainer review |
-| 0010 | Define public educational material licensing and attribution | Proposed | Required charter and governance approval |
+| 0001 | Use Python 3.11 as the initial core implementation | Accepted | Maintainer, 2026-12-08 |
+| 0002 | Use provider adapter and capability interfaces | Accepted | Maintainer, 2026-12-08 |
+| 0003 | Use versioned JSON and YAML contracts with JSON Schema | Accepted | Maintainer, 2026-12-08 |
+| 0004 | Store student records locally with append-oriented evidence | Accepted | Maintainer, 2026-12-08 |
+| 0005 | Use container-based sandboxing with explicitly tested guarantees | Accepted, amended | Maintainer, 2026-12-08 (Q-002) |
+| 0006 | Use modular, independently distributable curriculum packages | Accepted, amended | Maintainer, 2026-12-08 (Q-015) |
+| 0007 | Separate aggregate telemetry from student records | Accepted, amended | Maintainer, 2026-12-08 (Q-004) |
+| 0008 | Use canonical YAML agent contracts and sequential orchestration | Accepted, amended | Maintainer, 2026-12-08 (ADR 0013) |
+| 0009 | Use Git and GitHub for framework distribution and course repositories | Accepted, amended | Maintainer, 2026-12-08 (Q-006, Q-014, Q-015) |
+| 0010 | Define public educational material licensing and attribution | Accepted, amended | Maintainer, 2026-12-08 (Q-005) |
 | 0011 | Initial CLI and local environment | Accepted | Requester approval for initial CLI scope |
 | 0012 | Implement provider adapters without tool execution | Accepted | Explicit Section 5 implementation request |
-| 0013 | Evidence-based language discovery pipeline | Proposed | Architecture, security, and maintainer review |
+| 0013 | [Provider-independent agent framework](0013-agent-framework.md) | Accepted | Explicit Section 6 implementation request |
 | 0014 | Canonical language knowledge model | Accepted | Explicit Section 8 implementation request |
 | 0015 | Local curriculum proposals and knowledge snapshots | Accepted | Explicit Section 9 design choices |
 | 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |
-| 0017 | Local competency evidence and student profile | Proposed | Maintainer and privacy review |
-| 0018 | Local assessment plans, evidence, and outcomes | Proposed | Maintainer, education, and privacy review |
-| 0019 | Deterministic adaptive learning and retention | Proposed | Maintainer, education, and privacy review |
-| 0020 | Local repository feedback and privacy controls | Proposed | Maintainer, privacy, security, and education review |
+| 0017 | Local competency evidence and student profile | Accepted | Maintainer, 2026-12-08, for Section 11 scope |
+| 0018 | Local assessment plans, evidence, and outcomes | Accepted | Maintainer, 2026-12-08, for Section 13 scope |
+| 0019 | Deterministic adaptive learning and retention | Accepted | Maintainer, 2026-12-08, for Section 14 scope |
+| 0020 | Local repository feedback and privacy controls | Accepted | Maintainer, 2026-12-08, for Section 15 scope |
+| 0021 | [Evidence-based language discovery pipeline](0021-evidence-based-language-discovery.md) (formerly a duplicate 0013) | Accepted | Maintainer, 2026-12-08, for Section 7 scope |
+| 0022 | [Local assignment definitions and attempts](0022-local-assignment-definitions-and-attempts.md) | Accepted | Maintainer, 2026-12-08, retroactive for Section 12 |
+| 0023 | [Language adapter interface, registry, and plugins](0023-language-adapter-interface-and-plugins.md) | Accepted | Maintainer, 2026-12-08 (Q-013 to Q-015) |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, with the support-floor policy added to the
+consequences.
 
 ### Context
 
@@ -74,15 +84,21 @@ Do not add a web server or database.
 - Provider and language packages can be added through interfaces.
 - Process startup, packaging, and runtime performance may differ from a
   compiled CLI.
-- Python 3.11 remains a minimum support floor until a release policy says
-  otherwise.
+- Python 3.11 is the minimum supported version. The floor follows CPython
+  support: when a Python version reaches end of life, the next release raises
+  the floor (3.11 to 3.12 after October 2027).
 
 ### Human approval
 
 Required from maintainers before implementation establishes the runtime
-baseline.
+baseline. Given on 2026-12-08.
 
 ## ADR 0002: Use provider adapter and capability interfaces
+
+### Status
+
+Accepted by the maintainer on 2026-12-08. ADR 0012 implements the provider adapters and
+ADR 0013 the agent framework on top of them.
 
 ### Context
 
@@ -107,12 +123,21 @@ orchestration.
 - Some provider-native features cannot be represented.
 - Adapter contract tests and provider capability fixtures are required.
 - Provider credentials remain in provider-supported mechanisms.
+- Known violation: environment detection and `doctor` keep their own table of
+  provider names instead of reading the provider registry (AI specification
+  conflict C-008). ADR 0023 and FEATURE-016 remove it.
 
 ### Human approval
 
 Required from architecture maintainers and a provider integration reviewer.
+Given by the maintainer on 2026-12-08.
 
 ## ADR 0003: Use versioned JSON and YAML contracts with JSON Schema
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, with the dependency statement corrected and a
+migration rule added.
 
 ### Context
 
@@ -135,15 +160,24 @@ Schema for versioned external contracts.
 ### Consequences
 
 - Cross-version compatibility requires migration and validation policies.
+  A record or contract with an unsupported schema version is refused, never
+  read on a best-effort basis. Every schema version bump ships with a tested
+  migration step (work item WORK-011).
 - External contracts become reviewable public interfaces.
-- YAML dependencies remain limited to development and configuration.
+- PyYAML is a runtime dependency, because packaged agent and workflow
+  definitions are YAML.
 - Database migration is not initially required.
 
 ### Human approval
 
-Required from maintainers for the first released contract.
+Required from maintainers for the first released contract. Given on
+2026-12-08.
 
 ## ADR 0004: Store student records locally with append-oriented evidence
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, with a revisit condition added.
 
 ### Context
 
@@ -169,12 +203,22 @@ demonstrated query or integrity needs justify it.
 - Individual file corruption and concurrent writes need explicit handling.
 - Records require export and deletion workflows.
 - Providers and telemetry must not receive direct record access.
+- Revisit this decision if any single record file exceeds 5 MB or a record
+  write measurably slows the CLI. The adaptive learning `records.json` is the
+  first candidate to split.
 
 ### Human approval
 
-Required from maintainers and a privacy reviewer.
+Required from maintainers and a privacy reviewer. Given by the maintainer on
+2026-12-08.
 
 ## ADR 0005: Use container-based sandboxing with explicitly tested guarantees
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, amended to the sandbox answer recorded as AI
+specification question Q-002. No execution is built yet (work item
+WORK-004), and no safety claim may be made until each guarantee is tested.
 
 ### Context
 
@@ -189,24 +233,43 @@ The charter leaves the required sandbox guarantee unresolved.
 
 ### Recommendation
 
-Do not execute untrusted code directly on the host. Use a sandbox contract
-and container or equivalent isolation where available. Define platform
-guarantees and test filesystem, network, resource, process, and cleanup
-restrictions before claiming security.
+Run code in a container by default (rootless Podman or Docker) through a
+sandbox contract. The required guarantees, each tested before it is claimed:
+
+- no network access;
+- the private record store and provider credentials are never mounted;
+- the code runs against a disposable copy of the workspace;
+- CPU, memory, process-count, and wall-time limits;
+- cleanup is verified after each run.
+
+Dependencies are fetched in a separate preparation step with network allowed
+(for Go, `go mod download` through the module proxy and checksum database);
+tests then run offline in the sandbox.
+
+Without a container runtime, a learner may explicitly opt in to running
+their own code unisolated on the host. The run is recorded as
+`isolation: none`. Course-provided code never runs unisolated.
 
 ### Consequences
 
-- Container support becomes a prerequisite for strong isolation.
-- Rootless or platform fallback behavior needs a clear security statement.
+- Container support becomes a prerequisite for isolation.
+- The opt-in host run is clearly labeled as unisolated, in the CLI and in
+  the recorded result.
 - Test execution becomes more complex and slower.
-- Unsupported isolation modes must refuse to run untrusted code.
+- Unsupported isolation modes refuse to run course-provided code.
 
 ### Human approval
 
-Required from security and maintainer reviewers. The exact guarantees,
-fallback policy, and resource limits require explicit approval.
+Required from security and maintainer reviewers. The guarantees, fallback
+policy, and dependency step were approved by the maintainer on 2026-12-08
+(Q-002). Resource limit values are set and reviewed with WORK-004.
 
 ## ADR 0006: Use modular independently distributable curriculum packages
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, aligned with the content decision recorded as AI
+specification question Q-015 and with ADR 0023.
 
 ### Context
 
@@ -231,12 +294,26 @@ Defer registries and dependency resolution until demonstrated need.
 - Community distribution is possible without framework releases.
 - Initial discovery and installation may remain local or Git-based.
 - Student records cannot be embedded in a package.
+- Package content (knowledge models, curricula, competency taxonomies,
+  assessments) is untrusted data, validated before use (SECURITY-009), and
+  project-original content is licensed CC BY 4.0 (ADR 0010).
+- Content packages are separate from language adapter code. Adapters never
+  ship content (ADR 0023).
+- The Go content bundled in the core package is a transitional exception
+  until content package loading is built (work item WORK-013).
 
 ### Human approval
 
-Required from curriculum governance and maintainer reviewers.
+Required from curriculum governance and maintainer reviewers. Given by the
+maintainer on 2026-12-08.
 
 ## ADR 0007: Separate aggregate telemetry from student records
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, amended to the aggregation answer recorded as AI
+specification question Q-004. ADR 0020 implements the local privacy
+controls.
 
 ### Context
 
@@ -258,17 +335,29 @@ validation and local user review.
 ### Consequences
 
 - Adding a statistic requires a privacy review and contract change.
-- Small cohorts require suppression and combination safeguards.
-- A queue and retry mechanism is needed for opt-in transmission.
+- Small cohorts require suppression and combination safeguards: a minimum
+  cohort of 10 (courses may raise it, never lower it), ISO-week time
+  buckets, fixed categories, and complement suppression.
+- Only an organization or instructor aggregates, over their own cohort.
+- The data owner approves each export; project maintainers approve which
+  categories and schemas the project accepts.
+- Submission is manual, as an issue or pull request reviewed by maintainers.
+  There is no automatic sender; adding one requires a new ADR.
 - Framework analysis may have less detail than direct record access.
 
 ### Human approval
 
-Required from privacy and maintainer reviewers. Metric definitions,
-thresholds, destinations, and re-identification safeguards require explicit
-approval.
+Required from privacy and maintainer reviewers. The safeguards, approvers,
+and manual submission route were approved by the maintainer on 2026-12-08
+(Q-004).
 
-## ADR 0008: Use canonical Markdown/YAML agent contracts and sequential fallback
+## ADR 0008: Use canonical YAML agent contracts and sequential orchestration
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, amended to match ADR 0013, which
+implements it. The original title was "Use canonical Markdown/YAML agent
+contracts and sequential fallback".
 
 ### Context
 
@@ -283,9 +372,14 @@ boundaries. Providers may not support native subagents.
 
 ### Recommendation
 
-Use canonical contracts in Markdown or YAML with JSON Schema for structured
-inputs and outputs. Provider adapters translate contracts. The core supports
-sequential orchestration when native subagents are unavailable.
+Use canonical, versioned agent and workflow contracts in YAML, validated by
+JSON Schema, with JSON Schema for structured inputs and outputs. Markdown is
+used only for human documentation of agents, not as a contract. Provider
+adapters translate contracts.
+
+Sequential orchestration is the only mode. Native provider subagents are not
+used until a provider declares that capability and tests show it cannot
+broaden an agent's permissions; that change needs its own decision.
 
 ### Consequences
 
@@ -293,12 +387,22 @@ sequential orchestration when native subagents are unavailable.
 - Canonical contracts become public reviewable interfaces.
 - Provider-specific output cannot silently broaden permissions.
 - Agent orchestration remains explicit and recoverable.
+- The developer-workflow wrappers in `.claude/agents/` and `.github/agents/`
+  (AI specification question Q-010) help contributors work on this
+  repository. They are not product agent contracts and are not loaded by
+  OpenApprentice.
 
 ### Human approval
 
-Required from architecture and agent maintainers.
+Required from architecture and agent maintainers. Given by the maintainer on
+2026-12-08.
 
 ## ADR 0009: Use Git and GitHub for framework distribution and course repositories
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, amended for the decisions recorded
+as AI specification questions Q-004, Q-006, Q-014, and Q-015.
 
 ### Context
 
@@ -313,21 +417,41 @@ independent curriculum distribution and community feedback.
 
 ### Recommendation
 
-Use Git and GitHub for framework distribution and independent course
-repositories. Defer hosted registries and automatic package resolution.
+Use Git and GitHub as the source, review, and course-repository channel:
+
+- Framework code and language adapter packages install as Python packages,
+  with pip from a clone or a Git URL. Adapters are discovered through the
+  `open_apprentice.languages` entry-point group (ADR 0023).
+- Content packages live in Git repositories and are loaded as untrusted data.
+  Their format is defined by work item WORK-013 under ADR 0006.
+- Project content changes merge only through a pull request approved by a
+  maintainer (Q-006).
+- Aggregate statistics are submitted manually as an issue or pull request
+  (ADR 0007, Q-004).
+
+Defer publishing to PyPI, hosted registries, and automatic package
+resolution.
 
 ### Consequences
 
 - Users require Git to obtain repository-based courses.
 - Course installation remains simple and auditable.
 - GitHub is not a student database.
-- Registry discovery and version resolution require a future ADR.
+- PyPI publishing, registry discovery, and version resolution require a
+  future ADR.
 
 ### Human approval
 
-Required from maintainers. No student-data use is approved through GitHub.
+Required from maintainers. Given on 2026-12-08. No student-data use is
+approved through GitHub.
 
 ## ADR 0010: Define public educational material licensing and attribution
+
+### Status
+
+Accepted by the maintainer on 2026-12-08, amended to the licensing answer
+recorded as AI specification question Q-005. Applying the license to the
+repository and to bundled content is work item WORK-018.
 
 ### Context
 
@@ -342,18 +466,24 @@ material, while third-party source and example licenses must be preserved.
 
 ### Recommendation
 
-Do not apply a default license until human approval. For approved
-project-owned material, use a dedicated course or material license record
-and preserve third-party licensing and attribution. Do not assume public
-availability grants reuse permission.
+License the project's original educational material (competency
+taxonomies, assignments, assessments, curricula, knowledge models) under
+CC BY 4.0. Software stays under the MIT license. Contributions are accepted
+under the license of what they change (inbound equals outbound).
+
+Copy third-party material only when its license is recorded and permits
+reuse, with attribution. Cite a source whose license is unknown by link and
+never copy it. Do not assume public availability grants reuse permission.
 
 ### Consequences
 
 - Curriculum packages need explicit license metadata.
 - Publication cannot proceed for unclear ownership or attribution.
 - The MIT license remains unchanged for software.
-- A license migration will require review if a default is later approved.
+- Bundled content created before this decision has no license metadata;
+  WORK-018 adds the CC BY 4.0 license text and fills it in.
 
 ### Human approval
 
-Required from maintainers and charter governance approval.
+Required from maintainers and charter governance approval. Given by the
+maintainer on 2026-12-08 (Q-005).

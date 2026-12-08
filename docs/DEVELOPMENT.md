@@ -7,13 +7,14 @@ the application.
 ## Authority and unresolved decisions
 
 Read `docs/PROJECT_CHARTER.md` before proposing or implementing a change. The
-charter is the only project specification currently present. It refers to an
-architecture document, but `docs/ARCHITECTURE.md` and architecture decision
-records (ADRs) are not present in this checkout. Consequently, this guide does
-not claim architecture approval or infer decisions from the proposed directory
-tree. Add and review the architecture document and ADRs before settling
-architecture-dependent implementation details. Record unresolved choices as
-open questions or ADRs rather than silently making them requirements.
+charter defines the project's requirements. `docs/ARCHITECTURE.md` translates
+them into a technical architecture, architecture decision records (ADRs) in
+`docs/architecture/decisions/` record individual decisions and their status,
+and each implemented section has a specification under `docs/`. The
+[AI specification](../.ai-spec/README.md) indexes these sources as stable,
+cited rules. This guide does not approve an ADR or infer decisions that its
+status does not record. Record unresolved choices as open questions or ADRs
+rather than silently making them requirements.
 
 ## Repository map and ownership
 
@@ -35,8 +36,8 @@ until there is an approved design and concrete content.
 | `scripts/` | Maintainers own repository-only validation and maintenance helpers; these are not application APIs. |
 | `src/open_apprentice/agent_definitions/` | Canonical packaged provider-independent agent contracts; do not duplicate them in provider directories or runtime caches. |
 | `src/open_apprentice/workflows/` | Canonical packaged sequential workflow definitions. |
-| `adapters/` (future) | Provider-specific translation/configuration, owned by adapter maintainers; never duplicate canonical responsibilities here. |
-| `schemas/` (future) | Versioned machine-readable contracts, jointly owned by the contract's subsystem maintainers. |
+| `src/open_apprentice/providers/` | Provider-specific translation/configuration, owned by adapter maintainers; never duplicate canonical responsibilities here. |
+| `src/open_apprentice/schemas/` | Versioned machine-readable contracts, jointly owned by the contract's subsystem maintainers. |
 | `courses/` (future) | Independently distributable curriculum packages, owned by course contributors and maintainers. Do not put student records or submissions here. |
 
 Do not add empty subsystem directories or executable assignment files to the
@@ -86,25 +87,23 @@ broad availability across developer environments; requiring the newest release
 would needlessly narrow initial adoption. Test the minimum version in CI and
 review the support floor when the architecture and release policy are approved.
 `pyproject.toml` is the canonical PEP 621 project metadata and tool
-configuration. Runtime dependencies are intentionally empty at this stage.
+configuration. The runtime dependencies are `jsonschema` and `PyYAML`; keep
+that set minimal.
 
-Expose the eventual CLI as the `open-apprentice` console command, backed by a
-small `open_apprentice.cli:main` entry point. Add the script declaration and
-implementation together in the CLI feature; do not add a broken entry point
-before the CLI exists. Keep argument parsing and process exit behavior at the
-CLI boundary.
+The CLI is exposed as the `apprentice` console command, with `open-apprentice`
+as an alias, both backed by the `open_apprentice.cli:entrypoint` entry point.
+Keep argument parsing and process exit behavior at the CLI boundary.
 
 ## Configuration and structured data
 
 - Use YAML for human-authored configuration and JSON for interchange and
   machine-generated data. Keep examples minimal and synthetic.
 - Add JSON Schema (or a specifically approved equivalent) for versioned
-  external contracts. Store schemas alongside the owning contract in the
-  eventual `schemas/` tree and validate both schema documents and representative
-  examples in CI. No schema, agent definition, or curriculum package is
-  approved or present yet, so current repository validation checks only
-  required files and JSON/YAML syntax; add structural contract checks when
-  those formats are approved.
+  external contracts. Store schemas in `src/open_apprentice/schemas/` and
+  validate both schema documents and representative examples in CI;
+  `tests/unit/test_schemas.py` does this for the bundled schemas and
+  `examples/`. Repository validation separately checks required files and
+  JSON/YAML syntax.
 - Put a schema version in every persisted or distributed configuration
   contract. Define compatibility and migration behavior before changing a
   released schema. Reject unsupported versions with an actionable validation
@@ -210,6 +209,13 @@ uncontrolled network access or live AI responses.
 These rules apply equally to people and AI coding assistants, including
 Copilot CLI and Claude Code. No provider is required for repository
 development.
+
+The charter's requirements are indexed as stable, cited rules in the
+[AI specification](../.ai-spec/README.md), which also records open questions,
+known conflicts, traceability, and proposed work. Follow its
+[workflow](../.ai-spec/WORKFLOW.md) and run `python scripts/check_ai_spec.py`
+after changing it. Assistant entry points are [AGENTS.md](../AGENTS.md) and
+[CLAUDE.md](../CLAUDE.md), which imports `AGENTS.md`.
 
 1. Read the charter and applicable specifications; note missing or conflicting
    authority before implementation.
