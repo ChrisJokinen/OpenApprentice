@@ -2,17 +2,16 @@
 
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
 from graphlib import CycleError, TopologicalSorter
-from importlib.resources import files
 from typing import cast
 
 import jsonschema
 
+from open_apprentice.environment import packaged_validator
 from open_apprentice.errors import ConfigurationError
 from open_apprentice.knowledge.models import JsonValue
 
@@ -474,13 +473,8 @@ class Curriculum:
 
 def validate_curriculum_document(raw: dict[str, object]) -> None:
     """Validate schema and graph integrity without repairing imported data."""
-    schema_path = files("open_apprentice").joinpath("schemas", "curriculum.schema.json")
-    with schema_path.open("r", encoding="utf-8") as schema_file:
-        schema = json.load(schema_file)
     try:
-        jsonschema.Draft202012Validator(
-            schema, format_checker=jsonschema.FormatChecker()
-        ).validate(raw)
+        packaged_validator("curriculum.schema.json").validate(raw)
     except jsonschema.ValidationError as exc:
         location = ".".join(str(item) for item in exc.absolute_path)
         suffix = f" at {location}" if location else ""

@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, fields, is_dataclass
 from datetime import UTC, datetime, timedelta
 from enum import StrEnum
-from importlib.resources import files
 from typing import TypeAlias, cast
 
-import jsonschema
-
+from open_apprentice.environment import packaged_validator
 from open_apprentice.errors import ConfigurationError, InvalidInputError
 from open_apprentice.language_intelligence.models import EvidenceType
 
@@ -554,15 +551,7 @@ class LanguageKnowledge:
 
 
 def validate_knowledge_document(raw: dict[str, object]) -> None:
-    schema_resource = files("open_apprentice").joinpath(
-        "schemas", "language-knowledge.schema.json"
-    )
-    with schema_resource.open("r", encoding="utf-8") as schema_file:
-        schema = json.load(schema_file)
-    jsonschema.Draft202012Validator.check_schema(schema)
-    validator = jsonschema.Draft202012Validator(
-        schema, format_checker=jsonschema.FormatChecker()
-    )
+    validator = packaged_validator("language-knowledge.schema.json")
     schema_errors = sorted(
         validator.iter_errors(raw), key=lambda error: list(error.path)
     )

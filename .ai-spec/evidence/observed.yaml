@@ -56,6 +56,7 @@ facts:
     evidence: [src/open_apprentice/environment.py]
     confidence: observed
     how: "cProfile of tests/unit/test_assessment.py::test_pending_required_verification_blocks_evaluation, 2026-12-07."
+    note: "Addressed by WORK-014 on 2026-12-09. A fresh profile showed check_schema took 14.0 s of that test's 16 s across 69 calls. Packaged schema validators are now built and checked once per process; the suite dropped from 102 s to 40 s (no coverage), and that test from 6.2 s to under 1.9 s. Single CLI commands are unchanged, because one command validates each schema only a few times."
 
   - id: F-006
     statement: >-

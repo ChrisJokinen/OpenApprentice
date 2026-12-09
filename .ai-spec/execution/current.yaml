@@ -133,3 +133,20 @@ work_001_session:
       - "Disabling the approval guard in apply_taxonomy turns a test red."
     markdown: "markdownlint and lychee not run locally (no Node.js); scratch check passed."
   approved: "Maintainer approved the Go taxonomy on 2026-12-09; review metadata records ChrisJokinen (Q-018). FEATURE-017 implemented; WORK-001 done."
+
+work_014_session:
+  id: work-014-2026-12-09
+  branch: perf/work-014-cache-schema-validators
+  status: implemented
+  done:
+    - "Profiled the slowest test: check_schema was 14.0 s of 16 s (69 calls); validator construction itself was cheap."
+    - "Added environment.packaged_validator (functools.cache per packaged schema file); validate_document, validate_knowledge_document, and validate_curriculum_document use it. schema_document still returns a fresh copy. Runtime agent and provider schemas are unchanged (not per-contract)."
+    - "Four tests: schema checked once per contract, once each for knowledge and curriculum, invalid documents still rejected, schema_document copies are independent."
+  verification:
+    pytest: "256 passed, 0 failed, 0 skipped, 39.5 s with coverage (baseline 102 s without coverage)"
+    ruff: "check and format clean"
+    mypy: "no issues in 59 source files"
+    check_ai_spec: "passed"
+    validate_repository: "passed"
+    mutation_check: "Removing the cache makes the two check-once tests fail."
+    cli_timing: "status, assignment list, competency list, assignment generate: unchanged within noise (0.8-1.3 s); the gain is for long-running processes such as the test suite."

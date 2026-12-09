@@ -143,7 +143,8 @@ items:
     rules: []
     blocked_by: []
     order: 1
-    status: proposed
+    status: done
+    note: "2026-12-09: functools.cache on environment.packaged_validator, used by validate_document and the knowledge and curriculum validators. Suite 102 s -> 40 s."
 
   - id: WORK-015
     title: Split src/open_apprentice/cli.py into a command package
