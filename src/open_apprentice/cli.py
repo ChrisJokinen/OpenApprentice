@@ -8,7 +8,6 @@ import logging
 import logging.handlers
 import os
 import platform
-import shutil
 import sys
 import traceback
 from collections.abc import Sequence
@@ -74,16 +73,18 @@ from open_apprentice.curriculum.models import (
 )
 from open_apprentice.curriculum.store import LocalCurriculumStore
 from open_apprentice.environment import (
-    LANGUAGE_METADATA,
     MODE_LABELS,
     MODES,
-    PROVIDER_METADATA,
     LocalEnvironment,
     atomic_write,
     detect_environment,
     detect_language,
     initialize_environment,
+    language_ids,
+    language_metadata,
+    provider_metadata,
     safe_child,
+    tool_detections,
     utc_now,
     validate_document,
 )
@@ -109,7 +110,12 @@ from open_apprentice.knowledge.models import EntityKind, VersionState
 from open_apprentice.knowledge.reconciliation import reconcile_discovery
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 from open_apprentice.language_intelligence import LanguageDiscoveryEngine
-from open_apprentice.local import LocalServices, export_session_records, format_yaml
+from open_apprentice.local import (
+    LocalServices,
+    export_session_records,
+    format_yaml,
+    language_adapter_report,
+)
 from open_apprentice.refresher import (
     LocalMigrationPlanStore,
     MigrationGoal,
@@ -2159,8 +2165,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     init_parser = command("init", "create or resume a local environment")
     init_parser.add_argument("--workspace", type=Path)
-    init_parser.add_argument("--language", choices=sorted(LANGUAGE_METADATA))
-    init_parser.add_argument("--provider", choices=[p["id"] for p in PROVIDER_METADATA])
+    init_parser.add_argument("--language", choices=language_ids())
+    init_parser.add_argument(
+        "--provider", choices=[str(p["id"]) for p in provider_metadata()]
+    )
     init_parser.add_argument("--mode", choices=MODES)
     init_parser.add_argument("--yes", action="store_true")
 
@@ -2494,7 +2502,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "select", help="select a registered provider"
     )
     provider_select.add_argument(
-        "provider_id", choices=["none", *[p["id"] for p in PROVIDER_METADATA]]
+        "provider_id", choices=["none", *[str(p["id"]) for p in provider_metadata()]]
     )
     _add_common_options(provider_select)
 
@@ -2506,7 +2514,7 @@ def _build_parser() -> argparse.ArgumentParser:
         leaf = language_commands.add_parser(action, help="list registered languages")
         _add_common_options(leaf)
     language_add = language_commands.add_parser("add", help="register a language")
-    language_add.add_argument("language_id", choices=sorted(LANGUAGE_METADATA))
+    language_add.add_argument("language_id", choices=language_ids())
     language_add.add_argument("--version", dest="language_version")
     _add_common_options(language_add)
     language_show = language_commands.add_parser("show", help="show a language")
@@ -2526,7 +2534,7 @@ def _build_parser() -> argparse.ArgumentParser:
     language_discover = language_commands.add_parser(
         "discover", help="discover a language and installed toolchains"
     )
-    language_discover.add_argument("language_id", nargs="?", choices=("go",))
+    language_discover.add_argument("language_id", nargs="?", choices=language_ids())
     language_discover.add_argument(
         "--project",
         type=Path,
@@ -2545,12 +2553,12 @@ def _build_parser() -> argparse.ArgumentParser:
         ("status", "show discovery completeness and gaps"),
     ):
         leaf = language_commands.add_parser(action, help=help_text)
-        leaf.add_argument("language_id", choices=("go",))
+        leaf.add_argument("language_id", choices=language_ids())
         _add_common_options(leaf)
     language_refresh = language_commands.add_parser(
         "refresh", help="refresh discovery and public documentation"
     )
-    language_refresh.add_argument("language_id", choices=("go",))
+    language_refresh.add_argument("language_id", choices=language_ids())
     language_refresh.add_argument(
         "--project",
         type=Path,
@@ -3214,12 +3222,32 @@ def _print_key_values(items: dict[str, object]) -> None:
 def _print_detection(report: dict[str, object]) -> None:
     for key in ("operating_system", "architecture", "python"):
         print(f"{key.replace('_', ' ').capitalize()}: {report[key]}")
-    for name in ("git", "copilot", "claude", "go"):
-        result = report[name]
-        assert isinstance(result, dict)
+    for name, result in tool_detections(report):
         state = "available" if result["available"] else "not found"
         version = f" — {result['version']}" if result.get("version") else ""
         print(f"{name.capitalize()}: {state}{version}")
+    adapters = report.get("language_adapters")
+    if isinstance(adapters, list):
+        _print_language_adapters(
+            adapters, report.get("language_adapter_failures") or []
+        )
+
+
+def _print_language_adapters(adapters: object, failures: object) -> None:
+    """Show loaded language adapters and those skipped because they failed."""
+    print("Language adapters:")
+    for adapter in adapters if isinstance(adapters, list) else []:
+        version = adapter["version"] or "unknown version"
+        print(
+            f"  {adapter['language_id']}: {adapter['display_name']} — "
+            f"{adapter['distribution']} {version} ({adapter['origin']})"
+        )
+    for failure in failures if isinstance(failures, list) else []:
+        print(
+            f"  failed: {failure['entry_point']} from "
+            f"{failure['distribution'] or 'unknown distribution'} — "
+            f"{failure['reason']} (skipped)"
+        )
 
 
 def _print_provider_status(provider: dict[str, object]) -> None:
@@ -3269,22 +3297,31 @@ def _run_init(args: argparse.Namespace, interactive: bool, quiet: bool) -> int:
 
     language = getattr(args, "language", None)
     if language is None and interactive:
-        if _confirm("Register Go now?", yes=False, interactive=True):
-            language = "go"
+        for language_id in language_ids():
+            metadata = language_metadata(language_id) or {}
+            if _confirm(
+                f"Register {metadata.get('name', language_id)} now?",
+                yes=False,
+                interactive=True,
+            ):
+                language = language_id
+                break
     if language:
         services.add_language(language)
 
     provider = getattr(args, "provider", None)
     if provider is None and interactive:
+        provider_ids = [str(item["id"]) for item in provider_metadata()]
         provider_choice = (
-            input("Initial provider [none/copilot/claude] (default none): ")
+            input(f"Initial provider [none/{'/'.join(provider_ids)}] (default none): ")
             .strip()
             .lower()
         )
         if provider_choice:
-            if provider_choice not in {item["id"] for item in PROVIDER_METADATA}:
+            if provider_choice not in provider_ids:
+                choices = ", ".join(f"`{item}`" for item in provider_ids)
                 raise InvalidInputError(
-                    "Provider must be `copilot`, `claude`, or left blank."
+                    f"Provider must be one of {choices}, or left blank."
                 )
             provider = provider_choice
     if provider:
@@ -3314,9 +3351,8 @@ def _run_init(args: argparse.Namespace, interactive: bool, quiet: bool) -> int:
         print(f"{action} OpenApprentice environment at {environment.root}")
         print(f"Workspace: {config['workspace']}")
         available_tools: list[str] = []
-        for tool in ("git", "copilot", "claude", "go"):
-            result = detection[tool]
-            if isinstance(result, dict) and result.get("available"):
+        for tool, result in tool_detections(detection):
+            if result.get("available"):
                 available_tools.append(tool)
         print(f"Detected tools: {', '.join(available_tools) or 'none'}")
         if not language and not already_initialized:
@@ -3741,14 +3777,20 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                 print("No languages registered.")
             for language_list_item in entries:
                 language_id = str(language_list_item["id"])
-                metadata = LANGUAGE_METADATA.get(language_id, {})
+                metadata = language_metadata(language_id) or {}
                 tool_availability = detect_language(
                     language_id,
                     str(language_list_item["version"])
                     if language_list_item.get("version")
                     else None,
                 )
-                state = "available" if tool_availability["available"] else "unavailable"
+                state = (
+                    "toolchain detection not supported"
+                    if not tool_availability.get("detection_supported", True)
+                    else "available"
+                    if tool_availability["available"]
+                    else "unavailable"
+                )
                 if tool_availability["version_compatible"] is False:
                     state += f"; version conflict ({tool_availability['version']})"
                 version = (
@@ -3760,6 +3802,8 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                     f"{language_id}: {metadata.get('name', language_id)} — "
                     f"{state}{version}"
                 )
+            adapters, failures = language_adapter_report()
+            _print_language_adapters(adapters, failures)
         elif args.language_command == "add":
             services.add_language(args.language_id, args.language_version)
             if not quiet:
@@ -3778,7 +3822,7 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
             print(f"ID: {selected_language_entry['id']}")
             language_id = str(selected_language_entry["id"])
             language_name = str(
-                LANGUAGE_METADATA.get(language_id, {}).get("name", language_id)
+                (language_metadata(language_id) or {}).get("name", language_id)
             )
             print(f"Name: {language_name}")
             print(
@@ -3790,10 +3834,14 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                 if selected_language_entry.get("version")
                 else None,
             )
-            print(
-                "Integration: "
-                f"{'available' if detection['available'] else 'unavailable'}"
+            integration = (
+                "toolchain detection not supported"
+                if not detection.get("detection_supported", True)
+                else "available"
+                if detection["available"]
+                else "unavailable"
             )
+            print(f"Integration: {integration}")
             if detection.get("version"):
                 print(f"Installed version: {detection['version']}")
             if detection["version_compatible"] is False:
@@ -3850,10 +3898,15 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                 print(f"Language: {args.language_id}")
                 print(f"Registered: {'yes' if is_registered else 'no'}")
                 if cached is None:
-                    print(
-                        f"Detected toolchain executable: "
-                        f"{'yes' if shutil.which(args.language_id) else 'no'}"
+                    probe = detect_language(args.language_id)
+                    detected = (
+                        "not supported by the adapter"
+                        if not probe["detection_supported"]
+                        else "yes"
+                        if probe["available"]
+                        else "no"
                     )
+                    print(f"Detected toolchain executable: {detected}")
                     print("Discovery: not yet performed")
                     print("Outstanding gaps: no cached discovery evidence")
                 else:

@@ -39,6 +39,19 @@ class ConfigurationError(InvalidInputError):
     """A configuration document is invalid or incompatible."""
 
 
+class UnsupportedCapabilityError(InvalidInputError):
+    """No loaded language adapter provides the requested operation."""
+
+    def __init__(self, language_id: str, operation: str) -> None:
+        super().__init__(
+            f"Language {language_id!r} does not support {operation}: no loaded "
+            "language adapter provides it. Run `apprentice language list` to see "
+            "the loaded adapters."
+        )
+        self.language_id = language_id
+        self.operation = operation
+
+
 class AgentFrameworkError(OpenApprenticeError):
     """Base class for expected agent-framework failures."""
 

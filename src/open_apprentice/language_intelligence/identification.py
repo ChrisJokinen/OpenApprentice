@@ -2,20 +2,20 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from open_apprentice.language_intelligence.contract import AdapterCapability
+from open_apprentice.language_intelligence.go import (  # compatibility re-export
+    parse_go_module as parse_go_module,
+)
 from open_apprentice.language_intelligence.models import DetectionMethod
+from open_apprentice.language_intelligence.registry import (
+    LanguageAdapterRegistry,
+    language_registry,
+)
 
 MAX_MANIFEST_BYTES = 1_048_576
-LANGUAGE_MARKERS = {
-    "go": {
-        "display_name": "Go",
-        "extensions": {".go"},
-        "manifests": {"go.mod", "go.work"},
-    }
-}
 
 
 @dataclass(frozen=True)
@@ -35,7 +35,14 @@ class IdentificationResult:
 
 
 class LanguageIdentifier:
-    """Uses explicit choice, registrations, known manifests, then file suffixes."""
+    """Uses explicit choice, registrations, known manifests, then file suffixes.
+
+    Markers come from the loaded language adapters, so a new adapter is
+    identified without any change here.
+    """
+
+    def __init__(self, registry: LanguageAdapterRegistry | None = None) -> None:
+        self.registry = registry or language_registry()
 
     def identify(
         self,
@@ -45,17 +52,38 @@ class LanguageIdentifier:
         registered_language_ids: tuple[str, ...] = (),
     ) -> IdentificationResult:
         if explicit_language_id is not None:
-            marker = LANGUAGE_MARKERS.get(explicit_language_id)
-            if marker is None:
+            adapter = next(
+                (
+                    item
+                    for item in self.registry.adapters()
+                    if item.language_id == explicit_language_id
+                ),
+                None,
+            )
+            if adapter is None:
                 return IdentificationResult((), False, ())
+            # An explicit choice is the user's, not identification; markers add
+            # evidence only when the adapter declares identification.
             explicit_evidence = [f"Explicit selection: {explicit_language_id}."]
-            if self._has_manifest(project_path, "go.mod"):
-                explicit_evidence.append("Project contains go.mod.")
+            manifest = (
+                next(
+                    (
+                        name
+                        for name in sorted(adapter.markers.manifests)
+                        if self._has_manifest(project_path, name)
+                    ),
+                    None,
+                )
+                if AdapterCapability.IDENTIFICATION in adapter.capabilities
+                else None
+            )
+            if manifest is not None:
+                explicit_evidence.append(f"Project contains {manifest}.")
             return IdentificationResult(
                 (
                     IdentificationCandidate(
                         explicit_language_id,
-                        str(marker["display_name"]),
+                        adapter.display_name,
                         DetectionMethod.EXPLICIT,
                         tuple(explicit_evidence),
                         1.0,
@@ -65,6 +93,11 @@ class LanguageIdentifier:
                 (),
             )
 
+        adapters = {
+            item.language_id: item
+            for item in self.registry.adapters()
+            if AdapterCapability.IDENTIFICATION in item.capabilities
+        }
         manifests: set[str] = set()
         extensions: set[str] = set()
         if project_path.is_dir():
@@ -72,26 +105,26 @@ class LanguageIdentifier:
                 for entry in project_path.iterdir():
                     if entry.is_symlink():
                         continue
-                    if entry.is_file():
-                        if entry.name in {"go.mod", "go.work"}:
-                            manifests.add("go")
-                        elif entry.suffix == ".go":
-                            extensions.add("go")
+                    if not entry.is_file():
+                        continue
+                    for language_id, adapter in adapters.items():
+                        if entry.name in adapter.markers.manifests:
+                            manifests.add(language_id)
+                        elif entry.suffix in adapter.markers.extensions:
+                            extensions.add(language_id)
             except OSError:
                 return IdentificationResult((), False, ())
 
         candidates: list[IdentificationCandidate] = []
         conflicts: list[str] = []
-        for language_id, marker in LANGUAGE_MARKERS.items():
+        for language_id, adapter in sorted(adapters.items()):
             evidence: list[str] = []
             if language_id in registered_language_ids:
                 evidence.append("Language is already registered.")
             if language_id in manifests:
-                evidence.append(
-                    "Project contains an official Go module/workspace manifest."
-                )
+                evidence.append(adapter.markers.manifest_evidence)
             if language_id in extensions:
-                evidence.append("Project contains Go source files.")
+                evidence.append(adapter.markers.extension_evidence)
             if not evidence:
                 continue
             method = (
@@ -105,7 +138,7 @@ class LanguageIdentifier:
             candidates.append(
                 IdentificationCandidate(
                     language_id,
-                    str(marker["display_name"]),
+                    adapter.display_name,
                     method,
                     tuple(evidence),
                     confidence,
@@ -129,57 +162,3 @@ class LanguageIdentifier:
             return manifest.stat().st_size <= MAX_MANIFEST_BYTES
         except OSError:
             return False
-
-
-def parse_go_module(project_path: Path) -> dict[str, object]:
-    """Read only the declarative module/version lines from a bounded go.mod."""
-    manifest = project_path / "go.mod"
-    if not manifest.is_file() or manifest.is_symlink():
-        return {"manifest_found": False, "module_path": None, "go_version": None}
-    try:
-        if manifest.stat().st_size > MAX_MANIFEST_BYTES:
-            return {
-                "manifest_found": True,
-                "module_path": None,
-                "go_version": None,
-                "diagnostic": "go.mod exceeds the 1 MiB inspection limit.",
-            }
-        content = manifest.read_text(encoding="utf-8")
-    except (OSError, UnicodeError) as exc:
-        return {
-            "manifest_found": True,
-            "module_path": None,
-            "go_version": None,
-            "diagnostic": f"go.mod could not be read: {exc}",
-        }
-    lines = [line.split("//", maxsplit=1)[0].strip() for line in content.splitlines()]
-    module_match = next(
-        (
-            re.fullmatch(r"module\s+(\S+)", line)
-            for line in lines
-            if line.startswith("module ")
-        ),
-        None,
-    )
-    version_match = next(
-        (
-            re.fullmatch(r"go\s+([0-9]+(?:\.[0-9]+){1,2})", line)
-            for line in lines
-            if line.startswith("go ")
-        ),
-        None,
-    )
-    toolchain_match = next(
-        (
-            re.fullmatch(r"toolchain\s+(go[0-9][^\s]*)", line)
-            for line in lines
-            if line.startswith("toolchain ")
-        ),
-        None,
-    )
-    return {
-        "manifest_found": True,
-        "module_path": module_match.group(1) if module_match else None,
-        "go_version": version_match.group(1) if version_match else None,
-        "toolchain_directive": toolchain_match.group(1) if toolchain_match else None,
-    }

@@ -150,3 +150,41 @@ work_014_session:
     validate_repository: "passed"
     mutation_check: "Removing the cache makes the two check-once tests fail."
     cli_timing: "status, assignment list, competency list, assignment generate: unchanged within noise (0.8-1.3 s); the gain is for long-running processes such as the test suite."
+
+work_007_session:
+  id: work-007-2026-12-09
+  branch: feature/work-007-language-adapter-registry
+  status: implemented
+  done:
+    - "Slice a: contract.py (LanguageAdapter v1, AdapterCapability, LanguageMarkers, ToolchainProbe, LanguageInspection replacing GoInspection, InspectionReport) and registry.py (LanguageAdapterRegistry, open_apprentice.languages entry points, load failures recorded and skipped). Engine, cache, identification, and documentation lookup read the registry; Go evidence wording, go.mod parsing, and Go sources moved into go.py with compatibility re-exports."
+    - "Slice b: LANGUAGE_METADATA and PROVIDER_METADATA removed. Environment detection, doctor, init, and provider configuration read the language registry and a process-wide provider_registry()."
+    - "Slice c: tests/unit/test_language_adapters.py, 11 tests covering AC-2..AC-8: a PHP-shaped fake adapter (version constraint, two side-by-side toolchains), entry-point loading, refused and broken plugins, doctor and language list output, a registered provider, and the ARCH-003 literal-comparison guard plus a check that the guard detects a violation."
+    - "Docs: LANGUAGE_INTELLIGENCE.md 'Language adapters' section (contract, entry points, plain trust warning); CLI_SPECIFICATION.md generalizes LANGUAGE and describes adapter reporting."
+    - "C-007 and C-008 resolved."
+  verification:
+    pytest: "267 passed, 0 failed, 0 skipped (256 existing unchanged + 11 new), 50.7 s"
+    ruff: "check and format clean"
+    mypy: "no issues in 61 source files"
+    check_ai_spec: "passed"
+    validate_repository: "passed"
+    ac_1_output_diff: "Normalized Go discovery output for 8 scenarios (missing, full, detected, conflict, alternates, missing+alternates, not executable, unparseable version) identical before and after."
+    mutation_check: "Reintroducing `language_id != \"go\"` in cache.py fails the guard; narrowing the plugin-load exception handler fails 2 tests."
+    cli_smoke: "init, doctor, language list, language sources go, and language discover with an unknown id behave as specified in a real environment."
+  observed_not_changed:
+    - "cli.py `curriculum generate --language` and `refresh LANGUAGE` default to the literal \"go\". These choose content from the knowledge store, not an adapter, and are not comparisons, so the AC-6 guard allows them; content-package loading (WORK-013) is the place to revisit."
+    - "Backlog WORK-002..006 still list answered questions (Q-001..Q-006) in blocked_by; not edited on this branch."
+  review_follow_up:
+    source: "Copilot review on PR #19, 8 comments, all verified against the code"
+    fixed:
+      - "Unknown or unloaded language: detect_language keeps the full result shape (version_compatible, detection_supported)."
+      - "Language detections moved under report['languages'], so an adapter id cannot overwrite host or provider facts."
+      - "Documentation source IDs must be unique across adapters (shared source cache)."
+      - "Registry validates capabilities and builds every record before changing state; a refused adapter leaves it unchanged."
+      - "`language status` probes the adapter executable, not the language id."
+      - "Adapters without toolchain detection are never probed; list, show, status, and doctor say detection is not supported."
+      - "Toolchain fallback requires identification, toolchain detection, and project inspection."
+      - "Automatic identification uses only adapters that declare identification; an explicit choice still works and adds marker evidence only with that capability (partial adoption)."
+    tests: "6 regression tests added; each fails on the pre-fix source."
+    existing_test_changed: "test_offline_cli_discovery_does_not_claim_documentation_was_retrieved patched open_apprentice.cli.shutil.which; status now probes via environment, so the patch target moved to open_apprentice.environment.shutil.which. Same intent."
+    verification: "273 passed; ruff, mypy, validate_repository, check_ai_spec clean; Go discovery output still identical across 8 scenarios."
+

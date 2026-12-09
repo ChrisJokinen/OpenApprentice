@@ -16,12 +16,14 @@ from typing import Protocol
 from xml.etree import ElementTree
 
 from open_apprentice.environment import atomic_write, safe_child
+from open_apprentice.language_intelligence.go import (  # compatibility re-export
+    go_documentation_sources as go_documentation_sources,
+)
 from open_apprentice.language_intelligence.models import (
     Authority,
     DocumentationSource,
     RetrievalStatus,
     RetrievedSource,
-    SourceCategory,
 )
 
 MAX_DOCUMENT_BYTES = 1_048_576
@@ -40,66 +42,6 @@ ALLOWED_CONTENT_TYPES = {
 
 def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
-
-
-def go_documentation_sources() -> tuple[DocumentationSource, ...]:
-    """Return registered official Go sources; no network request is made."""
-    verified_at = utc_now()
-    restriction = (
-        "License terms for retrieved material are not asserted; retain "
-        "references and brief excerpts only."
-    )
-    definitions = (
-        (
-            "go_language_specification",
-            SourceCategory.SPECIFICATION,
-            "The Go Programming Language Specification",
-            "https://go.dev/ref/spec",
-        ),
-        (
-            "go_documentation",
-            SourceCategory.DOCUMENTATION,
-            "The Go Programming Language Documentation",
-            "https://go.dev/doc/",
-        ),
-        (
-            "go_standard_library",
-            SourceCategory.STANDARD_LIBRARY,
-            "Go Standard Library",
-            "https://pkg.go.dev/std",
-        ),
-        (
-            "go_release_notes",
-            SourceCategory.RELEASE_NOTES,
-            "Go Release History",
-            "https://go.dev/doc/devel/release",
-        ),
-        (
-            "go_command_reference",
-            SourceCategory.COMPILER,
-            "go command documentation",
-            "https://go.dev/cmd/go/",
-        ),
-    )
-    return tuple(
-        DocumentationSource(
-            source_id=source_id,
-            language_id="go",
-            category=category,
-            publisher="The Go Authors",
-            title=title,
-            canonical_url=url,
-            applicable_versions=(),
-            publication_revision=None,
-            retrieval_method="https",
-            license=None,
-            attribution="The Go Authors",
-            usage_restrictions=restriction,
-            authority=Authority.OFFICIAL,
-            last_verified_at=verified_at,
-        )
-        for source_id, category, title, url in definitions
-    )
 
 
 class DocumentationSourceRegistry:

@@ -80,6 +80,23 @@ links:
     status: delivered
     confidence: observed
 
+  - feature: FEATURE-016
+    code:
+      - src/open_apprentice/language_intelligence/contract.py
+      - src/open_apprentice/language_intelligence/registry.py
+      - src/open_apprentice/language_intelligence/go.py
+      - src/open_apprentice/language_intelligence/engine.py
+      - src/open_apprentice/language_intelligence/identification.py
+      - src/open_apprentice/language_intelligence/cache.py
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/local.py
+      - src/open_apprentice/cli.py
+      - src/open_apprentice/providers/registry.py
+    tests: [tests/unit/test_language_adapters.py, tests/unit/test_language_intelligence.py]
+    status: implemented
+    confidence: observed
+    note: "AC-1 checked by diffing normalized Go discovery output before and after the refactor across 8 scenarios: identical."
+
   - feature: FEATURE-017
     code:
       - src/open_apprentice/competency/taxonomy.py

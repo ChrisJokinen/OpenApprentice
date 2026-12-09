@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import re
 from collections.abc import Callable
 from typing import Any
@@ -47,6 +48,12 @@ class ProviderRegistry:
             self.create(provider_id).metadata for provider_id in self.identifiers()
         )
 
+    def registered_metadata(self) -> tuple[ProviderMetadata, ...]:
+        """Metadata in registration order, as written to a new providers.yaml."""
+        return tuple(
+            self.create(provider_id).metadata for provider_id in self._factories
+        )
+
     def get(self, provider_id: str) -> ProviderAdapter:
         factory = self._factories.get(provider_id)
         if factory is None:
@@ -68,10 +75,19 @@ class ProviderRegistry:
         self._factories[provider_id] = factory
 
 
+@functools.cache
+def provider_registry() -> ProviderRegistry:
+    """The process-wide registry that detection, doctor, and configuration read.
+
+    A provider registered here is detected and reported with no other change.
+    """
+    return ProviderRegistry()
+
+
 def provider_configuration(
     document: dict[str, Any], provider_id: str
 ) -> ProviderConfiguration:
-    registry = ProviderRegistry()
+    registry = provider_registry()
     adapter = registry.get(provider_id)
     entry = next(
         (
@@ -109,7 +125,7 @@ def provider_configuration(
 
 
 def validate_provider_configuration(document: dict[str, Any]) -> None:
-    registry = ProviderRegistry()
+    registry = provider_registry()
     entries = document.get("providers", [])
     identifiers = [entry.get("id") for entry in entries]
     if len(identifiers) != len(set(identifiers)):

@@ -17,14 +17,20 @@ from open_apprentice.language_intelligence.analysis import (
     AnalysisOutcome,
 )
 from open_apprentice.language_intelligence.cache import DiscoveryCache
+from open_apprentice.language_intelligence.contract import (
+    AdapterCapability,
+    InspectionReport,
+    LanguageInspection,
+)
 from open_apprentice.language_intelligence.documentation import (
     DocumentationRetriever,
     DocumentationSourceRegistry,
     LocalSourceMetadataCache,
-    go_documentation_sources,
 )
-from open_apprentice.language_intelligence.go import GoInspection, GoLanguageAdapter
-from open_apprentice.language_intelligence.identification import LanguageIdentifier
+from open_apprentice.language_intelligence.identification import (
+    IdentificationCandidate,
+    LanguageIdentifier,
+)
 from open_apprentice.language_intelligence.models import (
     Authority,
     DetectionMethod,
@@ -42,9 +48,20 @@ from open_apprentice.language_intelligence.models import (
     SourceCategory,
     StageResult,
     StageStatus,
-    ToolStatus,
+)
+from open_apprentice.language_intelligence.registry import (
+    LanguageAdapterRegistry,
+    language_registry,
 )
 from open_apprentice.providers.process import ProcessExecutor, SubprocessExecutor
+
+DEFAULT_STAGE_NOTES = {
+    "toolchain_discovery": "Language executable and version inspected.",
+    "environment_inspection": "Language environment inspected.",
+    "documentation_source_discovery": "Adapter documentation sources registered.",
+    "compiler_introspection": "Adapter introspection methods queried.",
+    "behavioral_verification": "Adapter behavioral verification only.",
+}
 
 
 def _now() -> str:
@@ -61,18 +78,19 @@ class LanguageDiscoveryEngine:
         process_executor: ProcessExecutor | None = None,
         retriever: DocumentationRetriever | None = None,
         analyzer: AgentLanguageAnalyzer | None = None,
+        registry: LanguageAdapterRegistry | None = None,
     ) -> None:
         self.environment = environment
-        self.cache = DiscoveryCache(environment)
+        self.registry = registry or language_registry()
+        self.cache = DiscoveryCache(environment, self.registry)
         cache_root = safe_child(
             environment.control, "cache", "language-intelligence", "sources"
         )
         self.retriever = retriever or DocumentationRetriever(
             LocalSourceMetadataCache(cache_root)
         )
-        self.source_registry = DocumentationSourceRegistry(go_documentation_sources())
-        self.go_adapter = GoLanguageAdapter(process_executor or SubprocessExecutor())
-        self.identifier = LanguageIdentifier()
+        self.process_executor = process_executor or SubprocessExecutor()
+        self.identifier = LanguageIdentifier(self.registry)
         self.analyzer = analyzer
 
     def discover(
@@ -91,10 +109,9 @@ class LanguageDiscoveryEngine:
             raise InvalidInputError(
                 "Project inspection requires an existing, non-symbolic-link directory."
             )
-        if language_id is not None and language_id != "go":
-            raise InvalidInputError(
-                f"Language {language_id!r} has no discovery adapter; Go is the "
-                "initial supported adapter."
+        if language_id is not None:
+            self.registry.require(
+                language_id, AdapterCapability.PROJECT_INSPECTION, "discovery"
             )
         identified = self.identifier.identify(
             project_path,
@@ -102,22 +119,10 @@ class LanguageDiscoveryEngine:
             registered_language_ids=registered_language_ids,
         )
         candidate = identified.candidates[0] if identified.candidates else None
-        if candidate is None and which("go"):
-            explicit = self.identifier.identify(
-                project_path, explicit_language_id="go"
-            ).candidates[0]
-            candidate = replace(
-                explicit,
-                detection_method=DetectionMethod.TOOLCHAIN,
-                evidence=("Go executable is available on PATH.",),
-                confidence=0.8,
-            )
         if candidate is None:
-            raise InvalidInputError(
-                "No supported language could be identified. Specify `go`, register "
-                "a language, or run discovery in a project containing go.mod or "
-                "Go source files."
-            )
+            candidate = self._toolchain_candidate(project_path)
+        if candidate is None:
+            raise InvalidInputError(self._unidentified_message())
         if identified.ambiguous and language_id is None:
             raise InvalidInputError(
                 "Language identification is ambiguous: "
@@ -132,33 +137,23 @@ class LanguageDiscoveryEngine:
             detected_at=started,
         )
         project_path = project_path.absolute()
-        inspection = self.go_adapter.discover(project_path)
-        sources = self.source_registry.for_language(language.language_id)
+        self.registry.require(
+            language.language_id, AdapterCapability.PROJECT_INSPECTION, "discovery"
+        )
+        adapter = self.registry.create(language.language_id, self.process_executor)
+        inspection = adapter.discover(project_path)
+        report = adapter.report(inspection, started)
+        sources = self.documentation_sources(language.language_id)
         retrieval_results = tuple(
             self.retriever.retrieve(source, network=network, refresh=refresh)
             for source in sources
         )
         retrieved = tuple(result[0] for result in retrieval_results)
-        evidence = _evidence(inspection, sources, retrieved, language)
-        findings = list(_findings(inspection))
+        evidence = _evidence(inspection, report, sources, retrieved, language)
+        findings = list(_findings(inspection, report))
         unresolved = list(inspection.unresolved_questions)
         conflicts = list(inspection.conflicts) + list(identified.conflicts)
-        conflict_details: list[EvidenceConflict] = []
-        if inspection.conflicts and inspection.installed_version:
-            conflict_details.append(
-                EvidenceConflict(
-                    description=inspection.conflicts[0],
-                    claims=(
-                        f"Installed Go version is {inspection.installed_version}.",
-                        f"go.mod declares Go {inspection.project['go_version']}.",
-                    ),
-                    evidence_ids=("go-version", "project-go-version"),
-                    applicable_versions=(
-                        inspection.installed_version,
-                        str(inspection.project["go_version"]),
-                    ),
-                )
-            )
+        conflict_details: list[EvidenceConflict] = list(report.conflict_details)
         ai_references: tuple[dict[str, JsonValue], ...] = ()
         ai_stage_status = StageStatus.SKIPPED
         if analyze_ai:
@@ -213,13 +208,10 @@ class LanguageDiscoveryEngine:
                 )
             if item.license is None:
                 unresolved.append(f"License metadata is unknown for {item.source_id}.")
-        stages = _stages(inspection, retrieved, started, ai_stage_status)
+        stages = _stages(inspection, report, retrieved, started, ai_stage_status)
         complete = (
             inspection.installed_version is not None
-            and any(
-                item.tool_id == "go" and item.status == ToolStatus.AVAILABLE
-                for item in inspection.toolchains
-            )
+            and inspection.toolchain_ready
             and bool(inspection.behavioral_verifications)
             and all(
                 item.retrieval_status
@@ -239,11 +231,7 @@ class LanguageDiscoveryEngine:
             language=language,
             status=DiscoveryStatus.COMPLETE if complete else DiscoveryStatus.PARTIAL,
             installed_versions=inspection.installed_versions,
-            project_declared_version=(
-                str(inspection.project["go_version"])
-                if inspection.project.get("go_version")
-                else None
-            ),
+            project_declared_version=inspection.declared_version,
             toolchain_version=inspection.installed_version,
             toolchains=inspection.toolchains,
             environment=inspection.environment,
@@ -266,73 +254,90 @@ class LanguageDiscoveryEngine:
         self.cache.save(language.language_id, result.to_dict())
         return result
 
+    def _toolchain_candidate(
+        self, project_path: Path
+    ) -> IdentificationCandidate | None:
+        """With no project markers, accept the one language whose tool is on PATH.
+
+        Only adapters that declare identification, toolchain detection, and
+        project inspection take part, since this fallback does all three.
+        """
+        available = [
+            adapter
+            for adapter in self.registry.adapters()
+            if {
+                AdapterCapability.IDENTIFICATION,
+                AdapterCapability.TOOLCHAIN_DETECTION,
+                AdapterCapability.PROJECT_INSPECTION,
+            }
+            <= adapter.capabilities
+            and which(adapter.probe.executable)
+        ]
+        if len(available) != 1:
+            return None
+        adapter = available[0]
+        explicit = self.identifier.identify(
+            project_path, explicit_language_id=adapter.language_id
+        ).candidates[0]
+        return replace(
+            explicit,
+            detection_method=DetectionMethod.TOOLCHAIN,
+            evidence=(f"{adapter.display_name} executable is available on PATH.",),
+            confidence=0.8,
+        )
+
+    def _unidentified_message(self) -> str:
+        adapters = tuple(
+            item
+            for item in self.registry.adapters()
+            if AdapterCapability.IDENTIFICATION in item.capabilities
+        )
+        choices = ", ".join(f"`{item.language_id}`" for item in adapters) or "none"
+        markers = ", ".join(
+            sorted(
+                {
+                    marker
+                    for item in adapters
+                    for marker in (
+                        *item.markers.manifests,
+                        *(f"*{suffix}" for suffix in item.markers.extensions),
+                    )
+                }
+            )
+        )
+        return (
+            "No supported language could be identified. Specify one of "
+            f"{choices}, register a language, or run discovery in a project "
+            f"containing one of: {markers or 'no known markers'}."
+        )
+
     def documentation_sources(
         self, language_id: str
     ) -> tuple[DocumentationSource, ...]:
-        if language_id != "go":
-            raise InvalidInputError(
-                f"No documentation source registry for {language_id!r}."
-            )
-        return self.source_registry.for_language(language_id)
+        adapter = self.registry.require(
+            language_id,
+            AdapterCapability.DOCUMENTATION_SOURCES,
+            "documentation lookup",
+        )
+        return DocumentationSourceRegistry(
+            adapter.documentation_sources()
+        ).for_language(language_id)
 
     def refresh_documentation(self, language_id: str) -> tuple[RetrievedSource, ...]:
-        if language_id != "go":
-            raise InvalidInputError(
-                f"No documentation source registry for {language_id!r}."
-            )
         return tuple(
             self.retriever.retrieve(source, network=True, refresh=True)[0]
-            for source in self.source_registry.for_language(language_id)
+            for source in self.documentation_sources(language_id)
         )
 
 
 def _evidence(
-    inspection: GoInspection,
+    inspection: LanguageInspection,
+    report: InspectionReport,
     sources: tuple[DocumentationSource, ...],
     retrieved: tuple[RetrievedSource, ...],
     identity: LanguageIdentity,
 ) -> tuple[EvidenceRecord, ...]:
-    records: list[EvidenceRecord] = []
-    if inspection.installed_version:
-        records.append(
-            EvidenceRecord(
-                evidence_id="go-version",
-                evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
-                description=f"go version reported {inspection.installed_version}.",
-                source_id=None,
-                source_url=None,
-                applicable_version=inspection.installed_version,
-                observed_at=identity.detected_at,
-                confidence=1.0,
-            )
-        )
-    if inspection.project.get("go_version"):
-        records.append(
-            EvidenceRecord(
-                evidence_id="project-go-version",
-                evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
-                description=f"go.mod declares Go {inspection.project['go_version']}.",
-                source_id=None,
-                source_url=None,
-                applicable_version=str(inspection.project["go_version"]),
-                observed_at=identity.detected_at,
-                confidence=1.0,
-            )
-        )
-    for tool in inspection.toolchains:
-        if tool.tool_id.startswith("go-side-by-side-") and tool.version:
-            records.append(
-                EvidenceRecord(
-                    evidence_id=f"versioned-{tool.tool_id}",
-                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
-                    description=f"{tool.executable} reported Go {tool.version}.",
-                    source_id=None,
-                    source_url=None,
-                    applicable_version=tool.version,
-                    observed_at=tool.detected_at,
-                    confidence=1.0,
-                )
-            )
+    records: list[EvidenceRecord] = list(report.evidence)
     for source in sources:
         records.append(
             EvidenceRecord(
@@ -395,45 +400,10 @@ def _evidence(
     return tuple(records)
 
 
-def _findings(inspection: GoInspection) -> tuple[Finding, ...]:
-    findings: list[Finding] = []
-    if inspection.installed_version:
-        findings.append(
-            Finding(
-                claim=(
-                    "The installed Go toolchain reports version "
-                    f"{inspection.installed_version}."
-                ),
-                evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
-                evidence_ids=("go-version",),
-                applicable_version=inspection.installed_version,
-                confidence=1.0,
-            )
-        )
-    if inspection.project.get("go_version"):
-        findings.append(
-            Finding(
-                claim=(
-                    "The project declares Go "
-                    f"{inspection.project['go_version']} in go.mod."
-                ),
-                evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
-                evidence_ids=("project-go-version",),
-                applicable_version=str(inspection.project["go_version"]),
-                confidence=1.0,
-            )
-        )
-    for tool in inspection.toolchains:
-        if tool.tool_id.startswith("go-side-by-side-") and tool.version:
-            findings.append(
-                Finding(
-                    claim=f"An installed Go toolchain reports version {tool.version}.",
-                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
-                    evidence_ids=(f"versioned-{tool.tool_id}",),
-                    applicable_version=tool.version,
-                    confidence=1.0,
-                )
-            )
+def _findings(
+    inspection: LanguageInspection, report: InspectionReport
+) -> tuple[Finding, ...]:
+    findings: list[Finding] = list(report.findings)
     for verification in inspection.behavioral_verifications:
         findings.append(
             Finding(
@@ -464,12 +434,14 @@ def _apply_analysis(
 
 
 def _stages(
-    inspection: GoInspection,
+    inspection: LanguageInspection,
+    report: InspectionReport,
     retrieved: tuple[RetrievedSource, ...],
     started: str,
     ai_status: StageStatus,
 ) -> tuple[StageResult, ...]:
     now = _now()
+    notes = {**DEFAULT_STAGE_NOTES, **report.stage_notes}
     retrieval_complete = bool(retrieved) and all(
         item.retrieval_status
         in {
@@ -494,23 +466,23 @@ def _stages(
             else StageStatus.PARTIAL,
             started,
             now,
-            "Go executable and version inspected.",
+            notes["toolchain_discovery"],
         ),
         StageResult(
             "environment_inspection",
             StageStatus.COMPLETE
-            if inspection.environment.get("GOVERSION")
+            if inspection.environment_complete
             else StageStatus.PARTIAL,
             started,
             now,
-            "Allowlisted go env fields inspected.",
+            notes["environment_inspection"],
         ),
         StageResult(
             "documentation_source_discovery",
             StageStatus.COMPLETE,
             started,
             now,
-            "Official Go sources registered.",
+            notes["documentation_source_discovery"],
         ),
         StageResult(
             "documentation_retrieval",
@@ -524,7 +496,7 @@ def _stages(
             StageStatus.COMPLETE if inspection.introspection else StageStatus.PARTIAL,
             started,
             now,
-            "Supported Go introspection methods queried.",
+            notes["compiler_introspection"],
         ),
         StageResult(
             "behavioral_verification",
@@ -533,7 +505,7 @@ def _stages(
             else StageStatus.UNAVAILABLE,
             started,
             now,
-            "Generated Go smoke fixture only.",
+            notes["behavioral_verification"],
         ),
         StageResult(
             "ai_analysis",

@@ -13,13 +13,25 @@ from open_apprentice.environment import (
     write_json,
 )
 from open_apprentice.errors import ConfigurationError
+from open_apprentice.language_intelligence.registry import (
+    LanguageAdapterRegistry,
+    language_registry,
+)
 
 
 class DiscoveryCache:
-    """Keep discovery evidence in the environment cache, separate from learner data."""
+    """Keep discovery evidence in the environment cache, separate from learner data.
 
-    def __init__(self, environment: LocalEnvironment) -> None:
+    Each loaded language adapter has one namespace; other identifiers are refused.
+    """
+
+    def __init__(
+        self,
+        environment: LocalEnvironment,
+        registry: LanguageAdapterRegistry | None = None,
+    ) -> None:
         self.environment = environment
+        self.registry = registry or language_registry()
 
     def load(self, language_id: str) -> dict[str, Any] | None:
         path = self._path(language_id)
@@ -39,8 +51,7 @@ class DiscoveryCache:
         self._path(language_id).unlink(missing_ok=True)
 
     def _path(self, language_id: str) -> Path:
-        if language_id != "go":
-            raise ValueError(f"No discovery cache namespace for {language_id!r}.")
+        self.registry.get(language_id, "a discovery cache")
         return safe_child(
             self.environment.control,
             "cache",
