@@ -47,13 +47,13 @@ apprentice [--path ENVIRONMENT] provider select copilot|claude|none
 apprentice [--path ENVIRONMENT] agent list|show AGENT_ID|validate|history
 apprentice [--path ENVIRONMENT] workflow list|validate
 apprentice [--path ENVIRONMENT] language list
-apprentice [--path ENVIRONMENT] language add go [--version VERSION]
+apprentice [--path ENVIRONMENT] language add LANGUAGE [--version VERSION]
 apprentice [--path ENVIRONMENT] language show LANGUAGE
 apprentice [--path ENVIRONMENT] language select LANGUAGE
 apprentice [--path ENVIRONMENT] language remove LANGUAGE [--yes]
-apprentice [--path ENVIRONMENT] language discover [go] [--project PATH] [--network]
-apprentice [--path ENVIRONMENT] language inspect|sources|evidence|status go
-apprentice [--path ENVIRONMENT] language refresh go [--project PATH]
+apprentice [--path ENVIRONMENT] language discover [LANGUAGE] [--project PATH] [--network]
+apprentice [--path ENVIRONMENT] language inspect|sources|evidence|status LANGUAGE
+apprentice [--path ENVIRONMENT] language refresh LANGUAGE [--project PATH]
 apprentice knowledge list
 apprentice knowledge show LANGUAGE
 apprentice knowledge validate LANGUAGE
@@ -326,7 +326,12 @@ exports session records as JSON and refuses to overwrite an existing file.
 inside or containing `.apprentice/`, and applies the same Git-ignore consent
 policy as initialization. Relative `workspace set` paths resolve from the
 current working directory. `doctor` can run without an initialized environment
-to report host tool availability and missing local structure.
+to report host tool availability and missing local structure. The tools it
+checks come from the provider registry and the loaded language adapters. Both
+`doctor` and `language list` list each loaded language adapter with its
+distribution, version, and built-in or third-party origin, and report any
+adapter that failed to load, which is skipped. `LANGUAGE` is any language a
+loaded adapter provides; Go is built in.
 
 `config show` distinguishes user configuration, framework defaults, and
 environment-specific paths. Secret-like keys in unknown compatible fields are

@@ -45,9 +45,8 @@ flowchart TD
 
 Identification reads known manifest names and source-file suffixes; it does
 not execute project scripts. An explicit selection takes precedence. Project
-manifest evidence is stronger than a source suffix. The current supported
-identifier is `go`; unsupported language adapters are not implied by the
-extensible interface.
+manifest evidence is stronger than a source suffix. Markers come from the
+loaded language adapters; the only built-in adapter is Go.
 
 Toolchain records distinguish missing, non-executable, version-unknown,
 available, incompatible, and failed states. Go inspection records the active
@@ -174,7 +173,7 @@ refresh is explicit. `language status` distinguishes registration from cached
 discovery and reports the gaps; `language discover` works offline by default.
 
 ```text
-apprentice language discover [go] [--project PATH] [--network]
+apprentice language discover [LANGUAGE] [--project PATH] [--network]
 apprentice language inspect go
 apprentice language sources go
 apprentice language evidence go
@@ -187,16 +186,69 @@ network retrieval explicit. The engine can still return partial results when
 Go is missing or documentation cannot be retrieved. No live network or AI
 calls are made by ordinary unit tests.
 
-## Adding an adapter
+## Language adapters
 
-Add a language-specific adapter behind the discovery engine rather than
-adding language behavior to general learning logic. Register explicit
-language markers and authoritative sources; represent unsupported
-introspection as unavailable; use the shared process and retrieval contracts;
-associate findings with versions; and test missing executables, timeouts,
-malformed output, offline behavior, and generated-only verification fixtures.
-Do not add an adapter that reports capabilities it cannot inspect. The core
-currently contains a Go adapter only.
+Language behavior lives in a language adapter; the engine, discovery cache,
+identification, documentation lookup, environment detection, `doctor`, and
+the CLI's language choices read adapters from
+`open_apprentice.language_intelligence.registry` and contain no
+language-specific code ([ADR 0023](architecture/decisions/0023-language-adapter-interface-and-plugins.md)).
+A test fails the build if a core module compares a language identifier to a
+literal.
+
+An adapter implements the `LanguageAdapter` contract in
+`open_apprentice.language_intelligence.contract`, version 1:
+
+| Member | Purpose |
+| --- | --- |
+| `language_id`, `display_name`, `contract_version` | Identity and the contract version it was built for. |
+| `capabilities` | What it can do: identification, toolchain detection, project inspection, documentation sources. Test execution is reserved. |
+| `markers` | Manifest file names and source suffixes, read without running anything. |
+| `probe` | The primary executable and how to read its version, for quick checks. |
+| `discover(project_path)` | A `LanguageInspection` with every matching toolchain and the declared version or version constraint. |
+| `report(inspection, observed_at)` | Evidence, findings, conflicts, and stage notes in the adapter's own words. |
+| `documentation_sources()` | Authoritative sources with authority, versions, and license. |
+
+Calling a capability an adapter does not declare raises
+`UnsupportedCapabilityError`, naming the language and the operation; a
+language with no adapter is refused the same way. No partial result is
+reported as success.
+
+### Installing a third-party adapter
+
+A separately installed package adds a language by exposing a factory in the
+`open_apprentice.languages` entry-point group. The factory takes a process
+executor and returns the adapter; an adapter class whose constructor takes
+the executor qualifies:
+
+```toml
+[project.entry-points."open_apprentice.languages"]
+php = "openapprentice_php:PhpLanguageAdapter"
+```
+
+**An installed adapter is code that OpenApprentice runs.** It is imported
+whenever a command reads the registry, and it runs its own discovery
+commands. Install adapters only from sources you trust, as with any Python
+package. Adapters are never loaded from course or content packages, and they
+ship no knowledge models, curricula, or taxonomies; those are content.
+
+The registry refuses an adapter for a language that is already provided and
+an adapter built for a contract version it does not support. An adapter that
+fails to import or is refused is reported and skipped; Go and the rest of the
+CLI keep working. `apprentice doctor` and `apprentice language list` show
+every loaded adapter with its language, distribution name and version, and
+whether it is built in or third-party, followed by any that failed and why.
+
+### Writing an adapter
+
+Represent unsupported introspection as unavailable; use the shared process
+and retrieval contracts; associate findings with versions; and test missing
+executables, timeouts, malformed output, offline behavior, and generated-only
+verification fixtures. Do not declare a capability the adapter cannot
+provide. The Go adapter, `open_apprentice.language_intelligence.go`, is the
+reference implementation; a PHP-shaped fake adapter in
+`tests/unit/test_language_adapters.py` shows a manifest that declares a
+version constraint and several side-by-side toolchains.
 
 ## Known limitations
 

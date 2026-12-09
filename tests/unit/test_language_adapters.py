@@ -1,0 +1,443 @@
+"""Language adapter contract, registry, plugin loading, and the ARCH-003 guard.
+
+A fake second language stands in for PHP (ADR 0023): its manifest declares a
+version constraint rather than an exact version, and it has several
+toolchains side by side. Nothing in core or Go code changes to support it.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+from collections.abc import Iterator
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from open_apprentice.cli import main
+from open_apprentice.environment import detect_environment, initialize_environment
+from open_apprentice.errors import InvalidInputError, UnsupportedCapabilityError
+from open_apprentice.language_intelligence import registry as registry_module
+from open_apprentice.language_intelligence.cache import DiscoveryCache
+from open_apprentice.language_intelligence.contract import (
+    CONTRACT_VERSION,
+    AdapterCapability,
+    InspectionReport,
+    LanguageInspection,
+    LanguageMarkers,
+    ToolchainProbe,
+)
+from open_apprentice.language_intelligence.engine import LanguageDiscoveryEngine
+from open_apprentice.language_intelligence.models import (
+    Authority,
+    DetectionMethod,
+    DocumentationSource,
+    EvidenceRecord,
+    EvidenceType,
+    SourceCategory,
+    ToolCategory,
+    ToolchainRecord,
+    ToolStatus,
+)
+from open_apprentice.language_intelligence.registry import (
+    AdapterOrigin,
+    LanguageAdapterRegistry,
+    language_registry,
+)
+from open_apprentice.local import LocalServices
+from open_apprentice.providers.adapters import ClaudeCodeAdapter
+from open_apprentice.providers.models import ProviderMetadata
+from open_apprentice.providers.process import ProcessExecutor
+from open_apprentice.providers.registry import provider_registry
+
+SOURCE_ROOT = Path(__file__).resolve().parents[2] / "src" / "open_apprentice"
+# The adapter itself may name its language; the registry seeds the built-in.
+ADAPTER_MODULES = {
+    SOURCE_ROOT / "language_intelligence" / "go.py",
+    SOURCE_ROOT / "language_intelligence" / "registry.py",
+}
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+class PhpLikeAdapter:
+    """A test-only adapter shaped by PHP's differences from Go."""
+
+    language_id = "phplike"
+    display_name = "PHP-like (test)"
+    contract_version = CONTRACT_VERSION
+    capabilities = frozenset(
+        {
+            AdapterCapability.IDENTIFICATION,
+            AdapterCapability.PROJECT_INSPECTION,
+            AdapterCapability.DOCUMENTATION_SOURCES,
+        }
+    )
+    markers = LanguageMarkers(
+        extensions=frozenset({".phpl"}),
+        manifests=frozenset({"composer.phpl.json"}),
+        manifest_evidence="Project contains a composer.phpl.json manifest.",
+        extension_evidence="Project contains PHP-like source files.",
+    )
+    probe = ToolchainProbe(
+        executable="phplike-test-executable-not-installed",
+        version_arguments=("--version",),
+        version_pattern=r"(\d+\.\d+\.\d+)",
+    )
+
+    def __init__(self, process_executor: ProcessExecutor | None = None) -> None:
+        self.process_executor = process_executor
+
+    def discover(self, project_path: Path) -> LanguageInspection:
+        manifest = json.loads(
+            (project_path / "composer.phpl.json").read_text(encoding="utf-8")
+        )
+        constraint = str(manifest["require"]["php"])
+        toolchains = tuple(
+            ToolchainRecord(
+                tool_id=f"phplike-{version}",
+                name=f"PHP-like {version}",
+                category=ToolCategory.INTERPRETER,
+                executable=f"phplike{version}",
+                executable_path=f"/fake/phplike{version}",
+                status=ToolStatus.AVAILABLE,
+                version=version,
+                version_method="fixed test data",
+                detected_at=_now(),
+            )
+            for version in ("8.2.0", "8.3.0")
+        )
+        return LanguageInspection(
+            installed_version="8.3.0",
+            installed_versions=("8.3.0", "8.2.0"),
+            environment={},
+            project={"manifest_found": True, "constraint": constraint},
+            toolchains=toolchains,
+            introspection=(),
+            behavioral_verifications=(),
+            conflicts=(),
+            unresolved_questions=(),
+            declared_version=constraint,
+            toolchain_ready=True,
+            environment_complete=True,
+        )
+
+    def report(
+        self, inspection: LanguageInspection, observed_at: str
+    ) -> InspectionReport:
+        return InspectionReport(
+            evidence=(
+                EvidenceRecord(
+                    evidence_id="phplike-constraint",
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    description=(
+                        f"composer.phpl.json requires {inspection.declared_version}."
+                    ),
+                    source_id=None,
+                    source_url=None,
+                    applicable_version=None,
+                    observed_at=observed_at,
+                    confidence=1.0,
+                ),
+            ),
+            stage_notes={"toolchain_discovery": "PHP-like interpreters listed."},
+        )
+
+    def documentation_sources(self) -> tuple[DocumentationSource, ...]:
+        return (
+            DocumentationSource(
+                source_id="phplike_manual",
+                language_id=self.language_id,
+                category=SourceCategory.DOCUMENTATION,
+                publisher="Test publisher",
+                title="PHP-like manual",
+                canonical_url="https://example.test/manual",
+                applicable_versions=(),
+                publication_revision=None,
+                retrieval_method="https",
+                license=None,
+                attribution="Test publisher",
+                usage_restrictions="Test data.",
+                authority=Authority.OFFICIAL,
+                last_verified_at=_now(),
+            ),
+        )
+
+
+class SourcesOnlyAdapter(PhpLikeAdapter):
+    language_id = "sourcesonly"
+    capabilities = frozenset({AdapterCapability.DOCUMENTATION_SOURCES})
+
+
+class FutureContractAdapter(PhpLikeAdapter):
+    language_id = "future"
+    contract_version = CONTRACT_VERSION + 1
+
+
+@dataclass
+class FakeDistribution:
+    name: str
+    version: str
+
+
+@dataclass
+class FakeEntryPoint:
+    name: str
+    target: object
+    dist: FakeDistribution | None = None
+
+    def load(self) -> object:
+        if isinstance(self.target, Exception):
+            raise self.target
+        return self.target
+
+
+@pytest.fixture
+def installed_plugins(monkeypatch: pytest.MonkeyPatch) -> Iterator[list[Any]]:
+    """Entry points the process-wide registry will read; edit before first use."""
+    plugins: list[Any] = []
+    monkeypatch.setattr(registry_module, "installed_entry_points", lambda: plugins)
+    language_registry.cache_clear()
+    yield plugins
+    language_registry.cache_clear()
+
+
+def _php_project(tmp_path: Path) -> Path:
+    project = tmp_path / "php-project"
+    project.mkdir()
+    (project / "composer.phpl.json").write_text(
+        json.dumps({"require": {"php": "^8.2"}}), encoding="utf-8"
+    )
+    (project / "index.phpl").write_text("<?php echo 1;\n", encoding="utf-8")
+    return project
+
+
+def test_unknown_language_is_refused_with_a_typed_error(tmp_path: Path) -> None:
+    environment = initialize_environment(tmp_path / "environment")
+    engine = LanguageDiscoveryEngine(environment)
+
+    with pytest.raises(UnsupportedCapabilityError, match="'cobol'.*discovery"):
+        engine.discover(project_path=tmp_path, language_id="cobol")
+    with pytest.raises(UnsupportedCapabilityError, match="documentation lookup"):
+        engine.documentation_sources("cobol")
+    with pytest.raises(UnsupportedCapabilityError, match="discovery cache"):
+        DiscoveryCache(environment).load("cobol")
+
+
+def test_undeclared_capability_is_refused_not_partially_reported(
+    tmp_path: Path,
+) -> None:
+    registry = LanguageAdapterRegistry(builtins=(SourcesOnlyAdapter,))
+    environment = initialize_environment(tmp_path / "environment")
+    engine = LanguageDiscoveryEngine(environment, registry=registry)
+
+    with pytest.raises(UnsupportedCapabilityError) as raised:
+        engine.discover(project_path=tmp_path, language_id="sourcesonly")
+
+    assert (raised.value.language_id, raised.value.operation) == (
+        "sourcesonly",
+        "discovery",
+    )
+    assert DiscoveryCache(environment, registry).load("sourcesonly") is None
+    assert engine.documentation_sources("sourcesonly")[0].title == "PHP-like manual"
+
+
+def test_fake_second_language_is_discovered_and_cached(tmp_path: Path) -> None:
+    registry = LanguageAdapterRegistry(builtins=())
+    registry.register(PhpLikeAdapter)
+    environment = initialize_environment(tmp_path / "environment")
+    engine = LanguageDiscoveryEngine(environment, registry=registry)
+
+    result = engine.discover(project_path=_php_project(tmp_path))
+
+    assert result.language.language_id == "phplike"
+    assert result.language.detection_method == DetectionMethod.PROJECT_MANIFEST
+    assert result.project_declared_version == "^8.2"
+    assert [item.version for item in result.toolchains] == ["8.2.0", "8.3.0"]
+    assert result.evidence[0].evidence_id == "phplike-constraint"
+    assert result.stages[1].detail == "PHP-like interpreters listed."
+    cached = engine.cache.load("phplike")
+    assert cached is not None and cached["discovery_id"] == result.discovery_id
+
+
+def test_language_discover_cli_uses_an_installed_plugin(
+    tmp_path: Path,
+    installed_plugins: list[Any],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    installed_plugins.append(
+        FakeEntryPoint("phplike", PhpLikeAdapter, FakeDistribution("phplike", "0.1"))
+    )
+    root = tmp_path / "learning"
+    initialize_environment(root)
+
+    code = main(
+        [
+            "language",
+            "discover",
+            "phplike",
+            "--project",
+            str(_php_project(tmp_path)),
+            "--path",
+            str(root),
+        ]
+    )
+
+    assert code == 0
+    assert "phplike" in capsys.readouterr().out
+
+
+def test_entry_point_adapter_is_registered_with_its_distribution(
+    installed_plugins: list[Any],
+) -> None:
+    installed_plugins.append(
+        FakeEntryPoint("phplike", PhpLikeAdapter, FakeDistribution("oa-php", "2.0"))
+    )
+
+    loaded = {item.language_id: item for item in language_registry().loaded()}
+
+    assert loaded["phplike"].distribution == "oa-php"
+    assert loaded["phplike"].distribution_version == "2.0"
+    assert loaded["phplike"].origin == AdapterOrigin.THIRD_PARTY
+    assert loaded["go"].origin == AdapterOrigin.BUILT_IN
+
+
+def test_duplicate_and_unsupported_contract_are_refused() -> None:
+    registry = LanguageAdapterRegistry(builtins=(PhpLikeAdapter,))
+
+    with pytest.raises(InvalidInputError, match="already provided by"):
+        registry.register(PhpLikeAdapter, distribution="another-php")
+    with pytest.raises(InvalidInputError, match="contract version 2"):
+        registry.register(FutureContractAdapter, distribution="future-pkg")
+
+
+def test_refused_plugins_are_reported_and_skipped(
+    installed_plugins: list[Any],
+) -> None:
+    class ShadowsGo(PhpLikeAdapter):
+        language_id = "go"
+
+    installed_plugins.extend(
+        [
+            FakeEntryPoint("shadow", ShadowsGo, FakeDistribution("shadow-go", "1.0")),
+            FakeEntryPoint(
+                "future", FutureContractAdapter, FakeDistribution("future", "9.0")
+            ),
+        ]
+    )
+
+    registry = language_registry()
+
+    reasons = {item.entry_point: item.reason for item in registry.failures()}
+    assert "already provided by open-apprentice" in reasons["shadow"]
+    assert "contract version 2" in reasons["future"]
+    assert registry.ids() == ("go",)
+
+
+def test_doctor_and_language_list_show_loaded_and_failed_adapters(
+    tmp_path: Path,
+    installed_plugins: list[Any],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    installed_plugins.extend(
+        [
+            FakeEntryPoint(
+                "phplike", PhpLikeAdapter, FakeDistribution("oa-php", "2.0")
+            ),
+            FakeEntryPoint(
+                "broken",
+                ImportError("No module named 'oa_broken'"),
+                FakeDistribution("oa-broken", "0.3"),
+            ),
+        ]
+    )
+    root = tmp_path / "learning"
+    initialize_environment(root)
+
+    main(["doctor", "--path", str(root)])
+    doctor = capsys.readouterr().out
+    assert main(["language", "list", "--path", str(root)]) == 0
+    listing = capsys.readouterr().out
+
+    for output in (doctor, listing):
+        assert "go: Go — open-apprentice" in output
+        assert "(built-in)" in output
+        assert "phplike: PHP-like (test) — oa-php 2.0 (third-party)" in output
+        assert "failed: broken from oa-broken" in output
+        assert "No module named 'oa_broken'" in output
+    assert "WARNING: Language adapter 'broken'" in doctor
+    assert main(["language", "sources", "go", "--path", str(root)]) == 0
+
+
+def test_registered_provider_is_detected_and_reported(tmp_path: Path) -> None:
+    class ExampleProvider(ClaudeCodeAdapter):
+        metadata = ProviderMetadata(
+            "example", "Example CLI", "example-cli-not-installed"
+        )
+
+    provider_registry.cache_clear()
+    try:
+        provider_registry().register("example", ExampleProvider)
+        report = detect_environment()
+        services = LocalServices(initialize_environment(tmp_path / "learning"))
+        _, _, warnings = services.doctor()
+    finally:
+        provider_registry.cache_clear()
+
+    assert report["example"] == {
+        "available": False,
+        "executable": "example-cli-not-installed",
+        "version": None,
+    }
+    assert "Optional tool 'example' was not detected." in warnings
+
+
+def language_literal_comparisons(source: str, language_ids: set[str]) -> list[int]:
+    """Lines where a known language identifier literal is compared to anything."""
+
+    def literals(node: ast.expr) -> list[ast.Constant]:
+        if isinstance(node, ast.Constant):
+            return [node]
+        if isinstance(node, ast.Set | ast.Tuple | ast.List):
+            return [item for item in node.elts if isinstance(item, ast.Constant)]
+        return []
+
+    lines: list[int] = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Compare):
+            for operand in (node.left, *node.comparators):
+                if any(item.value in language_ids for item in literals(operand)):
+                    lines.append(node.lineno)
+                    break
+    return lines
+
+
+def test_guard_detects_a_language_literal_comparison() -> None:
+    source = 'if language_id == "go":\n    pass\nif x in {"go"}:\n    pass\n'
+
+    assert language_literal_comparisons(source, {"go"}) == [1, 3]
+    assert language_literal_comparisons('if tool == "gofmt":\n    pass\n', {"go"}) == []
+
+
+def test_no_core_module_compares_a_language_id_to_a_literal() -> None:
+    builtin_ids = set(LanguageAdapterRegistry(entry_points=()).ids())
+    assert builtin_ids
+
+    violations = [
+        f"{path.relative_to(SOURCE_ROOT)}:{line}"
+        for path in sorted(SOURCE_ROOT.rglob("*.py"))
+        if path not in ADAPTER_MODULES
+        for line in language_literal_comparisons(
+            path.read_text(encoding="utf-8"), builtin_ids
+        )
+    ]
+
+    assert violations == [], (
+        "Language behavior belongs in a language adapter (ARCH-003): "
+        + ", ".join(violations)
+    )

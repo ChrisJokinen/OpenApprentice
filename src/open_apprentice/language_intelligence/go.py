@@ -1,4 +1,8 @@
-"""Initial Go discovery adapter using fixed, non-shell Go tooling commands."""
+"""The built-in Go language adapter, using fixed, non-shell Go tooling commands.
+
+This module is the only place that knows Go: its markers, toolchain, go.mod
+parsing, documentation sources, and how Go evidence is worded (ADR 0023).
+"""
 
 from __future__ import annotations
 
@@ -7,13 +11,27 @@ import os
 import re
 import shutil
 import tempfile
-from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
-from open_apprentice.language_intelligence.identification import parse_go_module
+from open_apprentice.language_intelligence.contract import (
+    CONTRACT_VERSION,
+    AdapterCapability,
+    InspectionReport,
+    LanguageInspection,
+    LanguageMarkers,
+    ToolchainProbe,
+)
 from open_apprentice.language_intelligence.models import (
+    Authority,
     BehavioralVerification,
+    DocumentationSource,
+    EvidenceConflict,
+    EvidenceRecord,
+    EvidenceType,
+    Finding,
     IntrospectionFinding,
+    SourceCategory,
     ToolCategory,
     ToolchainRecord,
     ToolStatus,
@@ -23,7 +41,10 @@ from open_apprentice.providers.process import (
     ProcessExecutor,
     ProcessRequest,
     ProcessResult,
+    SubprocessExecutor,
 )
+
+MAX_MANIFEST_BYTES = 1_048_576
 
 VERSION_PATTERN = re.compile(r"\bgo(\d+(?:\.\d+){1,2})")
 GO_ENV_KEYS = ("GOROOT", "GOPATH", "GOMOD", "GOWORK", "GOOS", "GOARCH", "GOVERSION")
@@ -46,17 +67,8 @@ func TestIntegerAddition(t *testing.T) {
 """
 
 
-@dataclass(frozen=True)
-class GoInspection:
-    installed_version: str | None
-    installed_versions: tuple[str, ...]
-    environment: dict[str, str | None]
-    project: dict[str, object]
-    toolchains: tuple[ToolchainRecord, ...]
-    introspection: tuple[IntrospectionFinding, ...]
-    behavioral_verifications: tuple[BehavioralVerification, ...]
-    conflicts: tuple[str, ...]
-    unresolved_questions: tuple[str, ...]
+# The inspection result is language-neutral; the old name is kept for callers.
+GoInspection = LanguageInspection
 
 
 class GoLanguageAdapter:
@@ -64,10 +76,30 @@ class GoLanguageAdapter:
 
     language_id = "go"
     display_name = "Go"
+    contract_version = CONTRACT_VERSION
+    capabilities = frozenset(
+        {
+            AdapterCapability.IDENTIFICATION,
+            AdapterCapability.TOOLCHAIN_DETECTION,
+            AdapterCapability.PROJECT_INSPECTION,
+            AdapterCapability.DOCUMENTATION_SOURCES,
+        }
+    )
+    markers = LanguageMarkers(
+        extensions=frozenset({".go"}),
+        manifests=frozenset({"go.mod", "go.work"}),
+        manifest_evidence="Project contains an official Go module/workspace manifest.",
+        extension_evidence="Project contains Go source files.",
+    )
+    probe = ToolchainProbe(
+        executable="go",
+        version_arguments=("version",),
+        version_pattern=r"go(\d+(?:\.\d+){1,2})",
+    )
 
     def __init__(
         self,
-        process_executor: ProcessExecutor,
+        process_executor: ProcessExecutor | None = None,
         *,
         timeout_seconds: int = 20,
         output_limit_bytes: int = 256 * 1024,
@@ -76,7 +108,7 @@ class GoLanguageAdapter:
             raise ValueError("Go discovery timeout must be between 1 and 60 seconds.")
         if not 1024 <= output_limit_bytes <= 1_048_576:
             raise ValueError("Go output limit must be between 1 KiB and 1 MiB.")
-        self.process_executor = process_executor
+        self.process_executor = process_executor or SubprocessExecutor()
         self.timeout_seconds = timeout_seconds
         self.output_limit_bytes = output_limit_bytes
 
@@ -135,6 +167,7 @@ class GoLanguageAdapter:
                 behavioral_verifications=(),
                 conflicts=(),
                 unresolved_questions=tuple(unresolved),
+                declared_version=_declared(project),
             )
         if not os.access(go_path, os.X_OK):
             return GoInspection(
@@ -159,6 +192,7 @@ class GoLanguageAdapter:
                 unresolved_questions=(
                     "Go executable was found but cannot be executed.",
                 ),
+                declared_version=_declared(project),
             )
 
         alternate_records, alternate_versions = self._inspect_alternates(
@@ -292,7 +326,121 @@ class GoLanguageAdapter:
             behavioral_verifications=verifications,
             conflicts=tuple(conflicts),
             unresolved_questions=tuple(unresolved),
+            declared_version=_declared(project),
+            toolchain_ready=any(
+                item.tool_id == "go" and item.status == ToolStatus.AVAILABLE
+                for item in toolchains_list
+            ),
+            environment_complete=bool(env.get("GOVERSION")),
         )
+
+    def report(
+        self, inspection: LanguageInspection, observed_at: str
+    ) -> InspectionReport:
+        """Word the Go toolchain and go.mod observations as evidence and findings."""
+        evidence: list[EvidenceRecord] = []
+        findings: list[Finding] = []
+        installed = inspection.installed_version
+        declared = inspection.declared_version
+        if installed:
+            evidence.append(
+                EvidenceRecord(
+                    evidence_id="go-version",
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    description=f"go version reported {installed}.",
+                    source_id=None,
+                    source_url=None,
+                    applicable_version=installed,
+                    observed_at=observed_at,
+                    confidence=1.0,
+                )
+            )
+            findings.append(
+                Finding(
+                    claim=f"The installed Go toolchain reports version {installed}.",
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    evidence_ids=("go-version",),
+                    applicable_version=installed,
+                    confidence=1.0,
+                )
+            )
+        if declared:
+            evidence.append(
+                EvidenceRecord(
+                    evidence_id="project-go-version",
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    description=f"go.mod declares Go {declared}.",
+                    source_id=None,
+                    source_url=None,
+                    applicable_version=declared,
+                    observed_at=observed_at,
+                    confidence=1.0,
+                )
+            )
+            findings.append(
+                Finding(
+                    claim=f"The project declares Go {declared} in go.mod.",
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    evidence_ids=("project-go-version",),
+                    applicable_version=declared,
+                    confidence=1.0,
+                )
+            )
+        for tool in inspection.toolchains:
+            if tool.tool_id.startswith("go-side-by-side-") and tool.version:
+                evidence.append(
+                    EvidenceRecord(
+                        evidence_id=f"versioned-{tool.tool_id}",
+                        evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                        description=f"{tool.executable} reported Go {tool.version}.",
+                        source_id=None,
+                        source_url=None,
+                        applicable_version=tool.version,
+                        observed_at=tool.detected_at,
+                        confidence=1.0,
+                    )
+                )
+                findings.append(
+                    Finding(
+                        claim=(
+                            f"An installed Go toolchain reports version {tool.version}."
+                        ),
+                        evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                        evidence_ids=(f"versioned-{tool.tool_id}",),
+                        applicable_version=tool.version,
+                        confidence=1.0,
+                    )
+                )
+        conflict_details: tuple[EvidenceConflict, ...] = ()
+        if inspection.conflicts and installed:
+            conflict_details = (
+                EvidenceConflict(
+                    description=inspection.conflicts[0],
+                    claims=(
+                        f"Installed Go version is {installed}.",
+                        f"go.mod declares Go {declared}.",
+                    ),
+                    evidence_ids=("go-version", "project-go-version"),
+                    applicable_versions=(installed, str(declared)),
+                ),
+            )
+        return InspectionReport(
+            evidence=tuple(evidence),
+            findings=tuple(findings),
+            conflict_details=conflict_details,
+            stage_notes={
+                "toolchain_discovery": "Go executable and version inspected.",
+                "environment_inspection": "Allowlisted go env fields inspected.",
+                "documentation_source_discovery": "Official Go sources registered.",
+                "compiler_introspection": (
+                    "Supported Go introspection methods queried."
+                ),
+                "behavioral_verification": "Generated Go smoke fixture only.",
+            },
+        )
+
+    def documentation_sources(self) -> tuple[DocumentationSource, ...]:
+        return go_documentation_sources()
 
     def _inspect_alternates(
         self,
@@ -687,6 +835,123 @@ def _diagnostic(result: object) -> str:
 
 
 def _now() -> str:
-    from datetime import UTC, datetime
-
     return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _declared(project: dict[str, object]) -> str | None:
+    value = project.get("go_version")
+    return str(value) if value else None
+
+
+def go_documentation_sources() -> tuple[DocumentationSource, ...]:
+    """Return registered official Go sources; no network request is made."""
+    verified_at = _now()
+    restriction = (
+        "License terms for retrieved material are not asserted; retain "
+        "references and brief excerpts only."
+    )
+    definitions = (
+        (
+            "go_language_specification",
+            SourceCategory.SPECIFICATION,
+            "The Go Programming Language Specification",
+            "https://go.dev/ref/spec",
+        ),
+        (
+            "go_documentation",
+            SourceCategory.DOCUMENTATION,
+            "The Go Programming Language Documentation",
+            "https://go.dev/doc/",
+        ),
+        (
+            "go_standard_library",
+            SourceCategory.STANDARD_LIBRARY,
+            "Go Standard Library",
+            "https://pkg.go.dev/std",
+        ),
+        (
+            "go_release_notes",
+            SourceCategory.RELEASE_NOTES,
+            "Go Release History",
+            "https://go.dev/doc/devel/release",
+        ),
+        (
+            "go_command_reference",
+            SourceCategory.COMPILER,
+            "go command documentation",
+            "https://go.dev/cmd/go/",
+        ),
+    )
+    return tuple(
+        DocumentationSource(
+            source_id=source_id,
+            language_id="go",
+            category=category,
+            publisher="The Go Authors",
+            title=title,
+            canonical_url=url,
+            applicable_versions=(),
+            publication_revision=None,
+            retrieval_method="https",
+            license=None,
+            attribution="The Go Authors",
+            usage_restrictions=restriction,
+            authority=Authority.OFFICIAL,
+            last_verified_at=verified_at,
+        )
+        for source_id, category, title, url in definitions
+    )
+
+
+def parse_go_module(project_path: Path) -> dict[str, object]:
+    """Read only the declarative module/version lines from a bounded go.mod."""
+    manifest = project_path / "go.mod"
+    if not manifest.is_file() or manifest.is_symlink():
+        return {"manifest_found": False, "module_path": None, "go_version": None}
+    try:
+        if manifest.stat().st_size > MAX_MANIFEST_BYTES:
+            return {
+                "manifest_found": True,
+                "module_path": None,
+                "go_version": None,
+                "diagnostic": "go.mod exceeds the 1 MiB inspection limit.",
+            }
+        content = manifest.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        return {
+            "manifest_found": True,
+            "module_path": None,
+            "go_version": None,
+            "diagnostic": f"go.mod could not be read: {exc}",
+        }
+    lines = [line.split("//", maxsplit=1)[0].strip() for line in content.splitlines()]
+    module_match = next(
+        (
+            re.fullmatch(r"module\s+(\S+)", line)
+            for line in lines
+            if line.startswith("module ")
+        ),
+        None,
+    )
+    version_match = next(
+        (
+            re.fullmatch(r"go\s+([0-9]+(?:\.[0-9]+){1,2})", line)
+            for line in lines
+            if line.startswith("go ")
+        ),
+        None,
+    )
+    toolchain_match = next(
+        (
+            re.fullmatch(r"toolchain\s+(go[0-9][^\s]*)", line)
+            for line in lines
+            if line.startswith("toolchain ")
+        ),
+        None,
+    )
+    return {
+        "manifest_found": True,
+        "module_path": module_match.group(1) if module_match else None,
+        "go_version": version_match.group(1) if version_match else None,
+        "toolchain_directive": toolchain_match.group(1) if toolchain_match else None,
+    }

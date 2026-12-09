@@ -77,9 +77,9 @@ items:
     rules: [BUSINESS-007, ARCH-002, ARCH-003]
     blocked_by: []
     order: 2
-    status: ready
+    status: done
     feature: FEATURE-016
-    note: "Specified as FEATURE-016 (approved) under ADR 0023, accepted on 2026-12-08."
+    note: "2026-12-09: LanguageAdapter contract v1 and LanguageAdapterRegistry with open_apprentice.languages entry points; engine, cache, identification, documentation lookup, environment detection, doctor, and CLI choices read the registries. Resolves C-007 and C-008."
 
   - id: WORK-008
     title: CLI entry of assessment rubric evidence and criterion findings

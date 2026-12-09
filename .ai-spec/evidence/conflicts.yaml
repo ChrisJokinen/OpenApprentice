@@ -130,8 +130,10 @@ conflicts:
     confidence: confirmed
     severity: high
     proposed_outcome: fix-code
-    status: fix-code
+    status: resolved
     decision: "Fixed by FEATURE-016 / WORK-007 under ADR 0023 (accepted 2026-12-08)."
+    resolution: "Go knowledge now lives only in language_intelligence/go.py; every listed site reads the language adapter registry. tests/unit/test_language_adapters.py fails the build if a core module compares a language id to a literal."
+    resolved_on: "2026-12-09"
 
   - id: C-008
     topic: Provider names hard-coded outside the provider adapters violate ARCH-002
@@ -149,8 +151,10 @@ conflicts:
     confidence: confirmed
     severity: medium
     proposed_outcome: fix-code
-    status: fix-code
+    status: resolved
     decision: "Fixed by FEATURE-016 slice (b) under ADR 0023 (accepted 2026-12-08)."
+    resolution: "PROVIDER_METADATA is removed; detection, doctor, initialization, and provider configuration read the process-wide provider_registry(), so a provider registered there is detected and reported (AC-5 test)."
+    resolved_on: "2026-12-09"
 
   - id: C-009
     topic: Charter still lists questions the maintainer has answered

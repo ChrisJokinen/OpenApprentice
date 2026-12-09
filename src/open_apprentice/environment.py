@@ -47,19 +47,6 @@ MODE_LABELS = {
     "targeted_competency_improvement": "Targeted competency improvement",
     "advanced_study": "Advanced study",
 }
-LANGUAGE_METADATA: dict[str, dict[str, object]] = {
-    "go": {
-        "id": "go",
-        "name": "Go",
-        "executable": "go",
-        "version_arguments": ["version"],
-        "version_pattern": r"go(\d+(?:\.\d+){1,2})",
-    }
-}
-PROVIDER_METADATA = (
-    {"id": "copilot", "name": "GitHub Copilot CLI", "executable": "copilot"},
-    {"id": "claude", "name": "Claude Code", "executable": "claude"},
-)
 SCHEMAS = {
     "config": "config.schema.json",
     "student": "student.schema.json",
@@ -376,7 +363,7 @@ def default_documents(workspace: Path) -> dict[str, dict[str, object]]:
             "default_timeout_seconds": 120,
             "output_limit_bytes": 1_048_576,
             "default_permission_profile": "prompt_only",
-            "providers": [dict(provider) for provider in PROVIDER_METADATA],
+            "providers": provider_metadata(),
         },
         "languages/registry.yaml": {"schema_version": SCHEMA_VERSION, "languages": []},
         "courses/registry.yaml": {"schema_version": SCHEMA_VERSION, "courses": []},
@@ -492,10 +479,53 @@ def detect_command(executable: str, arguments: list[str]) -> dict[str, object]:
     }
 
 
+def provider_metadata() -> list[dict[str, object]]:
+    """Providers known to the provider registry, as stored in providers.yaml."""
+    from open_apprentice.providers.registry import provider_registry
+
+    return [
+        {"id": item.provider_id, "name": item.name, "executable": item.executable}
+        for item in provider_registry().registered_metadata()
+    ]
+
+
+def language_metadata(language_id: str) -> dict[str, object] | None:
+    """Registration metadata for a loaded language adapter, or None."""
+    from open_apprentice.language_intelligence.registry import language_registry
+
+    registry = language_registry()
+    if language_id not in registry.ids():
+        return None
+    adapter = registry.get(language_id)
+    return {
+        "id": adapter.language_id,
+        "name": adapter.display_name,
+        "executable": adapter.probe.executable,
+        "version_arguments": list(adapter.probe.version_arguments),
+        "version_pattern": adapter.probe.version_pattern,
+    }
+
+
+def language_ids() -> tuple[str, ...]:
+    """Languages that a loaded adapter supports."""
+    from open_apprentice.language_intelligence.registry import language_registry
+
+    return language_registry().ids()
+
+
+def detected_tools() -> tuple[str, ...]:
+    """Executables that environment detection reports, from the registries."""
+    return (
+        "git",
+        *(str(item["id"]) for item in provider_metadata()),
+        *language_ids(),
+    )
+
+
 def detect_language(
     language_id: str, selected_version: str | None = None
 ) -> dict[str, object]:
-    metadata = LANGUAGE_METADATA.get(language_id)
+    metadata = language_metadata(language_id)
     if metadata is None:
         return {"available": False, "executable": None, "version": None}
     executable = str(metadata["executable"])
@@ -531,17 +561,29 @@ def detect_language(
 
 
 def detect_environment() -> dict[str, object]:
-    return {
+    """Host facts, git, every registered provider, and every loaded language."""
+    report: dict[str, object] = {
         "operating_system": platform.system() or "unknown",
         "architecture": platform.machine() or "unknown",
         "python": platform.python_version(),
         "git": detect_command("git", ["--version"]),
-        "copilot": detect_command("copilot", ["--version"]),
-        "claude": detect_command("claude", ["--version"]),
-        "go": detect_command("go", ["version"]),
-        "framework_version": __version__,
-        "python_supported": sys.version_info >= (3, 11),
     }
+    for provider in provider_metadata():
+        report[str(provider["id"])] = detect_command(
+            str(provider["executable"]), ["--version"]
+        )
+    for language_id in language_ids():
+        metadata = language_metadata(language_id) or {}
+        arguments = metadata.get("version_arguments", ["--version"])
+        report[language_id] = detect_command(
+            str(metadata.get("executable", language_id)),
+            [str(part) for part in arguments]
+            if isinstance(arguments, list)
+            else ["--version"],
+        )
+    report["framework_version"] = __version__
+    report["python_supported"] = sys.version_info >= (3, 11)
+    return report
 
 
 class LocalEnvironmentDetector:

@@ -17,12 +17,14 @@ import yaml
 
 from open_apprentice import __version__
 from open_apprentice.environment import (
-    LANGUAGE_METADATA,
     MODES,
     LocalEnvironment,
     atomic_write,
     detect_environment,
     detect_language,
+    detected_tools,
+    language_ids,
+    language_metadata,
     load_json,
     load_yaml,
     new_session,
@@ -41,8 +43,8 @@ from open_apprentice.errors import (
     UnsupportedEnvironmentError,
 )
 from open_apprentice.providers.registry import (
-    ProviderRegistry,
     provider_configuration,
+    provider_registry,
     validate_provider_configuration,
 )
 
@@ -166,10 +168,11 @@ class LocalServices:
         write_json(self.environment.state_path, state, "state")
 
     def add_language(self, language_id: str, version: str | None = None) -> None:
-        if language_id not in LANGUAGE_METADATA:
+        adapter_metadata = language_metadata(language_id)
+        if adapter_metadata is None:
             raise InvalidInputError(
                 f"Unknown language {language_id!r}. Registered language IDs: "
-                f"{', '.join(sorted(LANGUAGE_METADATA))}."
+                f"{', '.join(language_ids())}."
             )
         if version is not None and not re.fullmatch(r"[A-Za-z0-9._+-]+", version):
             raise InvalidInputError("Language version contains unsupported characters.")
@@ -188,7 +191,7 @@ class LocalServices:
                 entries.append({"id": language_id, "version": version})
             metadata = {
                 "schema_version": 1,
-                **LANGUAGE_METADATA[language_id],
+                **adapter_metadata,
             }
             metadata_path = safe_child(
                 self.environment.control, "languages", language_id, "language.yaml"
@@ -242,7 +245,7 @@ class LocalServices:
     def provider_status(self) -> list[dict[str, object]]:
         providers = self.providers()
         validate_provider_configuration(providers)
-        registry = ProviderRegistry()
+        registry = provider_registry()
         results: list[dict[str, object]] = []
         for provider in providers["providers"]:
             provider_id = str(provider["id"])
@@ -659,9 +662,18 @@ class LocalServices:
         }
 
     def doctor(self) -> tuple[dict[str, object], list[str], list[str]]:
-        environment = detect_environment()
+        environment = dict(detect_environment())
         errors: list[str] = []
         warnings: list[str] = []
+        adapters, failures = language_adapter_report()
+        environment["language_adapters"] = adapters
+        environment["language_adapter_failures"] = failures
+        for failure in failures:
+            warnings.append(
+                f"Language adapter {failure['entry_point']!r} from "
+                f"{failure['distribution'] or 'an unknown distribution'} failed "
+                f"to load and was skipped: {failure['reason']}"
+            )
         if not environment["python_supported"]:
             errors.append("Python 3.11 or newer is required.")
         try:
@@ -710,8 +722,8 @@ class LocalServices:
                         )
         else:
             errors.append("No initialized environment was found.")
-        for tool in ("git", "copilot", "claude", "go"):
-            result = environment[tool]
+        for tool in detected_tools():
+            result = environment.get(tool)
             if isinstance(result, dict) and not result["available"]:
                 if tool == "git":
                     warnings.append(
@@ -833,3 +845,33 @@ def export_session_records(environment: LocalEnvironment, destination: Path) -> 
     if destination.exists():
         raise InvalidInputError(f"Refusing to overwrite existing export: {destination}")
     atomic_write(destination, json.dumps(payload, indent=2) + "\n", overwrite=False)
+
+
+AdapterRows = list[dict[str, object]]
+
+
+def language_adapter_report() -> tuple[AdapterRows, AdapterRows]:
+    """Loaded language adapters and adapters that failed to load (ADR 0023)."""
+    from open_apprentice.language_intelligence.registry import language_registry
+
+    registry = language_registry()
+    adapters: list[dict[str, object]] = [
+        {
+            "language_id": item.language_id,
+            "display_name": item.display_name,
+            "distribution": item.distribution,
+            "version": item.distribution_version,
+            "origin": item.origin.value,
+            "contract_version": item.contract_version,
+        }
+        for item in registry.loaded()
+    ]
+    failures: list[dict[str, object]] = [
+        {
+            "entry_point": item.entry_point,
+            "distribution": item.distribution,
+            "reason": item.reason,
+        }
+        for item in registry.failures()
+    ]
+    return adapters, failures
