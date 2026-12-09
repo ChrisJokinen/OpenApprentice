@@ -79,3 +79,15 @@ links:
     tests: [tests/unit/test_feedback.py]
     status: delivered
     confidence: observed
+
+  - feature: FEATURE-017
+    code:
+      - src/open_apprentice/competency/taxonomy.py
+      - src/open_apprentice/taxonomies/go-go1-27-competencies.json
+      - src/open_apprentice/schemas/competency-taxonomy.schema.json
+      - src/open_apprentice/cli.py
+    tests: [tests/unit/test_competency_taxonomy.py]
+    status: implemented
+    confidence: observed
+    note: "Bundled taxonomy approved by the maintainer (ChrisJokinen) on 2026-12-09."
+

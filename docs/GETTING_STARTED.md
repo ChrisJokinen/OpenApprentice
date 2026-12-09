@@ -4,9 +4,10 @@ This guide takes you from a fresh clone to a local study environment for Go.
 It also says plainly what does not work yet, so you know what to expect.
 
 OpenApprentice is an early proof of concept. Today it can set up a private
-study environment and show you an evidence-backed Go curriculum. It cannot yet
-give you assignments, run your code, or talk to an AI tutor. Those parts are
-planned; see [What does not work yet](#what-does-not-work-yet).
+study environment, show you an evidence-backed Go curriculum, and give you
+practice assignments with staged hints. It cannot yet run or check your code,
+or talk to an AI tutor. Those parts are planned; see
+[What does not work yet](#what-does-not-work-yet).
 
 ## What you need
 
@@ -110,6 +111,44 @@ It prints the plan as JSON. Its `objective_ids` list is your study order.
 For moving between Go versions, see `apprentice migrate --help` and the
 [version migration specification](VERSION_MIGRATION_SPECIFICATION.md).
 
+## Get practice assignments
+
+Assignments are tied to competencies: the skills OpenApprentice tracks your
+progress on. Create your competency profile with the bundled Go competencies:
+
+```sh
+apprentice competency taxonomy show go-go1-27-competencies
+apprentice student profile init --taxonomy go-go1-27-competencies
+apprentice competency list
+```
+
+The Go taxonomy groups the curriculum's objectives into 18 concepts, such as
+control flow, interfaces, error handling, and concurrency, with the order in
+which to learn them.
+
+Generate an assignment for an objective, read it, and start it:
+
+```sh
+apprentice assignment generate go-go1-27-curriculum objective-feature-control-flow
+apprentice assignment list
+apprentice assignment show <assignment-id>
+apprentice assignment approve <assignment-id>
+apprentice assignment start <assignment-id>
+```
+
+A generated assignment is a draft until you approve it for your own use.
+`start` prints an instance ID; use it for hints and to record your work:
+
+```sh
+apprentice assignment hint <instance-id>
+apprentice assignment submit <instance-id> <path-or-commit-of-your-work>
+apprentice assignment status
+```
+
+Hints come one step at a time and never contain a solution. Write your code
+in `workspace/` and run `go test` yourself; submitting records where your
+work is, it does not check it.
+
 ## Record your study sessions
 
 Start a session when you sit down to study and stop it when you finish:
@@ -143,15 +182,13 @@ public repository.
 These parts of the learning loop are not built yet. Each one is tracked as
 a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
 
-- **Assignments.** `apprentice assignment generate` fails with "requires a
-  reviewed local competency profile". No Go competency set ships yet
-  (WORK-001), so the tool cannot link objectives to skills it can assess.
 - **Running and checking your code.** Nothing runs your code or `go test`
   for you yet (WORK-004). Run `go test` yourself.
 - **AI tutoring.** Providers are detected but never called from the CLI
   (WORK-005, WORK-006).
-- **Assessments and progress tracking.** Competency, strengths, gaps, and
-  recommendations stay empty until assignments and assessments work.
+- **Assessments and progress tracking.** Competency levels, strengths, gaps,
+  and recommendations stay empty until your work can be checked and assessed
+  (WORK-003, WORK-004).
 
 ## Where to go next
 

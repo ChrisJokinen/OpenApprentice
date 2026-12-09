@@ -57,6 +57,12 @@ from open_apprentice.competency.models import (
     AssistanceLevel,
     CompetencyEvaluation,
 )
+from open_apprentice.competency.taxonomy import (
+    BundledTaxonomyStore,
+    TaxonomyDocument,
+    apply_taxonomy,
+    validate_taxonomy_document,
+)
 from open_apprentice.curriculum.generation import (
     GenerationRequest,
     generate_curriculum,
@@ -3033,6 +3039,11 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     student_init.add_argument("--student-id")
     student_init.add_argument("--display-name")
+    student_init.add_argument(
+        "--taxonomy",
+        metavar="TAXONOMY_ID",
+        help="start the profile with an approved bundled competency taxonomy",
+    )
     _add_common_options(student_init)
     for action, help_text in (
         ("show", "show the local competency profile"),
@@ -3080,6 +3091,22 @@ def _build_parser() -> argparse.ArgumentParser:
     ):
         leaf = competency_commands.add_parser(action, help=help_text)
         leaf.add_argument("competency_id")
+        _add_common_options(leaf)
+    taxonomy_parser = competency_commands.add_parser(
+        "taxonomy", help="list, inspect, and apply bundled competency taxonomies"
+    )
+    _add_common_options(taxonomy_parser)
+    taxonomy_commands = taxonomy_parser.add_subparsers(
+        dest="taxonomy_command", required=True
+    )
+    leaf = taxonomy_commands.add_parser("list", help="list bundled taxonomies")
+    _add_common_options(leaf)
+    for action, help_text in (
+        ("show", "show a taxonomy's competencies and objective mappings"),
+        ("apply", "add an approved taxonomy to an empty competency profile"),
+    ):
+        leaf = taxonomy_commands.add_parser(action, help=help_text)
+        leaf.add_argument("taxonomy_id")
         _add_common_options(leaf)
 
     for action, help_text in (
@@ -3318,8 +3345,16 @@ def _run_student(
             schema_version=PROFILE_SCHEMA_VERSION,
             taxonomy_version=TAXONOMY_VERSION,
         )
+        if args.taxonomy:
+            document = _validated_taxonomy(environment, args.taxonomy)
+            profile = apply_taxonomy(profile, document)
         store.create(profile)
         print(f"Created local competency profile {student_id}.")
+        if args.taxonomy:
+            print(
+                f"Loaded {len(profile.competencies)} competencies from "
+                f"{profile.taxonomy_version}."
+            )
     elif action == "show":
         profile = store.load()
         if profile is None:
@@ -3367,7 +3402,75 @@ def _run_student(
     return 0
 
 
+def _validated_taxonomy(
+    environment: LocalEnvironment, taxonomy_id: str
+) -> TaxonomyDocument:
+    """Load a bundled taxonomy and check it against the curriculum it names."""
+    document = BundledTaxonomyStore().get(taxonomy_id)
+    curricula = LocalCurriculumStore(environment)
+    curriculum = curricula.get(document.curriculum_id, document.curriculum_version)
+    validate_taxonomy_document(
+        document, curriculum, curricula.knowledge_snapshot(curriculum)
+    )
+    return document
+
+
+def _run_taxonomy(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    action = args.taxonomy_command
+    if action == "list":
+        documents = BundledTaxonomyStore().list()
+        if not documents:
+            print("No bundled competency taxonomies.")
+        for item in documents:
+            print(
+                f"{item.version_label}: {item.name} "
+                f"[{item.language_id} {item.language_version}; "
+                f"curriculum {item.curriculum_id}@{item.curriculum_version}; "
+                f"{len(item.competencies)} competencies; "
+                f"review {item.review.status.value}; {item.license}]"
+            )
+        return 0
+    if action == "show":
+        document = BundledTaxonomyStore().get(args.taxonomy_id)
+        print(f"Taxonomy: {document.version_label}")
+        print(f"Name: {document.name}")
+        print(f"Language: {document.language_id} {document.language_version}")
+        print(f"Curriculum: {document.curriculum_id}@{document.curriculum_version}")
+        review = document.review
+        reviewed = (
+            f" by {review.reviewer} on {review.reviewed_on}" if review.reviewer else ""
+        )
+        print(f"Review: {review.status.value}{reviewed} ({review.method})")
+        print(f"License: {document.license}")
+        print(f"Provenance: {document.provenance}")
+        for competency in document.competencies:
+            print(
+                f"\n{competency.competency_id}: {competency.name} "
+                f"[{competency.criticality.value}]"
+            )
+            print(f"  {competency.description}")
+            print(
+                "  Dimensions: "
+                + ", ".join(item.value for item in competency.dimensions)
+            )
+            print(f"  Objectives: {', '.join(competency.curriculum_objective_ids)}")
+            print(
+                "  Prerequisites: " + (", ".join(competency.prerequisite_ids) or "none")
+            )
+        return 0
+    document = _validated_taxonomy(environment, args.taxonomy_id)
+    profile = LocalCompetencyStore(environment).apply_taxonomy(document)
+    print(
+        f"Applied taxonomy {document.version_label}: "
+        f"{len(profile.competencies)} competencies added to profile "
+        f"{profile.student_id}."
+    )
+    return 0
+
+
 def _run_competency(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    if args.competency_command == "taxonomy":
+        return _run_taxonomy(args, environment)
     profile = LocalCompetencyStore(environment).load()
     if profile is None:
         print("No competency profile; insufficient evidence is available.")

@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "taxonomy_id": "go-go1-27-competencies",
+  "taxonomy_version": "1.0.0",
+  "name": "Go 1.27 competencies",
+  "description": "Concept-level Go competencies for the bundled Go 1.27 curriculum. Each competency groups the curriculum objectives that teach one concept, so progress is tracked once per concept rather than once per overlapping objective.",
+  "language_id": "go",
+  "language_version": "go1.27",
+  "curriculum": {
+    "curriculum_id": "go-go1-27-curriculum",
+    "curriculum_version": "0.1.0"
+  },
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Knowledge references point to the Go specification, release notes, and package documentation, which are not copied here."
+  ],
+  "provenance": "AI-drafted (Claude Code) on 2026-12-09 from the bundled Go knowledge model and curriculum go-go1-27-curriculum@0.1.0. Groupings, prerequisites, dimensions, and criticality are authored judgments (confidence: inferred) and require maintainer review (Q-006, Q-016).",
+  "review": {
+    "status": "approved",
+    "reviewer": "ChrisJokinen",
+    "reviewed_on": "2026-12-09",
+    "method": "maintainer pull request review (Q-006)"
+  },
+  "competencies": [
+    {
+      "competency_id": "go-program-structure",
+      "name": "Go program structure and packages",
+      "description": "Organize Go source into packages, declare and import them, and explain how a program starts from package main.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-program-structure",
+        "syntax-package-import",
+        "concept-packages"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-syntax-package-import",
+        "objective-concept-packages"
+      ],
+      "prerequisite_ids": [],
+      "tags": [
+        "fundamentals",
+        "packages"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-declarations-and-scope",
+      "name": "Declarations, basic types, and scope",
+      "description": "Declare variables and constants, use Go's basic types and zero values, allocate with new, and reason about block scope and shadowing.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-variables-constants",
+        "syntax-declarations",
+        "semantic-variable-scope",
+        "type-basic",
+        "feature-new-initializer"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-variables-constants",
+        "objective-syntax-declarations",
+        "objective-semantic-variable-scope",
+        "objective-type-basic",
+        "objective-feature-new-initializer"
+      ],
+      "prerequisite_ids": [
+        "go-program-structure"
+      ],
+      "tags": [
+        "fundamentals"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-control-flow",
+      "name": "Control flow",
+      "description": "Write if, for, switch, and labeled break and continue statements, including Go's single for loop and range over built-in collections.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-control-flow",
+        "syntax-control-statements"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-control-flow",
+        "objective-syntax-control-statements"
+      ],
+      "prerequisite_ids": [
+        "go-declarations-and-scope"
+      ],
+      "tags": [
+        "fundamentals"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-functions-and-methods",
+      "name": "Functions, methods, and closures",
+      "description": "Define functions with multiple results, function values and literals, closures, and methods on named types.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-functions-methods",
+        "syntax-function-literal",
+        "type-function"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-functions-methods",
+        "objective-syntax-function-literal",
+        "objective-type-function"
+      ],
+      "prerequisite_ids": [
+        "go-control-flow"
+      ],
+      "tags": [
+        "fundamentals",
+        "functions"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-arrays-slices-maps",
+      "name": "Arrays, slices, and maps",
+      "description": "Choose between arrays, slices, and maps; explain slice length, capacity, and sharing; and use the slices package.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "type-array",
+        "type-slice",
+        "type-map",
+        "stdlib-slices"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-array",
+        "objective-type-slice",
+        "objective-type-map",
+        "objective-stdlib-slices"
+      ],
+      "prerequisite_ids": [
+        "go-control-flow"
+      ],
+      "tags": [
+        "collections"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-structs-and-type-declarations",
+      "name": "Structs, named types, and embedding",
+      "description": "Declare named types and structs, use struct embedding for composition, and explain promoted fields and methods.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-structs-embedding",
+        "type-struct",
+        "syntax-type-declarations"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-structs-embedding",
+        "objective-type-struct",
+        "objective-syntax-type-declarations"
+      ],
+      "prerequisite_ids": [
+        "go-functions-and-methods"
+      ],
+      "tags": [
+        "types"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-pointers-and-memory",
+      "name": "Pointers and memory",
+      "description": "Use pointers and pointer receivers, explain value versus pointer semantics, and describe how garbage collection manages memory.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-pointers",
+        "type-pointer",
+        "semantic-garbage-collection"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-pointers",
+        "objective-type-pointer",
+        "objective-semantic-garbage-collection"
+      ],
+      "prerequisite_ids": [
+        "go-structs-and-type-declarations"
+      ],
+      "tags": [
+        "types",
+        "memory"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-interfaces",
+      "name": "Interfaces and type assertions",
+      "description": "Define small interfaces, explain implicit satisfaction, and use type assertions and type switches to work with dynamic types.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "application",
+        "troubleshooting",
+        "reasoning",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-interfaces",
+        "type-interface",
+        "semantic-interface-satisfaction",
+        "feature-type-assertions-switches",
+        "concept-abstraction"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-interfaces",
+        "objective-type-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-feature-type-assertions-switches",
+        "objective-concept-abstraction"
+      ],
+      "prerequisite_ids": [
+        "go-structs-and-type-declarations"
+      ],
+      "tags": [
+        "abstraction",
+        "types"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-error-handling",
+      "name": "Errors, defer, panic, and recover",
+      "description": "Return and check error values, wrap and inspect errors with the errors package, and use defer, panic, and recover appropriately.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "application",
+        "troubleshooting",
+        "reasoning",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-error-handling",
+        "semantic-error-values",
+        "type-error-interface",
+        "stdlib-errors",
+        "concept-error-handling",
+        "feature-defer-panic-recover"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-error-handling",
+        "objective-semantic-error-values",
+        "objective-type-error-interface",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-feature-defer-panic-recover"
+      ],
+      "prerequisite_ids": [
+        "go-interfaces"
+      ],
+      "tags": [
+        "errors"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-generics",
+      "name": "Generics: type parameters and constraints",
+      "description": "Write generic functions, types, and methods with type parameters and constraints, and judge when generics are clearer than interfaces.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "application",
+        "troubleshooting",
+        "reasoning",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-generics",
+        "feature-generic-methods",
+        "type-type-parameter",
+        "type-constraint",
+        "concept-generic-programming"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-generics",
+        "objective-feature-generic-methods",
+        "objective-type-type-parameter",
+        "objective-type-constraint",
+        "objective-concept-generic-programming"
+      ],
+      "prerequisite_ids": [
+        "go-interfaces"
+      ],
+      "tags": [
+        "generics",
+        "abstraction"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-concurrency",
+      "name": "Goroutines, channels, and context",
+      "description": "Start goroutines, communicate and synchronize with channels and select, and cancel work with context.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "application",
+        "troubleshooting",
+        "reasoning",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-goroutines",
+        "feature-channels-select",
+        "semantic-goroutine-communication",
+        "type-channel",
+        "concept-concurrency",
+        "stdlib-context"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-goroutines",
+        "objective-feature-channels-select",
+        "objective-semantic-goroutine-communication",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-stdlib-context"
+      ],
+      "prerequisite_ids": [
+        "go-functions-and-methods",
+        "go-error-handling"
+      ],
+      "tags": [
+        "concurrency"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-iterators",
+      "name": "Range-over-function iterators",
+      "description": "Write and consume iterator functions with range and the iter package's Seq and Seq2 types.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-range-over-functions",
+        "stdlib-iter"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-range-over-functions",
+        "objective-stdlib-iter"
+      ],
+      "prerequisite_ids": [
+        "go-generics"
+      ],
+      "tags": [
+        "iteration"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-reflection",
+      "name": "Reflection",
+      "description": "Inspect types and values at run time with the reflect package, and explain its costs and when to avoid it.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "application",
+        "reasoning",
+        "independence"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "feature-reflection",
+        "stdlib-reflect"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-reflection",
+        "objective-stdlib-reflect"
+      ],
+      "prerequisite_ids": [
+        "go-interfaces"
+      ],
+      "tags": [
+        "reflection"
+      ],
+      "criticality": "low",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-formatted-io",
+      "name": "Formatted output with fmt",
+      "description": "Print and format values with fmt verbs, and implement fmt.Stringer for custom types.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recall",
+        "application",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-fmt"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-fmt"
+      ],
+      "prerequisite_ids": [
+        "go-interfaces"
+      ],
+      "tags": [
+        "standard-library"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-json",
+      "name": "JSON encoding",
+      "description": "Encode and decode JSON with struct tags using the encoding/json packages, and handle decoding errors.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recall",
+        "application",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-json-v2"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-json-v2"
+      ],
+      "prerequisite_ids": [
+        "go-structs-and-type-declarations",
+        "go-error-handling"
+      ],
+      "tags": [
+        "standard-library"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-http",
+      "name": "HTTP clients and servers",
+      "description": "Build HTTP handlers and servers and make HTTP requests with net/http, handling errors and cancellation.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recall",
+        "application",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-net-http"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-net-http"
+      ],
+      "prerequisite_ids": [
+        "go-interfaces",
+        "go-error-handling",
+        "go-concurrency"
+      ],
+      "tags": [
+        "standard-library",
+        "networking"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-toolchain",
+      "name": "The go command, gofmt, and go vet",
+      "description": "Build and run programs and manage modules with the go command, format code with gofmt, and act on go vet findings.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "application",
+        "troubleshooting",
+        "independence"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "tool-go",
+        "tool-gofmt",
+        "tool-go-vet"
+      ],
+      "curriculum_objective_ids": [
+        "objective-tool-go",
+        "objective-tool-gofmt",
+        "objective-tool-go-vet"
+      ],
+      "prerequisite_ids": [
+        "go-program-structure"
+      ],
+      "tags": [
+        "toolchain"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    },
+    {
+      "competency_id": "go-testing",
+      "name": "Testing with go test",
+      "description": "Write table-driven tests, run them with go test, and read failures to locate and fix defects.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "implementation",
+        "application",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "go",
+      "language_versions": [
+        "go1.27"
+      ],
+      "knowledge_entity_ids": [
+        "tool-go-test"
+      ],
+      "curriculum_objective_ids": [
+        "objective-tool-go-test"
+      ],
+      "prerequisite_ids": [
+        "go-functions-and-methods",
+        "go-toolchain"
+      ],
+      "tags": [
+        "toolchain",
+        "testing"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "go-go1-27-competencies@1.0.0"
+    }
+  ],
+  "relationships": []
+}

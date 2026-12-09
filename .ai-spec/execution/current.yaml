@@ -111,3 +111,25 @@ pr_16_review_fixes:
     check_ai_spec: "passed"
     validate_repository: "passed"
     markdown: "markdownlint and lychee not run locally (no Node.js); CI is the reading."
+
+work_001_session:
+  id: work-001-2026-12-09
+  branch: feature/work-001-go-competency-taxonomy
+  feature: FEATURE-017
+  status: implemented
+  done:
+    - "Discovery: assignment generation needed only a profile with competencies; a hand-built one-competency profile generated a draft. Curriculum approval (WORK-002) is not required by generation."
+    - "Developer decided Q-016 (group by concept), Q-017 (explicit load commands), Q-018 (reviewer recorded as GitHub handle after review)."
+    - "Added competency-taxonomy schema, competency/taxonomy.py, `student profile init --taxonomy`, `competency taxonomy list|show|apply`, and the Go taxonomy (18 competencies, all 56 objectives, each mapped once), shipped as review status `draft`."
+    - "Docs: COMPETENCY_SPECIFICATION.md (bundled taxonomies section, CLI) and GETTING_STARTED.md (assignment walkthrough, verified by real CLI runs)."
+  verification:
+    pytest: "252 passed, 0 failed, 0 skipped (.venv/bin/pytest -q), 116 s"
+    ruff: "check and format clean"
+    mypy: "no issues in 59 source files"
+    check_ai_spec: "passed"
+    validate_repository: "passed"
+    mutation_checks:
+      - "Disabling the empty-profile guard in apply_taxonomy turns a test red."
+      - "Disabling the approval guard in apply_taxonomy turns a test red."
+    markdown: "markdownlint and lychee not run locally (no Node.js); scratch check passed."
+  approved: "Maintainer approved the Go taxonomy on 2026-12-09; review metadata records ChrisJokinen (Q-018). FEATURE-017 implemented; WORK-001 done."

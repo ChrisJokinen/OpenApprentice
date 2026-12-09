@@ -1,0 +1,78 @@
+id: FEATURE-017
+name: "Go competency taxonomy and a CLI path to load it"
+status: approved
+approval: approved          # blocking questions are 0; decided by Q-016..Q-018 on 2026-12-09
+created: "2026-12-09"
+work_item: WORK-001
+
+purpose: >
+  Let a learner create a competency profile that contains a reviewed Go
+  competency taxonomy, so `apprentice assignment generate` works from the
+  CLI. Today the profile is always empty and generation fails with
+  "No competency is mapped to this objective" (F-001).
+
+charter_success_criteria: [8, 9, 10]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-005, Q-006, Q-016, Q-017, Q-018]
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-008, BUSINESS-010]
+  security: [SECURITY-001, SECURITY-009]
+  architecture: [ARCH-005]
+
+resolves_observations: [F-001]
+
+design: >
+  A taxonomy is packaged content (ADR 0006, ADR 0010): one JSON document per
+  taxonomy under `src/open_apprentice/taxonomies/`, validated by a new
+  `competency-taxonomy` JSON Schema. It names its language, language version,
+  and curriculum revision, carries a CC BY 4.0 license and review metadata
+  (status, reviewer, date), and lists competencies in the existing
+  competency-profile format. Loading validates the document, the taxonomy
+  graph, and every knowledge entity and objective reference against the
+  named curriculum and its knowledge snapshot. Only a taxonomy whose review
+  status is `approved` can be applied to a profile.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the bundled Go taxonomy"
+    when: "it is loaded"
+    then: "it passes schema, graph, knowledge-model, and curriculum validation, and every objective in go-go1-27-curriculum@0.1.0 maps to at least one competency"
+  - id: AC-2
+    given: "a new environment"
+    when: "`apprentice student profile init --taxonomy go-go1-27-competencies` runs"
+    then: "the profile contains the taxonomy's competencies and its taxonomy version, and `apprentice assignment generate go-go1-27-curriculum <objective>` saves a draft"
+  - id: AC-3
+    given: "an existing profile with no competencies, evidence, or evaluations"
+    when: "`apprentice competency taxonomy apply <id>` runs"
+    then: "the competencies are added and nothing else in the profile changes"
+  - id: AC-4
+    given: "a profile that already has competencies, evidence, or evaluations"
+    when: "`apprentice competency taxonomy apply` runs"
+    then: "it refuses with an actionable error and the profile file is unchanged"
+  - id: AC-5
+    given: "a taxonomy whose review status is not `approved`"
+    when: "it is applied or used at init"
+    then: "it is refused with an error naming the review requirement"
+  - id: AC-6
+    given: "a taxonomy document with an unknown knowledge entity, an unknown objective, a prerequisite cycle, or a schema violation"
+    when: "it is loaded"
+    then: "a typed error names the problem"
+  - id: AC-7
+    given: "an installed package"
+    when: "`apprentice competency taxonomy list` and `show <id>` run"
+    then: "they list bundled taxonomies with version, language, curriculum, review status, and license, and show each competency with its objectives and prerequisites"
+
+out_of_scope:
+  - "Software engineering competencies (BUSINESS-008 tracks them separately; a later work item)."
+  - "Changing the taxonomy of a profile that already holds evidence (needs WORK-011 migrations)."
+  - "Approving the bundled curriculum (WORK-002); assignment generation does not require it."
+  - "Assessments, code execution, and agents (WORK-003, WORK-004, WORK-005)."
+  - "Loading taxonomies from installed content packages (WORK-013)."
+
+dependencies: [FEATURE-009, FEATURE-011, FEATURE-012]
+decisions:
+  - docs/architecture/decisions/0017-competency-and-student-profile.md
+  - docs/architecture/decisions/README.md

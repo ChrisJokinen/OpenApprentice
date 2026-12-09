@@ -188,3 +188,39 @@ questions:
     decided_by: developer
     date: "2026-12-08"
     follow_up: [WORK-013]
+
+  - id: Q-016
+    category: content
+    question: "How should the Go competency taxonomy map to the bundled curriculum's 56 overlapping objectives?"
+    answer: >-
+      Group by concept: about 18 Go competencies, each covering the
+      overlapping objectives for one concept, with prerequisites between
+      competencies. Every curriculum objective is covered. The groupings and
+      prerequisites are authored (inferred) and reviewed by the maintainer in
+      the pull request.
+    decided_by: developer
+    date: "2026-12-09"
+    follow_up: [WORK-001]
+
+  - id: Q-017
+    category: scope
+    question: "How does a learner load a bundled taxonomy into their competency profile?"
+    answer: >-
+      Explicitly. `apprentice student profile init --taxonomy <id>` for a new
+      profile, and `apprentice competency taxonomy list|show|apply`. `apply`
+      fills an existing profile only when it has no competencies, evidence,
+      or evaluations; otherwise it refuses, because changing a populated
+      profile needs schema migration (WORK-011).
+    decided_by: developer
+    date: "2026-12-09"
+    follow_up: [WORK-001]
+
+  - id: Q-018
+    category: governance
+    question: "Which reviewer name is recorded in the approval metadata of AI-drafted project content?"
+    answer: >-
+      The maintainer's public GitHub handle, `ChrisJokinen`, recorded only
+      after the maintainer has reviewed the content in its pull request.
+    decided_by: developer
+    date: "2026-12-09"
+    follow_up: [WORK-001]
