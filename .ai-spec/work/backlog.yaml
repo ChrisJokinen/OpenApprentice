@@ -17,9 +17,11 @@ items:
     why: "The learning loop stops at assignment generation without them (F-001)."
     success_criteria: [8, 9, 10]
     rules: [BUSINESS-001, BUSINESS-008, BUSINESS-010]
-    blocked_by: [Q-005, Q-006]
+    blocked_by: []
     order: 1
-    status: proposed
+    status: in_progress
+    feature: FEATURE-017
+    note: "Decided by Q-016..Q-018 on 2026-12-09; Q-005 and Q-006 answered on 2026-12-08."
 
   - id: WORK-002
     title: Approval path for the bundled Go curriculum

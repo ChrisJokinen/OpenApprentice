@@ -16,6 +16,7 @@ facts:
     evidence: [src/open_apprentice/cli.py, docs/COMPETENCY_SPECIFICATION.md, src/open_apprentice/curricula/go-go1-27.json]
     confidence: observed
     how: "Real CLI run in a scratch environment, 2026-12-07."
+    note: "Addressed by FEATURE-017 (WORK-001): with an approved taxonomy loaded, `assignment generate` saves a draft (verified 2026-12-09 with an approved test copy)."
 
   - id: F-002
     statement: >-

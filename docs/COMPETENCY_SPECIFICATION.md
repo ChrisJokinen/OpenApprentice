@@ -142,8 +142,10 @@ not removed.
 ## CLI
 
 ```text
-apprentice student profile init|show|validate|export|import|delete
+apprentice student profile init [--taxonomy TAXONOMY_ID]
+apprentice student profile show|validate|export|import|delete
 apprentice competency list|show|status|history|evidence
+apprentice competency taxonomy list|show|apply
 apprentice strengths
 apprentice weaknesses
 apprentice gaps
@@ -153,10 +155,40 @@ apprentice gaps
 available for exports; CLI reports never present averages as a global
 programming proficiency score.
 
+## Bundled taxonomies
+
+A competency taxonomy ships as content in `src/open_apprentice/taxonomies/`,
+validated by `competency-taxonomy.schema.json`. Each document names its
+language version and the exact curriculum revision it maps, carries its
+license (CC BY 4.0 for project-original material) and provenance, and records
+review metadata: `status` (`draft` or `approved`), `reviewer`, `reviewed_on`,
+and `method`. An approved taxonomy names its reviewer and date; a draft names
+neither. Competency and relationship entries use the same definitions as the
+competency profile, and each competency's `taxonomy_version` is the
+taxonomy's `id@version` label.
+
+Loading validates the schema, the taxonomy graph, and every knowledge entity
+and curriculum objective reference against the curriculum revision the
+taxonomy names and its knowledge snapshot. Only an approved taxonomy can be
+used. `student profile init --taxonomy ID` creates a profile that starts with
+it; `competency taxonomy apply ID` adds it to an existing profile only when
+that profile has no competencies, relationships, evidence, evaluations, or
+cross-language mappings. A populated profile is refused unchanged, because
+changing it needs a schema migration that does not exist yet.
+
+The Go taxonomy `go-go1-27-competencies` groups the 56 objectives of
+`go-go1-27-curriculum@0.1.0` into 18 concept-level competencies, so each
+concept is tracked once rather than once per overlapping objective. Every
+objective maps to exactly one competency. The groupings, prerequisites,
+dimensions, and criticality are authored judgments that a maintainer reviews
+before the taxonomy is approved. It covers programming-language competencies
+only; software engineering competencies are tracked separately and are not
+bundled yet.
+
 ## Known limitations and future interfaces
 
-There are no assignment or assessment producers, no taxonomy bundle for Go,
-no automatic links from refresher/migration records, no AI-assisted summary
+There are no assignment or assessment producers, no bundled software
+engineering competencies, no automatic links from refresher/migration records, no AI-assisted summary
 integration, no schema migration beyond version 1, and no shipped complete
 competency taxonomy. The typed evidence and
 evaluation contracts are the future assignment/assessment integration

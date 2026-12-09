@@ -686,23 +686,12 @@ class StudentCompetencyProfile:
 def profile_from_dict(raw: dict[str, object]) -> StudentCompetencyProfile:
     """Build a typed profile after its external schema has been validated."""
     competencies = tuple(
-        _competency_from_dict(cast(dict[str, object], item))
+        competency_from_dict(cast(dict[str, object], item))
         for item in cast(list[object], raw["competencies"])
     )
     relationships = tuple(
-        CompetencyRelationship(
-            source_id=str(item["source_id"]),
-            target_id=str(item["target_id"]),
-            relationship_type=CompetencyRelationshipType(
-                str(item["relationship_type"])
-            ),
-            rationale=str(item["rationale"]),
-            evidence_refs=tuple(cast(list[str], item["evidence_refs"])),
-        )
-        for item in (
-            cast(dict[str, object], value)
-            for value in cast(list[object], raw["relationships"])
-        )
+        relationship_from_dict(cast(dict[str, object], value))
+        for value in cast(list[object], raw["relationships"])
     )
     evidence = tuple(
         _evidence_from_dict(cast(dict[str, object], item))
@@ -757,7 +746,17 @@ def profile_from_dict(raw: dict[str, object]) -> StudentCompetencyProfile:
     )
 
 
-def _competency_from_dict(raw: dict[str, object]) -> Competency:
+def relationship_from_dict(raw: dict[str, object]) -> CompetencyRelationship:
+    return CompetencyRelationship(
+        source_id=str(raw["source_id"]),
+        target_id=str(raw["target_id"]),
+        relationship_type=CompetencyRelationshipType(str(raw["relationship_type"])),
+        rationale=str(raw["rationale"]),
+        evidence_refs=tuple(cast(list[str], raw["evidence_refs"])),
+    )
+
+
+def competency_from_dict(raw: dict[str, object]) -> Competency:
     return Competency(
         competency_id=str(raw["competency_id"]),
         name=str(raw["name"]),

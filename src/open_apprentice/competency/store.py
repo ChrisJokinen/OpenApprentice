@@ -14,6 +14,7 @@ from open_apprentice.competency.models import (
     StudentCompetencyProfile,
     profile_from_dict,
 )
+from open_apprentice.competency.taxonomy import TaxonomyDocument, apply_taxonomy
 from open_apprentice.environment import (
     LocalEnvironment,
     atomic_write,
@@ -48,6 +49,16 @@ class LocalCompetencyStore:
                     "A competency profile already exists; records are preserved."
                 )
             self._write(profile, overwrite=False)
+
+    def apply_taxonomy(self, document: TaxonomyDocument) -> StudentCompetencyProfile:
+        """Add an approved taxonomy to an existing profile that holds nothing yet."""
+        with self._lock():
+            current = self.load()
+            if current is None:
+                raise InvalidInputError("Create a student competency profile first.")
+            updated = apply_taxonomy(current, document)
+            self._write(updated)
+            return updated
 
     def append_evidence(self, evidence: CompetencyEvidence) -> StudentCompetencyProfile:
         with self._lock():
