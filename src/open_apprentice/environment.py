@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import platform
@@ -89,19 +90,42 @@ def utc_now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def schema_document(contract: str) -> dict[str, Any]:
+def _schema_file(contract: str) -> str:
     try:
-        resource = files("open_apprentice").joinpath("schemas", SCHEMAS[contract])
+        return SCHEMAS[contract]
     except KeyError as exc:
         raise ConfigurationError(f"Unknown configuration contract: {contract}") from exc
+
+
+def _load_packaged_schema(filename: str) -> dict[str, Any]:
+    resource = files("open_apprentice").joinpath("schemas", filename)
     with resource.open("r", encoding="utf-8") as schema_file:
-        schema = cast(dict[str, Any], json.load(schema_file))
+        return cast(dict[str, Any], json.load(schema_file))
+
+
+def schema_document(contract: str) -> dict[str, Any]:
+    """Return a fresh, checked copy of a contract's schema; callers may change it."""
+    schema = _load_packaged_schema(_schema_file(contract))
     jsonschema.Draft202012Validator.check_schema(schema)
     return schema
 
 
+@functools.cache
+def packaged_validator(filename: str) -> jsonschema.Draft202012Validator:
+    """Build one validator per packaged schema file and reuse it.
+
+    Packaged schemas do not change while the process runs, so the schema is
+    checked once here instead of on every validation (F-005, WORK-014).
+    """
+    schema = _load_packaged_schema(filename)
+    jsonschema.Draft202012Validator.check_schema(schema)
+    return jsonschema.Draft202012Validator(
+        schema, format_checker=jsonschema.FormatChecker()
+    )
+
+
 def validate_document(document: object, contract: str) -> None:
-    schema = schema_document(contract)
+    validator = packaged_validator(_schema_file(contract))
     if not isinstance(document, dict):
         raise ConfigurationError(f"{contract} must contain a YAML or JSON object.")
     version = document.get("schema_version")
@@ -111,9 +135,6 @@ def validate_document(document: object, contract: str) -> None:
             f"this CLI supports version {SCHEMA_VERSION}. Preserve the file and "
             "migrate it explicitly before retrying."
         )
-    validator = jsonschema.Draft202012Validator(
-        schema, format_checker=jsonschema.FormatChecker()
-    )
     errors = sorted(validator.iter_errors(document), key=lambda error: list(error.path))
     if errors:
         issue = errors[0]
