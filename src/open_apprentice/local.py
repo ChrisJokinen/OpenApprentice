@@ -22,7 +22,6 @@ from open_apprentice.environment import (
     atomic_write,
     detect_environment,
     detect_language,
-    detected_tools,
     language_ids,
     language_metadata,
     load_json,
@@ -30,6 +29,7 @@ from open_apprentice.environment import (
     new_session,
     resolve_workspace,
     safe_child,
+    tool_detections,
     utc_now,
     validate_document,
     write_json,
@@ -631,7 +631,13 @@ class LocalServices:
                 language_id,
                 str(language["version"]) if language["version"] else None,
             )
-            status = "available" if detection["available"] else "unavailable"
+            status = (
+                "toolchain detection not supported"
+                if not detection.get("detection_supported", True)
+                else "available"
+                if detection["available"]
+                else "unavailable"
+            )
             if detection.get("version"):
                 status += f"; installed {detection['version']}"
             if detection["version_compatible"] is False:
@@ -722,9 +728,8 @@ class LocalServices:
                         )
         else:
             errors.append("No initialized environment was found.")
-        for tool in detected_tools():
-            result = environment.get(tool)
-            if isinstance(result, dict) and not result["available"]:
+        for tool, result in tool_detections(environment):
+            if not result["available"]:
                 if tool == "git":
                     warnings.append(
                         "Git is unavailable; repository-based workflows cannot run."
@@ -761,7 +766,9 @@ class LocalServices:
                             str(selected_language),
                             str(language["version"]) if language["version"] else None,
                         )
-                        if not detection["available"]:
+                        if not detection.get("detection_supported", True):
+                            pass  # the adapter declares no toolchain detection
+                        elif not detection["available"]:
                             warnings.append(
                                 f"Selected language tool {selected_language!r} "
                                 "is unavailable."

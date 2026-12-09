@@ -257,11 +257,20 @@ class LanguageDiscoveryEngine:
     def _toolchain_candidate(
         self, project_path: Path
     ) -> IdentificationCandidate | None:
-        """With no project markers, accept the one language whose tool is on PATH."""
+        """With no project markers, accept the one language whose tool is on PATH.
+
+        Only adapters that declare identification, toolchain detection, and
+        project inspection take part, since this fallback does all three.
+        """
         available = [
             adapter
             for adapter in self.registry.adapters()
-            if AdapterCapability.PROJECT_INSPECTION in adapter.capabilities
+            if {
+                AdapterCapability.IDENTIFICATION,
+                AdapterCapability.TOOLCHAIN_DETECTION,
+                AdapterCapability.PROJECT_INSPECTION,
+            }
+            <= adapter.capabilities
             and which(adapter.probe.executable)
         ]
         if len(available) != 1:
@@ -278,7 +287,11 @@ class LanguageDiscoveryEngine:
         )
 
     def _unidentified_message(self) -> str:
-        adapters = self.registry.adapters()
+        adapters = tuple(
+            item
+            for item in self.registry.adapters()
+            if AdapterCapability.IDENTIFICATION in item.capabilities
+        )
         choices = ", ".join(f"`{item.language_id}`" for item in adapters) or "none"
         markers = ", ".join(
             sorted(

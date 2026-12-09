@@ -8,7 +8,6 @@ import logging
 import logging.handlers
 import os
 import platform
-import shutil
 import sys
 import traceback
 from collections.abc import Sequence
@@ -80,12 +79,12 @@ from open_apprentice.environment import (
     atomic_write,
     detect_environment,
     detect_language,
-    detected_tools,
     initialize_environment,
     language_ids,
     language_metadata,
     provider_metadata,
     safe_child,
+    tool_detections,
     utc_now,
     validate_document,
 )
@@ -3223,10 +3222,7 @@ def _print_key_values(items: dict[str, object]) -> None:
 def _print_detection(report: dict[str, object]) -> None:
     for key in ("operating_system", "architecture", "python"):
         print(f"{key.replace('_', ' ').capitalize()}: {report[key]}")
-    for name in detected_tools():
-        result = report.get(name)
-        if not isinstance(result, dict):
-            continue
+    for name, result in tool_detections(report):
         state = "available" if result["available"] else "not found"
         version = f" — {result['version']}" if result.get("version") else ""
         print(f"{name.capitalize()}: {state}{version}")
@@ -3355,9 +3351,8 @@ def _run_init(args: argparse.Namespace, interactive: bool, quiet: bool) -> int:
         print(f"{action} OpenApprentice environment at {environment.root}")
         print(f"Workspace: {config['workspace']}")
         available_tools: list[str] = []
-        for tool in detected_tools():
-            result = detection.get(tool)
-            if isinstance(result, dict) and result.get("available"):
+        for tool, result in tool_detections(detection):
+            if result.get("available"):
                 available_tools.append(tool)
         print(f"Detected tools: {', '.join(available_tools) or 'none'}")
         if not language and not already_initialized:
@@ -3789,7 +3784,13 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                     if language_list_item.get("version")
                     else None,
                 )
-                state = "available" if tool_availability["available"] else "unavailable"
+                state = (
+                    "toolchain detection not supported"
+                    if not tool_availability.get("detection_supported", True)
+                    else "available"
+                    if tool_availability["available"]
+                    else "unavailable"
+                )
                 if tool_availability["version_compatible"] is False:
                     state += f"; version conflict ({tool_availability['version']})"
                 version = (
@@ -3833,10 +3834,14 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                 if selected_language_entry.get("version")
                 else None,
             )
-            print(
-                "Integration: "
-                f"{'available' if detection['available'] else 'unavailable'}"
+            integration = (
+                "toolchain detection not supported"
+                if not detection.get("detection_supported", True)
+                else "available"
+                if detection["available"]
+                else "unavailable"
             )
+            print(f"Integration: {integration}")
             if detection.get("version"):
                 print(f"Installed version: {detection['version']}")
             if detection["version_compatible"] is False:
@@ -3893,10 +3898,15 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
                 print(f"Language: {args.language_id}")
                 print(f"Registered: {'yes' if is_registered else 'no'}")
                 if cached is None:
-                    print(
-                        f"Detected toolchain executable: "
-                        f"{'yes' if shutil.which(args.language_id) else 'no'}"
+                    probe = detect_language(args.language_id)
+                    detected = (
+                        "not supported by the adapter"
+                        if not probe["detection_supported"]
+                        else "yes"
+                        if probe["available"]
+                        else "no"
                     )
+                    print(f"Detected toolchain executable: {detected}")
                     print("Discovery: not yet performed")
                     print("Outstanding gaps: no cached discovery evidence")
                 else:

@@ -173,3 +173,18 @@ work_007_session:
   observed_not_changed:
     - "cli.py `curriculum generate --language` and `refresh LANGUAGE` default to the literal \"go\". These choose content from the knowledge store, not an adapter, and are not comparisons, so the AC-6 guard allows them; content-package loading (WORK-013) is the place to revisit."
     - "Backlog WORK-002..006 still list answered questions (Q-001..Q-006) in blocked_by; not edited on this branch."
+  review_follow_up:
+    source: "Copilot review on PR #19, 8 comments, all verified against the code"
+    fixed:
+      - "Unknown or unloaded language: detect_language keeps the full result shape (version_compatible, detection_supported)."
+      - "Language detections moved under report['languages'], so an adapter id cannot overwrite host or provider facts."
+      - "Documentation source IDs must be unique across adapters (shared source cache)."
+      - "Registry validates capabilities and builds every record before changing state; a refused adapter leaves it unchanged."
+      - "`language status` probes the adapter executable, not the language id."
+      - "Adapters without toolchain detection are never probed; list, show, status, and doctor say detection is not supported."
+      - "Toolchain fallback requires identification, toolchain detection, and project inspection."
+      - "Automatic identification uses only adapters that declare identification; an explicit choice still works and adds marker evidence only with that capability (partial adoption)."
+    tests: "6 regression tests added; each fails on the pre-fix source."
+    existing_test_changed: "test_offline_cli_discovery_does_not_claim_documentation_was_retrieved patched open_apprentice.cli.shutil.which; status now probes via environment, so the patch target moved to open_apprentice.environment.shutil.which. Same intent."
+    verification: "273 passed; ruff, mypy, validate_repository, check_ai_spec clean; Go discovery output still identical across 8 scenarios."
+

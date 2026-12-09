@@ -497,12 +497,17 @@ def language_metadata(language_id: str) -> dict[str, object] | None:
     if language_id not in registry.ids():
         return None
     adapter = registry.get(language_id)
+    from open_apprentice.language_intelligence.contract import AdapterCapability
+
     return {
         "id": adapter.language_id,
         "name": adapter.display_name,
         "executable": adapter.probe.executable,
         "version_arguments": list(adapter.probe.version_arguments),
         "version_pattern": adapter.probe.version_pattern,
+        "toolchain_detection": (
+            AdapterCapability.TOOLCHAIN_DETECTION in adapter.capabilities
+        ),
     }
 
 
@@ -514,20 +519,50 @@ def language_ids() -> tuple[str, ...]:
 
 
 def detected_tools() -> tuple[str, ...]:
-    """Executables that environment detection reports, from the registries."""
-    return (
-        "git",
-        *(str(item["id"]) for item in provider_metadata()),
-        *language_ids(),
-    )
+    """Top-level executables that environment detection reports: git and providers.
+
+    Language toolchains are reported separately under ``languages``, so an
+    adapter's identifier can never overwrite a host fact or a provider result.
+    """
+    return ("git", *(str(item["id"]) for item in provider_metadata()))
+
+
+def language_detections(report: dict[str, object]) -> dict[str, dict[str, object]]:
+    """The per-language toolchain results of an environment report."""
+    languages = report.get("languages")
+    if not isinstance(languages, dict):
+        return {}
+    return {
+        str(language_id): result
+        for language_id, result in languages.items()
+        if isinstance(result, dict)
+    }
+
+
+def tool_detections(report: dict[str, object]) -> list[tuple[str, dict[str, object]]]:
+    """Git, provider, and language toolchain results of a report, in that order."""
+    tools = [
+        (name, result)
+        for name in detected_tools()
+        if isinstance(result := report.get(name), dict)
+    ]
+    return tools + list(language_detections(report).items())
 
 
 def detect_language(
     language_id: str, selected_version: str | None = None
 ) -> dict[str, object]:
     metadata = language_metadata(language_id)
-    if metadata is None:
-        return {"available": False, "executable": None, "version": None}
+    if metadata is None or not metadata["toolchain_detection"]:
+        return {
+            "available": False,
+            "executable": None if metadata is None else metadata["executable"],
+            "version": None,
+            "language_id": language_id,
+            "selected_version": selected_version,
+            "version_compatible": None,
+            "detection_supported": False,
+        }
     executable = str(metadata["executable"])
     raw_arguments = metadata.get("version_arguments", ["--version"])
     arguments = (
@@ -547,6 +582,7 @@ def detect_language(
         "language_id": language_id,
         "version": reported_version or detection.get("version"),
         "selected_version": selected_version,
+        "detection_supported": True,
     }
     if selected_version and reported_version:
         selected_parts = re.findall(r"\d+", selected_version)
@@ -561,7 +597,11 @@ def detect_language(
 
 
 def detect_environment() -> dict[str, object]:
-    """Host facts, git, every registered provider, and every loaded language."""
+    """Host facts, git, every registered provider, and language toolchains.
+
+    Language results sit under ``languages``, keyed by language id, and only
+    for adapters that declare toolchain detection.
+    """
     report: dict[str, object] = {
         "operating_system": platform.system() or "unknown",
         "architecture": platform.machine() or "unknown",
@@ -572,15 +612,20 @@ def detect_environment() -> dict[str, object]:
         report[str(provider["id"])] = detect_command(
             str(provider["executable"]), ["--version"]
         )
+    languages: dict[str, object] = {}
     for language_id in language_ids():
-        metadata = language_metadata(language_id) or {}
-        arguments = metadata.get("version_arguments", ["--version"])
-        report[language_id] = detect_command(
-            str(metadata.get("executable", language_id)),
+        metadata = language_metadata(language_id)
+        # An adapter that does not declare toolchain detection is never run.
+        if metadata is None or not metadata["toolchain_detection"]:
+            continue
+        arguments = metadata["version_arguments"]
+        languages[language_id] = detect_command(
+            str(metadata["executable"]),
             [str(part) for part in arguments]
             if isinstance(arguments, list)
             else ["--version"],
         )
+    report["languages"] = languages
     report["framework_version"] = __version__
     report["python_supported"] = sys.version_info >= (3, 11)
     return report

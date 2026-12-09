@@ -71,6 +71,20 @@ def _builtin_factories() -> tuple[AdapterFactory, ...]:
     return (GoLanguageAdapter,)
 
 
+def _capabilities(
+    adapter: LanguageAdapter, language_id: str, distribution: str
+) -> frozenset[AdapterCapability]:
+    declared = getattr(adapter, "capabilities", None)
+    if not isinstance(declared, frozenset | set) or not all(
+        isinstance(item, AdapterCapability) for item in declared
+    ):
+        raise InvalidInputError(
+            f"Language adapter {language_id!r} from {distribution} must declare "
+            "its capabilities as a set of AdapterCapability values."
+        )
+    return frozenset(declared)
+
+
 class LanguageAdapterRegistry:
     """Hold adapter factories by language; refuse duplicates and unknown contracts."""
 
@@ -84,6 +98,7 @@ class LanguageAdapterRegistry:
         self._adapters: dict[str, LanguageAdapter] = {}
         self._loaded: dict[str, LoadedAdapter] = {}
         self._failures: list[AdapterLoadFailure] = []
+        self._source_owners: dict[str, str] = {}
         for factory in _builtin_factories() if builtins is None else builtins:
             self.register(
                 factory,
@@ -124,7 +139,8 @@ class LanguageAdapterRegistry:
                 f"Language adapter {language_id!r} from {distribution} does not "
                 "implement the language adapter contract."
             )
-        if AdapterCapability.TEST_EXECUTION in adapter.capabilities:
+        capabilities = _capabilities(adapter, language_id, distribution)
+        if AdapterCapability.TEST_EXECUTION in capabilities:
             raise InvalidInputError(
                 f"Language adapter {language_id!r} declares test execution, which "
                 "is reserved and not part of contract version 1."
@@ -136,17 +152,39 @@ class LanguageAdapterRegistry:
                 f"{existing.distribution}; uninstall one of the adapters from "
                 f"{existing.distribution} and {distribution}."
             )
-        self._factories[language_id] = factory
-        self._adapters[language_id] = adapter
-        self._loaded[language_id] = LoadedAdapter(
+        source_ids: dict[str, str] = {}
+        if AdapterCapability.DOCUMENTATION_SOURCES in capabilities:
+            for source in adapter.documentation_sources():
+                if source.language_id != language_id:
+                    raise InvalidInputError(
+                        f"Language adapter {language_id!r} from {distribution} "
+                        f"registers source {source.source_id!r} for another "
+                        "language."
+                    )
+                owner = self._source_owners.get(source.source_id)
+                if owner is not None or source.source_id in source_ids:
+                    raise InvalidInputError(
+                        f"Documentation source {source.source_id!r} from "
+                        f"{distribution} is already registered for "
+                        f"{owner or language_id!r}; source IDs share one cache and "
+                        "must be unique across adapters."
+                    )
+                source_ids[source.source_id] = language_id
+        # Build every record before changing any state, so a refused adapter
+        # leaves the registry exactly as it was.
+        loaded = LoadedAdapter(
             language_id=language_id,
-            display_name=adapter.display_name,
+            display_name=str(adapter.display_name),
             contract_version=adapter.contract_version,
             distribution=distribution,
             distribution_version=distribution_version,
             origin=origin,
-            capabilities=tuple(sorted(item.value for item in adapter.capabilities)),
+            capabilities=tuple(sorted(item.value for item in capabilities)),
         )
+        self._factories[language_id] = factory
+        self._adapters[language_id] = adapter
+        self._loaded[language_id] = loaded
+        self._source_owners.update(source_ids)
         return adapter
 
     def _load_entry_point(self, entry_point: _EntryPoint) -> None:

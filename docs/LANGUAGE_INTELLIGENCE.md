@@ -232,8 +232,13 @@ commands. Install adapters only from sources you trust, as with any Python
 package. Adapters are never loaded from course or content packages, and they
 ship no knowledge models, curricula, or taxonomies; those are content.
 
-The registry refuses an adapter for a language that is already provided and
-an adapter built for a contract version it does not support. An adapter that
+The registry refuses an adapter for a language that is already provided, an
+adapter built for a contract version it does not support, and a
+documentation source ID another adapter already uses, because source
+metadata shares one cache. Only adapters that declare identification take
+part in automatic identification, and only adapters that declare toolchain
+detection are probed by `init`, `doctor`, and `language status`; their
+results are reported per language, apart from host and provider facts. An adapter that
 fails to import or is refused is reported and skipped; Go and the rest of the
 CLI keep working. `apprentice doctor` and `apprentice language list` show
 every loaded adapter with its language, distribution name and version, and

@@ -351,7 +351,7 @@ def test_offline_cli_discovery_does_not_claim_documentation_was_retrieved(
     monkeypatch.setattr(
         "open_apprentice.language_intelligence.go.shutil.which", lambda _: None
     )
-    monkeypatch.setattr("open_apprentice.cli.shutil.which", lambda _: None)
+    monkeypatch.setattr("open_apprentice.environment.shutil.which", lambda _: None)
 
     assert (
         main(

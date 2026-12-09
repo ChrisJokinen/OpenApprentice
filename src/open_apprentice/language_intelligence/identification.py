@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from open_apprentice.language_intelligence.contract import AdapterCapability
 from open_apprentice.language_intelligence.go import (  # compatibility re-export
     parse_go_module as parse_go_module,
 )
@@ -50,19 +51,31 @@ class LanguageIdentifier:
         explicit_language_id: str | None = None,
         registered_language_ids: tuple[str, ...] = (),
     ) -> IdentificationResult:
-        adapters = {item.language_id: item for item in self.registry.adapters()}
         if explicit_language_id is not None:
-            adapter = adapters.get(explicit_language_id)
-            if adapter is None:
-                return IdentificationResult((), False, ())
-            explicit_evidence = [f"Explicit selection: {explicit_language_id}."]
-            manifest = next(
+            adapter = next(
                 (
-                    name
-                    for name in sorted(adapter.markers.manifests)
-                    if self._has_manifest(project_path, name)
+                    item
+                    for item in self.registry.adapters()
+                    if item.language_id == explicit_language_id
                 ),
                 None,
+            )
+            if adapter is None:
+                return IdentificationResult((), False, ())
+            # An explicit choice is the user's, not identification; markers add
+            # evidence only when the adapter declares identification.
+            explicit_evidence = [f"Explicit selection: {explicit_language_id}."]
+            manifest = (
+                next(
+                    (
+                        name
+                        for name in sorted(adapter.markers.manifests)
+                        if self._has_manifest(project_path, name)
+                    ),
+                    None,
+                )
+                if AdapterCapability.IDENTIFICATION in adapter.capabilities
+                else None
             )
             if manifest is not None:
                 explicit_evidence.append(f"Project contains {manifest}.")
@@ -80,6 +93,11 @@ class LanguageIdentifier:
                 (),
             )
 
+        adapters = {
+            item.language_id: item
+            for item in self.registry.adapters()
+            if AdapterCapability.IDENTIFICATION in item.capabilities
+        }
         manifests: set[str] = set()
         extensions: set[str] = set()
         if project_path.is_dir():

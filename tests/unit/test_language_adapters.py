@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import json
+import sys
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -18,7 +19,11 @@ from typing import Any
 import pytest
 
 from open_apprentice.cli import main
-from open_apprentice.environment import detect_environment, initialize_environment
+from open_apprentice.environment import (
+    detect_environment,
+    detect_language,
+    initialize_environment,
+)
 from open_apprentice.errors import InvalidInputError, UnsupportedCapabilityError
 from open_apprentice.language_intelligence import registry as registry_module
 from open_apprentice.language_intelligence.cache import DiscoveryCache
@@ -31,6 +36,7 @@ from open_apprentice.language_intelligence.contract import (
     ToolchainProbe,
 )
 from open_apprentice.language_intelligence.engine import LanguageDiscoveryEngine
+from open_apprentice.language_intelligence.identification import LanguageIdentifier
 from open_apprentice.language_intelligence.models import (
     Authority,
     DetectionMethod,
@@ -441,3 +447,144 @@ def test_no_core_module_compares_a_language_id_to_a_literal() -> None:
         "Language behavior belongs in a language adapter (ARCH-003): "
         + ", ".join(violations)
     )
+
+
+# Review follow-ups on PR #19: each test pins one reported defect.
+
+
+class ProbedAdapter(PhpLikeAdapter):
+    """Detects its toolchain with an executable whose name differs from its id."""
+
+    language_id = "probed"
+    capabilities = PhpLikeAdapter.capabilities | {AdapterCapability.TOOLCHAIN_DETECTION}
+    probe = ToolchainProbe(
+        executable=sys.executable,
+        version_arguments=("--version",),
+        version_pattern=r"(\d+\.\d+\.\d+)",
+    )
+
+    def documentation_sources(self) -> tuple[DocumentationSource, ...]:
+        return ()
+
+
+class PythonNamedAdapter(ProbedAdapter):
+    language_id = "python"
+
+
+def test_detection_of_an_unloaded_language_keeps_the_result_shape(
+    tmp_path: Path,
+    installed_plugins: list[Any],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    installed_plugins.append(FakeEntryPoint("phplike", PhpLikeAdapter))
+    root = tmp_path / "learning"
+    initialize_environment(root)
+    assert main(["language", "add", "phplike", "--path", str(root)]) == 0
+    installed_plugins.clear()  # the adapter is uninstalled afterwards
+    language_registry.cache_clear()
+
+    assert detect_language("phplike")["version_compatible"] is None
+    assert main(["language", "list", "--path", str(root)]) == 0
+    assert main(["language", "show", "phplike", "--path", str(root)]) == 0
+    assert main(["status", "--path", str(root)]) in {0, 1}
+    assert "phplike" in capsys.readouterr().out
+
+
+def test_language_detections_cannot_overwrite_host_or_provider_facts(
+    installed_plugins: list[Any],
+) -> None:
+    installed_plugins.append(FakeEntryPoint("python", PythonNamedAdapter))
+
+    report = detect_environment()
+
+    assert isinstance(report["python"], str)
+    languages = report["languages"]
+    assert isinstance(languages, dict)
+    assert set(languages) >= {"go", "python"}
+
+
+def test_adapter_without_toolchain_detection_is_never_probed(
+    installed_plugins: list[Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    installed_plugins.append(FakeEntryPoint("phplike", PhpLikeAdapter))
+    probed: list[str] = []
+
+    def record(executable: str, arguments: list[str]) -> dict[str, object]:
+        probed.append(executable)
+        return {"available": False, "executable": executable, "version": None}
+
+    monkeypatch.setattr("open_apprentice.environment.detect_command", record)
+
+    report = detect_environment()
+    detection = detect_language("phplike")
+
+    assert PhpLikeAdapter.probe.executable not in probed
+    assert "phplike" not in report["languages"]  # type: ignore[operator]
+    assert detection["detection_supported"] is False
+    assert detection["version_compatible"] is None
+
+
+def test_language_status_probes_the_adapter_executable(
+    tmp_path: Path,
+    installed_plugins: list[Any],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    installed_plugins.extend(
+        [
+            FakeEntryPoint("probed", ProbedAdapter),
+            FakeEntryPoint("phplike", PhpLikeAdapter),
+        ]
+    )
+    root = tmp_path / "learning"
+    initialize_environment(root)
+
+    main(["language", "status", "probed", "--path", str(root)])
+    probed = capsys.readouterr().out
+    main(["language", "status", "phplike", "--path", str(root)])
+    unsupported = capsys.readouterr().out
+
+    assert "Detected toolchain executable: yes" in probed
+    assert "Detected toolchain executable: not supported" in unsupported
+
+
+def test_refused_adapter_leaves_the_registry_unchanged() -> None:
+    class StringCapabilities(PhpLikeAdapter):
+        language_id = "strings"
+        capabilities = frozenset({"identification"})  # type: ignore[assignment]
+
+    class SameSourceId(PhpLikeAdapter):
+        language_id = "samesource"
+
+    registry = LanguageAdapterRegistry(builtins=(PhpLikeAdapter,))
+
+    with pytest.raises(InvalidInputError, match="AdapterCapability"):
+        registry.register(StringCapabilities, distribution="strings-pkg")
+    with pytest.raises(InvalidInputError, match="'phplike_manual'.*unique"):
+        registry.register(SameSourceId, distribution="same-pkg")
+
+    assert registry.ids() == ("phplike",)
+    assert [item.language_id for item in registry.loaded()] == ["phplike"]
+
+
+def test_identification_and_fallback_honor_declared_capabilities(
+    tmp_path: Path,
+) -> None:
+    class OnPathWithoutDetection(PhpLikeAdapter):
+        probe = ProbedAdapter.probe
+
+    project = _php_project(tmp_path)
+    sources_only = LanguageAdapterRegistry(builtins=(SourcesOnlyAdapter,))
+    no_detection = LanguageAdapterRegistry(builtins=(OnPathWithoutDetection,))
+    environment = initialize_environment(tmp_path / "environment")
+    empty = tmp_path / "empty"
+    empty.mkdir()
+
+    assert LanguageIdentifier(sources_only).identify(project).candidates == ()
+    explicit = LanguageIdentifier(sources_only).identify(
+        project, explicit_language_id="sourcesonly"
+    )
+    assert explicit.candidates[0].evidence == ("Explicit selection: sourcesonly.",)
+    with pytest.raises(InvalidInputError, match="No supported language"):
+        LanguageDiscoveryEngine(environment, registry=no_detection).discover(
+            project_path=empty
+        )
