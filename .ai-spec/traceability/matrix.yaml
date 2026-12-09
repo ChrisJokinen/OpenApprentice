@@ -87,7 +87,7 @@ links:
       - src/open_apprentice/schemas/competency-taxonomy.schema.json
       - src/open_apprentice/cli.py
     tests: [tests/unit/test_competency_taxonomy.py]
-    status: partial
+    status: implemented
     confidence: observed
-    note: "Code and tests complete; the bundled taxonomy stays `draft` until the maintainer reviews it, so loading it is refused until then."
+    note: "Bundled taxonomy approved by the maintainer (ChrisJokinen) on 2026-12-09."
 

@@ -116,7 +116,7 @@ work_001_session:
   id: work-001-2026-12-09
   branch: feature/work-001-go-competency-taxonomy
   feature: FEATURE-017
-  status: awaiting-review
+  status: implemented
   done:
     - "Discovery: assignment generation needed only a profile with competencies; a hand-built one-competency profile generated a draft. Curriculum approval (WORK-002) is not required by generation."
     - "Developer decided Q-016 (group by concept), Q-017 (explicit load commands), Q-018 (reviewer recorded as GitHub handle after review)."
@@ -132,4 +132,4 @@ work_001_session:
       - "Disabling the empty-profile guard in apply_taxonomy turns a test red."
       - "Disabling the approval guard in apply_taxonomy turns a test red."
     markdown: "markdownlint and lychee not run locally (no Node.js); scratch check passed."
-  awaiting: "Maintainer review of src/open_apprentice/taxonomies/go-go1-27-competencies.json. On approval: set review to approved with reviewer ChrisJokinen and the date (Q-018), mark FEATURE-017 traceability implemented, WORK-001 done."
+  approved: "Maintainer approved the Go taxonomy on 2026-12-09; review metadata records ChrisJokinen (Q-018). FEATURE-017 implemented; WORK-001 done."

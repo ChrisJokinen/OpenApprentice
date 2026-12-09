@@ -16,9 +16,9 @@
   ],
   "provenance": "AI-drafted (Claude Code) on 2026-12-09 from the bundled Go knowledge model and curriculum go-go1-27-curriculum@0.1.0. Groupings, prerequisites, dimensions, and criticality are authored judgments (confidence: inferred) and require maintainer review (Q-006, Q-016).",
   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "reviewed_on": null,
+    "status": "approved",
+    "reviewer": "ChrisJokinen",
+    "reviewed_on": "2026-12-09",
     "method": "maintainer pull request review (Q-006)"
   },
   "competencies": [
