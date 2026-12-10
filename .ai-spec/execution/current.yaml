@@ -223,7 +223,7 @@ work_018_session:
 work_002_session:
   id: work-002-2026-12-10
   branch: feature/work-002-bundled-curriculum-approval
-  status: awaiting_review
+  status: implemented
   discovery:
     - "Observed: build_learning_state (learning plan/recommend) requires an approved or published curriculum; assignment generation does not. WORK-002's original 'why' was stale and is corrected."
     - "Observed: approval was local-only (events bound to the content digest), the store refused shipped files with any status but draft/generated, and ADR 0015 left organization-wide approval unresolved."
@@ -243,5 +243,10 @@ work_002_session:
     validate_repository: "passed"
     mutation_check: "Letting a project approval override a local history fails AC-2; refusing an `approved` initial event fails AC-3."
     cli_smoke: "With a temporary record: list/show report approved, history shows the project approval, learning plan saves a path; without it learning plan is refused. Temporary record removed."
-  pending:
-    - "Maintainer reviews the 56 objectives in the PR; then add src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.1.0.json naming ChrisJokinen."
+  maintainer_review:
+    date: "2026-12-10"
+    result: "Approved go-go1-27-curriculum@0.1.0: 12 objectives as is, 44 with notes, learning paths with a note; none rejected. Stepped through objective by objective with explanations and options."
+    record: src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.1.0.json
+    notes: docs/reviews/go-go1-27-curriculum-0.1.0.md
+    follow_up: "WORK-019 revises the curriculum from the notes."
+    tests_changed: "Tests that exercise the bundled revision's local review lifecycle, or the state before approval, now hide the shipped record (test_curriculum store fixture and test_go_bundled_artifact_and_cli; an autouse fixture in test_curriculum_approval). New tests check that the shipped record matches and the bundled curriculum is approved."

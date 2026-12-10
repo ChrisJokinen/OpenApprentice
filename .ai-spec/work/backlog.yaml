@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-10"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-019
+  next_free_id: WORK-020
 
 items:
   - id: WORK-001
@@ -30,9 +30,9 @@ items:
     rules: [BUSINESS-010]
     blocked_by: []
     order: 1
-    status: in_progress
+    status: done
     feature: FEATURE-018
-    note: "2026-12-10: project approval record mechanism (ADR 0024, Q-019..Q-021) implemented; awaiting the maintainer's review of the 56 objectives before the approval record is added."
+    note: "2026-12-10: project approval records (ADR 0024, Q-019..Q-021). The maintainer reviewed all 56 objectives and 6 paths in PR #21 and approved go-go1-27-curriculum@0.1.0 with notes (docs/reviews/go-go1-27-curriculum-0.1.0.md); the approval record ships, so learning plan works with the bundled curriculum. Fixes go to WORK-019."
 
   - id: WORK-003
     title: Starter Go assessment catalog
@@ -186,3 +186,14 @@ items:
     order: 2
     status: done
     note: "2026-12-09: LICENSE-CONTENT holds the CC BY 4.0 legal code; pyproject declares MIT AND CC-BY-4.0 and the wheel ships both license files; README, CONTRIBUTING, and DEVELOPMENT state the split; the taxonomy already declared CC-BY-4.0. The bundled curriculum 0.1.0 keeps license null (editing it in place breaks stored review histories, PR #20 review; developer chose to leave it), is covered by the README statement, and is pinned by a digest test; its next revision sets the field. Third-party Go evidence keeps license null, meaning cited by link only, so the knowledge-model fingerprint and archived snapshot are unchanged. Original scope: Add the license text, state the code (MIT) and content (CC BY 4.0) split in README and CONTRIBUTING, and fill the license fields: CC BY 4.0 for project-original material, the recorded source license or link-only for third-party sources."
+
+  - id: WORK-019
+    title: Revise the bundled Go curriculum from the 0.1.0 review
+    why: "The maintainer approved go-go1-27-curriculum@0.1.0 with notes on 44 objectives and the learning paths: template wording and jargon, no prerequisites, one proficiency level, heavy overlap, and identify-only outcomes for practical objectives (docs/reviews/go-go1-27-curriculum-0.1.0.md)."
+    success_criteria: [5]
+    rules: [BUSINESS-010, BUSINESS-013]
+    blocked_by: []
+    depends_on: [WORK-002]
+    order: 4
+    status: proposed
+    note: "Ship a new bundled revision; never edit 0.1.0 (ADR 0024). Its version must be one local generation cannot produce (local revisions are 0.1.x patch increments), or fix the shared id/version space first. Set license CC-BY-4.0. The taxonomy maps 0.1.0 and needs a new version to move. Generator template fixes may suit WORK-016 as well. A new approval record needs the maintainer's review again."

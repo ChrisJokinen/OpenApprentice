@@ -1,6 +1,6 @@
 id: FEATURE-018
 name: "Project approval record for a bundled curriculum revision"
-status: approved
+status: implemented
 approval: approved          # blocking questions are 0; decided by Q-006, Q-018..Q-021
 created: "2026-12-10"
 work_item: WORK-002

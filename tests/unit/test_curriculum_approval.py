@@ -62,6 +62,12 @@ def _ship(monkeypatch: pytest.MonkeyPatch, *records: dict[str, Any]) -> None:
     monkeypatch.setattr(store_module, "_bundled_approval_documents", lambda: documents)
 
 
+@pytest.fixture(autouse=True)
+def no_shipped_records(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Start each test without the shipped approval records; tests ship their own."""
+    _ship(monkeypatch)
+
+
 @pytest.fixture
 def environment(tmp_path: Path) -> LocalEnvironment:
     initialize_environment(tmp_path)
@@ -238,15 +244,31 @@ def test_ac5_show_and_history_name_the_project_approval(
 
 
 def test_ac6_shipped_approval_records_match_their_bundled_revision(
-    environment: LocalEnvironment,
+    environment: LocalEnvironment, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    monkeypatch.undo()  # use the records that ship with the package
     store = LocalCurriculumStore(environment)
     shipped = sorted(APPROVALS.glob("*.json"))
+    assert shipped
 
     for path in shipped:
         record = json.loads(path.read_text(encoding="utf-8"))
         curriculum = store.get(record["curriculum_id"], record["curriculum_version"])
         assert record["content_digest"] == _content_digest(curriculum)
         assert record["review"]["reviewer"] == "ChrisJokinen"
+        assert curriculum.status == CurriculumStatus.APPROVED
     # Loading the store validates every shipped record (AC-4).
     store.list()
+
+
+def test_the_bundled_go_curriculum_ships_approved(
+    environment: LocalEnvironment, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.undo()
+    store = LocalCurriculumStore(environment)
+    curriculum = store.get(GO_CURRICULUM, GO_VERSION)
+
+    assert curriculum.status == CurriculumStatus.APPROVED
+    approval = store.project_approval(curriculum)
+    assert approval is not None
+    assert (approval.reviewer, approval.reviewed_on) == ("ChrisJokinen", "2026-12-10")

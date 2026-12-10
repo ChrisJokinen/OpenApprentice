@@ -13,8 +13,10 @@ entities and evidence in the checked-in Language Knowledge Model (LKM); it
 does not establish coverage of all Go language rules or library APIs. See
 [Language Knowledge Model](LANGUAGE_KNOWLEDGE.md) for the source model and
 its limitations. The bundled proposal has no license in its file; the
-repository's CC BY 4.0 statement covers it. It is unapproved until a project
-approval record ships for it (see
+repository's CC BY 4.0 statement covers it. The maintainer approved it on
+2026-12-10 with notes for the next revision
+([review](reviews/go-go1-27-curriculum-0.1.0.md)), and its project approval
+record ships (see
 [Project approval of bundled revisions](#project-approval-of-bundled-revisions)).
 
 ## Domain and interchange
@@ -210,7 +212,7 @@ unless `--version` is supplied.
 
 ## Go proposal coverage
 
-The bundled draft contains 56 objectives mapped one-to-one to 56 known Go
+The bundled revision contains 56 objectives mapped one-to-one to 56 known Go
 1.27 LKM entities, grouped into six modules: shared concepts, language
 mechanics/semantics, types, language features, standard library, and toolchain.
 It has six paths, including shared core and concept-focused alternatives.

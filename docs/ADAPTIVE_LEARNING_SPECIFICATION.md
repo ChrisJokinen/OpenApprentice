@@ -10,7 +10,7 @@ assessment, knowledge, agent, or provider subsystems.
 | Existing dependency | Available contract | Boundary |
 | --- | --- | --- |
 | Language knowledge | Versioned `KnowledgeStore`, exact-version entities, evidence, and changes | Go-only selected scope; adaptation does not infer a fact from an unknown version. |
-| Curriculum | Approved/published curriculum paths, objectives, importance, and mandatory prerequisites | Generated bundled curriculum is not approved by default; the caller must select an approved local curriculum. |
+| Curriculum | Approved/published curriculum paths, objectives, importance, and mandatory prerequisites | The bundled Go curriculum 0.1.0 ships a project approval (ADR 0024); any other curriculum must be approved or published locally. |
 | Competency | Local profile, evidence, assistance, historical evaluations, confidence, independence, transfer mappings, and analysis | No bundled Go taxonomy; no evaluation is created or edited by this engine. |
 | Assignments | Definitions, attempts, assistance/hint events, and completion evidence references | Completion is not proficiency. Existing approved mapped assignments can be recommended; no new assignment is generated here. |
 | Assessments | Versioned plans, attempts, criterion findings, and categorical results | Existing results inform gap recommendations but never independently establish competency. |

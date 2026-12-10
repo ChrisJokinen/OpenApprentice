@@ -22,6 +22,7 @@ from open_apprentice.curriculum import (
     generate_curriculum,
     validate_curriculum,
 )
+from open_apprentice.curriculum import store as store_module
 from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.errors import ConfigurationError, InvalidInputError
 from open_apprentice.knowledge.models import (
@@ -50,6 +51,7 @@ def curriculum(knowledge: LanguageKnowledge) -> Curriculum:
 def store(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> LocalCurriculumStore:
     store = LocalCurriculumStore(LocalEnvironment(tmp_path))
     monkeypatch.setattr(store, "_bundled_curricula", lambda: ())
+    monkeypatch.setattr(store_module, "_bundled_approval_documents", lambda: ())
     return store
 
 
@@ -381,8 +383,13 @@ def test_knowledge_change_impact_tracks_evidence(
 
 
 def test_go_bundled_artifact_and_cli(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    # Exercises the local review lifecycle on the bundled revision, so hide its
+    # shipped project approval (ADR 0024; tested in test_curriculum_approval).
+    monkeypatch.setattr(store_module, "_bundled_approval_documents", lambda: ())
     initialize_environment(tmp_path)
     store = LocalCurriculumStore(LocalEnvironment(tmp_path))
     bundled = store.get("go-go1-27-curriculum", "0.1.0")

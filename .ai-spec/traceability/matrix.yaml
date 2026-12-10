@@ -115,7 +115,8 @@ links:
       - src/open_apprentice/schemas/curriculum-approval.schema.json
       - src/open_apprentice/environment.py
       - src/open_apprentice/cli.py
+      - src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.1.0.json
     tests: [tests/unit/test_curriculum_approval.py]
     status: implemented
     confidence: observed
-    note: "Mechanism implemented; the approval record for go-go1-27-curriculum@0.1.0 is added only after the maintainer's review in the pull request (Q-021). ADR 0024 accepted by the maintainer on 2026-12-10."
+    note: "ADR 0024 accepted by the maintainer on 2026-12-10. go-go1-27-curriculum@0.1.0 approved by the maintainer (ChrisJokinen) on 2026-12-10 after an objective-by-objective review in PR #21; record in curricula/approvals/."
