@@ -176,6 +176,8 @@ rules:
     evidence:
       - docs/PROJECT_CHARTER.md#open-source-and-licensing-commitments
       - LICENSE
+      - LICENSE-CONTENT
+      - docs/architecture/decisions/README.md#adr-0010-define-public-educational-material-licensing-and-attribution
     confidence: authoritative
 
   - id: BUSINESS-014

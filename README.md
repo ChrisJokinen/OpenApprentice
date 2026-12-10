@@ -75,3 +75,28 @@ workflow, handoff controls, and approval API are documented in the
 [Agent Framework guide](docs/AGENT_FRAMEWORK.md). The CLI can inspect agent
 definitions and history; execution is currently available through the typed
 Python API and does not implement AI-driven educational workflows.
+
+## License
+
+OpenApprentice uses two licenses
+([ADR 0010](docs/architecture/decisions/README.md#adr-0010-define-public-educational-material-licensing-and-attribution)):
+
+- **Software** is under the [MIT License](LICENSE). This covers the source
+  code, schemas, scripts, tests, agent definitions, and workflows, and
+  everything else not listed below.
+- **Original educational material** is under the
+  [Creative Commons Attribution 4.0 International License](LICENSE-CONTENT)
+  (CC BY 4.0). This covers the bundled knowledge models
+  (`src/open_apprentice/knowledge/`), curricula and their archived knowledge
+  snapshots (`src/open_apprentice/curricula/`), and competency taxonomies
+  (`src/open_apprentice/taxonomies/`), and the assignments and assessments the
+  project publishes. Attribute it to "OpenApprentice contributors".
+
+Third-party documentation, specifications, and examples keep their own
+licenses. The project copies them only when their license is recorded and
+allows it, with attribution. Otherwise it cites them by link. A source recorded
+with no license (`"license": null`) is cited by link and its text is never
+copied.
+
+You may use, change, and redistribute OpenApprentice for any purpose. You never
+have to contribute changes, curricula, or learning statistics back.

@@ -302,9 +302,16 @@ history or revoke a credential.
 ## Licensing and attribution
 
 The existing `LICENSE` is MIT for software. Do not replace it as part of
-unrelated work. For educational material owned by the project, CC BY 4.0 is a
-proposal, not an approved license; obtain maintainer approval before applying
-it. Identify the license and attribution for each curriculum package and
-third-party source. Public availability is not permission to copy or
-redistribute documentation, specifications, examples, or course content.
+unrelated work. Educational material owned by the project is licensed under
+CC BY 4.0 (ADR 0010, `LICENSE-CONTENT`). Set `"license": "CC-BY-4.0"` in new
+project-original curricula and competency taxonomies. Never edit a shipped
+curriculum revision in place, not even its license: review histories record
+its content digest, so publish a new revision instead. The bundled Go
+curriculum 0.1.0 predates ADR 0010 and keeps `"license": null`; the README
+license statement covers it and the bundled knowledge models, whose format has
+no license field. Identify the license and
+attribution for each curriculum package and third-party source; a third-party
+source recorded with `"license": null` is cited by link only. Public
+availability is not permission to copy or redistribute documentation,
+specifications, examples, or course content.
 Preserve required notices and source links and check redistribution terms.
