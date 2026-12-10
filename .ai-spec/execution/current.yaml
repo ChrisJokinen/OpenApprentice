@@ -188,3 +188,25 @@ work_007_session:
     existing_test_changed: "test_offline_cli_discovery_does_not_claim_documentation_was_retrieved patched open_apprentice.cli.shutil.which; status now probes via environment, so the patch target moved to open_apprentice.environment.shutil.which. Same intent."
     verification: "273 passed; ruff, mypy, validate_repository, check_ai_spec clean; Go discovery output still identical across 8 scenarios."
 
+
+work_018_session:
+  id: work-018-2026-12-09
+  branch: feature/work-018-content-license
+  status: implemented
+  authority: "ADR 0010 (accepted, Q-005); charter licensing section already approved (C-009)."
+  done:
+    - "LICENSE-CONTENT: CC BY 4.0 legal code, verbatim from creativecommons.org/licenses/by/4.0/legalcode.txt (sha256 9ba9550a...429411)."
+    - "pyproject.toml: license expression MIT AND CC-BY-4.0; setuptools' default license-file globs ship LICENSE and LICENSE-CONTENT in the wheel (checked by building one)."
+    - "README License section, CONTRIBUTING, and DEVELOPMENT state the split and inbound-equals-outbound; the 'CC BY 4.0 is only a proposal' wording is gone."
+    - "Bundled curriculum go-go1-27.json declares CC-BY-4.0 with OpenApprentice contributors attribution; the taxonomy already did."
+    - "scripts/validate_repository.py requires LICENSE-CONTENT."
+    - "Backlog: blocked_by cleared on WORK-002..006, 009, and 013; every listed question (Q-001..Q-006) is resolved, and resolved.yaml keeps the follow_up links."
+  decisions_inferred:
+    - "Third-party Go evidence in knowledge/go.json keeps license null, read as cited by link only (ADR 0010: unknown license, cite by link, never copy). Recording go.dev's license would change the knowledge-model fingerprint and require a new archived snapshot and curriculum; not done."
+    - "The knowledge model format has no license field; the README statement covers bundled knowledge models instead of a schema change."
+    - "Agent definitions, workflows, and schemas are treated as software (MIT); ADR 0010 does not list them as educational material."
+  rule_edit_confirmed:
+    - "BUSINESS-013 evidence now also cites LICENSE-CONTENT and ADR 0010; statement unchanged. Confirmed by the developer on 2026-12-09."
+  tests:
+    - "tests/unit/test_content_license.py: bundled curricula and taxonomies declare CC-BY-4.0 with project attribution; LICENSE-CONTENT is the CC BY 4.0 text. Failed on the curriculum before the fix."
+    - "test_go_bundled_artifact_and_cli regenerates the bundled curriculum with its license and attribution passed in the GenerationRequest; the rest of the equality check is unchanged."

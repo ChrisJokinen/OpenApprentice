@@ -389,7 +389,14 @@ def test_go_bundled_artifact_and_cli(
     knowledge = store.knowledge_snapshot(bundled)
     regenerated = generate_curriculum(
         knowledge,
-        GenerationRequest("go", "go1.27"),
+        # The bundled artifact carries the project's content license (ADR 0010);
+        # test_content_license pins its value.
+        GenerationRequest(
+            "go",
+            "go1.27",
+            license=bundled.license,
+            attribution=bundled.attribution,
+        ),
         created_at=datetime.fromisoformat(bundled.created_at),
     )
     assert regenerated == bundled

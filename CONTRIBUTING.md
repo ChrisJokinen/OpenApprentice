@@ -70,13 +70,19 @@ personal information, conversations, or private lesson histories.
 
 ## License and attribution
 
-Software is provided under the repository's MIT License. Curriculum and other
-educational material may have separate terms; CC BY 4.0 is only a proposed
-default pending approval. Contributors must have the right to submit their
-work, identify its license when requested, and provide attribution and source
-licensing information for third-party material. Do not copy public web content
-without confirming its redistribution terms.
+Software is provided under the repository's [MIT License](LICENSE). The
+project's original educational material (knowledge models, curricula,
+competency taxonomies, assignments, and assessments) is provided under the
+[CC BY 4.0 license](LICENSE-CONTENT); the [README](README.md#license) lists
+what each covers.
 
-By submitting a contribution, you agree that it may be distributed under the
-license applicable to the contributed material. Ask maintainers before
-submitting material whose licensing is unclear.
+Contributions are accepted under the license of what they change (inbound
+equals outbound): a code change under MIT, a change to educational material
+under CC BY 4.0. Contributors must have the right to submit their work.
+
+Third-party material keeps its own license. Copy it only when its license is
+recorded and permits reuse, and give attribution. Cite a source whose license
+is unknown by link and never copy it; public availability is not permission to
+copy. Curricula and competency taxonomies have a `license` field; set it to
+`"CC-BY-4.0"` for project-original material. Ask maintainers before submitting
+material whose licensing is unclear.

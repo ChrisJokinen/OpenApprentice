@@ -7,7 +7,7 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-08"
+  updated_on: "2026-12-09"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
   next_free_id: WORK-019
 
@@ -28,7 +28,7 @@ items:
     why: "The bundled curriculum is `generated`; assignment generation needs an approved one (F-002)."
     success_criteria: [5]
     rules: [BUSINESS-010]
-    blocked_by: [Q-006]
+    blocked_by: []
     order: 1
     status: proposed
 
@@ -37,7 +37,7 @@ items:
     why: "No assessment definitions ship, so `assessment import` has nothing to import."
     success_criteria: [8, 11]
     rules: [BUSINESS-002, BUSINESS-004]
-    blocked_by: [Q-003, Q-005]
+    blocked_by: []
     order: 2
     status: proposed
 
@@ -46,7 +46,7 @@ items:
     why: "No code path executes learner code (F-006); success criterion 7 is unmet."
     success_criteria: [7, 11]
     rules: [BUSINESS-004, SECURITY-007, SECURITY-008, ARCH-004]
-    blocked_by: [Q-002]
+    blocked_by: []
     depends_on: [WORK-007]
     order: 2
     status: proposed
@@ -56,7 +56,7 @@ items:
     why: "Agent execution exists only in the Python API; no learning module uses providers (F-003)."
     success_criteria: [6]
     rules: [BUSINESS-006, BUSINESS-010, SECURITY-006]
-    blocked_by: [Q-001]
+    blocked_by: []
     order: 3
     status: proposed
 
@@ -65,7 +65,7 @@ items:
     why: "The eleven educational roles in docs/ARCHITECTURE.md remain future work."
     success_criteria: [6]
     rules: [BUSINESS-003, BUSINESS-004, ARCH-002]
-    blocked_by: [Q-001]
+    blocked_by: []
     depends_on: [WORK-005]
     order: 3
     status: proposed
@@ -95,7 +95,7 @@ items:
     why: "LearningIntervention is typed but never created; difficulty changes wait for a reliable success signal."
     success_criteria: [9, 10]
     rules: [BUSINESS-001, ARCH-004]
-    blocked_by: [Q-003]
+    blocked_by: []
     depends_on: [WORK-004]
     order: 4
     status: proposed
@@ -132,7 +132,7 @@ items:
     why: "courses/ is marked future in the development guide. Per Q-015 this also covers loading installed content packages (knowledge models, curricula, taxonomies, assessments) into the stores alongside the bundled Go content."
     success_criteria: [5]
     rules: [BUSINESS-013, SECURITY-009]
-    blocked_by: [Q-005, Q-006]
+    blocked_by: []
     order: 5
     status: proposed
 
@@ -182,5 +182,5 @@ items:
     rules: [BUSINESS-013]
     blocked_by: []
     order: 2
-    status: proposed
-    note: "Add the license text, state the code (MIT) and content (CC BY 4.0) split in README and CONTRIBUTING, and fill the license fields: CC BY 4.0 for project-original material, the recorded source license or link-only for third-party sources."
+    status: done
+    note: "2026-12-09: LICENSE-CONTENT holds the CC BY 4.0 legal code; pyproject declares MIT AND CC-BY-4.0 and the wheel ships both license files; README, CONTRIBUTING, and DEVELOPMENT state the split; the bundled curriculum declares CC-BY-4.0 with attribution (the taxonomy already did). Third-party Go evidence keeps license null, meaning cited by link only, so the knowledge-model fingerprint and archived snapshot are unchanged. Original scope: Add the license text, state the code (MIT) and content (CC BY 4.0) split in README and CONTRIBUTING, and fill the license fields: CC BY 4.0 for project-original material, the recorded source license or link-only for third-party sources."

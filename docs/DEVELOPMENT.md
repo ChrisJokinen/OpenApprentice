@@ -302,9 +302,13 @@ history or revoke a credential.
 ## Licensing and attribution
 
 The existing `LICENSE` is MIT for software. Do not replace it as part of
-unrelated work. For educational material owned by the project, CC BY 4.0 is a
-proposal, not an approved license; obtain maintainer approval before applying
-it. Identify the license and attribution for each curriculum package and
-third-party source. Public availability is not permission to copy or
-redistribute documentation, specifications, examples, or course content.
+unrelated work. Educational material owned by the project is licensed under
+CC BY 4.0 (ADR 0010, `LICENSE-CONTENT`). Curricula and competency taxonomies
+record it in their `license` field; set `"CC-BY-4.0"` for project-original
+material. The knowledge model format has no license field, so the README
+license statement covers bundled knowledge models. Identify the license and
+attribution for each curriculum package and third-party source; a third-party
+source recorded with `"license": null` is cited by link only. Public
+availability is not permission to copy or redistribute documentation,
+specifications, examples, or course content.
 Preserve required notices and source links and check redistribution terms.

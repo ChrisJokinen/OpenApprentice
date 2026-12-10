@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "An open-source, AI-driven programming apprenticeship framework"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "MIT"
+license = "MIT AND CC-BY-4.0"
 authors = [
   { name = "OpenApprentice contributors" },
 ]
