@@ -452,6 +452,16 @@ def _run_curriculum(args: argparse.Namespace, environment: LocalEnvironment) -> 
         print(f"Modules: {len(curriculum.modules)}")
         print(f"Learning paths: {len(curriculum.learning_paths)}")
         print(f"License: {curriculum.license or 'not declared'}")
+        approval = store.project_approval(curriculum)
+        print(
+            "Project approval: "
+            + (
+                f"approved by {approval.reviewer} on {approval.reviewed_on} "
+                f"({approval.method})"
+                if approval
+                else "none"
+            )
+        )
         return
     if action == "objectives":
         for objective in curriculum.objectives:
@@ -499,11 +509,21 @@ def _run_curriculum(args: argparse.Namespace, environment: LocalEnvironment) -> 
         print(json.dumps(impact_report, indent=2, ensure_ascii=False))
         return
     if action == "history":
+        local_events = store.review_history(
+            curriculum.curriculum_id, curriculum.curriculum_version
+        )
+        approval = store.project_approval(curriculum)
+        project_approval: dict[str, object] | None = None
+        if approval is not None:
+            # A local history that starts from `generated` governs (ADR 0024).
+            project_approval = {
+                **approval.to_dict(),
+                "applies": not local_events
+                or local_events[0]["from_status"] == "approved",
+            }
         print(
             json.dumps(
-                store.review_history(
-                    curriculum.curriculum_id, curriculum.curriculum_version
-                ),
+                {"project_approval": project_approval, "local_events": local_events},
                 indent=2,
                 ensure_ascii=False,
             )

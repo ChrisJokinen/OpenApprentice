@@ -25,6 +25,7 @@ facts:
     evidence: [src/open_apprentice/curricula/go-go1-27.json]
     confidence: observed
     how: "`apprentice curriculum show go-go1-27-curriculum`, 2026-12-07."
+    note: "Addressed by FEATURE-018 (WORK-002): the maintainer approved 0.1.0 on 2026-12-10 and its project approval record ships, so its effective status is `approved`."
 
   - id: F-003
     statement: >-

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "curriculum_id": "go-go1-27-curriculum",
+  "curriculum_version": "0.1.0",
+  "content_digest": "sha256:75b5f53d9b17aa2d803e49d12720329248936d0cb7cd94d0014986055b347c86",
+  "review": {
+    "status": "approved",
+    "reviewer": "ChrisJokinen",
+    "reviewed_on": "2026-12-10",
+    "method": "maintainer pull request review (Q-006): each of the 56 objectives and 6 learning paths in PR #21; notes in docs/reviews/go-go1-27-curriculum-0.1.0.md"
+  }
+}

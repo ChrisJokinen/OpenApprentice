@@ -340,8 +340,9 @@ framework state, and session records. `config export` writes a sanitized copy
 of the main user configuration and refuses to overwrite an existing file.
 
 `learning plan CURRICULUM_ID` derives and stores a proposed path using an
-approved local curriculum and existing competency, assessment, and assignment
-records. Select an alternate curriculum route with `--curriculum-path`; choose
+approved or published curriculum and existing competency, assessment, and
+assignment records. A curriculum is approved either by local review or by a
+project approval shipped with a bundled revision (ADR 0024). Select an alternate curriculum route with `--curriculum-path`; choose
 a curriculum revision with `--version`. Planning does not make the path active
 or change competency records. `learning path|next|gaps|history|explain` inspect
 local results. `learning accept|reject|defer RECOMMENDATION_ID` appends the

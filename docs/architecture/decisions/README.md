@@ -43,7 +43,7 @@ resolve unrelated charter questions.
 | 0012 | Implement provider adapters without tool execution | Accepted | Explicit Section 5 implementation request |
 | 0013 | [Provider-independent agent framework](0013-agent-framework.md) | Accepted | Explicit Section 6 implementation request |
 | 0014 | Canonical language knowledge model | Accepted | Explicit Section 8 implementation request |
-| 0015 | Local curriculum proposals and knowledge snapshots | Accepted | Explicit Section 9 design choices |
+| 0015 | Local curriculum proposals and knowledge snapshots | Accepted, amended | Explicit Section 9 design choices; ADR 0024 pointer added by the maintainer, 2026-12-10 |
 | 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |
 | 0017 | Local competency evidence and student profile | Accepted | Maintainer, 2026-12-08, for Section 11 scope |
 | 0018 | Local assessment plans, evidence, and outcomes | Accepted | Maintainer, 2026-12-08, for Section 13 scope |
@@ -52,6 +52,7 @@ resolve unrelated charter questions.
 | 0021 | [Evidence-based language discovery pipeline](0021-evidence-based-language-discovery.md) (formerly a duplicate 0013) | Accepted | Maintainer, 2026-12-08, for Section 7 scope |
 | 0022 | [Local assignment definitions and attempts](0022-local-assignment-definitions-and-attempts.md) | Accepted | Maintainer, 2026-12-08, retroactive for Section 12 |
 | 0023 | [Language adapter interface, registry, and plugins](0023-language-adapter-interface-and-plugins.md) | Accepted | Maintainer, 2026-12-08 (Q-013 to Q-015) |
+| 0024 | [Project approval of bundled curricula](0024-project-approval-of-bundled-curricula.md) | Accepted | Maintainer, 2026-12-10 (Q-019 to Q-021) |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

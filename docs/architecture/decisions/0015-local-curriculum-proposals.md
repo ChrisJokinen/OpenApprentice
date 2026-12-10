@@ -4,7 +4,8 @@
 
 Accepted for the scoped Section 9 implementation requested on 2026-12-06.
 This does not settle organizational governance, licensing policy, assessments,
-adaptive learning, or AI-assisted curriculum generation.
+adaptive learning, or AI-assisted curriculum generation. Project approval of
+bundled revisions is decided by ADR 0024.
 
 ## Context
 

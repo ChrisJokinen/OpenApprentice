@@ -12,8 +12,12 @@ The Go proposal targets **only go1.27**. Its coverage is limited to the
 entities and evidence in the checked-in Language Knowledge Model (LKM); it
 does not establish coverage of all Go language rules or library APIs. See
 [Language Knowledge Model](LANGUAGE_KNOWLEDGE.md) for the source model and
-its limitations. The bundled proposal is unapproved and has no assigned
-curriculum license.
+its limitations. The bundled proposal has no license in its file; the
+repository's CC BY 4.0 statement covers it. The maintainer approved it on
+2026-12-10 with notes for the next revision
+([review](reviews/go-go1-27-curriculum-0.1.0.md)), and its project approval
+record ships (see
+[Project approval of bundled revisions](#project-approval-of-bundled-revisions)).
 
 ## Domain and interchange
 
@@ -127,6 +131,33 @@ actions require interactive confirmation or `--yes`. A later change must use
 a new revision. Actual organizational review and licensing governance remain
 outside this local workflow.
 
+## Project approval of bundled revisions
+
+The project approves a bundled revision with a separate packaged record under
+`src/open_apprentice/curricula/approvals/`, validated by
+`schemas/curriculum-approval.schema.json` (ADR 0024). The record names the
+curriculum id and version, the revision's content digest, and the review:
+status `approved`, reviewer, date, and method. The maintainer adds it only
+after reviewing the revision in its pull request; the reviewer is the
+maintainer's GitHub handle. The curriculum file itself never changes, because
+local review events bind its content digest. A shipped approval record is
+never removed or changed.
+
+With no local review events, a project-approved revision's status is
+`approved`, so `apprentice learning plan` can use it. If the learner already
+has a local review history for that revision, the local history governs
+exactly as before. Local events recorded after a project approval continue
+from `approved`. Publication still requires an explicit license in the file.
+
+A record that fails its schema, names no bundled revision, duplicates
+another, or carries a different digest is a packaging error, and the
+curriculum store refuses to load. `curriculum show` prints the project
+approval, and `curriculum history` prints a JSON object with
+`project_approval` (including `applies`, which is false when a local history
+governs) and `local_events`. The record is reviewed through a pull request;
+it is not an authenticated signature. Imported packages never receive a
+project approval.
+
 ## Import, export, and privacy
 
 Export writes one inspectable JSON package including the curriculum, review
@@ -181,7 +212,7 @@ unless `--version` is supplied.
 
 ## Go proposal coverage
 
-The bundled draft contains 56 objectives mapped one-to-one to 56 known Go
+The bundled revision contains 56 objectives mapped one-to-one to 56 known Go
 1.27 LKM entities, grouped into six modules: shared concepts, language
 mechanics/semantics, types, language features, standard library, and toolchain.
 It has six paths, including shared core and concept-focused alternatives.
