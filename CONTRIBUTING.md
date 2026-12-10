@@ -84,5 +84,6 @@ Third-party material keeps its own license. Copy it only when its license is
 recorded and permits reuse, and give attribution. Cite a source whose license
 is unknown by link and never copy it; public availability is not permission to
 copy. Curricula and competency taxonomies have a `license` field; set it to
-`"CC-BY-4.0"` for project-original material. Ask maintainers before submitting
+`"CC-BY-4.0"` in new project-original material. Do not edit a shipped
+curriculum revision in place; publish a new revision. Ask maintainers before submitting
 material whose licensing is unclear.

@@ -198,7 +198,7 @@ work_018_session:
     - "LICENSE-CONTENT: CC BY 4.0 legal code, verbatim from creativecommons.org/licenses/by/4.0/legalcode.txt (sha256 9ba9550a...429411)."
     - "pyproject.toml: license expression MIT AND CC-BY-4.0; setuptools' default license-file globs ship LICENSE and LICENSE-CONTENT in the wheel (checked by building one)."
     - "README License section, CONTRIBUTING, and DEVELOPMENT state the split and inbound-equals-outbound; the 'CC BY 4.0 is only a proposal' wording is gone."
-    - "Bundled curriculum go-go1-27.json declares CC-BY-4.0 with OpenApprentice contributors attribution; the taxonomy already did."
+    - "Bundled curriculum go-go1-27.json 0.1.0 is unchanged (license null); see review_follow_up."
     - "scripts/validate_repository.py requires LICENSE-CONTENT."
     - "Backlog: blocked_by cleared on WORK-002..006, 009, and 013; every listed question (Q-001..Q-006) is resolved, and resolved.yaml keeps the follow_up links."
   decisions_inferred:
@@ -208,5 +208,14 @@ work_018_session:
   rule_edit_confirmed:
     - "BUSINESS-013 evidence now also cites LICENSE-CONTENT and ADR 0010; statement unchanged. Confirmed by the developer on 2026-12-09."
   tests:
-    - "tests/unit/test_content_license.py: bundled curricula and taxonomies declare CC-BY-4.0 with project attribution; LICENSE-CONTENT is the CC BY 4.0 text. Failed on the curriculum before the fix."
-    - "test_go_bundled_artifact_and_cli regenerates the bundled curriculum with its license and attribution passed in the GenerationRequest; the rest of the equality check is unchanged."
+    - "tests/unit/test_content_license.py: taxonomies and any new bundled curriculum declare CC-BY-4.0 with project attribution; shipped pre-ADR curriculum revisions keep their recorded content digest; LICENSE-CONTENT is the CC BY 4.0 text."
+  review_follow_up:
+    source: "Copilot review on PR #20, 1 comment, verified against curriculum/store.py"
+    finding: "_content_digest() covers license and attribution, and _with_effective_status() raises 'Curriculum content changed after review.' on a digest mismatch, so editing bundled 0.1.0 in place would break curriculum list for anyone who had reviewed it."
+    also_found: "A new bundled 0.1.x revision would collide with local revisions: curriculum generate for go1.27 saves go-go1-27-curriculum@0.1.1, 0.1.2, and so on, under the same id, and their review histories would be checked against the bundled file."
+    decision: "Developer chose (2026-12-10) to restore 0.1.0 exactly, rely on the README statement, and set the field in the next real revision."
+    fixed:
+      - "go-go1-27.json and test_go_bundled_artifact_and_cli restored to main."
+      - "Digest pin test added; it fails against the PR's original in-place edit."
+      - "DEVELOPMENT and CONTRIBUTING say shipped revisions are never edited in place."
+    pre_existing_not_changed: "Bundled and locally generated curricula share one id and version space; a future bundled revision must avoid versions that local generation can produce."

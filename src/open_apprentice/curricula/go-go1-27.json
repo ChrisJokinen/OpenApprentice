@@ -32,10 +32,8 @@
     "previous_version": null,
     "ai_assisted": false
   },
-  "license": "CC-BY-4.0",
-  "attribution": [
-    "OpenApprentice contributors. Evidence references point to the Go specification, release notes, and package documentation, which are cited by link and not copied here."
-  ],
+  "license": null,
+  "attribution": [],
   "objectives": [
     {
       "objective_id": "objective-feature-program-structure",
