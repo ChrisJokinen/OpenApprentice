@@ -224,3 +224,38 @@ questions:
     decided_by: developer
     date: "2026-12-09"
     follow_up: [WORK-001]
+
+  - id: Q-019
+    category: governance
+    question: "How is the project's approval of a bundled curriculum recorded, given that a shipped revision is never edited in place?"
+    answer: >-
+      As a separate packaged approval record for the existing revision
+      (go-go1-27-curriculum@0.1.0), bound to its content digest, with status,
+      reviewer, date, and method like the taxonomy's review block. The
+      curriculum file, its digest, and the taxonomy's link to 0.1.0 stay
+      unchanged.
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-002]
+
+  - id: Q-020
+    category: governance
+    question: "When a learner already has a local review history for a project-approved bundled revision, which governs its status?"
+    answer: >-
+      The local history. The project approval applies only when the learner
+      has no local review events for that revision, so no stored history
+      breaks.
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-002]
+
+  - id: Q-021
+    category: governance
+    question: "How does the maintainer review the bundled Go curriculum before its approval record names them?"
+    answer: >-
+      In the pull request: the mechanism ships with an objective-by-objective
+      review checklist, and the approval record with the maintainer's handle
+      is added only after the maintainer confirms the review (Q-018).
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-002]

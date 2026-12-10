@@ -1,0 +1,77 @@
+id: FEATURE-018
+name: "Project approval record for a bundled curriculum revision"
+status: approved
+approval: approved          # blocking questions are 0; decided by Q-006, Q-018..Q-021
+created: "2026-12-10"
+work_item: WORK-002
+
+purpose: >
+  Let the project ship its maintainer's approval of a bundled curriculum
+  revision, so a learner can use `apprentice learning plan` and
+  `apprentice learning recommend` with the bundled Go curriculum without
+  approving it locally. Today the bundled curriculum is always `generated`,
+  and adaptive learning refuses anything that is not approved or published
+  (F-002).
+
+charter_success_criteria: [5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-018, Q-019, Q-020, Q-021]
+
+applicable_rules:
+  business: [BUSINESS-010, BUSINESS-013]
+  security: [SECURITY-009]
+  architecture: [ARCH-005]
+
+resolves_observations: [F-002]
+
+design: >
+  A project approval is packaged content: one JSON record per approved
+  revision under `src/open_apprentice/curricula/approvals/`, validated by a
+  new `curriculum-approval` JSON Schema. It names the curriculum id and
+  version, the revision's content digest, and the review (status `approved`,
+  reviewer, date, method), matching the taxonomy's review block. The
+  curriculum file is not changed. The store reads the records with the
+  bundled curricula; a record that names no bundled revision, or whose digest
+  does not match it, is a packaging error. When a revision has no local
+  review events, its effective status is `approved`; when it has local
+  events, they govern exactly as before (Q-020). Local events recorded after
+  a project approval continue from `approved`. `curriculum show` and
+  `curriculum history` name the project approval. ADR 0024 records the
+  decision.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a bundled revision with a matching project approval record and no local review events"
+    when: "it is listed, shown, or loaded"
+    then: "its effective status is `approved`, and `apprentice learning plan` accepts it"
+  - id: AC-2
+    given: "a bundled revision with a project approval record and an existing local review history that starts from `generated`"
+    when: "it is loaded"
+    then: "its status comes from the local history exactly as without the record"
+  - id: AC-3
+    given: "a project-approved bundled revision with no local events"
+    when: "a further local lifecycle action is recorded"
+    then: "the event starts from `approved`, the history stays valid, and the status follows it"
+  - id: AC-4
+    given: "a project approval record whose digest does not match its bundled revision, that names no bundled revision, or that fails its schema"
+    when: "the curriculum store loads bundled curricula"
+    then: "a ConfigurationError names the record"
+  - id: AC-5
+    given: "a project-approved bundled revision"
+    when: "`apprentice curriculum show` and `apprentice curriculum history` run"
+    then: "they name the project approval with reviewer, date, and method, separately from local events"
+  - id: AC-6
+    given: "the installed package"
+    when: "its shipped approval records are checked"
+    then: "each matches its bundled revision's content digest"
+
+out_of_scope:
+  - "Changing the bundled curriculum file or shipping a new revision (Q-019)."
+  - "Publishing: 0.1.0 has no license field, so local publication stays refused."
+  - "Approval records for curricula installed from content packages (WORK-013)."
+  - "Authenticated reviewer identity; the record is reviewed through the pull request (Q-006)."
+
+dependencies: [FEATURE-009]
+decisions: [docs/architecture/decisions/0024-project-approval-of-bundled-curricula.md]

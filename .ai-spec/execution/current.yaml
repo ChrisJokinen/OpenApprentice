@@ -219,3 +219,29 @@ work_018_session:
       - "Digest pin test added; it fails against the PR's original in-place edit."
       - "DEVELOPMENT and CONTRIBUTING say shipped revisions are never edited in place."
     pre_existing_not_changed: "Bundled and locally generated curricula share one id and version space; a future bundled revision must avoid versions that local generation can produce."
+
+work_002_session:
+  id: work-002-2026-12-10
+  branch: feature/work-002-bundled-curriculum-approval
+  status: awaiting_review
+  discovery:
+    - "Observed: build_learning_state (learning plan/recommend) requires an approved or published curriculum; assignment generation does not. WORK-002's original 'why' was stale and is corrected."
+    - "Observed: approval was local-only (events bound to the content digest), the store refused shipped files with any status but draft/generated, and ADR 0015 left organization-wide approval unresolved."
+    - "Observed: editing a shipped revision breaks stored review histories (PR #20), and bundled 0.1.x revisions can collide with locally generated ones."
+  decisions: "Q-019 (separate record for 0.1.0), Q-020 (local history governs), Q-021 (record added after the maintainer's PR review), all 2026-12-10."
+  done:
+    - "FEATURE-018 spec; ADR 0024 accepted by the maintainer on 2026-12-10, with two edits at acceptance: duplicate records listed as a packaging error, and shipped approval records are never removed or changed. ADR 0015's Status points to ADR 0024 (maintainer approved)."
+    - "curriculum-approval.schema.json; LocalCurriculumStore.project_approval() and packaged-record loading with schema, unknown-revision, digest, and duplicate checks; effective status and event-history baseline from a project approval."
+    - "CLI: `curriculum show` prints Project approval; `curriculum history` prints {project_approval, local_events} (was a bare list of local events; the format was undocumented and untested)."
+    - "Docs: CURRICULUM_SPECIFICATION 'Project approval of bundled revisions'; CLI_SPECIFICATION learning plan wording."
+    - "Packaging: curricula/approvals/*.json added to package data."
+  verification:
+    pytest: "289 passed, 0 failed (277 existing + 12 new)"
+    ruff: "check and format clean"
+    mypy: "no issues in 61 source files"
+    check_ai_spec: "passed"
+    validate_repository: "passed"
+    mutation_check: "Letting a project approval override a local history fails AC-2; refusing an `approved` initial event fails AC-3."
+    cli_smoke: "With a temporary record: list/show report approved, history shows the project approval, learning plan saves a path; without it learning plan is refused. Temporary record removed."
+  pending:
+    - "Maintainer reviews the 56 objectives in the PR; then add src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.1.0.json naming ChrisJokinen."

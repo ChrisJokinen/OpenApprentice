@@ -108,3 +108,14 @@ links:
     confidence: observed
     note: "Bundled taxonomy approved by the maintainer (ChrisJokinen) on 2026-12-09."
 
+
+  - feature: FEATURE-018
+    code:
+      - src/open_apprentice/curriculum/store.py
+      - src/open_apprentice/schemas/curriculum-approval.schema.json
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/cli.py
+    tests: [tests/unit/test_curriculum_approval.py]
+    status: implemented
+    confidence: observed
+    note: "Mechanism implemented; the approval record for go-go1-27-curriculum@0.1.0 is added only after the maintainer's review in the pull request (Q-021). ADR 0024 accepted by the maintainer on 2026-12-10."

@@ -7,7 +7,7 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-09"
+  updated_on: "2026-12-10"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
   next_free_id: WORK-019
 
@@ -25,12 +25,14 @@ items:
 
   - id: WORK-002
     title: Approval path for the bundled Go curriculum
-    why: "The bundled curriculum is `generated`; assignment generation needs an approved one (F-002)."
+    why: "The bundled curriculum is `generated`; adaptive learning (`learning plan`, `learning recommend`) needs an approved or published one (F-002). Assignment generation does not, as WORK-001 found."
     success_criteria: [5]
     rules: [BUSINESS-010]
     blocked_by: []
     order: 1
-    status: proposed
+    status: in_progress
+    feature: FEATURE-018
+    note: "2026-12-10: project approval record mechanism (ADR 0024, Q-019..Q-021) implemented; awaiting the maintainer's review of the 56 objectives before the approval record is added."
 
   - id: WORK-003
     title: Starter Go assessment catalog

@@ -62,6 +62,7 @@ SCHEMAS = {
     "language_discovery": "language-discovery.schema.json",
     "competency_profile": "competency-profile.schema.json",
     "competency_taxonomy": "competency-taxonomy.schema.json",
+    "curriculum_approval": "curriculum-approval.schema.json",
     "adaptive_learning": "adaptive-learning-record.schema.json",
     "assessment_definition": "assessment-definition.schema.json",
     "assessment_instance": "assessment-instance.schema.json",

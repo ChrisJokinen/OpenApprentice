@@ -6,7 +6,7 @@ import builtins
 import hashlib
 import json
 import re
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from importlib.resources import files
 from pathlib import Path
@@ -24,12 +24,42 @@ from open_apprentice.curriculum.models import (
     valid_curriculum_id,
     validate_curriculum_document,
 )
-from open_apprentice.environment import LocalEnvironment, atomic_write, safe_child
+from open_apprentice.environment import (
+    LocalEnvironment,
+    atomic_write,
+    safe_child,
+    validate_document,
+)
 from open_apprentice.errors import ConfigurationError, InvalidInputError
 from open_apprentice.knowledge.models import JsonValue, LanguageKnowledge
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 
 _MAX_IMPORT_BYTES = 5 * 1024 * 1024
+
+
+@dataclass(frozen=True)
+class ProjectApproval:
+    """The maintainer's packaged approval of one bundled revision (ADR 0024)."""
+
+    curriculum_id: str
+    curriculum_version: str
+    content_digest: str
+    reviewer: str
+    reviewed_on: str
+    method: str
+    record: str
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "curriculum_id": self.curriculum_id,
+            "curriculum_version": self.curriculum_version,
+            "content_digest": self.content_digest,
+            "status": "approved",
+            "reviewer": self.reviewer,
+            "reviewed_on": self.reviewed_on,
+            "method": self.method,
+            "record": self.record,
+        }
 
 
 class CurriculumStore(Protocol):
@@ -53,6 +83,7 @@ class LocalCurriculumStore:
         self.knowledge_store = knowledge_store or JsonKnowledgeStore()
         self.root = environment.curricula_path
         self.snapshots = safe_child(self.root, "knowledge-snapshots")
+        self._approvals: dict[tuple[str, str], ProjectApproval] | None = None
 
     def list(self) -> tuple[Curriculum, ...]:
         packages = list(self._bundled_curricula())
@@ -449,6 +480,65 @@ class LocalCurriculumStore:
     ) -> builtins.list[dict[str, object]]:
         return self._events(curriculum_id, version)
 
+    def project_approval(self, curriculum: Curriculum) -> ProjectApproval | None:
+        """The packaged approval of this exact bundled revision, if one ships."""
+        approval = self._project_approvals().get(
+            (curriculum.curriculum_id, curriculum.curriculum_version)
+        )
+        if approval is None or approval.content_digest != _content_digest(curriculum):
+            return None
+        return approval
+
+    def _project_approvals(self) -> dict[tuple[str, str], ProjectApproval]:
+        if self._approvals is not None:
+            return self._approvals
+        bundled = {
+            (item.curriculum_id, item.curriculum_version): _content_digest(item)
+            for item in self._bundled_curricula()
+        }
+        approvals: dict[tuple[str, str], ProjectApproval] = {}
+        for name, raw in _bundled_approval_documents():
+            try:
+                validate_document(raw, "curriculum_approval")
+            except ConfigurationError as exc:
+                raise ConfigurationError(
+                    f"Curriculum approval record {name}: {exc}"
+                ) from exc
+            document = cast(dict[str, object], raw)
+            review = cast(dict[str, str], document["review"])
+            key = (
+                cast(str, document["curriculum_id"]),
+                cast(str, document["curriculum_version"]),
+            )
+            reference = f"{key[0]}@{key[1]}"
+            if key not in bundled:
+                raise ConfigurationError(
+                    f"Curriculum approval record {name} names no bundled "
+                    f"curriculum revision {reference}."
+                )
+            if document["content_digest"] != bundled[key]:
+                raise ConfigurationError(
+                    f"Curriculum approval record {name} does not match the "
+                    f"content of bundled {reference}; a shipped revision must "
+                    "not change after approval."
+                )
+            if key in approvals:
+                raise ConfigurationError(
+                    f"Curriculum approval record {name}: {reference} has more "
+                    "than one approval record."
+                )
+            approvals[key] = ProjectApproval(
+                curriculum_id=key[0],
+                curriculum_version=key[1],
+                content_digest=bundled[key],
+                reviewer=review["reviewer"],
+                reviewed_on=review["reviewed_on"],
+                method=review["method"],
+                record=name,
+            )
+        self._approvals = approvals
+        return approvals
+
     def diff(
         self, curriculum_id: str, version_a: str, version_b: str
     ) -> dict[str, object]:
@@ -725,6 +815,10 @@ class LocalCurriculumStore:
             events.append(event)
         events.sort(key=lambda item: cast(str, item["created_at"]))
         current: CurriculumStatus | None = None
+        initial_statuses = {CurriculumStatus.DRAFT, CurriculumStatus.GENERATED}
+        if (curriculum_id, version) in self._project_approvals():
+            # Local events recorded after a project approval continue from it.
+            initial_statuses.add(CurriculumStatus.APPROVED)
         allowed = {
             CurriculumStatus.DRAFT: {CurriculumStatus.UNDER_REVIEW},
             CurriculumStatus.GENERATED: {CurriculumStatus.UNDER_REVIEW},
@@ -750,10 +844,7 @@ class LocalCurriculumStore:
                     "Curriculum review event contains an unknown status."
                 ) from exc
             if current is None:
-                if from_status not in {
-                    CurriculumStatus.DRAFT,
-                    CurriculumStatus.GENERATED,
-                }:
+                if from_status not in initial_statuses:
                     raise ConfigurationError(
                         "Curriculum review history has an invalid initial status."
                     )
@@ -782,8 +873,15 @@ class LocalCurriculumStore:
             raise ConfigurationError(
                 "Stored curriculum must be an unreviewed revision."
             )
+        approved = self.project_approval(curriculum) is not None
+        # A local review history governs; without one, a project approval does.
+        baseline = curriculum.status
+        if approved and (
+            not events or events[0]["from_status"] == CurriculumStatus.APPROVED.value
+        ):
+            baseline = CurriculumStatus.APPROVED
         if events:
-            if events[0]["from_status"] != curriculum.status.value:
+            if events[0]["from_status"] != baseline.value:
                 raise ConfigurationError(
                     "Review history does not match initial status."
                 )
@@ -797,7 +895,7 @@ class LocalCurriculumStore:
             status=(
                 CurriculumStatus(cast(str, events[-1]["to_status"]))
                 if events
-                else curriculum.status
+                else baseline
             ),
         )
 
@@ -847,6 +945,29 @@ class LocalCurriculumStore:
             overwrite=False,
         )
         return path
+
+
+def _bundled_approval_documents() -> tuple[tuple[str, object], ...]:
+    """Packaged project approval records as (file name, parsed JSON)."""
+    directory = files("open_apprentice").joinpath("curricula").joinpath("approvals")
+    try:
+        resources = sorted(
+            (item for item in directory.iterdir() if item.name.endswith(".json")),
+            key=lambda item: item.name,
+        )
+    except FileNotFoundError:
+        return ()
+    documents: builtins.list[tuple[str, object]] = []
+    for resource in resources:
+        try:
+            with resource.open("r", encoding="utf-8") as record:
+                documents.append((resource.name, json.load(record)))
+        except json.JSONDecodeError as exc:
+            raise ConfigurationError(
+                f"Curriculum approval record {resource.name} is not valid JSON: "
+                f"{exc.msg}."
+            ) from exc
+    return tuple(documents)
 
 
 def _valid_version(value: str) -> bool:
