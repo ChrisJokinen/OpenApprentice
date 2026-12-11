@@ -154,9 +154,21 @@ def test_isolation_holds_from_inside_the_container(
             if err != nil {{
                 t.Fatal(err)
             }}
-            for _, forbidden := range []string{{"{records}", "{home}", "docker.sock", "podman.sock"}} {{
-                if strings.Contains(string(mounts), forbidden) {{
-                    t.Fatalf("%s is mounted", forbidden)
+            // Check what each mount exposes: field 4 is the root of the mount
+            // within its source filesystem, field 5 the mount point. The
+            // super options are skipped: rootless Podman's overlay names its
+            // own storage under the home directory there without mounting it.
+            for _, line := range strings.Split(string(mounts), "\\n") {{
+                fields := strings.Fields(line)
+                if len(fields) < 5 {{
+                    continue
+                }}
+                for _, forbidden := range []string{{"{records}", "{home}", "docker.sock", "podman.sock"}} {{
+                    for _, exposed := range fields[3:5] {{
+                        if strings.Contains(exposed, forbidden) {{
+                            t.Fatalf("%s is mounted: %s", forbidden, line)
+                        }}
+                    }}
                 }}
             }}
         }}
