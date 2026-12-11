@@ -255,3 +255,32 @@ work_002_session:
     notes: docs/reviews/go-go1-27-curriculum-0.1.0.md
     follow_up: "WORK-019 revises the curriculum from the notes."
     tests_changed: "Tests that exercise the bundled revision's local review lifecycle, or the state before approval, now hide the shipped record (test_curriculum store fixture and test_go_bundled_artifact_and_cli; an autouse fixture in test_curriculum_approval). New tests check that the shipped record matches and the bundled curriculum is approved."
+
+work_003_session:
+  id: work-003-2026-12-10
+  branch: feature/work-003-go-assessment-catalog
+  feature: FEATURE-019
+  status: implemented
+  discovery:
+    - "Observed: `assessment import` reads only a file path, and no definitions shipped, so a pip install had nothing to import."
+    - "Observed: publish_assessment accepts only `draft`; `review_required` can never be published because the template-review workflow is not implemented."
+    - "Observed: the assessment-definition schema had no license or attribution field."
+    - "Observed: a verification requirement's `method` must equal the verifier record's method exactly; the pilot uses `go test` (and an optional `go vet`)."
+  decisions: "Q-022 (packaged catalog plus import --bundled), Q-023 (review_required until the maintainer's PR review, then draft), Q-024 (pilot of three), Q-025 (optional license and attribution schema fields), all 2026-12-10."
+  done:
+    - "FEATURE-019 spec with AC-1..AC-7."
+    - "Schema and model: optional `license` and `attribution`; omitted from to_dict when unset, so earlier documents round-trip unchanged."
+    - "assessment/catalog.py: packaged definitions with schema, schema-version, file-name, and duplicate checks."
+    - "CLI: `assessment catalog`; `assessment import --bundled ID [--version V]`; import refuses an already saved version with a clear message."
+    - "Three review_required definitions under src/open_apprentice/assessments/ (control flow, arrays/slices/maps, error handling)."
+    - "Docs: ASSESSMENT_SPECIFICATION (Shipped catalog section), CLI_SPECIFICATION, ARCHITECTURE, GETTING_STARTED."
+  verification:
+    tests: "18 new tests; full suite 308 passed."
+    mutation: "Permitting A2 on a task fails AC-5; not catching UnsupportedEnvironmentError fails AC-7."
+    cli_smoke: "Fresh venv from the built wheel: the wheel contains the three definitions; catalog lists them; import --bundled and validate succeed; publish is refused while review_required (expected until approval)."
+    solvability: "2026-12-11 on go1.27.5 (host): reference solutions written to the instructions pass go test, go vet, and gofmt for all three definitions; the aliasing program prints [1 2 99 4] and both fixes (a[:2:2], slices.Clone) leave a unchanged. Solutions kept in gitignored build/gocheck, not shipped. Two instruction ambiguities (negative stop in SumUntil; empty key in Parse) noted for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md."
+  maintainer_review:
+    date: "2026-12-11"
+    result: "Approved all three definitions as is, and accepted the `go test`/`go vet` method labels and the no-hidden-test-suite approach."
+    notes: docs/reviews/go-assessment-pilot-1.0.0.md
+    change: "Definitions set to draft with the reviewer named in provenance; a test checks they ship as approved drafts and publish against a Go profile. WORK-003 done."

@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-error-handling-practical",
+  "version": "1.0.0",
+  "name": "Errors: parse, wrap, and inspect",
+  "description": "Parse a small configuration format with sentinel and typed errors, wrap them with context, inspect them with errors.Is and errors.As, and explain when panic is appropriate.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `config` in a new module.",
+    "Declare `var ErrSyntax = errors.New(\"syntax error\")` and `var ErrMissingKey = errors.New(\"missing key\")`.",
+    "Declare `type LineError struct { Line int; Err error }` with an Error method that includes the line number and an Unwrap method that returns Err.",
+    "Write `func Parse(input string) (map[string]string, error)`. Each line has the form key=value, with spaces around key and value trimmed. Blank lines and lines starting with # are skipped. A line without = returns a *LineError with its 1-based line number and ErrSyntax.",
+    "Write `func Require(cfg map[string]string, key string) (string, error)`. A missing key returns an error that wraps ErrMissingKey with fmt.Errorf and %w, and names the key.",
+    "Write `func Load(path string) (map[string]string, error)`. It opens the file, closes it with defer, and parses its contents. An error from opening the file is wrapped with %w and the path, so errors.Is(err, fs.ErrNotExist) is true for a missing file.",
+    "Do not call panic anywhere in the package.",
+    "Write table-driven tests in `config_test.go` that include at least these cases: Parse of valid input with a comment and a blank line; Parse of a bad line, checked with errors.As for *LineError and its Line, and with errors.Is for ErrSyntax; Require of a missing key, checked with errors.Is for ErrMissingKey; Load of a missing file, checked with errors.Is for fs.ErrNotExist; and Load of a file written with t.TempDir().",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go package and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-error-handling",
+        "dimensions": [
+          "implementation",
+          "application",
+          "understanding",
+          "reasoning",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-error-handling",
+      "objective-semantic-error-values",
+      "objective-type-error-interface",
+      "objective-stdlib-errors",
+      "objective-concept-error-handling",
+      "objective-feature-defer-panic-recover"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the config package with its tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: why are Go errors ordinary values rather than exceptions? What is the difference between wrapping with %w and formatting with %v? When do you use errors.Is and when errors.As? When does a deferred call run, and why is Load's Close deferred? When is panic appropriate, and why does this package never panic on bad input?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted package.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted package with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted package. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct error-returning code",
+        "description": "Parse, Require, and Load return the specified values and errors, and the package never panics.",
+        "measures": "Returning, wrapping, and defining errors in Go.",
+        "rationale": "Working code is direct evidence of error-handling implementation.",
+        "competency_id": "go-error-handling",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "LineError has Error and Unwrap methods.",
+          "Require and Load wrap with %w and add context.",
+          "Load closes the file with defer.",
+          "The package contains no call to panic.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "error-inspection",
+        "title": "Inspects errors with errors.Is and errors.As",
+        "description": "The tests check wrapped errors through the errors package, not by comparing strings.",
+        "measures": "Applying errors.Is and errors.As to wrapped sentinel and typed errors.",
+        "rationale": "Inspecting wrapped errors is everyday Go, and string comparison breaks when context is added.",
+        "competency_id": "go-error-handling",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Sentinel errors are checked with errors.Is.",
+          "LineError is checked with errors.As, including its Line.",
+          "No test compares error message strings."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains errors as values and wrapping",
+        "description": "The explanation answers the questions on errors, wrapping, inspection, and defer correctly in the learner's own words.",
+        "measures": "Understanding Go's error model and defer.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-error-handling",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that errors are values returned and checked by the caller.",
+          "Distinguishes %w, which keeps the error inspectable, from %v, which does not.",
+          "Uses errors.Is for identity and errors.As for type.",
+          "States that a deferred call runs when the surrounding function returns."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "panic-reasoning",
+        "title": "Reasons about when to panic",
+        "description": "The explanation justifies returning errors for bad input and reserves panic for programming errors.",
+        "measures": "Reasoning about the boundary between errors and panic.",
+        "rationale": "Choosing panic for expected failures is a common design mistake.",
+        "competency_id": "go-error-handling",
+        "dimension": "reasoning",
+        "observable_indicators": [
+          "Reserves panic for unrecoverable programming errors.",
+          "Explains that bad input is an expected failure the caller should handle."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "error-inspection",
+        "explanation",
+        "panic-reasoning"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "OpenApprentice does not run `go test` or `go vet` yet (WORK-004). A verification result is a record supplied by the learner or an embedding verifier.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise recover, errors.Join, or custom error types with errors.Is methods."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-10T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-003 from the go-go1-27-competencies taxonomy and the reviewed go-go1-27-curriculum 0.1.0 objectives. Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-11 in pull request #23 (Q-006, Q-018, Q-023); review notes in docs/reviews/go-assessment-pilot-1.0.0.md.",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

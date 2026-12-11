@@ -1,0 +1,83 @@
+id: FEATURE-019
+name: "Starter Go assessment catalog (pilot)"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-003, Q-005, Q-006, Q-018, Q-022..Q-025
+created: "2026-12-10"
+work_item: WORK-003
+
+purpose: >
+  Ship the project's first assessment definitions for the bundled Go
+  competency taxonomy, so a learner who installed the package can import,
+  validate, publish, and start an assessment. Today no definitions ship, and
+  `apprentice assessment import` needs a file path, so the assessment
+  engine has nothing to work with.
+
+charter_success_criteria: [8, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-005, Q-006, Q-018, Q-022, Q-023, Q-024, Q-025]
+
+applicable_rules:
+  business: [BUSINESS-002, BUSINESS-004, BUSINESS-013]
+  security: [SECURITY-007]
+  architecture: [ARCH-004]
+
+design: >
+  Assessment definitions ship as packaged JSON under
+  `src/open_apprentice/assessments/`, one file per definition version,
+  validated by the existing assessment-definition schema. The schema gains
+  optional `license` and `attribution` fields (version 1, additive; Q-025).
+  `apprentice assessment catalog` lists the shipped definitions, and
+  `apprentice assessment import --bundled ID [--version VERSION]` saves one
+  to the local store through the existing `save_assessment`, which refuses
+  to replace a saved version. A shipped definition is `review_required`
+  until the maintainer's review in the pull request, then `draft`, with the
+  reviewer named in `provenance` (Q-023). The pilot covers go-control-flow,
+  go-arrays-slices-maps, and go-error-handling (Q-024). Each definition
+  separates an independent implementation task, verified by `go test`, from
+  a learner explanation, and requires independent assistance (A0/A1) to
+  pass, so it can count toward Q-003's evidence for independence. No
+  definition claims mastery or sets a proficiency level, and none runs code:
+  verification stays a caller-supplied record until the sandbox exists
+  (WORK-004).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the installed package"
+    when: "`apprentice assessment catalog` runs"
+    then: "it lists each shipped definition's id, version, lifecycle, types, and targeted competencies, without touching the local store"
+  - id: AC-2
+    given: "an initialized environment"
+    when: "`apprentice assessment import --bundled ID` runs for a shipped id"
+    then: "the definition is saved locally unchanged, and importing the same version again is refused without replacing it"
+  - id: AC-3
+    given: "an id or version that is not shipped, or both a path and `--bundled`"
+    when: "`apprentice assessment import` runs"
+    then: "it fails with an input error and saves nothing"
+  - id: AC-4
+    given: "a student profile created from go-go1-27-competencies"
+    when: "each shipped definition is imported and validated"
+    then: "it validates with no issues, its objective ids belong to the bundled Go curriculum, and, once `draft`, it can be published and started"
+  - id: AC-5
+    given: "the shipped definitions"
+    when: "they are checked"
+    then: "each declares CC-BY-4.0 with attribution to OpenApprentice contributors, requires independent assistance and a passing required `go test` verification to pass, and keeps the learner explanation as separate evidence"
+  - id: AC-6
+    given: "a definition document without `license` and `attribution`"
+    when: "it is validated or imported"
+    then: "it is still accepted (the fields are optional), and a present license is kept on save"
+  - id: AC-7
+    given: "a shipped definition that is not valid JSON, fails its schema or schema version, is not named `<assessment_id>-<version>.json`, or repeats another's id and version"
+    when: "the catalog loads"
+    then: "a ConfigurationError names the file"
+
+out_of_scope:
+  - "Assessments for the other 15 Go competencies (follow-up work item)."
+  - "Running `go test` or any learner code (WORK-004)."
+  - "A template-review workflow from `review_required` to `draft` in the CLI."
+  - "CLI entry of evidence and criterion findings (WORK-008)."
+  - "Assessment definitions from installed content packages (WORK-013)."
+
+dependencies: [FEATURE-013, FEATURE-017]
+decisions: [docs/architecture/decisions/0018-local-assessment-plans-evidence-and-outcomes.md]

@@ -34,7 +34,8 @@ from open_apprentice.assessment import (
     ReviewDecision,
     ReviewDecisionKind,
 )
-from open_apprentice.assessment.models import assessment_from_dict
+from open_apprentice.assessment.catalog import bundled_assessment, bundled_assessments
+from open_apprentice.assessment.models import Assessment, assessment_from_dict
 from open_apprentice.assignments import (
     AssignmentRequest,
     AssignmentType,
@@ -1101,11 +1102,63 @@ def _run_retention(args: argparse.Namespace, environment: LocalEnvironment) -> i
     return 0
 
 
+def _save_imported_assessment(
+    store: LocalAssessmentStore, assessment: Assessment
+) -> None:
+    if assessment.lifecycle == AssessmentLifecycle.AVAILABLE:
+        raise InvalidInputError(
+            "Imported assessments must be drafts or require review."
+        )
+    reference = f"{assessment.assessment_id}@{assessment.version}"
+    if any(
+        (item.assessment_id, item.version)
+        == (assessment.assessment_id, assessment.version)
+        for item in store.list_assessments()
+    ):
+        raise InvalidInputError(
+            f"Assessment {reference} already exists locally; a saved version is "
+            "never replaced."
+        )
+    store.save_assessment(assessment)
+    print(
+        f"Imported {assessment.lifecycle.value} "
+        f"{assessment.assessment_id}@{assessment.version}; "
+        "it is not available until validated and published."
+    )
+
+
 def _run_assessment(
     args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
 ) -> int:
     store = LocalAssessmentStore(environment)
     action = args.assessment_command
+    if action == "catalog":
+        shipped = bundled_assessments()
+        if not shipped:
+            print("No assessment definitions ship with this version.")
+        for item in shipped:
+            types = ", ".join(
+                assessment_type.value for assessment_type in item.assessment_types
+            )
+            competencies = ", ".join(
+                target.competency_id for target in item.plan.target_competencies
+            )
+            print(
+                f"{item.assessment_id}@{item.version}: {item.name} "
+                f"({item.lifecycle.value}; {types})"
+            )
+            print(f"  Competencies: {competencies}")
+        return 0
+    if action == "import" and (args.source is None) == (args.bundled is None):
+        raise InvalidInputError(
+            "Give either a file or --bundled ASSESSMENT_ID to import."
+        )
+    if action == "import" and args.bundled is not None:
+        assessment = bundled_assessment(args.bundled, args.version)
+        _save_imported_assessment(store, assessment)
+        return 0
+    if action == "import" and args.version is not None:
+        raise InvalidInputError("--version applies only with --bundled.")
     if action == "import":
         source = args.source
         if source.is_symlink() or not source.is_file():
@@ -1124,15 +1177,7 @@ def _run_assessment(
             raise ConfigurationError("Assessment definition must be a JSON object.")
         validate_document(raw, "assessment_definition")
         assessment = assessment_from_dict(cast(dict[str, object], raw))
-        if assessment.lifecycle == AssessmentLifecycle.AVAILABLE:
-            raise InvalidInputError(
-                "Imported assessments must be drafts or require review."
-            )
-        store.save_assessment(assessment)
-        print(
-            f"Imported draft {assessment.assessment_id}@{assessment.version}; "
-            "it is not available until validated and published."
-        )
+        _save_imported_assessment(store, assessment)
         return 0
     if action == "list":
         definitions = store.list_assessments()
@@ -2825,10 +2870,21 @@ def _build_parser() -> argparse.ArgumentParser:
         "list", help="list local assessment definitions"
     )
     _add_common_options(assessment_list)
-    assessment_import = assessment_commands.add_parser(
-        "import", help="validate and import a local JSON assessment definition"
+    assessment_catalog = assessment_commands.add_parser(
+        "catalog", help="list assessment definitions shipped with OpenApprentice"
     )
-    assessment_import.add_argument("source", type=Path)
+    _add_common_options(assessment_catalog)
+    assessment_import = assessment_commands.add_parser(
+        "import",
+        help="import a JSON assessment definition, or a shipped one with --bundled",
+    )
+    assessment_import.add_argument("source", type=Path, nargs="?")
+    assessment_import.add_argument(
+        "--bundled", metavar="ASSESSMENT_ID", help="import a shipped definition"
+    )
+    assessment_import.add_argument(
+        "--version", help="shipped version to import (default: the highest)"
+    )
     _add_common_options(assessment_import)
     for action, help_text in (
         ("show", "show assessment metadata and instructions"),

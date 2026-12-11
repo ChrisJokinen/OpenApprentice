@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-10"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-020
+  next_free_id: WORK-021
 
 items:
   - id: WORK-001
@@ -38,10 +38,11 @@ items:
     title: Starter Go assessment catalog
     why: "No assessment definitions ship, so `assessment import` has nothing to import."
     success_criteria: [8, 11]
-    rules: [BUSINESS-002, BUSINESS-004]
+    rules: [BUSINESS-002, BUSINESS-004, BUSINESS-013]
     blocked_by: []
     order: 2
-    status: proposed
+    feature: FEATURE-019
+    status: done
 
   - id: WORK-004
     title: Sandboxed learner-code execution with `go test -json` verification records
@@ -52,6 +53,7 @@ items:
     depends_on: [WORK-007]
     order: 2
     status: proposed
+    note: "The shipped assessment definitions (FEATURE-019) declare verification methods `go test` (required) and `go vet` (optional), approved by the maintainer on 2026-12-11. Verification records must use exactly these method strings."
 
   - id: WORK-005
     title: "`agent run`, `workflow run`, and approval CLI commands"
@@ -197,3 +199,14 @@ items:
     order: 4
     status: proposed
     note: "Ship a new bundled revision; never edit 0.1.0 (ADR 0024). Its version must be one local generation cannot produce (local revisions are 0.1.x patch increments), or fix the shared id/version space first. Set license CC-BY-4.0. The taxonomy maps 0.1.0 and needs a new version to move. Generator template fixes may suit WORK-016 as well. A new approval record needs the maintainer's review again."
+
+  - id: WORK-020
+    title: Assessments for the remaining Go competencies
+    why: "The starter catalog (WORK-003, FEATURE-019) is a pilot of three; 15 of the 18 go-go1-27-competencies have no assessment (Q-024)."
+    success_criteria: [8, 11]
+    rules: [BUSINESS-002, BUSINESS-004, BUSINESS-013]
+    blocked_by: []
+    depends_on: [WORK-003]
+    order: 5
+    status: proposed
+    note: "Follow the pilot's format (approved 2026-12-11). Fold in the 1.0.1 instruction notes in docs/reviews/go-assessment-pilot-1.0.0.md, as new versions, never edits to 1.0.0. Run reference solutions under go test before review. Each definition needs the maintainer's review in its pull request before it becomes draft (Q-023)."

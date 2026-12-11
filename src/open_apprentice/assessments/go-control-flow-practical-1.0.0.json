@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-control-flow-practical",
+  "version": "1.0.0",
+  "name": "Control flow: grading and scanning",
+  "description": "Write two small functions with switch, for, break, and continue, test them, and explain the control flow you chose.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `grading` in a new module.",
+    "Write `func Letter(score int) string`. A score below 0 or above 100 returns \"invalid\". Otherwise 90 and above is \"A\", 80 and above \"B\", 70 and above \"C\", 60 and above \"D\", and anything lower \"F\". Use a switch statement.",
+    "Write `func SumUntil(values []int, stop int) int`. It adds the values in order, skips negative values with continue, and stops with break at the first value equal to stop, which it does not add. Use a for loop with range.",
+    "Write table-driven tests in `grading_test.go` that include at least these cases: Letter(-1), Letter(0), Letter(59), Letter(60), Letter(89), Letter(90), Letter(100), Letter(101); SumUntil of an empty slice, of a slice without stop, of a slice with negative values, and of a slice whose first value is stop.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go package and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-control-flow",
+        "dimensions": [
+          "implementation",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-control-flow",
+      "objective-syntax-control-statements"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Letter and SumUntil with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: why does Go have only one loop statement, and how does your for loop cover what other languages do with while? How does your switch choose a case, and why does it need no break? Where did you use break and where continue, and what would change if you swapped them?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted package.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted package with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted package. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct control flow",
+        "description": "Letter and SumUntil behave as specified, including the boundary cases.",
+        "measures": "Writing switch and for statements with break and continue.",
+        "rationale": "Working code at the boundaries is direct evidence of control flow implementation.",
+        "competency_id": "go-control-flow",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Letter uses a switch and returns the specified grade at every boundary.",
+          "SumUntil uses for with range, skips negatives with continue, and stops with break without adding stop.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven and include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each branch of the control flow.",
+        "rationale": "A test that misses a boundary cannot show that the branch works.",
+        "competency_id": "go-control-flow",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test table.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the control flow",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding Go's single for loop, switch without fallthrough, and break versus continue.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-control-flow",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that for covers counted, condition-only, infinite, and range loops.",
+          "States that a switch runs the first matching case and does not fall through unless fallthrough is written.",
+          "Describes the effect of swapping break and continue in SumUntil correctly."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "OpenApprentice does not run `go test` or `go vet` yet (WORK-004). A verification result is a record supplied by the learner or an embedding verifier.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise labeled break or continue, goto, or switch with fallthrough."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-10T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-003 from the go-go1-27-competencies taxonomy and the reviewed go-go1-27-curriculum 0.1.0 objectives. Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-11 in pull request #23 (Q-006, Q-018, Q-023); review notes in docs/reviews/go-assessment-pilot-1.0.0.md.",
+  "expected_duration_minutes": 45,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

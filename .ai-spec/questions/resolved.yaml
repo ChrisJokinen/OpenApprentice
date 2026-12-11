@@ -259,3 +259,50 @@ questions:
     decided_by: developer
     date: "2026-12-10"
     follow_up: [WORK-002]
+
+  - id: Q-022
+    category: governance
+    question: "How does a learner who installed the package get the project's Go assessments, given that `assessment import` reads only a file path?"
+    answer: >-
+      The definitions ship inside the package. `apprentice assessment
+      catalog` lists them, and `apprentice assessment import --bundled ID`
+      copies one into the local store. The existing validate and publish
+      flow is unchanged.
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-003]
+
+  - id: Q-023
+    category: governance
+    question: "What lifecycle status and review do shipped assessment definitions carry, given that only a `draft` can be published locally?"
+    answer: >-
+      They are `review_required` while the maintainer reviews them in the
+      pull request (Q-006). The approval commit changes them to `draft` and
+      names the reviewer in `provenance` (Q-018). Learners then import,
+      validate against their profile, and publish locally, as today.
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-003]
+
+  - id: Q-024
+    category: scope
+    question: "How large is the starter Go assessment catalog?"
+    answer: >-
+      A pilot of three assessments, for go-control-flow,
+      go-arrays-slices-maps, and go-error-handling, reviewed one by one to
+      settle the format. The other competencies are a follow-up work item.
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-003]
+
+  - id: Q-025
+    category: licensing
+    question: "How do assessment definitions carry the CC BY 4.0 license (Q-005), given that their schema has no license field?"
+    answer: >-
+      Add optional `license` and `attribution` fields to the
+      assessment-definition schema (version 1, additive), and require them
+      on shipped definitions through a test, as for taxonomies and new
+      curricula.
+    decided_by: developer
+    date: "2026-12-10"
+    follow_up: [WORK-003]

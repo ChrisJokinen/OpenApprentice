@@ -340,6 +340,8 @@ class Assessment:
     provenance: str
     expected_duration_minutes: int | None = None
     schema_version: int = ASSESSMENT_SCHEMA_VERSION
+    license: str | None = None
+    attribution: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         _require_id(self.assessment_id, "assessment_id")
@@ -374,9 +376,19 @@ class Assessment:
             raise InvalidInputError(
                 f"Unsupported assessment schema version {self.schema_version}."
             )
+        if self.license is not None:
+            _require_text(self.license, "license")
+        if any(not item.strip() for item in self.attribution):
+            raise InvalidInputError("Attribution entries must not be empty.")
 
     def to_dict(self) -> dict[str, JsonValue]:
-        return _json_object(self)
+        document = _json_object(self)
+        # Optional (Q-025): leave them out so earlier documents round-trip.
+        if self.license is None:
+            del document["license"]
+        if not self.attribution:
+            del document["attribution"]
+        return document
 
 
 @dataclass(frozen=True)
@@ -840,6 +852,8 @@ def assessment_from_dict(raw: dict[str, object]) -> Assessment:
         provenance=_str(raw, "provenance"),
         expected_duration_minutes=cast(int | None, raw["expected_duration_minutes"]),
         schema_version=_int(raw, "schema_version"),
+        license=cast(str | None, raw.get("license")),
+        attribution=(_strings(raw, "attribution") if "attribution" in raw else ()),
     )
 
 
