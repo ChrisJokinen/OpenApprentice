@@ -1,0 +1,6 @@
+{"ImportPath":"example.com/grading [example.com/grading.test]","Action":"build-output","Output":"# example.com/grading [example.com/grading.test]\n"}
+{"ImportPath":"example.com/grading [example.com/grading.test]","Action":"build-output","Output":"./grading.go:33:14: syntax error: unexpected {, expected )\n"}
+{"ImportPath":"example.com/grading [example.com/grading.test]","Action":"build-fail"}
+{"Time":"2026-12-11T15:43:27.239983332Z","Action":"start","Package":"example.com/grading"}
+{"Time":"2026-12-11T15:43:27.240048452Z","Action":"output","Package":"example.com/grading","Output":"FAIL\texample.com/grading [build failed]\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:27.240064745Z","Action":"fail","Package":"example.com/grading","Elapsed":0,"FailedBuild":"example.com/grading [example.com/grading.test]"}

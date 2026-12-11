@@ -364,8 +364,9 @@ proficiency is created automatically. Section 12 assignment completion is
 adapted as unverified evidence only.
 
 The current CLI imports, validates, publishes, starts, submits, reports,
-reviews, retakes, exports, and deletes local assessment records. Typed APIs
-record evidence, verification, assistance, explanations, and criterion
+reviews, retakes, exports, and deletes local assessment records, and records
+evidence references, explanations, assistance, and learner-run `go test -json`
+results (FEATURE-020). Typed APIs record other verification and criterion
 findings. Verification records are supplied by callers: no compiler, tests,
 static analyzer, or learner code is executed by this repository. A starter
 catalog of three Go assessment definitions ships with the package

@@ -1,0 +1,14 @@
+{"Time":"2026-12-11T15:43:26.982348241Z","Action":"start","Package":"example.com/grading"}
+{"Time":"2026-12-11T15:43:26.985892301Z","Action":"run","Package":"example.com/grading","Test":"TestLetter"}
+{"Time":"2026-12-11T15:43:26.985988116Z","Action":"output","Package":"example.com/grading","Test":"TestLetter","Output":"=== RUN   TestLetter\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.986035254Z","Action":"output","Package":"example.com/grading","Test":"TestLetter","Output":"    grading_test.go:15: Letter(90) = \"Z\", want \"A\"\n","OutputType":"error"}
+{"Time":"2026-12-11T15:43:26.986055259Z","Action":"output","Package":"example.com/grading","Test":"TestLetter","Output":"    grading_test.go:15: Letter(100) = \"Z\", want \"A\"\n","OutputType":"error"}
+{"Time":"2026-12-11T15:43:26.986074927Z","Action":"output","Package":"example.com/grading","Test":"TestLetter","Output":"--- FAIL: TestLetter (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.986088257Z","Action":"fail","Package":"example.com/grading","Test":"TestLetter","Elapsed":0}
+{"Time":"2026-12-11T15:43:26.986104458Z","Action":"run","Package":"example.com/grading","Test":"TestSumUntil"}
+{"Time":"2026-12-11T15:43:26.986113082Z","Action":"output","Package":"example.com/grading","Test":"TestSumUntil","Output":"=== RUN   TestSumUntil\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.986125093Z","Action":"output","Package":"example.com/grading","Test":"TestSumUntil","Output":"--- PASS: TestSumUntil (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.986135484Z","Action":"pass","Package":"example.com/grading","Test":"TestSumUntil","Elapsed":0}
+{"Time":"2026-12-11T15:43:26.986147347Z","Action":"output","Package":"example.com/grading","Output":"FAIL\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.98648613Z","Action":"output","Package":"example.com/grading","Output":"FAIL\texample.com/grading\t0.004s\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.986642992Z","Action":"fail","Package":"example.com/grading","Elapsed":0.004}

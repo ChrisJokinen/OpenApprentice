@@ -1,0 +1,212 @@
+"""Build attempt records from an assessment plan for CLI entry (FEATURE-020).
+
+Evidence is written once per distinct (competency, dimension) among the
+rubric criteria that cite the requirement, because the evaluator matches
+evidence to a criterion by competency and dimension. Assistance is never
+assumed: a record without an explicit level stays unknown.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+
+from open_apprentice.assessment.gotest import GoTestRun
+from open_apprentice.assessment.models import (
+    Assessment,
+    AssessmentInstance,
+    EvidenceKind,
+    EvidenceRecord,
+    EvidenceRelationship,
+    EvidenceReliability,
+    EvidenceRequirement,
+    VerificationRequirement,
+    VerificationResult,
+)
+from open_apprentice.competency.models import AssistanceLevel, CompetencyDimension
+from open_apprentice.environment import utc_now
+from open_apprentice.errors import InvalidInputError
+
+GO_TEST_METHOD = "go test"
+LEARNER_ORIGIN = "learner_cli"
+LEARNER_RUN_ENVIRONMENT = "learner's machine; not sandboxed"
+LEARNER_RUN_LIMITATIONS = (
+    "Learner-run and not sandboxed: OpenApprentice read the go test -json "
+    "output file but did not run the tests or confirm which code they tested.",
+)
+_RELIABILITY = {
+    EvidenceKind.LEARNER_EXPLANATION: EvidenceReliability.LEARNER_EXPLANATION,
+    EvidenceKind.HUMAN_OBSERVATION: EvidenceReliability.HUMAN_OBSERVATION,
+    EvidenceKind.PRIOR_ASSESSMENT: EvidenceReliability.HISTORICAL,
+    EvidenceKind.ASSIGNMENT_REFERENCE: EvidenceReliability.UNVERIFIED,
+    EvidenceKind.OTHER: EvidenceReliability.UNVERIFIED,
+}
+# Records from tools or other routes; `evidence add` refuses these kinds.
+TOOL_KINDS = frozenset(
+    {
+        EvidenceKind.TEST_RESULT,
+        EvidenceKind.COMPILER_RESULT,
+        EvidenceKind.STATIC_ANALYSIS_RESULT,
+        EvidenceKind.RUNTIME_RESULT,
+        EvidenceKind.LEARNER_EXPLANATION,
+    }
+)
+
+
+def evidence_requirement(
+    assessment: Assessment, requirement_id: str
+) -> EvidenceRequirement:
+    for item in assessment.plan.evidence_requirements:
+        if item.requirement_id == requirement_id:
+            return item
+    known = ", ".join(
+        item.requirement_id for item in assessment.plan.evidence_requirements
+    )
+    raise InvalidInputError(
+        f"Unknown evidence requirement {requirement_id!r}; this assessment has: "
+        f"{known}."
+    )
+
+
+def verification_requirement(
+    assessment: Assessment, requirement_id: str
+) -> VerificationRequirement:
+    for item in assessment.plan.verification_requirements:
+        if item.requirement_id == requirement_id:
+            return item
+    known = ", ".join(
+        item.requirement_id for item in assessment.plan.verification_requirements
+    )
+    raise InvalidInputError(
+        f"Unknown verification requirement {requirement_id!r}; this assessment "
+        f"has: {known or 'none'}."
+    )
+
+
+def resolve_kind(
+    requirement: EvidenceRequirement, kind: EvidenceKind | None
+) -> EvidenceKind:
+    accepted = requirement.accepted_kinds
+    if kind is None:
+        if len(accepted) != 1:
+            raise InvalidInputError(
+                f"Requirement {requirement.requirement_id!r} accepts "
+                f"{', '.join(item.value for item in accepted)}; choose one with "
+                "--kind."
+            )
+        return accepted[0]
+    if kind not in accepted:
+        raise InvalidInputError(
+            f"Requirement {requirement.requirement_id!r} does not accept "
+            f"{kind.value} evidence."
+        )
+    return kind
+
+
+def evidence_records(
+    assessment: Assessment,
+    instance: AssessmentInstance,
+    requirement: EvidenceRequirement,
+    *,
+    kind: EvidenceKind,
+    reference: str,
+    observation: str,
+    assistance: AssistanceLevel | None,
+    reliability: EvidenceReliability | None = None,
+    verifier: str | None = None,
+    verification_method: str = "not_run",
+    limitations: tuple[str, ...] = (),
+) -> tuple[EvidenceRecord, ...]:
+    """One record per (competency, dimension) of the criteria citing the requirement."""
+    targets = sorted(
+        {
+            (criterion.competency_id, criterion.dimension)
+            for criterion in assessment.plan.rubric
+            if requirement.requirement_id in criterion.evidence_requirement_ids
+        },
+        key=lambda item: (item[0], item[1].value),
+    )
+    if not targets:
+        raise InvalidInputError(
+            f"No rubric criterion uses requirement {requirement.requirement_id!r}, "
+            "so its evidence would match nothing."
+        )
+    attempt = instance.current_attempt
+    sequence = next_sequence(
+        (item.evidence_id for item in attempt.evidence), requirement.requirement_id
+    )
+    observed_at = utc_now()
+    return tuple(
+        EvidenceRecord(
+            evidence_id=_evidence_id(requirement.requirement_id, sequence, dimension),
+            kind=kind,
+            reference=reference,
+            origin=LEARNER_ORIGIN,
+            observed_at=observed_at,
+            assessment_id=instance.assessment_id,
+            instance_id=instance.instance_id,
+            attempt_id=attempt.attempt_id,
+            competency_id=competency_id,
+            dimension=dimension,
+            language_id=instance.language_id,
+            language_version=instance.language_version,
+            verifier_or_reviewer=verifier,
+            verification_method=verification_method,
+            assistance_level=assistance,
+            reliability=reliability
+            or _RELIABILITY.get(kind, EvidenceReliability.DIRECT_DEMONSTRATION),
+            relationship=EvidenceRelationship.ORIGINAL,
+            limitations=limitations,
+            observation=observation,
+        )
+        for competency_id, dimension in targets
+    )
+
+
+def go_test_verification(
+    instance: AssessmentInstance,
+    requirement: VerificationRequirement,
+    run: GoTestRun,
+    *,
+    go_version: str,
+    output_reference: str,
+    evidence_ids: tuple[str, ...],
+) -> VerificationResult:
+    sequence = next_sequence(
+        (item.verification_id for item in instance.current_attempt.verifications),
+        requirement.requirement_id,
+    )
+    return VerificationResult(
+        verification_id=f"{requirement.requirement_id}-{sequence}",
+        requirement_id=requirement.requirement_id,
+        method=requirement.method,
+        verifier_id="learner-run go test -json, read by apprentice",
+        toolchain=GO_TEST_METHOD,
+        toolchain_version=go_version,
+        input_references=(output_reference, *run.packages),
+        environment=LEARNER_RUN_ENVIRONMENT,
+        status=run.status,
+        diagnostics=run.diagnostics,
+        occurred_at=run.occurred_at or utc_now(),
+        exit_status=run.exit_status,
+        timed_out=run.timed_out,
+        resource_limited=False,
+        reproducible=None,
+        evidence_ids=evidence_ids,
+        limitations=LEARNER_RUN_LIMITATIONS,
+    )
+
+
+def next_sequence(existing_ids: Iterable[str], prefix: str) -> int:
+    """The next free number for ids shaped ``<prefix>-<n>`` or ``<prefix>-<n>-…``."""
+    pattern = re.compile(rf"^{re.escape(prefix)}-(\d+)(?:-|$)")
+    used = [
+        int(match.group(1)) for value in existing_ids if (match := pattern.match(value))
+    ]
+    return max(used, default=0) + 1
+
+
+def _evidence_id(
+    requirement_id: str, sequence: int, dimension: CompetencyDimension
+) -> str:
+    return f"{requirement_id}-{sequence}-{dimension.value}"

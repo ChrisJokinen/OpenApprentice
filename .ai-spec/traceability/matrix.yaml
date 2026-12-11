@@ -134,3 +134,18 @@ links:
     status: implemented
     confidence: observed
     note: "The maintainer (ChrisJokinen) approved all three definitions as is on 2026-12-11 in PR #23; they ship as draft (Q-023). Notes in docs/reviews/go-assessment-pilot-1.0.0.md."
+
+  - feature: FEATURE-020
+    code:
+      - src/open_apprentice/assessment/gotest.py
+      - src/open_apprentice/assessment/recording.py
+      - src/open_apprentice/assessment/store.py
+      - src/open_apprentice/assessment/evaluation.py
+      - src/open_apprentice/cli.py
+    tests:
+      - tests/unit/test_assessment_recording_cli.py
+      - tests/unit/test_go_test_json.py
+      - tests/unit/test_assessment.py
+    status: implemented
+    confidence: observed
+    note: "Resolves C-010 (Q-029). Criterion findings stay API-only until WORK-006 (Q-026). go test -json fixtures captured from go1.27.5, times converted to UTC."

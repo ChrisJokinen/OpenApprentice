@@ -73,6 +73,7 @@ items:
     depends_on: [WORK-005]
     order: 3
     status: proposed
+    note: "Includes drafting assessment criterion findings as advisory AI interpretations that a human confirms with `assessment review` (Q-026, BUSINESS-004, BUSINESS-010)."
 
   - id: WORK-007
     title: Language adapter interface and registry
@@ -89,10 +90,12 @@ items:
     title: CLI entry of assessment rubric evidence and criterion findings
     why: "Collecting rubric evidence is API-only today."
     success_criteria: [8, 11]
-    rules: [BUSINESS-002, BUSINESS-010]
+    rules: [BUSINESS-002, BUSINESS-004, BUSINESS-010]
     blocked_by: []
     order: 3
-    status: proposed
+    feature: FEATURE-020
+    status: done
+    note: "Criterion findings moved to WORK-006: an AI agent drafts them and a human confirms them (Q-026)."
 
   - id: WORK-009
     title: Adaptive interventions and difficulty adjustment

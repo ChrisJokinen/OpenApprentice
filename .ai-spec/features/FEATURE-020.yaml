@@ -1,0 +1,86 @@
+id: FEATURE-020
+name: "CLI entry of assessment evidence, assistance, explanations, and go test results"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-003, Q-026..Q-029
+created: "2026-12-11"
+work_item: WORK-008
+
+purpose: >
+  Let a learner record the evidence an assessment attempt needs from the
+  CLI: references to submitted work, assistance declarations, written
+  explanations, and `go test` results. Today these are typed Python API
+  calls only, so the shipped Go assessments (FEATURE-019) can be started
+  but not completed from the CLI.
+
+charter_success_criteria: [8, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-026, Q-027, Q-028, Q-029]
+
+applicable_rules:
+  business: [BUSINESS-002, BUSINESS-004, BUSINESS-010]
+  security: [SECURITY-007]
+  architecture: [ARCH-004]
+
+resolves_conflicts: [C-010]
+
+design: >
+  New `apprentice assessment` subcommands, one per record type (Q-028):
+  `evidence add`, `explain`, `assistance add`, and `verification add`. Each
+  wraps the existing LocalAssessmentStore method and generates record ids.
+  Evidence for a requirement is written once per distinct (competency,
+  dimension) among the rubric criteria that cite the requirement, because
+  the evaluator matches evidence to a criterion by competency and dimension.
+  `explain` stores the text with the attempt and adds learner_explanation
+  evidence. `verification add` reads a `go test -json` output file, derives
+  the status from its events (never from a typed value), and records the
+  run as learner-run and not sandboxed, with test_result evidence (Q-027).
+  Missing assistance stays unknown; no command defaults to A0. Criterion
+  findings and evaluation stay an API workflow: an AI agent drafts findings
+  in WORK-006 and a human confirms them (Q-026). The evaluator no longer
+  requires a later independent reproduction when an attempt's assistance
+  history is complete and A0/A1 only (Q-029, C-010).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a started attempt of a shipped Go assessment"
+    when: "`assessment evidence add INSTANCE --requirement REQ --reference REF` runs"
+    then: "one evidence record is saved per distinct (competency, dimension) of the criteria citing REQ, with the requirement's kind, a generated id, and unknown assistance unless `--assistance` is given"
+  - id: AC-2
+    given: "a requirement that accepts more than one kind, a kind it does not accept, an unknown requirement, or the test_result kind"
+    when: "`assessment evidence add` runs"
+    then: "it fails with an input error and saves nothing; test_result evidence comes only from `verification add`"
+  - id: AC-3
+    given: "a started attempt"
+    when: "`assessment explain INSTANCE --requirement REQ` runs with `--text` or `--file`"
+    then: "the text is stored with the attempt and learner_explanation evidence references it, one record per (competency, dimension)"
+  - id: AC-4
+    given: "a started attempt"
+    when: "`assessment assistance add INSTANCE --task T --level L --source S --description D` runs"
+    then: "an assistance event is saved; a level the task does not permit, an unknown task, or code generation without A4 from an AI provider is refused"
+  - id: AC-5
+    given: "a `go test -json` output file"
+    when: "`assessment verification add INSTANCE --requirement go-test --go-test-json FILE --go-version V` runs"
+    then: "the status is derived from the events: passed only when every package passes and none fails; failed on any package or build failure; timed_out on a test timeout; refused when the file is not go test -json output or has no package result. The record names the learner-run, unsandboxed environment, and test_result evidence is linked to it"
+  - id: AC-6
+    given: "a verification requirement whose method is not `go test`, or a Go version outside the assessment's language versions"
+    when: "`assessment verification add` runs"
+    then: "it fails with an input error and saves nothing"
+  - id: AC-7
+    given: "an independence-required assessment and a complete A0/A1-only assistance history with no later-reproduction flag"
+    when: "the attempt is evaluated with demonstrated findings and a passing verification"
+    then: "the outcome is passed; A2-A4 help or an incomplete history still blocks independence"
+  - id: AC-8
+    given: "a shipped Go assessment"
+    when: "a learner starts it, records evidence, assistance, an explanation, and a passing go test result from the CLI, and submits"
+    then: "the instance reaches verification_complete, ready for findings"
+
+out_of_scope:
+  - "CLI entry of criterion findings and evaluation; the WORK-006 agent drafts findings and a human confirms them (Q-026)."
+  - "Running go test (WORK-004)."
+  - "Parsing `go vet` output; the pilot's go vet requirement is optional."
+  - "Evidence conflicts from the CLI."
+
+dependencies: [FEATURE-013, FEATURE-019]
+decisions: [docs/architecture/decisions/0018-local-assessment-plans-evidence-and-outcomes.md]

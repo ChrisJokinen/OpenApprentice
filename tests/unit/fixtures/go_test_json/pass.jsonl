@@ -1,0 +1,12 @@
+{"Time":"2026-12-11T15:43:26.429476603Z","Action":"start","Package":"example.com/grading"}
+{"Time":"2026-12-11T15:43:26.432070798Z","Action":"run","Package":"example.com/grading","Test":"TestLetter"}
+{"Time":"2026-12-11T15:43:26.432145871Z","Action":"output","Package":"example.com/grading","Test":"TestLetter","Output":"=== RUN   TestLetter\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.432191309Z","Action":"output","Package":"example.com/grading","Test":"TestLetter","Output":"--- PASS: TestLetter (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.432207929Z","Action":"pass","Package":"example.com/grading","Test":"TestLetter","Elapsed":0}
+{"Time":"2026-12-11T15:43:26.432223072Z","Action":"run","Package":"example.com/grading","Test":"TestSumUntil"}
+{"Time":"2026-12-11T15:43:26.432230821Z","Action":"output","Package":"example.com/grading","Test":"TestSumUntil","Output":"=== RUN   TestSumUntil\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.432240717Z","Action":"output","Package":"example.com/grading","Test":"TestSumUntil","Output":"--- PASS: TestSumUntil (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.432250383Z","Action":"pass","Package":"example.com/grading","Test":"TestSumUntil","Elapsed":0}
+{"Time":"2026-12-11T15:43:26.432258629Z","Action":"output","Package":"example.com/grading","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-11T15:43:26.432947143Z","Action":"output","Package":"example.com/grading","Output":"ok  \texample.com/grading\t0.002s\n"}
+{"Time":"2026-12-11T15:43:26.433786471Z","Action":"pass","Package":"example.com/grading","Elapsed":0.004}

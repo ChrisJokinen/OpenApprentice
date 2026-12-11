@@ -235,25 +235,33 @@ class LocalAssessmentStore:
     def add_evidence(
         self, instance_id: str, evidence: EvidenceRecord
     ) -> AssessmentInstance:
+        return self.add_evidence_records(instance_id, (evidence,))
+
+    def add_evidence_records(
+        self, instance_id: str, records: tuple[EvidenceRecord, ...]
+    ) -> AssessmentInstance:
+        """Append evidence records in one write: all are saved or none."""
+
         def update(instance: AssessmentInstance) -> AssessmentInstance:
             self._require_active(instance)
-            if (
-                evidence.assessment_id != instance.assessment_id
-                or evidence.instance_id != instance.instance_id
-                or evidence.attempt_id != instance.current_attempt.attempt_id
-            ):
-                raise InvalidInputError(
-                    "Evidence references a different assessment attempt."
-                )
-            if evidence.evidence_id in {
-                item.evidence_id for item in instance.current_attempt.evidence
-            }:
-                raise InvalidInputError(
-                    f"Evidence {evidence.evidence_id!r} already exists."
-                )
+            existing = {item.evidence_id for item in instance.current_attempt.evidence}
+            for evidence in records:
+                if (
+                    evidence.assessment_id != instance.assessment_id
+                    or evidence.instance_id != instance.instance_id
+                    or evidence.attempt_id != instance.current_attempt.attempt_id
+                ):
+                    raise InvalidInputError(
+                        "Evidence references a different assessment attempt."
+                    )
+                if evidence.evidence_id in existing:
+                    raise InvalidInputError(
+                        f"Evidence {evidence.evidence_id!r} already exists."
+                    )
+                existing.add(evidence.evidence_id)
             attempt = replace(
                 instance.current_attempt,
-                evidence=(*instance.current_attempt.evidence, evidence),
+                evidence=(*instance.current_attempt.evidence, *records),
             )
             return _replace_current_attempt(instance, attempt)
 

@@ -226,13 +226,8 @@ def evaluate_attempt(
             independent_issues.append(
                 "Recorded A2-A4 assistance does not establish independent performance."
             )
-        elif not any(
-            item.later_independent_demonstration is True
-            for item in attempt.assistance_history
-        ):
-            independent_issues.append(
-                "No subsequent independent reproduction is recorded."
-            )
+        # A complete A0/A1-only history is independent on its own (Q-003, Q-029);
+        # a later independent reproduction after help is a separate attempt.
 
     required_passed = all(
         item.outcome in _SUCCESSFUL_CRITERIA for item in required_findings

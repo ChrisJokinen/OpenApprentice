@@ -288,3 +288,26 @@ work_003_session:
     result: "Approved all three definitions as is, and accepted the `go test`/`go vet` method labels and the no-hidden-test-suite approach."
     notes: docs/reviews/go-assessment-pilot-1.0.0.md
     change: "Definitions set to draft with the reviewer named in provenance; a test checks they ship as approved drafts and publish against a Go profile. WORK-003 done."
+
+work_008_session:
+  id: work-008-2026-12-11
+  branch: feature/work-008-assessment-evidence-cli
+  feature: FEATURE-020
+  status: implemented
+  discovery:
+    - "Observed: the evaluator matches evidence to a criterion by competency and dimension, so one CLI entry fans out to one record per (competency, dimension)."
+    - "Observed (C-010): the evaluator required a later independent reproduction even for complete A0/A1-only histories, contrary to Q-003."
+    - "Observed: reviewer ids are unauthenticated and AI-interpreted findings are advisory, so CLI findings by the learner would be self-assessment."
+  decisions: "Q-026 (AI agent drafts findings, a human confirms; findings out of WORK-008, into WORK-006), Q-027 (parse go test -json), Q-028 (one subcommand per record), Q-029 (A0/A1-only history is independent), all 2026-12-11."
+  done:
+    - "FEATURE-020 spec with AC-1..AC-8; C-010 recorded and resolved."
+    - "assessment/gotest.py: status derived from go test -json events (pass, fail, build failure, timeout, no tests; refuses non-json, duplicate, or incomplete runs)."
+    - "assessment/recording.py: evidence fan-out, kind resolution, id sequences, learner-run verification records."
+    - "Store: add_evidence_records writes several records in one mutation."
+    - "Evaluator: dropped the later-reproduction requirement for complete A0/A1-only histories."
+    - "CLI: assessment evidence add, explain, assistance add, verification add."
+    - "Docs: ASSESSMENT_SPECIFICATION, CLI_SPECIFICATION, ARCHITECTURE, GETTING_STARTED."
+  verification:
+    mutation: "Restoring the later-reproduction check fails the evaluator test and the end-to-end CLI test."
+    real_output: "Parser tested against go test -json output captured from go1.27.5 for pass, fail, and build-failure runs."
+    cli_smoke: "Fresh environment, real go1.27.5 `go test -json` run of a reference solution: import, publish, start, evidence add, assistance add, explain, verification add (passed), submit; status verification_complete."
