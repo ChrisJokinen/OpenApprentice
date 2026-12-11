@@ -209,4 +209,4 @@ items:
     depends_on: [WORK-003]
     order: 5
     status: proposed
-    note: "Follow the pilot's format once the maintainer has reviewed it. Each definition needs the maintainer's review in its pull request before it becomes draft (Q-023)."
+    note: "Follow the pilot's format (approved 2026-12-11). Fold in the 1.0.1 instruction notes in docs/reviews/go-assessment-pilot-1.0.0.md, as new versions, never edits to 1.0.0. Run reference solutions under go test before review. Each definition needs the maintainer's review in its pull request before it becomes draft (Q-023)."

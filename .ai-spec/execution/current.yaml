@@ -273,7 +273,7 @@ work_003_session:
     tests: "18 new tests; full suite 308 passed."
     mutation: "Permitting A2 on a task fails AC-5; not catching UnsupportedEnvironmentError fails AC-7."
     cli_smoke: "Fresh venv from the built wheel: the wheel contains the three definitions; catalog lists them; import --bundled and validate succeed; publish is refused while review_required (expected until approval)."
-    not_verified: "No Go toolchain is available here, so the tasks were not solved with reference solutions under go test."
+    solvability: "2026-12-11 on go1.27.5 (host): reference solutions written to the instructions pass go test, go vet, and gofmt for all three definitions; the aliasing program prints [1 2 99 4] and both fixes (a[:2:2], slices.Clone) leave a unchanged. Solutions kept in gitignored build/gocheck, not shipped. Two instruction ambiguities (negative stop in SumUntil; empty key in Parse) noted for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md."
   maintainer_review:
     date: "2026-12-11"
     result: "Approved all three definitions as is, and accepted the `go test`/`go vet` method labels and the no-hidden-test-suite approach."
