@@ -77,6 +77,23 @@ def test_the_catalog_ships_the_three_pilot_assessments() -> None:
     assert len({(item.assessment_id, item.version) for item in shipped}) == 3
 
 
+def test_the_pilot_ships_as_maintainer_approved_drafts(
+    environment: LocalEnvironment,
+) -> None:
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    store = LocalAssessmentStore(environment)
+
+    for assessment in bundled_assessments():
+        assert assessment.lifecycle == AssessmentLifecycle.DRAFT
+        assert "ChrisJokinen" in assessment.provenance
+        store.save_assessment(assessment)
+        published = store.publish_assessment(
+            assessment.assessment_id, assessment.version, profile
+        )
+        assert published.lifecycle == AssessmentLifecycle.AVAILABLE
+
+
 def test_ac1_catalog_lists_shipped_definitions_without_saving(
     environment: LocalEnvironment, capsys: pytest.CaptureFixture[str]
 ) -> None:

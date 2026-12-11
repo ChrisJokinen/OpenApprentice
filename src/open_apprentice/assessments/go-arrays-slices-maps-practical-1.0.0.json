@@ -233,10 +233,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-10T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-003 from the go-go1-27-competencies taxonomy and the reviewed go-go1-27-curriculum 0.1.0 objectives. Awaiting maintainer review in its pull request (Q-006, Q-023).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-003 from the go-go1-27-competencies taxonomy and the reviewed go-go1-27-curriculum 0.1.0 objectives. Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-11 in pull request #23 (Q-006, Q-018, Q-023); review notes in docs/reviews/go-assessment-pilot-1.0.0.md.",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

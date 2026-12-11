@@ -133,4 +133,4 @@ links:
     tests: [tests/unit/test_assessment_catalog.py]
     status: implemented
     confidence: observed
-    note: "Definitions are review_required pending the maintainer's review in the pull request (Q-023)."
+    note: "The maintainer (ChrisJokinen) approved all three definitions as is on 2026-12-11 in PR #23; they ship as draft (Q-023). Notes in docs/reviews/go-assessment-pilot-1.0.0.md."

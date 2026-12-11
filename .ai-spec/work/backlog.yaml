@@ -42,7 +42,7 @@ items:
     blocked_by: []
     order: 2
     feature: FEATURE-019
-    status: in_progress
+    status: done
 
   - id: WORK-004
     title: Sandboxed learner-code execution with `go test -json` verification records
@@ -53,6 +53,7 @@ items:
     depends_on: [WORK-007]
     order: 2
     status: proposed
+    note: "The shipped assessment definitions (FEATURE-019) declare verification methods `go test` (required) and `go vet` (optional), approved by the maintainer on 2026-12-11. Verification records must use exactly these method strings."
 
   - id: WORK-005
     title: "`agent run`, `workflow run`, and approval CLI commands"

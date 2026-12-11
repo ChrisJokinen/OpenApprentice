@@ -250,7 +250,9 @@ cases is judged by reading them.
 
 A shipped definition is `review_required` until the maintainer reviews it in
 its pull request, and `draft` afterwards, with the reviewer named in
-`provenance` (Q-006, Q-023). Definitions declare `license` `CC-BY-4.0` and an
+`provenance` (Q-006, Q-023). The maintainer approved the pilot on 2026-12-11
+([review notes](reviews/go-assessment-pilot-1.0.0.md)), so a learner can import,
+validate, publish, and start each definition. Definitions declare `license` `CC-BY-4.0` and an
 `attribution`; these schema fields are optional for other definitions
 (Q-025).
 
