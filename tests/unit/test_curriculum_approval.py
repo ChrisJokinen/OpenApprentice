@@ -192,8 +192,20 @@ def test_ac3_without_a_license_publication_stays_refused(
             "Invalid curriculum_approval",
         ),
         (lambda: {**_record(), "extra": True}, "Invalid curriculum_approval"),
+        (
+            lambda: {k: v for k, v in _record().items() if k != "schema_version"},
+            "schema version None is unsupported",
+        ),
+        (lambda: _record(schema_version=2), "schema version 2 is unsupported"),
     ],
-    ids=["digest", "unknown-revision", "not-approved", "schema"],
+    ids=[
+        "digest",
+        "unknown-revision",
+        "not-approved",
+        "schema",
+        "missing-version",
+        "unsupported-version",
+    ],
 )
 def test_ac4_a_bad_approval_record_is_a_packaging_error(
     environment: LocalEnvironment,

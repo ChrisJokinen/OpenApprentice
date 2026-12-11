@@ -224,6 +224,11 @@ work_002_session:
   id: work-002-2026-12-10
   branch: feature/work-002-bundled-curriculum-approval
   status: implemented
+  merged: "PR #21, 2026-12-10"
+  post_merge_fix:
+    branch: fix/approval-record-schema-version
+    finding: "Copilot review on PR #21: a missing or unsupported schema_version in a packaged approval record raised UnsupportedEnvironmentError, which named no record and asked for a migration, contrary to FEATURE-018 AC-4."
+    change: "The store reports it as a ConfigurationError naming the record; AC-4 tests cover missing and unsupported versions."
   discovery:
     - "Observed: build_learning_state (learning plan/recommend) requires an approved or published curriculum; assignment generation does not. WORK-002's original 'why' was stale and is corrected."
     - "Observed: approval was local-only (events bound to the content digest), the store refused shipped files with any status but draft/generated, and ADR 0015 left organization-wide approval unresolved."
