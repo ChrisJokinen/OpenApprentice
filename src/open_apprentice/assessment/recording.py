@@ -26,6 +26,7 @@ from open_apprentice.assessment.models import (
 from open_apprentice.competency.models import AssistanceLevel, CompetencyDimension
 from open_apprentice.environment import utc_now
 from open_apprentice.errors import InvalidInputError
+from open_apprentice.sandbox.runner import SandboxRun
 
 GO_TEST_METHOD = "go test"
 LEARNER_ORIGIN = "learner_cli"
@@ -202,6 +203,84 @@ def go_test_verification(
         reproducible=None,
         evidence_ids=evidence_ids,
         limitations=LEARNER_RUN_LIMITATIONS,
+    )
+
+
+def test_result_requirement(
+    assessment: Assessment, requirement_id: str | None
+) -> EvidenceRequirement:
+    """The evidence requirement that takes test results, named or the only one."""
+    if requirement_id is not None:
+        requirement = evidence_requirement(assessment, requirement_id)
+        if EvidenceKind.TEST_RESULT not in requirement.accepted_kinds:
+            raise InvalidInputError(
+                f"Requirement {requirement.requirement_id!r} does not accept "
+                "test_result evidence."
+            )
+        return requirement
+    candidates = [
+        item
+        for item in assessment.plan.evidence_requirements
+        if EvidenceKind.TEST_RESULT in item.accepted_kinds
+    ]
+    if len(candidates) != 1:
+        raise InvalidInputError(
+            "Choose the evidence requirement for the test result with "
+            "--evidence-requirement."
+        )
+    return candidates[0]
+
+
+def version_covered(version: str, supported: tuple[str, ...]) -> bool:
+    """Whether a version such as go1.27.5 is covered by go1.27 or go1.27.5.
+
+    Only the numeric part is compared, so a prefix such as ``go`` may differ.
+    """
+    number = _numeric(version)
+    return not supported or any(
+        number == _numeric(item) or number.startswith(_numeric(item) + ".")
+        for item in supported
+    )
+
+
+def _numeric(version: str) -> str:
+    return version.lstrip("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+def sandbox_verification(
+    instance: AssessmentInstance,
+    requirement: VerificationRequirement,
+    run: SandboxRun,
+    *,
+    verifier_id: str,
+    toolchain: str,
+    input_references: tuple[str, ...],
+    evidence_ids: tuple[str, ...],
+) -> VerificationResult:
+    """A run OpenApprentice performed, in the sandbox or unisolated (FEATURE-021)."""
+    sequence = next_sequence(
+        (item.verification_id for item in instance.current_attempt.verifications),
+        requirement.requirement_id,
+    )
+    return VerificationResult(
+        verification_id=f"{requirement.requirement_id}-{sequence}",
+        requirement_id=requirement.requirement_id,
+        method=requirement.method,
+        verifier_id=verifier_id,
+        toolchain=toolchain,
+        toolchain_version=run.toolchain_version,
+        input_references=input_references,
+        environment=run.environment,
+        status=run.status,
+        diagnostics=run.diagnostics,
+        occurred_at=run.occurred_at,
+        exit_status=run.exit_status,
+        timed_out=run.timed_out,
+        resource_limited=run.resource_limited,
+        reproducible=None,
+        evidence_ids=evidence_ids,
+        limitations=run.limitations,
+        isolation=run.isolation,
     )
 
 

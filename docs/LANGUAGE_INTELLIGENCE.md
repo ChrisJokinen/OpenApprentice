@@ -120,9 +120,9 @@ semantics.
 The process contract uses argument arrays, no shell, a configurable timeout,
 bounded captured output, and fixed environment overrides that disable
 automatic Go toolchain switching and module downloads. It does not install
-tools, change PATH, or mutate system configuration. Strong OS/container
-sandboxing is not implemented here; arbitrary or untrusted code must not be
-passed to this mechanism.
+tools, change PATH, or mutate system configuration. This discovery mechanism
+has no OS or container isolation; arbitrary or untrusted code must not be
+passed to it. Learner tests run only through the sandbox (ADR 0005).
 
 ## Evidence and AI-assisted analysis
 
@@ -197,17 +197,26 @@ A test fails the build if a core module compares a language identifier to a
 literal.
 
 An adapter implements the `LanguageAdapter` contract in
-`open_apprentice.language_intelligence.contract`, version 1:
+`open_apprentice.language_intelligence.contract`, version 2. Version 1
+adapters still load; only version 2 adapters may declare test execution
+(Q-030):
 
 | Member | Purpose |
 | --- | --- |
 | `language_id`, `display_name`, `contract_version` | Identity and the contract version it was built for. |
-| `capabilities` | What it can do: identification, toolchain detection, project inspection, documentation sources. Test execution is reserved. |
+| `capabilities` | What it can do: identification, toolchain detection, project inspection, documentation sources, and (version 2) test execution. |
 | `markers` | Manifest file names and source suffixes, read without running anything. |
 | `probe` | The primary executable and how to read its version, for quick checks. |
 | `discover(project_path)` | A `LanguageInspection` with every matching toolchain and the declared version or version constraint. |
 | `report(inspection, observed_at)` | Evidence, findings, conflicts, and stage notes in the adapter's own words. |
 | `documentation_sources()` | Authoritative sources with authority, versions, and license. |
+| `sandbox_images()` | Test execution only: container images pinned by digest, one per toolchain version. |
+| `test_execution_plan(version, project, timeout)` | Test execution only: the image, an optional dependency step (run with network), the offline test command, and environments for the container and for an opt-in host run. |
+| `summarize_test_output(output)` | Test execution only: the status, packages, failed tests, and diagnostics read from the runner's output, or a refusal. |
+
+The core sandbox runs the plan (ADR 0005); an adapter never starts a
+container itself. The Go adapter pins the official golang image and runs
+`go test -json`.
 
 Calling a capability an adapter does not declare raises
 `UnsupportedCapabilityError`, naming the language and the operation; a

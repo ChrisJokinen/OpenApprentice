@@ -5,7 +5,10 @@
 Accepted by the maintainer on 2026-12-08, from the decisions recorded as AI
 specification questions Q-013, Q-014, and Q-015, with visibility of loaded
 adapters added at acceptance. This decision does not approve building a PHP
-adapter, learner-code execution, or loading of content packages.
+adapter or loading of content packages.
+
+Amended by the maintainer on 2026-12-11 (Q-030): contract version 2 adds the
+test-execution capability; see [Test execution](#test-execution).
 
 ## Context
 
@@ -68,11 +71,16 @@ integer `contract_version`, and provides:
   typed unsupported-capability error that names the language and capability;
   it never reports partial results as success.
 
-Test execution is reserved as a future capability with two steps: prepare
+### Test execution
+
+Contract version 2 (Q-030) adds test execution in two steps: prepare
 dependencies (network allowed), then run tests offline in the sandbox image
-the adapter names for a language version, returning normalized results. Its
-details belong to the learner-code execution decision (question Q-002,
-work item WORK-004).
+the adapter names for a language version, returning normalized results. An
+adapter that declares the capability implements `sandbox_images()`,
+`test_execution_plan()`, and `summarize_test_output()`; the registry refuses
+the capability from a version 1 adapter or one that lacks the methods.
+Version 1 adapters still load. The core sandbox, not the adapter, runs the
+plan under ADR 0005 (FEATURE-021, WORK-004).
 
 ### Registry
 

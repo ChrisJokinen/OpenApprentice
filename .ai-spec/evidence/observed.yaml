@@ -67,3 +67,4 @@ facts:
     evidence: [src/open_apprentice/assignments/store.py, docs/ASSESSMENT_SPECIFICATION.md]
     confidence: observed
     relates_to: [BUSINESS-004, ARCH-004]
+    note: "Addressed for assessments by WORK-004 on 2026-12-11: `assessment verification run` runs go test in the container sandbox (FEATURE-021). Assignment completion is still learner-reported."

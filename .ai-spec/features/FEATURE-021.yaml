@@ -1,0 +1,110 @@
+id: FEATURE-021
+name: "Sandboxed learner-code execution with go test verification records"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-002, Q-030..Q-033
+created: "2026-12-11"
+work_item: WORK-004
+
+purpose: >
+  Let OpenApprentice run a learner's tests itself, in a container with no
+  network and no access to private records or credentials, and record the
+  result as a verification. Today a go test result can only be read from a
+  file the learner produced (FEATURE-020), so success criterion 7 is unmet
+  (F-006).
+
+charter_success_criteria: [7, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-002, Q-030, Q-031, Q-032, Q-033]
+
+applicable_rules:
+  business: [BUSINESS-004]
+  security: [SECURITY-007, SECURITY-008]
+  architecture: [ARCH-003, ARCH-004]
+
+design: >
+  Language adapter contract version 2 (Q-030): an adapter that declares
+  test_execution names its pinned sandbox images and returns a test plan
+  (image, optional dependency-preparation command, test command,
+  environment, verification method) and a summary of the runner's output.
+  Version 1 adapters still load and may not declare it. The Go adapter pins
+  golang:1.27.5 by digest (Q-032); its plan runs `go mod download` with
+  network only when go.mod has requirements, then `go test -json -timeout
+  90s ./...` offline with GOPROXY=off and GOTOOLCHAIN=local.
+
+  A language-neutral sandbox package detects Podman or Docker and whether
+  it is rootless (Q-031; rootless Docker and a root invoking user are
+  refused), copies the project without .git or any .apprentice directory
+  to a disposable directory, and runs each step as a named, labelled container: the invoking user's
+  uid and gid (keep-id on rootless Podman), read-only root filesystem, a
+  writable /tmp tmpfs, all capabilities dropped, no-new-privileges, only
+  the copy and a dependency cache mounted, only the plan's environment
+  passed, and the limits from Q-033. Afterwards it inspects the container
+  for an out-of-memory kill, removes it, confirms that no container with
+  the run's label remains, and deletes the copy without following links
+  out of it. A run never pulls an image. A cleanup that cannot be
+  confirmed fails the run and records nothing.
+
+  Status comes from the runner's output and the container state, never
+  from the learner: wall-time expiry is timed_out; an out-of-memory kill
+  or output over the limit is resource_limited; output that disagrees with
+  the exit code, or no usable output, is execution_failure; a failed
+  preparation or runtime error is infrastructure_failure.
+
+  `apprentice sandbox status` reports the runtime and pinned images;
+  `apprentice sandbox pull LANGUAGE` pulls them (the only step that
+  downloads images). `apprentice assessment verification run --project DIR` runs the
+  assessment's verification requirement and records the result and
+  test_result evidence. `--unisolated` runs the learner's own code on the
+  host only when no container runtime is usable, recorded as isolation
+  none (ADR 0005).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a version 2 adapter that declares test_execution, a version 1 adapter that declares it, and a version 1 adapter without it"
+    when: "the adapter registry loads them"
+    then: "the first and third load; the second is refused with an input error naming the contract version"
+  - id: AC-2
+    given: "the Go adapter and an assessment language version such as go1.27"
+    when: "a test plan is requested"
+    then: "it names the pinned golang image by digest and the go test -json command with the 90-second timeout; it adds a go mod download step only when go.mod has requirements; a version with no pinned image is refused"
+  - id: AC-3
+    given: "a test plan and a detected runtime"
+    when: "the sandbox builds the container commands"
+    then: "the test container has no network, never pulls an image, the Q-033 limits, a read-only root filesystem, all capabilities dropped, no-new-privileges, a non-root user, and mounts only the disposable copy (without .git or .apprentice directories) and the dependency cache; only the plan's environment is passed; rootless Docker, a root invoking user, and a project inside the .apprentice directory are refused"
+  - id: AC-4
+    given: "a run that ends in each of: passing output, failing output, wall-time expiry, out-of-memory kill, output over the limit, output that disagrees with the exit code, failed preparation"
+    when: "the sandbox summarizes it"
+    then: "the status is passed, failed, timed_out, resource_limited, resource_limited, execution_failure, and infrastructure_failure respectively"
+  - id: AC-5
+    given: "any run, including a timeout"
+    when: "it ends"
+    then: "the container is removed, no container with the run's label remains, and the disposable copy is deleted without following links out of it; if a container remains the run fails with an error naming it and nothing is recorded"
+  - id: AC-6
+    given: "a real container runtime and the pinned golang image (guarantee tests, SECURITY-007)"
+    when: "learner tests run in the sandbox"
+    then: "network access fails, the private record store and a host credential variable are not visible, changes to the copy do not reach the project, the memory, process, and wall-time limits are enforced, and cleanup is confirmed"
+  - id: AC-7
+    given: "a started attempt of a shipped Go assessment and a project directory"
+    when: "`assessment verification run INSTANCE --requirement go-test --project DIR` runs"
+    then: "the verification is recorded with the runtime, rootless flag, image digest, limits, isolation container, and the image's Go version, with test_result evidence linked to it; a requirement whose method differs from the adapter's is refused"
+  - id: AC-8
+    given: "no usable container runtime"
+    when: "`assessment verification run` runs without and with `--unisolated`"
+    then: "without it, the command fails and explains the choice; with it, the tests run on the host against a disposable copy and the result is recorded with isolation none and a limitation saying the run had network and the learner's environment; `--unisolated` is refused when a runtime is usable"
+  - id: AC-9
+    given: "`apprentice sandbox status` and `apprentice sandbox pull go`"
+    when: "they run"
+    then: "status reports the runtime, rootless flag, limits, and each pinned image and whether it is present; pull fetches the pinned images by digest"
+
+out_of_scope:
+  - "Course-provided test suites; the pilot assessments have none, and course code never runs unisolated."
+  - "Running go vet; the pilot's go vet requirement is optional."
+  - "Rootless Docker; it is refused (Q-031 as amended) and detection reports it as not usable."
+  - "Assignment completion through the sandbox."
+
+dependencies: [FEATURE-016, FEATURE-019, FEATURE-020]
+decisions:
+  - docs/architecture/decisions/README.md#adr-0005-use-container-based-sandboxing-with-explicitly-tested-guarantees
+  - docs/architecture/decisions/0023-language-adapter-interface-and-plugins.md

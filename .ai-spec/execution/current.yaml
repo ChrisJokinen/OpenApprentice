@@ -318,3 +318,27 @@ work_008_session:
       - "recording: evidence ids name the competency when a requirement's targets span more than one, so ids stay unique per (competency, dimension)."
       - "explain: always records learner_explanation when the requirement accepts it, even alongside other kinds."
     tests: "One parser test and one CLI test; removing the id fix reproduces the collision."
+
+work_004_session:
+  id: work-004-2026-12-11
+  branch: feature/work-004-sandboxed-go-test
+  feature: FEATURE-021
+  status: implemented
+  discovery:
+    - "Observed: Q-002 and ADR 0005 already fix the guarantees; ADR 0005 left resource limits to WORK-004."
+    - "Observed: ADR 0023 reserved test_execution and the registry refused it under contract version 1, while ARCH-003 puts test execution in adapters."
+    - "Observed: this machine has rootful Docker 29.1.3 only, while ADR 0005 says 'rootless Podman or Docker'."
+    - "Observed: `--path` is the common environment option, so the project flag is `--project`."
+  decisions: "Q-030 (adapter contract v2), Q-031 (rootful runtimes allowed and recorded), Q-032 (official golang image pinned by digest), Q-033 (1 CPU, 1 GiB, 256 processes, 120 s; go test -timeout 90s), all 2026-12-11."
+  done:
+    - "Adapter contract v2: SandboxImage, TestExecutionPlan, TestOutcome, TestRunSummary, TestExecutionAdapter; registry accepts test_execution only from v2 adapters that implement it."
+    - "Go adapter declares test_execution: golang:1.27.5 pinned by digest; go mod download only when go.mod has requirements; go test -json offline."
+    - "sandbox package: runtime detection (Podman first, rootless from info), hardened containers, limits, out-of-memory and wall-time handling, verified cleanup; HostRunner for the opt-in unisolated run."
+    - "VerificationResult.isolation (container | none | absent), schema updated."
+    - "assessment/execution.py and CLI: assessment verification run, sandbox status, sandbox pull."
+    - "CI job runs the guarantee tests with Docker and rootless Podman."
+    - "Docs: ASSESSMENT_SPECIFICATION, CLI_SPECIFICATION, ARCHITECTURE, LANGUAGE_INTELLIGENCE, GETTING_STARTED; ADR 0005 and ADR 0023 amended as confirmed."
+  verification:
+    guarantees: "tests/sandbox against rootful Docker 29.1.3 through a host shim: 4 passed (network, records and credentials, hardening, disposable copy; memory; processes; wall time)."
+    mutation: "Real runtime: removing --network none, the memory limit, the pids limit, or --cap-drop ALL each fails a guarantee test. Fake runtime: removing network none, the exit-code cross-check, the leftover check, cap-drop, the kill on timeout, or the .git exclusion each fails a unit test."
+    cli_smoke: "Real CLI with Docker: reference solution recorded passed, failing solution failed, a module with golang.org/x/text passed through the dependency step; no container or copy left behind. About 35 s per run (cold build cache)."

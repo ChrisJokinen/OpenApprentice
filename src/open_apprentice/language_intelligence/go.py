@@ -14,12 +14,17 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
+from open_apprentice.errors import InvalidInputError
 from open_apprentice.language_intelligence.contract import (
     CONTRACT_VERSION,
     AdapterCapability,
     InspectionReport,
     LanguageInspection,
     LanguageMarkers,
+    SandboxImage,
+    TestExecutionPlan,
+    TestOutcome,
+    TestRunSummary,
     ToolchainProbe,
 )
 from open_apprentice.language_intelligence.models import (
@@ -45,6 +50,28 @@ from open_apprentice.providers.process import (
 )
 
 MAX_MANIFEST_BYTES = 1_048_576
+
+# Official golang images pinned by digest, newest first (Q-032). Each change
+# is reviewed in a pull request; a tag alone is never trusted.
+GO_SANDBOX_IMAGES = (
+    SandboxImage(
+        repository="docker.io/library/golang",
+        tag="1.27.5",
+        digest="sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb",
+        toolchain_version="go1.27.5",
+    ),
+)
+GO_TEST_METHOD = "go test"
+# Container paths; the sandbox mounts the dependency cache at /deps.
+_SANDBOX_GO_ENVIRONMENT = {
+    "GOTOOLCHAIN": "local",
+    "GOTELEMETRY": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOMODCACHE": "/deps/mod",
+    "GOCACHE": "/tmp/go-build",
+    "GOPATH": "/tmp/go",
+    "HOME": "/tmp",
+}
 
 VERSION_PATTERN = re.compile(r"\bgo(\d+(?:\.\d+){1,2})")
 GO_ENV_KEYS = ("GOROOT", "GOPATH", "GOMOD", "GOWORK", "GOOS", "GOARCH", "GOVERSION")
@@ -83,6 +110,7 @@ class GoLanguageAdapter:
             AdapterCapability.TOOLCHAIN_DETECTION,
             AdapterCapability.PROJECT_INSPECTION,
             AdapterCapability.DOCUMENTATION_SOURCES,
+            AdapterCapability.TEST_EXECUTION,
         }
     )
     markers = LanguageMarkers(
@@ -437,6 +465,47 @@ class GoLanguageAdapter:
                 ),
                 "behavioral_verification": "Generated Go smoke fixture only.",
             },
+        )
+
+    def sandbox_images(self) -> tuple[SandboxImage, ...]:
+        return GO_SANDBOX_IMAGES
+
+    def test_execution_plan(
+        self, language_version: str, project_path: Path, timeout_seconds: int
+    ) -> TestExecutionPlan:
+        image = _sandbox_image(language_version)
+        prepare = ("go", "mod", "download") if _has_requirements(project_path) else None
+        return TestExecutionPlan(
+            method=GO_TEST_METHOD,
+            image=image,
+            test_command=(
+                "go",
+                "test",
+                "-json",
+                f"-timeout={timeout_seconds}s",
+                "./...",
+            ),
+            # Offline: modules come only from the cache the prepare step filled.
+            test_environment={**_SANDBOX_GO_ENVIRONMENT, "GOPROXY": "off"},
+            prepare_command=prepare,
+            # The default module proxy and checksum database (Q-002).
+            prepare_environment=dict(_SANDBOX_GO_ENVIRONMENT),
+            host_environment={"GOTOOLCHAIN": "local", "GOFLAGS": "-mod=readonly"},
+        )
+
+    def summarize_test_output(self, output: str) -> TestRunSummary:
+        # Imported here: the assessment package imports this package's models.
+        from open_apprentice.assessment.gotest import parse_go_test_json
+
+        run = parse_go_test_json(output)
+        return TestRunSummary(
+            status=TestOutcome(run.status.value),
+            exit_status=run.exit_status,
+            timed_out=run.timed_out,
+            packages=run.packages,
+            failed_tests=run.failed_tests,
+            occurred_at=run.occurred_at,
+            diagnostics=run.diagnostics,
         )
 
     def documentation_sources(self) -> tuple[DocumentationSource, ...]:
@@ -955,3 +1024,36 @@ def parse_go_module(project_path: Path) -> dict[str, object]:
         "go_version": version_match.group(1) if version_match else None,
         "toolchain_directive": toolchain_match.group(1) if toolchain_match else None,
     }
+
+
+def _sandbox_image(language_version: str) -> SandboxImage:
+    """The newest pinned image for a version such as go1.27 or go1.27.5."""
+    version = language_version.strip()
+    if not version.startswith("go"):
+        version = "go" + version
+    for image in GO_SANDBOX_IMAGES:
+        if image.toolchain_version == version or image.toolchain_version.startswith(
+            version + "."
+        ):
+            return image
+    pinned = ", ".join(image.toolchain_version for image in GO_SANDBOX_IMAGES)
+    raise InvalidInputError(
+        f"No sandbox image is pinned for Go {language_version!r}; pinned: {pinned}."
+    )
+
+
+def _has_requirements(project_path: Path) -> bool:
+    """Whether go.mod requires modules, read without running anything."""
+    manifest = project_path / "go.mod"
+    if not manifest.is_file() or manifest.is_symlink():
+        return False
+    try:
+        if manifest.stat().st_size > MAX_MANIFEST_BYTES:
+            return True  # let go mod download decide; it fails clearly if unneeded
+        content = manifest.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return False
+    return any(
+        line.split("//", maxsplit=1)[0].strip().startswith("require")
+        for line in content.splitlines()
+    )

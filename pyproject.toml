@@ -66,6 +66,9 @@ files = ["src/open_apprentice"]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config"]
+markers = [
+    "sandbox: sandbox guarantee tests that need a real container runtime (FEATURE-021)",
+]
 
 [tool.coverage.run]
 branch = true

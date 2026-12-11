@@ -24,8 +24,10 @@ from open_apprentice import __version__
 from open_apprentice.errors import InvalidInputError, UnsupportedCapabilityError
 from open_apprentice.language_intelligence.contract import (
     SUPPORTED_CONTRACT_VERSIONS,
+    TEST_EXECUTION_CONTRACT_VERSION,
     AdapterCapability,
     LanguageAdapter,
+    TestExecutionAdapter,
     require_capability,
 )
 from open_apprentice.providers.process import ProcessExecutor, SubprocessExecutor
@@ -141,10 +143,17 @@ class LanguageAdapterRegistry:
             )
         capabilities = _capabilities(adapter, language_id, distribution)
         if AdapterCapability.TEST_EXECUTION in capabilities:
-            raise InvalidInputError(
-                f"Language adapter {language_id!r} declares test execution, which "
-                "is reserved and not part of contract version 1."
-            )
+            if contract_version < TEST_EXECUTION_CONTRACT_VERSION:
+                raise InvalidInputError(
+                    f"Language adapter {language_id!r} from {distribution} declares "
+                    f"test execution under contract version {contract_version}; it "
+                    f"needs contract version {TEST_EXECUTION_CONTRACT_VERSION}."
+                )
+            if not isinstance(adapter, TestExecutionAdapter):
+                raise InvalidInputError(
+                    f"Language adapter {language_id!r} from {distribution} declares "
+                    "test execution but does not implement it."
+                )
         if language_id in self._factories:
             existing = self._loaded[language_id]
             raise InvalidInputError(

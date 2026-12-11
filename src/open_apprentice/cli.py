@@ -36,6 +36,7 @@ from open_apprentice.assessment import (
     ReviewDecisionKind,
 )
 from open_apprentice.assessment.catalog import bundled_assessment, bundled_assessments
+from open_apprentice.assessment.execution import run_verification
 from open_apprentice.assessment.gotest import parse_go_test_json
 from open_apprentice.assessment.models import (
     Assessment,
@@ -53,7 +54,9 @@ from open_apprentice.assessment.recording import (
     go_test_verification,
     next_sequence,
     resolve_kind,
+    test_result_requirement,
     verification_requirement,
+    version_covered,
 )
 from open_apprentice.assignments import (
     AssignmentRequest,
@@ -130,6 +133,11 @@ from open_apprentice.knowledge.models import EntityKind, VersionState
 from open_apprentice.knowledge.reconciliation import reconcile_discovery
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 from open_apprentice.language_intelligence import LanguageDiscoveryEngine
+from open_apprentice.language_intelligence.contract import (
+    AdapterCapability,
+    TestExecutionAdapter,
+)
+from open_apprentice.language_intelligence.registry import language_registry
 from open_apprentice.local import (
     LocalServices,
     export_session_records,
@@ -148,6 +156,7 @@ from open_apprentice.refresher import (
     generate_refresher_plan,
     revise_migration_task,
 )
+from open_apprentice.sandbox import DEFAULT_LIMITS, ContainerSandbox, detect_runtime
 
 LOG = logging.getLogger("open_apprentice")
 
@@ -1121,6 +1130,73 @@ def _run_retention(args: argparse.Namespace, environment: LocalEnvironment) -> i
     return 0
 
 
+def _assessment_verification_run(
+    store: LocalAssessmentStore, args: argparse.Namespace
+) -> int:
+    """Run tests in the sandbox, or unisolated by opt-in (FEATURE-021 AC-7, AC-8)."""
+    outcome = run_verification(
+        store,
+        args.instance_id,
+        args.requirement,
+        args.project,
+        registry=language_registry(),
+        detection=detect_runtime(),
+        evidence_requirement_id=args.evidence_requirement,
+        unisolated=args.unisolated,
+    )
+    result, run = outcome.result, outcome.run
+    first_line = run.diagnostics.splitlines()[0] if run.diagnostics else ""
+    print(f"Recorded {result.verification_id}: {result.status.value}. {first_line}")
+    print(f"Ran {result.toolchain} with {result.toolchain_version}; {run.environment}.")
+    for limitation in run.limitations:
+        print(f"Note: {limitation}")
+    return 0
+
+
+def _run_sandbox(args: argparse.Namespace) -> int:
+    """Report or prepare the sandbox; needs no local environment (AC-9)."""
+    detection = detect_runtime()
+    registry = language_registry()
+    if args.sandbox_command == "pull":
+        adapter = registry.require(
+            args.language_id, AdapterCapability.TEST_EXECUTION, "test execution"
+        )
+        if detection.runtime is None:
+            raise InvalidInputError(
+                "No usable container runtime: " + " ".join(detection.notes)
+            )
+        sandbox = ContainerSandbox(detection.runtime)
+        for image in cast(TestExecutionAdapter, adapter).sandbox_images():
+            print(f"Pulling {image.label} ...")
+            sandbox.pull(image)
+            print(f"Pulled {image.label} for {image.toolchain_version}.")
+        return 0
+    runtime = detection.runtime
+    print(f"Runtime: {runtime.describe() if runtime else 'none usable'}")
+    for note in detection.notes:
+        print(f"  {note}")
+    print(f"Limits: {DEFAULT_LIMITS.describe()}")
+    print("Tests run with no network, a read-only root filesystem, all capabilities")
+    print("dropped, and only a disposable copy of the project mounted.")
+    inspector = ContainerSandbox(runtime) if runtime else None
+    for adapter in registry.adapters():
+        if AdapterCapability.TEST_EXECUTION not in adapter.capabilities:
+            continue
+        for image in cast(TestExecutionAdapter, adapter).sandbox_images():
+            present = (
+                "present"
+                if inspector and inspector.image_present(image)
+                else "not present"
+                if inspector
+                else "unknown"
+            )
+            print(
+                f"{adapter.language_id} {image.toolchain_version}: {image.label} "
+                f"({present})"
+            )
+    return 0
+
+
 def _print_assessment_catalog() -> int:
     """List packaged definitions; needs no local environment (FEATURE-019 AC-1)."""
     shipped = bundled_assessments()
@@ -1283,12 +1359,7 @@ def _assessment_verification_add(
         )
     version = args.go_version
     supported = assessment.language_versions
-    if not _GO_VERSION.fullmatch(version) or (
-        supported
-        and not any(
-            version == item or version.startswith(item + ".") for item in supported
-        )
-    ):
+    if not _GO_VERSION.fullmatch(version) or not version_covered(version, supported):
         raise InvalidInputError(
             f"Go version {version!r} is not one this assessment covers "
             f"({', '.join(supported) or 'any'}); give it like go1.27.5."
@@ -1296,25 +1367,7 @@ def _assessment_verification_add(
     run = parse_go_test_json(
         _read_learner_file(args.go_test_json, "go test -json file", _GO_TEST_JSON_LIMIT)
     )
-    if args.evidence_requirement is not None:
-        test_requirement = evidence_requirement(assessment, args.evidence_requirement)
-        if EvidenceKind.TEST_RESULT not in test_requirement.accepted_kinds:
-            raise InvalidInputError(
-                f"Requirement {test_requirement.requirement_id!r} does not accept "
-                "test_result evidence."
-            )
-    else:
-        candidates = [
-            item
-            for item in assessment.plan.evidence_requirements
-            if EvidenceKind.TEST_RESULT in item.accepted_kinds
-        ]
-        if len(candidates) != 1:
-            raise InvalidInputError(
-                "Choose the evidence requirement for the test result with "
-                "--evidence-requirement."
-            )
-        test_requirement = candidates[0]
+    test_requirement = test_result_requirement(assessment, args.evidence_requirement)
     records = evidence_records(
         assessment,
         instance,
@@ -1535,6 +1588,8 @@ def _run_assessment(
     if action == "assistance":
         return _assessment_assistance_add(store, args)
     if action == "verification":
+        if args.verification_command == "run":
+            return _assessment_verification_run(store, args)
         return _assessment_verification_add(store, args)
     if action == "status":
         instances = (
@@ -2471,6 +2526,21 @@ def _build_parser() -> argparse.ArgumentParser:
 
     command("status", "show local environment status")
     command("doctor", "check the local environment and available tools")
+    sandbox_parser = command(
+        "sandbox", "inspect the container sandbox that runs learner tests"
+    )
+    sandbox_commands = sandbox_parser.add_subparsers(
+        dest="sandbox_command", required=True
+    )
+    sandbox_status = sandbox_commands.add_parser(
+        "status", help="show the container runtime, limits, and pinned images"
+    )
+    _add_common_options(sandbox_status)
+    sandbox_pull = sandbox_commands.add_parser(
+        "pull", help="download a language's pinned sandbox images (uses network)"
+    )
+    sandbox_pull.add_argument("language_id")
+    _add_common_options(sandbox_pull)
     command("progress", "show local registrations and session history")
 
     learning_parser = command(
@@ -3217,6 +3287,32 @@ def _build_parser() -> argparse.ArgumentParser:
         "accepting test_result)",
     )
     _add_common_options(verification_add)
+    verification_run = verification_commands.add_parser(
+        "run",
+        help="run the tests for a verification requirement in the sandbox and "
+        "record the result",
+    )
+    verification_run.add_argument("instance_id")
+    verification_run.add_argument("--requirement", required=True)
+    verification_run.add_argument(
+        "--project",
+        type=Path,
+        default=Path("."),
+        metavar="DIR",
+        help="the project to test; a disposable copy is used (default: .)",
+    )
+    verification_run.add_argument(
+        "--evidence-requirement",
+        help="evidence requirement for the test result (default: the one "
+        "accepting test_result)",
+    )
+    verification_run.add_argument(
+        "--unisolated",
+        action="store_true",
+        help="without a container runtime only: run your own code on this machine "
+        "with no isolation, recorded as isolation none",
+    )
+    _add_common_options(verification_run)
     assessment_status = assessment_commands.add_parser(
         "status", help="show assessment instance states"
     )
@@ -4016,6 +4112,8 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return _run_init(args, interactive, quiet)
     if command_name == "assessment" and args.assessment_command == "catalog":
         return _print_assessment_catalog()
+    if command_name == "sandbox":
+        return _run_sandbox(args)
 
     environment = LocalEnvironment(_environment_path(args))
     if command_name not in {"doctor", "knowledge"}:

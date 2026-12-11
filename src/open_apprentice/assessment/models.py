@@ -121,6 +121,9 @@ class EvidenceRelationship(StrEnum):
     INTERPRETED = "interpreted"
 
 
+VERIFICATION_ISOLATION = frozenset({None, "container", "none"})
+
+
 class VerificationStatus(StrEnum):
     NOT_RUN = "not_run"
     PASSED = "passed"
@@ -465,9 +468,17 @@ class VerificationResult:
     reproducible: bool | None
     evidence_ids: tuple[str, ...]
     limitations: tuple[str, ...]
+    # How OpenApprentice isolated the run it performed (ADR 0005): "container"
+    # or "none" for a learner's opt-in host run. None when OpenApprentice did
+    # not run it, such as a learner-supplied go test -json file.
+    isolation: str | None = None
 
     def __post_init__(self) -> None:
         _require_id(self.verification_id, "verification_id")
+        if self.isolation not in VERIFICATION_ISOLATION:
+            raise InvalidInputError(
+                "Verification isolation must be container, none, or absent."
+            )
         _require_id(self.requirement_id, "verification requirement_id")
         for name in (
             "method",
@@ -982,6 +993,7 @@ def _verification_from_dict(raw: dict[str, object]) -> VerificationResult:
         reproducible=cast(bool | None, raw["reproducible"]),
         evidence_ids=_strings(raw, "evidence_ids"),
         limitations=_strings(raw, "limitations"),
+        isolation=cast(str | None, raw.get("isolation")),
     )
 
 

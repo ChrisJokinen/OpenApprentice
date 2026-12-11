@@ -118,7 +118,8 @@
         "resource_limited": {"type": "boolean"},
         "reproducible": {"type": ["boolean", "null"]},
         "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
-        "limitations": {"$ref": "#/$defs/strings"}
+        "limitations": {"$ref": "#/$defs/strings"},
+        "isolation": {"enum": ["container", "none", null]}
       }
     },
     "assistance": {
