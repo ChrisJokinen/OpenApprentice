@@ -5,6 +5,7 @@ FEATURE-020 (WORK-008).
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -12,7 +13,9 @@ import pytest
 from open_apprentice.assessment import AssessmentOutcome, LocalAssessmentStore
 from open_apprentice.assessment.catalog import bundled_assessment
 from open_apprentice.assessment.models import (
+    Assessment,
     AssessmentInstance,
+    CompetencyTarget,
     Confidence,
     CriterionFinding,
     CriterionOutcome,
@@ -541,3 +544,75 @@ def test_ac8_a_shipped_assessment_can_be_completed_from_the_cli(
     result = evaluated.current_attempt.result
     assert result is not None
     assert result.outcome == AssessmentOutcome.PASSED, result.limitations
+
+
+def _two_competency_explanation() -> Assessment:
+    assessment = bundled_assessment(CONTROL_FLOW)
+    plan = assessment.plan
+    second = CompetencyTarget(
+        competency_id="go-functions-and-methods",
+        dimensions=(CompetencyDimension.UNDERSTANDING,),
+    )
+    extra = replace(
+        next(item for item in plan.rubric if item.criterion_id == "explanation"),
+        criterion_id="explanation-functions",
+        competency_id="go-functions-and-methods",
+    )
+    requirements = tuple(
+        replace(
+            item,
+            accepted_kinds=(EvidenceKind.LEARNER_EXPLANATION, EvidenceKind.OTHER),
+        )
+        if item.requirement_id == "explanation"
+        else item
+        for item in plan.evidence_requirements
+    )
+    return replace(
+        assessment,
+        version="1.0.1",
+        plan=replace(
+            plan,
+            target_competencies=(*plan.target_competencies, second),
+            rubric=(*plan.rubric, extra),
+            evidence_requirements=requirements,
+        ),
+    )
+
+
+def test_review_findings_shared_dimension_and_mixed_kind_explanation(
+    environment: LocalEnvironment,
+) -> None:
+    # Copilot on PR #25: ids must differ per competency, and `explain` must
+    # accept a requirement that also takes another kind.
+    assessment = _two_competency_explanation()
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    store = LocalAssessmentStore(environment)
+    store.save_assessment(assessment)
+    store.publish_assessment(CONTROL_FLOW, "1.0.1", profile)
+    instance = store.start(
+        CONTROL_FLOW,
+        "1.0.1",
+        profile,
+        environment_description="test environment",
+        language_version="go1.27",
+    )
+
+    assert (
+        _cli(
+            environment,
+            "explain",
+            instance.instance_id,
+            "--requirement",
+            "explanation",
+            "--text",
+            "Loops and functions.",
+        )
+        == 0
+    )
+
+    evidence = _reload(environment, instance).current_attempt.evidence
+    assert sorted(item.evidence_id for item in evidence) == [
+        "explanation-1-go-control-flow-understanding",
+        "explanation-1-go-functions-and-methods-understanding",
+    ]

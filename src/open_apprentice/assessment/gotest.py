@@ -35,6 +35,7 @@ class GoTestRun:
 def parse_go_test_json(text: str) -> GoTestRun:
     """Summarize a complete `go test -json` run, or refuse it."""
     package_results: dict[str, str] = {}
+    seen_packages: set[str] = set()
     failed_tests: list[str] = []
     failure_output: list[str] = []
     timed_out = False
@@ -71,6 +72,8 @@ def parse_go_test_json(text: str) -> GoTestRun:
                 isinstance(test, str) and action == "output"
             ):
                 failure_output.append(output)
+        if isinstance(package, str):
+            seen_packages.add(package)
         if action not in _TERMINAL or not isinstance(package, str):
             continue
         if isinstance(test, str) and test:
@@ -87,6 +90,14 @@ def parse_go_test_json(text: str) -> GoTestRun:
         raise InvalidInputError(
             "The file has no package result; pass the complete output of "
             "`go test -json ./...`."
+        )
+    unfinished = sorted(seen_packages - set(package_results))
+    if unfinished:
+        # A truncated run must not pass on the packages that did finish.
+        raise InvalidInputError(
+            "The run looks incomplete: no package result for "
+            + ", ".join(unfinished)
+            + ". Pass the complete output of `go test -json ./...`."
         )
 
     results = set(package_results.values())

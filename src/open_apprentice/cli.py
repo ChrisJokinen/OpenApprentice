@@ -1212,10 +1212,12 @@ def _assessment_explain(store: LocalAssessmentStore, args: argparse.Namespace) -
     instance = store.get_instance(args.instance_id)
     assessment = store.get_assessment_for_instance(args.instance_id)
     requirement = evidence_requirement(assessment, args.requirement)
-    kind = resolve_kind(requirement, None)
-    if kind != EvidenceKind.LEARNER_EXPLANATION:
+    # A requirement may accept other kinds too; an explanation is always this one.
+    kind = EvidenceKind.LEARNER_EXPLANATION
+    if kind not in requirement.accepted_kinds:
         raise InvalidInputError(
-            f"Requirement {requirement.requirement_id!r} is not an explanation."
+            f"Requirement {requirement.requirement_id!r} does not accept "
+            "learner_explanation evidence."
         )
     reference = f"{requirement.requirement_id}-" + str(
         next_sequence(

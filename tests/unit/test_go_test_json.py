@@ -161,3 +161,15 @@ def test_real_go1_27_output(name: str, status: VerificationStatus) -> None:
         assert run.failed_tests == ("example.com/grading.TestLetter",)
     if name == "broken":
         assert "syntax error" in run.diagnostics
+
+
+def test_a_package_without_a_result_is_refused_even_if_another_passed() -> None:
+    # A truncated multi-package run must not be recorded as passed.
+    text = _lines(
+        *_test("example.com/a", "TestOne", "pass"),
+        {"Time": T1, "Action": "pass", "Package": "example.com/a"},
+        *_test("example.com/b", "TestTwo", "fail"),
+    )
+
+    with pytest.raises(InvalidInputError, match="example.com/b"):
+        parse_go_test_json(text)

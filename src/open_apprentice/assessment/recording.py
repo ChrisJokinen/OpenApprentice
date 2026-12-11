@@ -136,9 +136,17 @@ def evidence_records(
         (item.evidence_id for item in attempt.evidence), requirement.requirement_id
     )
     observed_at = utc_now()
+    # Name the competency too when the targets span more than one, so ids stay
+    # unique per (competency, dimension).
+    qualify = len({competency_id for competency_id, _ in targets}) > 1
     return tuple(
         EvidenceRecord(
-            evidence_id=_evidence_id(requirement.requirement_id, sequence, dimension),
+            evidence_id=_evidence_id(
+                requirement.requirement_id,
+                sequence,
+                dimension,
+                competency_id if qualify else None,
+            ),
             kind=kind,
             reference=reference,
             origin=LEARNER_ORIGIN,
@@ -207,6 +215,10 @@ def next_sequence(existing_ids: Iterable[str], prefix: str) -> int:
 
 
 def _evidence_id(
-    requirement_id: str, sequence: int, dimension: CompetencyDimension
+    requirement_id: str,
+    sequence: int,
+    dimension: CompetencyDimension,
+    competency_id: str | None,
 ) -> str:
-    return f"{requirement_id}-{sequence}-{dimension.value}"
+    target = f"{competency_id}-{dimension.value}" if competency_id else dimension.value
+    return f"{requirement_id}-{sequence}-{target}"

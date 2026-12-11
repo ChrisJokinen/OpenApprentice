@@ -311,3 +311,10 @@ work_008_session:
     mutation: "Restoring the later-reproduction check fails the evaluator test and the end-to-end CLI test."
     real_output: "Parser tested against go test -json output captured from go1.27.5 for pass, fail, and build-failure runs."
     cli_smoke: "Fresh environment, real go1.27.5 `go test -json` run of a reference solution: import, publish, start, evidence add, assistance add, explain, verification add (passed), submit; status verification_complete."
+  review_fixes:
+    source: "Copilot review on PR #25, all three confirmed."
+    changes:
+      - "gotest: a package with events but no package result makes the run incomplete and refused, so a truncated multi-package run cannot pass."
+      - "recording: evidence ids name the competency when a requirement's targets span more than one, so ids stay unique per (competency, dimension)."
+      - "explain: always records learner_explanation when the requirement accepts it, even alongside other kinds."
+    tests: "One parser test and one CLI test; removing the id fix reproduces the collision."
