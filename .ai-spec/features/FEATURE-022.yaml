@@ -1,0 +1,103 @@
+id: FEATURE-022
+name: "Agent and workflow execution and approvals from the CLI"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-034..Q-036
+created: "2026-12-11"
+work_item: WORK-005
+
+purpose: >
+  Let a learner run the registered agents and workflows from the CLI with
+  the selected AI provider, and decide handoff and workflow-step approvals
+  there. Agent execution exists only in the Python API today (F-003, ADR
+  0013), so success criterion 6 cannot be reached from the CLI, and the
+  educational agents of WORK-006 have no way to run.
+
+charter_success_criteria: [6]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-001, Q-034, Q-035, Q-036]
+
+applicable_rules:
+  business: [BUSINESS-006, BUSINESS-010]
+  security: [SECURITY-006]
+  architecture: []
+
+design: >
+  `agent run AGENT_ID --task TEXT` builds an AgentExecutionRequest from the
+  task, an optional `--input-file` holding a JSON object of further inputs,
+  and repeatable `--context-file PATH` entries, each read as UTF-8 text and
+  passed as untrusted supplied-source context. The caller grants the
+  agent's own declared permissions and nothing more. `workflow run
+  WORKFLOW_ID --input-file FILE` runs a registered sequential workflow.
+  Both use `--provider ID` or the selected provider, with no fallback.
+
+  Consent (Q-034): before any provider request the CLI prints the provider,
+  the agent or workflow and its agents, and the bytes of task, input, and
+  context that will be sent, and asks for confirmation. `--yes` skips the
+  prompt. Without a terminal and without `--yes` the command refuses before
+  anything is sent or recorded.
+
+  Approvals (Q-035): when a coordinator run proposes handoffs, or a workflow
+  step requires approval, the CLI shows the exact action (destination
+  agent, purpose, task, inputs, and context) and asks to approve or reject
+  it in the same process; the decision is recorded through ApprovalStore
+  and an approved action runs at once. `--yes` never approves an action.
+  Without a terminal the approval stays pending and the run stops.
+  `agent approval list`, `agent approval show ID`, and `agent approval
+  reject ID` inspect and close leftover records. No task, input, or context
+  is stored, so nothing resumes later.
+
+  Output (Q-036): the validated output is printed as JSON, with the status
+  and execution id; `--output FILE` also writes it to a file the user
+  names. Records stay metadata only (ADR 0013). The exit status is 0 only
+  when the run and every dispatched handoff completed.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the selected provider and `agent run general_assistant --task TEXT --yes`"
+    when: "it runs"
+    then: "the provider receives the task once with the prompt-only profile, the validated output is printed as JSON with the execution id, the execution record holds metadata only, and the exit status is 0"
+  - id: AC-2
+    given: "`--input-file` with a JSON object and `--context-file` paths"
+    when: "`agent run` runs"
+    then: "the inputs are passed to the agent's input contract and each file is sent as untrusted supplied-source context; an input file that is not a JSON object, an unreadable or non-UTF-8 context file, or an input contract violation fails before the provider is called"
+  - id: AC-3
+    given: "a terminal and no `--yes`"
+    when: "`agent run` or `workflow run` starts"
+    then: "the CLI shows the provider, the agents, and the bytes to be sent and asks; declining sends nothing and records nothing; without a terminal and without `--yes` the command refuses the same way"
+  - id: AC-4
+    given: "no selected provider and no `--provider`, or a provider that is not configured"
+    when: "a run is requested"
+    then: "the command fails before asking for consent and names how to select a provider"
+  - id: AC-5
+    given: "a completed coordinator run that proposes a handoff, in a terminal"
+    when: "the learner approves or rejects it"
+    then: "the exact destination, purpose, task, inputs, and context are shown first; approval runs the destination agent once and records the approval as consumed; rejection records it rejected and runs nothing; `--yes` does not approve it"
+  - id: AC-6
+    given: "a coordinator handoff without a terminal"
+    when: "the run reaches it"
+    then: "the approval stays pending, its id is printed with how to reject it, nothing is dispatched, and the exit status is not 0"
+  - id: AC-7
+    given: "`workflow run research_review --input-file FILE --yes`"
+    when: "it runs"
+    then: "each step runs in order with only its mapped inputs, the step outputs are printed, a failed step stops the workflow with a non-zero exit, and a step that requires approval is shown and decided inline as in AC-5"
+  - id: AC-8
+    given: "approval records"
+    when: "`agent approval list`, `show ID`, and `reject ID` run"
+    then: "list and show print the status, action, execution, and expiry of each; reject closes a pending approval and refuses one that is not pending"
+  - id: AC-9
+    given: "`--output FILE`"
+    when: "a run completes or fails"
+    then: "the same JSON that is printed is written to FILE, which must not already exist; apprentice keeps no other copy"
+
+out_of_scope:
+  - "Educational agents (Instructor, Test Evaluator); WORK-006."
+  - "Resuming a pending approval from a later process (Q-035)."
+  - "Workspace scanning or any file the learner does not name with --context-file."
+  - "Learning modules calling providers (F-003); this adds CLI access to the existing agent framework only."
+
+dependencies: [FEATURE-005, FEATURE-006]
+decisions:
+  - docs/architecture/decisions/0012-provider-adapters.md
+  - docs/architecture/decisions/0013-agent-framework.md

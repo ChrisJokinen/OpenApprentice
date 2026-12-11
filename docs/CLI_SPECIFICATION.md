@@ -45,7 +45,12 @@ apprentice [--path ENVIRONMENT] doctor
 apprentice [--path ENVIRONMENT] provider list|show
 apprentice [--path ENVIRONMENT] provider select copilot|claude|none
 apprentice [--path ENVIRONMENT] agent list|show AGENT_ID|validate|history
+apprentice [--path ENVIRONMENT] agent run AGENT_ID --task TEXT [--input-file FILE]
+                     [--context-file FILE]... [--provider ID] [--output FILE] [--yes]
+apprentice [--path ENVIRONMENT] agent approval list|show APPROVAL_ID|reject APPROVAL_ID
 apprentice [--path ENVIRONMENT] workflow list|validate
+apprentice [--path ENVIRONMENT] workflow run WORKFLOW_ID --input-file FILE
+                     [--provider ID] [--output FILE] [--yes]
 apprentice [--path ENVIRONMENT] language list
 apprentice [--path ENVIRONMENT] language add LANGUAGE [--version VERSION]
 apprentice [--path ENVIRONMENT] language show LANGUAGE
@@ -156,12 +161,34 @@ validate` inspect the built-in sequential workflow. `agent history` lists
 minimized local execution metadata under
 `.apprentice/records/agent-executions/`. These commands do not call a provider.
 
-Agent and workflow execution are exposed through typed Python runtime and
-orchestration contracts in this release. The CLI does not offer `agent run`,
-`workflow run`, or approval commands because the current CLI boundary excludes
-live provider invocation. An explicit Python invocation may consume provider
-resources and transmit the task/context passed by its caller. See the
-[Agent Framework](AGENT_FRAMEWORK.md) for the API, approval interface, data
+`agent run AGENT_ID --task TEXT` runs one agent with the selected provider,
+or the one named with `--provider`; there is no fallback. `--input-file`
+gives further inputs as a JSON object, checked against the agent's input
+contract before anything is sent. Each `--context-file PATH` is read as UTF-8
+text (at most 1 MiB) and sent as untrusted context; no other file is read.
+`workflow run WORKFLOW_ID --input-file FILE` runs a registered sequential
+workflow.
+
+These two commands send data to an AI provider and may use the learner's
+subscription (ADR 0013, amended by Q-034). Before sending, they print the
+provider, the agent or agents, and the bytes of task, input, and context, and
+ask. `--yes` skips the question for scripts. Without a terminal and without
+`--yes` they refuse.
+
+When a coordinator proposes a handoff, or a workflow step requires approval,
+the exact action is printed in full and the learner approves or rejects it
+there (Q-035). `--yes` never approves an action. Without a terminal the
+approval stays pending, the run stops, and the command names the approval.
+Because records never hold the task or context, a pending approval cannot be
+resumed later. `agent approval list`, `agent approval show ID`, and
+`agent approval reject ID` inspect and close approval records.
+
+The result is printed to standard output as JSON: status, execution IDs,
+validated output, failure details, and any handoff or step results. Messages
+and questions go to standard error. `--output FILE` also writes the JSON to a
+new file; apprentice keeps no other copy (Q-036). The exit status is 0 only
+when the run and every dispatched handoff completed. See the
+[Agent Framework](AGENT_FRAMEWORK.md) for the runtime, approvals, data
 handling, and limitations.
 
 ### Assignments

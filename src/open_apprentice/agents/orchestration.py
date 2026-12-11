@@ -15,13 +15,16 @@ from open_apprentice.agents.models import (
     AgentExecutionRequest,
     AgentExecutionResult,
     AgentPermission,
+    ApprovalRecord,
     ApprovalStatus,
+    Approver,
     ContextEntry,
     ContextSource,
     ExecutionStatus,
     ExecutionTrace,
     HandoffRequest,
     HandoffResult,
+    PendingAction,
     TrustClassification,
     WorkflowDefinition,
     WorkflowExecutionResult,
@@ -60,6 +63,7 @@ class OrchestrationEngine:
         cancellation_event: Event | None = None,
         workflow_execution_id: str | None = None,
         approval_ids: dict[str, str] | None = None,
+        approver: Approver | None = None,
     ) -> WorkflowExecutionResult:
         workflow = self.workflows.get(workflow_id)
         run_id = workflow_execution_id or str(uuid4())
@@ -144,6 +148,15 @@ class OrchestrationEngine:
                         else self.approvals.request(
                             execution_id, approval_action, digest
                         )
+                    )
+                    approval = self._decide(
+                        approval,
+                        approver,
+                        action=approval_action,
+                        agent_id=step.agent_id,
+                        purpose=f"Workflow {workflow.workflow_id} step {step.step_id}",
+                        task=task,
+                        inputs=mapped,
                     )
                     if approval.status == ApprovalStatus.PENDING:
                         return self._workflow_failure(
@@ -243,6 +256,7 @@ class OrchestrationEngine:
         provider_id: str | None = None,
         approval_id: str | None = None,
         cancellation_event: Event | None = None,
+        approver: Approver | None = None,
     ) -> HandoffResult:
         source_record = self.execution_store.get(source.execution_id)
         if (
@@ -349,6 +363,16 @@ class OrchestrationEngine:
             self.approvals.get(approval_id)
             if approval_id
             else self.approvals.request(source.execution_id, action, digest)
+        )
+        approval = self._decide(
+            approval,
+            approver,
+            action=action,
+            agent_id=destination.agent_id,
+            purpose=handoff.purpose,
+            task=handoff.task,
+            inputs=handoff.inputs,
+            context=handoff.context,
         )
         self.execution_store.append_event(
             source.execution_id,
@@ -516,6 +540,7 @@ class OrchestrationEngine:
         caller_permissions: frozenset[AgentPermission],
         provider_id: str | None = None,
         approval_ids: dict[str, str] | None = None,
+        approver: Approver | None = None,
     ) -> tuple[HandoffResult, ...]:
         approval_ids = approval_ids or {}
         return tuple(
@@ -525,9 +550,38 @@ class OrchestrationEngine:
                 caller_permissions=caller_permissions,
                 provider_id=provider_id,
                 approval_id=approval_ids.get(handoff.handoff_id),
+                approver=approver,
             )
             for handoff in self.proposed_handoffs(coordinator_result)
         )
+
+    def _decide(
+        self,
+        approval: ApprovalRecord,
+        approver: Approver | None,
+        *,
+        action: str,
+        agent_id: str,
+        purpose: str,
+        task: str,
+        inputs: dict[str, JsonValue],
+        context: tuple[ContextEntry, ...] = (),
+    ) -> ApprovalRecord:
+        """Let an in-process approver decide a pending approval (Q-035)."""
+        if approver is None or approval.status != ApprovalStatus.PENDING:
+            return approval
+        approved = approver(
+            PendingAction(
+                approval=approval,
+                action=action,
+                agent_id=agent_id,
+                purpose=purpose,
+                task=task,
+                inputs=inputs,
+                context=context,
+            )
+        )
+        return self.approvals.resolve(approval.approval_id, approved=approved is True)
 
     @staticmethod
     def _workflow_failure(

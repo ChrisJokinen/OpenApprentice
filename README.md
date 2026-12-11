@@ -73,8 +73,10 @@ providers and manages selection; it does not invoke them.
 The provider-independent agent runtime, local execution records, sequential
 workflow, handoff controls, and approval API are documented in the
 [Agent Framework guide](docs/AGENT_FRAMEWORK.md). The CLI can inspect agent
-definitions and history; execution is currently available through the typed
-Python API and does not implement AI-driven educational workflows.
+definitions and history, and `apprentice agent run` and `workflow run` call
+the selected provider after showing what will be sent and asking first. Only
+general demonstration agents exist; AI-driven educational workflows are not
+implemented yet.
 
 ## License
 

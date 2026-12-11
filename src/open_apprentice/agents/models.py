@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from threading import Event
@@ -185,6 +186,26 @@ class ApprovalRecord:
     expires_at: str
     resolved_at: str | None = None
     lifecycle_history: tuple[dict[str, str], ...] = ()
+
+
+@dataclass(frozen=True)
+class PendingAction:
+    """An action awaiting a human decision, with exactly what it would send.
+
+    Given to an approver in the same process; never stored (ADR 0013, Q-035).
+    """
+
+    approval: ApprovalRecord
+    action: str
+    agent_id: str
+    purpose: str
+    task: str
+    inputs: JsonObject
+    context: tuple[ContextEntry, ...] = ()
+
+
+# Shown a pending action, returns True to approve it and False to reject it.
+Approver: TypeAlias = Callable[[PendingAction], bool]
 
 
 @dataclass(frozen=True)

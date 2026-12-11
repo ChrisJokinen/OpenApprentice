@@ -342,3 +342,22 @@ work_004_session:
     guarantees: "tests/sandbox against rootful Docker 29.1.3 through a host shim: 4 passed (network, records and credentials, hardening, disposable copy; memory; processes; wall time)."
     mutation: "Real runtime: removing --network none, the memory limit, the pids limit, or --cap-drop ALL each fails a guarantee test. Fake runtime: removing network none, the exit-code cross-check, the leftover check, cap-drop, the kill on timeout, or the .git exclusion each fails a unit test."
     cli_smoke: "Real CLI with Docker: reference solution recorded passed, failing solution failed, a module with golang.org/x/text passed through the dependency step; no container or copy left behind. About 35 s per run (cold build cache)."
+work_005_session:
+  id: work-005-2026-12-11
+  branch: feature/work-005-agent-cli
+  feature: FEATURE-022
+  status: implemented
+  discovery:
+    - "Observed: ADR 0013's decision forbade a provider-invoking agent run while the CLI specification excluded live provider invocation, and its approval left CLI provider invocation out."
+    - "Observed: records hold no task or context (ADR 0013), so an approval cannot be resumed from a later process."
+    - "Observed: the engine's handoff API already supported request, resolve, and dispatch; workflow-step approvals had no in-process hook."
+  decisions: "Q-034 (consent before each run), Q-035 (inline approvals), Q-036 (print output, optional --output), all 2026-12-11; ADR 0013 amended."
+  done:
+    - "OrchestrationEngine: optional approver callback on run_workflow, execute_handoff, and dispatch_coordinator_plan, given a PendingAction with the exact action."
+    - "agents/console.py: input and context file loading, input-contract checks, consent and approval text, result documents."
+    - "CLI: agent run, workflow run, agent approval list|show|reject; prompts on standard error, result JSON on standard output."
+    - "Docs: CLI_SPECIFICATION, AGENT_FRAMEWORK, GETTING_STARTED, README; ADR 0013 amended and its index row updated."
+  verification:
+    cli_smoke: "Real CLI, no provider request: no selected provider fails before consent; with --provider claude and no terminal the summary is shown and the run refused; approval list and history empty."
+    not_run: "No real provider request was made (it would use the developer's subscription)."
+

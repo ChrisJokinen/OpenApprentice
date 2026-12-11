@@ -63,7 +63,9 @@ items:
     rules: [BUSINESS-006, BUSINESS-010, SECURITY-006]
     blocked_by: []
     order: 3
-    status: proposed
+    feature: FEATURE-022
+    status: done
+    note: "Done 2026-12-11 (Q-034..Q-036): agent run and workflow run ask before sending, approvals are decided inline, output is printed and optionally written to a named file. No learning module calls a provider yet, so F-003 still holds; WORK-006 adds the educational agents."
 
   - id: WORK-006
     title: Educational agent definitions, starting with Instructor and Test Evaluator

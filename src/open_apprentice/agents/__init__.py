@@ -12,6 +12,7 @@ from open_apprentice.agents.models import (
     ExecutionStatus,
     HandoffRequest,
     HandoffResult,
+    PendingAction,
     WorkflowDefinition,
     WorkflowExecutionResult,
 )
@@ -38,6 +39,7 @@ __all__ = [
     "HandoffResult",
     "LocalExecutionStore",
     "OrchestrationEngine",
+    "PendingAction",
     "WorkflowDefinition",
     "WorkflowExecutionResult",
     "WorkflowRegistry",
