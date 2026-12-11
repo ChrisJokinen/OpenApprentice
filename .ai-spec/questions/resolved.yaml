@@ -351,3 +351,55 @@ questions:
     decided_by: developer
     date: "2026-12-11"
     follow_up: [WORK-008]
+
+  - id: Q-030
+    category: architecture
+    question: "ADR 0023 reserves the test_execution capability and refuses it under adapter contract version 1, while ARCH-003 puts native test execution in language adapters. How does learner-code execution (WORK-004) fit the adapter contract?"
+    answer: >-
+      Bump the adapter contract to version 2. An adapter that declares
+      test_execution supplies the pinned sandbox image, the dependency
+      preparation and test commands, and a parser that summarizes the
+      output. The sandbox runner in core stays language-neutral. The Go
+      adapter is the first to declare it. Version 1 adapters keep working
+      without the capability and may not declare it.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-004]
+
+  - id: Q-031
+    category: security
+    question: "ADR 0005 says 'rootless Podman or Docker'. May the sandbox use rootful Docker or rootful Podman?"
+    answer: >-
+      Yes. The sandbox may use Podman or Docker, rootless or rootful, and
+      every result records the runtime and whether it is rootless. The
+      container is always hardened: a non-root user, a read-only root
+      filesystem, all capabilities dropped, no-new-privileges, and no
+      network for the test run. The ADR wording is read as "rootless Podman,
+      or Docker".
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-004]
+
+  - id: Q-032
+    category: security
+    question: "Which container image runs a learner's Go tests?"
+    answer: >-
+      The official Docker Hub golang image for the Go version, pinned by
+      digest in a reviewed table in the Go adapter. It is pulled only by an
+      explicit command, and each result records the digest.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-004]
+
+  - id: Q-033
+    category: security
+    question: "What resource limits apply to one sandboxed test run (ADR 0005 leaves the values to WORK-004)?"
+    answer: >-
+      1 CPU, 1 GiB of memory with no swap, 256 processes, and 120 seconds of
+      wall time per container. The test runner gets its own 90-second
+      timeout (go test -timeout 90s) so a hung test is reported as timed out
+      rather than killed. A run that exceeds a limit is recorded as resource
+      limited or timed out.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-004]

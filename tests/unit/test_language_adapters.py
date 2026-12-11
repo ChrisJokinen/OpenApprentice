@@ -33,6 +33,9 @@ from open_apprentice.language_intelligence.contract import (
     InspectionReport,
     LanguageInspection,
     LanguageMarkers,
+    SandboxImage,
+    TestExecutionPlan,
+    TestRunSummary,
     ToolchainProbe,
 )
 from open_apprentice.language_intelligence.engine import LanguageDiscoveryEngine
@@ -318,7 +321,7 @@ def test_duplicate_and_unsupported_contract_are_refused() -> None:
 
     with pytest.raises(InvalidInputError, match="already provided by"):
         registry.register(PhpLikeAdapter, distribution="another-php")
-    with pytest.raises(InvalidInputError, match="contract version 2"):
+    with pytest.raises(InvalidInputError, match="contract version 3"):
         registry.register(FutureContractAdapter, distribution="future-pkg")
 
 
@@ -341,7 +344,7 @@ def test_refused_plugins_are_reported_and_skipped(
 
     reasons = {item.entry_point: item.reason for item in registry.failures()}
     assert "already provided by open-apprentice" in reasons["shadow"]
-    assert "contract version 2" in reasons["future"]
+    assert "contract version 3" in reasons["future"]
     assert registry.ids() == ("go",)
 
 
@@ -588,3 +591,52 @@ def test_identification_and_fallback_honor_declared_capabilities(
         LanguageDiscoveryEngine(environment, registry=no_detection).discover(
             project_path=empty
         )
+
+
+class SandboxedAdapter(PhpLikeAdapter):
+    """A contract version 2 adapter that declares test execution (Q-030)."""
+
+    language_id = "sandboxed"
+    capabilities = PhpLikeAdapter.capabilities | {AdapterCapability.TEST_EXECUTION}
+
+    def sandbox_images(self) -> tuple[SandboxImage, ...]:
+        return (SandboxImage("example/php", "8.3", "sha256:" + "a" * 64, "8.3.0"),)
+
+    def test_execution_plan(
+        self, language_version: str, project_path: Path, timeout_seconds: int
+    ) -> TestExecutionPlan:
+        return TestExecutionPlan(
+            method="phpunit",
+            image=self.sandbox_images()[0],
+            test_command=("phpunit",),
+            test_environment={},
+        )
+
+    def summarize_test_output(self, output: str) -> TestRunSummary:
+        raise NotImplementedError
+
+
+def test_test_execution_needs_contract_version_2_and_its_methods() -> None:
+    class VersionOneTesting(SandboxedAdapter):
+        language_id = "versionone"
+        contract_version = 1
+
+    class VersionOnePlain(PhpLikeAdapter):
+        language_id = "versiononeplain"
+        contract_version = 1
+        capabilities = frozenset({AdapterCapability.IDENTIFICATION})
+
+    class DeclaredOnly(PhpLikeAdapter):
+        language_id = "declaredonly"
+        capabilities = PhpLikeAdapter.capabilities | {AdapterCapability.TEST_EXECUTION}
+
+    registry = LanguageAdapterRegistry(builtins=())
+
+    registry.register(SandboxedAdapter, distribution="sandboxed-pkg")
+    registry.register(VersionOnePlain, distribution="v1-pkg")
+    with pytest.raises(InvalidInputError, match="contract version 1; it needs"):
+        registry.register(VersionOneTesting, distribution="old-pkg")
+    with pytest.raises(InvalidInputError, match="does not implement it"):
+        registry.register(DeclaredOnly, distribution="half-pkg")
+
+    assert registry.ids() == ("sandboxed", "versiononeplain")

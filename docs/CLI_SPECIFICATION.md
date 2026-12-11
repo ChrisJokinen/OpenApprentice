@@ -196,7 +196,7 @@ assistance, criterion findings, human review decisions, and retakes.
 The current `assessment` commands are `list`, `catalog`, `import`, `show`,
 `plan`, `validate`, `publish`, `start`, `submit`, `status`, `history`,
 `results`, `review`, `retake`, `export`, `delete`, `evidence add`, `explain`,
-`assistance add`, and `verification add`.
+`assistance add`, `verification add`, and `verification run`.
 `catalog` lists the definitions that ship with OpenApprentice, and
 `import --bundled ASSESSMENT_ID [--version VERSION]` copies one into the local
 store; `import DEFINITION.json` reads a file instead. Import accepts a `draft`
@@ -209,13 +209,27 @@ reviewer label and decision; the label is not authenticated.
 written explanations, and declared assistance for the current attempt.
 `verification add` reads learner-run `go test -json` output and derives the
 result from its events; the record says the run was learner-run and not
-sandboxed. Criterion findings and evaluation are still a typed Python API
-workflow (Q-026). A recorded verification does not mean this CLI ran a
-check. No sandbox,
-assessment-specific AI agent, or automated grader is available, so there is no `assessment verify run` command. Passing
+sandboxed. `verification run INSTANCE --requirement REQ [--project DIR]
+[--evidence-requirement REQ] [--unisolated]` runs the requirement's tests
+in the container sandbox and records the result, its isolation, the
+runtime, the pinned image digest, and the limits. `--unisolated` runs the
+learner's own project on the host, recorded as `isolation: none`, and is
+accepted only when no container runtime is usable. Criterion findings and
+evaluation are still a typed Python API workflow (Q-026). No
+assessment-specific AI agent or automated grader is available. Passing
 an assessment does not award competency proficiency or mastery. See the
 [Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,
 examples, privacy boundaries, and incomplete functionality.
+
+### Sandbox
+
+`sandbox status` reports the container runtime (Podman preferred, then
+Docker) and whether it is rootless, the limits, and each language's pinned
+sandbox images and whether they are present. `sandbox pull LANGUAGE`
+downloads that language's pinned images by digest; it is the only command
+that downloads images. Neither command needs an initialized environment.
+See the [Assessment specification](ASSESSMENT_SPECIFICATION.md#running-tests-in-the-sandbox)
+for the guarantees and how each is tested.
 
 ### Languages
 

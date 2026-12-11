@@ -33,7 +33,7 @@ resolve unrelated charter questions.
 | 0002 | Use provider adapter and capability interfaces | Accepted | Maintainer, 2026-12-08 |
 | 0003 | Use versioned JSON and YAML contracts with JSON Schema | Accepted | Maintainer, 2026-12-08 |
 | 0004 | Store student records locally with append-oriented evidence | Accepted | Maintainer, 2026-12-08 |
-| 0005 | Use container-based sandboxing with explicitly tested guarantees | Accepted, amended | Maintainer, 2026-12-08 (Q-002) |
+| 0005 | Use container-based sandboxing with explicitly tested guarantees | Accepted, amended | Maintainer, 2026-12-08 (Q-002); 2026-12-11 (Q-031 to Q-033) |
 | 0006 | Use modular, independently distributable curriculum packages | Accepted, amended | Maintainer, 2026-12-08 (Q-015) |
 | 0007 | Separate aggregate telemetry from student records | Accepted, amended | Maintainer, 2026-12-08 (Q-004) |
 | 0008 | Use canonical YAML agent contracts and sequential orchestration | Accepted, amended | Maintainer, 2026-12-08 (ADR 0013) |
@@ -51,7 +51,7 @@ resolve unrelated charter questions.
 | 0020 | Local repository feedback and privacy controls | Accepted | Maintainer, 2026-12-08, for Section 15 scope |
 | 0021 | [Evidence-based language discovery pipeline](0021-evidence-based-language-discovery.md) (formerly a duplicate 0013) | Accepted | Maintainer, 2026-12-08, for Section 7 scope |
 | 0022 | [Local assignment definitions and attempts](0022-local-assignment-definitions-and-attempts.md) | Accepted | Maintainer, 2026-12-08, retroactive for Section 12 |
-| 0023 | [Language adapter interface, registry, and plugins](0023-language-adapter-interface-and-plugins.md) | Accepted | Maintainer, 2026-12-08 (Q-013 to Q-015) |
+| 0023 | [Language adapter interface, registry, and plugins](0023-language-adapter-interface-and-plugins.md) | Accepted, amended | Maintainer, 2026-12-08 (Q-013 to Q-015); 2026-12-11 (Q-030) |
 | 0024 | [Project approval of bundled curricula](0024-project-approval-of-bundled-curricula.md) | Accepted | Maintainer, 2026-12-10 (Q-019 to Q-021) |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
@@ -218,8 +218,10 @@ Required from maintainers and a privacy reviewer. Given by the maintainer on
 ### Status
 
 Accepted by the maintainer on 2026-12-08, amended to the sandbox answer recorded as AI
-specification question Q-002. No execution is built yet (work item
-WORK-004), and no safety claim may be made until each guarantee is tested.
+specification question Q-002, and on 2026-12-11 to the runtime, image, and
+limit answers recorded as Q-031, Q-032, and Q-033. Implemented for `go test`
+by WORK-004 (FEATURE-021); each guarantee below is tested against real
+runtimes before it is claimed.
 
 ### Context
 
@@ -234,13 +236,19 @@ The charter leaves the required sandbox guarantee unresolved.
 
 ### Recommendation
 
-Run code in a container by default (rootless Podman or Docker) through a
-sandbox contract. The required guarantees, each tested before it is claimed:
+Run code in a container by default (rootless Podman, or Docker; rootful
+runtimes are allowed and recorded as such, Q-031) through a sandbox
+contract. The container always runs as a non-root user with a read-only root
+filesystem, all capabilities dropped, and no-new-privileges. The image is the
+language's official image pinned by digest and pulled only by an explicit
+command (Q-032). The required guarantees, each tested before it is claimed:
 
 - no network access;
 - the private record store and provider credentials are never mounted;
 - the code runs against a disposable copy of the workspace;
-- CPU, memory, process-count, and wall-time limits;
+- CPU, memory, process-count, and wall-time limits: 1 CPU, 1 GiB of memory
+  without swap, 256 processes, and 120 seconds, with the test runner's own
+  90-second timeout (Q-033);
 - cleanup is verified after each run.
 
 Dependencies are fetched in a separate preparation step with network allowed
@@ -263,7 +271,10 @@ their own code unisolated on the host. The run is recorded as
 
 Required from security and maintainer reviewers. The guarantees, fallback
 policy, and dependency step were approved by the maintainer on 2026-12-08
-(Q-002). Resource limit values are set and reviewed with WORK-004.
+(Q-002). The runtime policy, image pinning, and limit values were approved
+by the maintainer on 2026-12-11 (Q-031 to Q-033). The guarantee tests are
+`tests/sandbox/test_guarantees.py`; rootless Docker is not yet covered by
+them, and its records say so.
 
 ## ADR 0006: Use modular independently distributable curriculum packages
 

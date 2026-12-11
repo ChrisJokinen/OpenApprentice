@@ -21,12 +21,14 @@ was mastered.
 | Section 11 Competency Model | Plan targets are validated against a local competency profile. Validated criterion evidence can be appended through `LocalCompetencyStore`. | Evidence submission does not create proficiency evaluations; there is no packaged Go taxonomy. |
 | Section 12 Assignment Engine | `assignment_evidence_record` adapts assignment evidence into an assessment reference. | Imported assignment completion is always `unverified`; it does not prove correctness or independence. |
 | Agent Framework and providers | No assessment integration is enabled. | The generic Review Assistant output does not satisfy the assessment-specific evidence/rubric contract. |
-| Sandbox and execution | Verification results can be recorded as structured inputs. | No approved sandbox exists. The assessment engine never runs compilers, tests, scripts, or submitted code. |
+| Sandbox and execution | `assessment verification run` runs a `go test` requirement in the container sandbox (ADR 0005, FEATURE-021) and records the result. | Only test runners an adapter declares (Go: `go test`). `go vet` and course-provided test suites are not run. The evaluation engine itself never executes code. |
 | CLI | Local import, validation, publication, start, evidence references, explanations, assistance, `go test` results from `go test -json` output, submission references, status, history, results, review, retake, export, and deletion are exposed. | Criterion findings and evaluation are a typed Python API workflow until the WORK-006 agent drafts findings for human confirmation (Q-026). |
 
 These are implementation boundaries rather than claims that future systems
 exist. In particular, provider permission profiles are not an execution
-sandbox and do not authorize learner-code execution.
+sandbox and do not authorize learner-code execution; only the sandbox
+described in [Running tests in the sandbox](#running-tests-in-the-sandbox)
+runs learner code.
 
 ## Definitions, plans, rubrics, and validation
 
@@ -129,13 +131,13 @@ A passed record requires exit status zero and no timeout or resource limit.
 Infrastructure failures and checks not run cannot be described as learner
 failures.
 
-The engine only records verification results supplied by a caller. It does
-not execute or authenticate the named verifier, confirm reproducibility, or
-claim that a command ran. An embedding verifier must enforce the approved
-execution boundary and provide trustworthy records. Since this repository
-does not yet implement the approved sandbox, the CLI provides no
-`assessment verify run` command and the assessment package does not provide
-an unsafe subprocess fallback.
+The evaluation engine only records verification results; it does not
+execute or authenticate the named verifier or confirm reproducibility. Runs
+OpenApprentice performs come from `assessment verification run` (below) and
+say how they were isolated in the record's `isolation` field: `container`,
+or `none` for a learner's opt-in host run. Results read from a learner's own
+`go test -json` file have no `isolation` value and say so in their
+limitations.
 
 ## Evaluation, assistance, and review
 
@@ -249,6 +251,48 @@ records the run as learner-run and not sandboxed, and links test_result
 evidence. Only `go test` requirements can be entered this way, and the Go
 version must be one of the assessment's language versions (Q-027).
 
+### Running tests in the sandbox
+
+`assessment verification run INSTANCE --requirement go-test --project DIR`
+asks the assessment's language adapter for a test plan (adapter contract
+version 2, Q-030) and runs it in a container (ADR 0005):
+
+- Podman or Docker, rootless or rootful; the record names which (Q-031).
+- The official golang image for the attempt's Go version, pinned by digest
+  (Q-032). `apprentice sandbox pull go` downloads it; a run never does.
+- A disposable copy of the project (without `.git`) mounted at `/work`, and
+  a dependency cache at `/deps`. Nothing else is mounted, and only the
+  plan's environment variables are passed, so the private record store and
+  provider credentials are not visible.
+- When `go.mod` has requirements, `go mod download` runs first in its own
+  container with network, writing only the cache. The tests then run with
+  no network and `GOPROXY=off`.
+- 1 CPU, 1 GiB of memory without swap, 256 processes, and 120 seconds of
+  wall time; `go test -timeout 90s` (Q-033). The container runs as the
+  learner's uid and gid with a read-only root filesystem, all capabilities
+  dropped, and no-new-privileges.
+- Afterwards the container is removed, no container with the run's label may
+  remain, and the copy is deleted. If cleanup cannot be confirmed, the run
+  fails and nothing is recorded.
+
+The status comes from the test output and the container state: wall-time
+expiry is `timed_out`; an out-of-memory kill or output over 4 MiB is
+`resource_limited`; output that disagrees with the exit code, or no usable
+output, is `execution_failure`; a failed dependency step or runtime error is
+`infrastructure_failure`. test_result evidence is linked to the record with
+deterministic-machine reliability and unknown assistance.
+
+Each guarantee is checked against a real runtime by
+`tests/sandbox/test_guarantees.py`, which continuous integration runs with
+Docker and rootless Podman (SECURITY-007). Rootless Docker is supported but
+not covered by those tests, and its records say so.
+
+Without a usable container runtime, `--unisolated` runs the learner's own
+project on the host against a disposable copy, using the host toolchain. The
+record has `isolation: none` and a limitation stating that the run had
+network access and the learner's environment. `--unisolated` is refused when
+a runtime is usable.
+
 Criterion findings and evaluation remain a typed API workflow. Findings are
 to be drafted by an AI agent (WORK-006) as advisory interpretations that a
 human confirms with `assessment review` (Q-026). There is no CLI command that
@@ -336,7 +380,8 @@ conditions were met using the supplied records; it is not competency mastery.
 
 ## Known limitations
 
-- There is no approved sandbox, execution, compiler, test, or static-analysis integration.
+- Only `go test` runs in the sandbox; there is no compiler, static-analysis, or course-provided test-suite integration.
+- Rootless Docker is not covered by the sandbox guarantee tests.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
 - The shipped catalog is a pilot of three Go assessments; the other Go competencies have none yet.
 - There is no assessment-specific AI agent.

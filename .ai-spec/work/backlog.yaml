@@ -52,8 +52,9 @@ items:
     blocked_by: []
     depends_on: [WORK-007]
     order: 2
-    status: proposed
-    note: "The shipped assessment definitions (FEATURE-019) declare verification methods `go test` (required) and `go vet` (optional), approved by the maintainer on 2026-12-11. Verification records must use exactly these method strings."
+    feature: FEATURE-021
+    status: done
+    note: "Done 2026-12-11 for assessment go test requirements (Q-030..Q-033). Assignment execution, go vet, and rootless Docker guarantee tests are not covered. The shipped assessment definitions (FEATURE-019) declare verification methods `go test` (required) and `go vet` (optional), approved by the maintainer on 2026-12-11. Verification records must use exactly these method strings."
 
   - id: WORK-005
     title: "`agent run`, `workflow run`, and approval CLI commands"

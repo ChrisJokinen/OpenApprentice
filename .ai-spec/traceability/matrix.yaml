@@ -149,3 +149,26 @@ links:
     status: implemented
     confidence: observed
     note: "Resolves C-010 (Q-029). Criterion findings stay API-only until WORK-006 (Q-026). go test -json fixtures captured from go1.27.5, times converted to UTC."
+
+  - feature: FEATURE-021
+    code:
+      - src/open_apprentice/sandbox/runtime.py
+      - src/open_apprentice/sandbox/runner.py
+      - src/open_apprentice/language_intelligence/contract.py
+      - src/open_apprentice/language_intelligence/registry.py
+      - src/open_apprentice/language_intelligence/go.py
+      - src/open_apprentice/assessment/execution.py
+      - src/open_apprentice/assessment/recording.py
+      - src/open_apprentice/assessment/models.py
+      - src/open_apprentice/schemas/assessment-instance.schema.json
+      - src/open_apprentice/cli.py
+      - .github/workflows/ci.yml
+    tests:
+      - tests/unit/test_language_adapters.py
+      - tests/unit/test_go_test_execution.py
+      - tests/unit/test_sandbox.py
+      - tests/unit/test_assessment_sandbox_cli.py
+      - tests/sandbox/test_guarantees.py
+    status: implemented
+    confidence: observed
+    note: "Q-030 (adapter contract v2), Q-031 (rootful runtimes allowed, recorded), Q-032 (golang image pinned by digest), Q-033 (limits). Guarantee tests ran against rootful Docker 29.1.3 locally; CI runs them with Docker and rootless Podman. Rootless Docker is not covered."

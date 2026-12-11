@@ -186,7 +186,7 @@ adapters support prompt-only and read-only profiles; workspace-write is
 available only for Copilot CLI and is rejected by Claude Code until
 workspace-scoped edit restrictions are verified. Neither adapter enables
 command or general tool execution: provider permission flags are not a
-sandbox, and the sandbox guarantee remains unresolved.
+sandbox, and provider processes do not run in the learner-code sandbox.
 
 The provider-independent interface is capability-based: detect, authenticate
 status, execute agent, cancel, inspect status, and normalized event handling.
@@ -367,11 +367,12 @@ The current CLI imports, validates, publishes, starts, submits, reports,
 reviews, retakes, exports, and deletes local assessment records, and records
 evidence references, explanations, assistance, and learner-run `go test -json`
 results (FEATURE-020). Typed APIs record other verification and criterion
-findings. Verification records are supplied by callers: no compiler, tests,
-static analyzer, or learner code is executed by this repository. A starter
+findings. `assessment verification run` runs a `go test` requirement in the
+container sandbox (section 4.13); other verification records are supplied by
+callers. A starter
 catalog of three Go assessment definitions ships with the package
-(FEATURE-019). No approved sandbox or assessment-specific AI agent is
-implemented. The generic Review Assistant is
+(FEATURE-019). No assessment-specific AI agent is implemented. The generic
+Review Assistant is
 not an assessor. AI-attributed findings are advisory and require review.
 
 Reassessment appends an attempt and preserves previous results. The engine
@@ -456,9 +457,11 @@ policy, cohort accounting method, and security/privacy approval.
 ### 4.13 Execution and Security Sandbox
 
 All student code, downloaded dependencies, packages, and AI-generated code
-are untrusted. The sandbox contract below is an architectural requirement,
-not an implemented capability in this checkout; assessment commands do not
-execute learner code.
+are untrusted. The `open_apprentice.sandbox` package implements the contract
+below for language adapters that declare test execution (adapter contract
+version 2, ADR 0005, ADR 0023, FEATURE-021). It is used by
+`assessment verification run`; assignment commands do not execute learner
+code.
 
 The sandbox interface provides:
 
@@ -469,9 +472,12 @@ The sandbox interface provides:
 - enforce limits and terminate on violation;
 - dispose of temporary state.
 
-Container isolation is the initial preferred option where available, but
-the guarantee is part of an approved sandbox contract. Documentation must
-not claim stronger guarantees than the implementation and platform enforce.
+Container isolation is the default; the guarantees it provides (no
+network for tests, only a disposable copy and a dependency cache mounted,
+the Q-033 limits, verified cleanup) are tested against real runtimes in
+`tests/sandbox/test_guarantees.py`. Documentation must not claim stronger
+guarantees than the implementation and platform enforce, and records name
+untested configurations such as rootless Docker.
 
 ## 5. Component responsibility matrix
 

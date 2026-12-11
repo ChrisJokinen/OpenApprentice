@@ -33,3 +33,26 @@ jobs:
         run: mypy src/open_apprentice
       - name: Run tests with coverage
         run: pytest --cov=open_apprentice --cov-config=pyproject.toml --cov-report=term-missing
+
+  sandbox:
+    # SECURITY-007: the sandbox guarantees are claimed only because these
+    # tests run against real runtimes (FEATURE-021 AC-6).
+    name: Sandbox guarantees (Docker and rootless Podman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package and development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Pull the pinned Go sandbox image
+        run: |
+          image=$(python -c "from open_apprentice.language_intelligence.go import GO_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")
+          docker pull "$image"
+          podman pull "$image"
+      - name: Run the sandbox guarantee tests
+        env:
+          OPEN_APPRENTICE_REQUIRE_SANDBOX: docker,podman
+        run: pytest -m sandbox -v

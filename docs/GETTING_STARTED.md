@@ -182,17 +182,19 @@ public repository.
 These parts of the learning loop are not built yet. Each one is tracked as
 a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
 
-- **Running and checking your code.** Nothing runs your code or `go test`
-  for you yet (WORK-004). Run `go test` yourself.
+- **Running and checking assignment code.** Nothing runs `go test` for an
+  assignment yet. Run it yourself. (Assessments can, see below.)
 - **AI tutoring.** Providers are detected but never called from the CLI
   (WORK-005, WORK-006).
 - **Assessments and progress tracking.** Three starter Go assessments ship
   (`apprentice assessment catalog`), but competency levels, strengths, gaps,
-  and recommendations stay empty until your work can be checked: nothing runs
-  `go test` for an assessment yet (WORK-004). You can record evidence, your
-  explanation, the help you used, and your own `go test -json` output from
-  the CLI, but rubric findings still need the Python API until an AI
-  reviewer drafts them for a human to confirm (WORK-006).
+  and recommendations stay empty until rubric findings can be recorded.
+  `apprentice assessment verification run` runs an assessment's `go test`
+  in a container with no network (run `apprentice sandbox status` and
+  `apprentice sandbox pull go` first). You can also record evidence, your
+  explanation, and the help you used from the CLI, but rubric findings still
+  need the Python API until an AI reviewer drafts them for a human to
+  confirm (WORK-006).
 
 ## Where to go next
 
