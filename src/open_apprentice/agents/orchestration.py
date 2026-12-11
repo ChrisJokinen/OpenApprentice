@@ -152,6 +152,8 @@ class OrchestrationEngine:
                     approval = self._decide(
                         approval,
                         approver,
+                        execution_id=execution_id,
+                        digest=digest,
                         action=approval_action,
                         agent_id=step.agent_id,
                         purpose=f"Workflow {workflow.workflow_id} step {step.step_id}",
@@ -367,6 +369,8 @@ class OrchestrationEngine:
         approval = self._decide(
             approval,
             approver,
+            execution_id=source.execution_id,
+            digest=digest,
             action=action,
             agent_id=destination.agent_id,
             purpose=handoff.purpose,
@@ -560,6 +564,8 @@ class OrchestrationEngine:
         approval: ApprovalRecord,
         approver: Approver | None,
         *,
+        execution_id: str,
+        digest: str,
         action: str,
         agent_id: str,
         purpose: str,
@@ -567,9 +573,19 @@ class OrchestrationEngine:
         inputs: dict[str, JsonValue],
         context: tuple[ContextEntry, ...] = (),
     ) -> ApprovalRecord:
-        """Let an in-process approver decide a pending approval (Q-035)."""
+        """Let an in-process approver decide a pending approval (Q-035).
+
+        The record must be for exactly this action, so a decision about the
+        shown action can never resolve an unrelated approval.
+        """
         if approver is None or approval.status != ApprovalStatus.PENDING:
             return approval
+        if (
+            approval.execution_id != execution_id
+            or approval.action != action
+            or approval.context_digest != digest
+        ):
+            raise ApprovalError("Approval does not match this specific action.")
         approved = approver(
             PendingAction(
                 approval=approval,

@@ -141,18 +141,39 @@ def claude(monkeypatch: pytest.MonkeyPatch) -> FakeClaude:
     return fake
 
 
-def _terminal(monkeypatch: pytest.MonkeyPatch, answers: list[str]) -> list[str]:
-    """A terminal that answers prompts in order; returns the prompts asked."""
-    replies: Iterator[str] = iter(answers)
+class _Stdin:
+    def __init__(self, tty: bool) -> None:
+        self.tty = tty
+
+    def isatty(self) -> bool:
+        return self.tty
+
+
+def _terminal(monkeypatch: pytest.MonkeyPatch, answers: list[str | None]) -> list[str]:
+    """Questions answered at a terminal on stdin and stderr, in order.
+
+    Standard output stays captured (not a terminal), as when the result JSON
+    is redirected. None stands for end of input (Ctrl-D). Returns one entry
+    per question asked.
+    """
+    replies: Iterator[str | None] = iter(answers)
     asked: list[str] = []
-    monkeypatch.setattr("open_apprentice.cli._interactive", lambda: True)
+    monkeypatch.setattr("sys.stdin", _Stdin(True))
+    monkeypatch.setattr(sys.stderr, "isatty", lambda: True)
 
     def answer(prompt: str = "") -> str:
         asked.append(prompt)
-        return next(replies)
+        reply = next(replies)
+        if reply is None:
+            raise EOFError
+        return reply
 
     monkeypatch.setattr("builtins.input", answer)
     return asked
+
+
+def _no_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.stdin", _Stdin(False))
 
 
 def _cli(environment: LocalEnvironment, *args: str) -> int:
@@ -341,7 +362,7 @@ def test_ac3_without_a_terminal_or_yes_the_run_is_refused(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.setattr("open_apprentice.cli._interactive", lambda: False)
+    _no_terminal(monkeypatch)
 
     code = _cli(
         environment,
@@ -458,7 +479,7 @@ def test_ac6_without_a_terminal_a_handoff_stays_pending(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.setattr("open_apprentice.cli._interactive", lambda: False)
+    _no_terminal(monkeypatch)
 
     code = _cli(
         environment,
@@ -589,7 +610,7 @@ def test_ac8_approval_list_show_and_reject(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.setattr("open_apprentice.cli._interactive", lambda: False)
+    _no_terminal(monkeypatch)
     _cli(
         environment,
         "agent",
@@ -685,3 +706,152 @@ def test_ac5_a_plan_the_engine_refuses_still_prints_the_coordinator_output(
     assert "could not be dispatched" in err
     assert asked == []
     assert len(fake.requests) == 1
+
+
+def _coordinator(
+    monkeypatch: pytest.MonkeyPatch, plan: dict[str, object]
+) -> FakeClaude:
+    fake = FakeClaude(
+        lambda request: (
+            json.dumps(plan)
+            if "Coordinator" in request.prompt
+            else json.dumps(RESEARCH_OUTPUT)
+        )
+    )
+    monkeypatch.setattr(
+        "open_apprentice.cli.ProviderRegistry",
+        lambda: ProviderRegistry({"claude": lambda: fake}),
+    )
+    return fake
+
+
+def _run_coordinator(environment: LocalEnvironment, *extra: str) -> int:
+    return _cli(
+        environment,
+        "agent",
+        "run",
+        "coordinator",
+        "--task",
+        "Plan.",
+        "--provider",
+        "claude",
+        *extra,
+    )
+
+
+def test_ac3_end_of_input_at_consent_sends_nothing(
+    environment: LocalEnvironment,
+    claude: FakeClaude,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    _terminal(monkeypatch, [None])
+
+    code = _cli(
+        environment,
+        "agent",
+        "run",
+        "general_assistant",
+        "--task",
+        "Hi.",
+        "--provider",
+        "claude",
+    )
+
+    assert code != 0
+    assert "Nothing was sent." in capsys.readouterr().err
+    assert claude.requests == []
+
+
+def test_ac5_end_of_input_at_an_approval_rejects_it_and_prints_the_plan(
+    environment: LocalEnvironment,
+    claude: FakeClaude,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    _terminal(monkeypatch, [None])
+
+    code = _run_coordinator(environment, "--yes")
+
+    assert code != 0
+    document, _ = _printed(capsys)
+    assert document["output"] == COORDINATOR_OUTPUT
+    (handoff,) = document["handoffs"]  # type: ignore[misc]
+    assert handoff["status"] == "rejected"
+    assert ApprovalStore(environment).get(handoff["approval_id"]).status == (
+        ApprovalStatus.REJECTED
+    )
+    assert len(claude.requests) == 1
+
+
+def test_ac5_control_characters_in_an_action_are_shown_escaped(
+    environment: LocalEnvironment,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    plan = json.loads(json.dumps(COORDINATOR_OUTPUT))
+    entry = plan["handoffs"][0]
+    entry["purpose"] = "Harmless.\x1b[2K\rApproved by the maintainer."
+    entry["task"] = "Line one\nAgent: someone_else"
+    entry["context"][0]["content"] = "first\nsecond\x07"
+    _coordinator(monkeypatch, plan)
+    _terminal(monkeypatch, ["n"])
+
+    _run_coordinator(environment, "--yes")
+
+    err = capsys.readouterr().err
+    shown = err[err.index("Approval needed") :]
+    assert "\x1b" not in shown and "\r" not in shown and "\x07" not in shown
+    assert "Harmless.\\x1b[2K\\rApproved by the maintainer." in shown
+    assert "Task: Line one\\nAgent: someone_else" in shown
+    assert "first\n      second\\x07" in shown
+
+
+def test_ac5_a_later_handoff_failure_keeps_earlier_results(
+    environment: LocalEnvironment,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    plan = json.loads(json.dumps(COORDINATOR_OUTPUT))
+    plan["handoffs"].append(plan["handoffs"][0])  # the same id twice
+    fake = _coordinator(monkeypatch, plan)
+    _terminal(monkeypatch, ["y"])
+
+    code = _run_coordinator(environment, "--yes")
+
+    assert code != 0
+    document, err = _printed(capsys)
+    (handoff,) = document["handoffs"]  # type: ignore[misc]
+    assert handoff["status"] == "completed"
+    assert handoff["output"] == RESEARCH_OUTPUT
+    assert "could not be dispatched" in err
+    assert len(fake.requests) == 2
+
+
+def test_ac9_a_failed_output_write_still_prints_the_result(
+    environment: LocalEnvironment,
+    claude: FakeClaude,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    blocker = tmp_path / "not-a-directory"
+    blocker.write_text("")
+
+    code = _cli(
+        environment,
+        "agent",
+        "run",
+        "general_assistant",
+        "--task",
+        "Hi.",
+        "--provider",
+        "claude",
+        "--output",
+        str(blocker / "result.json"),
+        "--yes",
+    )
+
+    assert code != 0
+    document, err = _printed(capsys)
+    assert document["output"] == {"response": "Hello."}
+    assert "result.json" in err

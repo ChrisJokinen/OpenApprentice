@@ -4201,7 +4201,9 @@ class _AgentSession:
         self.engine = OrchestrationEngine(
             self.runtime, self.agents, self.workflows, self.store, self.approvals
         )
-        self.interactive = _interactive()
+        # Questions and answers use stdin and stderr, so stdout (the result
+        # JSON) may be redirected without losing them.
+        self.interactive = sys.stdin.isatty() and sys.stderr.isatty()
 
     def consent(self, summary: str) -> None:
         """Ask before anything is sent (Q-034); --yes answers for scripts."""
@@ -4224,17 +4226,29 @@ class _AgentSession:
         return _ask("Approve? [y/N] ")
 
     def finish(self, document: Mapping[str, object], succeeded: bool) -> int:
+        """Print the result first; it exists nowhere else (records are metadata)."""
         text = _json_text(document)
+        print(text, flush=True)
         if self.args.output is not None:
-            atomic_write(self.args.output, text + "\n", overwrite=False)
-        print(text)
+            try:
+                atomic_write(self.args.output, text + "\n", overwrite=False)
+            except OSError as exc:
+                raise InvalidInputError(
+                    f"Could not write {self.args.output} "
+                    f"({exc.strerror or exc}); the result is printed above."
+                ) from exc
         return 0 if succeeded else 1
 
 
 def _ask(prompt: str) -> bool:
     # Prompts go to standard error so standard output stays the result JSON.
     print(prompt, end="", file=sys.stderr, flush=True)
-    return input().strip().lower() in {"y", "yes"}
+    try:
+        answer = input()
+    except EOFError:  # Ctrl-D is a no, so the decline or rejection path runs.
+        print(file=sys.stderr)
+        return False
+    return answer.strip().lower() in {"y", "yes"}
 
 
 def _run_agent(
@@ -4260,16 +4274,22 @@ def _run_agent(
             caller_permissions=definition.permissions,
         )
     )
-    handoffs: tuple[HandoffResult, ...] = ()
+    handoffs: list[HandoffResult] = []
     dispatched = True
     if result.status == ExecutionStatus.COMPLETED and definition.handoffs:
+        # One at a time, so a refused later handoff keeps earlier results,
+        # which exist nowhere else.
         try:
-            handoffs = session.engine.dispatch_coordinator_plan(
-                result,
-                caller_permissions=definition.permissions,
-                provider_id=session.provider_id,
-                approver=session.approver if session.interactive else None,
-            )
+            for proposal in session.engine.proposed_handoffs(result):
+                handoffs.append(
+                    session.engine.execute_handoff(
+                        result,
+                        proposal,
+                        caller_permissions=definition.permissions,
+                        provider_id=session.provider_id,
+                        approver=session.approver if session.interactive else None,
+                    )
+                )
         except AgentFrameworkError as exc:
             # The validated plan is still the learner's result; print it.
             dispatched = False
@@ -4287,7 +4307,9 @@ def _run_agent(
         and dispatched
         and all(item.status == ExecutionStatus.COMPLETED for item in handoffs)
     )
-    return session.finish(agent_console.agent_document(result, handoffs), succeeded)
+    return session.finish(
+        agent_console.agent_document(result, tuple(handoffs)), succeeded
+    )
 
 
 def _run_workflow(

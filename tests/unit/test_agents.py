@@ -981,3 +981,31 @@ def test_an_approver_decides_a_handoff_in_process(
         assert result.status == ExecutionStatus.REJECTED
         assert final == ApprovalStatus.REJECTED
         assert len(provider.requests) == 1
+
+
+def test_an_unrelated_approval_id_is_refused_before_the_approver_is_asked(
+    tmp_path: Path,
+) -> None:
+    environment = _environment(tmp_path)
+    provider = FakeProvider(_research_then_review)
+    runtime, store, _ = _runtime(environment, provider)
+    approvals = ApprovalStore(environment)
+    engine = OrchestrationEngine(
+        runtime, AgentRegistry(), _approval_workflow(tmp_path), store, approvals
+    )
+    unrelated = approvals.request(
+        "00000000-0000-4000-8000-000000000000", "something:else", "a" * 64
+    )
+    asked: list[PendingAction] = []
+
+    result = engine.run_workflow(
+        "gated_review",
+        {"question": "Q?", "sources": []},
+        caller_permissions=frozenset({AgentPermission.READ_CONTEXT}),
+        approval_ids={"review": unrelated.approval_id},
+        approver=lambda action: asked.append(action) or True,
+    )
+
+    assert result.status == ExecutionStatus.REJECTED
+    assert asked == []
+    assert approvals.get(unrelated.approval_id).status == ApprovalStatus.PENDING

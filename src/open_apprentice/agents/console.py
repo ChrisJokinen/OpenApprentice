@@ -8,6 +8,7 @@ built here so it can be tested exactly.
 from __future__ import annotations
 
 import json
+import unicodedata
 from pathlib import Path
 from typing import cast
 
@@ -126,19 +127,37 @@ def workflow_consent(
 
 
 def describe_action(action: PendingAction, provider: str) -> str:
-    """The exact action awaiting approval, in full (Q-035)."""
+    """The exact action awaiting approval, in full (Q-035).
+
+    The fields come from an agent, so control characters are shown escaped:
+    a terminal sequence or a line break cannot hide or fake part of the
+    action. Context keeps its lines, each indented under its entry. Only the
+    display is escaped; the request is sent as it is.
+    """
+    inputs = json.dumps(action.inputs, ensure_ascii=False, sort_keys=True)
     lines = [
-        f"Approval needed: {action.action}",
-        f"  Agent: {action.agent_id}",
-        f"  Purpose: {action.purpose}",
-        f"  Task: {action.task}",
-        f"  Inputs: {json.dumps(action.inputs, ensure_ascii=False, sort_keys=True)}",
+        f"Approval needed: {_shown(action.action)}",
+        f"  Agent: {_shown(action.agent_id)}",
+        f"  Purpose: {_shown(action.purpose)}",
+        f"  Task: {_shown(action.task)}",
+        f"  Inputs: {_shown(inputs)}",
         f"  Context ({len(action.context)} item(s), untrusted):",
     ]
     for entry in action.context:
-        lines.append(f"    [{entry.source.value}] {entry.content}")
+        content = "\n      ".join(_shown(line) for line in entry.content.split("\n"))
+        lines.append(f"    [{entry.source.value}] {content}")
     lines.append(f"Approving sends this to {provider}.")
     return "\n".join(lines)
+
+
+def _shown(text: str) -> str:
+    """Text with every control or format character escaped, for a terminal."""
+    return "".join(
+        ch.encode("unicode_escape").decode("ascii")
+        if unicodedata.category(ch)[0] == "C"
+        else ch
+        for ch in text
+    )
 
 
 def agent_document(
