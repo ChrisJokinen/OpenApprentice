@@ -2,12 +2,13 @@
 
 AC-3: the container arguments; AC-4: status from each kind of ending;
 AC-5: cleanup. The real-runtime guarantee tests are in
-tests/integration/test_sandbox_guarantees.py.
+tests/sandbox/test_guarantees.py.
 """
 
 from __future__ import annotations
 
 import json
+import stat
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -24,6 +25,7 @@ from open_apprentice.sandbox import (
     HostRunner,
     detect_runtime,
 )
+from open_apprentice.sandbox.runner import _remove_tree
 
 DOCKER = ContainerRuntime("docker", "/usr/bin/docker", "27.0.0", rootless=False)
 PODMAN = ContainerRuntime("podman", "/usr/bin/podman", "5.0.0", rootless=True)
@@ -90,6 +92,7 @@ class FakeRuntime:
             self.seen_copies.append(work)
             assert (work / "go.mod").is_file()
             assert not (work / ".git").exists()
+            assert not list(work.rglob(".apprentice"))
             return self.runs[name.rsplit("-", 1)[1]]
         if command == "inspect":
             return _ok("true\n" if self.oom else "false\n")
@@ -104,8 +107,12 @@ class FakeRuntime:
         return next(
             arguments
             for arguments in self.commands()
-            if arguments[0] == "run" and arguments[2].endswith(step)
+            if arguments[0] == "run" and _name(arguments).endswith(step)
         )
+
+
+def _name(arguments: tuple[str, ...]) -> str:
+    return arguments[arguments.index("--name") + 1]
 
 
 def _project(tmp_path: Path, requires: bool = False) -> Path:
@@ -118,6 +125,9 @@ def _project(tmp_path: Path, requires: bool = False) -> Path:
     )
     (project / ".git").mkdir()
     (project / ".git" / "config").write_text("[core]\n", encoding="utf-8")
+    for records in (project / ".apprentice", project / "nested" / ".apprentice"):
+        records.mkdir(parents=True)
+        (records / "student.yaml").write_text("private\n", encoding="utf-8")
     return project
 
 
@@ -126,12 +136,11 @@ def _run(
     fake: FakeRuntime,
     runtime: ContainerRuntime = DOCKER,
     requires: bool = False,
+    user: tuple[int, int] = (1000, 1000),
 ):  # type: ignore[no-untyped-def]
     project = _project(tmp_path, requires)
     plan = ADAPTER.test_execution_plan("go1.27", project, 90)
-    sandbox = ContainerSandbox(
-        runtime, fake, user=(1000, 1000), temp_root=tmp_path / "tmp"
-    )
+    sandbox = ContainerSandbox(runtime, fake, user=user, temp_root=tmp_path / "tmp")
     (tmp_path / "tmp").mkdir(exist_ok=True)
     return sandbox.run(plan, project, ADAPTER.summarize_test_output)
 
@@ -154,6 +163,7 @@ def test_the_test_container_is_offline_limited_and_hardened(tmp_path: Path) -> N
         "--security-opt no-new-privileges",
         "--user 1000:1000",
         "--workdir /work",
+        "--pull never",
     ]:
         assert pair in flat
     assert "--read-only" in arguments
@@ -181,7 +191,7 @@ def test_the_test_container_is_offline_limited_and_hardened(tmp_path: Path) -> N
     )
 
 
-def test_the_copy_leaves_out_git_and_the_project_is_not_mounted(
+def test_the_copy_leaves_out_git_and_records_and_the_project_is_not_mounted(
     tmp_path: Path,
 ) -> None:
     fake = FakeRuntime(runs={"test": _ok(PASSING)})
@@ -289,7 +299,7 @@ def test_a_failed_preparation_is_an_infrastructure_failure(tmp_path: Path) -> No
     run = _run(tmp_path, fake, requires=True)
 
     assert run.status == VerificationStatus.INFRASTRUCTURE_FAILURE
-    runs = [args[2] for args in fake.commands() if args[0] == "run"]
+    runs = [_name(args) for args in fake.commands() if args[0] == "run"]
     assert not any(name.endswith("test") for name in runs)
 
 
@@ -300,7 +310,7 @@ def test_a_timed_out_container_is_killed_and_every_run_is_cleaned_up(
     _run(tmp_path, fake, requires=True)
 
     commands = fake.commands()
-    names = [args[2] for args in commands if args[0] == "run"]
+    names = [_name(args) for args in commands if args[0] == "run"]
     assert ("kill", names[1]) in commands
     for name in names:
         assert ("rm", "--force", name) in commands
@@ -321,6 +331,40 @@ def test_a_missing_image_is_refused_before_anything_runs(tmp_path: Path) -> None
     with pytest.raises(InvalidInputError, match="apprentice sandbox pull"):
         _run(tmp_path, fake)
     assert [args[0] for args in fake.commands()] == ["image"]
+
+
+def test_running_as_root_is_refused_before_anything_runs(tmp_path: Path) -> None:
+    fake = FakeRuntime(runs={"test": _ok(PASSING)})
+
+    with pytest.raises(InvalidInputError, match="regular user"):
+        _run(tmp_path, fake, user=(0, 0))
+    assert fake.requests == []
+
+
+def test_rootless_docker_is_refused_before_anything_runs(tmp_path: Path) -> None:
+    fake = FakeRuntime(runs={"test": _ok(PASSING)})
+    rootless = ContainerRuntime("docker", "/usr/bin/docker", "27.0.0", rootless=True)
+
+    with pytest.raises(InvalidInputError, match="Rootless Docker is not supported"):
+        _run(tmp_path, fake, rootless)
+    assert fake.requests == []
+
+
+def test_cleanup_does_not_follow_links_out_of_the_copy(tmp_path: Path) -> None:
+    outside = tmp_path / "host-file"
+    outside.write_text("host\n", encoding="utf-8")
+    outside.chmod(0o400)
+    root = tmp_path / "copy"
+    locked = root / "work" / "locked"
+    locked.mkdir(parents=True)
+    # The link is the only entry, so its removal is the one that fails.
+    (locked / "link").symlink_to(outside)
+    locked.chmod(0o500)
+
+    _remove_tree(root)
+
+    assert not root.exists()
+    assert stat.S_IMODE(outside.stat().st_mode) == 0o400
 
 
 def test_rootful_runtimes_are_recorded_as_such(tmp_path: Path) -> None:
@@ -398,6 +442,18 @@ def test_an_unusable_runtime_falls_through_to_the_next() -> None:
 
     assert found.runtime == ContainerRuntime("docker", "/usr/bin/docker", "27.0", False)
     assert found.notes == ("podman is installed but not usable: cannot connect",)
+
+
+def test_rootless_docker_is_not_a_usable_runtime() -> None:
+    docker_info = {"ServerVersion": "27.0", "SecurityOptions": ["name=rootless"]}
+    found = detect_runtime(
+        InfoRuntime({"docker": _ok(json.dumps(docker_info))}),
+        which=lambda name: f"/usr/bin/{name}" if name == "docker" else None,
+    )
+
+    assert found.runtime is None
+    assert "docker 27.0 is rootless" in found.notes[1]
+    assert "use Podman or rootful Docker" in found.notes[1]
 
 
 def test_no_runtime_is_reported_with_reasons() -> None:

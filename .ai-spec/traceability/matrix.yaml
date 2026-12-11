@@ -171,4 +171,4 @@ links:
       - tests/sandbox/test_guarantees.py
     status: implemented
     confidence: observed
-    note: "Q-030 (adapter contract v2), Q-031 (rootful runtimes allowed, recorded), Q-032 (golang image pinned by digest), Q-033 (limits). Guarantee tests ran against rootful Docker 29.1.3 locally; CI runs them with Docker and rootless Podman. Rootless Docker is not covered."
+    note: "Q-030 (adapter contract v2), Q-031 (rootful runtimes allowed, recorded), Q-032 (golang image pinned by digest), Q-033 (limits). Guarantee tests ran against rootful Docker 29.1.3 locally; CI runs them with Docker and rootless Podman. Rootless Docker is refused (Q-031 amended after PR #26 review)."

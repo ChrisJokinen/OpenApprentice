@@ -50,8 +50,17 @@ jobs:
       - name: Pull the pinned Go sandbox image
         run: |
           image=$(python -c "from open_apprentice.language_intelligence.go import GO_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")
-          docker pull "$image"
-          podman pull "$image"
+          # Retry: registry authentication occasionally fails transiently.
+          pull() {
+            for attempt in 1 2 3 4; do
+              "$1" pull "$image" && return 0
+              echo "$1 pull failed (attempt $attempt); retrying" >&2
+              sleep $((attempt * 15))
+            done
+            return 1
+          }
+          pull docker
+          pull podman
       - name: Run the sandbox guarantee tests
         env:
           OPEN_APPRENTICE_REQUIRE_SANDBOX: docker,podman

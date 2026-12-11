@@ -279,6 +279,34 @@ def test_ac8_without_a_runtime_the_learner_must_opt_in(
     test_request = processes.requests[-1]
     assert test_request.arguments == ("test", "-json", "-timeout=90s", "./...")
     assert test_request.working_directory != project
+    # The version is probed with the environment the tests run in, so an
+    # automatic toolchain switch cannot make the record name another version.
+    probe = next(r for r in processes.requests if r.arguments == ("version",))
+    assert probe.environment is not None
+    assert probe.environment["GOTOOLCHAIN"] == "local"
+
+
+def test_ac7_a_project_inside_the_records_directory_is_refused(
+    environment: LocalEnvironment,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    processes = _fake(monkeypatch, DOCKER)
+    instance = _start(environment)
+    inside = environment.control / "assessments"
+
+    code = _run(
+        environment,
+        instance.instance_id,
+        "--requirement",
+        "go-test",
+        "--project",
+        str(inside),
+    )
+
+    assert code != 0
+    assert "private records" in capsys.readouterr().err
+    assert processes.requests == []
 
 
 def test_ac8_unisolated_is_refused_when_a_runtime_is_usable(

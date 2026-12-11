@@ -376,6 +376,11 @@ questions:
       filesystem, all capabilities dropped, no-new-privileges, and no
       network for the test run. The ADR wording is read as "rootless Podman,
       or Docker".
+      Amended 2026-12-11 (PR #26 review): rootless Docker is refused. It maps
+      the host user to container root, so the non-root container user could
+      neither write its mounts nor be cleaned up after. Rootless Podman
+      (keep-id), rootful Podman, and rootful Docker remain supported. The
+      sandbox also refuses to run when the invoking user is root.
     decided_by: developer
     date: "2026-12-11"
     follow_up: [WORK-004]

@@ -34,14 +34,16 @@ design: >
   90s ./...` offline with GOPROXY=off and GOTOOLCHAIN=local.
 
   A language-neutral sandbox package detects Podman or Docker and whether
-  it is rootless (Q-031), copies the project to a disposable directory,
-  and runs each step as a named, labelled container: the invoking user's
+  it is rootless (Q-031; rootless Docker and a root invoking user are
+  refused), copies the project without .git or any .apprentice directory
+  to a disposable directory, and runs each step as a named, labelled container: the invoking user's
   uid and gid (keep-id on rootless Podman), read-only root filesystem, a
   writable /tmp tmpfs, all capabilities dropped, no-new-privileges, only
   the copy and a dependency cache mounted, only the plan's environment
   passed, and the limits from Q-033. Afterwards it inspects the container
   for an out-of-memory kill, removes it, confirms that no container with
-  the run's label remains, and deletes the copy. A cleanup that cannot be
+  the run's label remains, and deletes the copy without following links
+  out of it. A run never pulls an image. A cleanup that cannot be
   confirmed fails the run and records nothing.
 
   Status comes from the runner's output and the container state, never
@@ -70,7 +72,7 @@ acceptance_criteria:
   - id: AC-3
     given: "a test plan and a detected runtime"
     when: "the sandbox builds the container commands"
-    then: "the test container has no network, the Q-033 limits, a read-only root filesystem, all capabilities dropped, no-new-privileges, a non-root user, and mounts only the disposable copy and the dependency cache; only the plan's environment is passed"
+    then: "the test container has no network, never pulls an image, the Q-033 limits, a read-only root filesystem, all capabilities dropped, no-new-privileges, a non-root user, and mounts only the disposable copy (without .git or .apprentice directories) and the dependency cache; only the plan's environment is passed; rootless Docker, a root invoking user, and a project inside the .apprentice directory are refused"
   - id: AC-4
     given: "a run that ends in each of: passing output, failing output, wall-time expiry, out-of-memory kill, output over the limit, output that disagrees with the exit code, failed preparation"
     when: "the sandbox summarizes it"
@@ -78,7 +80,7 @@ acceptance_criteria:
   - id: AC-5
     given: "any run, including a timeout"
     when: "it ends"
-    then: "the container is removed, no container with the run's label remains, and the disposable copy is deleted; if a container remains the run fails with an error naming it and nothing is recorded"
+    then: "the container is removed, no container with the run's label remains, and the disposable copy is deleted without following links out of it; if a container remains the run fails with an error naming it and nothing is recorded"
   - id: AC-6
     given: "a real container runtime and the pinned golang image (guarantee tests, SECURITY-007)"
     when: "learner tests run in the sandbox"
@@ -99,7 +101,7 @@ acceptance_criteria:
 out_of_scope:
   - "Course-provided test suites; the pilot assessments have none, and course code never runs unisolated."
   - "Running go vet; the pilot's go vet requirement is optional."
-  - "Guarantee tests for rootless Docker; it is supported but recorded as not covered by the guarantee tests."
+  - "Rootless Docker; it is refused (Q-031 as amended) and detection reports it as not usable."
   - "Assignment completion through the sandbox."
 
 dependencies: [FEATURE-016, FEATURE-019, FEATURE-020]

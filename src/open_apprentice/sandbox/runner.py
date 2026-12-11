@@ -37,11 +37,13 @@ from open_apprentice.providers.process import (
     ProcessResult,
     SubprocessExecutor,
 )
-from open_apprentice.sandbox.runtime import ContainerRuntime
+from open_apprentice.sandbox.runtime import ROOTLESS_DOCKER_REFUSAL, ContainerRuntime
 
 LABEL_KEY = "open-apprentice.sandbox"
 WORK_MOUNT = "/work"
 DEPS_MOUNT = "/deps"
+# Left out of the disposable copy at every level (version control, private records).
+EXCLUDED_FROM_COPY = (".git", ".apprentice")
 _CONTROL_TIMEOUT_SECONDS = 30
 _CONTROL_OUTPUT_LIMIT = 65_536
 _PULL_TIMEOUT_SECONDS = 900
@@ -149,6 +151,8 @@ class ContainerSandbox:
         limits = self.limits
         arguments = [
             "run",
+            "--pull",
+            "never",
             "--name",
             name,
             "--label",
@@ -191,6 +195,13 @@ class ContainerSandbox:
     def run(
         self, plan: TestExecutionPlan, project_path: Path, summarize: Summarize
     ) -> SandboxRun:
+        if self.runtime.name == "docker" and self.runtime.rootless:
+            raise InvalidInputError(ROOTLESS_DOCKER_REFUSAL)
+        if self.user[0] == 0:
+            raise InvalidInputError(
+                "The sandbox runs the tests as the invoking user, and that user is "
+                "root; run apprentice as a regular user."
+            )
         if not self.image_present(plan.image):
             raise InvalidInputError(
                 f"The sandbox image {plan.image.label} is not present; pull it "
@@ -349,10 +360,6 @@ class ContainerSandbox:
             f"{uid}:{gid}; disposable copy of the project"
         )
         limitations = list(notes)
-        if self.runtime.rootless and self.runtime.name == "docker":
-            limitations.append(
-                "Rootless Docker is not covered by the sandbox guarantee tests."
-            )
         if not self.runtime.rootless:
             limitations.append(
                 f"{self.runtime.name} runs as root on the host (rootful); the "
@@ -564,12 +571,19 @@ def _status_from_output(
 
 
 def _disposable_copy(project_path: Path, root: Path) -> tuple[Path, Path]:
-    """Copy the project (links kept as links, .git left out) and make a cache dir."""
+    """Copy the project and make a cache dir.
+
+    Links are kept as links. .git and any .apprentice environment directory
+    are left out at every level, so private records never enter the copy.
+    """
     if not project_path.is_dir():
         raise InvalidInputError(f"Project directory {project_path} does not exist.")
     work = root / "work"
     shutil.copytree(
-        project_path, work, symlinks=True, ignore=shutil.ignore_patterns(".git")
+        project_path,
+        work,
+        symlinks=True,
+        ignore=shutil.ignore_patterns(*EXCLUDED_FROM_COPY),
     )
     deps = root / "deps"
     deps.mkdir()
@@ -580,10 +594,14 @@ def _remove_tree(root: Path) -> None:
     """Remove the copy, including read-only directories such as a module cache."""
 
     def make_writable(function: Callable[..., object], path: str, _: object) -> None:
-        parent = os.path.dirname(path)
-        for target in (parent, path):
+        # Never follow a link: learner code may leave one pointing at a host
+        # file, and chmod would change that file. rmtree does not descend
+        # into links, so every parent here is a real directory in the copy.
+        for target in (os.path.dirname(path), path):
             try:
-                os.chmod(target, os.stat(target).st_mode | stat.S_IWUSR | stat.S_IXUSR)
+                mode = os.lstat(target).st_mode
+                if stat.S_ISDIR(mode):
+                    os.chmod(target, mode | stat.S_IWUSR | stat.S_IXUSR)
             except OSError:
                 pass
         function(path)

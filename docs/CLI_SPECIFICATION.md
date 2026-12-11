@@ -224,7 +224,8 @@ examples, privacy boundaries, and incomplete functionality.
 ### Sandbox
 
 `sandbox status` reports the container runtime (Podman preferred, then
-Docker) and whether it is rootless, the limits, and each language's pinned
+Docker; rootless Docker is reported as not usable) and whether it is
+rootless, the limits, and each language's pinned
 sandbox images and whether they are present. `sandbox pull LANGUAGE`
 downloads that language's pinned images by digest; it is the only command
 that downloads images. Neither command needs an initialized environment.

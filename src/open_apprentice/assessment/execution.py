@@ -9,6 +9,7 @@ and only for the learner's own project.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
@@ -88,6 +89,12 @@ def run_verification(
             "The attempt and the assessment name no language version to test with."
         )
     project = project.resolve()
+    control = store.environment.control.resolve()
+    if project == control or project.is_relative_to(control):
+        raise InvalidInputError(
+            "The project cannot be inside the .apprentice directory, which holds "
+            "private records."
+        )
     plan = tester.test_execution_plan(
         language_version, project, limits.runner_timeout_seconds
     )
@@ -105,7 +112,9 @@ def run_verification(
                 "sandbox; --unisolated is only for machines without a container "
                 "runtime."
             )
-        toolchain_version = _host_toolchain_version(adapter, executor)
+        toolchain_version = _host_toolchain_version(
+            adapter, executor, plan.host_environment
+        )
         if not version_covered(toolchain_version, assessment.language_versions):
             raise InvalidInputError(
                 f"This machine has {toolchain_version}; the assessment covers "
@@ -160,7 +169,12 @@ def run_verification(
     return VerificationRun(result, run)
 
 
-def _host_toolchain_version(adapter: LanguageAdapter, executor: ProcessExecutor) -> str:
+def _host_toolchain_version(
+    adapter: LanguageAdapter,
+    executor: ProcessExecutor,
+    environment: Mapping[str, str],
+) -> str:
+    """The version the host run will use: probed with the run's environment."""
     probe = adapter.probe
     result = executor.run(
         ProcessRequest(
@@ -169,6 +183,7 @@ def _host_toolchain_version(adapter: LanguageAdapter, executor: ProcessExecutor)
             working_directory=Path.cwd(),
             timeout_seconds=20,
             output_limit_bytes=65_536,
+            environment=dict(environment),
         )
     )
     match = re.search(probe.version_pattern, result.standard_output)

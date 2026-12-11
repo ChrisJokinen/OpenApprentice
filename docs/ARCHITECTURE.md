@@ -477,7 +477,7 @@ network for tests, only a disposable copy and a dependency cache mounted,
 the Q-033 limits, verified cleanup) are tested against real runtimes in
 `tests/sandbox/test_guarantees.py`. Documentation must not claim stronger
 guarantees than the implementation and platform enforce, and records name
-untested configurations such as rootless Docker.
+the runtime and whether it is rootless. Rootless Docker is refused.
 
 ## 5. Component responsibility matrix
 

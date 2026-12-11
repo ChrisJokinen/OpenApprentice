@@ -18,6 +18,11 @@ from open_apprentice.providers.process import (
 RUNTIME_NAMES = ("podman", "docker")
 _INFO_TIMEOUT_SECONDS = 20
 _INFO_OUTPUT_LIMIT = 1_048_576
+# Rootless Docker maps the host user to container root, so the sandbox's
+# non-root user could not write its mounts or clean up after itself.
+ROOTLESS_DOCKER_REFUSAL = (
+    "Rootless Docker is not supported by the sandbox; use Podman or rootful Docker."
+)
 
 
 @dataclass(frozen=True)
@@ -76,6 +81,9 @@ def detect_runtime(
             notes.append(f"{name} info output was not an object.")
             continue
         version, rootless = _read_info(name, info)
+        if name == "docker" and rootless:
+            notes.append(f"docker {version} is rootless. {ROOTLESS_DOCKER_REFUSAL}")
+            continue
         return RuntimeDetection(
             ContainerRuntime(name, executable, version, rootless), tuple(notes)
         )

@@ -257,10 +257,13 @@ version must be one of the assessment's language versions (Q-027).
 asks the assessment's language adapter for a test plan (adapter contract
 version 2, Q-030) and runs it in a container (ADR 0005):
 
-- Podman or Docker, rootless or rootful; the record names which (Q-031).
+- Rootless or rootful Podman, or rootful Docker; the record names which
+  (Q-031). Rootless Docker is refused, as is running apprentice as root.
 - The official golang image for the attempt's Go version, pinned by digest
-  (Q-032). `apprentice sandbox pull go` downloads it; a run never does.
-- A disposable copy of the project (without `.git`) mounted at `/work`, and
+  (Q-032). `apprentice sandbox pull go` downloads it; a run never does
+  (`--pull never`).
+- A disposable copy of the project mounted at `/work`, without `.git` or
+  any `.apprentice` directory (a project inside `.apprentice` is refused), and
   a dependency cache at `/deps`. Nothing else is mounted, and only the
   plan's environment variables are passed, so the private record store and
   provider credentials are not visible.
@@ -272,8 +275,8 @@ version 2, Q-030) and runs it in a container (ADR 0005):
   learner's uid and gid with a read-only root filesystem, all capabilities
   dropped, and no-new-privileges.
 - Afterwards the container is removed, no container with the run's label may
-  remain, and the copy is deleted. If cleanup cannot be confirmed, the run
-  fails and nothing is recorded.
+  remain, and the copy is deleted without following links out of it. If
+  cleanup cannot be confirmed, the run fails and nothing is recorded.
 
 The status comes from the test output and the container state: wall-time
 expiry is `timed_out`; an out-of-memory kill or output over 4 MiB is
@@ -284,8 +287,7 @@ deterministic-machine reliability and unknown assistance.
 
 Each guarantee is checked against a real runtime by
 `tests/sandbox/test_guarantees.py`, which continuous integration runs with
-Docker and rootless Podman (SECURITY-007). Rootless Docker is supported but
-not covered by those tests, and its records say so.
+Docker and rootless Podman (SECURITY-007).
 
 Without a usable container runtime, `--unisolated` runs the learner's own
 project on the host against a disposable copy, using the host toolchain. The
@@ -381,7 +383,7 @@ conditions were met using the supplied records; it is not competency mastery.
 ## Known limitations
 
 - Only `go test` runs in the sandbox; there is no compiler, static-analysis, or course-provided test-suite integration.
-- Rootless Docker is not covered by the sandbox guarantee tests.
+- Rootless Docker is not supported by the sandbox.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
 - The shipped catalog is a pilot of three Go assessments; the other Go competencies have none yet.
 - There is no assessment-specific AI agent.

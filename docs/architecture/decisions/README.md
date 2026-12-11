@@ -237,7 +237,8 @@ The charter leaves the required sandbox guarantee unresolved.
 ### Recommendation
 
 Run code in a container by default (rootless Podman, or Docker; rootful
-runtimes are allowed and recorded as such, Q-031) through a sandbox
+runtimes are allowed and recorded as such, rootless Docker is refused,
+Q-031) through a sandbox
 contract. The container always runs as a non-root user with a read-only root
 filesystem, all capabilities dropped, and no-new-privileges. The image is the
 language's official image pinned by digest and pulled only by an explicit
@@ -273,8 +274,8 @@ Required from security and maintainer reviewers. The guarantees, fallback
 policy, and dependency step were approved by the maintainer on 2026-12-08
 (Q-002). The runtime policy, image pinning, and limit values were approved
 by the maintainer on 2026-12-11 (Q-031 to Q-033). The guarantee tests are
-`tests/sandbox/test_guarantees.py`; rootless Docker is not yet covered by
-them, and its records say so.
+`tests/sandbox/test_guarantees.py`. Rootless Docker is refused (Q-031 as
+amended on 2026-12-11), so the tests cover every supported runtime.
 
 ## ADR 0006: Use modular independently distributable curriculum packages
 
