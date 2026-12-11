@@ -293,3 +293,44 @@ def test_ac7_a_bad_shipped_definition_is_a_packaging_error(
     with pytest.raises(ConfigurationError, match=message) as error:
         bundled_assessments()
     assert shipped[0][0] in str(error.value)
+
+
+def test_ac7_an_invalid_model_value_names_the_file(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # A whitespace-only license passes the schema's minLength but fails the
+    # model; it is still a packaging error that names the file.
+    shipped = (("bad.json", {**_shipped_document(), "license": "   "}),)
+    monkeypatch.setattr(catalog, "_bundled_assessment_documents", lambda: shipped)
+
+    with pytest.raises(ConfigurationError, match="bad.json"):
+        bundled_assessments()
+
+
+def test_ac2_an_unrelated_broken_definition_does_not_block_import(
+    environment: LocalEnvironment, capsys: pytest.CaptureFixture[str]
+) -> None:
+    store = LocalAssessmentStore(environment)
+    broken = store.definitions / "go-unrelated" / "1.0.0.json"
+    broken.parent.mkdir(parents=True)
+    broken.write_text("{not json", encoding="utf-8")
+    shipped = bundled_assessments()[0]
+
+    assert _cli(environment, "import", "--bundled", shipped.assessment_id) == 0
+    capsys.readouterr()
+    assert _cli(environment, "import", "--bundled", shipped.assessment_id) != 0
+    assert "already exists" in capsys.readouterr().err
+
+
+def test_ac1_catalog_works_without_an_environment(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "not-initialized"
+
+    assert main(["assessment", "catalog", "--path", str(root)]) == 0
+    listed = capsys.readouterr().out
+    assert all(
+        f"{item.assessment_id}@{item.version}" in listed
+        for item in bundled_assessments()
+    )
+    assert not root.exists()

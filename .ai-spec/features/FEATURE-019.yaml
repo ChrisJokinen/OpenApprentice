@@ -46,11 +46,11 @@ acceptance_criteria:
   - id: AC-1
     given: "the installed package"
     when: "`apprentice assessment catalog` runs"
-    then: "it lists each shipped definition's id, version, lifecycle, types, and targeted competencies, without touching the local store"
+    then: "it lists each shipped definition's id, version, lifecycle, types, and targeted competencies, without touching the local store; it needs no initialized environment"
   - id: AC-2
     given: "an initialized environment"
     when: "`apprentice assessment import --bundled ID` runs for a shipped id"
-    then: "the definition is saved locally unchanged, and importing the same version again is refused without replacing it"
+    then: "the definition is saved locally unchanged, and importing the same version again is refused without replacing it; an unrelated malformed saved definition does not block the import"
   - id: AC-3
     given: "an id or version that is not shipped, or both a path and `--bundled`"
     when: "`apprentice assessment import` runs"

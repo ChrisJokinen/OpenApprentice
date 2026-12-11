@@ -1102,6 +1102,26 @@ def _run_retention(args: argparse.Namespace, environment: LocalEnvironment) -> i
     return 0
 
 
+def _print_assessment_catalog() -> int:
+    """List packaged definitions; needs no local environment (FEATURE-019 AC-1)."""
+    shipped = bundled_assessments()
+    if not shipped:
+        print("No assessment definitions ship with this version.")
+    for item in shipped:
+        types = ", ".join(
+            assessment_type.value for assessment_type in item.assessment_types
+        )
+        competencies = ", ".join(
+            target.competency_id for target in item.plan.target_competencies
+        )
+        print(
+            f"{item.assessment_id}@{item.version}: {item.name} "
+            f"({item.lifecycle.value}; {types})"
+        )
+        print(f"  Competencies: {competencies}")
+    return 0
+
+
 def _save_imported_assessment(
     store: LocalAssessmentStore, assessment: Assessment
 ) -> None:
@@ -1110,11 +1130,7 @@ def _save_imported_assessment(
             "Imported assessments must be drafts or require review."
         )
     reference = f"{assessment.assessment_id}@{assessment.version}"
-    if any(
-        (item.assessment_id, item.version)
-        == (assessment.assessment_id, assessment.version)
-        for item in store.list_assessments()
-    ):
+    if store.has_assessment(assessment.assessment_id, assessment.version):
         raise InvalidInputError(
             f"Assessment {reference} already exists locally; a saved version is "
             "never replaced."
@@ -1132,23 +1148,6 @@ def _run_assessment(
 ) -> int:
     store = LocalAssessmentStore(environment)
     action = args.assessment_command
-    if action == "catalog":
-        shipped = bundled_assessments()
-        if not shipped:
-            print("No assessment definitions ship with this version.")
-        for item in shipped:
-            types = ", ".join(
-                assessment_type.value for assessment_type in item.assessment_types
-            )
-            competencies = ", ".join(
-                target.competency_id for target in item.plan.target_competencies
-            )
-            print(
-                f"{item.assessment_id}@{item.version}: {item.name} "
-                f"({item.lifecycle.value}; {types})"
-            )
-            print(f"  Competencies: {competencies}")
-        return 0
     if action == "import" and (args.source is None) == (args.bundled is None):
         raise InvalidInputError(
             "Give either a file or --bundled ASSESSMENT_ID to import."
@@ -3710,6 +3709,8 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
 
     if command_name == "init":
         return _run_init(args, interactive, quiet)
+    if command_name == "assessment" and args.assessment_command == "catalog":
+        return _print_assessment_catalog()
 
     environment = LocalEnvironment(_environment_path(args))
     if command_name not in {"doctor", "knowledge"}:

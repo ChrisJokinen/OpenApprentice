@@ -279,6 +279,10 @@ work_003_session:
     mutation: "Permitting A2 on a task fails AC-5; not catching UnsupportedEnvironmentError fails AC-7."
     cli_smoke: "Fresh venv from the built wheel: the wheel contains the three definitions; catalog lists them; import --bundled and validate succeed; publish is refused while review_required (expected until approval)."
     solvability: "2026-12-11 on go1.27.5 (host): reference solutions written to the instructions pass go test, go vet, and gofmt for all three definitions; the aliasing program prints [1 2 99 4] and both fixes (a[:2:2], slices.Clone) leave a unchanged. Solutions kept in gitignored build/gocheck, not shipped. Two instruction ambiguities (negative stop in SumUntil; empty key in Parse) noted for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md."
+  post_merge_fix:
+    branch: fix/assessment-catalog-review
+    findings: "Copilot review on PR #23: (1) model-level InvalidInputError from a packaged definition named no file (AC-7); (2) the import duplicate check loaded every saved definition, so one malformed file blocked all imports (AC-2); (3) `assessment catalog` required an initialized environment (AC-1)."
+    change: "Catalog catches InvalidInputError; LocalAssessmentStore.has_assessment checks only the target path; `assessment catalog` is dispatched before the initialization check. One test per finding; AC-1 and AC-2 wording made explicit."
   maintainer_review:
     date: "2026-12-11"
     result: "Approved all three definitions as is, and accepted the `go test`/`go vet` method labels and the no-hidden-test-suite approach."

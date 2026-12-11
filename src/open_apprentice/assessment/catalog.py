@@ -32,7 +32,9 @@ def bundled_assessments() -> tuple[Assessment, ...]:
         try:
             validate_document(raw, "assessment_definition")
             assessment = assessment_from_dict(cast(dict[str, object], raw))
-        except (ConfigurationError, UnsupportedEnvironmentError) as exc:
+        except (InvalidInputError, UnsupportedEnvironmentError) as exc:
+            # InvalidInputError covers schema failures (ConfigurationError) and
+            # model checks the schema cannot express.
             raise ConfigurationError(f"Bundled assessment {name}: {exc}") from exc
         key = (assessment.assessment_id, assessment.version)
         if name != f"{key[0]}-{key[1]}.json":

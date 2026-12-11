@@ -79,6 +79,11 @@ class LocalAssessmentStore:
             )
         return self._load_assessment(path)
 
+    def has_assessment(self, assessment_id: str, version: str) -> bool:
+        """Whether this exact version is saved, without loading any definition."""
+        path = self._assessment_path(assessment_id, version)
+        return path.exists() or path.is_symlink()
+
     def save_assessment(self, assessment: Assessment) -> None:
         """Create a definition without replacing an earlier version."""
         if assessment.lifecycle == AssessmentLifecycle.AVAILABLE:
