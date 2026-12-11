@@ -156,11 +156,19 @@ def test_isolation_holds_from_inside_the_container(
             }}
             // Check what each mount exposes: field 4 is the root of the mount
             // within its source filesystem, field 5 the mount point. The
-            // super options are skipped: rootless Podman's overlay names its
-            // own storage under the home directory there without mounting it.
+            // runtime's own generated files for this container (/etc/passwd
+            // and the like) are allowed: rootless Podman keeps them in its
+            // per-container storage, which is under the home directory.
+            runtimeFiles := map[string]bool{{
+                "/etc/passwd": true, "/etc/group": true, "/etc/hosts": true,
+                "/etc/hostname": true, "/etc/resolv.conf": true, "/run/.containerenv": true,
+            }}
             for _, line := range strings.Split(string(mounts), "\\n") {{
                 fields := strings.Fields(line)
                 if len(fields) < 5 {{
+                    continue
+                }}
+                if runtimeFiles[fields[4]] && strings.Contains(fields[3], "/overlay-containers/") && strings.Contains(fields[3], "/userdata/") {{
                     continue
                 }}
                 for _, forbidden := range []string{{"{records}", "{home}", "docker.sock", "podman.sock"}} {{
