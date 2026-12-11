@@ -30,7 +30,11 @@ from open_apprentice.environment import (
     safe_child,
     validate_document,
 )
-from open_apprentice.errors import ConfigurationError, InvalidInputError
+from open_apprentice.errors import (
+    ConfigurationError,
+    InvalidInputError,
+    UnsupportedEnvironmentError,
+)
 from open_apprentice.knowledge.models import JsonValue, LanguageKnowledge
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 
@@ -503,6 +507,15 @@ class LocalCurriculumStore:
             except ConfigurationError as exc:
                 raise ConfigurationError(
                     f"Curriculum approval record {name}: {exc}"
+                ) from exc
+            except UnsupportedEnvironmentError as exc:
+                # A packaged record is never migrated; a wrong version is a
+                # packaging error like any other schema failure.
+                raise ConfigurationError(
+                    f"Curriculum approval record {name}: curriculum_approval "
+                    "schema version "
+                    f"{cast(dict[str, object], raw).get('schema_version')!r} is "
+                    "unsupported."
                 ) from exc
             document = cast(dict[str, object], raw)
             review = cast(dict[str, str], document["review"])
