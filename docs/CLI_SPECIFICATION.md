@@ -195,7 +195,8 @@ assistance, criterion findings, human review decisions, and retakes.
 
 The current `assessment` commands are `list`, `catalog`, `import`, `show`,
 `plan`, `validate`, `publish`, `start`, `submit`, `status`, `history`,
-`results`, `review`, `retake`, `export`, and `delete`.
+`results`, `review`, `retake`, `export`, `delete`, `evidence add`, `explain`,
+`assistance add`, and `verification add`.
 `catalog` lists the definitions that ship with OpenApprentice, and
 `import --bundled ASSESSMENT_ID [--version VERSION]` copies one into the local
 store; `import DEFINITION.json` reads a file instead. Import accepts a `draft`
@@ -204,9 +205,13 @@ a saved version. Only a `draft` can be published. `submit` records `NAME=REFEREN
 open, copy, compile, or execute learner files. `review` appends a local
 reviewer label and decision; the label is not authenticated.
 
-Evidence, verification results, assistance events, explanations, and rubric
-findings are currently recorded through typed Python APIs. Caller-supplied
-verification records do not mean this CLI ran a check. No sandbox,
+`evidence add`, `explain`, and `assistance add` record evidence references,
+written explanations, and declared assistance for the current attempt.
+`verification add` reads learner-run `go test -json` output and derives the
+result from its events; the record says the run was learner-run and not
+sandboxed. Criterion findings and evaluation are still a typed Python API
+workflow (Q-026). A recorded verification does not mean this CLI ran a
+check. No sandbox,
 assessment-specific AI agent, or automated grader is available, so there is no `assessment verify run` command. Passing
 an assessment does not award competency proficiency or mastery. See the
 [Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,

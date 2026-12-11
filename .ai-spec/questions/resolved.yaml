@@ -306,3 +306,48 @@ questions:
     decided_by: developer
     date: "2026-12-10"
     follow_up: [WORK-003]
+
+  - id: Q-026
+    category: assessment
+    question: "Who records rubric criterion findings, given that reviewer ids are unauthenticated and the learner is usually the only operator?"
+    answer: >-
+      An AI agent drafts the findings and a human confirms them, within
+      BUSINESS-004 and BUSINESS-010: AI findings stay advisory, and a human
+      accepts or rejects them with `apprentice assessment review`. The
+      drafting agent is the Test Evaluator (WORK-006). WORK-008 records
+      evidence, assistance, explanations, and `go test` results only;
+      evaluation stays an API workflow until WORK-006.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-008, WORK-006]
+
+  - id: Q-027
+    category: assessment
+    question: "How is a `go test` verification result entered before a sandbox exists (WORK-004)?"
+    answer: >-
+      The learner runs `go test -json ./...` and passes the output file. The
+      CLI derives the status from the events, never from a typed value, and
+      records that the run was learner-run and not sandboxed.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-008, WORK-004]
+
+  - id: Q-028
+    category: assessment
+    question: "What shape do the CLI commands for assessment records take?"
+    answer: >-
+      One subcommand per record type, with flags and generated ids.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-008]
+
+  - id: Q-029
+    category: assessment
+    question: "Must a fully independent (A0/A1-only) attempt also record a later independent reproduction to pass an assessment that requires independence (C-010)?"
+    answer: >-
+      No. A complete assistance history with only A0 and A1 is independent,
+      as Q-003 states. A2-A4 help still never establishes independence; a
+      later independent reproduction is a separate attempt.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-008]

@@ -39,6 +39,7 @@ from open_apprentice.assessment import (
 from open_apprentice.assessment.models import (
     AssessmentAttempt,
     AssessmentInstance,
+    AssessmentResult,
     AttemptStatus,
     EvidenceConflict,
     InstanceStatus,
@@ -425,6 +426,62 @@ def test_missing_assistance_record_does_not_prove_independence() -> None:
     result = evaluate_attempt(assessment, instance, (_finding(),))
     assert result.outcome == AssessmentOutcome.ADDITIONAL_EVIDENCE_REQUIRED
     assert "independence is unknown" in " ".join(result.limitations)
+
+
+def _evaluate_with_assistance(*events: AssistanceEvent) -> AssessmentResult:
+    assessment = _assessment(lifecycle=AssessmentLifecycle.AVAILABLE)
+    instance = _base_instance()
+    attempt = replace(
+        instance.attempts[0],
+        status=AttemptStatus.SUBMITTED,
+        submitted_at="2026-12-07T00:10:00Z",
+        deliverables=(("source", "workspace/main.go"),),
+        evidence=(_evidence(instance.instance_id, instance.attempts[0].attempt_id),),
+        verifications=(_passed_verification(),),
+        assistance_history=events,
+    )
+    return evaluate_attempt(
+        assessment, replace(instance, attempts=(attempt,)), (_finding(),)
+    )
+
+
+def test_complete_a0_a1_history_is_independent_without_a_later_reproduction() -> None:
+    # Q-029, C-010: a fully independent attempt passes on its own (Q-003).
+    events = (
+        replace(_independent_record(), later_independent_demonstration=None),
+        replace(
+            _independent_record(),
+            event_id="assistance-reference",
+            level=AssistanceLevel.A1,
+            source="documentation",
+            later_independent_demonstration=False,
+        ),
+    )
+
+    result = _evaluate_with_assistance(*events)
+
+    assert result.outcome == AssessmentOutcome.PASSED
+
+
+@pytest.mark.parametrize(
+    "event",
+    [
+        replace(
+            _independent_record(),
+            level=AssistanceLevel.A2,
+            source="mentor",
+            later_independent_demonstration=True,
+        ),
+        replace(_independent_record(), level=None),
+    ],
+    ids=["a2-help", "unknown-level"],
+)
+def test_assisted_or_incomplete_history_still_blocks_independence(
+    event: AssistanceEvent,
+) -> None:
+    result = _evaluate_with_assistance(event)
+
+    assert result.outcome != AssessmentOutcome.PASSED
 
 
 def _base_instance():

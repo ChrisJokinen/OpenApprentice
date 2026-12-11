@@ -22,7 +22,7 @@ was mastered.
 | Section 12 Assignment Engine | `assignment_evidence_record` adapts assignment evidence into an assessment reference. | Imported assignment completion is always `unverified`; it does not prove correctness or independence. |
 | Agent Framework and providers | No assessment integration is enabled. | The generic Review Assistant output does not satisfy the assessment-specific evidence/rubric contract. |
 | Sandbox and execution | Verification results can be recorded as structured inputs. | No approved sandbox exists. The assessment engine never runs compilers, tests, scripts, or submitted code. |
-| CLI | Local import, validation, publication, start, submission references, status, history, results, review, retake, export, and deletion are exposed. | Adding evidence, verification results, criterion findings, and assistance events is currently a typed Python API workflow. |
+| CLI | Local import, validation, publication, start, evidence references, explanations, assistance, `go test` results from `go test -json` output, submission references, status, history, results, review, retake, export, and deletion are exposed. | Criterion findings and evaluation are a typed Python API workflow until the WORK-006 agent drafts findings for human confirmation (Q-026). |
 
 These are implementation boundaries rather than claims that future systems
 exist. In particular, provider permission profiles are not an execution
@@ -107,8 +107,10 @@ remain in the attempt and require review; the evaluator does not select one
 observation and discard the other. Missing assistance is represented as
 unknown. A0/A1 performance is not considered independently demonstrated
 merely because no assistance was logged. Independent pass conditions require
-complete explicit assistance records and a subsequent independent
-demonstration record.
+a complete, explicit assistance history in which every event is A0 or A1;
+such an attempt is independent on its own (Q-003, Q-029). A2-A4 help never
+establishes independence; a later independent reproduction is a separate
+attempt.
 
 `assignment_evidence_record` references an existing Section 12
 `AssignmentEvidence` by its owning instance, attempt, and evidence IDs. It
@@ -205,6 +207,10 @@ apprentice assessment plan ASSESSMENT_ID [--version VERSION]
 apprentice assessment validate ASSESSMENT_ID [--version VERSION]
 apprentice assessment publish ASSESSMENT_ID [--version VERSION] [--yes]
 apprentice assessment start ASSESSMENT_ID [--version VERSION]
+apprentice assessment evidence add INSTANCE_ID --requirement REQ --reference REF [--kind KIND] [--observation TEXT] [--assistance LEVEL]
+apprentice assessment explain INSTANCE_ID --requirement REQ (--text TEXT | --file PATH)
+apprentice assessment assistance add INSTANCE_ID --task TASK --level LEVEL --source SOURCE --description TEXT [--criterion ID] [--code-generated]
+apprentice assessment verification add INSTANCE_ID --requirement REQ --go-test-json FILE --go-version VERSION [--evidence-requirement REQ]
 apprentice assessment submit INSTANCE_ID --deliverable NAME=REFERENCE
 apprentice assessment status [INSTANCE_ID]
 apprentice assessment history [ASSESSMENT_ID]
@@ -219,9 +225,34 @@ apprentice assessment delete INSTANCE_ID [--yes]
 an already published assessment, and refuses a version that is already saved.
 `import --bundled` takes the definition from the shipped catalog instead of a
 file. `submit` stores references and does not read or execute
-them. Results and criterion details are available after an embedding Python
-caller records evidence, verification, and findings through the typed API.
-There is no CLI command that fabricates missing evaluation data.
+them.
+
+`evidence add` records a reference for one of the plan's evidence
+requirements. It writes one record per distinct competency and dimension of
+the rubric criteria that cite the requirement, because the evaluator matches
+evidence to a criterion by both. The kind defaults to the requirement's only
+accepted kind. Test results and explanations have their own commands, and
+tool-produced kinds cannot be entered by hand. Assistance on a record stays
+unknown unless `--assistance` is given; nothing defaults to A0.
+
+`explain` stores the learner's text with the attempt and adds
+learner_explanation evidence that references it. `assistance add` declares
+the help used on a task; A0 means none, and a level the task does not permit
+is refused.
+
+`verification add` reads the output of `go test -json ./...`, which the
+learner runs, and derives the status from its events: passed only when every
+package passes, failed on any package or build failure, timed out on a test
+timeout, and not run when no package has tests. A file that is not a complete
+`go test -json` run is refused. The status is never typed in. The result
+records the run as learner-run and not sandboxed, and links test_result
+evidence. Only `go test` requirements can be entered this way, and the Go
+version must be one of the assessment's language versions (Q-027).
+
+Criterion findings and evaluation remain a typed API workflow. Findings are
+to be drafted by an AI agent (WORK-006) as advisory interpretations that a
+human confirms with `assessment review` (Q-026). There is no CLI command that
+fabricates missing evaluation data.
 
 ## Shipped catalog
 
@@ -309,7 +340,8 @@ conditions were met using the supplied records; it is not competency mastery.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
 - The shipped catalog is a pilot of three Go assessments; the other Go competencies have none yet.
 - There is no assessment-specific AI agent.
-- The CLI cannot yet collect rubric evidence or criterion findings; use the typed API.
+- The CLI cannot record criterion findings or run an evaluation; use the typed API until WORK-006.
+- A `go test` result entered from the CLI is read from a learner-run output file; OpenApprentice does not confirm which code was tested.
 - Language versions can be recorded but are not checked against the Language Knowledge Model automatically.
 - Human reviewer IDs are labels; there is no identity or authorization service.
 - Result confidence is categorical and is not a probability.

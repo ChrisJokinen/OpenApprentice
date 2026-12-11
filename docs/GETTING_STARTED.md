@@ -189,8 +189,10 @@ a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
 - **Assessments and progress tracking.** Three starter Go assessments ship
   (`apprentice assessment catalog`), but competency levels, strengths, gaps,
   and recommendations stay empty until your work can be checked: nothing runs
-  `go test` for an assessment yet (WORK-004), and evidence and findings are
-  recorded through the Python API, not the CLI (WORK-008).
+  `go test` for an assessment yet (WORK-004). You can record evidence, your
+  explanation, the help you used, and your own `go test -json` output from
+  the CLI, but rubric findings still need the Python API until an AI
+  reviewer drafts them for a human to confirm (WORK-006).
 
 ## Where to go next
 

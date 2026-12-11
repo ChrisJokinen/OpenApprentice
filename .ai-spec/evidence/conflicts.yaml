@@ -173,3 +173,26 @@ conflicts:
     status: resolved
     resolution: "With the maintainer's explicit approval, the charter now marks each question answered with its Q-### and ADR, and states CC BY 4.0 as the approved default."
     resolved_on: "2026-12-08"
+
+  - id: C-010
+    topic: Evaluator requires a later reproduction even for fully independent work
+    documented: "Q-003: an A0 or A1 passing deterministic demonstration is independent evidence. docs/ASSESSMENT_SPECIFICATION.md (Evidence and provenance) instead says independent pass conditions require complete assistance records and a subsequent independent demonstration record."
+    observed: >-
+      evaluate_attempt (src/open_apprentice/assessment/evaluation.py) adds
+      the issue "No subsequent independent reproduction is recorded" when
+      an attempt's assistance history is complete and contains only A0 or
+      A1, unless some event sets later_independent_demonstration. An
+      attempt done entirely without help cannot pass an assessment that
+      requires independence. A2-A4 help already blocks independence on its
+      own.
+    evidence:
+      - src/open_apprentice/assessment/evaluation.py
+      - docs/ASSESSMENT_SPECIFICATION.md
+      - .ai-spec/questions/resolved.yaml
+    confidence: confirmed
+    severity: high
+    proposed_outcome: fix-code
+    status: resolved
+    question: Q-029
+    resolution: "evaluate_attempt no longer requires a later reproduction when the assistance history is complete and A0/A1 only; ASSESSMENT_SPECIFICATION states the rule (FEATURE-020, WORK-008)."
+    resolved_on: "2026-12-11"

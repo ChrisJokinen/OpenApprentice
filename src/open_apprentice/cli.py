@@ -8,6 +8,7 @@ import logging
 import logging.handlers
 import os
 import platform
+import re
 import sys
 import traceback
 from collections.abc import Sequence
@@ -35,7 +36,25 @@ from open_apprentice.assessment import (
     ReviewDecisionKind,
 )
 from open_apprentice.assessment.catalog import bundled_assessment, bundled_assessments
-from open_apprentice.assessment.models import Assessment, assessment_from_dict
+from open_apprentice.assessment.gotest import parse_go_test_json
+from open_apprentice.assessment.models import (
+    Assessment,
+    AssistanceEvent,
+    EvidenceKind,
+    EvidenceReliability,
+    assessment_from_dict,
+)
+from open_apprentice.assessment.recording import (
+    GO_TEST_METHOD,
+    LEARNER_RUN_LIMITATIONS,
+    TOOL_KINDS,
+    evidence_records,
+    evidence_requirement,
+    go_test_verification,
+    next_sequence,
+    resolve_kind,
+    verification_requirement,
+)
 from open_apprentice.assignments import (
     AssignmentRequest,
     AssignmentType,
@@ -1122,6 +1141,212 @@ def _print_assessment_catalog() -> int:
     return 0
 
 
+_EXPLANATION_LIMIT = 64 * 1024
+_GO_TEST_JSON_LIMIT = 16 * 1024 * 1024
+_GO_VERSION = re.compile(r"^go\d+\.\d+(?:\.\d+)?$")
+
+
+def _read_learner_file(path: Path, label: str, limit: int) -> str:
+    if path.is_symlink() or not path.is_file():
+        raise InvalidInputError(f"{label} must be a regular, non-symlink file.")
+    try:
+        if path.stat().st_size > limit:
+            raise InvalidInputError(f"{label} exceeds {limit // 1024} KiB.")
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise InvalidInputError(f"Could not read {label}: {exc}") from exc
+
+
+def _assessment_evidence_add(
+    store: LocalAssessmentStore, args: argparse.Namespace
+) -> int:
+    instance = store.get_instance(args.instance_id)
+    assessment = store.get_assessment_for_instance(args.instance_id)
+    requirement = evidence_requirement(assessment, args.requirement)
+    kind = resolve_kind(
+        requirement, EvidenceKind(args.kind) if args.kind is not None else None
+    )
+    if kind == EvidenceKind.TEST_RESULT:
+        raise InvalidInputError(
+            "Test results come from `apprentice assessment verification add`."
+        )
+    if kind == EvidenceKind.LEARNER_EXPLANATION:
+        raise InvalidInputError(
+            "Explanations are recorded with `apprentice assessment explain`."
+        )
+    if kind in TOOL_KINDS:
+        raise InvalidInputError(
+            f"{kind.value} evidence comes from a tool and cannot be entered by hand."
+        )
+    records = evidence_records(
+        assessment,
+        instance,
+        requirement,
+        kind=kind,
+        reference=args.reference,
+        observation=args.observation
+        or f"Learner-submitted {kind.value} for {requirement.requirement_id}.",
+        assistance=(
+            AssistanceLevel(args.assistance) if args.assistance is not None else None
+        ),
+    )
+    store.add_evidence_records(args.instance_id, records)
+    print(
+        "Recorded evidence "
+        + ", ".join(item.evidence_id for item in records)
+        + ". It is a reference; nothing was opened or verified."
+    )
+    return 0
+
+
+def _assessment_explain(store: LocalAssessmentStore, args: argparse.Namespace) -> int:
+    if (args.text is None) == (args.file is None):
+        raise InvalidInputError("Give the explanation with either --text or --file.")
+    text = (
+        args.text
+        if args.text is not None
+        else _read_learner_file(args.file, "Explanation file", _EXPLANATION_LIMIT)
+    )
+    if not text.strip():
+        raise InvalidInputError("The explanation is empty.")
+    instance = store.get_instance(args.instance_id)
+    assessment = store.get_assessment_for_instance(args.instance_id)
+    requirement = evidence_requirement(assessment, args.requirement)
+    # A requirement may accept other kinds too; an explanation is always this one.
+    kind = EvidenceKind.LEARNER_EXPLANATION
+    if kind not in requirement.accepted_kinds:
+        raise InvalidInputError(
+            f"Requirement {requirement.requirement_id!r} does not accept "
+            "learner_explanation evidence."
+        )
+    reference = f"{requirement.requirement_id}-" + str(
+        next_sequence(
+            (ref for ref, _ in instance.current_attempt.learner_explanations),
+            requirement.requirement_id,
+        )
+    )
+    records = evidence_records(
+        assessment,
+        instance,
+        requirement,
+        kind=kind,
+        reference=reference,
+        observation="Learner's written explanation; the text is stored with "
+        "the attempt.",
+        assistance=None,
+    )
+    store.record_explanation(args.instance_id, reference, text)
+    store.add_evidence_records(args.instance_id, records)
+    print(
+        f"Recorded explanation {reference} with evidence "
+        + ", ".join(item.evidence_id for item in records)
+        + "."
+    )
+    return 0
+
+
+def _assessment_assistance_add(
+    store: LocalAssessmentStore, args: argparse.Namespace
+) -> int:
+    instance = store.get_instance(args.instance_id)
+    sequence = next_sequence(
+        (item.event_id for item in instance.current_attempt.assistance_history),
+        "assistance",
+    )
+    event = AssistanceEvent(
+        event_id=f"assistance-{sequence}",
+        occurred_at=utc_now(),
+        task_id=args.task,
+        criterion_id=args.criterion,
+        level=AssistanceLevel(args.level),
+        source=args.source,
+        description=args.description,
+        code_generated_or_modified=args.code_generated,
+        accepted_suggestion=None,
+        later_independent_demonstration=None,
+    )
+    store.record_assistance(args.instance_id, event)
+    print(f"Recorded {event.event_id}: {args.level} for task {args.task}.")
+    return 0
+
+
+def _assessment_verification_add(
+    store: LocalAssessmentStore, args: argparse.Namespace
+) -> int:
+    instance = store.get_instance(args.instance_id)
+    assessment = store.get_assessment_for_instance(args.instance_id)
+    requirement = verification_requirement(assessment, args.requirement)
+    if requirement.method != GO_TEST_METHOD:
+        raise InvalidInputError(
+            f"Requirement {requirement.requirement_id!r} uses {requirement.method!r}; "
+            "only go test results can be entered from the CLI."
+        )
+    version = args.go_version
+    supported = assessment.language_versions
+    if not _GO_VERSION.fullmatch(version) or (
+        supported
+        and not any(
+            version == item or version.startswith(item + ".") for item in supported
+        )
+    ):
+        raise InvalidInputError(
+            f"Go version {version!r} is not one this assessment covers "
+            f"({', '.join(supported) or 'any'}); give it like go1.27.5."
+        )
+    run = parse_go_test_json(
+        _read_learner_file(args.go_test_json, "go test -json file", _GO_TEST_JSON_LIMIT)
+    )
+    if args.evidence_requirement is not None:
+        test_requirement = evidence_requirement(assessment, args.evidence_requirement)
+        if EvidenceKind.TEST_RESULT not in test_requirement.accepted_kinds:
+            raise InvalidInputError(
+                f"Requirement {test_requirement.requirement_id!r} does not accept "
+                "test_result evidence."
+            )
+    else:
+        candidates = [
+            item
+            for item in assessment.plan.evidence_requirements
+            if EvidenceKind.TEST_RESULT in item.accepted_kinds
+        ]
+        if len(candidates) != 1:
+            raise InvalidInputError(
+                "Choose the evidence requirement for the test result with "
+                "--evidence-requirement."
+            )
+        test_requirement = candidates[0]
+    records = evidence_records(
+        assessment,
+        instance,
+        test_requirement,
+        kind=EvidenceKind.TEST_RESULT,
+        reference=str(args.go_test_json),
+        observation=f"go test -json output: {run.status.value}. "
+        + run.diagnostics.splitlines()[0],
+        assistance=None,
+        reliability=EvidenceReliability.DETERMINISTIC_MACHINE,
+        verifier="learner-run go test -json, read by apprentice",
+        verification_method=GO_TEST_METHOD,
+        limitations=LEARNER_RUN_LIMITATIONS,
+    )
+    result = go_test_verification(
+        instance,
+        requirement,
+        run,
+        go_version=version,
+        output_reference=str(args.go_test_json),
+        evidence_ids=tuple(item.evidence_id for item in records),
+    )
+    store.add_evidence_records(args.instance_id, records)
+    store.record_verification(args.instance_id, result)
+    print(
+        f"Recorded {result.verification_id}: {run.status.value}. "
+        f"{run.diagnostics.splitlines()[0]} The run was learner-run and not "
+        "sandboxed."
+    )
+    return 0
+
+
 def _save_imported_assessment(
     store: LocalAssessmentStore, assessment: Assessment
 ) -> None:
@@ -1303,6 +1528,14 @@ def _run_assessment(
             "References were recorded; no code was executed or verified."
         )
         return 0
+    if action == "evidence":
+        return _assessment_evidence_add(store, args)
+    if action == "explain":
+        return _assessment_explain(store, args)
+    if action == "assistance":
+        return _assessment_assistance_add(store, args)
+    if action == "verification":
+        return _assessment_verification_add(store, args)
     if action == "status":
         instances = (
             (store.get_instance(args.instance_id),)
@@ -2912,6 +3145,78 @@ def _build_parser() -> argparse.ArgumentParser:
         "--deliverable", action="append", required=True, metavar="NAME=REFERENCE"
     )
     _add_common_options(assessment_submit)
+    assessment_evidence = assessment_commands.add_parser(
+        "evidence", help="record evidence for the current attempt"
+    )
+    evidence_commands = assessment_evidence.add_subparsers(
+        dest="evidence_command", required=True
+    )
+    evidence_add = evidence_commands.add_parser(
+        "add", help="record a reference to submitted work for an evidence requirement"
+    )
+    evidence_add.add_argument("instance_id")
+    evidence_add.add_argument("--requirement", required=True)
+    evidence_add.add_argument("--reference", required=True)
+    evidence_add.add_argument("--kind", choices=[item.value for item in EvidenceKind])
+    evidence_add.add_argument("--observation")
+    evidence_add.add_argument(
+        "--assistance",
+        choices=[item.value for item in AssistanceLevel],
+        help="assistance level for this work; unknown when omitted",
+    )
+    _add_common_options(evidence_add)
+    assessment_explain = assessment_commands.add_parser(
+        "explain", help="record the learner's written explanation"
+    )
+    assessment_explain.add_argument("instance_id")
+    assessment_explain.add_argument("--requirement", required=True)
+    assessment_explain.add_argument("--text")
+    assessment_explain.add_argument("--file", type=Path)
+    _add_common_options(assessment_explain)
+    assessment_assistance = assessment_commands.add_parser(
+        "assistance", help="record assistance used on the current attempt"
+    )
+    assistance_commands = assessment_assistance.add_subparsers(
+        dest="assistance_command", required=True
+    )
+    assistance_add = assistance_commands.add_parser(
+        "add", help="declare the assistance used for a task (A0 for none)"
+    )
+    assistance_add.add_argument("instance_id")
+    assistance_add.add_argument("--task", required=True)
+    assistance_add.add_argument(
+        "--level", required=True, choices=[item.value for item in AssistanceLevel]
+    )
+    assistance_add.add_argument(
+        "--source", required=True, help="for example none, documentation, mentor"
+    )
+    assistance_add.add_argument("--description", required=True)
+    assistance_add.add_argument("--criterion")
+    assistance_add.add_argument("--code-generated", action="store_true")
+    _add_common_options(assistance_add)
+    assessment_verification = assessment_commands.add_parser(
+        "verification", help="record a verification result for the current attempt"
+    )
+    verification_commands = assessment_verification.add_subparsers(
+        dest="verification_command", required=True
+    )
+    verification_add = verification_commands.add_parser(
+        "add", help="record a go test result from `go test -json` output"
+    )
+    verification_add.add_argument("instance_id")
+    verification_add.add_argument("--requirement", required=True)
+    verification_add.add_argument(
+        "--go-test-json", type=Path, required=True, metavar="FILE"
+    )
+    verification_add.add_argument(
+        "--go-version", required=True, help="the go version that ran the tests"
+    )
+    verification_add.add_argument(
+        "--evidence-requirement",
+        help="evidence requirement for the test result (default: the one "
+        "accepting test_result)",
+    )
+    _add_common_options(verification_add)
     assessment_status = assessment_commands.add_parser(
         "status", help="show assessment instance states"
     )
