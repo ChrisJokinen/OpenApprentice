@@ -120,3 +120,17 @@ links:
     status: implemented
     confidence: observed
     note: "ADR 0024 accepted by the maintainer on 2026-12-10. go-go1-27-curriculum@0.1.0 approved by the maintainer (ChrisJokinen) on 2026-12-10 after an objective-by-objective review in PR #21; record in curricula/approvals/."
+
+  - feature: FEATURE-019
+    code:
+      - src/open_apprentice/assessment/catalog.py
+      - src/open_apprentice/assessment/models.py
+      - src/open_apprentice/schemas/assessment-definition.schema.json
+      - src/open_apprentice/cli.py
+      - src/open_apprentice/assessments/go-control-flow-practical-1.0.0.json
+      - src/open_apprentice/assessments/go-arrays-slices-maps-practical-1.0.0.json
+      - src/open_apprentice/assessments/go-error-handling-practical-1.0.0.json
+    tests: [tests/unit/test_assessment_catalog.py]
+    status: implemented
+    confidence: observed
+    note: "Definitions are review_required pending the maintainer's review in the pull request (Q-023)."

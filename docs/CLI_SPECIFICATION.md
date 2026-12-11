@@ -193,17 +193,21 @@ observable rubric criteria, pass criteria, and limitations. `validate` and
 Attempts preserve submissions, evidence references, verification records,
 assistance, criterion findings, human review decisions, and retakes.
 
-The current commands are `assessment list|import|show|plan|validate|publish
-|start|submit|status|history|results|review|retake|export|delete`. Import
-accepts draft JSON only. `submit` records `NAME=REFERENCE` values and does not
+The current `assessment` commands are `list`, `catalog`, `import`, `show`,
+`plan`, `validate`, `publish`, `start`, `submit`, `status`, `history`,
+`results`, `review`, `retake`, `export`, and `delete`.
+`catalog` lists the definitions that ship with OpenApprentice, and
+`import --bundled ASSESSMENT_ID [--version VERSION]` copies one into the local
+store; `import DEFINITION.json` reads a file instead. Import accepts a `draft`
+or `review_required` definition, never an `available` one, and never replaces
+a saved version. Only a `draft` can be published. `submit` records `NAME=REFERENCE` values and does not
 open, copy, compile, or execute learner files. `review` appends a local
 reviewer label and decision; the label is not authenticated.
 
 Evidence, verification results, assistance events, explanations, and rubric
 findings are currently recorded through typed Python APIs. Caller-supplied
-verification records do not mean this CLI ran a check. No sandbox, assessment
-catalog, Go competency taxonomy, assessment-specific AI agent, or automated
-grader is available, so there is no `assessment verify run` command. Passing
+verification records do not mean this CLI ran a check. No sandbox,
+assessment-specific AI agent, or automated grader is available, so there is no `assessment verify run` command. Passing
 an assessment does not award competency proficiency or mastery. See the
 [Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,
 examples, privacy boundaries, and incomplete functionality.

@@ -197,7 +197,9 @@ flow.
 
 ```text
 apprentice assessment list
+apprentice assessment catalog
 apprentice assessment import DEFINITION.json
+apprentice assessment import --bundled ASSESSMENT_ID [--version VERSION]
 apprentice assessment show ASSESSMENT_ID [--version VERSION]
 apprentice assessment plan ASSESSMENT_ID [--version VERSION]
 apprentice assessment validate ASSESSMENT_ID [--version VERSION]
@@ -213,11 +215,44 @@ apprentice assessment export INSTANCE_ID DESTINATION
 apprentice assessment delete INSTANCE_ID [--yes]
 ```
 
-`import` accepts a schema-valid draft JSON definition, not an already
-published assessment. `submit` stores references and does not read or execute
+`import` accepts a schema-valid `draft` or `review_required` definition, not
+an already published assessment, and refuses a version that is already saved.
+`import --bundled` takes the definition from the shipped catalog instead of a
+file. `submit` stores references and does not read or execute
 them. Results and criterion details are available after an embedding Python
 caller records evidence, verification, and findings through the typed API.
 There is no CLI command that fabricates missing evaluation data.
+
+## Shipped catalog
+
+A starter catalog of Go assessment definitions ships inside the package under
+`src/open_apprentice/assessments/`, one file per definition version, named
+`<assessment_id>-<version>.json` (FEATURE-019). `apprentice assessment catalog`
+lists it; `apprentice assessment import --bundled ID` copies a definition into
+the local store, after which the local validate, publish, and start workflow
+applies. A shipped file that fails its schema or schema version, is misnamed,
+or repeats another's id and version is a packaging error.
+
+The pilot covers three competencies of `go-go1-27-competencies`:
+
+| Assessment | Competency | Tasks |
+| --- | --- | --- |
+| `go-control-flow-practical` | `go-control-flow` | Implement a grading switch and a loop with break and continue; explain the control flow. |
+| `go-arrays-slices-maps-practical` | `go-arrays-slices-maps` | Count and rank words; remove values without aliasing; diagnose an append aliasing surprise; explain. |
+| `go-error-handling-practical` | `go-error-handling` | Parse configuration with sentinel and typed errors; wrap and inspect them; explain when to panic. |
+
+Each definition requires independent work (A0 or A1) and a passing `go test`
+verification to pass, and keeps the learner's explanation as separate
+evidence, as Q-003 requires for independence. None sets a proficiency level:
+one passing attempt is one independent demonstration. No hidden test suite
+ships; `go test` runs the learner's own tests, whose coverage of the listed
+cases is judged by reading them.
+
+A shipped definition is `review_required` until the maintainer reviews it in
+its pull request, and `draft` afterwards, with the reviewer named in
+`provenance` (Q-006, Q-023). Definitions declare `license` `CC-BY-4.0` and an
+`attribution`; these schema fields are optional for other definitions
+(Q-025).
 
 ## Example typed workflow
 
@@ -270,7 +305,8 @@ conditions were met using the supplied records; it is not competency mastery.
 
 - There is no approved sandbox, execution, compiler, test, or static-analysis integration.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
-- There is no shipped assessment catalog, Go competency taxonomy, or assessment-specific AI agent.
+- The shipped catalog is a pilot of three Go assessments; the other Go competencies have none yet.
+- There is no assessment-specific AI agent.
 - The CLI cannot yet collect rubric evidence or criterion findings; use the typed API.
 - Language versions can be recorded but are not checked against the Language Knowledge Model automatically.
 - Human reviewer IDs are labels; there is no identity or authorization service.

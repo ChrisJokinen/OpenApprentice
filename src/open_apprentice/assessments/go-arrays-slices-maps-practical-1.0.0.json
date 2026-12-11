@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-arrays-slices-maps-practical",
+  "version": "1.0.0",
+  "name": "Arrays, slices, and maps: word counts and shared backing arrays",
+  "description": "Count and rank words with a map and the slices package, remove values without changing the input, and diagnose a slice aliasing surprise.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `words` in a new module.",
+    "Write `func Count(text string) map[string]int`. It splits text with strings.Fields, lowercases each word with strings.ToLower, and counts how often each word appears. Empty text returns an empty, non-nil map.",
+    "Write `func Top(counts map[string]int, n int) []string`. It returns the n most frequent words, highest count first, with ties in alphabetical order. Sort with slices.SortFunc. If n is greater than the number of words, return all of them; if n is 0 or less, return an empty slice. The result must not depend on map iteration order.",
+    "Write `func Without(values []int, drop int) []int`. It returns the values that are not equal to drop, in order, and never modifies the values slice it was given.",
+    "Write table-driven tests in `words_test.go` that include at least these cases: Count of empty text and of text with mixed case and repeated spaces; Top with a tie, with n larger than the number of words, and with n of 0; Without where drop is absent, where every value is drop, and a check that the input slice is unchanged afterwards.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go package and its tests",
+    "The `go test ./...` result",
+    "The written explanation",
+    "The debugging write-up"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-arrays-slices-maps",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-type-array",
+      "objective-type-slice",
+      "objective-type-map",
+      "objective-stdlib-slices"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Count, Top, and Without with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what this program prints: `a := []int{1, 2, 3, 4}; b := a[:2]; b = append(b, 99); fmt.Println(a)`. Then run it, record the actual output, explain the difference using length, capacity, and the shared backing array, and show two ways to make the append leave a unchanged.",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: what happens when you assign an array to a new variable, and when you assign a slice? What are a slice's length and capacity? What happens when you write to a nil map, and how do you tell a missing key from a zero value? Why did Top need sorting instead of ranging over the map?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted package.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual output, and the explanation and fixes for the aliasing program.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted package with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted package. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct collection code",
+        "description": "Count, Top, and Without behave as specified.",
+        "measures": "Using maps, slices, and the slices package correctly.",
+        "rationale": "Working code with deterministic ordering and no aliasing is direct evidence of collection use.",
+        "competency_id": "go-arrays-slices-maps",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Count returns a non-nil map with lowercase keys.",
+          "Top orders by count then word with slices.SortFunc, and handles n out of range.",
+          "Without builds a new slice and leaves its input unchanged.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven and include every case the instructions list, including the input-unchanged check.",
+        "measures": "Choosing inputs that expose ordering and aliasing mistakes.",
+        "rationale": "Ties, empty input, and aliasing are where collection code usually fails.",
+        "competency_id": "go-arrays-slices-maps",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "A test compares the input slice before and after Without."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "aliasing-diagnosis",
+        "title": "Diagnoses the shared backing array",
+        "description": "The debugging write-up explains the actual output and gives two working fixes.",
+        "measures": "Troubleshooting slice aliasing caused by append within capacity.",
+        "rationale": "Shared backing arrays are a common source of Go bugs that tests alone do not explain.",
+        "competency_id": "go-arrays-slices-maps",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records the actual output [1 2 99 4].",
+          "Explains that b has capacity 4, so append writes into a's backing array.",
+          "Gives two fixes, such as slices.Clone(a[:2]) or the full slice expression a[:2:2]."
+        ],
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains arrays, slices, and maps",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding value and reference behavior, length and capacity, and map semantics.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-arrays-slices-maps",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that assigning an array copies it, while assigning a slice shares the backing array.",
+          "Defines length and capacity correctly.",
+          "States that writing to a nil map panics and uses the comma-ok form for missing keys.",
+          "States that map iteration order is unspecified."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "aliasing-diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "OpenApprentice does not run `go test` or `go vet` yet (WORK-004). A verification result is a record supplied by the learner or an embedding verifier.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise multidimensional arrays, the maps package, or slices of structs."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-10T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-003 from the go-go1-27-competencies taxonomy and the reviewed go-go1-27-curriculum 0.1.0 objectives. Awaiting maintainer review in its pull request (Q-006, Q-023).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

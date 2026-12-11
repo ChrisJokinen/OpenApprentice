@@ -367,9 +367,10 @@ The current CLI imports, validates, publishes, starts, submits, reports,
 reviews, retakes, exports, and deletes local assessment records. Typed APIs
 record evidence, verification, assistance, explanations, and criterion
 findings. Verification records are supplied by callers: no compiler, tests,
-static analyzer, or learner code is executed by this repository. No approved
-sandbox, packaged Go competency taxonomy, assessment catalog, or
-assessment-specific AI agent is implemented. The generic Review Assistant is
+static analyzer, or learner code is executed by this repository. A starter
+catalog of three Go assessment definitions ships with the package
+(FEATURE-019). No approved sandbox or assessment-specific AI agent is
+implemented. The generic Review Assistant is
 not an assessor. AI-attributed findings are advisory and require review.
 
 Reassessment appends an attempt and preserves previous results. The engine

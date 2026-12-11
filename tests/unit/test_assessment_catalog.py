@@ -1,0 +1,278 @@
+"""The starter Go assessment catalog shipped with the package (FEATURE-019)."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+from open_apprentice.assessment import (
+    AssessmentLifecycle,
+    LocalAssessmentStore,
+    catalog,
+)
+from open_apprentice.assessment.catalog import bundled_assessments
+from open_apprentice.assessment.models import (
+    Assessment,
+    EvidenceKind,
+    assessment_from_dict,
+)
+from open_apprentice.cli import main
+from open_apprentice.competency.models import AssistanceLevel, CompetencyDimension
+from open_apprentice.competency.store import LocalCompetencyStore
+from open_apprentice.curriculum import LocalCurriculumStore
+from open_apprentice.environment import (
+    LocalEnvironment,
+    initialize_environment,
+    validate_document,
+)
+from open_apprentice.errors import ConfigurationError
+
+GO_TAXONOMY = "go-go1-27-competencies"
+GO_CURRICULUM = "go-go1-27-curriculum"
+CONTENT_LICENSE = "CC-BY-4.0"
+PILOT = {"go-control-flow", "go-arrays-slices-maps", "go-error-handling"}
+INDEPENDENT = {AssistanceLevel.A0, AssistanceLevel.A1}
+
+
+@pytest.fixture
+def environment(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> LocalEnvironment:
+    initialize_environment(tmp_path)
+    environment = LocalEnvironment(tmp_path)
+    assert (
+        main(
+            [
+                "student",
+                "profile",
+                "init",
+                "--taxonomy",
+                GO_TAXONOMY,
+                "--path",
+                str(tmp_path),
+            ]
+        )
+        == 0
+    )
+    capsys.readouterr()
+    return environment
+
+
+def _cli(environment: LocalEnvironment, *args: str) -> int:
+    return main(["assessment", *args, "--path", str(environment.root)])
+
+
+def test_the_catalog_ships_the_three_pilot_assessments() -> None:
+    shipped = bundled_assessments()
+
+    targeted = {
+        target.competency_id
+        for assessment in shipped
+        for target in assessment.plan.target_competencies
+    }
+    assert len(shipped) == 3
+    assert targeted == PILOT
+    assert len({(item.assessment_id, item.version) for item in shipped}) == 3
+
+
+def test_ac1_catalog_lists_shipped_definitions_without_saving(
+    environment: LocalEnvironment, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert _cli(environment, "catalog") == 0
+    listed = capsys.readouterr().out
+
+    for assessment in bundled_assessments():
+        assert f"{assessment.assessment_id}@{assessment.version}" in listed
+        assert assessment.lifecycle.value in listed
+        for target in assessment.plan.target_competencies:
+            assert target.competency_id in listed
+    assert LocalAssessmentStore(environment).list_assessments() == ()
+
+
+def test_ac2_import_bundled_saves_the_definition_unchanged(
+    environment: LocalEnvironment, capsys: pytest.CaptureFixture[str]
+) -> None:
+    shipped = bundled_assessments()[0]
+
+    assert _cli(environment, "import", "--bundled", shipped.assessment_id) == 0
+    assert f"{shipped.assessment_id}@{shipped.version}" in capsys.readouterr().out
+    store = LocalAssessmentStore(environment)
+    assert store.get_assessment(shipped.assessment_id, shipped.version) == shipped
+
+    assert _cli(environment, "import", "--bundled", shipped.assessment_id) != 0
+    assert "already exists" in capsys.readouterr().err
+    assert store.get_assessment(shipped.assessment_id, shipped.version) == shipped
+
+
+@pytest.mark.parametrize(
+    ("arguments", "message"),
+    [
+        (["--bundled", "go-no-such-assessment"], "not in the catalog"),
+        (["--bundled", "{id}", "--version", "9.9.9"], "not in the catalog"),
+        (["definition.json", "--bundled", "{id}"], "either a file or --bundled"),
+        ([], "either a file or --bundled"),
+    ],
+    ids=["unknown-id", "unknown-version", "both", "neither"],
+)
+def test_ac3_bad_import_requests_save_nothing(
+    environment: LocalEnvironment,
+    capsys: pytest.CaptureFixture[str],
+    arguments: list[str],
+    message: str,
+) -> None:
+    shipped_id = bundled_assessments()[0].assessment_id
+    filled = [item.replace("{id}", shipped_id) for item in arguments]
+
+    assert _cli(environment, "import", *filled) != 0
+    assert message in capsys.readouterr().err
+    assert LocalAssessmentStore(environment).list_assessments() == ()
+
+
+@pytest.mark.parametrize(
+    "assessment", bundled_assessments(), ids=lambda item: item.assessment_id
+)
+def test_ac4_each_shipped_definition_validates_publishes_and_starts(
+    environment: LocalEnvironment, assessment: Assessment
+) -> None:
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    curriculum = LocalCurriculumStore(environment).get(GO_CURRICULUM)
+    objective_ids = {item.objective_id for item in curriculum.objectives}
+    assert set(assessment.plan.curriculum_objective_ids) <= objective_ids
+
+    store = LocalAssessmentStore(environment)
+    store.save_assessment(assessment)
+    assert (
+        store.validate_assessment(assessment.assessment_id, assessment.version, profile)
+        == ()
+    )
+
+    # A shipped definition is review_required until the maintainer approves
+    # it in its pull request (Q-023); the approved form is a draft.
+    draft = replace(assessment, version="0.0.1", lifecycle=AssessmentLifecycle.DRAFT)
+    store.save_assessment(draft)
+    published = store.publish_assessment(draft.assessment_id, draft.version, profile)
+    assert published.lifecycle == AssessmentLifecycle.AVAILABLE
+    instance = store.start(
+        draft.assessment_id,
+        draft.version,
+        profile,
+        environment_description="test environment",
+        language_version="go1.27",
+    )
+    assert instance.assessment_id == draft.assessment_id
+
+
+@pytest.mark.parametrize(
+    "assessment", bundled_assessments(), ids=lambda item: item.assessment_id
+)
+def test_ac5_shipped_definitions_are_licensed_independent_and_verified(
+    assessment: Assessment,
+) -> None:
+    assert assessment.license == CONTENT_LICENSE
+    assert any("OpenApprentice contributors" in item for item in assessment.attribution)
+    assert assessment.lifecycle in {
+        AssessmentLifecycle.REVIEW_REQUIRED,
+        AssessmentLifecycle.DRAFT,
+    }
+    if assessment.lifecycle == AssessmentLifecycle.DRAFT:
+        assert "ChrisJokinen" in assessment.provenance
+
+    plan = assessment.plan
+    assert plan.pass_criteria.require_independent_assistance
+    assert plan.pass_criteria.require_required_verifications_pass
+    assert any(
+        item.required and "go test" in item.method
+        for item in plan.verification_requirements
+    )
+    # No target claims a proficiency level; Q-003 needs more than one task.
+    assert all(target.required_level is None for target in plan.target_competencies)
+
+    explanation_requirements = {
+        item.requirement_id
+        for item in plan.evidence_requirements
+        if item.accepted_kinds == (EvidenceKind.LEARNER_EXPLANATION,)
+    }
+    assert explanation_requirements
+    implementation_tasks = [
+        task
+        for task in plan.tasks
+        if not set(task.evidence_requirement_ids) & explanation_requirements
+    ]
+    assert implementation_tasks
+    for task in implementation_tasks:
+        assert set(task.permitted_assistance) <= INDEPENDENT
+    assert any(
+        criterion.dimension == CompetencyDimension.UNDERSTANDING
+        and set(criterion.evidence_requirement_ids) <= explanation_requirements
+        for criterion in plan.rubric
+    )
+
+
+def test_ac6_license_fields_are_optional_and_kept(
+    environment: LocalEnvironment,
+) -> None:
+    shipped = bundled_assessments()[0]
+    document = shipped.to_dict()
+    assert document["license"] == CONTENT_LICENSE
+
+    unlicensed: dict[str, object] = {
+        key: value
+        for key, value in document.items()
+        if key not in {"license", "attribution"}
+    }
+    validate_document(unlicensed, "assessment_definition")
+    parsed = assessment_from_dict(unlicensed)
+    assert parsed.license is None and parsed.attribution == ()
+    assert "license" not in parsed.to_dict()
+
+    store = LocalAssessmentStore(environment)
+    store.save_assessment(shipped)
+    saved = json.loads(
+        (
+            store.definitions / shipped.assessment_id / f"{shipped.version}.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert saved["license"] == CONTENT_LICENSE
+    assert saved["attribution"] == list(shipped.attribution)
+
+
+def _shipped_document() -> dict[str, object]:
+    return dict(bundled_assessments()[0].to_dict())
+
+
+@pytest.mark.parametrize(
+    ("documents", "message"),
+    [
+        (lambda: [("wrong-name.json", _shipped_document())], "must be named"),
+        (
+            lambda: [
+                (f"{_shipped_document()['assessment_id']}-1.0.0.json", doc)
+                for doc in (_shipped_document(), _shipped_document())
+            ],
+            "repeats",
+        ),
+        (
+            lambda: [("bad.json", {**_shipped_document(), "schema_version": 2})],
+            "schema version 2 is unsupported",
+        ),
+        (
+            lambda: [("bad.json", {**_shipped_document(), "license": ""})],
+            "Invalid assessment_definition",
+        ),
+    ],
+    ids=["misnamed", "duplicate", "unsupported-version", "schema"],
+)
+def test_ac7_a_bad_shipped_definition_is_a_packaging_error(
+    monkeypatch: pytest.MonkeyPatch,
+    documents: Callable[[], list[tuple[str, dict[str, object]]]],
+    message: str,
+) -> None:
+    shipped = tuple(documents())
+    monkeypatch.setattr(catalog, "_bundled_assessment_documents", lambda: shipped)
+
+    with pytest.raises(ConfigurationError, match=message) as error:
+        bundled_assessments()
+    assert shipped[0][0] in str(error.value)

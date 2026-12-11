@@ -44,6 +44,7 @@ open_apprentice = [
   "curricula/*.json",
   "curricula/snapshots/*.json",
   "curricula/approvals/*.json",
+  "assessments/*.json",
   "taxonomies/*.json",
   "agent_definitions/*.yaml",
   "workflows/*.yaml",

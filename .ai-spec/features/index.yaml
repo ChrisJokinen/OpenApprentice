@@ -3,7 +3,7 @@
 # Sections 4-15 were built before this specification existed. Their design
 # record is the specification document and ADR named on each entry; this
 # index does not restate them. IDs match section numbers so they are easy to
-# find. New features use the next free id, FEATURE-019, in their own
+# find. New features use the next free id, FEATURE-020, in their own
 # FEATURE-###.yaml file copied from TEMPLATE.yaml.
 #
 # applicable_rules on these entries were assigned while backfilling
@@ -11,7 +11,7 @@
 metadata:
   backfilled_on: "2026-12-08"
   method: "Merge history (pull requests 4-15), section specifications, and ADRs."
-  next_free_id: FEATURE-019
+  next_free_id: FEATURE-020
 
 features:
   - id: FEATURE-004

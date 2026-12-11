@@ -186,9 +186,11 @@ a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
   for you yet (WORK-004). Run `go test` yourself.
 - **AI tutoring.** Providers are detected but never called from the CLI
   (WORK-005, WORK-006).
-- **Assessments and progress tracking.** Competency levels, strengths, gaps,
-  and recommendations stay empty until your work can be checked and assessed
-  (WORK-003, WORK-004).
+- **Assessments and progress tracking.** Three starter Go assessments ship
+  (`apprentice assessment catalog`), but competency levels, strengths, gaps,
+  and recommendations stay empty until your work can be checked: nothing runs
+  `go test` for an assessment yet (WORK-004), and evidence and findings are
+  recorded through the Python API, not the CLI (WORK-008).
 
 ## Where to go next
 
