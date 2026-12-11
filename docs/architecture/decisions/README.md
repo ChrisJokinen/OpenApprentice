@@ -41,7 +41,7 @@ resolve unrelated charter questions.
 | 0010 | Define public educational material licensing and attribution | Accepted, amended | Maintainer, 2026-12-08 (Q-005) |
 | 0011 | Initial CLI and local environment | Accepted | Requester approval for initial CLI scope |
 | 0012 | Implement provider adapters without tool execution | Accepted | Explicit Section 5 implementation request |
-| 0013 | [Provider-independent agent framework](0013-agent-framework.md) | Accepted | Explicit Section 6 implementation request |
+| 0013 | [Provider-independent agent framework](0013-agent-framework.md) | Accepted, amended | Explicit Section 6 implementation request; CLI execution, maintainer, 2026-12-11 (Q-034 to Q-036) |
 | 0014 | Canonical language knowledge model | Accepted | Explicit Section 8 implementation request |
 | 0015 | Local curriculum proposals and knowledge snapshots | Accepted, amended | Explicit Section 9 design choices; ADR 0024 pointer added by the maintainer, 2026-12-10 |
 | 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |

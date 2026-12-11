@@ -408,3 +408,41 @@ questions:
     decided_by: developer
     date: "2026-12-11"
     follow_up: [WORK-004]
+
+  - id: Q-034
+    category: security
+    question: "ADR 0013 excludes provider-invoking CLI commands while the CLI specification excludes live provider invocation. May the CLI call an AI provider, and how is consent given for each call?"
+    answer: >-
+      Yes. `agent run` and `workflow run` may invoke the selected provider.
+      Before each run the CLI shows the provider, the agent or agents, and
+      how many bytes of task, input, and context will be sent, and asks for
+      confirmation. `--yes` skips the prompt for scripts. Without a terminal
+      and without `--yes` the command refuses. ADR 0013 is amended to match;
+      the CLI specification and agent framework guide are revised.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-005]
+
+  - id: Q-035
+    category: security
+    question: "A CLI process ends while a handoff approval is pending, and ADR 0013 forbids storing the task and context. How do approvals work from the CLI?"
+    answer: >-
+      Inline. When a run reaches an approval, the CLI shows the exact action
+      (destination agent, task, inputs, context) and asks to approve or
+      reject in the same process. Without a terminal the approval stays
+      pending and the run stops. `--yes` never approves a handoff.
+      `agent approval list|show|reject` handle leftover records. No content
+      is stored and nothing resumes later.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-005]
+
+  - id: Q-036
+    category: privacy
+    question: "Where does the CLI put a validated agent output, given ADR 0013 records only metadata?"
+    answer: >-
+      Print it to standard output, and write it to a file only when the user
+      names one with `--output FILE`. apprentice keeps no copy.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-005]

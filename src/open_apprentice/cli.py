@@ -11,7 +11,7 @@ import platform
 import re
 import sys
 import traceback
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -26,7 +26,16 @@ from open_apprentice.adaptive_learning import (
     learning_path_from_dict,
     retention_record_from_dict,
 )
+from open_apprentice.agents import console as agent_console
+from open_apprentice.agents.models import (
+    AgentExecutionRequest,
+    ExecutionStatus,
+    HandoffResult,
+    PendingAction,
+)
+from open_apprentice.agents.orchestration import OrchestrationEngine
 from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
+from open_apprentice.agents.runtime import AgentRuntime
 from open_apprentice.agents.storage import ApprovalStore, LocalExecutionStore
 from open_apprentice.assessment import (
     AssessmentLifecycle,
@@ -112,6 +121,7 @@ from open_apprentice.environment import (
     validate_document,
 )
 from open_apprentice.errors import (
+    AgentFrameworkError,
     ConfigurationError,
     InvalidInputError,
     OpenApprenticeError,
@@ -144,6 +154,7 @@ from open_apprentice.local import (
     format_yaml,
     language_adapter_report,
 )
+from open_apprentice.providers.registry import ProviderRegistry, provider_configuration
 from open_apprentice.refresher import (
     LocalMigrationPlanStore,
     MigrationGoal,
@@ -169,6 +180,21 @@ def _add_common_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--verbose", dest="verbose", action="store_true", default=argparse.SUPPRESS
     )
+
+
+def _add_run_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--provider", help="provider ID; default: the selected one")
+    parser.add_argument(
+        "--output", type=Path, help="also write the result JSON to this new file"
+    )
+    parser.add_argument(
+        "--yes", action="store_true", help="send without asking (never approves)"
+    )
+    _add_common_options(parser)
+
+
+def _interactive() -> bool:
+    return sys.stdin.isatty() and sys.stdout.isatty()
 
 
 def _confirm(prompt: str, *, yes: bool, interactive: bool) -> bool:
@@ -2831,7 +2857,7 @@ def _build_parser() -> argparse.ArgumentParser:
     privacy_export.add_argument("destination", type=Path)
     _add_common_options(privacy_export)
 
-    agent_parser = command("agent", "inspect registered agent definitions")
+    agent_parser = command("agent", "inspect, run, and approve agents")
     agent_commands = agent_parser.add_subparsers(dest="agent_command", required=True)
     for action, help_text in (
         ("list", "list registered agents"),
@@ -2843,8 +2869,39 @@ def _build_parser() -> argparse.ArgumentParser:
     agent_show = agent_commands.add_parser("show", help="show agent metadata")
     agent_show.add_argument("agent_id")
     _add_common_options(agent_show)
+    agent_run = agent_commands.add_parser(
+        "run", help="run an agent with the selected AI provider (asks first)"
+    )
+    agent_run.add_argument("agent_id")
+    agent_run.add_argument("--task", required=True)
+    agent_run.add_argument(
+        "--input-file", type=Path, help="JSON object of further agent inputs"
+    )
+    agent_run.add_argument(
+        "--context-file",
+        type=Path,
+        action="append",
+        default=[],
+        help="a text file to send as untrusted context (repeatable)",
+    )
+    _add_run_options(agent_run)
+    agent_approval = agent_commands.add_parser(
+        "approval", help="inspect or reject handoff and workflow-step approvals"
+    )
+    approval_commands = agent_approval.add_subparsers(
+        dest="approval_command", required=True
+    )
+    approval_list = approval_commands.add_parser("list", help="list approvals")
+    _add_common_options(approval_list)
+    for action, help_text in (
+        ("show", "show one approval"),
+        ("reject", "reject a pending approval"),
+    ):
+        leaf = approval_commands.add_parser(action, help=help_text)
+        leaf.add_argument("approval_id")
+        _add_common_options(leaf)
 
-    workflow_parser = command("workflow", "inspect registered workflows")
+    workflow_parser = command("workflow", "inspect and run registered workflows")
     workflow_commands = workflow_parser.add_subparsers(
         dest="workflow_command", required=True
     )
@@ -2854,6 +2911,14 @@ def _build_parser() -> argparse.ArgumentParser:
     ):
         leaf = workflow_commands.add_parser(action, help=help_text)
         _add_common_options(leaf)
+    workflow_run = workflow_commands.add_parser(
+        "run", help="run a workflow with the selected AI provider (asks first)"
+    )
+    workflow_run.add_argument("workflow_id")
+    workflow_run.add_argument(
+        "--input-file", type=Path, required=True, help="JSON object of inputs"
+    )
+    _add_run_options(workflow_run)
 
     provider_parser = command("provider", "manage provider selection")
     provider_commands = provider_parser.add_subparsers(
@@ -4093,6 +4158,229 @@ def _run_insights(args: argparse.Namespace, environment: LocalEnvironment) -> in
     return 0
 
 
+class _AgentSession:
+    """The runtime and engine for one CLI run, with the provider resolved."""
+
+    def __init__(
+        self,
+        args: argparse.Namespace,
+        environment: LocalEnvironment,
+        services: LocalServices,
+    ) -> None:
+        if args.output is not None and args.output.exists():
+            raise InvalidInputError(f"Output file {args.output} already exists.")
+        document = services.providers()
+        providers = ProviderRegistry()
+        provider_id = args.provider or document.get("selected_provider")
+        if not provider_id:
+            raise InvalidInputError(
+                "No provider is selected; run `apprentice provider select ID` "
+                "or pass --provider."
+            )
+        configured = {item["id"] for item in document["providers"]}
+        if provider_id not in providers.identifiers() or provider_id not in configured:
+            raise InvalidInputError(
+                f"Provider {provider_id!r} is not available; see "
+                "`apprentice provider list`."
+            )
+        self.provider_id = str(provider_id)
+        name = providers.get(self.provider_id).metadata.name
+        self.provider_label = f"{self.provider_id} ({name})"
+        self.args = args
+        self.agents = AgentRegistry()
+        self.workflows = WorkflowRegistry(self.agents)
+        self.store = LocalExecutionStore(environment)
+        self.approvals = ApprovalStore(environment)
+        self.runtime = AgentRuntime(
+            self.agents,
+            providers,
+            {self.provider_id: provider_configuration(document, self.provider_id)},
+            self.store,
+            default_provider_id=self.provider_id,
+        )
+        self.engine = OrchestrationEngine(
+            self.runtime, self.agents, self.workflows, self.store, self.approvals
+        )
+        # Questions and answers use stdin and stderr, so stdout (the result
+        # JSON) may be redirected without losing them.
+        self.interactive = sys.stdin.isatty() and sys.stderr.isatty()
+
+    def consent(self, summary: str) -> None:
+        """Ask before anything is sent (Q-034); --yes answers for scripts."""
+        print(summary, file=sys.stderr)
+        if self.args.yes:
+            return
+        if not self.interactive:
+            raise InvalidInputError(
+                "Sending to an AI provider needs your confirmation; run this in a "
+                "terminal or pass --yes."
+            )
+        if not _ask("Send? [y/N] "):
+            raise InvalidInputError("Nothing was sent.")
+
+    def approver(self, action: PendingAction) -> bool:
+        """Show the exact action and ask (Q-035); --yes never answers this."""
+        print(
+            agent_console.describe_action(action, self.provider_label), file=sys.stderr
+        )
+        return _ask("Approve? [y/N] ")
+
+    def finish(self, document: Mapping[str, object], succeeded: bool) -> int:
+        """Print the result first; it exists nowhere else (records are metadata)."""
+        text = _json_text(document)
+        print(text, flush=True)
+        if self.args.output is not None:
+            try:
+                atomic_write(self.args.output, text + "\n", overwrite=False)
+            except OSError as exc:
+                raise InvalidInputError(
+                    f"Could not write {self.args.output} "
+                    f"({exc.strerror or exc}); the result is printed above."
+                ) from exc
+        return 0 if succeeded else 1
+
+
+def _ask(prompt: str) -> bool:
+    # Prompts go to standard error so standard output stays the result JSON.
+    print(prompt, end="", file=sys.stderr, flush=True)
+    try:
+        answer = input()
+    except EOFError:  # Ctrl-D is a no, so the decline or rejection path runs.
+        print(file=sys.stderr)
+        return False
+    return answer.strip().lower() in {"y", "yes"}
+
+
+def _run_agent(
+    args: argparse.Namespace, environment: LocalEnvironment, services: LocalServices
+) -> int:
+    definition = AgentRegistry().get(args.agent_id)
+    inputs = agent_console.load_input_file(args.input_file)
+    agent_console.check_agent_inputs(definition, args.task, inputs)
+    context = agent_console.load_context_files(args.context_file)
+    session = _AgentSession(args, environment, services)
+    session.consent(
+        agent_console.agent_consent(
+            session.provider_label, definition, args.task, inputs, context
+        )
+    )
+    result = session.runtime.execute(
+        AgentExecutionRequest(
+            agent_id=definition.agent_id,
+            task=args.task,
+            inputs=inputs,
+            context=context,
+            provider_id=session.provider_id,
+            caller_permissions=definition.permissions,
+        )
+    )
+    handoffs: list[HandoffResult] = []
+    dispatched = True
+    if result.status == ExecutionStatus.COMPLETED and definition.handoffs:
+        # One at a time, so a refused later handoff keeps earlier results,
+        # which exist nowhere else.
+        try:
+            for proposal in session.engine.proposed_handoffs(result):
+                handoffs.append(
+                    session.engine.execute_handoff(
+                        result,
+                        proposal,
+                        caller_permissions=definition.permissions,
+                        provider_id=session.provider_id,
+                        approver=session.approver if session.interactive else None,
+                    )
+                )
+        except AgentFrameworkError as exc:
+            # The validated plan is still the learner's result; print it.
+            dispatched = False
+            print(f"The handoff plan could not be dispatched: {exc}", file=sys.stderr)
+        for handoff in handoffs:
+            if handoff.status == ExecutionStatus.PENDING_APPROVAL:
+                print(
+                    f"Approval {handoff.approval_id} is pending and nothing was "
+                    "dispatched for it. It cannot be resumed later; reject it with "
+                    f"`apprentice agent approval reject {handoff.approval_id}`.",
+                    file=sys.stderr,
+                )
+    succeeded = (
+        result.status == ExecutionStatus.COMPLETED
+        and dispatched
+        and all(item.status == ExecutionStatus.COMPLETED for item in handoffs)
+    )
+    return session.finish(
+        agent_console.agent_document(result, tuple(handoffs)), succeeded
+    )
+
+
+def _run_workflow(
+    args: argparse.Namespace, environment: LocalEnvironment, services: LocalServices
+) -> int:
+    agents = AgentRegistry()
+    workflow = WorkflowRegistry(agents).get(args.workflow_id)
+    inputs = agent_console.load_input_file(args.input_file)
+    agent_console.check_workflow_inputs(workflow.input_schema, inputs)
+    session = _AgentSession(args, environment, services)
+    session.consent(
+        agent_console.workflow_consent(
+            session.provider_label,
+            workflow.workflow_id,
+            workflow.version,
+            [step.agent_id for step in workflow.steps],
+            inputs,
+        )
+    )
+    permissions = frozenset(
+        permission for step in workflow.steps for permission in step.permissions
+    )
+    result = session.engine.run_workflow(
+        workflow.workflow_id,
+        inputs,
+        caller_permissions=permissions,
+        provider_id=session.provider_id,
+        approver=session.approver if session.interactive else None,
+    )
+    if result.status == ExecutionStatus.PENDING_APPROVAL:
+        print(
+            f"Approval {result.approval_id} for step {result.failure_step_id} is "
+            "pending; the workflow stopped and cannot be resumed later. Reject it "
+            f"with `apprentice agent approval reject {result.approval_id}`.",
+            file=sys.stderr,
+        )
+    return session.finish(
+        agent_console.workflow_document(workflow, result),
+        result.status == ExecutionStatus.COMPLETED,
+    )
+
+
+def _run_approval(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+    approvals = ApprovalStore(environment)
+    if args.approval_command == "list":
+        records = approvals.list()
+        if not records:
+            print("No approvals recorded.")
+        for record in records:
+            current = approvals.get(record.approval_id)
+            print(
+                f"{current.approval_id}: {current.status.value} — {current.action}; "
+                f"execution {current.execution_id}; expires {current.expires_at}"
+            )
+        return 0
+    if args.approval_command == "reject":
+        record = approvals.resolve(args.approval_id, approved=False)
+        print(f"Approval {record.approval_id} is {record.status.value}.")
+        return 0
+    record = approvals.get(args.approval_id)
+    print(f"ID: {record.approval_id}")
+    print(f"Status: {record.status.value}")
+    print(f"Action: {record.action}")
+    print(f"Execution: {record.execution_id}")
+    print(f"Created: {record.created_at}")
+    print(f"Expires: {record.expires_at}")
+    print(f"Resolved: {record.resolved_at or 'not yet'}")
+    print(f"Context digest: {record.context_digest}")
+    return 0
+
+
 def _json_text(value: object) -> str:
     return json.dumps(
         value,
@@ -4106,7 +4394,7 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     command_name = args.command
     quiet = getattr(args, "quiet", False)
     verbose = getattr(args, "verbose", False)
-    interactive = sys.stdin.isatty() and sys.stdout.isatty()
+    interactive = _interactive()
 
     if command_name == "init":
         return _run_init(args, interactive, quiet)
@@ -4165,6 +4453,12 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         if not errors and not quiet:
             print("Environment diagnostics completed.")
         return 1 if errors else 0
+    elif command_name == "agent" and args.agent_command == "run":
+        return _run_agent(args, environment, services)
+    elif command_name == "agent" and args.agent_command == "approval":
+        return _run_approval(args, environment)
+    elif command_name == "workflow" and args.workflow_command == "run":
+        return _run_workflow(args, environment, services)
     elif command_name == "agent":
         registry = AgentRegistry()
         if args.agent_command == "list":

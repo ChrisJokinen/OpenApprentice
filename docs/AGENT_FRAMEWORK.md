@@ -212,8 +212,12 @@ sequenceDiagram
 ```
 
 `ApprovalStore.resolve` is the approval interface for an embedding local
-application. The current CLI does not expose approval commands or resume
-pending provider work. There is no web approval interface. Embedding
+application. `run_workflow`, `execute_handoff`, and `dispatch_coordinator_plan`
+also accept an `approver` callback: it is given a `PendingAction` holding the
+exact destination, purpose, task, inputs, and context, and its answer
+resolves the approval before the action runs. The CLI uses it to ask in the
+terminal (Q-035); it does not resume pending provider work in a later
+process. There is no web approval interface. Embedding
 applications must present the exact action and provide a human-controlled
 decision; calling the API is not itself proof of human identity or consent.
 An unapproved handoff remains pending and is never dispatched.
@@ -264,13 +268,16 @@ platform-dependent.
 
 ## CLI boundary
 
-The current CLI provides `agent list`, `agent show`, `agent validate`,
-`agent history`, `workflow list`, and `workflow validate`. These commands
-inspect local definitions or metadata and do not call a provider.
-`agent run`, `workflow run`, and CLI approval commands are not implemented:
-the existing CLI specification explicitly excludes live provider invocation.
-Agent and workflow execution are available through the typed Python
-orchestration interfaces until maintainers revise that specification.
+`agent list`, `agent show`, `agent validate`, `agent history`,
+`workflow list`, `workflow validate`, and `agent approval list|show|reject`
+inspect local definitions or records and never call a provider.
+
+`agent run` and `workflow run` call the selected provider through this
+runtime (ADR 0013, amended 2026-12-11). They show what will be sent and ask
+first, decide approvals inline, print the validated result as JSON, and keep
+only the usual metadata records. See the
+[CLI specification](CLI_SPECIFICATION.md#agent-definitions-and-orchestration)
+for the options.
 
 ## Adding an agent
 

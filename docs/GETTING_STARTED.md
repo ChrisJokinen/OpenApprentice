@@ -184,8 +184,9 @@ a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
 
 - **Running and checking assignment code.** Nothing runs `go test` for an
   assignment yet. Run it yourself. (Assessments can, see below.)
-- **AI tutoring.** Providers are detected but never called from the CLI
-  (WORK-005, WORK-006).
+- **AI tutoring.** `apprentice agent run` and `workflow run` can call your
+  selected provider, but only the general demonstration agents exist; the
+  Instructor and Test Evaluator are still to come (WORK-006).
 - **Assessments and progress tracking.** Three starter Go assessments ship
   (`apprentice assessment catalog`), but competency levels, strengths, gaps,
   and recommendations stay empty until rubric findings can be recorded.

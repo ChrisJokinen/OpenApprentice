@@ -20,6 +20,7 @@ from open_apprentice.agents.models import (
     ContextSource,
     ExecutionStatus,
     HandoffRequest,
+    PendingAction,
 )
 from open_apprentice.agents.orchestration import OrchestrationEngine
 from open_apprentice.agents.registry import AgentRegistry, WorkflowRegistry
@@ -827,3 +828,184 @@ def test_approval_is_bound_to_action_expires_and_cannot_be_reused(
     expiring = approvals.request(execution_id, "handoff:two", "b" * 64)
     clock_values[0] += timedelta(seconds=31)
     assert approvals.get(expiring.approval_id).status == ApprovalStatus.EXPIRED
+
+
+def _approval_workflow(tmp_path: Path) -> WorkflowRegistry:
+    """research_review with an approval gate on its review step."""
+    from importlib.resources import files
+
+    import yaml
+
+    source = files("open_apprentice").joinpath("workflows", "research_review.yaml")
+    workflow = yaml.safe_load(source.read_text(encoding="utf-8"))
+    workflow["id"] = "gated_review"
+    workflow["steps"][1]["approval_required"] = True
+    directory = tmp_path / "workflows"
+    directory.mkdir()
+    (directory / "gated.yaml").write_text(yaml.safe_dump(workflow), encoding="utf-8")
+    return WorkflowRegistry(AgentRegistry(), (directory,))
+
+
+def _research_then_review(request: ProviderRequest) -> str:
+    if "Review Assistant" in request.prompt:
+        return json.dumps(REVIEW_OUTPUT)
+    return json.dumps(RESEARCH_OUTPUT)
+
+
+@pytest.mark.parametrize("approved", [True, False])
+def test_an_approver_decides_a_workflow_step_in_process(
+    tmp_path: Path, approved: bool
+) -> None:
+    environment = _environment(tmp_path)
+    provider = FakeProvider(_research_then_review)
+    runtime, store, _ = _runtime(environment, provider)
+    approvals = ApprovalStore(environment)
+    engine = OrchestrationEngine(
+        runtime, AgentRegistry(), _approval_workflow(tmp_path), store, approvals
+    )
+    shown: list[PendingAction] = []
+
+    def approver(action: PendingAction) -> bool:
+        shown.append(action)
+        return approved
+
+    result = engine.run_workflow(
+        "gated_review",
+        {"question": "What does the source say?", "sources": []},
+        caller_permissions=frozenset({AgentPermission.READ_CONTEXT}),
+        approver=approver,
+    )
+
+    (action,) = shown
+    assert action.agent_id == "review_assistant"
+    assert action.task == "What does the source say?"
+    assert action.inputs == {"artifact": RESEARCH_OUTPUT}
+    assert action.approval.status == ApprovalStatus.PENDING
+    final = approvals.get(action.approval.approval_id).status
+    if approved:
+        assert result.status == ExecutionStatus.COMPLETED
+        assert final == ApprovalStatus.CONSUMED
+        assert len(provider.requests) == 2
+    else:
+        assert result.status == ExecutionStatus.REJECTED
+        assert result.failure_step_id == "review"
+        assert final == ApprovalStatus.REJECTED
+        assert len(provider.requests) == 1
+
+
+def test_without_an_approver_a_workflow_step_stays_pending(tmp_path: Path) -> None:
+    environment = _environment(tmp_path)
+    provider = FakeProvider(_research_then_review)
+    runtime, store, _ = _runtime(environment, provider)
+    approvals = ApprovalStore(environment)
+    engine = OrchestrationEngine(
+        runtime, AgentRegistry(), _approval_workflow(tmp_path), store, approvals
+    )
+
+    result = engine.run_workflow(
+        "gated_review",
+        {"question": "Q?", "sources": []},
+        caller_permissions=frozenset({AgentPermission.READ_CONTEXT}),
+    )
+
+    assert result.status == ExecutionStatus.PENDING_APPROVAL
+    assert result.approval_id is not None
+    assert approvals.get(result.approval_id).status == ApprovalStatus.PENDING
+
+
+@pytest.mark.parametrize("approved", [True, False])
+def test_an_approver_decides_a_handoff_in_process(
+    tmp_path: Path, approved: bool
+) -> None:
+    environment = _environment(tmp_path)
+
+    def respond(request: ProviderRequest) -> str:
+        if "Coordinator" in request.prompt:
+            return json.dumps(
+                {
+                    "summary": "Research it.",
+                    "handoffs": [
+                        {
+                            "handoff_id": "research_task",
+                            "agent_id": "research_assistant",
+                            "purpose": "Organize supplied findings.",
+                            "task": "Summarize the supplied source.",
+                            "inputs": {},
+                            "expected_output": "Structured findings.",
+                            "required_capabilities": ["text_interaction"],
+                            "permissions": ["read_context"],
+                            "context": [
+                                {"source": "supplied_source", "content": "A source."}
+                            ],
+                        }
+                    ],
+                }
+            )
+        return json.dumps(RESEARCH_OUTPUT)
+
+    provider = FakeProvider(respond)
+    runtime, store, _ = _runtime(environment, provider)
+    agents = AgentRegistry()
+    approvals = ApprovalStore(environment)
+    engine = OrchestrationEngine(
+        runtime, agents, WorkflowRegistry(agents), store, approvals
+    )
+    permissions = frozenset(
+        {AgentPermission.READ_CONTEXT, AgentPermission.DELEGATE_AGENTS}
+    )
+    coordinator = runtime.execute(
+        AgentExecutionRequest(
+            agent_id="coordinator", task="Plan.", caller_permissions=permissions
+        )
+    )
+    shown: list[PendingAction] = []
+
+    (result,) = engine.dispatch_coordinator_plan(
+        coordinator,
+        caller_permissions=permissions,
+        approver=lambda action: shown.append(action) or approved,
+    )
+
+    (action,) = shown
+    assert action.agent_id == "research_assistant"
+    assert action.purpose == "Organize supplied findings."
+    assert action.task == "Summarize the supplied source."
+    assert [entry.content for entry in action.context] == ["A source."]
+    assert result.approval_id == action.approval.approval_id
+    final = approvals.get(action.approval.approval_id).status
+    if approved:
+        assert result.status == ExecutionStatus.COMPLETED
+        assert final == ApprovalStatus.CONSUMED
+        assert len(provider.requests) == 2
+    else:
+        assert result.status == ExecutionStatus.REJECTED
+        assert final == ApprovalStatus.REJECTED
+        assert len(provider.requests) == 1
+
+
+def test_an_unrelated_approval_id_is_refused_before_the_approver_is_asked(
+    tmp_path: Path,
+) -> None:
+    environment = _environment(tmp_path)
+    provider = FakeProvider(_research_then_review)
+    runtime, store, _ = _runtime(environment, provider)
+    approvals = ApprovalStore(environment)
+    engine = OrchestrationEngine(
+        runtime, AgentRegistry(), _approval_workflow(tmp_path), store, approvals
+    )
+    unrelated = approvals.request(
+        "00000000-0000-4000-8000-000000000000", "something:else", "a" * 64
+    )
+    asked: list[PendingAction] = []
+
+    result = engine.run_workflow(
+        "gated_review",
+        {"question": "Q?", "sources": []},
+        caller_permissions=frozenset({AgentPermission.READ_CONTEXT}),
+        approval_ids={"review": unrelated.approval_id},
+        approver=lambda action: asked.append(action) or True,
+    )
+
+    assert result.status == ExecutionStatus.REJECTED
+    assert asked == []
+    assert approvals.get(unrelated.approval_id).status == ApprovalStatus.PENDING
