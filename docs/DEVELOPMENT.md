@@ -112,6 +112,12 @@ command goes in its group's module and is listed in `app.py`.
   contract. Define compatibility and migration behavior before changing a
   released schema. Reject unsupported versions with an actionable validation
   error; never guess a migration.
+- A new kind of local record under `.apprentice/` is added to the catalogue
+  in `src/open_apprentice/records/kinds.py`, or `records check` reports it as
+  unrecognized. A change to a record schema raises its version and adds a
+  `MigrationStep` to `STEPS` in `src/open_apprentice/records/migration.py`,
+  with tests, in the same change; a step keeps recorded history and declares
+  any top-level field it removes.
 - Apply defaults in one documented validation/loading boundary. Keep
   environment-specific overrides explicit and separate from committed
   defaults. Environment variable names should be uppercase with a stable

@@ -702,7 +702,10 @@ Every persisted and distributed versioned contract contains a stable
 identifier and semantic or schema version. Unsupported versions must
 produce an actionable error. New fields should be additive where possible.
 Record migrations must preserve historical evidence and provide a
-compatibility report.
+compatibility report. `open_apprentice.records` implements this for local
+records: a catalogue of every record kind, `records check` as the report,
+and `records migrate`, which applies registered migration steps
+explicitly, all or none, with the originals kept in a backup (FEATURE-025).
 
 ### 8.2 Storage boundaries
 

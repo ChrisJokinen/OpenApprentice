@@ -195,6 +195,7 @@ include student records.
 | Data | Retention and deletion |
 | --- | --- |
 | Student records | Existing subsystem policies and explicit store-level controls; Section 15 does not change or delete them. No single global student-record retention period is established by this feature. |
+| Migration backups | Retained in `.apprentice/backups/` until the learner deletes them; never deleted automatically, including when the original record is deleted. |
 | Operational logs | Existing bounded rotation: 1 MB per file and up to three backups, local only. |
 | Aggregate statistics/candidates | Retained locally until `privacy clear-pending`; there is no automatic expiry. |
 | Feedback drafts and content proposals | Retained locally until individually deleted or their containing environment is removed. |
@@ -316,6 +317,17 @@ The following is a synthetic preview shape. Values are illustrative:
 The stored random aggregate ID and exact local creation timestamp are not in
 this payload. Even a consent-eligible payload cannot be transmitted by this
 implementation.
+
+## Migration backups
+
+`apprentice records migrate --apply` copies every record it is about to
+change to `.apprentice/backups/migration-<UTC time>/` before writing
+(FEATURE-025, Q-044). These copies are private student records (class C):
+they stay local, feedback never reads or transmits them, and OpenApprentice
+never deletes them. Deleting a record elsewhere, such as the competency
+profile, does not delete its copies in a backup; the learner deletes a
+backup folder when it is no longer needed. `privacy inspect` lists the
+backups.
 
 ## Limitations
 

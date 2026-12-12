@@ -39,6 +39,13 @@ from open_apprentice.local import (
     export_session_records,
     format_yaml,
 )
+from open_apprentice.records.migration import (
+    CompatibilityReport,
+    RecordStatus,
+    apply_migration,
+    check_records,
+    prepare_migration,
+)
 
 
 def _print_detection(report: dict[str, object]) -> None:
@@ -286,7 +293,7 @@ def add_config_parser(command: CommandFactory) -> None:
 
 
 def add_records_parser(command: CommandFactory) -> None:
-    records_parser = command("records", "inspect or export local records")
+    records_parser = command("records", "export, check, or migrate local records")
     records_commands = records_parser.add_subparsers(
         dest="records_command", required=True
     )
@@ -295,6 +302,22 @@ def add_records_parser(command: CommandFactory) -> None:
     )
     records_export.add_argument("destination", type=Path)
     add_common_options(records_export)
+    records_check = records_commands.add_parser(
+        "check", help="report each local record's schema version and validity"
+    )
+    add_common_options(records_check)
+    records_migrate = records_commands.add_parser(
+        "migrate", help="show, or with --apply make, schema migrations of old records"
+    )
+    records_migrate.add_argument(
+        "--apply",
+        action="store_true",
+        help="migrate every old record, keeping the originals in a backup",
+    )
+    records_migrate.add_argument(
+        "--yes", action="store_true", help="migrate without asking"
+    )
+    add_common_options(records_migrate)
 
 
 def add_workspace_parser(command: CommandFactory) -> None:
@@ -531,6 +554,12 @@ def run_config(args: argparse.Namespace, context: CommandContext) -> int:
 def run_records(args: argparse.Namespace, context: CommandContext) -> int:
     environment = context.environment
     quiet = context.quiet
+    if args.records_command == "check":
+        report = check_records(environment)
+        _print_compatibility(report)
+        return report.exit_status
+    if args.records_command == "migrate":
+        return _migrate_records(args, context)
     export_session_records(environment, args.destination.expanduser())
     if not quiet:
         print(f"Exported local session records to {args.destination}.")
@@ -557,4 +586,73 @@ def run_workspace(args: argparse.Namespace, context: CommandContext) -> int:
             print(f"Warning: {workspace_warning}", file=sys.stderr)
         if not quiet:
             print(f"Workspace set to {workspace_path}.")
+    return 0
+
+
+def _print_compatibility(report: CompatibilityReport) -> None:
+    """Summarize the check; list only the records that are not current."""
+    counts = {status: len(report.with_status(status)) for status in RecordStatus}
+    print(
+        f"Checked {len(report.records)} files in .apprentice/: "
+        f"{counts[RecordStatus.CURRENT]} current, "
+        f"{counts[RecordStatus.MIGRATABLE]} to migrate, "
+        f"{len(report.problems)} with problems, "
+        f"{counts[RecordStatus.UNRECOGNIZED]} not recognized."
+    )
+    for item in report.records:
+        if item.status == RecordStatus.CURRENT:
+            continue
+        kind = f" ({item.kind})" if item.kind else ""
+        print(f"  {item.status.value}: {item.path}{kind} — {item.detail}")
+    if report.migratable and not report.problems:
+        print("Run `apprentice records migrate` to see the migration.")
+
+
+def _migrate_records(args: argparse.Namespace, context: CommandContext) -> int:
+    """Q-045: report by default; --apply migrates every record or none."""
+    environment = context.environment
+    report = check_records(environment)
+    if not args.apply:
+        _print_compatibility(report)
+        if report.problems:
+            print(
+                "Nothing can be migrated while these problems remain; fix or "
+                "remove those records first."
+            )
+        elif not report.migratable:
+            print("All records are current; nothing to migrate.")
+        else:
+            print(f"Would migrate {len(report.migratable)} record(s):")
+            for item in report.migratable:
+                steps = "; ".join(step.description for step in item.steps)
+                print(
+                    f"  {item.path} ({item.kind}): version {item.version} -> "
+                    f"{item.current_version}: {steps}"
+                )
+            print(
+                "Run `apprentice records migrate --apply` to migrate them; the "
+                "originals are copied to .apprentice/backups/ first."
+            )
+        return report.exit_status
+    prepared = prepare_migration(environment, report)
+    if not prepared:
+        print("All records are current; nothing to migrate.")
+        return 0
+    confirmed = confirm(
+        f"Migrate {len(prepared)} record(s)? The originals are copied to "
+        ".apprentice/backups/ first.",
+        yes=args.yes,
+        interactive=context.interactive,
+    )
+    if not confirmed:
+        raise InvalidInputError(
+            "Migration cancelled; nothing was changed. Use `--yes` to approve "
+            "automation."
+        )
+    backup = apply_migration(environment, report, prepared)
+    print(f"Migrated {len(prepared)} record(s). The originals are in {backup}.")
+    print(
+        "The backup holds copies of your private records and is never deleted "
+        "automatically; delete it when you no longer need it."
+    )
     return 0

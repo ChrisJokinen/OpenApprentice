@@ -173,7 +173,9 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return run_sandbox(args)
 
     environment = LocalEnvironment(environment_path(args))
-    if command_name not in {"doctor", "knowledge"}:
+    if command_name == "records" and args.records_command in {"check", "migrate"}:
+        environment.require_control_directory()
+    elif command_name not in {"doctor", "knowledge"}:
         environment.require_initialized()
     if command_name == "knowledge" and args.knowledge_command == "refresh":
         environment.require_initialized()

@@ -153,6 +153,10 @@ class LocalMigrationPlanStore:
             raise ConfigurationError("Migration plan path and revision do not match.")
         return plan
 
+    def validate_document(self, document: dict[str, object]) -> None:
+        """Refuse a plan revision document this store would not load."""
+        self._validate(document)
+
     def _validate(self, document: dict[str, object]) -> None:
         try:
             jsonschema.validate(document, self._schema)

@@ -500,3 +500,46 @@ questions:
     decided_by: developer
     date: "2026-12-11"
     follow_up: [WORK-006]
+
+  - id: Q-042
+    category: architecture
+    question: "Every local record is at schema version 1, so nothing needs migrating yet. How much of WORK-011 is built now?"
+    answer: >-
+      Both a compatibility check over every local record and a migration
+      engine (registered steps, backups, validation). The engine ships with
+      no steps until a schema first changes and is tested with test-only
+      steps.
+    decided_by: developer
+    date: "2026-12-12"
+    follow_up: [WORK-011]
+
+  - id: Q-043
+    category: architecture
+    question: "`apprentice migrate` already manages language migration plans. What are the record commands called?"
+    answer: "`apprentice records check` and `apprentice records migrate`, under the existing `records` group."
+    decided_by: developer
+    date: "2026-12-12"
+    follow_up: [WORK-011]
+
+  - id: Q-044
+    category: security
+    question: "How are the originals kept when a migration rewrites records?"
+    answer: >-
+      Every file about to change is copied to
+      .apprentice/backups/migration-<UTC timestamp>/ before anything is
+      written. Backups are never deleted automatically; the report names the
+      folder.
+    decided_by: developer
+    date: "2026-12-12"
+    follow_up: [WORK-011]
+
+  - id: Q-045
+    category: architecture
+    question: "How is a migration applied?"
+    answer: >-
+      `records migrate` only reports what would change. `--apply`, after a
+      confirmation or with --yes, migrates every record or none: all are
+      migrated and validated in memory before any file is written.
+    decided_by: developer
+    date: "2026-12-12"
+    follow_up: [WORK-011]

@@ -626,6 +626,15 @@ class LocalFeedbackStore:
                 "transmitted_automatically": False,
                 "external_transmission_available": False,
             },
+            "migration_backups": {
+                "stored": safe_child(self.environment.control, "backups").exists(),
+                "classification": "C",
+                "location": ".apprentice/backups/",
+                "contents": "originals of records changed by `records migrate`",
+                "deleted_automatically": False,
+                "read_by_feedback": False,
+                "transmitted_by_feedback": False,
+            },
             "privacy_settings": {
                 "classification": "B",
                 "location": ".apprentice/privacy/settings.json",

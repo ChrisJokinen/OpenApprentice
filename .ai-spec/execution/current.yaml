@@ -396,3 +396,28 @@ work_015_session:
   verification:
     help_diff: "All 218 parsers' help text identical before and after (COLUMNS=100)."
     not_run: "No wheel was built; setuptools is not installed in the venv. Package discovery is automatic (packages.find) and cli/ has an __init__.py."
+
+work_011_session:
+  id: work-011-2026-12-12
+  branch: feature/work-011-record-migration
+  feature: FEATURE-025
+  status: implemented
+  discovery:
+    - "Observed: 25 kinds of local record under .apprentice/, all at schema version 1; every one has a top-level schema_version. Assignments and curriculum review events have no JSON Schema and are validated by their model loaders."
+    - "Observed: `apprentice migrate` already means language migration plans (Q-043)."
+    - "Observed: the requirement exists in docs/ARCHITECTURE.md section 8.1 (compatibility report, history kept), the CLI specification (no automatic migration, originals kept), and ADR 0011."
+    - "Observed: a backup keeps copies of private records after the original is deleted; recorded in the privacy inventory and PRIVACY_SPECIFICATION."
+  decisions: "Q-042..Q-045, 2026-12-12."
+  done:
+    - "open_apprentice.records: kinds.py (catalogue; current versions read from the packaged schemas' const) and migration.py (check, prepare, apply)."
+    - "CLI: records check, records migrate [--apply] [--yes]."
+    - "curriculum/store.py: review-event shape check made a public function; refresher/store.py: public validate_document."
+    - "Privacy inventory lists migration_backups; the unsupported-version message points to `records check`."
+    - "Docs: CLI_SPECIFICATION, ARCHITECTURE 8.1, DEVELOPMENT (how to add a step or a record kind), PRIVACY_SPECIFICATION."
+  verification:
+    smoke: "Every record left by the full test suite's environments was classified; none unrecognized. Real CLI on a scratch environment: fresh check exit 0; newer config exit 4 and --apply refused."
+    help_diff: "Only `records` help changed; 220 parsers."
+  review_pr_30:
+    - "Copilot, 8 comments, all confirmed and fixed: curriculum store (save_proposal, review events) and DiscoveryCache (save, invalidate) now take mutations.lock; rollback tracks a record before writing it and keeps restoring past a failed restore; apply compares the whole planning snapshot (added, removed, changed records); os.walk errors are reported invalid; records check/migrate need only .apprentice/ and a config.yaml entry, so a linked config is reported; review events must name known statuses; discovery records are checked for evidence references; feedback reports, aggregates, and proposals use their model loaders."
+    - "Not changed: privacy settings already enforce the cohort minimum in the schema; agent approvals' status enum is in the schema."
+    - "Each fix was reverted alone and its new test failed. Tests: 30 in test_records.py."

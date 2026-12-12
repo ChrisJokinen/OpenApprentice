@@ -6,6 +6,7 @@ import builtins
 import hashlib
 import json
 import re
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from importlib.resources import files
@@ -37,6 +38,7 @@ from open_apprentice.errors import (
 )
 from open_apprentice.knowledge.models import JsonValue, LanguageKnowledge
 from open_apprentice.knowledge.store import JsonKnowledgeStore
+from open_apprentice.local import mutation_lock
 
 _MAX_IMPORT_BYTES = 5 * 1024 * 1024
 
@@ -72,6 +74,40 @@ class CurriculumStore(Protocol):
     def list(self) -> tuple[Curriculum, ...]: ...
 
     def get(self, curriculum_id: str, version: str | None = None) -> Curriculum: ...
+
+
+REVIEW_EVENT_SCHEMA_VERSION = 1
+_REVIEW_EVENT_FIELDS = frozenset(
+    {
+        "schema_version",
+        "event_id",
+        "content_digest",
+        "curriculum_id",
+        "curriculum_version",
+        "event_type",
+        "from_status",
+        "to_status",
+        "reviewer_id",
+        "comment",
+        "created_at",
+        "validation",
+        "untrusted_review_history_present",
+    }
+)
+
+
+def validate_review_event(value: object) -> None:
+    """Refuse a curriculum review event whose shape or version is wrong."""
+    if not isinstance(value, dict):
+        raise ConfigurationError("Curriculum review event must be an object.")
+    if (
+        set(value) != _REVIEW_EVENT_FIELDS
+        or value["schema_version"] != REVIEW_EVENT_SCHEMA_VERSION
+    ):
+        raise ConfigurationError("Curriculum review event has an invalid shape.")
+    statuses = {status.value for status in CurriculumStatus}
+    if value["from_status"] not in statuses or value["to_status"] not in statuses:
+        raise ConfigurationError("Curriculum review event has an unknown status.")
 
 
 class LocalCurriculumStore:
@@ -160,6 +196,18 @@ class LocalCurriculumStore:
         return f"{major}.{minor}.{patch + 1}", latest.curriculum_version
 
     def save_proposal(
+        self, curriculum: Curriculum, knowledge: LanguageKnowledge
+    ) -> Path:
+        with self._lock():
+            return self._save_proposal(curriculum, knowledge)
+
+    def _lock(self) -> AbstractContextManager[None]:
+        # The lock every record store shares, so a migration never races a write.
+        return mutation_lock(
+            safe_child(self.environment.control, "tmp", "mutations.lock")
+        )
+
+    def _save_proposal(
         self, curriculum: Curriculum, knowledge: LanguageKnowledge
     ) -> Path:
         if curriculum.status not in {
@@ -796,28 +844,8 @@ class LocalCurriculumStore:
                 raise ConfigurationError(
                     f"Invalid curriculum review event {path.name}: {exc.msg}."
                 ) from exc
-            if not isinstance(value, dict):
-                raise ConfigurationError("Curriculum review event must be an object.")
+            validate_review_event(value)
             event = cast(dict[str, object], value)
-            required = {
-                "schema_version",
-                "event_id",
-                "content_digest",
-                "curriculum_id",
-                "curriculum_version",
-                "event_type",
-                "from_status",
-                "to_status",
-                "reviewer_id",
-                "comment",
-                "created_at",
-                "validation",
-                "untrusted_review_history_present",
-            }
-            if set(event) != required or event["schema_version"] != 1:
-                raise ConfigurationError(
-                    "Curriculum review event has an invalid shape."
-                )
             if (
                 event["curriculum_id"] != curriculum_id
                 or event["curriculum_version"] != version
@@ -952,11 +980,12 @@ class LocalCurriculumStore:
         created_at = cast(str, event["created_at"])
         event_id = cast(str, event["event_id"])
         path = safe_child(directory, f"{created_at.replace(':', '-')}-{event_id}.json")
-        atomic_write(
-            path,
-            json.dumps(event, indent=2, ensure_ascii=False) + "\n",
-            overwrite=False,
-        )
+        with self._lock():
+            atomic_write(
+                path,
+                json.dumps(event, indent=2, ensure_ascii=False) + "\n",
+                overwrite=False,
+            )
         return path
 
 
