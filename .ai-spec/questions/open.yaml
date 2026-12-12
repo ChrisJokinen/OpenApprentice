@@ -6,8 +6,23 @@
 #                     the default was applied.
 #
 # Answered questions move to resolved.yaml with answer, decided_by, and date.
-# Q-001..Q-015 were answered on 2026-12-08, Q-016..Q-018 on 2026-12-09, Q-019..Q-025 on 2026-12-10, Q-026..Q-036 on 2026-12-11. Next free id: Q-037.
+# Q-001..Q-015 were answered on 2026-12-08, Q-016..Q-018 on 2026-12-09, Q-019..Q-025 on 2026-12-10, Q-026..Q-040 on 2026-12-11. Next free id: Q-042.
 metadata:
   updated_on: "2026-12-10"
 
-questions: []
+questions:
+  - id: Q-041
+    category: assessment
+    question: "May a criterion finding drafted by the Test Evaluator count as competency evidence once a human accepts it with `assessment review`?"
+    why: >-
+      Q-026 has an AI draft findings and a human confirm them, but
+      submit_competency_evidence refuses any finding interpreted by AI,
+      accepted or not, so confirmed drafts never reach the competency
+      profile.
+    needed_from: developer
+    blocking: false
+    default_if_unanswered: >-
+      Out of scope for WORK-006: AI-drafted findings stay advisory and review
+      decisions are recorded, but they do not become competency evidence.
+    blocks: []
+    refs: [src/open_apprentice/assessment/evaluation.py]

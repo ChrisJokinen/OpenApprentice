@@ -9,9 +9,15 @@ Section 5 `ProviderAdapter` contract and the existing provider configuration;
 it does not add provider-specific commands, tools, or a second provider
 registry.
 
-The framework implements infrastructure demonstration agents only. It does
-not implement teaching, curriculum generation, research retrieval, code
-grading, competency assessment, student profiling, or learning analytics.
+The framework ships four infrastructure demonstration agents and two
+educational agents, the Instructor and the Test Evaluator (FEATURE-023). The
+educational agents are applied to learning records by
+`open_apprentice.teaching`; see the
+[Assignment](ASSIGNMENT_SPECIFICATION.md#ai-guidance-from-the-instructor) and
+[Assessment](ASSESSMENT_SPECIFICATION.md#drafted-findings-from-the-test-evaluator)
+specifications. The framework does not implement curriculum generation,
+research retrieval, code grading, competency assessment, student profiling,
+or learning analytics.
 Provider permission flags are not a sandbox, and this framework does not
 provide filesystem isolation, command execution, network-source retrieval,
 student-record access, or file modification.

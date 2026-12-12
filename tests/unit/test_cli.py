@@ -183,7 +183,7 @@ def test_agent_and_workflow_inspection_commands_are_metadata_only(
     assert "file modification" in details
 
     assert main(["agent", "validate", "--path", str(root)]) == 0
-    assert "Validated 4 agent definitions" in capsys.readouterr().out
+    assert "Validated 6 agent definitions" in capsys.readouterr().out
     assert main(["workflow", "list", "--path", str(root)]) == 0
     assert "research_review" in capsys.readouterr().out
     assert main(["workflow", "validate", "--path", str(root)]) == 0

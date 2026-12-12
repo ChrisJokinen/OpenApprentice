@@ -446,3 +446,57 @@ questions:
     decided_by: developer
     date: "2026-12-11"
     follow_up: [WORK-005]
+
+  - id: Q-037
+    category: scope
+    question: "How does a learner get AI tutoring on an assignment, and what does the Instructor agent see?"
+    answer: >-
+      A new command, `assignment tutor INSTANCE --question TEXT
+      [--context-file FILE]...`. The Instructor sees the assignment (title,
+      description, instructions, constraints, acceptance criteria), the
+      learner's question, the hints already given in the attempt, and only
+      files the learner names. The static `assignment hint` path is
+      unchanged. The WORK-005 consent prompt applies.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-006]
+
+  - id: Q-038
+    category: assessment
+    question: "How is AI tutoring recorded on an assignment attempt, given BUSINESS-004 and the A0-A4 assistance levels?"
+    answer: >-
+      Each Instructor reply is recorded as assistance from an AI provider.
+      The CLI, not the AI, sets the level: the first replies are A2
+      (conceptual guidance) and later ones A3 (guided troubleshooting)
+      after a fixed number, following the progressive-hint principle. The
+      level is shown to the learner before they are asked to send.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-006]
+
+  - id: Q-039
+    category: assessment
+    question: "How strictly is 'no code' enforced on Instructor output (BUSINESS-003)?"
+    answer: >-
+      The Instructor's output schema has only explanation, question, and
+      hint fields, and a deterministic check refuses a reply containing
+      fenced code blocks or lines that look like code (declarations,
+      brace-terminated statements). A refused reply is not shown; the
+      learner is told, and the run is recorded as failed.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-006]
+
+  - id: Q-040
+    category: assessment
+    question: "What does the Test Evaluator do for an assessment attempt (Q-001, Q-026)?"
+    answer: >-
+      `assessment evaluate INSTANCE` sends the attempt's recorded test
+      results (method, status, diagnostics), the rubric criteria, and the
+      evidence observations, but not learner code, to the Test Evaluator. It
+      returns an explanation and draft criterion findings marked as AI
+      interpretations; the attempt's result then requires human review,
+      which the learner or a reviewer gives with `assessment review`.
+    decided_by: developer
+    date: "2026-12-11"
+    follow_up: [WORK-006]

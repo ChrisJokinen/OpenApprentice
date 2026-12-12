@@ -195,8 +195,8 @@ representations. Unsupported capabilities produce an explicit result.
 
 ### 4.4 Agent framework
 
-The infrastructure demonstration agents are implemented under the Section 6
-framework. Their canonical, provider-independent YAML definitions live in
+The infrastructure demonstration agents and the Instructor and Test Evaluator
+are implemented under the Section 6 framework. Their canonical, provider-independent YAML definitions live in
 `src/open_apprentice/agent_definitions/`; the sequential workflow definition
 lives in `src/open_apprentice/workflows/`. The `AgentRegistry` validates
 definitions and rejects duplicate IDs, invalid targets, and static handoff
@@ -219,7 +219,8 @@ dispatch during its model invocation. See
 [`AGENT_FRAMEWORK.md`](AGENT_FRAMEWORK.md) for executable contracts and
 limitations.
 
-The initial educational roles remain future work:
+The Instructor and Test Evaluator are implemented (FEATURE-023); the other
+educational roles remain future work:
 
 | Role | Primary responsibility | May directly modify |
 | --- | --- | --- |
@@ -235,8 +236,13 @@ The initial educational roles remain future work:
 | Examiner | Conduct independent assessment | Exam protocol and evidence |
 | Curriculum Evaluator | Review curriculum efficacy and weaknesses | Evaluation reports |
 
-Future educational agent definitions use the same provider-independent,
-versioned contracts. JSON Schema validates structured outputs.
+Educational agent definitions use the same provider-independent, versioned
+contracts, and JSON Schema validates their structured outputs. The
+language-neutral `open_apprentice.teaching` package builds their requests
+from local records and applies their results: Instructor replies are checked
+for code and recorded as AI assistance at a level the CLI sets (Q-038,
+Q-039); Test Evaluator drafts are checked against the attempt and recorded
+as AI interpretations that require human review (Q-040).
 
 An agent may not broaden its permission set through prose. A provider
 adapter that cannot faithfully represent a permission or handoff reports
@@ -331,9 +337,10 @@ modified, or explained submitted code and whether an AI generated or
 reviewed portions. This record is evidence for independence analysis, not
 an accusation or automatically a disqualifying conclusion.
 
-The implementation does not supply an educational agent, invoke a provider
-from the CLI, create or inspect assignment workspaces, execute code, or verify
-submissions. It does not publish generated proposals. A Go competency
+The Instructor answers a learner's question about an assignment through the
+selected provider (`assignment tutor`), with no code and recorded as AI
+assistance. The implementation does not create or inspect assignment
+workspaces, execute assignment code, or verify submissions. It does not publish generated proposals. A Go competency
 taxonomy is not packaged; generation requires a reviewed local competency
 profile mapping. Assignment evidence is not added to competency evidence or
 evaluations.
@@ -371,9 +378,10 @@ findings. `assessment verification run` runs a `go test` requirement in the
 container sandbox (section 4.13); other verification records are supplied by
 callers. A starter
 catalog of three Go assessment definitions ships with the package
-(FEATURE-019). No assessment-specific AI agent is implemented. The generic
-Review Assistant is
-not an assessor. AI-attributed findings are advisory and require review.
+(FEATURE-019). The Test Evaluator agent drafts criterion findings from
+recorded results (`assessment evaluate`, FEATURE-023); the generic Review
+Assistant is not an assessor. AI-attributed findings are advisory and require
+review.
 
 Reassessment appends an attempt and preserves previous results. The engine
 does not implement retention or adaptive scheduling. See the

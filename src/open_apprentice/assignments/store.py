@@ -255,6 +255,48 @@ class LocalAssignmentStore:
 
         return self._mutate_instance(instance_id, update)
 
+    def record_ai_guidance(
+        self,
+        instance_id: str,
+        question: str,
+        guidance: str,
+        level: AssistanceLevel,
+        *,
+        agent: str,
+    ) -> AssignmentInstance:
+        """Record a learner question and an AI reply as AI-provided assistance.
+
+        The level is chosen by the caller, never by the AI (Q-038).
+        """
+        now = utc_now()
+        events = (
+            new_event(EventType.QUESTION, detail=question, occurred_at=now),
+            new_event(
+                EventType.HINT_PROVIDED,
+                detail=guidance,
+                assistance_level=level,
+                assistance_source="ai_provider",
+                occurred_at=now,
+            ),
+            new_event(
+                EventType.ASSISTANCE_RECORDED,
+                detail=f"AI guidance from {agent}",
+                assistance_level=level,
+                assistance_source="ai_provider",
+                occurred_at=now,
+            ),
+        )
+
+        def update(instance: AssignmentInstance) -> AssignmentInstance:
+            self._require_active(instance)
+            attempt = replace(
+                instance.current_attempt,
+                events=(*instance.current_attempt.events, *events),
+            )
+            return _replace_current_attempt(instance, attempt)
+
+        return self._mutate_instance(instance_id, update)
+
     def submit(self, instance_id: str, work_reference: str) -> AssignmentInstance:
         if not work_reference.strip():
             raise InvalidInputError("A submitted work reference is required.")
@@ -434,6 +476,10 @@ class LocalAssignmentStore:
             updated = transform(self.get_instance(instance_id))
             self._write_instance(updated)
             return updated
+
+    def require_active(self, instance: AssignmentInstance) -> None:
+        """Refuse unless the instance and its current attempt are in progress."""
+        self._require_active(instance)
 
     def _require_active(self, instance: AssignmentInstance) -> None:
         if instance.status != InstanceStatus.IN_PROGRESS:

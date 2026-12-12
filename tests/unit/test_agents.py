@@ -198,6 +198,8 @@ def test_builtin_definitions_and_duplicate_override_rejection(tmp_path: Path) ->
         "research_assistant",
         "review_assistant",
         "coordinator",
+        "instructor",
+        "test_evaluator",
     }
     assert agents.get("general_assistant").version == "1.0.0"
     assert WorkflowRegistry(agents).get("research_review").version == "1.0.0"

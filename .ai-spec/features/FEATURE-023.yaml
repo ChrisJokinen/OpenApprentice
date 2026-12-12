@@ -1,0 +1,111 @@
+id: FEATURE-023
+name: "Instructor and Test Evaluator agents"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-001, Q-026, Q-037..Q-040
+created: "2026-12-11"
+work_item: WORK-006
+
+purpose: >
+  Teach a practical assignment through an AI CLI and explain real test
+  results, the proof of concept named in Q-001 (success criterion 6). An
+  Instructor gives progressive guidance on an assignment without writing
+  code; a Test Evaluator explains an assessment attempt's recorded test
+  results and drafts criterion findings that a human confirms (Q-026). Both
+  run through the provider-independent agent framework (ADR 0013) and stay
+  advisory (BUSINESS-004, BUSINESS-010).
+
+charter_success_criteria: [6, 11]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Q-038's fixed number: the first 2 Instructor replies in an attempt are A2, later ones A3. Chosen by the implementer; change by asking."
+  - "Q-041 (open, non-blocking): AI-drafted findings do not become competency evidence, even after acceptance."
+decided_by_questions: [Q-001, Q-026, Q-034, Q-035, Q-037, Q-038, Q-039, Q-040]
+
+applicable_rules:
+  business: [BUSINESS-003, BUSINESS-004, BUSINESS-010]
+  security: [SECURITY-006]
+  architecture: [ARCH-002, ARCH-003]
+
+design: >
+  Two built-in agent definitions, `instructor` and `test_evaluator`, with
+  read_context only, no handoffs, and structured output contracts. A
+  language-neutral `teaching` package builds their requests from local
+  records and applies their results; the CLI adds `assignment tutor` and
+  `assessment evaluate`, which reuse the WORK-005 consent prompt and
+  provider selection.
+
+  Instructor (Q-037..Q-039): the request holds the learner's question as
+  the task, the assignment's title, description, instructions,
+  constraints, and acceptance criteria, the hints already given in the
+  attempt, the assistance level of this reply, and only files the learner
+  names with --context-file. The output has explanation, guiding
+  questions, and a next step, all text. A deterministic check refuses a
+  reply with a fenced or indented code block, a declaration-like line
+  (function, package, import, class), or a line ending in an opening
+  brace or semicolon; a refused reply is not shown, nothing is recorded on
+  the attempt, and the execution record is marked failed. An accepted reply
+  is printed and recorded on the attempt as a question, a hint provided,
+  and assistance from ai_provider at the level the CLI chose: A2 for the
+  first 2 Instructor replies of the attempt, then A3.
+
+  Test Evaluator (Q-040): for a submitted attempt, the request holds the
+  rubric criteria, the recorded verifications (requirement, method,
+  status, diagnostics), and the evidence records (id, kind, competency,
+  dimension, reliability, observation), but no learner files. The output
+  has an explanation and one draft finding per criterion it can judge
+  (criterion, outcome, cited evidence, explanation, confidence). Drafts
+  that name unknown criteria or evidence, or evidence for another
+  competency or dimension, are refused before anything is recorded.
+  Accepted drafts become CriterionFindings interpreted by
+  `ai:test_evaluator`, the attempt is evaluated, and the result requires
+  human review; the command prints the explanation, findings, and outcome
+  and points to `assessment review`.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the agent registry"
+    when: "it loads"
+    then: "instructor and test_evaluator are built-in definitions with read_context only, no handoffs, and output contracts with no code field"
+  - id: AC-2
+    given: "a started assignment attempt and `assignment tutor INSTANCE --question TEXT --yes`"
+    when: "it runs"
+    then: "the Instructor receives the question, the assignment fields, the hints already given, and the level; the reply is printed; the attempt records the question, the reply as a hint provided, and assistance from ai_provider at A2"
+  - id: AC-3
+    given: "an attempt with 2 earlier Instructor replies"
+    when: "the learner asks again"
+    then: "the consent text names A3 and the reply is recorded at A3"
+  - id: AC-4
+    given: "an Instructor reply containing code (a fenced block, a declaration line, or a brace-terminated line)"
+    when: "it arrives"
+    then: "it is not printed, nothing is added to the attempt, the execution record is failed with failure kind code_in_reply, and the exit status is not 0; ordinary prose with short inline names is accepted"
+  - id: AC-5
+    given: "`--context-file` on `assignment tutor`"
+    when: "it runs"
+    then: "only the named files are sent, as untrusted context; an attempt that is not active is refused before consent"
+  - id: AC-6
+    given: "a submitted assessment attempt with a recorded go test verification and evidence"
+    when: "`assessment evaluate INSTANCE --yes` runs"
+    then: "the Test Evaluator receives the criteria, verifications, and evidence and no learner files; the drafted findings are recorded as interpreted by ai:test_evaluator; the result is requires_human_review with a limitation naming the AI interpretations; the explanation and findings are printed"
+  - id: AC-7
+    given: "a draft naming an unknown criterion or evidence id, or evidence of another competency or dimension"
+    when: "it arrives"
+    then: "nothing is recorded, the attempt keeps no result, and the command fails naming the problem"
+  - id: AC-8
+    given: "an attempt that is not submitted, or already has a result"
+    when: "`assessment evaluate` runs"
+    then: "it is refused before consent and nothing is sent"
+  - id: AC-9
+    given: "a result drafted by the Test Evaluator"
+    when: "a human records `assessment review` decisions"
+    then: "the decisions are appended and the original AI findings stay unchanged"
+
+out_of_scope:
+  - "Turning accepted AI findings into competency evidence (Q-041, non-blocking)."
+  - "Running assignment code; nothing runs go test for assignments yet."
+  - "The other nine educational roles in docs/ARCHITECTURE.md."
+  - "Sending learner code to the Test Evaluator (Q-040)."
+
+dependencies: [FEATURE-006, FEATURE-021, FEATURE-022]
+decisions:
+  - docs/architecture/decisions/0013-agent-framework.md

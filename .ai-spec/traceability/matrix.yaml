@@ -185,3 +185,20 @@ links:
     status: implemented
     confidence: observed
     note: "Q-034 (consent before each run, --yes for scripts), Q-035 (inline approvals through an approver callback; --yes never approves; nothing resumes later), Q-036 (output printed, --output optional, no retained copy). ADR 0013 amended. Provider is faked in tests; no real provider request was made."
+
+  - feature: FEATURE-023
+    code:
+      - src/open_apprentice/agent_definitions/instructor.yaml
+      - src/open_apprentice/agent_definitions/test_evaluator.yaml
+      - src/open_apprentice/teaching/code_check.py
+      - src/open_apprentice/teaching/instructor.py
+      - src/open_apprentice/teaching/test_evaluator.py
+      - src/open_apprentice/assignments/store.py
+      - src/open_apprentice/cli.py
+    tests:
+      - tests/unit/test_teaching.py
+      - tests/unit/test_teaching_cli.py
+      - tests/unit/agent_fakes.py
+    status: implemented
+    confidence: observed
+    note: "Q-037 (assignment tutor), Q-038 (A2 for the first 2 replies, then A3, set by the CLI), Q-039 (no code field plus a deterministic code check; refused replies are not shown or recorded), Q-040 (Test Evaluator drafts findings from recorded results; human review required). Q-041 open and non-blocking. Provider is faked in tests; no real provider request was made."
