@@ -76,7 +76,7 @@ def environment(tmp_path: Path) -> LocalEnvironment:
 def claude(monkeypatch: pytest.MonkeyPatch) -> FakeClaude:
     fake = FakeClaude()
     monkeypatch.setattr(
-        "open_apprentice.cli.ProviderRegistry",
+        "open_apprentice.cli.agents.ProviderRegistry",
         lambda: ProviderRegistry({"claude": lambda: fake}),
     )
     return fake
@@ -492,7 +492,7 @@ def test_ac7_a_failed_step_stops_the_workflow(
 ) -> None:
     fake = FakeClaude(lambda request: "not json")
     monkeypatch.setattr(
-        "open_apprentice.cli.ProviderRegistry",
+        "open_apprentice.cli.agents.ProviderRegistry",
         lambda: ProviderRegistry({"claude": lambda: fake}),
     )
     inputs = tmp_path / "inputs.json"
@@ -624,7 +624,7 @@ def test_ac5_a_plan_the_engine_refuses_still_prints_the_coordinator_output(
     plan["handoffs"][0]["context"][0]["source"] = "web"
     fake = FakeClaude(lambda request: json.dumps(plan))
     monkeypatch.setattr(
-        "open_apprentice.cli.ProviderRegistry",
+        "open_apprentice.cli.agents.ProviderRegistry",
         lambda: ProviderRegistry({"claude": lambda: fake}),
     )
     asked = _terminal(monkeypatch, ["y"])
@@ -660,7 +660,7 @@ def _coordinator(
         )
     )
     monkeypatch.setattr(
-        "open_apprentice.cli.ProviderRegistry",
+        "open_apprentice.cli.agents.ProviderRegistry",
         lambda: ProviderRegistry({"claude": lambda: fake}),
     )
     return fake

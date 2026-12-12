@@ -1,0 +1,60 @@
+id: FEATURE-024
+name: "CLI split into a command package"
+status: implemented
+approval: approved          # no blocking questions: a behavior-preserving restructure
+created: "2026-12-12"
+work_item: WORK-015
+
+purpose: >
+  Make the command-line interface maintainable. src/open_apprentice/cli.py
+  had grown to 5,160 lines, with one parser-building function of about
+  1,200 lines and one dispatch function of about 500 lines, and every
+  feature added to both. Splitting it into a package with one module per
+  command group lets a change to one command touch one module. Nothing a
+  learner or a script sees changes.
+
+charter_success_criteria: []
+
+blocking_questions: []
+non_blocking_defaults: []
+
+applicable_rules:
+  business: []
+  security: []
+  architecture: []
+
+design: >
+  `open_apprentice/cli/` replaces `cli.py`. `__init__.py` re-exports
+  `main` and `entrypoint`, so the console scripts (`open_apprentice.cli:entrypoint`)
+  and `from open_apprentice.cli import main` are unchanged. `app.py` builds
+  the parser and dispatches; each command group's module adds its own
+  parsers, in the original order, and holds its handlers. Shared options,
+  prompts, logging, and output helpers live in `_common.py`. Code moves
+  verbatim; the only edits are imports, names shared between modules
+  losing their leading underscore, and the inline dispatch branches
+  becoming functions.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "every parser and subparser of `apprentice`"
+    when: "its help text is printed before and after the split"
+    then: "the text is identical for all 218 parsers"
+  - id: AC-2
+    given: "the console scripts and `from open_apprentice.cli import main`"
+    when: "they are used after the split"
+    then: "they resolve and behave as before"
+  - id: AC-3
+    given: "the existing test suite"
+    when: "it runs after the split"
+    then: "it passes, with test changes limited to the module paths that tests patch"
+  - id: AC-4
+    given: "the new package"
+    when: "it is checked"
+    then: "no module exceeds about 1,000 lines and no function builds the whole parser or dispatches every command inline"
+
+out_of_scope:
+  - "Any change to commands, options, messages, or exit codes."
+  - "Changing handler signatures beyond what the move requires."
+
+dependencies: [FEATURE-004]
+decisions: []

@@ -112,7 +112,8 @@ def _fake(
     processes = processes or FakeProcesses()
     notes = () if runtime else ("podman is not installed.", "docker is not installed.")
     detection = RuntimeDetection(runtime, notes)
-    monkeypatch.setattr("open_apprentice.cli.detect_runtime", lambda: detection)
+    for module in ("open_apprentice.cli.sandbox", "open_apprentice.cli.assessments"):
+        monkeypatch.setattr(f"{module}.detect_runtime", lambda: detection)
     monkeypatch.setattr(
         "open_apprentice.assessment.execution.SubprocessExecutor", lambda: processes
     )

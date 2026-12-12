@@ -59,7 +59,7 @@ def _provider(
 ) -> FakeClaude:
     fake = FakeClaude(respond)
     monkeypatch.setattr(
-        "open_apprentice.cli.ProviderRegistry",
+        "open_apprentice.cli.agents.ProviderRegistry",
         lambda: ProviderRegistry({"claude": lambda: fake}),
     )
     return fake

@@ -93,6 +93,10 @@ that set minimal.
 The CLI is exposed as the `apprentice` console command, with `open-apprentice`
 as an alias, both backed by the `open_apprentice.cli:entrypoint` entry point.
 Keep argument parsing and process exit behavior at the CLI boundary.
+`open_apprentice/cli/` holds one module per command group, each with its own
+parsers (`add_*_parser`) and handlers; `app.py` builds the parser in help
+order and dispatches, and `_common.py` holds shared options and prompts. A new
+command goes in its group's module and is listed in `app.py`.
 
 ## Configuration and structured data
 
