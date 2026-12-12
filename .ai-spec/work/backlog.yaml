@@ -127,7 +127,9 @@ items:
     rules: [SECURITY-001]
     blocked_by: []
     order: 3
-    status: proposed
+    feature: FEATURE-025
+    status: done
+    note: "Done 2026-12-12 (Q-042..Q-045): `records check` reports every local record's version and validity; `records migrate` shows the plan and, with --apply, migrates all or none with the originals backed up. No migration step exists until a schema changes."
 
   - id: WORK-012
     title: Organization aggregate export for manual submission

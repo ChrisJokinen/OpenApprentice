@@ -120,8 +120,8 @@ def validate_document(document: object, contract: str) -> None:
     if version != SCHEMA_VERSION:
         raise UnsupportedEnvironmentError(
             f"{contract} schema version {version!r} is unsupported; "
-            f"this CLI supports version {SCHEMA_VERSION}. Preserve the file and "
-            "migrate it explicitly before retrying."
+            f"this CLI supports version {SCHEMA_VERSION}. Preserve the file; "
+            "`apprentice records check` reports which records can be migrated."
         )
     errors = sorted(validator.iter_errors(document), key=lambda error: list(error.path))
     if errors:

@@ -1,0 +1,104 @@
+id: FEATURE-025
+name: "Local record compatibility check and schema migration"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-042..Q-045
+created: "2026-12-12"
+work_item: WORK-011
+
+purpose: >
+  Let a learner keep their records when OpenApprentice changes a record
+  schema (success criterion 12: competency history is retained across
+  sessions). `records check` reports every local record's schema version
+  and whether this CLI can read it; `records migrate` upgrades old records
+  explicitly, keeping the originals. Unsupported versions are already
+  rejected with a message asking for an explicit migration (ADR 0011,
+  docs/CLI_SPECIFICATION.md), and record migrations must preserve
+  historical evidence and give a compatibility report (docs/ARCHITECTURE.md
+  section 8.1); no tool for that exists yet.
+
+charter_success_criteria: [12]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-042, Q-043, Q-044, Q-045]
+
+applicable_rules:
+  business: []
+  security: [SECURITY-001]
+  architecture: []
+
+design: >
+  A catalogue lists every kind of local record under .apprentice/: where it
+  lives, its current schema version, and how a current record is validated
+  (the packaged schema and the same model loader its store uses). tmp/,
+  logs/, and backups/ are not records.
+
+  The check reads each file without following symbolic links and reports
+  one status: current, migratable (older, with registered steps to the
+  current version), newer (written by a newer OpenApprentice; never
+  downgraded), no_path (older, with no steps), invalid (unreadable, not an
+  object, no version, or failing validation at the current version), or
+  unrecognized (no kind matches; listed, not a failure). Exit status: 4 if
+  any record has a version this CLI cannot use, otherwise 1 if any is
+  invalid, otherwise 0.
+
+  A migration step names a record kind, a from and to version, a
+  description, a function from document to document, and the top-level
+  fields it removes. Production ships no steps (Q-042). `records migrate`
+  plans and prints the plan. With --apply it refuses if any record is
+  newer, has no path, or is invalid; runs every step in memory, checking
+  each step's output version and that it removed only the fields it
+  declared, and validates every result; then asks (or --yes; refused with
+  no terminal and no --yes). Under the store locks it re-reads the files
+  and refuses if any changed since the plan, copies each original to
+  .apprentice/backups/migration-<UTC timestamp>/ with a manifest, and
+  writes each migrated record atomically, restoring the originals if a
+  write fails.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a fresh environment with records of every kind"
+    when: "`records check` runs"
+    then: "every record is reported current, nothing is unrecognized, and the exit status is 0"
+  - id: AC-2
+    given: "records with a newer version, an older version with no steps, unreadable JSON, a symbolic link, and an unknown file"
+    when: "`records check` runs"
+    then: "each is reported newer, no_path, invalid, invalid, and unrecognized; the exit status is 4"
+  - id: AC-3
+    given: "older records and a registered step to the current version"
+    when: "`records migrate` runs without --apply"
+    then: "the plan names each record and step, and no file changes"
+  - id: AC-4
+    given: "the same, with --apply --yes"
+    when: "it runs"
+    then: "originals are copied byte for byte to a new backup folder with a manifest, migrated records validate and are written, and `records check` then reports them current"
+  - id: AC-5
+    given: "a step whose result fails validation, removes an undeclared field, or does not set the target version"
+    when: "--apply runs"
+    then: "it is refused and no file changes and no backup is made"
+  - id: AC-6
+    given: "a record that is newer, has no path, or is invalid, alongside migratable ones"
+    when: "--apply runs"
+    then: "it is refused and nothing changes"
+  - id: AC-7
+    given: "--apply without --yes and no terminal, or a declined confirmation"
+    when: "it runs"
+    then: "nothing changes and the exit status is 2"
+  - id: AC-8
+    given: "a record that changes between the plan and the write, or a write that fails"
+    when: "--apply runs"
+    then: "a change refuses the migration before anything is written; a failed write restores the originals already replaced"
+  - id: AC-9
+    given: "the privacy inventory"
+    when: "it is shown"
+    then: "it lists .apprentice/backups/ as private student records kept until the learner deletes them"
+
+out_of_scope:
+  - "Any real migration step: no schema has changed (Q-042)."
+  - "Downgrading records for an older OpenApprentice."
+  - "Migrating packaged content or files outside .apprentice/, such as course directories."
+  - "Changing a populated competency profile to a new taxonomy; that is a content change, not a schema migration."
+
+dependencies: [FEATURE-004]
+decisions:
+  - docs/architecture/decisions/0011-initial-cli-and-environment.md
