@@ -184,18 +184,21 @@ a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
 
 - **Running and checking assignment code.** Nothing runs `go test` for an
   assignment yet. Run it yourself. (Assessments can, see below.)
-- **AI tutoring.** `apprentice agent run` and `workflow run` can call your
-  selected provider, but only the general demonstration agents exist; the
-  Instructor and Test Evaluator are still to come (WORK-006).
+- **AI tutoring.** `apprentice assignment tutor` asks the Instructor about
+  your assignment through your selected provider. It guides but never writes
+  code, and its help is recorded on your attempt. Only the Instructor and Test
+  Evaluator exist so far.
 - **Assessments and progress tracking.** Three starter Go assessments ship
   (`apprentice assessment catalog`), but competency levels, strengths, gaps,
   and recommendations stay empty until rubric findings can be recorded.
   `apprentice assessment verification run` runs an assessment's `go test`
   in a container with no network (run `apprentice sandbox status` and
   `apprentice sandbox pull go` first). You can also record evidence, your
-  explanation, and the help you used from the CLI, but rubric findings still
-  need the Python API until an AI reviewer drafts them for a human to
-  confirm (WORK-006).
+  explanation, and the help you used from the CLI. After you submit,
+  `apprentice assessment evaluate` has the Test Evaluator explain your test
+  results and draft rubric findings, which you or a reviewer accept or reject
+  with `apprentice assessment review`. Accepted drafts do not yet count
+  toward your competency profile.
 
 ## Where to go next
 

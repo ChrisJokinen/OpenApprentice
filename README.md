@@ -75,8 +75,9 @@ workflow, handoff controls, and approval API are documented in the
 [Agent Framework guide](docs/AGENT_FRAMEWORK.md). The CLI can inspect agent
 definitions and history, and `apprentice agent run` and `workflow run` call
 the selected provider after showing what will be sent and asking first. Only
-general demonstration agents exist; AI-driven educational workflows are not
-implemented yet.
+general demonstration agents and two educational agents exist: the
+Instructor (`assignment tutor`) and the Test Evaluator (`assessment
+evaluate`).
 
 ## License
 

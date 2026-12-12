@@ -55,12 +55,42 @@ not automatically published.
 
 The local instructor workflow records learner questions and explanations and
 provides up to three deterministic, progressively stronger reference,
-conceptual, and troubleshooting hints. It does not answer questions through an
-AI provider. Every hint records its level and source. External assistance can
+conceptual, and troubleshooting hints (`assignment hint`). Every hint records
+its level and source. External assistance can
 be recorded at A0–A4, including source, AI-generated or AI-modified code, and
 whether the learner later implemented independently. AI code assistance must
 be A4 and attributed to an AI provider; A0 and A1 restrictions follow the
 Section 11 assistance contract.
+
+## AI guidance from the Instructor
+
+`assignment tutor INSTANCE --question TEXT` asks the Instructor agent through
+the selected provider (Q-037). It sends the learner's question, the
+assignment's title, description, instructions, constraints, and acceptance
+criteria, the hints already given in the attempt, and only files the learner
+names with `--context-file`. The CLI shows what will be sent and asks first,
+as for `agent run` (Q-034); `--yes` skips the question.
+
+The Instructor explains, asks up to three guiding questions, and suggests a
+next step. It never writes code (BUSINESS-003, Q-039): its output contract
+has no code field, and a deterministic check refuses a reply containing a
+fenced or indented block (one indented line is enough), a declaration or
+assignment line, or a line ending in an opening brace or semicolon. A refused
+reply is not shown, nothing is added to the attempt, and the agent execution
+record is marked failed with `code_in_reply`. The check also applies when the
+Instructor is run with `agent run instructor`.
+
+An accepted reply is printed and recorded on the attempt as the learner's
+question, a hint provided, and assistance from `ai_provider`. The CLI, not
+the AI, sets the level (Q-038): the first 2 replies of an attempt are A2,
+conceptual guidance, and later ones A3, guided troubleshooting. The level is
+named before the learner agrees to send. If the attempt is replaced, or
+gets another AI reply, while the Instructor is answering, the reply is not
+recorded and the learner is asked to try again, so it never lands on the
+wrong attempt or at the wrong level. The reply is advisory and is never
+evidence of the learner's ability (BUSINESS-004).
+
+## Lifecycle
 
 Definitions move from draft to explicitly approved. Instances can be paused,
 resumed, submitted, completed by an explicit learner action, retried, or
@@ -124,6 +154,7 @@ Deterministic unit tests use the bundled Go curriculum and its archived
 knowledge snapshot, plus a synthetic competency profile fixture because no
 Go taxonomy is shipped. They cover objective/competency/LKM linkage, invalid
 references, draft approval, lifecycle transitions, staged hints, assistance
-provenance, attempt preservation, and unverified evidence. These tests do not
-establish real Go execution, a sandbox, an educational agent workflow, or
-competency achievement.
+provenance, attempt preservation, and unverified evidence. Instructor
+tutoring is tested with a fake provider. These tests do not establish real
+Go execution, a sandbox, a real provider's guidance quality, or competency
+achievement.

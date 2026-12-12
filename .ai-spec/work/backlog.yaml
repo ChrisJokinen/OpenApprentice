@@ -75,8 +75,9 @@ items:
     blocked_by: []
     depends_on: [WORK-005]
     order: 3
-    status: proposed
-    note: "Includes drafting assessment criterion findings as advisory AI interpretations that a human confirms with `assessment review` (Q-026, BUSINESS-004, BUSINESS-010)."
+    feature: FEATURE-023
+    status: done
+    note: "Done 2026-12-11 (Q-037..Q-040): `assignment tutor` asks the Instructor (no code, recorded as A2 then A3 ai_provider assistance); `assessment evaluate` has the Test Evaluator draft criterion findings that a human confirms with `assessment review` (Q-026, BUSINESS-004, BUSINESS-010). Accepted drafts do not become competency evidence (Q-041, open). The other educational roles remain future work."
 
   - id: WORK-007
     title: Language adapter interface and registry

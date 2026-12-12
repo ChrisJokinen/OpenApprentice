@@ -29,6 +29,7 @@ from open_apprentice.adaptive_learning import (
 from open_apprentice.agents import console as agent_console
 from open_apprentice.agents.models import (
     AgentExecutionRequest,
+    AgentExecutionResult,
     ExecutionStatus,
     HandoffResult,
     PendingAction,
@@ -123,6 +124,7 @@ from open_apprentice.environment import (
 from open_apprentice.errors import (
     AgentFrameworkError,
     ConfigurationError,
+    ExternalCommandError,
     InvalidInputError,
     OpenApprenticeError,
     UnsafePathError,
@@ -168,6 +170,21 @@ from open_apprentice.refresher import (
     revise_migration_task,
 )
 from open_apprentice.sandbox import DEFAULT_LIMITS, ContainerSandbox, detect_runtime
+from open_apprentice.teaching.code_check import code_in_reply
+from open_apprentice.teaching.instructor import (
+    INSTRUCTOR_ID,
+    LEVEL_NAMES,
+    guidance_text,
+    instructor_inputs,
+    tutoring_level,
+)
+from open_apprentice.teaching.test_evaluator import (
+    INTERPRETER_PREFIX,
+    TEST_EVALUATOR_ID,
+    draft_findings,
+    evaluator_inputs,
+    require_evaluable,
+)
 
 LOG = logging.getLogger("open_apprentice")
 
@@ -183,10 +200,14 @@ def _add_common_options(parser: argparse.ArgumentParser) -> None:
 
 
 def _add_run_options(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--provider", help="provider ID; default: the selected one")
     parser.add_argument(
         "--output", type=Path, help="also write the result JSON to this new file"
     )
+    _add_consent_options(parser)
+
+
+def _add_consent_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--provider", help="provider ID; default: the selected one")
     parser.add_argument(
         "--yes", action="store_true", help="send without asking (never approves)"
     )
@@ -794,7 +815,9 @@ def _run_assignment(
         )
         store.add_event(instance_id, event_type, detail=args.text)
         if action == "question":
-            print("Question recorded. No live AI instructor is configured.")
+            print(
+                "Question recorded. For AI guidance, use `apprentice assignment tutor`."
+            )
         else:
             print("Learner explanation recorded.")
         return 0
@@ -1706,7 +1729,7 @@ def _run_assessment(
             decision=decision_kind,
             explanation=args.explanation,
             evidence_ids=tuple(args.evidence_id or ()),
-            criterion_id=args.criterion_id,
+            criterion_id=args.criterion,
             override_rationale=args.override_rationale,
             final_outcome=final_outcome,
         )
@@ -3227,6 +3250,20 @@ def _build_parser() -> argparse.ArgumentParser:
             leaf.add_argument("work_reference")
         _add_common_options(leaf)
 
+    assignment_tutor = assignment_commands.add_parser(
+        "tutor", help="ask the AI Instructor for guidance, never code (asks first)"
+    )
+    assignment_tutor.add_argument("instance_id")
+    assignment_tutor.add_argument("--question", required=True)
+    assignment_tutor.add_argument(
+        "--context-file",
+        type=Path,
+        action="append",
+        default=[],
+        help="a file of yours, such as your code, to send as context (repeatable)",
+    )
+    _add_consent_options(assignment_tutor)
+
     assessment_parser = command(
         "assessment", "manage local assessment definitions and learner attempts"
     )
@@ -3393,6 +3430,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     assessment_results.add_argument("instance_id")
     _add_common_options(assessment_results)
+    assessment_evaluate = assessment_commands.add_parser(
+        "evaluate",
+        help="have the AI Test Evaluator explain results and draft findings "
+        "for human review (asks first)",
+    )
+    assessment_evaluate.add_argument("instance_id")
+    _add_consent_options(assessment_evaluate)
     assessment_review = assessment_commands.add_parser(
         "review", help="append an explicit local human review decision"
     )
@@ -4167,7 +4211,7 @@ class _AgentSession:
         environment: LocalEnvironment,
         services: LocalServices,
     ) -> None:
-        if args.output is not None and args.output.exists():
+        if getattr(args, "output", None) is not None and args.output.exists():
             raise InvalidInputError(f"Output file {args.output} already exists.")
         document = services.providers()
         providers = ProviderRegistry()
@@ -4274,6 +4318,8 @@ def _run_agent(
             caller_permissions=definition.permissions,
         )
     )
+    if definition.agent_id == INSTRUCTOR_ID:
+        _refuse_instructor_code(session, result)
     handoffs: list[HandoffResult] = []
     dispatched = True
     if result.status == ExecutionStatus.COMPLETED and definition.handoffs:
@@ -4310,6 +4356,156 @@ def _run_agent(
     return session.finish(
         agent_console.agent_document(result, tuple(handoffs)), succeeded
     )
+
+
+def _refuse_instructor_code(
+    session: _AgentSession, result: AgentExecutionResult
+) -> None:
+    """Never show an Instructor reply that contains code (BUSINESS-003, Q-039).
+
+    Applied wherever the Instructor runs, so `agent run instructor` cannot
+    bypass it. The run is recorded as failed and the reply is not printed.
+    """
+    if result.status != ExecutionStatus.COMPLETED:
+        return
+    reason = code_in_reply(result.output)
+    if reason is None:
+        return
+    session.store.update(
+        result.execution_id,
+        status=ExecutionStatus.FAILED,
+        failure_kind="code_in_reply",
+    )
+    kind = reason.split(" (", 1)[0]
+    raise ExternalCommandError(
+        f"The Instructor's reply contained code ({kind}), so it was not shown "
+        "and nothing was recorded. Ask again, perhaps about a smaller step."
+    )
+
+
+def _assignment_tutor(
+    args: argparse.Namespace, environment: LocalEnvironment, services: LocalServices
+) -> int:
+    """Guidance from the Instructor, recorded as AI assistance (FEATURE-023)."""
+    store = LocalAssignmentStore(environment)
+    instance = store.get_instance(args.instance_id)
+    store.require_active(instance)
+    assignment = store.get_assignment(
+        instance.assignment_id, instance.assignment_version
+    )
+    level = tutoring_level(instance)
+    attempt = instance.current_attempt
+    inputs = instructor_inputs(assignment, instance, level)
+    definition = AgentRegistry().get(INSTRUCTOR_ID)
+    agent_console.check_agent_inputs(definition, args.question, inputs)
+    context = agent_console.load_context_files(args.context_file)
+    session = _AgentSession(args, environment, services)
+    session.consent(
+        agent_console.agent_consent(
+            session.provider_label, definition, args.question, inputs, context
+        )
+        + f"\nThe reply is recorded on your attempt as {LEVEL_NAMES[level]}, "
+        "from an AI provider."
+    )
+    result = session.runtime.execute(
+        AgentExecutionRequest(
+            agent_id=definition.agent_id,
+            task=args.question,
+            inputs=inputs,
+            context=context,
+            provider_id=session.provider_id,
+            caller_permissions=definition.permissions,
+        )
+    )
+    if result.status != ExecutionStatus.COMPLETED:
+        raise ExternalCommandError(
+            f"The Instructor did not reply ({result.status.value}): "
+            f"{result.failure_message or 'no detail'}. Nothing was recorded."
+        )
+    _refuse_instructor_code(session, result)
+    guidance = guidance_text(result.output)
+    store.record_ai_guidance(
+        instance.instance_id,
+        args.question,
+        guidance,
+        level,
+        agent=f"{definition.agent_id} {definition.version} via {session.provider_id}",
+        expected_attempt_id=attempt.attempt_id,
+        expected_replies=attempt.ai_guidance_count,
+    )
+    print(guidance)
+    print(
+        f"\nRecorded as {LEVEL_NAMES[level]} from an AI provider.",
+        file=sys.stderr,
+    )
+    return 0
+
+
+def _assessment_evaluate(
+    args: argparse.Namespace, environment: LocalEnvironment, services: LocalServices
+) -> int:
+    """Test results explained and findings drafted for human review (Q-040)."""
+    store = LocalAssessmentStore(environment)
+    instance = store.get_instance(args.instance_id)
+    require_evaluable(instance)
+    assessment = store.get_assessment_for_instance(instance.instance_id)
+    inputs = evaluator_inputs(assessment, instance)
+    definition = AgentRegistry().get(TEST_EVALUATOR_ID)
+    task = (
+        "Explain the recorded test results for this assessment attempt and draft "
+        "findings for the rubric criteria they let you judge."
+    )
+    agent_console.check_agent_inputs(definition, task, inputs)
+    session = _AgentSession(args, environment, services)
+    session.consent(
+        agent_console.agent_consent(
+            session.provider_label, definition, task, inputs, ()
+        )
+        + "\nNo files are sent. Drafted findings are recorded as AI "
+        "interpretations, and the result then needs human review."
+    )
+    result = session.runtime.execute(
+        AgentExecutionRequest(
+            agent_id=definition.agent_id,
+            task=task,
+            inputs=inputs,
+            provider_id=session.provider_id,
+            caller_permissions=definition.permissions,
+        )
+    )
+    if result.status != ExecutionStatus.COMPLETED:
+        raise ExternalCommandError(
+            f"The Test Evaluator did not reply ({result.status.value}): "
+            f"{result.failure_message or 'no detail'}. Nothing was recorded."
+        )
+    findings = draft_findings(assessment, instance, result.output, definition.version)
+    updated = store.evaluate(
+        instance.instance_id,
+        findings,
+        decided_by=f"{INTERPRETER_PREFIX} {definition.version}",
+    )
+    outcome = updated.current_attempt.result
+    assert outcome is not None
+    output = cast(dict[str, object], result.output)
+    print(str(output["explanation"]).strip())
+    print("\nDraft findings (AI interpretations, advisory):")
+    if not findings:
+        print("  none; the evidence did not let it judge any criterion")
+    for finding in findings:
+        print(
+            f"  {finding.criterion_id}: {finding.outcome.value} "
+            f"({finding.confidence.value} confidence) — {finding.explanation}"
+        )
+    print(f"\nOutcome: {outcome.outcome.value}")
+    for limitation in outcome.limitations:
+        print(f"  - {limitation}")
+    print(
+        "\nAccept or reject each finding with `apprentice assessment review "
+        f"{instance.instance_id} --reviewer NAME --decision accept_finding|"
+        "reject_finding --criterion ID --explanation TEXT "
+        "--override-rationale TEXT`."
+    )
+    return 0
 
 
 def _run_workflow(
@@ -4423,6 +4619,10 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return _run_statistics(args, environment)
     elif command_name == "privacy":
         return _run_privacy(args, environment, interactive)
+    elif command_name == "assignment" and args.assignment_command == "tutor":
+        return _assignment_tutor(args, environment, services)
+    elif command_name == "assessment" and args.assessment_command == "evaluate":
+        return _assessment_evaluate(args, environment, services)
     elif command_name == "assignment":
         return _run_assignment(args, environment, interactive)
     elif command_name == "assessment":

@@ -6,11 +6,13 @@ This specification describes the local CLI implementation. It follows
 the project charter and system architecture, and its CLI-specific decisions are
 recorded in [ADR 0011](architecture/decisions/0011-initial-cli-and-environment.md).
 The CLI manages configuration and local registrations and provides a bounded
-local assignment workflow; it is not an AI instructor, assessment system, or
-provider adapter.
+local assignment workflow. It calls an AI provider only from `agent run`,
+`workflow run`, `assignment tutor`, and `assessment evaluate`, each after
+showing what will be sent and asking (Q-034), and runs learner code only in
+`assessment verification run` (ADR 0005).
 
-The CLI does not execute AI providers or student code, download packages,
-automatically transmit telemetry, or infer proficiency. It supports local
+The CLI does not download packages other than pinned sandbox images through
+`sandbox pull`, automatically transmit telemetry, or infer proficiency. It supports local
 feedback reports, content proposals, purpose-specific privacy settings, and
 human-entered aggregate candidates. An assignment record does not imply that
 code was tested or a competency demonstrated.
@@ -81,6 +83,8 @@ apprentice curriculum export|import
 apprentice [--path ENVIRONMENT] assignment list|generate|show|approve|start
                      |status|hint|question|explain|assistance|submit|complete
                      |pause|resume|retry|abandon|history
+apprentice [--path ENVIRONMENT] assignment tutor INSTANCE --question TEXT
+                     [--context-file FILE]... [--provider ID] [--yes]
 apprentice [--path ENVIRONMENT] learning path|next|gaps|history|explain
                      |plan|recommend|accept|reject|defer|import|export
 apprentice [--path ENVIRONMENT] retention status|list|due
@@ -201,13 +205,13 @@ require explicit local approval before starting. The commands provide
 progressive static hints, record learner interactions and assistance, and
 preserve retries and evidence references under `.apprentice/assignments/`.
 
-These commands do not call an AI provider, modify or inspect workspace files,
-or run tests, compilers, scripts, or learner code. `submit` records only the
+Apart from `tutor`, these commands do not call an AI provider. None of them
+modify or inspect workspace files, or run tests, compilers, scripts, or
+learner code. `submit` records only the
 learner-provided work reference; `complete` is an explicit workflow status and
-not a verification or competency result. The repository has no packaged Go
-competency taxonomy, sandbox, or educational agent definitions, so generation
-requires a locally authored/reviewed competency mapping and execution or
-provider-driven instruction is unavailable. See the
+not a verification or competency result. `tutor` asks the Instructor agent
+for guidance on the attempt, never code, and records the reply as A2 or A3
+assistance from an AI provider (Q-037 to Q-039). See the
 [Assignment specification](ASSIGNMENT_SPECIFICATION.md).
 
 ### Assessments
@@ -223,7 +227,7 @@ assistance, criterion findings, human review decisions, and retakes.
 The current `assessment` commands are `list`, `catalog`, `import`, `show`,
 `plan`, `validate`, `publish`, `start`, `submit`, `status`, `history`,
 `results`, `review`, `retake`, `export`, `delete`, `evidence add`, `explain`,
-`assistance add`, `verification add`, and `verification run`.
+`assistance add`, `verification add`, `verification run`, and `evaluate`.
 `catalog` lists the definitions that ship with OpenApprentice, and
 `import --bundled ASSESSMENT_ID [--version VERSION]` copies one into the local
 store; `import DEFINITION.json` reads a file instead. Import accepts a `draft`
@@ -241,10 +245,15 @@ sandboxed. `verification run INSTANCE --requirement REQ [--project DIR]
 in the container sandbox and records the result, its isolation, the
 runtime, the pinned image digest, and the limits. `--unisolated` runs the
 learner's own project on the host, recorded as `isolation: none`, and is
-accepted only when no container runtime is usable. Criterion findings and
-evaluation are still a typed Python API workflow (Q-026). No
-assessment-specific AI agent or automated grader is available. Passing
-an assessment does not award competency proficiency or mastery. See the
+accepted only when no container runtime is usable. `evaluate INSTANCE
+[--provider ID] [--yes]` asks the Test Evaluator agent to explain a
+submitted attempt's recorded results and draft criterion findings; it sends
+criteria, verifications, and evidence records but no learner files, and asks
+first (Q-034, Q-040). The drafts are recorded as AI interpretations, so the
+result requires human review; accept or reject each with `review --decision
+accept_finding|reject_finding --criterion ID --override-rationale TEXT`. Accepted drafts do not become
+competency evidence (Q-041). Passing an assessment does not award competency
+proficiency or mastery. See the
 [Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,
 examples, privacy boundaries, and incomplete functionality.
 

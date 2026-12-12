@@ -22,7 +22,7 @@ was mastered.
 | Section 12 Assignment Engine | `assignment_evidence_record` adapts assignment evidence into an assessment reference. | Imported assignment completion is always `unverified`; it does not prove correctness or independence. |
 | Agent Framework and providers | No assessment integration is enabled. | The generic Review Assistant output does not satisfy the assessment-specific evidence/rubric contract. |
 | Sandbox and execution | `assessment verification run` runs a `go test` requirement in the container sandbox (ADR 0005, FEATURE-021) and records the result. | Only test runners an adapter declares (Go: `go test`). `go vet` and course-provided test suites are not run. The evaluation engine itself never executes code. |
-| CLI | Local import, validation, publication, start, evidence references, explanations, assistance, `go test` results from `go test -json` output, submission references, status, history, results, review, retake, export, and deletion are exposed. | Criterion findings and evaluation are a typed Python API workflow until the WORK-006 agent drafts findings for human confirmation (Q-026). |
+| CLI | Local import, validation, publication, start, evidence references, explanations, assistance, `go test` results from `go test -json` output, submission references, evaluation drafted by the Test Evaluator, status, history, results, review, retake, export, and deletion are exposed. | Findings entered directly by a person remain a typed Python API workflow. Accepted AI-drafted findings do not become competency evidence (Q-041). |
 
 These are implementation boundaries rather than claims that future systems
 exist. In particular, provider permission profiles are not an execution
@@ -182,13 +182,9 @@ check rather than silently replacing records.
 
 ## AI and provider limitations
 
-No live AI assessment is implemented. The repository's Review Assistant
-returns general review findings but does not produce criterion IDs,
-assessment evidence references, confidence, limitations, and follow-up
-verification in the contract required here. The runtime has no assessment
-agent definition, and the CLI intentionally does not invoke providers. The
-assessment evaluator treats AI-attributed findings as advisory and requires
-human review; it does not award competency mastery.
+The Test Evaluator is the only AI agent applied to assessments (FEATURE-023).
+The assessment evaluator treats AI-attributed findings as advisory and
+requires human review; it does not award competency mastery.
 
 An eventual AI integration must use `AgentRuntime` and the existing provider
 adapters, preserve evidence references, distinguish observations from
@@ -295,10 +291,28 @@ record has `isolation: none` and a limitation stating that the run had
 network access and the learner's environment. `--unisolated` is refused when
 a runtime is usable.
 
-Criterion findings and evaluation remain a typed API workflow. Findings are
-to be drafted by an AI agent (WORK-006) as advisory interpretations that a
-human confirms with `assessment review` (Q-026). There is no CLI command that
-fabricates missing evaluation data.
+## Drafted findings from the Test Evaluator
+
+`assessment evaluate INSTANCE` asks the Test Evaluator agent, through the
+selected provider, to explain a submitted attempt's recorded results and
+draft criterion findings (Q-026, Q-040). It sends the rubric criteria, the
+recorded verifications (requirement, method, status, diagnostics, toolchain
+version), and the evidence records (identifier, kind, competency, dimension,
+reliability, observation). It sends no learner files. The CLI shows what will
+be sent and asks first (Q-034).
+
+Each draft is checked against the attempt before anything is recorded: an
+unknown criterion or evidence identifier, two findings for one criterion, or
+evidence for another competency or dimension refuses the whole draft. An
+accepted draft becomes criterion findings interpreted by
+`ai:test_evaluator VERSION`, and the attempt is evaluated; AI
+interpretations always make the outcome `requires_human_review`. The command
+prints the explanation, the findings, and the outcome, and the learner or a
+reviewer accepts or rejects each finding with `assessment review`, which
+requires `--override-rationale` because the result needs review. An attempt
+that is not submitted, or already has a result, is refused before anything
+is sent. Accepted AI-drafted findings are not submitted as competency
+evidence (Q-041).
 
 ## Shipped catalog
 
@@ -386,8 +400,9 @@ conditions were met using the supplied records; it is not competency mastery.
 - Rootless Docker is not supported by the sandbox.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
 - The shipped catalog is a pilot of three Go assessments; the other Go competencies have none yet.
-- There is no assessment-specific AI agent.
-- The CLI cannot record criterion findings or run an evaluation; use the typed API until WORK-006.
+- The Test Evaluator sees recorded results only, never learner code (Q-040).
+- Only the Test Evaluator drafts findings from the CLI; findings a person enters directly still need the typed API.
+- Accepted AI-drafted findings do not become competency evidence (Q-041).
 - A `go test` result entered from the CLI is read from a learner-run output file; OpenApprentice does not confirm which code was tested.
 - Language versions can be recorded but are not checked against the Language Knowledge Model automatically.
 - Human reviewer IDs are labels; there is no identity or authorization service.

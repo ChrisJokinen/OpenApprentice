@@ -36,6 +36,13 @@ facts:
     evidence: [src/open_apprentice/assignments/generation.py, src/open_apprentice/assessment/evaluation.py, src/open_apprentice/adaptive_learning.py, src/open_apprentice/language_intelligence/engine.py]
     confidence: observed
     how: "Import scan of src/open_apprentice, 2026-12-07."
+    note: >-
+      Rescanned 2026-12-11 (WORK-006): the learning modules still do not
+      import agents; the new teaching package applies the Instructor and
+      Test Evaluator to assignment and assessment records from outside them.
+      assessment/execution.py imports providers.process, a subprocess helper,
+      for the sandbox (WORK-004), so the statement's "providers" clause no
+      longer holds literally; no learning module calls an AI provider.
 
   - id: F-004
     statement: >-

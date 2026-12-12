@@ -361,3 +361,20 @@ work_005_session:
     cli_smoke: "Real CLI, no provider request: no selected provider fails before consent; with --provider claude and no terminal the summary is shown and the run refused; approval list and history empty."
     not_run: "No real provider request was made (it would use the developer's subscription)."
 
+work_006_session:
+  id: work-006-2026-12-11
+  branch: feature/work-006-educational-agents
+  feature: FEATURE-023
+  status: implemented
+  discovery:
+    - "Observed: `assessment review` read args.criterion_id while the parser defines --criterion, so every review crashed; fixed to args.criterion."
+    - "Observed: assessment/execution.py imports providers.process (WORK-004), so F-003's providers clause is stale; noted on F-003."
+  decisions: "Q-037 (tutor command), Q-038 (A2 then A3), Q-039 (schema plus code check), Q-040 (Test Evaluator drafts findings), all 2026-12-11. Q-041 open, non-blocking."
+  done:
+    - "Agent definitions instructor and test_evaluator: read_context only, no handoffs, no code output field."
+    - "teaching package: code_check, instructor inputs and level, test_evaluator inputs and draft validation."
+    - "AssignmentStore.record_ai_guidance and require_active."
+    - "CLI: assignment tutor, assessment evaluate; both reuse the WORK-005 consent prompt."
+    - "Docs: README, AGENT_FRAMEWORK, ARCHITECTURE, ASSIGNMENT_SPECIFICATION, ASSESSMENT_SPECIFICATION, CLI_SPECIFICATION, GETTING_STARTED."
+  verification:
+    not_run: "No real provider request was made (it would use the developer's subscription)."
