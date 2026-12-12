@@ -6,6 +6,7 @@ import builtins
 import hashlib
 import json
 import re
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from importlib.resources import files
@@ -37,6 +38,7 @@ from open_apprentice.errors import (
 )
 from open_apprentice.knowledge.models import JsonValue, LanguageKnowledge
 from open_apprentice.knowledge.store import JsonKnowledgeStore
+from open_apprentice.local import mutation_lock
 
 _MAX_IMPORT_BYTES = 5 * 1024 * 1024
 
@@ -103,6 +105,9 @@ def validate_review_event(value: object) -> None:
         or value["schema_version"] != REVIEW_EVENT_SCHEMA_VERSION
     ):
         raise ConfigurationError("Curriculum review event has an invalid shape.")
+    statuses = {status.value for status in CurriculumStatus}
+    if value["from_status"] not in statuses or value["to_status"] not in statuses:
+        raise ConfigurationError("Curriculum review event has an unknown status.")
 
 
 class LocalCurriculumStore:
@@ -191,6 +196,18 @@ class LocalCurriculumStore:
         return f"{major}.{minor}.{patch + 1}", latest.curriculum_version
 
     def save_proposal(
+        self, curriculum: Curriculum, knowledge: LanguageKnowledge
+    ) -> Path:
+        with self._lock():
+            return self._save_proposal(curriculum, knowledge)
+
+    def _lock(self) -> AbstractContextManager[None]:
+        # The lock every record store shares, so a migration never races a write.
+        return mutation_lock(
+            safe_child(self.environment.control, "tmp", "mutations.lock")
+        )
+
+    def _save_proposal(
         self, curriculum: Curriculum, knowledge: LanguageKnowledge
     ) -> Path:
         if curriculum.status not in {
@@ -963,11 +980,12 @@ class LocalCurriculumStore:
         created_at = cast(str, event["created_at"])
         event_id = cast(str, event["event_id"])
         path = safe_child(directory, f"{created_at.replace(':', '-')}-{event_id}.json")
-        atomic_write(
-            path,
-            json.dumps(event, indent=2, ensure_ascii=False) + "\n",
-            overwrite=False,
-        )
+        with self._lock():
+            atomic_write(
+                path,
+                json.dumps(event, indent=2, ensure_ascii=False) + "\n",
+                overwrite=False,
+            )
         return path
 
 

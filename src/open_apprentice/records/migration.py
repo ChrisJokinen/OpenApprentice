@@ -142,9 +142,20 @@ def check_records(
 ) -> CompatibilityReport:
     """Read every local record and report whether this CLI can use it."""
     index = _index(STEPS if steps is None else steps)
-    return CompatibilityReport(
-        tuple(_check(environment, relative, index) for relative in _walk(environment))
+    errors: list[OSError] = []
+    records = [
+        _check(environment, relative, index) for relative in _walk(environment, errors)
+    ]
+    # A directory that cannot be listed hides its records; never report it clean.
+    records.extend(
+        RecordReport(
+            _relative(environment, error),
+            RecordStatus.INVALID,
+            f"directory not readable: {_reason(error)}; its records were not checked",
+        )
+        for error in errors
     )
+    return CompatibilityReport(tuple(records))
 
 
 def prepare_migration(
@@ -174,40 +185,67 @@ def prepare_migration(
 
 def apply_migration(
     environment: LocalEnvironment,
+    report: CompatibilityReport,
     prepared: Sequence[PreparedRecord],
     steps: Sequence[MigrationStep] | None = None,
 ) -> Path:
-    """Back up the originals and write the migrated records; return the backup."""
+    """Back up the originals and write the migrated records; return the backup.
+
+    `report` is the check the migration was planned from: if any record was
+    added, removed, or changed since then, nothing is written.
+    """
     with _locked(environment):
         again = check_records(environment, steps)
-        planned = {(item.report.path, item.report.digest) for item in prepared}
-        current = {(item.path, item.digest) for item in again.migratable}
-        if again.problems or planned != current:
+        if again.problems or _snapshot(again) != _snapshot(report):
             raise InvalidInputError(
                 "Local records changed since the migration was planned. Nothing "
                 "was changed; run `apprentice records migrate` again."
             )
         backup = _backup(environment, prepared)
-        written: list[PreparedRecord] = []
+        # Tracked before each write: atomic_write can fail after replacing.
+        attempted: list[PreparedRecord] = []
         try:
             for item in prepared:
+                attempted.append(item)
                 atomic_write(_path(environment, item.report.path), _text(item))
-                written.append(item)
         except BaseException:
-            for item in written:
-                atomic_write(_path(environment, item.report.path), item.original_text)
+            _restore(environment, attempted)
             raise
     return backup
+
+
+def _snapshot(report: CompatibilityReport) -> set[tuple[str, RecordStatus, str | None]]:
+    return {(item.path, item.status, item.digest) for item in report.records}
+
+
+def _restore(
+    environment: LocalEnvironment, attempted: Sequence[PreparedRecord]
+) -> None:
+    """Put back every original; keep going past one that fails."""
+    failures: list[str] = []
+    for item in attempted:
+        try:
+            atomic_write(_path(environment, item.report.path), item.original_text)
+        except Exception as exc:  # noqa: BLE001 - restore the rest regardless
+            failures.append(f"{item.report.path} ({_reason(exc)})")
+    if failures:
+        raise ConfigurationError(
+            "The migration failed and these records could not be restored: "
+            + "; ".join(failures)
+            + ". Their originals are in the migration backup folder."
+        )
 
 
 # Checking ------------------------------------------------------------------
 
 
-def _walk(environment: LocalEnvironment) -> Iterator[str]:
+def _walk(environment: LocalEnvironment, errors: list[OSError]) -> Iterator[str]:
     control = environment.control
     if not control.is_dir() or control.is_symlink():
         return
-    for directory, directories, files in os.walk(control, followlinks=False):
+    for directory, directories, files in os.walk(
+        control, onerror=errors.append, followlinks=False
+    ):
         here = Path(directory)
         if here == control:
             directories[:] = [d for d in directories if d not in EXCLUDED_DIRECTORIES]
@@ -439,6 +477,12 @@ def _locked(environment: LocalEnvironment) -> ExitStack:
         stack.close()
         raise
     return stack
+
+
+def _relative(environment: LocalEnvironment, error: OSError) -> str:
+    if error.filename is None:
+        return "."
+    return Path(error.filename).relative_to(environment.control).as_posix()
 
 
 def _path(environment: LocalEnvironment, relative: str) -> Path:

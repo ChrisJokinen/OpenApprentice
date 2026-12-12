@@ -246,6 +246,8 @@ links:
       - src/open_apprentice/refresher/store.py
       - src/open_apprentice/feedback/store.py
       - src/open_apprentice/environment.py
+      - src/open_apprentice/cli/app.py
+      - src/open_apprentice/language_intelligence/cache.py
     tests:
       - tests/unit/test_records.py
     status: implemented

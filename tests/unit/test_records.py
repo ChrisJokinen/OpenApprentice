@@ -8,20 +8,33 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import os
 from collections.abc import Callable
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 import yaml
 
 from open_apprentice.cli import main
+from open_apprentice.curriculum.store import (
+    _REVIEW_EVENT_FIELDS,
+    validate_review_event,
+)
 from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.errors import (
     ConfigurationError,
     InvalidInputError,
     UnsupportedEnvironmentError,
 )
+from open_apprentice.feedback.models import (
+    FeedbackCategory,
+    FeedbackPurpose,
+    new_feedback_report,
+)
 from open_apprentice.feedback.store import LocalFeedbackStore
+from open_apprentice.language_intelligence.engine import LanguageDiscoveryEngine
+from open_apprentice.language_intelligence.registry import LanguageAdapterRegistry
 from open_apprentice.records import kinds, migration
 from open_apprentice.records.kinds import RECORD_KINDS, Document, kind_for
 from open_apprentice.records.migration import (
@@ -31,6 +44,7 @@ from open_apprentice.records.migration import (
     check_records,
     prepare_migration,
 )
+from tests.unit.test_language_adapters import PhpLikeAdapter, _php_project
 from tests.unit.test_teaching_cli import assignment, submitted  # noqa: F401
 
 SESSION = "records/sessions/session-1.json"
@@ -191,6 +205,122 @@ def test_ac2_each_problem_is_reported(
     assert "unrecognized: notes.txt" in out
 
 
+def test_a_linked_config_is_reported_not_refused(
+    environment: LocalEnvironment,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    config = environment.control / "config.yaml"
+    elsewhere = tmp_path / "config.yaml"
+    elsewhere.write_bytes(config.read_bytes())
+    config.unlink()
+    config.symlink_to(elsewhere)
+
+    assert _run(environment, "check") == 1
+    out = capsys.readouterr().out
+    assert "invalid: config.yaml" in out
+    assert "symbolic link" in out
+    assert "student.yaml" not in out  # the rest were still checked: all current
+    assert _run(environment, "migrate", "--apply", "--yes") == 4
+
+
+@pytest.mark.skipif(
+    not hasattr(os, "geteuid") or os.geteuid() == 0,
+    reason="needs POSIX permissions that bind the current user",
+)
+def test_an_unreadable_directory_is_invalid_not_skipped(
+    environment: LocalEnvironment,
+) -> None:
+    _write_session(environment)
+    sessions = environment.control / "records/sessions"
+    sessions.chmod(0)
+    try:
+        report = check_records(environment)
+    finally:
+        sessions.chmod(0o700)
+
+    (item,) = report.problems
+    assert item.path == "records/sessions"
+    assert item.status == RecordStatus.INVALID
+    assert "not readable" in item.detail
+    assert report.exit_status == 1
+
+
+def _current_status(environment: LocalEnvironment, relative: str) -> RecordStatus:
+    (item,) = [i for i in check_records(environment).records if i.path == relative]
+    return item.status
+
+
+def test_feedback_records_are_checked_by_their_store_rules(
+    environment: LocalEnvironment,
+) -> None:
+    store = LocalFeedbackStore(environment)
+    report = new_feedback_report(
+        feedback_id=str(uuid4()),
+        category=FeedbackCategory.DOCUMENTATION_PROBLEM,
+        component="docs",
+        description="The explanation is unclear.",
+    )
+    store.create_report(report)
+    relative = f"feedback/reports/{report.feedback_id}.json"
+    path = environment.control / relative
+    assert _current_status(environment, relative) == RecordStatus.CURRENT
+
+    document = json.loads(path.read_text())
+    other = {purpose.value for purpose in FeedbackPurpose} - {document["purpose"]}
+    document["purpose"] = sorted(other)[0]  # schema-valid, wrong for its category
+    path.write_text(json.dumps(document))
+
+    assert _current_status(environment, relative) == RecordStatus.INVALID
+
+
+def test_discovery_findings_must_cite_known_evidence(
+    environment: LocalEnvironment, tmp_path: Path
+) -> None:
+    registry = LanguageAdapterRegistry(builtins=())
+    registry.register(PhpLikeAdapter)
+    LanguageDiscoveryEngine(environment, registry=registry).discover(
+        project_path=_php_project(tmp_path)
+    )
+    relative = "cache/language-intelligence/discovery/phplike.json"
+    path = environment.control / relative
+    assert _current_status(environment, relative) == RecordStatus.CURRENT
+
+    document = json.loads(path.read_text())
+    document["evidence"].append(dict(document["evidence"][0]))
+    path.write_text(json.dumps(document))
+
+    assert _current_status(environment, relative) == RecordStatus.INVALID
+
+
+def test_unlocked_writers_now_wait_for_the_migration_lock(
+    environment: LocalEnvironment, tmp_path: Path
+) -> None:
+    registry = LanguageAdapterRegistry(builtins=())
+    registry.register(PhpLikeAdapter)
+    engine = LanguageDiscoveryEngine(environment, registry=registry)
+    result = engine.discover(project_path=_php_project(tmp_path))
+    path = environment.control / "cache/language-intelligence/discovery/phplike.json"
+    before = path.read_bytes()
+
+    with migration._locked(environment):
+        with pytest.raises(InvalidInputError, match="Another OpenApprentice"):
+            engine.cache.save("phplike", result.to_dict())
+        with pytest.raises(InvalidInputError, match="Another OpenApprentice"):
+            engine.cache.invalidate("phplike")
+
+    assert path.read_bytes() == before
+
+
+def test_review_events_must_name_known_statuses() -> None:
+    event = {field: None for field in _REVIEW_EVENT_FIELDS}
+    event.update(schema_version=1, from_status="draft", to_status="under_review")
+    validate_review_event(event)
+
+    with pytest.raises(ConfigurationError, match="unknown status"):
+        validate_review_event({**event, "to_status": "shipped"})
+
+
 def test_a_current_record_that_fails_validation_is_invalid(
     environment: LocalEnvironment,
 ) -> None:
@@ -346,12 +476,13 @@ def test_ac8_a_record_changed_after_planning_refuses(
 ) -> None:
     _upgrade(monkeypatch)
     path = _write_session(environment)
-    prepared = prepare_migration(environment, check_records(environment))
+    report = check_records(environment)
+    prepared = prepare_migration(environment, report)
     path.write_text(json.dumps({"schema_version": 1, "session_id": "s-2"}))
     before = _snapshot(environment)
 
     with pytest.raises(InvalidInputError, match="changed since"):
-        apply_migration(environment, prepared)
+        apply_migration(environment, report, prepared)
 
     assert _snapshot(environment) == before
 
@@ -361,7 +492,8 @@ def test_ac8_a_failed_write_restores_the_originals(
 ) -> None:
     _upgrade(monkeypatch)
     _write_session(environment)
-    prepared = prepare_migration(environment, check_records(environment))
+    report = check_records(environment)
+    prepared = prepare_migration(environment, report)
     before = _snapshot(environment)
     real_write = migration.atomic_write
     calls: list[Path] = []
@@ -376,7 +508,62 @@ def test_ac8_a_failed_write_restores_the_originals(
     monkeypatch.setattr(migration, "atomic_write", failing_write)
 
     with pytest.raises(OSError, match="disk full"):
-        apply_migration(environment, prepared)
+        apply_migration(environment, report, prepared)
+
+    after = _snapshot(environment)
+    assert {k: v for k, v in after.items() if not k.startswith("backups/")} == before
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda control: (control / "notes.txt").write_text("added"),
+        lambda control: (control / "state.json").write_text(
+            (control / "state.json").read_text() + " "
+        ),
+        lambda control: (control / "courses/registry.yaml").unlink(),
+    ],
+    ids=["added", "current-record-edited", "removed"],
+)
+def test_ac8_any_record_changed_after_planning_refuses(
+    environment: LocalEnvironment,
+    monkeypatch: pytest.MonkeyPatch,
+    change: Callable[[Path], object],
+) -> None:
+    _upgrade(monkeypatch)
+    _write_session(environment)
+    report = check_records(environment)
+    prepared = prepare_migration(environment, report)
+    change(environment.control)
+    before = _snapshot(environment)
+
+    with pytest.raises(InvalidInputError, match="changed since"):
+        apply_migration(environment, report, prepared)
+
+    assert _snapshot(environment) == before
+
+
+def test_ac8_a_write_that_fails_after_replacing_is_restored(
+    environment: LocalEnvironment, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _upgrade(monkeypatch)
+    _write_session(environment)
+    report = check_records(environment)
+    prepared = prepare_migration(environment, report)
+    before = _snapshot(environment)
+    real_write = migration.atomic_write
+    failed: list[Path] = []
+
+    def write_then_fail(path: Path, data: str, *, overwrite: bool = True) -> None:
+        real_write(path, data, overwrite=overwrite)
+        if path.name != "manifest.json" and not failed:
+            failed.append(path)
+            raise OSError("chmod failed after the replace")
+
+    monkeypatch.setattr(migration, "atomic_write", write_then_fail)
+
+    with pytest.raises(OSError, match="after the replace"):
+        apply_migration(environment, report, prepared)
 
     after = _snapshot(environment)
     assert {k: v for k, v in after.items() if not k.startswith("backups/")} == before

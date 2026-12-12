@@ -33,7 +33,13 @@ from open_apprentice.environment import (
     packaged_validator,
     validate_document,
 )
+from open_apprentice.feedback.models import (
+    AggregateEvent,
+    ContentProposal,
+    FeedbackReport,
+)
 from open_apprentice.knowledge.models import LanguageKnowledge
+from open_apprentice.language_intelligence.cache import validate_evidence_references
 from open_apprentice.refresher.store import LocalMigrationPlanStore
 
 Document = dict[str, object]
@@ -154,7 +160,7 @@ RECORD_KINDS: tuple[RecordKind, ...] = (
     _kind(
         "language_discovery",
         rf"cache/language-intelligence/discovery/{_NAME}\.json",
-        _contract("language_discovery"),
+        _contract("language_discovery", validate_evidence_references),
         contract="language_discovery",
     ),
     _kind(
@@ -214,19 +220,19 @@ RECORD_KINDS: tuple[RecordKind, ...] = (
     _kind(
         "feedback_report",
         rf"feedback/reports/{_NAME}\.json",
-        _contract("feedback_report"),
+        _loader(FeedbackReport.from_dict),
         contract="feedback_report",
     ),
     _kind(
         "aggregate_feedback",
         rf"feedback/aggregates/{_NAME}\.json",
-        _contract("aggregate_feedback"),
+        _loader(AggregateEvent.from_dict),
         contract="aggregate_feedback",
     ),
     _kind(
         "content_proposal",
         rf"feedback/proposals/{_NAME}\.json",
-        _contract("content_proposal"),
+        _loader(ContentProposal.from_dict),
         contract="content_proposal",
     ),
     _kind(

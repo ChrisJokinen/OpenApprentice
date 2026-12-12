@@ -471,9 +471,11 @@ and `backups/`, without following symbolic links, and reports each one that
 is not current: `migratable` (an older version this CLI can migrate),
 `newer` (written by a newer OpenApprentice; never downgraded), `no_path` (an
 older version with no migration), `invalid` (unreadable, a symbolic link, not
-an object, no schema version, or failing validation), or `unrecognized` (not
-a known kind of record; listed, not checked). Current records are validated
-with the same schema and loader their store uses. The exit status is 4 if
+an object, no schema version, or failing validation; a directory that
+cannot be listed is reported invalid too), or `unrecognized` (not a known
+kind of record; listed, not checked). Current records are validated with the
+same schema and loader their store uses. A linked `config.yaml` is reported
+like any other record rather than stopping the check. The exit status is 4 if
 any record has a version this CLI cannot use, otherwise 1 if any is invalid,
 otherwise 0 (FEATURE-025).
 
@@ -484,10 +486,11 @@ memory and checks that the step set the new version and removed only the
 fields it declares, so recorded history is kept; and validates every result.
 It then asks for confirmation (`--yes` skips the question; with no terminal
 and no `--yes` it refuses with exit status 2). Before writing, it re-reads the
-records under the store locks and refuses if any changed, and copies each
+records under the store locks, which every record writer takes, and refuses
+if any record was added, removed, or changed since the plan; it copies each
 original to `.apprentice/backups/migration-<UTC time>/` with a
 `manifest.json` naming each record's kind, versions, steps, and SHA-256
-digest (Q-044). A failed write restores the originals already replaced.
+digest (Q-044). A failed write restores every original it may have replaced.
 Backups are never deleted automatically.
 
 No record schema has changed yet, so this release has no migration steps

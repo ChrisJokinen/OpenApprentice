@@ -649,7 +649,7 @@ def _migrate_records(args: argparse.Namespace, context: CommandContext) -> int:
             "Migration cancelled; nothing was changed. Use `--yes` to approve "
             "automation."
         )
-    backup = apply_migration(environment, prepared)
+    backup = apply_migration(environment, report, prepared)
     print(f"Migrated {len(prepared)} record(s). The originals are in {backup}.")
     print(
         "The backup holds copies of your private records and is never deleted "

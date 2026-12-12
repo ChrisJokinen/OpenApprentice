@@ -318,6 +318,18 @@ class LocalEnvironment:
                 f"No OpenApprentice environment at {self.root}; run `apprentice init`."
             )
 
+    def require_control_directory(self) -> None:
+        """Like require_initialized, but a linked or broken config.yaml passes.
+
+        `records check` must report such a record rather than stop on it; it
+        reads every file without following links.
+        """
+        config = self.control / "config.yaml"
+        if not self.control.is_dir() or not (config.is_symlink() or config.exists()):
+            raise MissingConfigurationError(
+                f"No OpenApprentice environment at {self.root}; run `apprentice init`."
+            )
+
 
 def resolve_workspace(environment: LocalEnvironment, path: Path) -> Path:
     if path.is_symlink():

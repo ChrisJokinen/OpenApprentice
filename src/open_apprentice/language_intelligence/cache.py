@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from contextlib import AbstractContextManager
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,7 @@ from open_apprentice.language_intelligence.registry import (
     LanguageAdapterRegistry,
     language_registry,
 )
+from open_apprentice.local import mutation_lock
 
 
 class DiscoveryCache:
@@ -38,17 +40,26 @@ class DiscoveryCache:
         if not path.is_file():
             return None
         document = load_json(path, "language_discovery")
-        _validate_evidence_references(document)
+        validate_evidence_references(document)
         return document
 
     def save(self, language_id: str, result: Mapping[str, object]) -> None:
         path = self._path(language_id)
-        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        _validate_evidence_references(dict(result))
-        write_json(path, dict(result), "language_discovery")
+        validate_evidence_references(dict(result))
+        with self._lock():
+            path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            write_json(path, dict(result), "language_discovery")
 
     def invalidate(self, language_id: str) -> None:
-        self._path(language_id).unlink(missing_ok=True)
+        path = self._path(language_id)
+        with self._lock():
+            path.unlink(missing_ok=True)
+
+    def _lock(self) -> AbstractContextManager[None]:
+        # The lock every record store shares, so a migration never races a write.
+        return mutation_lock(
+            safe_child(self.environment.control, "tmp", "mutations.lock")
+        )
 
     def _path(self, language_id: str) -> Path:
         self.registry.get(language_id, "a discovery cache")
@@ -61,7 +72,8 @@ class DiscoveryCache:
         )
 
 
-def _validate_evidence_references(document: dict[str, Any]) -> None:
+def validate_evidence_references(document: dict[str, Any]) -> None:
+    """Refuse discovery findings that cite missing or duplicate evidence."""
     evidence = document.get("evidence")
     findings = document.get("findings")
     conflicts = document.get("conflict_details")

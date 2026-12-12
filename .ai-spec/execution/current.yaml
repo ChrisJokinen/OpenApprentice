@@ -417,3 +417,7 @@ work_011_session:
   verification:
     smoke: "Every record left by the full test suite's environments was classified; none unrecognized. Real CLI on a scratch environment: fresh check exit 0; newer config exit 4 and --apply refused."
     help_diff: "Only `records` help changed; 220 parsers."
+  review_pr_30:
+    - "Copilot, 8 comments, all confirmed and fixed: curriculum store (save_proposal, review events) and DiscoveryCache (save, invalidate) now take mutations.lock; rollback tracks a record before writing it and keeps restoring past a failed restore; apply compares the whole planning snapshot (added, removed, changed records); os.walk errors are reported invalid; records check/migrate need only .apprentice/ and a config.yaml entry, so a linked config is reported; review events must name known statuses; discovery records are checked for evidence references; feedback reports, aggregates, and proposals use their model loaders."
+    - "Not changed: privacy settings already enforce the cohort minimum in the schema; agent approvals' status enum is in the schema."
+    - "Each fix was reverted alone and its new test failed. Tests: 30 in test_records.py."
