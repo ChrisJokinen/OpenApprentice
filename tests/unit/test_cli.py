@@ -35,7 +35,7 @@ def isolate_external_tool_detection(monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setattr("open_apprentice.environment.detect_command", unavailable)
     monkeypatch.setattr("open_apprentice.local.detect_environment", report)
-    monkeypatch.setattr("open_apprentice.cli.detect_environment", report)
+    monkeypatch.setattr("open_apprentice.cli.environment.detect_environment", report)
     monkeypatch.setattr(
         "open_apprentice.local.LocalServices.provider_status",
         lambda _self: [
@@ -372,7 +372,9 @@ def test_cli_reports_permission_errors_without_traceback(
     def deny_write(*args: object, **kwargs: object) -> None:
         raise PermissionError("denied", "init")
 
-    monkeypatch.setattr("open_apprentice.cli.initialize_environment", deny_write)
+    monkeypatch.setattr(
+        "open_apprentice.cli.environment.initialize_environment", deny_write
+    )
 
     assert main(["init", "--path", str(tmp_path / "learning")]) == 1
     output = capsys.readouterr().err

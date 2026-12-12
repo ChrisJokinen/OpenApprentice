@@ -378,3 +378,21 @@ work_006_session:
     - "Docs: README, AGENT_FRAMEWORK, ARCHITECTURE, ASSIGNMENT_SPECIFICATION, ASSESSMENT_SPECIFICATION, CLI_SPECIFICATION, GETTING_STARTED."
   verification:
     not_run: "No real provider request was made (it would use the developer's subscription)."
+
+work_015_session:
+  id: work-015-2026-12-12
+  branch: chore/work-015-cli-package
+  feature: FEATURE-024
+  status: implemented
+  discovery:
+    - "Observed: cli.py was 5,160 lines; _build_parser about 1,200 lines and _run about 500, with 15 commands handled inline in _run."
+    - "Observed: the parser's per-command blocks share no variables, so each became its own add_*_parser function without edits."
+    - "Observed: features 016 to 023 are merged but none is marked delivered in features/ or traceability; left for a separate synchronization."
+  done:
+    - "open_apprentice/cli/ package: app.py (parser in help order, dispatch, main), _common.py (shared options, prompts, logging, CommandContext), and 14 command-group modules."
+    - "Names shared between modules lost their leading underscore; _interactive became is_interactive to avoid shadowing the local variable."
+    - "Tests patch ProviderRegistry, detect_environment, initialize_environment, and detect_runtime in their new modules."
+    - "Spec citations of src/open_apprentice/cli.py repointed to the package modules; DEVELOPMENT.md says where commands live."
+  verification:
+    help_diff: "All 218 parsers' help text identical before and after (COLUMNS=100)."
+    not_run: "No wheel was built; setuptools is not installed in the venv. Package discovery is automatic (packages.find) and cli/ has an __init__.py."

@@ -53,7 +53,7 @@ conflicts:
     topic: CLI specification limitations predate Sections 11-14
     documented: "docs/CLI_SPECIFICATION.md line 484: this release does not provide lessons, assignments, assessments, or competency scores."
     observed: "The CLI provides assignment, assessment, competency, learning, and retention commands (src/open_apprentice/cli.py), and the same specification documents them from line 76."
-    evidence: [docs/CLI_SPECIFICATION.md, src/open_apprentice/cli.py]
+    evidence: [docs/CLI_SPECIFICATION.md, src/open_apprentice/cli/]
     confidence: confirmed
     severity: medium
     proposed_outcome: update-spec
@@ -126,7 +126,7 @@ conflicts:
       - src/open_apprentice/language_intelligence/documentation.py
       - src/open_apprentice/environment.py
       - src/open_apprentice/local.py
-      - src/open_apprentice/cli.py
+      - src/open_apprentice/cli/  # cli.py until WORK-015 split it
     confidence: confirmed
     severity: high
     proposed_outcome: fix-code

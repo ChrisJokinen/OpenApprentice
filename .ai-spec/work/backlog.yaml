@@ -164,7 +164,9 @@ items:
     rules: []
     blocked_by: []
     order: 3
-    status: proposed
+    feature: FEATURE-024
+    status: done
+    note: "Done 2026-12-12: cli.py (5,160 lines by then) became the open_apprentice.cli package, one module per command group; the largest is assessments.py at 911 lines. Help text for all 218 parsers is unchanged."
 
   - id: WORK-016
     title: Extend Go knowledge model coverage
