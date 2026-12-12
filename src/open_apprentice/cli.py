@@ -29,6 +29,7 @@ from open_apprentice.adaptive_learning import (
 from open_apprentice.agents import console as agent_console
 from open_apprentice.agents.models import (
     AgentExecutionRequest,
+    AgentExecutionResult,
     ExecutionStatus,
     HandoffResult,
     PendingAction,
@@ -4317,6 +4318,8 @@ def _run_agent(
             caller_permissions=definition.permissions,
         )
     )
+    if definition.agent_id == INSTRUCTOR_ID:
+        _refuse_instructor_code(session, result)
     handoffs: list[HandoffResult] = []
     dispatched = True
     if result.status == ExecutionStatus.COMPLETED and definition.handoffs:
@@ -4355,6 +4358,31 @@ def _run_agent(
     )
 
 
+def _refuse_instructor_code(
+    session: _AgentSession, result: AgentExecutionResult
+) -> None:
+    """Never show an Instructor reply that contains code (BUSINESS-003, Q-039).
+
+    Applied wherever the Instructor runs, so `agent run instructor` cannot
+    bypass it. The run is recorded as failed and the reply is not printed.
+    """
+    if result.status != ExecutionStatus.COMPLETED:
+        return
+    reason = code_in_reply(result.output)
+    if reason is None:
+        return
+    session.store.update(
+        result.execution_id,
+        status=ExecutionStatus.FAILED,
+        failure_kind="code_in_reply",
+    )
+    kind = reason.split(" (", 1)[0]
+    raise ExternalCommandError(
+        f"The Instructor's reply contained code ({kind}), so it was not shown "
+        "and nothing was recorded. Ask again, perhaps about a smaller step."
+    )
+
+
 def _assignment_tutor(
     args: argparse.Namespace, environment: LocalEnvironment, services: LocalServices
 ) -> int:
@@ -4366,6 +4394,7 @@ def _assignment_tutor(
         instance.assignment_id, instance.assignment_version
     )
     level = tutoring_level(instance)
+    attempt = instance.current_attempt
     inputs = instructor_inputs(assignment, instance, level)
     definition = AgentRegistry().get(INSTRUCTOR_ID)
     agent_console.check_agent_inputs(definition, args.question, inputs)
@@ -4393,19 +4422,7 @@ def _assignment_tutor(
             f"The Instructor did not reply ({result.status.value}): "
             f"{result.failure_message or 'no detail'}. Nothing was recorded."
         )
-    reason = code_in_reply(result.output)
-    if reason is not None:
-        # BUSINESS-003, Q-039: never show it; record the run as failed.
-        session.store.update(
-            result.execution_id,
-            status=ExecutionStatus.FAILED,
-            failure_kind="code_in_reply",
-        )
-        kind = reason.split(" (", 1)[0]
-        raise ExternalCommandError(
-            f"The Instructor's reply contained code ({kind}), so it was not shown "
-            "and nothing was recorded. Ask again, perhaps about a smaller step."
-        )
+    _refuse_instructor_code(session, result)
     guidance = guidance_text(result.output)
     store.record_ai_guidance(
         instance.instance_id,
@@ -4413,6 +4430,8 @@ def _assignment_tutor(
         guidance,
         level,
         agent=f"{definition.agent_id} {definition.version} via {session.provider_id}",
+        expected_attempt_id=attempt.attempt_id,
+        expected_replies=attempt.ai_guidance_count,
     )
     print(guidance)
     print(
@@ -4483,7 +4502,8 @@ def _assessment_evaluate(
     print(
         "\nAccept or reject each finding with `apprentice assessment review "
         f"{instance.instance_id} --reviewer NAME --decision accept_finding|"
-        "reject_finding --criterion ID --explanation TEXT`."
+        "reject_finding --criterion ID --explanation TEXT "
+        "--override-rationale TEXT`."
     )
     return 0
 

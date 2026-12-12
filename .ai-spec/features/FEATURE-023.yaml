@@ -42,12 +42,15 @@ design: >
   names with --context-file. The output has explanation, guiding
   questions, and a next step, all text. A deterministic check refuses a
   reply with a fenced or indented code block, a declaration-like line
-  (function, package, import, class), or a line ending in an opening
-  brace or semicolon; a refused reply is not shown, nothing is recorded on
-  the attempt, and the execution record is marked failed. An accepted reply
+  (function, variable, package, import, class) or assignment, or a line
+  ending in an opening brace or semicolon; a refused reply is not shown,
+  nothing is recorded on the attempt, and the execution record is marked
+  failed. `agent run instructor` applies the same check. An accepted reply
   is printed and recorded on the attempt as a question, a hint provided,
   and assistance from ai_provider at the level the CLI chose: A2 for the
-  first 2 Instructor replies of the attempt, then A3.
+  first 2 Instructor replies of the attempt, then A3. The reply is recorded
+  only if the attempt and its AI reply count are unchanged since the
+  question was sent (PR #28 review).
 
   Test Evaluator (Q-040): for a submitted attempt, the request holds the
   rubric criteria, the recorded verifications (requirement, method,
@@ -78,7 +81,7 @@ acceptance_criteria:
   - id: AC-4
     given: "an Instructor reply containing code (a fenced block, a declaration line, or a brace-terminated line)"
     when: "it arrives"
-    then: "it is not printed, nothing is added to the attempt, the execution record is failed with failure kind code_in_reply, and the exit status is not 0; ordinary prose with short inline names is accepted"
+    then: "it is not printed, nothing is added to the attempt, the execution record is failed with failure kind code_in_reply, and the exit status is not 0, also through `agent run instructor`; ordinary prose with short inline names is accepted"
   - id: AC-5
     given: "`--context-file` on `assignment tutor`"
     when: "it runs"

@@ -21,6 +21,11 @@ PROSE = [
     "Return early: handle the error before you use the value.",
     "Look at the `strings.Builder` type in the standard library.",
     "What does `len(items)` return for an empty slice?",
+    "let me explain why the loop stops early",
+    "Let the loop run once and print the value.",
+    "If score == 90, which case should match?",
+    "- Check the boundary.\n  Then check the value just below it.",
+    "Ask yourself:\nwhat is the zero value of an int?",
 ]
 CODE = [
     "Try this:\n```go\nfor i := range n {}\n```",
@@ -35,6 +40,17 @@ CODE = [
     "total += value;",
     "}",
     "`for i := 0; i < n; i++ {`",
+    "var score = 90",
+    'const grade = "A"',
+    "let mut total = 0",
+    "var count int",
+    "async def grade(score):",
+    "pub fn grade(score: u32) -> char {",
+    "export function grade(score) {",
+    "score := 90",
+    "total += value",
+    "    score := 90",
+    'Then:\n\n    return "A"',
 ]
 
 

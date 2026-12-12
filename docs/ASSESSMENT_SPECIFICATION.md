@@ -308,7 +308,8 @@ accepted draft becomes criterion findings interpreted by
 `ai:test_evaluator VERSION`, and the attempt is evaluated; AI
 interpretations always make the outcome `requires_human_review`. The command
 prints the explanation, the findings, and the outcome, and the learner or a
-reviewer accepts or rejects each finding with `assessment review`. An attempt
+reviewer accepts or rejects each finding with `assessment review`, which
+requires `--override-rationale` because the result needs review. An attempt
 that is not submitted, or already has a result, is refused before anything
 is sent. Accepted AI-drafted findings are not submitted as competency
 evidence (Q-041).

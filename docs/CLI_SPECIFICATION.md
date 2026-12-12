@@ -251,7 +251,7 @@ submitted attempt's recorded results and draft criterion findings; it sends
 criteria, verifications, and evidence records but no learner files, and asks
 first (Q-034, Q-040). The drafts are recorded as AI interpretations, so the
 result requires human review; accept or reject each with `review --decision
-accept_finding|reject_finding --criterion ID`. Accepted drafts do not become
+accept_finding|reject_finding --criterion ID --override-rationale TEXT`. Accepted drafts do not become
 competency evidence (Q-041). Passing an assessment does not award competency
 proficiency or mastery. See the
 [Assessment specification](ASSESSMENT_SPECIFICATION.md) for record contracts,

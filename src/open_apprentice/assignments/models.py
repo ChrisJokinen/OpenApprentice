@@ -13,6 +13,8 @@ from open_apprentice.competency.models import AssistanceLevel
 from open_apprentice.errors import InvalidInputError
 from open_apprentice.knowledge.models import JsonValue
 
+AI_PROVIDER_SOURCE = "ai_provider"
+
 ASSIGNMENT_SCHEMA_VERSION = 1
 _IDENTIFIER = re.compile(r"^[a-z][a-z0-9._-]*$")
 _SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
@@ -410,6 +412,16 @@ class AssignmentAttempt:
             )
         if self.status == AttemptStatus.SUBMITTED and not self.submitted_work_reference:
             raise InvalidInputError("Submitted attempts require a work reference.")
+
+    @property
+    def ai_guidance_count(self) -> int:
+        """Hints an AI provider gave in this attempt (Q-038)."""
+        return sum(
+            1
+            for event in self.events
+            if event.event_type == EventType.HINT_PROVIDED
+            and event.assistance_source == AI_PROVIDER_SOURCE
+        )
 
     def to_dict(self) -> dict[str, JsonValue]:
         return {

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from open_apprentice.agents.models import JsonObject
 from open_apprentice.assignments.models import (
+    AI_PROVIDER_SOURCE,
     Assignment,
     AssignmentInstance,
     EventType,
@@ -12,7 +13,7 @@ from open_apprentice.competency.models import AssistanceLevel
 from open_apprentice.providers.models import JsonValue
 
 INSTRUCTOR_ID = "instructor"
-AI_SOURCE = "ai_provider"
+AI_SOURCE = AI_PROVIDER_SOURCE
 # Q-038: the first replies are conceptual guidance, later ones guided
 # troubleshooting. The number is the implementer's default (FEATURE-023).
 A2_REPLIES = 2
@@ -24,12 +25,7 @@ LEVEL_NAMES = {
 
 def ai_replies(instance: AssignmentInstance) -> int:
     """Instructor replies already given in the current attempt."""
-    return sum(
-        1
-        for event in instance.current_attempt.events
-        if event.event_type == EventType.HINT_PROVIDED
-        and event.assistance_source == AI_SOURCE
-    )
+    return instance.current_attempt.ai_guidance_count
 
 
 def tutoring_level(instance: AssignmentInstance) -> AssistanceLevel:

@@ -263,10 +263,16 @@ class LocalAssignmentStore:
         level: AssistanceLevel,
         *,
         agent: str,
+        expected_attempt_id: str,
+        expected_replies: int,
     ) -> AssignmentInstance:
         """Record a learner question and an AI reply as AI-provided assistance.
 
-        The level is chosen by the caller, never by the AI (Q-038).
+        The level is chosen by the caller, never by the AI (Q-038), from the
+        attempt as it was when the question was sent. The reply is refused if
+        that attempt was replaced or got another AI reply meanwhile, since
+        the level would then be wrong or the reply would land on a new
+        attempt.
         """
         now = utc_now()
         events = (
@@ -289,9 +295,18 @@ class LocalAssignmentStore:
 
         def update(instance: AssignmentInstance) -> AssignmentInstance:
             self._require_active(instance)
+            current = instance.current_attempt
+            if (
+                current.attempt_id != expected_attempt_id
+                or current.ai_guidance_count != expected_replies
+            ):
+                raise InvalidInputError(
+                    "The attempt changed while the AI was answering, so the reply "
+                    "was not recorded. Ask again."
+                )
             attempt = replace(
-                instance.current_attempt,
-                events=(*instance.current_attempt.events, *events),
+                current,
+                events=(*current.events, *events),
             )
             return _replace_current_attempt(instance, attempt)
 

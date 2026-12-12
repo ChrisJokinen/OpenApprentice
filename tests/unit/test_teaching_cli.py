@@ -41,6 +41,7 @@ from open_apprentice.curriculum.store import LocalCurriculumStore
 from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.providers.models import ProviderRequest
 from open_apprentice.providers.registry import ProviderRegistry
+from open_apprentice.teaching.instructor import instructor_inputs
 from tests.unit.agent_fakes import FakeClaude
 
 FIXTURES = Path(__file__).parent / "fixtures" / "go_test_json"
@@ -266,6 +267,109 @@ def test_ac5_an_inactive_attempt_is_refused_before_consent(
     assert fake.requests == []
 
 
+def test_a_reply_for_an_attempt_replaced_meanwhile_is_not_recorded(
+    assignment: tuple[LocalEnvironment, AssignmentInstance],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Another terminal abandons and retries while the Instructor answers."""
+    environment, instance = assignment
+    store = LocalAssignmentStore(environment)
+
+    def respond(request: ProviderRequest) -> str:
+        store.abandon(instance.instance_id)
+        store.retry(instance.instance_id)
+        return json.dumps(GUIDANCE)
+
+    _provider(monkeypatch, respond)
+
+    code = _tutor(environment, instance.instance_id, "--yes")
+
+    assert code != 0
+    assert "attempt changed" in capsys.readouterr().err
+    updated = store.get_instance(instance.instance_id)
+    assert all(attempt.ai_guidance_count == 0 for attempt in updated.attempts)
+
+
+def test_a_reply_after_a_concurrent_reply_is_not_recorded_at_a_stale_level(
+    assignment: tuple[LocalEnvironment, AssignmentInstance],
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    environment, instance = assignment
+    store = LocalAssignmentStore(environment)
+
+    def respond(request: ProviderRequest) -> str:
+        attempt = store.get_instance(instance.instance_id).current_attempt
+        store.record_ai_guidance(
+            instance.instance_id,
+            "Another question",
+            "Another reply",
+            AssistanceLevel.A2,
+            agent="instructor elsewhere",
+            expected_attempt_id=attempt.attempt_id,
+            expected_replies=attempt.ai_guidance_count,
+        )
+        return json.dumps(GUIDANCE)
+
+    _provider(monkeypatch, respond)
+
+    code = _tutor(environment, instance.instance_id, "--yes")
+
+    assert code != 0
+    assert "attempt changed" in capsys.readouterr().err
+    attempt = store.get_instance(instance.instance_id).current_attempt
+    assert attempt.ai_guidance_count == 1
+
+
+def test_agent_run_cannot_bypass_the_instructor_code_check(
+    assignment: tuple[LocalEnvironment, AssignmentInstance],
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    environment, instance = assignment
+    store = LocalAssignmentStore(environment)
+    definition = store.get_assignment(
+        instance.assignment_id, instance.assignment_version
+    )
+    inputs = tmp_path / "inputs.json"
+    inputs.write_text(
+        json.dumps(instructor_inputs(definition, instance, AssistanceLevel.A2))
+    )
+    output = tmp_path / "out.json"
+    leaked = dict(GUIDANCE, explanation='Use this:\n```go\nreturn "A"\n```')
+    _provider(monkeypatch, lambda request: json.dumps(leaked))
+
+    code = main(
+        [
+            "agent",
+            "run",
+            "instructor",
+            "--task",
+            "How do I pick the grade?",
+            "--input-file",
+            str(inputs),
+            "--output",
+            str(output),
+            "--provider",
+            "claude",
+            "--yes",
+            "--path",
+            str(environment.root),
+        ]
+    )
+
+    assert code != 0
+    captured = capsys.readouterr()
+    assert 'return \\"A\\"' not in captured.out
+    assert 'return "A"' not in captured.out + captured.err
+    assert "contained code" in captured.err
+    assert not output.exists()
+    (record,) = LocalExecutionStore(environment).list()
+    assert record["failure_kind"] == "code_in_reply"
+
+
 # Assessments ---------------------------------------------------------------
 
 
@@ -384,6 +488,7 @@ def test_ac6_findings_are_drafted_as_ai_interpretations_needing_review(
     assert "implementation: not_demonstrated" in out
     assert "requires_human_review" in out
     assert "apprentice assessment review" in out
+    assert "--override-rationale" in out
     payload = _payload(fake.requests[0])
     inputs = payload["task_and_inputs"]
     assert isinstance(inputs, dict)

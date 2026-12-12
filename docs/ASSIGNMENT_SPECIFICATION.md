@@ -74,16 +74,20 @@ as for `agent run` (Q-034); `--yes` skips the question.
 The Instructor explains, asks up to three guiding questions, and suggests a
 next step. It never writes code (BUSINESS-003, Q-039): its output contract
 has no code field, and a deterministic check refuses a reply containing a
-fenced or indented block, a declaration line, or a line ending in an opening
-brace or semicolon. A refused reply is not shown, nothing is added to the
-attempt, and the agent execution record is marked failed with
-`code_in_reply`.
+fenced or indented block (one indented line is enough), a declaration or
+assignment line, or a line ending in an opening brace or semicolon. A refused
+reply is not shown, nothing is added to the attempt, and the agent execution
+record is marked failed with `code_in_reply`. The check also applies when the
+Instructor is run with `agent run instructor`.
 
 An accepted reply is printed and recorded on the attempt as the learner's
 question, a hint provided, and assistance from `ai_provider`. The CLI, not
 the AI, sets the level (Q-038): the first 2 replies of an attempt are A2,
 conceptual guidance, and later ones A3, guided troubleshooting. The level is
-named before the learner agrees to send. The reply is advisory and is never
+named before the learner agrees to send. If the attempt is replaced, or
+gets another AI reply, while the Instructor is answering, the reply is not
+recorded and the learner is asked to try again, so it never lands on the
+wrong attempt or at the wrong level. The reply is advisory and is never
 evidence of the learner's ability (BUSINESS-004).
 
 ## Lifecycle
