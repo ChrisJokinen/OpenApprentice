@@ -29,6 +29,8 @@ from open_apprentice.sandbox import ContainerRuntime, RuntimeDetection
 
 GO_TAXONOMY = "go-go1-27-competencies"
 CONTROL_FLOW = "go-control-flow-practical"
+# The approved pilot version; later revisions may still await review (Q-023).
+PILOT_VERSION = "1.0.0"
 DOCKER = ContainerRuntime("docker", "/usr/bin/docker", "27.0.0", rootless=False)
 IMAGE = GO_SANDBOX_IMAGES[0]
 PASSING = "".join(
@@ -130,7 +132,7 @@ def _start(environment: LocalEnvironment) -> AssessmentInstance:
     profile = LocalCompetencyStore(environment).load()
     assert profile is not None
     store = LocalAssessmentStore(environment)
-    assessment = bundled_assessment(CONTROL_FLOW)
+    assessment = bundled_assessment(CONTROL_FLOW, PILOT_VERSION)
     store.save_assessment(assessment)
     store.publish_assessment(assessment.assessment_id, assessment.version, profile)
     return store.start(

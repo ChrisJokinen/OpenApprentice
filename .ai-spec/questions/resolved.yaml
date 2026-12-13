@@ -646,3 +646,50 @@ questions:
     decided_by: developer
     date: "2026-12-13"
     follow_up: [WORK-009]
+
+  - id: Q-054
+    category: governance
+    question: "How are the 15 follow-up Go assessments (WORK-020) delivered for review?"
+    answer: >-
+      All 15 in one pull request, each shipped as `review_required`. The
+      maintainer approves or returns each in the review; the approval commit
+      moves approved ones to `draft` and names the reviewer in `provenance`
+      (Q-023). The pilot's 1.0.1 instruction fixes ship in the same pull
+      request as new versions.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-020]
+
+  - id: Q-055
+    category: assessment
+    question: "How is go-toolchain assessed, when the sandbox records only `go test`?"
+    answer: >-
+      The learner fixes a small module given in the instructions, which has
+      a vet finding, unformatted code, and a failing test. `go test` is the
+      required verification and `go vet` the optional one; the command
+      transcript and gofmt cleanliness are judged by reading, stated as a
+      limitation.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-020]
+
+  - id: Q-056
+    category: assessment
+    question: "Which JSON package does the go-json assessment target?"
+    answer: >-
+      `encoding/json/v2`, matching objective-stdlib-json-v2. It builds on
+      go1.27.5 without an experiment flag.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-020]
+
+  - id: Q-057
+    category: assessment
+    question: "What does the go-concurrency assessment require, given that the sandbox runs `go test` without the race detector on one CPU?"
+    answer: >-
+      Deterministic tests that do not depend on sleeps or timing, with
+      cancellation tested through context. The missing race detector is a
+      stated limitation; correct synchronization is judged by reading.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-020]

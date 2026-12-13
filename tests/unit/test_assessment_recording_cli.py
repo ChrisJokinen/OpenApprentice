@@ -34,6 +34,8 @@ from open_apprentice.errors import InvalidInputError
 
 GO_TAXONOMY = "go-go1-27-competencies"
 CONTROL_FLOW = "go-control-flow-practical"
+# The approved pilot version; later revisions may still await review (Q-023).
+PILOT_VERSION = "1.0.0"
 ERRORS = "go-error-handling-practical"
 FIXTURES = Path(__file__).parent / "fixtures" / "go_test_json"
 
@@ -63,7 +65,7 @@ def _start(environment: LocalEnvironment, assessment_id: str) -> AssessmentInsta
     profile = LocalCompetencyStore(environment).load()
     assert profile is not None
     store = LocalAssessmentStore(environment)
-    assessment = bundled_assessment(assessment_id)
+    assessment = bundled_assessment(assessment_id, PILOT_VERSION)
     store.save_assessment(assessment)
     store.publish_assessment(assessment.assessment_id, assessment.version, profile)
     return store.start(
@@ -547,7 +549,7 @@ def test_ac8_a_shipped_assessment_can_be_completed_from_the_cli(
 
 
 def _two_competency_explanation() -> Assessment:
-    assessment = bundled_assessment(CONTROL_FLOW)
+    assessment = bundled_assessment(CONTROL_FLOW, PILOT_VERSION)
     plan = assessment.plan
     second = CompetencyTarget(
         competency_id="go-functions-and-methods",

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-functions-and-methods-practical",
+  "version": "1.0.0",
+  "name": "Functions: function values, closures, and methods",
+  "description": "Compose function values, build closures that share state, write methods on a named slice type, and explain closures and receivers.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `funcs` in a new module.",
+    "Declare `type Transform func(string) string` and write `func Chain(steps ...Transform) Transform`. The returned function applies the steps in order; with no steps it returns its input unchanged.",
+    "Write `func Counter() (next func() int, reset func())`. Each call to next returns the next number starting at 1; reset makes the following call to next return 1 again. Two counters do not share state.",
+    "Declare `type Stack []int` with the methods `func (s *Stack) Push(v int)`, `func (s *Stack) Pop() (int, bool)`, and `func (s Stack) Peek() (int, bool)`. Pop and Peek return 0 and false for an empty stack; Peek does not remove the value.",
+    "Write table-driven tests in `funcs_test.go` that include at least these cases: Chain with no steps; Chain(strings.TrimSpace, strings.ToUpper) applied to \" go \"; two Chains with the same steps in a different order giving different results; two counters advancing independently; reset; Pop and Peek on an empty stack; Push 1 and 2 then Pop twice; Peek leaving the value; and a method value `push := s.Push` that, when called, changes s.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-functions-and-methods",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-functions-methods",
+      "objective-syntax-function-literal",
+      "objective-type-function"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Chain, Counter, and Stack with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: what does a closure capture, and why do two counters not interfere? Why must Push and Pop have pointer receivers while Peek need not? What is the difference between the method value s.Push and the method expression (*Stack).Push? When does a function with multiple results read better than one returning a struct?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct functions, closures, and methods",
+        "description": "Chain, Counter, and Stack behave as specified.",
+        "measures": "Writing variadic functions, function values, closures with shared state, and methods with value and pointer receivers.",
+        "rationale": "Working closures and receivers are direct evidence that function values and methods are understood.",
+        "competency_id": "go-functions-and-methods",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Chain accepts functions such as strings.ToUpper directly and applies the steps in order.",
+          "next and reset close over the same variable, and each Counter call creates a new one.",
+          "Push and Pop use pointer receivers; Peek uses a value receiver.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing function composition order, closure state, and method values.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-functions-and-methods",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains closures and receivers",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding closures, function values, method values, and receiver choice.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-functions-and-methods",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a closure captures variables, not copies of their values, and that each Counter call makes a new variable.",
+          "States that a value receiver works on a copy, so methods that change the slice header need a pointer receiver.",
+          "Distinguishes a method value, bound to s, from a method expression, which takes the receiver as its first argument.",
+          "Gives a reasonable rule for multiple results, such as a value with ok or error."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise recursion, defer inside closures, or generic functions."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

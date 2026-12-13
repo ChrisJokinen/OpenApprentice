@@ -188,8 +188,9 @@ a work item in [`.ai-spec/work/backlog.yaml`](../.ai-spec/work/backlog.yaml).
   your assignment through your selected provider. It guides but never writes
   code, and its help is recorded on your attempt. Only the Instructor and Test
   Evaluator exist so far.
-- **Assessments and progress tracking.** Three starter Go assessments ship
-  (`apprentice assessment catalog`), but competency levels, strengths, gaps,
+- **Assessments and progress tracking.** A Go assessment ships for each
+  competency (`apprentice assessment catalog`, which shows whether each has
+  passed the maintainer's review), but competency levels, strengths, gaps,
   and recommendations stay empty until rubric findings can be recorded.
   `apprentice assessment verification run` runs an assessment's `go test`
   in a container with no network (run `apprentice sandbox status` and
