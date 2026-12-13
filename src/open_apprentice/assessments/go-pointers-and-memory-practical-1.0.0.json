@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-pointers-and-memory-practical",
+  "version": "1.0.0",
+  "name": "Pointers: sharing, copying, and memory",
+  "description": "Change accounts through pointers, return a pointer into a slice, fix a range loop that changes copies, and explain value and pointer semantics and garbage collection.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `ledger` in a new module.",
+    "Declare `type Account struct { Owner string; Balance int64 }` and `var ErrInsufficientFunds = errors.New(\"insufficient funds\")`.",
+    "Write `func Deposit(a *Account, amount int64) error`. A nil account or an amount of 0 or less returns an error; otherwise it adds amount to the balance.",
+    "Write `func Transfer(from, to *Account, amount int64) error`. It returns an error, and changes nothing, when either account is nil, both are the same account, amount is 0 or less, or from's balance is below amount (then the error is ErrInsufficientFunds). Otherwise it moves amount from from to to.",
+    "Write `func Richest(accounts []Account) *Account`. It returns a pointer to the slice element with the highest balance, the first one on a tie, or nil for an empty slice. A change made through the result changes the slice element.",
+    "Write a corrected `func Raise(accounts []Account, amount int64)` that adds amount to every account in the slice (see the debugging task).",
+    "Write table-driven tests in `ledger_test.go` that include at least these cases: Deposit to nil, of 0, and of 5; Transfer with insufficient funds (both balances unchanged and errors.Is ErrInsufficientFunds), to the same account, and a successful transfer; Richest of an empty slice, with a tie, and a change through its result; and Raise.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation",
+    "The debugging write-up"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-pointers-and-memory",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "troubleshooting",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-pointers",
+      "objective-type-pointer",
+      "objective-semantic-garbage-collection"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Deposit, Transfer, Richest, and the corrected Raise with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "This function should add amount to every account: `func Raise(accounts []Account, amount int64) { for _, a := range accounts { a.Balance += amount } }`. Before running it, predict the balances after Raise([]Account{{\"a\", 1}, {\"b\", 2}}, 10). Then run it, record the actual result, explain it, and fix it.",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: what does Go copy when you pass an Account and when you pass an *Account? Is Go call by value or call by reference? Why is it safe for Richest to return a pointer into the slice after the function returns, and what could make that pointer stop referring to the slice if the caller later appends to it? When is memory freed in Go, and what does the garbage collector need from you?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's diagnosis of the supplied code: what it does, why, and the fix.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct pointer use",
+        "description": "The functions change exactly the values they should, and nothing on an error.",
+        "measures": "Using pointers to share and change values, and pointers to slice elements.",
+        "rationale": "Changes that land on the right value, and only there, are direct evidence of pointer semantics.",
+        "competency_id": "go-pointers-and-memory",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Deposit and Transfer check nil pointers and leave balances unchanged on every error.",
+          "Transfer compares from and to as pointers to detect the same account.",
+          "Richest returns &accounts[i], not the address of a loop copy.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing changes through pointers, unchanged state on errors, and aliasing of a returned pointer.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-pointers-and-memory",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "copy-diagnosis",
+        "title": "Diagnoses the copied loop variable",
+        "description": "The debugging write-up explains the actual result and gives a working fix.",
+        "measures": "Troubleshooting a change made to a copy instead of the original value.",
+        "rationale": "Changing a copy compiles and runs silently, so only reasoning about values finds it.",
+        "competency_id": "go-pointers-and-memory",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records that the balances stay 1 and 2.",
+          "Explains that a is a copy of each element, so the change is lost.",
+          "Fixes it by indexing, such as accounts[i].Balance += amount, or by taking &accounts[i]."
+        ],
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains values, pointers, and memory",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding value and pointer semantics and how garbage collection manages memory.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-pointers-and-memory",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that Go always passes by value, and that passing a pointer copies the pointer, not the Account.",
+          "States that a value stays alive while anything references it, so returning a pointer is safe.",
+          "Explains that append beyond capacity copies to a new array, so the old pointer refers to the old one.",
+          "States that the garbage collector frees unreachable memory and that there is no manual free."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "copy-diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise unsafe, escape analysis output, finalizers, or sync/atomic."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

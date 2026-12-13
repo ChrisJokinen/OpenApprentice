@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-concurrency-practical",
+  "version": "1.0.0",
+  "name": "Concurrency: workers, channels, and cancellation",
+  "description": "Run work on a bounded set of goroutines, stop it with context on the first error, stream values over a channel, and explain the synchronization you chose.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `work` in a new module.",
+    "Write `func ParallelMap(ctx context.Context, inputs []int, workers int, f func(context.Context, int) (int, error)) ([]int, error)`. It calls f once for each input, with at most workers calls running at a time (a workers value below 1 counts as 1), and returns the results in input order. When a call returns an error, it cancels the context given to the other calls, starts no new calls, and returns that first error. When ctx is done before every input is processed, it returns ctx.Err(); when ctx is already done, it calls f for no input. It returns only after every goroutine it started has finished.",
+    "Write `func Generate(ctx context.Context, n int) <-chan int`. It sends 0 to n-1 in order on an unbuffered channel from one goroutine and then closes the channel. When ctx is done, it stops sending and closes the channel, using select.",
+    "Write tests in `work_test.go` that do not use time.Sleep or depend on timing, and include at least these cases: results in input order with several workers; the number of calls running at once never above workers, measured with sync/atomic; one input whose f fails while the other calls block until their context is done, with ParallelMap returning that input's error; an already cancelled context; Generate read to the end; and Generate cancelled after reading three values, where reading continues until the channel closes and every value read is the next number in order.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-concurrency",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-goroutines",
+      "objective-feature-channels-select",
+      "objective-semantic-goroutine-communication",
+      "objective-type-channel",
+      "objective-concept-concurrency",
+      "objective-stdlib-context"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement ParallelMap and Generate with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: how did you limit the number of calls running at once, and how do you know every goroutine has finished when ParallelMap returns? What happens to a goroutine blocked on a send when nobody receives, and how does Generate avoid that? Why is the first error's context cancelled rather than each goroutine being stopped directly? Who should close a channel, and why? Name one data race your code could have had and what prevents it.",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct, bounded, cancellable concurrency",
+        "description": "ParallelMap and Generate behave as specified, including cancellation and cleanup.",
+        "measures": "Starting goroutines, communicating with channels and select, and cancelling work with context.",
+        "rationale": "Ordered results, a bounded number of goroutines, and clean cancellation are direct evidence of correct concurrency.",
+        "competency_id": "go-concurrency",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "ParallelMap bounds concurrency, for example with a buffered channel used as a semaphore or a fixed set of workers.",
+          "ParallelMap derives a cancellable context, cancels it on the first error, and waits, for example with sync.WaitGroup, before returning.",
+          "Generate's sender selects on ctx.Done() and always closes the channel.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Writing deterministic concurrency tests that synchronize on channels and context rather than on time.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-concurrency",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains synchronization and cancellation",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding goroutine lifetimes, channel ownership, select, and context cancellation.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-concurrency",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Explains the concurrency limit and the wait for every started goroutine.",
+          "States that a blocked sender leaks unless something unblocks it, and that select on ctx.Done() does.",
+          "States that context propagates cancellation to calls that cooperate, and that goroutines cannot be killed from outside.",
+          "States that the sender closes a channel, never a receiver, and names a concrete race and its prevention."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "The sandbox runs `go test` without the race detector, on one CPU (Q-057). Correct synchronization is judged by reading the code; a learner may run `go test -race` locally, but its output is not verified.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise sync.Mutex-protected shared state, select with timeouts, errgroup, or testing/synctest."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

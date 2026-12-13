@@ -269,3 +269,9 @@ links:
     tests:
       - tests/unit/test_interventions.py
     status: implemented
+  - feature: FEATURE-028
+    code:
+      - src/open_apprentice/assessments/
+    tests:
+      - tests/unit/test_assessment_catalog.py
+    status: implemented

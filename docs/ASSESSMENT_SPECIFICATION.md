@@ -324,13 +324,36 @@ the local store, after which the local validate, publish, and start workflow
 applies. A shipped file that fails its schema or schema version, is misnamed,
 or repeats another's id and version is a packaging error.
 
-The pilot covers three competencies of `go-go1-27-competencies`:
+The catalog has at least one definition for each of the 18 competencies of
+`go-go1-27-competencies` (FEATURE-019 for the pilot, FEATURE-028 for the
+rest). Each definition's curriculum objectives are the ones its competency
+maps to in the taxonomy. Without `--version`, `import --bundled` takes the
+highest version shipped.
 
 | Assessment | Competency | Tasks |
 | --- | --- | --- |
+| `go-program-structure-practical` | `go-program-structure` | Build a module with a library package and a testable command; explain modules, imports, and start-up. |
+| `go-declarations-and-scope-practical` | `go-declarations-and-scope` | Declare iota constants and format sizes; diagnose a shadowed error; explain zero values, new, and scope. |
 | `go-control-flow-practical` | `go-control-flow` | Implement a grading switch and a loop with break and continue; explain the control flow. |
+| `go-functions-and-methods-practical` | `go-functions-and-methods` | Compose function values, build closures, write stack methods; explain closures and receivers. |
 | `go-arrays-slices-maps-practical` | `go-arrays-slices-maps` | Count and rank words; remove values without aliasing; diagnose an append aliasing surprise; explain. |
+| `go-structs-and-type-declarations-practical` | `go-structs-and-type-declarations` | Model products with named types and embedding; explain embedding versus inheritance. |
+| `go-pointers-and-memory-practical` | `go-pointers-and-memory` | Change accounts through pointers; diagnose a range loop that changes copies; explain values, pointers, and garbage collection. |
+| `go-interfaces-practical` | `go-interfaces` | Satisfy a small interface, combine and inspect implementations; explain satisfaction and nil interfaces. |
 | `go-error-handling-practical` | `go-error-handling` | Parse configuration with sentinel and typed errors; wrap and inspect them; explain when to panic. |
+| `go-generics-practical` | `go-generics` | Write constrained generic functions and a set with a generic method; explain when generics fit. |
+| `go-concurrency-practical` | `go-concurrency` | Run bounded, cancellable work and stream values; explain synchronization and cancellation. |
+| `go-iterators-practical` | `go-iterators` | Write and compose `iter.Seq` and `iter.Seq2` iterators; explain the protocol. |
+| `go-reflection-practical` | `go-reflection` | Validate structs from their tags with reflect; explain reflection's costs. |
+| `go-formatted-io-practical` | `go-formatted-io` | Format money with a Stringer and an aligned table; explain fmt's verbs. |
+| `go-json-practical` | `go-json` | Encode and decode with `encoding/json/v2`, rejecting unknown members; explain its defaults and errors. |
+| `go-http-practical` | `go-http` | Serve and fetch notes with net/http, tested with httptest; explain handlers, bodies, and timeouts. |
+| `go-toolchain-practical` | `go-toolchain` | Repair a supplied module with go vet, gofmt, and go test; explain what each tool checks. |
+| `go-testing-practical` | `go-testing` | Write table-driven tests and an example for a supplied function, then use the failures to fix it. |
+
+Version 1.0.1 of `go-control-flow-practical` and `go-error-handling-practical`
+applies the pilot review's notes: the stop check in `SumUntil` comes first,
+and an empty key is a syntax error. Version 1.0.0 is unchanged.
 
 Each definition requires independent work (A0 or A1) and a passing `go test`
 verification to pass, and keeps the learner's explanation as separate
@@ -343,7 +366,9 @@ A shipped definition is `review_required` until the maintainer reviews it in
 its pull request, and `draft` afterwards, with the reviewer named in
 `provenance` (Q-006, Q-023). The maintainer approved the pilot on 2026-12-11
 ([review notes](reviews/go-assessment-pilot-1.0.0.md)), so a learner can import,
-validate, publish, and start each definition. Definitions declare `license` `CC-BY-4.0` and an
+validate, publish, and start each pilot definition. The FEATURE-028
+definitions and the 1.0.1 revisions are reviewed together in one pull request
+(Q-054); `apprentice assessment catalog` shows each definition's lifecycle. Definitions declare `license` `CC-BY-4.0` and an
 `attribution`; these schema fields are optional for other definitions
 (Q-025).
 
@@ -399,7 +424,8 @@ conditions were met using the supplied records; it is not competency mastery.
 - Only `go test` runs in the sandbox; there is no compiler, static-analysis, or course-provided test-suite integration.
 - Rootless Docker is not supported by the sandbox.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
-- The shipped catalog is a pilot of three Go assessments; the other Go competencies have none yet.
+- Each Go competency has one shipped assessment, so a second independent demonstration (Q-003) needs another task from elsewhere.
+- The sandbox does not run `go vet`, `gofmt`, or the race detector; the toolchain and concurrency assessments judge those by reading (Q-055, Q-057).
 - The Test Evaluator sees recorded results only, never learner code (Q-040).
 - Only the Test Evaluator drafts findings from the CLI; findings a person enters directly still need the typed API.
 - Accepted AI-drafted findings do not become competency evidence (Q-041).

@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-json-practical",
+  "version": "1.0.0",
+  "name": "JSON: encode and decode with encoding/json/v2",
+  "description": "Encode and decode a struct with tags using encoding/json/v2, reject unknown members, handle syntax and type errors, and explain the v2 defaults.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `catalog` in a new module. Use `encoding/json/v2` and `encoding/json/jsontext`, not `encoding/json`.",
+    "Declare `type Book struct` with the fields ID string (JSON name `id`), Title string (`title`), Authors []string (`authors`), Year int (`year`, omitted when zero with omitzero), ISBN string (`isbn`, omitted when empty with omitempty), and an unexported field note string.",
+    "Declare `var ErrMissingID = errors.New(\"missing id\")`.",
+    "Write `func Encode(b Book) ([]byte, error)` with json.Marshal. For Book{ID: \"b1\", Title: \"Go\"} it returns exactly {\"id\":\"b1\",\"title\":\"Go\",\"authors\":[]}.",
+    "Write `func Decode(data []byte) (Book, error)` with json.Unmarshal and the option json.RejectUnknownMembers(true). Any decoding error is returned wrapped with %w; a decoded book with an empty ID returns ErrMissingID.",
+    "Write table-driven tests in `catalog_test.go` that include at least these cases: the exact Encode output above; Encode with Year and ISBN set; a round trip through Encode and Decode; Decode of a document with an unknown member, checked with errors.As for *json.SemanticError; of truncated JSON, checked with errors.As for *jsontext.SyntacticError; of `{\"id\":\"b1\",\"year\":\"2020\"}`, checked with errors.As for *json.SemanticError; and of `{\"title\":\"Go\"}`, checked with errors.Is for ErrMissingID.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-json",
+        "dimensions": [
+          "application",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-json-v2"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Book, Encode, and Decode with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: what is the difference between omitzero and omitempty? Why does Encode write \"authors\":[] for a nil slice, and what did encoding/json (v1) write? Why reject unknown members, and what is the risk of not doing so? What is the difference between a syntactic and a semantic error, and how would you report each to a user? Why is note never encoded?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct JSON handling",
+        "description": "Encode and Decode produce and accept exactly the specified JSON and report each error kind.",
+        "measures": "Encoding and decoding JSON with struct tags using encoding/json/v2, and handling decoding errors.",
+        "rationale": "Exact output and distinguishable errors are direct evidence of controlled JSON handling.",
+        "competency_id": "go-json",
+        "dimension": "application",
+        "observable_indicators": [
+          "Book's tags give the specified names, omitzero on Year, and omitempty on ISBN.",
+          "Decode passes json.RejectUnknownMembers(true) and wraps errors with %w.",
+          "The tests tell syntax errors from semantic errors with errors.As.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing exact encoded text and each kind of decoding error.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-json",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains JSON tags, defaults, and errors",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding struct tags, encoding/json/v2's defaults, and decoding errors.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-json",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that omitzero omits the zero value and omitempty omits empty JSON values such as \"\", [], and {}.",
+          "States that v2 encodes a nil slice as [] where v1 wrote null.",
+          "Gives a risk of accepting unknown members, such as silently ignoring a misspelled field.",
+          "Distinguishes malformed JSON from well-formed JSON that does not fit the Go type, and states that unexported fields are not encoded."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise custom MarshalJSONTo or UnmarshalJSONFrom methods, streaming with jsontext.Encoder and Decoder, or format tags for time values."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

@@ -47,6 +47,8 @@ from tests.unit.agent_fakes import FakeClaude
 FIXTURES = Path(__file__).parent / "fixtures" / "go_test_json"
 GO_TAXONOMY = "go-go1-27-competencies"
 CONTROL_FLOW = "go-control-flow-practical"
+# The approved pilot version; later revisions may still await review (Q-023).
+PILOT_VERSION = "1.0.0"
 GUIDANCE = {
     "explanation": "A switch without a condition checks each case in order.",
     "guiding_questions": ["Which boundary should be checked first?"],
@@ -397,7 +399,7 @@ def submitted(
     profile = LocalCompetencyStore(environment).load()
     assert profile is not None
     store = LocalAssessmentStore(environment)
-    assessment = bundled_assessment(CONTROL_FLOW)
+    assessment = bundled_assessment(CONTROL_FLOW, PILOT_VERSION)
     store.save_assessment(assessment)
     store.publish_assessment(assessment.assessment_id, assessment.version, profile)
     instance = store.start(

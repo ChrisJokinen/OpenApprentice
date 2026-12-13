@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-interfaces-practical",
+  "version": "1.0.0",
+  "name": "Interfaces: small contracts and type switches",
+  "description": "Define a one-method interface, satisfy it implicitly with several types, combine them, inspect them with a type switch and assertions, and explain nil interfaces.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `notify` in a new module.",
+    "Declare `type Notifier interface { Notify(msg string) error }`.",
+    "Declare `type Email struct { Address string; Sent []string }` and `type SMS struct { Number string; Sent []string }`, each with a pointer-receiver Notify method that appends msg to Sent. Email returns an error, and records nothing, when Address is empty; SMS does the same when msg is longer than 160 bytes. Add the compile-time checks `var _ Notifier = (*Email)(nil)` and `var _ Notifier = (*SMS)(nil)`.",
+    "Declare `type Multi []Notifier` with a Notify method that calls every notifier in order, continues after an error, and returns errors.Join of the errors (nil when there are none).",
+    "Write `func Describe(n Notifier) string` with a type switch. It returns \"email <address>\" for an *Email, \"sms <number>\" for an *SMS, \"multi <count>\" for a Multi, \"none\" for a nil Notifier, and \"unknown\" otherwise. A nil *Email or nil *SMS returns \"email (nil)\" or \"sms (nil)\" without panicking.",
+    "Write `func Emails(ns []Notifier) []string` that returns the Address of every *Email in ns, in order, using a comma-ok type assertion.",
+    "Write table-driven tests in `notify_test.go` that include at least these cases: Email with an empty address; SMS with a 161-byte message; Multi where the first notifier fails and the second still records the message; Describe for each case above, including a nil Notifier, a nil *Email, and a test-only type that satisfies Notifier; and Emails of a mixed slice.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-interfaces",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-interfaces",
+      "objective-type-interface",
+      "objective-semantic-interface-satisfaction",
+      "objective-feature-type-assertions-switches",
+      "objective-concept-abstraction"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the interface, its implementations, Describe, and Emails with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: how does a type satisfy an interface in Go, and why does *Email satisfy Notifier while Email does not? What is the difference between a nil Notifier and a Notifier holding a nil *Email, and what does `n == nil` report for each? When do you use a type switch and when a comma-ok assertion? Why are small interfaces, defined where they are used, preferred in Go?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct interfaces and type inspection",
+        "description": "The types satisfy Notifier and the functions behave as specified, including the nil cases.",
+        "measures": "Defining interfaces, satisfying them implicitly, and using type switches and assertions.",
+        "rationale": "Correct handling of typed nil pointers and unknown types is direct evidence of how interface values work.",
+        "competency_id": "go-interfaces",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "No type declares that it implements Notifier; the compile-time checks pass.",
+          "Multi uses errors.Join and keeps notifying after an error.",
+          "Describe distinguishes a nil interface from an interface holding a nil pointer.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing each type-switch branch, including nil and an unknown implementation.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-interfaces",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains interface satisfaction and nil",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding implicit satisfaction, method sets, interface values, and abstraction with small interfaces.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-interfaces",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a type satisfies an interface by having its methods, with no declaration.",
+          "States that the method set of Email excludes pointer-receiver methods, so only *Email satisfies Notifier.",
+          "Explains that an interface value has a type and a value, so one holding a nil pointer is not equal to nil.",
+          "Gives a reason for small, consumer-defined interfaces, such as easier substitution and testing."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise embedded interfaces, the any type in generic constraints, or interface comparison panics."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-http-practical",
+  "version": "1.0.0",
+  "name": "HTTP: a small server and client",
+  "description": "Serve a small notes API with net/http and method patterns, call it with a context-aware client, test both with httptest, and explain the choices.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `notes` in a new module.",
+    "Write `func NewHandler() http.Handler`, which returns an http.ServeMux that stores notes in memory and is safe for concurrent use. `POST /notes` stores the request body as a note and responds 201 Created with a Location header of /notes/{id}, where ids are \"1\", \"2\", and so on. An empty body responds 400, and a body over 1024 bytes responds 413, using http.MaxBytesReader. `GET /notes/{id}` responds 200 with the note as text/plain, or 404 for an unknown id. Use method patterns, so other methods on these paths respond 405.",
+    "Write `func FetchNote(ctx context.Context, client *http.Client, baseURL, id string) (string, error)`. It builds the request with http.NewRequestWithContext, always closes the response body, returns the body for a 200 response, and otherwise returns an error that includes the status code.",
+    "Write tests in `notes_test.go` using net/http/httptest, with no other network access, that include at least these cases: POST then GET of a note through httptest.NewRecorder; POST with an empty body and with a 1025-byte body; GET of an unknown id; DELETE /notes/1 responding 405; FetchNote against httptest.NewServer for a stored note and for an unknown id; and FetchNote with an already cancelled context, checked with errors.Is for context.Canceled.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-http",
+        "dimensions": [
+          "application",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-net-http"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement NewHandler and FetchNote with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: what is the difference between an http.Handler and an http.ServeMux, and what does a method pattern add? Why must the client close the response body, and what happens if it does not? What does the request's context do when the caller gives up? Why do the handlers need a mutex? What timeouts would you set on a real http.Server and http.Client, and why are the defaults risky?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct server and client",
+        "description": "The handler and client behave as specified, including status codes and cancellation.",
+        "measures": "Building HTTP handlers and making HTTP requests with net/http, handling errors and cancellation.",
+        "rationale": "Correct status codes, limits, and a client that honors its context are direct evidence of net/http use.",
+        "competency_id": "go-http",
+        "dimension": "application",
+        "observable_indicators": [
+          "The mux uses method patterns such as \"POST /notes\" and \"GET /notes/{id}\" with r.PathValue.",
+          "The store is guarded by a sync.Mutex, and the body size is limited with http.MaxBytesReader.",
+          "FetchNote uses http.NewRequestWithContext and defers resp.Body.Close().",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing handlers in process and a client against a local test server, including error statuses.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-http",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains handlers, bodies, and cancellation",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding handlers and routing, response bodies, context cancellation, and timeouts.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-http",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a ServeMux is a Handler that routes by pattern, and that method patterns give 405 for other methods.",
+          "States that an unclosed body leaks the connection.",
+          "States that a cancelled request context aborts the request and returns an error wrapping context.Canceled.",
+          "States that handlers run concurrently, and names timeouts such as ReadHeaderTimeout and Client.Timeout because the defaults wait forever."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "The sandbox has no network. httptest.NewServer listens on the loopback interface inside the container, which is available; tests must not reach any other host.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise middleware, TLS, server shutdown, or streaming responses."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

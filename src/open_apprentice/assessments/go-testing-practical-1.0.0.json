@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-testing-practical",
+  "version": "1.0.0",
+  "name": "Testing: find a defect with table-driven tests",
+  "description": "Write table-driven tests and an example for a supplied function, use the failures to locate its defects, fix them, and explain how the tests helped.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `textutil` in a new module with this function, copied exactly:\n\n```go\n// Truncate shortens s to at most n runes. When it removes anything and n is\n// at least 4, the result ends with \"...\" and is still at most n runes long.\n// When n is less than 4, s is cut to n runes with no \"...\". A negative n\n// returns \"\".\nfunc Truncate(s string, n int) string {\n\tif len(s) <= n {\n\t\treturn s\n\t}\n\tif n < 4 {\n\t\treturn s[:n]\n\t}\n\treturn s[:n-3] + \"...\"\n}\n```",
+    "Before changing Truncate, write a table-driven test `TestTruncate` in `textutil_test.go` that runs each case with t.Run and a descriptive name, and includes at least these cases: a string shorter than n, a string exactly n runes long, \"hello world\" with n of 8, n of 3, n of 0, n of -1, and \"héllo wörld\" with n of 8 and with n of 3.",
+    "Run `go test ./...` and keep the failing output.",
+    "Fix Truncate so that every case passes without changing the documented behavior.",
+    "Add `func ExampleTruncate()` with an // Output: comment, so that go test checks it.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation",
+    "The debugging write-up"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-testing",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "troubleshooting",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-tool-go-test"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Write the tests and the example, fix Truncate, and keep the output from before and after the fix.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "From the go test output of the supplied Truncate, record which cases failed and how. A panic stops the whole test run, so after fixing the cause of a panic, run the tests again and record what fails next. For each defect, explain the cause and how the output pointed you to it.",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: why use a table of cases with t.Run instead of one test per case? What is the difference between t.Error and t.Fatal, and when does each fit? How does go test check an Example function? What does a test that passes on the first run tell you, and why did you write the tests before fixing the code?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's diagnosis of the supplied code: what it does, why, and the fix.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct tests and fix",
+        "description": "The tests are table-driven subtests that cover the listed cases, and the fixed Truncate passes them.",
+        "measures": "Writing table-driven tests and examples, and running them with go test.",
+        "rationale": "Tests that fail on the supplied code and pass on the fix are direct evidence of testing skill.",
+        "competency_id": "go-testing",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Each case runs in t.Run with a name that identifies it.",
+          "The fixed Truncate counts runes, for example by converting to []rune, and returns \"\" for a negative n.",
+          "ExampleTruncate has an // Output: comment that go test verifies.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Choosing cases that expose byte-versus-rune and boundary defects.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-testing",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "failure-diagnosis",
+        "title": "Reads test failures to locate defects",
+        "description": "The debugging write-up uses the failing output to explain each defect.",
+        "measures": "Reading test failures to locate and fix defects.",
+        "rationale": "Turning a failure message into a cause is the skill that makes tests useful.",
+        "competency_id": "go-testing",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records the panic for n of -1, and, once it is fixed, the failing \"héllo wörld\" cases.",
+          "Explains that len and slicing count bytes, so \"héllo wörld\" is cut in the wrong place or mid-rune.",
+          "Explains how the subtest names and the reported got and want values pointed to each cause."
+        ],
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the testing approach",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding table-driven tests, subtests, examples, and test-first debugging.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-testing",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a table makes cases cheap to add and that subtests name and isolate each failure.",
+          "States that t.Error records a failure and continues while t.Fatal stops the test.",
+          "States that go test compares an example's standard output with its // Output: comment.",
+          "Explains that a test must be seen to fail on the defect to show that it detects it."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "failure-diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise benchmarks, fuzzing, test helpers with t.Helper, t.Cleanup, or coverage."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-iterators-practical",
+  "version": "1.0.0",
+  "name": "Iterators: range over functions",
+  "description": "Write iterator functions with iter.Seq and iter.Seq2, compose them, stop them early, and explain how range over a function works.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `seqs` in a new module.",
+    "Write `func Count(start, step int) iter.Seq[int]`, an endless sequence start, start+step, start+2*step, and so on.",
+    "Write `func Take[V any](seq iter.Seq[V], n int) iter.Seq[V]`, the first n values of seq (none when n is 0 or less), and `func Filter[V any](seq iter.Seq[V], keep func(V) bool) iter.Seq[V]`.",
+    "Write `func Enumerate[V any](seq iter.Seq[V]) iter.Seq2[int, V]`, which pairs each value with its 0-based position.",
+    "Write `func Lines(text string) iter.Seq2[int, string]`, which yields each line's 1-based number and text without its line ending, using strings.Lines.",
+    "Every iterator stops as soon as yield returns false, and Take does not read a value from seq beyond the n-th.",
+    "Write table-driven tests in `seqs_test.go` that include at least these cases: slices.Collect(Take(Count(0, 2), 4)); Take with n of 0; Filter of Count keeping multiples of 3, stopped with break after five values; Enumerate of slices.Values([]string{\"a\", \"b\"}); Lines of \"a\\nb\\n\", of \"a\\n\\nb\", and of \"\"; and a check, with a counting sequence, that Take(seq, 2) asks seq for exactly two values.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-iterators",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-range-over-functions",
+      "objective-stdlib-iter"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the iterator functions with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: what does the compiler do with `for v := range seq` when seq is an iter.Seq? What happens if an iterator calls yield again after it returned false? How can Take work on an endless sequence such as Count? When would you use iter.Pull instead of range?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct iterators",
+        "description": "The iterators yield the specified values and stop when yield returns false.",
+        "measures": "Writing and consuming iterator functions with range and the iter package.",
+        "rationale": "Iterators that compose over an endless sequence and stop cleanly are direct evidence of the protocol.",
+        "competency_id": "go-iterators",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every iterator returns as soon as yield returns false.",
+          "Take stops pulling from seq after the n-th value.",
+          "Lines uses strings.Lines and trims each line ending.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing early termination, endless sources, and both Seq and Seq2.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-iterators",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the iterator protocol",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding range-over-function iterators, yield, and pull iteration.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-iterators",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that the loop body becomes the yield function and that break makes yield return false.",
+          "States that calling yield after it returned false panics at run time.",
+          "Explains that values are produced on demand, so only the values taken are computed.",
+          "Gives a use of iter.Pull, such as reading two sequences in step."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise iter.Pull, iterators over maps (maps.All, maps.Keys), or cleanup with defer inside an iterator."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

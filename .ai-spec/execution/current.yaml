@@ -466,3 +466,24 @@ work_009_session:
   review_pr_32:
     - "Copilot, 5 comments, all confirmed and fixed: a new recommendation supersedes older ones for the same learner, objective, and kind (hidden from `learning next`, kept for explain and history); recommendations stored before difficulty gain the fields on replan, keeping timestamps; known A2+ help is substantial even beside an unrecorded level; interventions inspect every evaluation since acceptance; prerequisite interventions close by the path's demonstration rule even off the selected path."
     - "Each fix was reverted alone and its new test failed. Tests: 30 in test_interventions.py."
+
+work_020_session:
+  id: work-020-2026-12-13
+  branch: feature/work-020-go-assessments
+  feature: FEATURE-028
+  status: in_progress
+  discovery:
+    - "Observed: the pilot ships three definitions; 15 of 18 go-go1-27-competencies have none."
+    - "Observed: the sandbox runs only the adapter's `go test -json` (with go test's built-in vet subset); `go vet` and gofmt are not run, and tests have no network."
+    - "Observed: encoding/json/v2 builds on go1.27.5 with no GOEXPERIMENT."
+    - "Observed: the pilot's limitation that go test is not run (WORK-004) is out of date."
+  decisions: "Q-054..Q-057, 2026-12-13."
+  done:
+    - "15 definitions (1.0.0, review_required) for every go-go1-27 competency without one, plus 1.0.1 of go-control-flow-practical and go-error-handling-practical applying the pilot review notes and the sandbox limitation; generated from one spec script (kept out of the repository) so shared text is identical."
+    - "Practical dimension follows the taxonomy: implementation where defined, else application (fmt, json, http, reflection, toolchain)."
+    - "Tests: catalog coverage of all 18 competencies, objectives equal to the taxonomy mapping, no approval claimed before review, 1.0.1 notes; CLI fixtures pin the approved pilot 1.0.0 because import without --version takes the highest version."
+    - "Docs: ASSESSMENT_SPECIFICATION catalog table and limitations, ARCHITECTURE, GETTING_STARTED."
+  verification:
+    solvability: "Reference solutions for all 15 and both 1.0.1 revisions (build/work020/solutions, not shipped) pass go test, go vet, and gofmt -l on go1.27.5; http, concurrency, json, and generics also pass in golang:1.27.5 with --network none on 1 CPU. Concurrency: -count=200 -cpu=1,2,4 and -race -count=50 clean. The supplied toolchain and testing code fail exactly as their debugging indicators describe."
+    mutation: "Removing a definition, changing its objectives, claiming approval, or dropping a 1.0.1 note each fails a catalog test."
+  pending: "Maintainer review of each definition in the pull request (Q-023, Q-054); the approval commit moves approved ones to draft and sets WORK-020 done."

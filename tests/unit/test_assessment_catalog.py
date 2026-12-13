@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from dataclasses import replace
+from importlib.resources import files
 from pathlib import Path
+from typing import cast
 
 import pytest
 
@@ -64,17 +66,24 @@ def _cli(environment: LocalEnvironment, *args: str) -> int:
     return main(["assessment", *args, "--path", str(environment.root)])
 
 
-def test_the_catalog_ships_the_three_pilot_assessments() -> None:
-    shipped = bundled_assessments()
+def _key(assessment: Assessment) -> str:
+    return f"{assessment.assessment_id}@{assessment.version}"
 
-    targeted = {
-        target.competency_id
-        for assessment in shipped
-        for target in assessment.plan.target_competencies
-    }
-    assert len(shipped) == 3
-    assert targeted == PILOT
-    assert len({(item.assessment_id, item.version) for item in shipped}) == 3
+
+def _pilot() -> list[Assessment]:
+    return [
+        item
+        for item in bundled_assessments()
+        if item.version == "1.0.0"
+        and item.plan.target_competencies[0].competency_id in PILOT
+    ]
+
+
+def test_the_catalog_keeps_the_three_pilot_assessments() -> None:
+    pilot = _pilot()
+
+    assert {item.plan.target_competencies[0].competency_id for item in pilot} == PILOT
+    assert len(pilot) == 3
 
 
 def test_the_pilot_ships_as_maintainer_approved_drafts(
@@ -84,7 +93,7 @@ def test_the_pilot_ships_as_maintainer_approved_drafts(
     assert profile is not None
     store = LocalAssessmentStore(environment)
 
-    for assessment in bundled_assessments():
+    for assessment in _pilot():
         assert assessment.lifecycle == AssessmentLifecycle.DRAFT
         assert "ChrisJokinen" in assessment.provenance
         store.save_assessment(assessment)
@@ -92,6 +101,73 @@ def test_the_pilot_ships_as_maintainer_approved_drafts(
             assessment.assessment_id, assessment.version, profile
         )
         assert published.lifecycle == AssessmentLifecycle.AVAILABLE
+
+
+def _taxonomy() -> dict[str, dict[str, object]]:
+    document = json.loads(
+        files("open_apprentice")
+        .joinpath("taxonomies", f"{GO_TAXONOMY}.json")
+        .read_text(encoding="utf-8")
+    )
+    return {item["competency_id"]: item for item in document["competencies"]}
+
+
+def test_feature_028_ac1_every_go_competency_has_an_assessment() -> None:
+    targeted = {
+        target.competency_id
+        for assessment in bundled_assessments()
+        for target in assessment.plan.target_competencies
+    }
+
+    assert targeted == set(_taxonomy())
+    assert len(_taxonomy()) == 18
+
+
+@pytest.mark.parametrize("assessment", bundled_assessments(), ids=_key)
+def test_feature_028_ac3_objectives_match_the_taxonomy_mapping(
+    assessment: Assessment,
+) -> None:
+    (target,) = assessment.plan.target_competencies
+    competency = _taxonomy()[target.competency_id]
+
+    assert (
+        list(assessment.plan.curriculum_objective_ids)
+        == competency["curriculum_objective_ids"]
+    )
+    assert {item.value for item in target.dimensions} <= set(
+        cast(list[str], competency["dimensions"])
+    )
+    # Until the maintainer approves it in review, a definition is
+    # review_required and names no reviewer (Q-023, Q-054).
+    if assessment.lifecycle == AssessmentLifecycle.REVIEW_REQUIRED:
+        assert "Awaiting the maintainer's review" in assessment.provenance
+        assert "ChrisJokinen" not in assessment.provenance
+
+
+def test_feature_028_ac4_pilot_revisions_add_the_review_notes() -> None:
+    shipped = {_key(item): item for item in bundled_assessments()}
+    control_flow = shipped["go-control-flow-practical@1.0.1"]
+    errors = shipped["go-error-handling-practical@1.0.1"]
+
+    assert shipped["go-control-flow-practical@1.0.0"].lifecycle == (
+        AssessmentLifecycle.DRAFT
+    )
+    assert shipped["go-error-handling-practical@1.0.0"].lifecycle == (
+        AssessmentLifecycle.DRAFT
+    )
+    assert any(
+        "checks each value against stop first" in item
+        for item in control_flow.instructions
+    )
+    assert any(
+        "with an empty key after trimming" in item for item in errors.instructions
+    )
+    for revision in (control_flow, errors):
+        assert not any(
+            "does not run `go test`" in item for item in revision.plan.limitations
+        )
+        assert any("container sandbox" in item for item in revision.plan.limitations)
+    assert catalog.bundled_assessment("go-control-flow-practical").version == "1.0.1"
 
 
 def test_ac1_catalog_lists_shipped_definitions_without_saving(

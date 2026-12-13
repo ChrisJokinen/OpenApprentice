@@ -1,0 +1,71 @@
+id: FEATURE-028
+name: "Assessments for the remaining Go competencies"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-054..Q-057
+created: "2026-12-13"
+work_item: WORK-020
+
+purpose: >
+  Give every competency in go-go1-27-competencies at least one shipped
+  assessment, so that executed, evaluated evidence (and with it the
+  difficulty and intervention logic of FEATURE-027) exists beyond the three
+  pilot competencies (success criteria 8 and 11).
+
+charter_success_criteria: [8, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-023, Q-024, Q-025, Q-054, Q-055, Q-056, Q-057]
+
+applicable_rules:
+  business: [BUSINESS-002, BUSINESS-004, BUSINESS-013]
+  security: []
+  architecture: []
+
+design: >
+  Fifteen new definitions, one per competency without an assessment, in the
+  pilot's format under `src/open_apprentice/assessments/`, version 1.0.0,
+  `review_required` until the maintainer's review in the pull request
+  (Q-023, Q-054). Each separates an independent implementation task (A0/A1)
+  verified by a required `go test` from a learner explanation, sets no
+  proficiency level, maps to the curriculum objectives its competency maps
+  to in the taxonomy, and declares CC-BY-4.0. go-toolchain fixes a supplied
+  module (Q-055); go-json targets encoding/json/v2 (Q-056); go-concurrency
+  needs deterministic tests (Q-057); go-http tests with net/http/httptest,
+  because the sandbox has no network. The pilot's notes ship as 1.0.1 of
+  go-control-flow-practical and go-error-handling-practical, and each
+  definition's limitations say what the sandbox runs (WORK-004). Reference
+  solutions are run on go1.27.5 before review and kept out of the
+  repository. No code changes: the catalog loader already reads every
+  packaged file.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the installed package"
+    when: "the catalog loads"
+    then: "every competency in go-go1-27-competencies is targeted by at least one shipped definition"
+  - id: AC-2
+    given: "each new definition and each 1.0.1 revision"
+    when: "it is checked"
+    then: "it passes FEATURE-019 AC-4 and AC-5: valid against a Go profile, objectives in the bundled curriculum, licensed, independent implementation verified by go test, separate explanation"
+  - id: AC-3
+    given: "each new definition"
+    when: "it is checked"
+    then: "its objective ids are exactly the ones its competency maps to in the taxonomy, and it is review_required until approved"
+  - id: AC-4
+    given: "go-control-flow-practical and go-error-handling-practical"
+    when: "the catalog loads"
+    then: "1.0.0 is unchanged, and 1.0.1 states that the stop check comes first and that an empty key is a syntax error"
+  - id: AC-5
+    given: "a reference solution written to each new definition's instructions"
+    when: "it runs on go1.27.5"
+    then: "go test passes and go vet and gofmt -l are clean (recorded in the pull request, solutions not shipped)"
+
+out_of_scope:
+  - "Approving the definitions (the maintainer's review, Q-023)."
+  - "Running go vet, gofmt, or the race detector in the sandbox."
+  - "Hidden or course-provided test suites."
+  - "Proficiency levels or mastery claims."
+
+dependencies: [FEATURE-019, FEATURE-021]
+decisions: [docs/architecture/decisions/0018-local-assessment-plans-evidence-and-outcomes.md]

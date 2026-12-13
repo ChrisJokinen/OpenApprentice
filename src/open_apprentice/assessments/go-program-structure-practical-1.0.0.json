@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-program-structure-practical",
+  "version": "1.0.0",
+  "name": "Program structure: a module with two packages",
+  "description": "Build a small module with a library package and a command, test both, and explain how packages, imports, and program start-up fit together.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a new module with the module path `example.com/temperature` and `go 1.27` in its go.mod.",
+    "In the directory `convert`, create package `convert` with `func CToF(c float64) float64` and `func FToC(f float64) float64`. Both round their result to one decimal place through one unexported helper, `func round1(v float64) float64`, that uses math.Round.",
+    "In the directory `cmd/temperature`, create package `main`. Write `func run(args []string, out io.Writer) error`: args must be exactly a direction, `c2f` or `f2c`, and a number parsed with strconv.ParseFloat; it writes the converted value with `fmt.Fprintf(out, \"%.1f\\n\", value)`. Any other input returns a non-nil error and writes nothing. `main` calls `run(os.Args[1:], os.Stdout)` and, on an error, prints it to os.Stderr and exits with status 2.",
+    "Write `convert/convert_test.go` in package `convert` that includes at least these cases: CToF(100), CToF(-40), FToC(32), FToC(98.6), round1(2.25), and round1(-2.25).",
+    "Write `cmd/temperature/main_test.go` in package `main` that includes at least these cases: run with `c2f 100` writes \"212.0\\n\"; run with no arguments, with an unknown direction, and with a value that is not a number each returns an error and writes nothing.",
+    "Build and run the command once with `go run ./cmd/temperature f2c 212`.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-program-structure",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-program-structure",
+      "objective-syntax-package-import",
+      "objective-concept-packages"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Build the module, its two packages, and their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: what is the difference between a module and a package, and how is the import path of `convert` formed? Why can main not call round1, while convert_test.go can? In what order does a Go program initialize and start: package-level variables, init functions, imported packages, and main? Why is the work in run instead of main?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct packages and command",
+        "description": "The module, packages, and command are laid out and behave as specified.",
+        "measures": "Organizing Go code into a module with an importable package and a main package.",
+        "rationale": "A command that imports its own library package by module path is direct evidence of program structure.",
+        "competency_id": "go-program-structure",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "go.mod declares example.com/temperature, and the command imports example.com/temperature/convert.",
+          "round1 is unexported and used by both conversions.",
+          "run validates its arguments and writes nothing on an error; main only calls run, reports, and exits.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing an unexported helper from inside its package and a command through a testable run function.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-program-structure",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains packages and start-up",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding modules, packages, import paths, exported names, and program initialization.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-program-structure",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a module is a versioned set of packages named by go.mod, and that an import path is the module path plus the package directory.",
+          "States that an identifier is exported when it starts with an upper-case letter, and that a test file in the same package sees unexported names.",
+          "Orders initialization correctly: imported packages first, then package-level variables, then init functions, then main.main.",
+          "Explains that run can be tested without exiting the process or touching os.Args."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise internal directories, init functions, multiple modules or workspaces, or external test packages (package convert_test)."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-13T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "expected_duration_minutes": 45,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

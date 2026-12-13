@@ -376,9 +376,9 @@ evidence references, explanations, assistance, and learner-run `go test -json`
 results (FEATURE-020). Typed APIs record other verification and criterion
 findings. `assessment verification run` runs a `go test` requirement in the
 container sandbox (section 4.13); other verification records are supplied by
-callers. A starter
-catalog of three Go assessment definitions ships with the package
-(FEATURE-019). The Test Evaluator agent drafts criterion findings from
+callers. A catalog
+of Go assessment definitions, at least one for each competency of the
+bundled taxonomy, ships with the package (FEATURE-019, FEATURE-028). The Test Evaluator agent drafts criterion findings from
 recorded results (`assessment evaluate`, FEATURE-023); the generic Review
 Assistant is not an assessor. AI-attributed findings are advisory and require
 review.
