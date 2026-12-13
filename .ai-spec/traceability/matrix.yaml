@@ -262,3 +262,10 @@ links:
     tests:
       - tests/unit/test_learning_modes.py
     status: implemented
+  - feature: FEATURE-027
+    code:
+      - src/open_apprentice/adaptive_learning.py
+      - src/open_apprentice/cli/learning.py
+    tests:
+      - tests/unit/test_interventions.py
+    status: implemented

@@ -134,6 +134,7 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             previous_retention=previous_retention,
             learning_mode=learning_mode,
             migration_plan=migration_plan,
+            interventions=store.interventions(profile.student_id),
         )
         store.save_state(state)
         print(
@@ -158,8 +159,18 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
                     f"{recommendation.confidence.value}]"
                 )
                 print(f"  {recommendation.explanation}")
+                if recommendation.recommended_difficulty:
+                    print(
+                        "  Suggested difficulty: "
+                        f"{recommendation.recommended_difficulty}"
+                    )
         else:
             print("No new recommendations; current evidence supports this path.")
+        for intervention in state.interventions:
+            print(
+                f"Intervention {intervention.intervention_id} on "
+                f"{intervention.objective_id}: {intervention.status.value}"
+            )
         print("The path is a proposal; competency records were not changed.")
         return 0
 
@@ -229,6 +240,10 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             if item.get("learner_reference") == learner_id
             and (
                 action == "history"
+                or item.get("status") != RecommendationStatus.SUPERSEDED.value
+            )
+            and (
+                action == "history"
                 or latest_status.get(
                     str(item["recommendation_id"]), str(item["status"])
                 )
@@ -255,6 +270,11 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
                 f"[{status}]"
             )
             print(f"  {recommendation_entry['explanation']}")
+            if recommendation_entry.get("recommended_difficulty"):
+                print(
+                    "  Suggested difficulty: "
+                    f"{recommendation_entry['recommended_difficulty']}"
+                )
         return 0
     if action == "gaps":
         if profile is None:
@@ -296,6 +316,32 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             )
         )
         print(f"Review condition: {recommendation_record['review_condition']}")
+        if recommendation_record.get("recommended_difficulty"):
+            print(
+                "Suggested difficulty: "
+                f"{recommendation_record['recommended_difficulty']}"
+            )
+            print(f"  {recommendation_record['difficulty_reason']}")
+            refs = cast(list[str], recommendation_record.get("difficulty_refs", []))
+            print("  Results used: " + (", ".join(refs) or "none"))
+        return 0
+    if action == "interventions":
+        interventions = store.interventions(learner_id)
+        if not interventions:
+            print(
+                "No interventions. Accepting a targeted-practice, independent-"
+                "practice, or prerequisite-review recommendation records one."
+            )
+            return 0
+        for intervention in interventions:
+            print(
+                f"{intervention.intervention_id}: {intervention.status.value} "
+                f"{intervention.objective_id} ({intervention.requirement.value})"
+            )
+            print(f"  Activity: {intervention.selected_activity_reference}")
+            print(f"  Outcome: {intervention.intended_outcome}")
+            print("  Closes with: " + "; ".join(intervention.evidence_requirements))
+            print("  Results: " + (", ".join(intervention.result_refs) or "none yet"))
         return 0
     if action in {"accept", "reject", "defer"}:
         status = {
@@ -310,6 +356,11 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             explanation=args.note or f"Learner {action}ed this recommendation.",
         )
         print(f"Recorded learner decision: {status.value}.")
+        if status == RecommendationStatus.ACCEPTED and any(
+            item.recommendation_id == args.recommendation_id
+            for item in store.interventions(learner_id)
+        ):
+            print("Recorded an intervention; see `apprentice learning interventions`.")
         return 0
     raise InvalidInputError(f"Unsupported learning command {action!r}.")
 
@@ -375,6 +426,7 @@ def add_learning_parser(command: CommandFactory) -> None:
         ("next", "show available next-activity recommendations"),
         ("gaps", "show evidence-backed potential competency gaps"),
         ("history", "show recorded adaptation decisions"),
+        ("interventions", "show accepted interventions and their results"),
     ):
         leaf = learning_commands.add_parser(action, help=help_text)
         add_common_options(leaf)

@@ -595,3 +595,54 @@ questions:
     decided_by: developer
     date: "2026-12-13"
     follow_up: [WORK-010]
+
+  - id: Q-050
+    category: architecture
+    question: "ADR 0019 excluded automatic difficulty changes and intervention delivery until an execution boundary existed. What may the adaptive engine do about difficulty now (WORK-009)?"
+    answer: >-
+      Recommend, never change. A new ADR (0025) amending ADR 0019 lets the
+      engine recommend a difficulty (introductory to expert) for the next
+      assignment on an objective, with its evidence and reason. The learner
+      still chooses with `assignment generate --difficulty`; nothing is
+      changed automatically.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-009]
+
+  - id: Q-051
+    category: business
+    question: "Which signal counts as success or struggle for difficulty and interventions?"
+    answer: >-
+      Executed and evaluated work only: assessment results (passed,
+      partially passed, failed) and competency evaluations. Self-reported
+      assignment completion never counts. Hints or substantial assistance can
+      only hold or lower a step. AI-drafted findings do not count (the Q-041
+      default).
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-009]
+
+  - id: Q-052
+    category: business
+    question: "When is a LearningIntervention created, and what does delivery mean?"
+    answer: >-
+      When the learner accepts a targeted-practice, independent-practice, or
+      prerequisite-review recommendation. It records the target gap,
+      intended outcome, selected activity, and the evidence that would close
+      it; later matching evidence is linked as its result. `learning
+      interventions` lists them. No AI.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-009]
+
+  - id: Q-053
+    category: business
+    question: "What rule moves the recommended difficulty?"
+    answer: >-
+      Up one level after two consecutive independent passes; down one level
+      after two consecutive failures or one failure with substantial (A2 or
+      higher) assistance; otherwise hold; introductory with no qualifying
+      result. The thresholds are policy defaults, labeled unvalidated.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-009]

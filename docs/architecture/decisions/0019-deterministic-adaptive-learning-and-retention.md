@@ -6,6 +6,11 @@ Accepted for the scoped Section 14 implementation by the maintainer on
 2026-12-08. This decision does not approve automatic difficulty adjustment,
 intervention delivery, or AI-assisted adaptation.
 
+Amended by [ADR 0025](0025-difficulty-recommendations-and-interventions.md)
+on 2026-12-13: the engine may recommend a difficulty and record learner-
+accepted interventions. Automatic difficulty changes and AI-assisted
+adaptation remain excluded.
+
 ## Context
 
 Sections 8–13 provide local contracts for versioned knowledge, curricula,

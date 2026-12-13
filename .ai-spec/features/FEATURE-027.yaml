@@ -1,0 +1,101 @@
+id: FEATURE-027
+name: "Difficulty recommendations and learning interventions"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-050..Q-053
+created: "2026-12-13"
+work_item: WORK-009
+
+purpose: >
+  Let the adaptive engine respond to how a learner is actually doing
+  (success criteria 9 and 10): recommend how hard the next assignment on an
+  objective should be, and track the targeted work a learner agrees to do
+  until evidence shows it worked. Only executed and evaluated work counts
+  (BUSINESS-001, ARCH-004); nothing is changed automatically.
+
+charter_success_criteria: [9, 10]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Q-041 default: AI-drafted assessment findings, even when a human accepts them, are not a success signal."
+decided_by_questions: [Q-050, Q-051, Q-052, Q-053]
+
+applicable_rules:
+  business: [BUSINESS-001]
+  security: []
+  architecture: [ARCH-004]
+
+design: >
+  Signal (Q-051). An assessment result counts when its outcome is passed,
+  partially passed, or failed, its assessment maps to the objective, it
+  belongs to the learner, and no finding was interpreted by AI or cites
+  AI-interpreted evidence. A pass is independent when the attempt recorded
+  assistance and every level is A0 or A1; substantial assistance is A2 or
+  higher.
+
+  Difficulty (Q-050, Q-053). `recommend_difficulty` walks an objective's
+  counting results in time order from introductory, applying the policy's
+  thresholds (two passes up, two failures down, one substantially assisted
+  failure down, anything else holds and resets). Each objective
+  recommendation except diagnostic assessments and retention exercises
+  carries `recommended_difficulty` and `difficulty_reason`, and
+  `difficulty_refs` when results were used; then its id includes the
+  difficulty, so a changed recommendation is a new record. `learning plan`,
+  `learning next`, and `learning explain` show it.
+
+  Interventions (Q-052). Accepting a targeted-practice,
+  independent-practice, or prerequisite-review recommendation records one
+  open intervention (stable id per recommendation): learner, recommendation,
+  objective, competencies, target gap, intended outcome, selected activity,
+  evidence requirements, and created time. `build_learning_state` takes the
+  stored interventions and, for each open one of the learner, links
+  counting results and competency evaluations on its objective or
+  competencies dated after it was created, and closes it when: targeted
+  practice has a passing result or a qualifying evaluation; independent
+  practice has an independent pass or a qualifying independent evaluation;
+  prerequisite review finds the reviewed objective demonstrated. `save_state`
+  updates interventions in place. `learning interventions` lists them.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "no counting assessment result for an objective"
+    when: "a plan is made"
+    then: "its recommendation is introductory and says no executed result was found"
+  - id: AC-2
+    given: "two consecutive independent passes, then later two failures"
+    when: "the difficulty is computed"
+    then: "it rises one level after the passes and falls one level after the failures, naming the results used"
+  - id: AC-3
+    given: "a pass with no recorded assistance or with A2 assistance, a partial pass, or an AI-interpreted result"
+    when: "the difficulty is computed"
+    then: "none of them raises the level; the AI-interpreted result is not used at all"
+  - id: AC-4
+    given: "one failure with A2 or higher assistance"
+    when: "the difficulty is computed"
+    then: "it falls one level, never below introductory"
+  - id: AC-5
+    given: "a targeted-practice, independent-practice, or prerequisite-review recommendation"
+    when: "the learner accepts it"
+    then: "one open intervention is recorded with its gap, outcome, activity, and evidence requirements; accepting another kind or rejecting records none"
+  - id: AC-6
+    given: "an open intervention and a later counting result or evaluation on its objective"
+    when: "`learning plan` runs"
+    then: "the result is linked to it, and it closes when its evidence requirement is met; earlier evidence is not linked"
+  - id: AC-7
+    given: "interventions exist"
+    when: "`learning interventions` runs"
+    then: "each is listed with status, objective, activity, and linked results"
+  - id: AC-8
+    given: "an adaptive record written before this feature"
+    when: "it is loaded, planned, and saved"
+    then: "it stays valid at schema version 1"
+
+out_of_scope:
+  - "Changing an assignment's difficulty or the generator's default (Q-050)."
+  - "Counting self-reported assignment completion (Q-051)."
+  - "AI-assisted adaptation or intervention content."
+  - "Validating the thresholds empirically."
+
+dependencies: [FEATURE-013, FEATURE-014, FEATURE-026]
+decisions:
+  - docs/architecture/decisions/0019-deterministic-adaptive-learning-and-retention.md
+  - docs/architecture/decisions/0025-difficulty-recommendations-and-interventions.md
