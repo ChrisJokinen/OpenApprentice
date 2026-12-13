@@ -441,4 +441,9 @@ def _active_migration_plan(
         and plan.target_version == curriculum.language_version
         and plan.status not in {MigrationStatus.COMPLETED, MigrationStatus.ABANDONED}
     ]
-    return max(candidates, key=lambda plan: plan.updated_at, default=None)
+    # Parsed, not compared as text: stored times may use different offsets.
+    return max(
+        candidates,
+        key=lambda plan: datetime.fromisoformat(plan.updated_at),
+        default=None,
+    )

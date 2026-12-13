@@ -442,3 +442,6 @@ work_010_session:
   verification:
     mutation: "14 mutants of the new behavior; each caught by tests/unit/test_learning_modes.py (19 tests)."
     smoke: "Fresh environment: refresh with no profile unchanged (56 objectives, none skipped); learning plan still refuses without a profile; --mode listed in help."
+  review_pr_31:
+    - "Copilot, 5 comments, all confirmed and fixed: learn_from_scratch shares the no-mode path id; targeted mode counts every *_GAP insight kind; assisted or not-demonstrated evaluations never become refresher familiarity; a changed path's id names the path it replaces, so mode A, B, A stores A again as latest; the active migration plan is chosen by parsed time."
+    - "Each fix was reverted alone and its new test failed. Tests: 30 in test_learning_modes.py."

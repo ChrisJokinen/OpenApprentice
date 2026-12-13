@@ -496,6 +496,8 @@ def build_learning_state(
         (activities[next_position].objective_id,) if next_position is not None else ()
     )
     path_contents = tuple(activities)
+    # From scratch shapes nothing, so it is the same path as no mode.
+    identity_mode = _identity_mode(learning_mode)
     path_changed = previous_path is None or (
         previous_path.source_path_id != selected_path.path_id
         or previous_path.curriculum_id != curriculum.curriculum_id
@@ -503,18 +505,24 @@ def build_learning_state(
         or previous_path.language_version != curriculum.language_version
         or previous_path.activities != path_contents
         or previous_path.current_position != next_position
-        or previous_path.learning_mode != learning_mode
+        or _identity_mode(previous_path.learning_mode) != identity_mode
     )
     learning_path = LearningPath(
+        # An unchanged path keeps its id. A changed one is a new version that
+        # names the path it replaces, so returning to an earlier path (say,
+        # mode A, then B, then A) is stored again as the latest proposal.
         path_id=(
-            _stable_id(
+            previous_path.path_id
+            if previous_path is not None and not path_changed
+            else _stable_id(
                 "learning-path",
                 profile.student_id,
                 curriculum.curriculum_id,
                 curriculum.curriculum_version,
                 selected_path.path_id,
                 repr(path_contents),
-                *((learning_mode,) if learning_mode else ()),
+                *((identity_mode,) if identity_mode else ()),
+                *((previous_path.path_id,) if previous_path is not None else ()),
             )
         ),
         learner_reference=profile.student_id,
@@ -1274,16 +1282,8 @@ def _retention_due_status(due: str | None, now: str) -> RetentionStatus:
     return RetentionStatus.SCHEDULED
 
 
-_GAP_KINDS = frozenset(
-    {
-        InsightKind.KNOWLEDGE_GAP,
-        InsightKind.IMPLEMENTATION_GAP,
-        InsightKind.REASONING_GAP,
-        InsightKind.TESTING_GAP,
-        InsightKind.ENGINEERING_GAP,
-        InsightKind.RETENTION_GAP,
-    }
-)
+# Every kind of gap analyze_profile reports, including ones added later.
+_GAP_KINDS = frozenset(kind for kind in InsightKind if kind.name.endswith("_GAP"))
 _ADVANCED_LEVELS = frozenset(
     {CurriculumProficiencyLevel.ADVANCED, CurriculumProficiencyLevel.PROFESSIONAL}
 )
@@ -1291,6 +1291,10 @@ _ADVANCED_LEVELS = frozenset(
 _OPEN_TASKS = frozenset(
     {TaskStatus.NOT_STARTED, TaskStatus.IN_PROGRESS, TaskStatus.BLOCKED}
 )
+
+
+def _identity_mode(learning_mode: str | None) -> str | None:
+    return None if learning_mode == "learn_from_scratch" else learning_mode
 
 
 def _shape_for_mode(
@@ -1384,6 +1388,13 @@ def competency_familiarity(
             evaluations.items(), key=lambda item: (item[0][0], item[0][1].value)
         ):
             if competency_id != competency.competency_id:
+                continue
+            # Assisted work never counts here, even where the competency's
+            # own policy would accept it (AC-2).
+            if evaluation.independence in {
+                IndependenceStatus.ASSISTED,
+                IndependenceStatus.NOT_DEMONSTRATED,
+            }:
                 continue
             if not _evaluation_qualifies(
                 profile, competency, evaluation, curriculum, policy

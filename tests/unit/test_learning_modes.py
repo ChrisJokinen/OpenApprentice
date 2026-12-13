@@ -203,6 +203,33 @@ def test_ac2_assisted_evidence_changes_nothing(curriculum) -> None:
     assert competency_familiarity(profile, curriculum, _entity_ids()) == ()
 
 
+def test_ac2_assisted_work_is_ignored_even_where_the_policy_allows_it(
+    curriculum,
+) -> None:
+    first, _ = curriculum.learning_paths[0].objective_ids
+    profile = _with_entities(
+        _profile(curriculum, (first,)),
+        curriculum,
+        independence=IndependenceStatus.ASSISTED,
+    )
+    # A competency that accepts A2 work lets an assisted evaluation qualify.
+    profile = replace(
+        profile,
+        competencies=tuple(
+            replace(item, minimum_independence=AssistanceLevel.A2)
+            for item in profile.competencies
+        ),
+    )
+    assert (
+        build_learning_state(profile, curriculum, now=_NOW)
+        .current_path.activities[0]
+        .state
+        == ActivityState.DEMONSTRATED
+    )
+
+    assert competency_familiarity(profile, curriculum, _entity_ids()) == ()
+
+
 def test_ac2_entities_the_model_does_not_know_are_ignored(curriculum) -> None:
     first, _ = curriculum.learning_paths[0].objective_ids
     profile = _with_entities(_profile(curriculum, (first,)), curriculum)
@@ -284,6 +311,17 @@ def test_ac8_no_mode_and_from_scratch_leave_the_path_unchanged(curriculum) -> No
     assert scratch.current_path.activities == plain.current_path.activities
     assert scratch.recommendations == plain.recommendations
     assert scratch.current_path.reasons == plain.current_path.reasons
+    assert scratch.current_path.path_id == plain.current_path.path_id
+    assert scratch.current_path.learning_mode == "learn_from_scratch"
+    again = build_learning_state(
+        profile,
+        curriculum,
+        now=_NOW,
+        learning_mode="learn_from_scratch",
+        previous_path=plain.current_path,
+    )
+    assert again.current_path.path_id == plain.current_path.path_id
+    assert again.adaptation_decisions == ()
 
 
 def test_ac8_a_path_stored_before_this_feature_reads_with_no_mode(
@@ -429,8 +467,13 @@ def test_ac6_proficiency_assessment_recommends_diagnostics_first(
     )
 
 
+@pytest.mark.parametrize(
+    "gap",
+    [kind for kind in InsightKind if kind.name.endswith("_GAP")],
+    ids=lambda kind: kind.value,
+)
 def test_ac7_targeted_mode_keeps_only_objectives_with_gaps(
-    curriculum, monkeypatch: pytest.MonkeyPatch
+    curriculum, monkeypatch: pytest.MonkeyPatch, gap: InsightKind
 ) -> None:
     first, second = curriculum.learning_paths[0].objective_ids
     profile = _profile(curriculum)
@@ -443,7 +486,7 @@ def test_ac7_targeted_mode_keeps_only_objectives_with_gaps(
             CompetencyInsight(
                 competency_id=gap_competency,
                 dimension=profile.competencies[1].dimensions[0],
-                kind=InsightKind.IMPLEMENTATION_GAP,
+                kind=gap,
                 confidence=InsightConfidence.POSSIBLE,
                 evidence_ids=(),
                 distinct_task_count=1,
@@ -600,3 +643,50 @@ def test_ac5_learning_plan_finds_the_active_migration_plan(
     path = _latest_path(environment)
     assert [item["objective_id"] for item in path["activities"]][0] == later
     assert "go-upgrade" in capsys.readouterr().out
+
+
+def test_returning_to_an_earlier_mode_makes_it_the_latest_path(
+    planned: tuple[LocalEnvironment, Curriculum],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    environment, curriculum = planned
+
+    for mode in ("language_refresher", "advanced_study", "language_refresher"):
+        assert _plan_cli(environment, curriculum, "--mode", mode) == 0
+
+    document = LocalAdaptiveLearningStore(environment).load()
+    paths = document["learning_paths"]
+    assert isinstance(paths, list)
+    assert len(paths) == 3
+    assert len({item["path_id"] for item in paths}) == 3
+    assert paths[-1]["learning_mode"] == "language_refresher"
+    capsys.readouterr()
+    assert main(["learning", "path", "--path", str(environment.root)]) == 0
+    assert "Learning mode: language_refresher" in capsys.readouterr().out
+
+
+def test_the_active_plan_is_chosen_by_time_not_by_text(
+    planned: tuple[LocalEnvironment, Curriculum],
+) -> None:
+    environment, curriculum = planned
+    ids = curriculum.learning_paths[0].objective_ids
+    store = LocalMigrationPlanStore(environment)
+    # 10:00+02:00 is 08:00 UTC: older, though it sorts later as text.
+    for plan_id, objective_id, updated_at in (
+        ("older-upgrade", ids[10], "2026-12-13T10:00:00+02:00"),
+        ("newer-upgrade", ids[5], "2026-12-13T09:00:00+00:00"),
+    ):
+        store.save_new(
+            replace(
+                _plan((objective_id,), TaskStatus.NOT_STARTED),
+                plan_id=plan_id,
+                revision=1,
+                previous_revision=None,
+                updated_at=updated_at,
+            )
+        )
+
+    assert _plan_cli(environment, curriculum, "--mode", "version_upgrade") == 0
+
+    path = _latest_path(environment)
+    assert [item["objective_id"] for item in path["activities"]][0] == ids[5]

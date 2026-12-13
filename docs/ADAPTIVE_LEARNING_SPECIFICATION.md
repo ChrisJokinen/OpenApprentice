@@ -104,6 +104,11 @@ orders the path: marking a task complete is not competency evidence
 (and the plan). The field is optional, so a path stored before FEATURE-026
 reads as having no mode and the record keeps schema version 1.
 
+A replan that changes nothing keeps the path id; `learn_from_scratch` and no
+mode count as the same path. A changed path is a new version whose id also
+names the path it replaces, so returning to an earlier mode is stored again
+as the latest proposal rather than skipped as a duplicate.
+
 ## Retention scheduling
 
 An eligible successful competency evaluation creates a separate retention
