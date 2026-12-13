@@ -1711,12 +1711,14 @@ def _assistance_class(
     attempt: AssessmentAttempt, policy: AdaptiveLearningPolicy
 ) -> AssistanceClass:
     levels = [item.level for item in attempt.assistance_history]
-    if not levels or any(level is None for level in levels):
-        return AssistanceClass.UNKNOWN
-    threshold = int(policy.substantial_assistance.value[1])
-    if any(int(cast(AssistanceLevel, level).value[1]) >= threshold for level in levels):
+    known = [int(level.value[1]) for level in levels if level is not None]
+    # Disclosed A2+ help counts even when another event has no level; an
+    # unknown level only prevents a claim of independence.
+    if any(level >= int(policy.substantial_assistance.value[1]) for level in known):
         return AssistanceClass.SUBSTANTIAL
-    if all(int(cast(AssistanceLevel, level).value[1]) <= 1 for level in levels):
+    if not levels or len(known) != len(levels):
+        return AssistanceClass.UNKNOWN
+    if all(level <= 1 for level in known):
         return AssistanceClass.INDEPENDENT
     return AssistanceClass.UNKNOWN
 
@@ -1778,6 +1780,39 @@ def intervention_for(
     )
 
 
+def _objective_demonstrated(
+    objective_id: str,
+    profile: StudentCompetencyProfile,
+    curriculum: Curriculum,
+    evaluations: dict[tuple[str, CompetencyDimension], CompetencyEvaluation],
+    policy: AdaptiveLearningPolicy,
+) -> bool:
+    """The path's demonstration rule for any curriculum objective."""
+    objective = next(
+        (item for item in curriculum.objectives if item.objective_id == objective_id),
+        None,
+    )
+    if objective is None:
+        return False
+    competencies = _objective_competencies(profile.competencies, (objective_id,))[
+        objective_id
+    ]
+    if not competencies:
+        return False
+    for competency in competencies:
+        evaluation = evaluations.get(
+            (
+                competency.competency_id,
+                _objective_dimension(objective.dimension, competency),
+            )
+        )
+        if evaluation is None or not _evaluation_qualifies(
+            profile, competency, evaluation, curriculum, policy
+        ):
+            return False
+    return True
+
+
 def _update_interventions(
     interventions: tuple[LearningIntervention, ...],
     *,
@@ -1806,12 +1841,17 @@ def _update_interventions(
             )
             if item.decided_at > since
         ]
-        later_evaluations = [
-            evaluation
-            for (competency_id, _dimension), evaluation in sorted(evaluations.items())
-            if competency_id in intervention.competency_ids
-            and _parse_timestamp(evaluation.evaluated_at) > since
-        ]
+        # Every evaluation since acceptance, not only the latest per
+        # dimension: a qualifying one followed by a weaker one still counts.
+        later_evaluations = sorted(
+            (
+                evaluation
+                for evaluation in profile.evaluations
+                if evaluation.competency_id in intervention.competency_ids
+                and _parse_timestamp(evaluation.evaluated_at) > since
+            ),
+            key=lambda item: (item.evaluated_at, item.evaluation_id),
+        )
         qualifying = [
             evaluation
             for evaluation in later_evaluations
@@ -1839,7 +1879,11 @@ def _update_interventions(
                 for item in results
             )
         else:
-            met = completed.get(intervention.objective_id, False)
+            met = completed.get(intervention.objective_id, False) or (
+                _objective_demonstrated(
+                    intervention.objective_id, profile, curriculum, evaluations, policy
+                )
+            )
         refs = tuple(
             dict.fromkeys(
                 (
@@ -2101,10 +2145,8 @@ class LocalAdaptiveLearningStore:
             retention = cast(list[dict[str, JsonValue]], document["retention_records"])
             _append_unique(paths, _path_dict(state.current_path), "path_id")
             for recommendation in state.recommendations:
-                _append_unique(
-                    recommendations,
-                    _recommendation_dict(recommendation),
-                    "recommendation_id",
+                _save_recommendation(
+                    recommendations, _recommendation_dict(recommendation)
                 )
             for retention_record in state.retention_records:
                 _upsert_retention(retention, _retention_dict(retention_record))
@@ -2259,6 +2301,45 @@ def _append_unique(
 ) -> None:
     if any(item.get(key) == record.get(key) for item in target):
         return
+    target.append(record)
+
+
+_DIFFICULTY_FIELDS = ("recommended_difficulty", "difficulty_reason", "difficulty_refs")
+
+
+def _save_recommendation(
+    target: list[dict[str, JsonValue]], record: dict[str, JsonValue]
+) -> None:
+    """Store a recommendation; a replacement supersedes the older one.
+
+    A record already stored keeps its timestamps and learner actions and only
+    gains difficulty fields it lacked (ADR 0025). A new record for the same
+    learner, objective, and kind marks the earlier ones superseded; they stay
+    for `learning explain` and history.
+    """
+    existing = next(
+        (
+            item
+            for item in target
+            if item.get("recommendation_id") == record["recommendation_id"]
+        ),
+        None,
+    )
+    if existing is not None:
+        for key in _DIFFICULTY_FIELDS:
+            if key not in existing:
+                existing[key] = record[key]
+        return
+    if record["kind"] != RecommendationKind.RETENTION_EXERCISE.value:
+        for item in target:
+            if (
+                item.get("learner_reference") == record["learner_reference"]
+                and item.get("objective_id") == record["objective_id"]
+                and item.get("kind") == record["kind"]
+                and item.get("status") != RecommendationStatus.SUPERSEDED.value
+            ):
+                item["status"] = RecommendationStatus.SUPERSEDED.value
+                item["superseded_by"] = record["recommendation_id"]
     target.append(record)
 
 

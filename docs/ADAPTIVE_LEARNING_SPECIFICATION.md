@@ -173,6 +173,11 @@ defaults with no empirical validation. The learner still chooses the
 difficulty with `assignment generate --difficulty`; nothing changes
 automatically. A difficulty based on results is part of the
 recommendation's identity, so a changed suggestion is a new recommendation.
+Saving a new recommendation for the same learner, objective, and kind marks
+the earlier ones `superseded` (with `superseded_by`); `learning next` hides
+them, and `learning explain` and history still show them. A recommendation
+stored before difficulty existed keeps its timestamps and learner actions
+and gains the difficulty fields on the next plan.
 
 **Interventions.** Accepting a targeted-practice, independent-practice, or
 prerequisite-review recommendation records one open `LearningIntervention`:
@@ -180,8 +185,11 @@ the target gap, intended outcome, selected activity, and the evidence that
 closes it. Each later plan links counting results and competency
 evaluations on its objective or competencies dated after the acceptance,
 and closes it when targeted practice has a passing result or qualifying
-evaluation, independent practice has an independent pass or qualifying
-independent evaluation, or the reviewed prerequisite is demonstrated.
+evaluation (any evaluation since acceptance, not only the latest), independent practice has an independent pass or qualifying
+independent evaluation, or the reviewed prerequisite is demonstrated, by
+the same rule as the path, whether or not it is on the selected path. A
+failure with recorded A2 or higher help counts as substantially assisted
+even if another assistance event has no level.
 `learning interventions` lists them. Rejecting or deferring records none.
 
 AI-assisted adaptation is not implemented: the generic agent/provider

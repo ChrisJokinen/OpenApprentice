@@ -240,6 +240,10 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             if item.get("learner_reference") == learner_id
             and (
                 action == "history"
+                or item.get("status") != RecommendationStatus.SUPERSEDED.value
+            )
+            and (
+                action == "history"
                 or latest_status.get(
                     str(item["recommendation_id"]), str(item["status"])
                 )

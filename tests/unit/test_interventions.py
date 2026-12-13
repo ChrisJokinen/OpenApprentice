@@ -560,3 +560,163 @@ def test_ac6_a_closed_intervention_is_saved(
     (saved,) = store.interventions("local-learner")
     assert saved.status == InterventionStatus.CLOSED
     assert len(saved.result_refs) == 1
+
+
+# Review fixes ----------------------------------------------------------------
+
+
+def test_known_a2_help_counts_even_beside_an_unrecorded_level() -> None:
+    recommendation = recommend_difficulty(
+        _results(
+            (PASSED, INDEPENDENT),
+            (PASSED, INDEPENDENT),
+            (FAILED, (AssistanceLevel.A2, None)),
+        )
+    )
+
+    assert recommendation.difficulty == AssignmentDifficulty.INTRODUCTORY
+    assert "after a failure with substantial assistance" in recommendation.reason
+
+
+def test_a_qualifying_evaluation_closes_even_if_a_weaker_one_follows(
+    curriculum,
+) -> None:
+    first, _ = curriculum.learning_paths[0].objective_ids
+    _profile_, _first, intervention = _accepted(
+        curriculum, RecommendationKind.TARGETED_PRACTICE
+    )
+    assert intervention is not None
+    demonstrated = _profile(curriculum, (first,))
+    good = replace(
+        demonstrated.evaluations[0],
+        evaluation_id="evaluation.good",
+        evaluated_at="2026-12-10T00:00:00Z",
+    )
+    weaker = replace(
+        good,
+        evaluation_id="evaluation.weaker",
+        evaluated_at="2026-12-11T00:00:00Z",
+        independence=IndependenceStatus.ASSISTED,
+    )
+    profile = replace(demonstrated, evaluations=(good, weaker))
+
+    state = build_learning_state(
+        profile, curriculum, now="2026-12-20T00:00:00Z", interventions=(intervention,)
+    )
+
+    (updated,) = state.interventions
+    assert updated.status == InterventionStatus.CLOSED
+    assert set(updated.result_refs) == {
+        "evaluation:evaluation.good",
+        "evaluation:evaluation.weaker",
+    }
+
+
+def test_a_prerequisite_outside_the_path_closes_when_demonstrated(curriculum) -> None:
+    generated = curriculum
+    path = generated.learning_paths[0]
+    outside = next(
+        item.objective_id
+        for item in generated.objectives
+        if item.objective_id not in path.objective_ids
+    )
+    wider = replace(
+        generated,
+        learning_paths=(
+            replace(
+                path,
+                objective_ids=(*path.objective_ids, outside),
+                required_objective_ids=(*path.objective_ids, outside),
+            ),
+        ),
+    )
+    profile = _profile(wider, (outside,))
+    intervention = intervention_for(
+        {
+            "kind": RecommendationKind.PREREQUISITE_REVIEW.value,
+            "objective_id": outside,
+            "competency_ids": [],
+            "recommendation_id": "recommendation-prerequisite",
+            "explanation": "Review the prerequisite.",
+            "activity_reference": f"objective:{outside}",
+            "learner_reference": "local-learner",
+        },
+        "2026-12-08T00:00:00Z",
+    )
+    assert intervention is not None
+
+    state = build_learning_state(
+        profile, generated, now="2026-12-20T00:00:00Z", interventions=(intervention,)
+    )
+
+    (updated,) = state.interventions
+    assert updated.status == InterventionStatus.CLOSED
+
+
+def test_a_changed_suggestion_supersedes_the_old_one(
+    planned: tuple[LocalEnvironment, Curriculum],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    environment, curriculum = planned
+    first = curriculum.learning_paths[0].objective_ids[0]
+    store = LocalAdaptiveLearningStore(environment)
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    for results in (
+        _results((PASSED, INDEPENDENT), (PASSED, INDEPENDENT), objective_id=first),
+        _results(
+            *[(PASSED, INDEPENDENT)] * 2,
+            *[(FAILED, INDEPENDENT)] * 2,
+            objective_id=first,
+        ),
+    ):
+        store.save_state(
+            build_learning_state(
+                profile, curriculum, now=_NOW, assessments=tuple(results)
+            )
+        )
+
+    recommendations = store.load()["recommendations"]
+    assert isinstance(recommendations, list)
+    mine = [item for item in recommendations if item["objective_id"] == first]
+    assert [item["recommended_difficulty"] for item in mine] == [
+        "basic",
+        "introductory",
+    ]
+    assert mine[0]["status"] == "superseded"
+    assert mine[0]["superseded_by"] == mine[1]["recommendation_id"]
+
+    assert _cli(environment, "next") == 0
+    shown = capsys.readouterr().out
+    assert "Suggested difficulty: introductory" in shown
+    assert "Suggested difficulty: basic" not in shown
+    assert _cli(environment, "explain", str(mine[0]["recommendation_id"])) == 0
+    assert "Suggested difficulty: basic" in capsys.readouterr().out
+
+
+def test_a_recommendation_stored_before_difficulty_gains_it(
+    planned: tuple[LocalEnvironment, Curriculum],
+) -> None:
+    environment, curriculum = planned
+    store = LocalAdaptiveLearningStore(environment)
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    state = build_learning_state(profile, curriculum, now=_NOW)
+    store.save_state(state)
+    document = store.load()
+    legacy = document["recommendations"]
+    assert isinstance(legacy, list)
+    for item in legacy:
+        for key in ("recommended_difficulty", "difficulty_reason", "difficulty_refs"):
+            item.pop(key)
+    store._write(document)
+
+    store.save_state(
+        build_learning_state(profile, curriculum, now="2026-12-20T00:00:00Z")
+    )
+
+    saved = store.load()["recommendations"]
+    assert isinstance(saved, list)
+    assert len(saved) == len(legacy)
+    assert saved[0]["recommended_difficulty"] == "introductory"
+    assert saved[0]["created_at"] == _NOW

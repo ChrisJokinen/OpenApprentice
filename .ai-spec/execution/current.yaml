@@ -463,3 +463,6 @@ work_009_session:
     - "Docs: ADR 0025, ADR 0019 amendment pointer and index, ADAPTIVE_LEARNING_SPECIFICATION, CLI_SPECIFICATION, ARCHITECTURE."
   verification:
     mutation: "14 mutants of the new behavior; each caught by tests/unit/test_interventions.py (25 tests). The save mutant first survived and gained a test."
+  review_pr_32:
+    - "Copilot, 5 comments, all confirmed and fixed: a new recommendation supersedes older ones for the same learner, objective, and kind (hidden from `learning next`, kept for explain and history); recommendations stored before difficulty gain the fields on replan, keeping timestamps; known A2+ help is substantial even beside an unrecorded level; interventions inspect every evaluation since acceptance; prerequisite interventions close by the path's demonstration rule even off the selected path."
+    - "Each fix was reverted alone and its new test failed. Tests: 30 in test_interventions.py."
