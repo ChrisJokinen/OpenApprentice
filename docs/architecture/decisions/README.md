@@ -47,12 +47,13 @@ resolve unrelated charter questions.
 | 0016 | Language refresher and version migration planning | Accepted | Explicit Section 10 implementation request |
 | 0017 | Local competency evidence and student profile | Accepted | Maintainer, 2026-12-08, for Section 11 scope |
 | 0018 | Local assessment plans, evidence, and outcomes | Accepted | Maintainer, 2026-12-08, for Section 13 scope |
-| 0019 | Deterministic adaptive learning and retention | Accepted | Maintainer, 2026-12-08, for Section 14 scope |
+| 0019 | Deterministic adaptive learning and retention | Accepted, amended | Maintainer, 2026-12-08, for Section 14 scope; ADR 0025, 2026-12-13 |
 | 0020 | Local repository feedback and privacy controls | Accepted | Maintainer, 2026-12-08, for Section 15 scope |
 | 0021 | [Evidence-based language discovery pipeline](0021-evidence-based-language-discovery.md) (formerly a duplicate 0013) | Accepted | Maintainer, 2026-12-08, for Section 7 scope |
 | 0022 | [Local assignment definitions and attempts](0022-local-assignment-definitions-and-attempts.md) | Accepted | Maintainer, 2026-12-08, retroactive for Section 12 |
 | 0023 | [Language adapter interface, registry, and plugins](0023-language-adapter-interface-and-plugins.md) | Accepted, amended | Maintainer, 2026-12-08 (Q-013 to Q-015); 2026-12-11 (Q-030) |
 | 0024 | [Project approval of bundled curricula](0024-project-approval-of-bundled-curricula.md) | Accepted | Maintainer, 2026-12-10 (Q-019 to Q-021) |
+| 0025 | [Difficulty recommendations and learning interventions](0025-difficulty-recommendations-and-interventions.md) | Accepted | Maintainer, 2026-12-13 (Q-050 to Q-053) |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 

@@ -109,7 +109,8 @@ items:
     blocked_by: []
     depends_on: [WORK-004]
     order: 4
-    status: proposed
+    status: done
+    feature: FEATURE-027
 
   - id: WORK-010
     title: Connect refresher and migration plans and the selected mode to competency and adaptation

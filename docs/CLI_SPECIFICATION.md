@@ -86,7 +86,8 @@ apprentice [--path ENVIRONMENT] assignment list|generate|show|approve|start
 apprentice [--path ENVIRONMENT] assignment tutor INSTANCE --question TEXT
                      [--context-file FILE]... [--provider ID] [--yes]
 apprentice [--path ENVIRONMENT] learning path|next|gaps|history|explain
-                     |plan|recommend|accept|reject|defer|import|export
+                     |interventions|plan|recommend|accept|reject|defer
+                     |import|export
 apprentice [--path ENVIRONMENT] retention status|list|due
 apprentice [--path ENVIRONMENT] feedback list|create|show|edit|validate|approve
                      |export|delete|record-status

@@ -151,16 +151,43 @@ curriculum and taxonomy before the recommendation can run.
 The engine can recommend an existing approved assignment mapped to an
 objective and can suggest independent practice when assignment history records
 hints or substantial assistance. It does not mutate assignment difficulty,
-invent an assignment, run code, or execute an assessment. Difficulty changes
-remain unimplemented because current assignment completion data does not
-provide a reliable success measure and the repository has no safe execution
-runner.
+invent an assignment, run code, or execute an assessment.
 
-`LearningIntervention` is a typed record shape for targeted activities, but
-the current CLI does not create or deliver interventions. AI-assisted
-adaptation is not implemented: the generic agent/provider contracts do not
-validate the evidence references and assumptions required for learner
-recommendations. No direct provider calls or external transmission occur.
+**Difficulty recommendations** ([ADR 0025](architecture/decisions/0025-difficulty-recommendations-and-interventions.md),
+Q-050 to Q-053). Each objective recommendation, except diagnostic
+assessments and retention exercises, suggests a difficulty for the next
+assignment on that objective (`introductory` to `expert`) with its reason
+and the results it used. Only executed, evaluated work counts: the
+learner's assessment results on assessments mapped to the objective with an
+outcome of passed, partially passed, or failed, from every attempt. A result
+with a finding interpreted by AI, or citing AI-interpreted evidence, is not
+used (the Q-041 default). Self-reported assignment completion never counts.
+A pass is independent only when the attempt recorded assistance and every
+level is A0 or A1.
+
+Walking the results in time order from `introductory`, two consecutive
+independent passes move one level up; two consecutive failures, or one
+failure with A2 or higher assistance, move one level down; anything else
+holds and restarts both runs. The thresholds are `AdaptiveLearningPolicy`
+defaults with no empirical validation. The learner still chooses the
+difficulty with `assignment generate --difficulty`; nothing changes
+automatically. A difficulty based on results is part of the
+recommendation's identity, so a changed suggestion is a new recommendation.
+
+**Interventions.** Accepting a targeted-practice, independent-practice, or
+prerequisite-review recommendation records one open `LearningIntervention`:
+the target gap, intended outcome, selected activity, and the evidence that
+closes it. Each later plan links counting results and competency
+evaluations on its objective or competencies dated after the acceptance,
+and closes it when targeted practice has a passing result or qualifying
+evaluation, independent practice has an independent pass or qualifying
+independent evaluation, or the reviewed prerequisite is demonstrated.
+`learning interventions` lists them. Rejecting or deferring records none.
+
+AI-assisted adaptation is not implemented: the generic agent/provider
+contracts do not validate the evidence references and assumptions required
+for learner recommendations. No direct provider calls or external
+transmission occur.
 
 ## Local records and CLI
 
@@ -184,6 +211,7 @@ apprentice learning plan CURRICULUM_ID [--version VERSION] [--curriculum-path ID
 apprentice learning recommend CURRICULUM_ID [--version VERSION] [--curriculum-path ID] [--mode MODE]
 apprentice learning path
 apprentice learning next
+apprentice learning interventions
 apprentice learning gaps
 apprentice learning history
 apprentice learning explain RECOMMENDATION_ID

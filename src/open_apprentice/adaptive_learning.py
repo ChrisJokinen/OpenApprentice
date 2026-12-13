@@ -10,9 +10,16 @@ from enum import StrEnum
 from pathlib import Path
 from typing import cast
 
-from open_apprentice.assessment.models import Assessment, AssessmentInstance
+from open_apprentice.assessment.models import (
+    Assessment,
+    AssessmentAttempt,
+    AssessmentInstance,
+    AssessmentOutcome,
+    EvidenceReliability,
+)
 from open_apprentice.assignments.models import (
     Assignment,
+    AssignmentDifficulty,
     AssignmentInstance,
     EventType,
 )
@@ -135,6 +142,10 @@ class AdaptiveLearningPolicy:
     )
     maximum_assistance_for_independence: AssistanceLevel = AssistanceLevel.A1
     recommendation_ttl_days: int = 30
+    # ADR 0025, Q-053: experimentation defaults, not validated thresholds.
+    difficulty_passes_to_step_up: int = 2
+    difficulty_failures_to_step_down: int = 2
+    substantial_assistance: AssistanceLevel = AssistanceLevel.A2
 
     def __post_init__(self) -> None:
         if not self.policy_id.strip():
@@ -149,6 +160,11 @@ class AdaptiveLearningPolicy:
             raise InvalidInputError("Unsupported minimum confidence.")
         if self.recommendation_ttl_days < 1:
             raise InvalidInputError("Recommendation expiry must be positive.")
+        if (
+            self.difficulty_passes_to_step_up < 1
+            or self.difficulty_failures_to_step_down < 1
+        ):
+            raise InvalidInputError("Difficulty thresholds must be positive.")
 
 
 @dataclass(frozen=True)
@@ -203,6 +219,10 @@ class LearningRecommendation:
     status: RecommendationStatus
     created_at: str
     schema_version: int = 1
+    # ADR 0025: optional additions; older records read without them.
+    recommended_difficulty: str | None = None
+    difficulty_reason: str | None = None
+    difficulty_refs: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -250,6 +270,17 @@ class RetentionRecord:
     schema_version: int = 1
 
 
+class InterventionStatus(StrEnum):
+    OPEN = "open"
+    CLOSED = "closed"
+
+
+class InterventionRequirement(StrEnum):
+    PASSING_RESULT = "passing_result"
+    INDEPENDENT_PASS = "independent_pass"
+    OBJECTIVE_DEMONSTRATED = "objective_demonstrated"
+
+
 @dataclass(frozen=True)
 class LearningIntervention:
     intervention_id: str
@@ -259,6 +290,15 @@ class LearningIntervention:
     evidence_requirements: tuple[str, ...]
     result_refs: tuple[str, ...] = ()
     schema_version: int = 1
+    # ADR 0025: who accepted what, and how it closes.
+    learner_reference: str = ""
+    recommendation_id: str = ""
+    objective_id: str = ""
+    competency_ids: tuple[str, ...] = ()
+    requirement: InterventionRequirement = InterventionRequirement.PASSING_RESULT
+    status: InterventionStatus = InterventionStatus.OPEN
+    created_at: str = ""
+    closed_at: str | None = None
 
 
 @dataclass(frozen=True)
@@ -280,6 +320,27 @@ class LearningState:
     assignment_refs: tuple[str, ...]
     updated_at: str
     schema_version: int = 1
+    interventions: tuple[LearningIntervention, ...] = ()
+
+
+def intervention_from_dict(raw: dict[str, object]) -> LearningIntervention:
+    return LearningIntervention(
+        intervention_id=_string(raw, "intervention_id"),
+        target_gap=_string(raw, "target_gap"),
+        intended_outcome=_string(raw, "intended_outcome"),
+        selected_activity_reference=_string(raw, "selected_activity_reference"),
+        evidence_requirements=_string_tuple(raw, "evidence_requirements"),
+        result_refs=_string_tuple(raw, "result_refs"),
+        schema_version=cast(int, raw["schema_version"]),
+        learner_reference=_string(raw, "learner_reference"),
+        recommendation_id=_string(raw, "recommendation_id"),
+        objective_id=_string(raw, "objective_id"),
+        competency_ids=_string_tuple(raw, "competency_ids"),
+        requirement=InterventionRequirement(_string(raw, "requirement")),
+        status=InterventionStatus(_string(raw, "status")),
+        created_at=_string(raw, "created_at"),
+        closed_at=cast(str | None, raw.get("closed_at")),
+    )
 
 
 def learning_path_from_dict(raw: dict[str, object]) -> LearningPath:
@@ -362,6 +423,7 @@ def build_learning_state(
     now: str | None = None,
     learning_mode: str | None = None,
     migration_plan: MigrationPlan | None = None,
+    interventions: tuple[LearningIntervention, ...] = (),
 ) -> LearningState:
     """Derive a learner path and recommendations without changing proficiency.
 
@@ -660,6 +722,14 @@ def build_learning_state(
                 required=activity.required,
                 policy=policy,
                 timestamp=timestamp,
+                difficulty=(
+                    None
+                    if kind == RecommendationKind.DIAGNOSTIC_ASSESSMENT
+                    else recommend_difficulty(
+                        assessments_by_objective.get(objective.objective_id, ()),
+                        policy,
+                    )
+                ),
             )
         )
         if activity.required and not activity.prerequisite_ids:
@@ -755,6 +825,17 @@ def build_learning_state(
             ),
         )
 
+    updated_interventions = _update_interventions(
+        interventions,
+        profile=profile,
+        curriculum=curriculum,
+        completed=completed,
+        assessments_by_objective=assessments_by_objective,
+        evaluations=evaluations,
+        policy=policy,
+        timestamp=timestamp,
+    )
+
     return LearningState(
         learner_reference=profile.student_id,
         curriculum_id=curriculum.curriculum_id,
@@ -791,6 +872,7 @@ def build_learning_state(
             if instance.student_id == profile.student_id
         ),
         updated_at=timestamp,
+        interventions=updated_interventions,
     )
 
 
@@ -1138,7 +1220,15 @@ def _recommendation(
     required: bool,
     policy: AdaptiveLearningPolicy,
     timestamp: str,
+    difficulty: DifficultyRecommendation | None = None,
 ) -> LearningRecommendation:
+    # A difficulty based on results is part of the recommendation's identity,
+    # so a changed difficulty is stored as a new recommendation.
+    difficulty_identity: tuple[str, ...] = (
+        ("difficulty", difficulty.difficulty.value, *difficulty.result_refs)
+        if difficulty is not None and difficulty.result_refs
+        else ()
+    )
     return LearningRecommendation(
         recommendation_id=_stable_id(
             "recommendation",
@@ -1148,6 +1238,7 @@ def _recommendation(
             activity_reference or "",
             explanation,
             *refs,
+            *difficulty_identity,
         ),
         learner_reference=profile.student_id,
         kind=kind,
@@ -1172,6 +1263,9 @@ def _recommendation(
         review_condition="Recompute after new competency or assessment evidence.",
         status=RecommendationStatus.PROPOSED,
         created_at=timestamp,
+        recommended_difficulty=difficulty.difficulty.value if difficulty else None,
+        difficulty_reason=difficulty.reason if difficulty else None,
+        difficulty_refs=difficulty.result_refs if difficulty else (),
     )
 
 
@@ -1463,6 +1557,311 @@ def _evaluation_qualifies(
     )
 
 
+# Difficulty and interventions (ADR 0025) --------------------------------
+
+_DIFFICULTIES = tuple(AssignmentDifficulty)
+_COUNTING_OUTCOMES = frozenset(
+    {
+        AssessmentOutcome.PASSED,
+        AssessmentOutcome.PARTIALLY_PASSED,
+        AssessmentOutcome.FAILED,
+    }
+)
+
+
+class AssistanceClass(StrEnum):
+    INDEPENDENT = "independent"  # recorded, every level A0 or A1
+    SUBSTANTIAL = "substantial"  # some level at or above the policy's threshold
+    UNKNOWN = "unknown"  # nothing recorded, or a level not given
+
+
+@dataclass(frozen=True)
+class CountingResult:
+    """An executed, evaluated assessment result that may move difficulty."""
+
+    reference: str
+    decided_at: datetime
+    outcome: AssessmentOutcome
+    assistance: AssistanceClass
+
+
+@dataclass(frozen=True)
+class DifficultyRecommendation:
+    difficulty: AssignmentDifficulty
+    reason: str
+    result_refs: tuple[str, ...]
+
+
+def counting_results(
+    assessments: tuple[tuple[Assessment, AssessmentInstance], ...]
+    | list[tuple[Assessment, AssessmentInstance]],
+    policy: AdaptiveLearningPolicy = AdaptiveLearningPolicy(),
+) -> tuple[CountingResult, ...]:
+    """Results that count as success or struggle (Q-051), oldest first.
+
+    Callers pass only the learner's assessments mapped to one objective.
+    Every attempt with a result counts, not only the latest one.
+    """
+    results: list[CountingResult] = []
+    for _assessment, instance in assessments:
+        for attempt in instance.attempts:
+            result = attempt.result
+            if result is None or result.outcome not in _COUNTING_OUTCOMES:
+                continue
+            if _ai_interpreted(attempt):
+                continue
+            results.append(
+                CountingResult(
+                    reference=(
+                        f"assessment:{instance.instance_id}:attempt:"
+                        f"{attempt.number}:result:{result.result_id}"
+                    ),
+                    decided_at=_parse_timestamp(result.decided_at),
+                    outcome=result.outcome,
+                    assistance=_assistance_class(attempt, policy),
+                )
+            )
+    return tuple(sorted(results, key=lambda item: (item.decided_at, item.reference)))
+
+
+def recommend_difficulty(
+    assessments: tuple[tuple[Assessment, AssessmentInstance], ...]
+    | list[tuple[Assessment, AssessmentInstance]],
+    policy: AdaptiveLearningPolicy = AdaptiveLearningPolicy(),
+) -> DifficultyRecommendation:
+    """Walk the counting results from introductory (Q-053)."""
+    results = counting_results(assessments, policy)
+    if not results:
+        return DifficultyRecommendation(
+            AssignmentDifficulty.INTRODUCTORY,
+            "No executed assessment result on this objective yet; start at "
+            "introductory.",
+            (),
+        )
+    level = 0
+    passes: list[str] = []
+    failures: list[str] = []
+    changes: list[str] = []
+    for item in results:
+        if (
+            item.outcome == AssessmentOutcome.PASSED
+            and item.assistance == AssistanceClass.INDEPENDENT
+        ):
+            passes.append(item.reference)
+            failures = []
+            if len(passes) >= policy.difficulty_passes_to_step_up:
+                if level < len(_DIFFICULTIES) - 1:
+                    level += 1
+                    changes.append(
+                        f"up to {_DIFFICULTIES[level].value} after "
+                        f"{len(passes)} independent passes"
+                    )
+                passes = []
+        elif item.outcome == AssessmentOutcome.FAILED:
+            passes = []
+            if item.assistance == AssistanceClass.SUBSTANTIAL:
+                if level > 0:
+                    level -= 1
+                    changes.append(
+                        f"down to {_DIFFICULTIES[level].value} after a failure "
+                        "with substantial assistance"
+                    )
+                failures = []
+                continue
+            failures.append(item.reference)
+            if len(failures) >= policy.difficulty_failures_to_step_down:
+                if level > 0:
+                    level -= 1
+                    changes.append(
+                        f"down to {_DIFFICULTIES[level].value} after "
+                        f"{len(failures)} failures"
+                    )
+                failures = []
+        else:
+            # A partial pass, or a pass that was assisted or unrecorded, holds.
+            passes = []
+            failures = []
+    summary = "; ".join(changes) if changes else "no change from introductory"
+    return DifficultyRecommendation(
+        _DIFFICULTIES[level],
+        f"From {len(results)} executed assessment result(s): {summary}. "
+        "Thresholds are unvalidated defaults; choose with "
+        "`assignment generate --difficulty`.",
+        tuple(item.reference for item in results),
+    )
+
+
+def _ai_interpreted(attempt: AssessmentAttempt) -> bool:
+    result = attempt.result
+    if result is None:
+        return False
+    ai_evidence = {
+        item.evidence_id
+        for item in attempt.evidence
+        if item.reliability == EvidenceReliability.AI_INTERPRETATION
+    }
+    return any(
+        finding.interpreted_by.lower().startswith("ai")
+        or bool(set(finding.evidence_ids) & ai_evidence)
+        for finding in result.criterion_findings
+    )
+
+
+def _assistance_class(
+    attempt: AssessmentAttempt, policy: AdaptiveLearningPolicy
+) -> AssistanceClass:
+    levels = [item.level for item in attempt.assistance_history]
+    if not levels or any(level is None for level in levels):
+        return AssistanceClass.UNKNOWN
+    threshold = int(policy.substantial_assistance.value[1])
+    if any(int(cast(AssistanceLevel, level).value[1]) >= threshold for level in levels):
+        return AssistanceClass.SUBSTANTIAL
+    if all(int(cast(AssistanceLevel, level).value[1]) <= 1 for level in levels):
+        return AssistanceClass.INDEPENDENT
+    return AssistanceClass.UNKNOWN
+
+
+_INTERVENTION_KINDS = {
+    RecommendationKind.TARGETED_PRACTICE: InterventionRequirement.PASSING_RESULT,
+    RecommendationKind.INDEPENDENT_PRACTICE: InterventionRequirement.INDEPENDENT_PASS,
+    RecommendationKind.PREREQUISITE_REVIEW: (
+        InterventionRequirement.OBJECTIVE_DEMONSTRATED
+    ),
+}
+
+
+def intervention_for(
+    recommendation: dict[str, object], accepted_at: str
+) -> LearningIntervention | None:
+    """The intervention a learner takes on by accepting this (Q-052)."""
+    kind = RecommendationKind(_string(recommendation, "kind"))
+    requirement = _INTERVENTION_KINDS.get(kind)
+    if requirement is None:
+        return None
+    objective_id = _string(recommendation, "objective_id")
+    competency_ids = _string_tuple(recommendation, "competency_ids")
+    recommendation_id = _string(recommendation, "recommendation_id")
+    outcome, evidence = {
+        InterventionRequirement.PASSING_RESULT: (
+            f"Show the gap on {objective_id} is closed.",
+            (
+                f"A passing assessment result on {objective_id}",
+                "or a qualifying competency evaluation for "
+                + (", ".join(competency_ids) or "its competencies"),
+            ),
+        ),
+        InterventionRequirement.INDEPENDENT_PASS: (
+            f"Demonstrate {objective_id} without substantial assistance.",
+            (
+                f"An assessment result on {objective_id} passed with recorded "
+                "assistance no higher than A1",
+                "or a qualifying independent competency evaluation",
+            ),
+        ),
+        InterventionRequirement.OBJECTIVE_DEMONSTRATED: (
+            f"Review prerequisite {objective_id} until it is demonstrated.",
+            (f"Qualifying competency evidence that demonstrates {objective_id}",),
+        ),
+    }[requirement]
+    return LearningIntervention(
+        intervention_id=_stable_id("intervention", recommendation_id),
+        target_gap=_string(recommendation, "explanation"),
+        intended_outcome=outcome,
+        selected_activity_reference=_string(recommendation, "activity_reference"),
+        evidence_requirements=evidence,
+        learner_reference=_string(recommendation, "learner_reference"),
+        recommendation_id=recommendation_id,
+        objective_id=objective_id,
+        competency_ids=competency_ids,
+        requirement=requirement,
+        created_at=accepted_at,
+    )
+
+
+def _update_interventions(
+    interventions: tuple[LearningIntervention, ...],
+    *,
+    profile: StudentCompetencyProfile,
+    curriculum: Curriculum,
+    completed: dict[str, bool],
+    assessments_by_objective: dict[str, list[tuple[Assessment, AssessmentInstance]]],
+    evaluations: dict[tuple[str, CompetencyDimension], CompetencyEvaluation],
+    policy: AdaptiveLearningPolicy,
+    timestamp: str,
+) -> tuple[LearningIntervention, ...]:
+    """Link later evidence to open interventions and close the met ones."""
+    competencies = {item.competency_id: item for item in profile.competencies}
+    updated: list[LearningIntervention] = []
+    for intervention in interventions:
+        if (
+            intervention.learner_reference != profile.student_id
+            or intervention.status != InterventionStatus.OPEN
+        ):
+            continue
+        since = _parse_timestamp(intervention.created_at)
+        results = [
+            item
+            for item in counting_results(
+                assessments_by_objective.get(intervention.objective_id, ()), policy
+            )
+            if item.decided_at > since
+        ]
+        later_evaluations = [
+            evaluation
+            for (competency_id, _dimension), evaluation in sorted(evaluations.items())
+            if competency_id in intervention.competency_ids
+            and _parse_timestamp(evaluation.evaluated_at) > since
+        ]
+        qualifying = [
+            evaluation
+            for evaluation in later_evaluations
+            if evaluation.competency_id in competencies
+            and _evaluation_qualifies(
+                profile,
+                competencies[evaluation.competency_id],
+                evaluation,
+                curriculum,
+                policy,
+            )
+        ]
+        requirement = intervention.requirement
+        if requirement == InterventionRequirement.PASSING_RESULT:
+            met = bool(qualifying) or any(
+                item.outcome == AssessmentOutcome.PASSED for item in results
+            )
+        elif requirement == InterventionRequirement.INDEPENDENT_PASS:
+            met = any(
+                item.independence == IndependenceStatus.INDEPENDENT
+                for item in qualifying
+            ) or any(
+                item.outcome == AssessmentOutcome.PASSED
+                and item.assistance == AssistanceClass.INDEPENDENT
+                for item in results
+            )
+        else:
+            met = completed.get(intervention.objective_id, False)
+        refs = tuple(
+            dict.fromkeys(
+                (
+                    *intervention.result_refs,
+                    *(item.reference for item in results),
+                    *(f"evaluation:{item.evaluation_id}" for item in later_evaluations),
+                )
+            )
+        )
+        if not met and refs == intervention.result_refs:
+            continue
+        updated.append(
+            replace(
+                intervention,
+                result_refs=refs,
+                status=InterventionStatus.CLOSED if met else InterventionStatus.OPEN,
+                closed_at=timestamp if met else None,
+            )
+        )
+    return tuple(updated)
+
+
 def _latest_evaluations(
     profile: StudentCompetencyProfile,
 ) -> dict[tuple[str, CompetencyDimension], CompetencyEvaluation]:
@@ -1711,7 +2110,21 @@ class LocalAdaptiveLearningStore:
                 _upsert_retention(retention, _retention_dict(retention_record))
             for decision in state.adaptation_decisions:
                 _append_unique(decisions, _decision_dict(decision), "decision_id")
+            interventions = cast(list[dict[str, JsonValue]], document["interventions"])
+            for intervention in state.interventions:
+                _upsert(
+                    interventions,
+                    _intervention_dict(intervention),
+                    "intervention_id",
+                )
             self._write(document)
+
+    def interventions(self, learner_reference: str) -> tuple[LearningIntervention, ...]:
+        return tuple(
+            intervention_from_dict(item)
+            for item in cast(list[dict[str, object]], self.load()["interventions"])
+            if item.get("learner_reference") == learner_reference
+        )
 
     def set_recommendation_status(
         self,
@@ -1734,15 +2147,27 @@ class LocalAdaptiveLearningStore:
         with mutation_lock(self.lock_path):
             document = self.load()
             recommendations = cast(list[dict[str, object]], document["recommendations"])
-            known = any(
-                item.get("recommendation_id") == recommendation_id
-                and item.get("learner_reference") == learner_reference
-                for item in recommendations
+            recommendation = next(
+                (
+                    item
+                    for item in recommendations
+                    if item.get("recommendation_id") == recommendation_id
+                    and item.get("learner_reference") == learner_reference
+                ),
+                None,
             )
-            if not known:
+            if recommendation is None:
                 raise InvalidInputError(
                     f"Recommendation {recommendation_id!r} was not found."
                 )
+            if status == RecommendationStatus.ACCEPTED:
+                intervention = intervention_for(recommendation, timestamp)
+                if intervention is not None:
+                    _append_unique(
+                        cast(list[dict[str, JsonValue]], document["interventions"]),
+                        _intervention_dict(intervention),
+                        "intervention_id",
+                    )
             actions = cast(list[dict[str, JsonValue]], document["learner_actions"])
             actions.append(
                 {
@@ -1835,6 +2260,20 @@ def _append_unique(
     if any(item.get(key) == record.get(key) for item in target):
         return
     target.append(record)
+
+
+def _upsert(
+    target: list[dict[str, JsonValue]], record: dict[str, JsonValue], key: str
+) -> None:
+    for index, item in enumerate(target):
+        if item.get(key) == record.get(key):
+            target[index] = record
+            return
+    target.append(record)
+
+
+def _intervention_dict(intervention: LearningIntervention) -> dict[str, JsonValue]:
+    return cast(dict[str, JsonValue], _json_compatible(asdict(intervention)))
 
 
 def _upsert_retention(

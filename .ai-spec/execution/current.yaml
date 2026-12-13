@@ -445,3 +445,21 @@ work_010_session:
   review_pr_31:
     - "Copilot, 5 comments, all confirmed and fixed: learn_from_scratch shares the no-mode path id; targeted mode counts every *_GAP insight kind; assisted or not-demonstrated evaluations never become refresher familiarity; a changed path's id names the path it replaces, so mode A, B, A stores A again as latest; the active migration plan is chosen by parsed time."
     - "Each fix was reverted alone and its new test failed. Tests: 30 in test_learning_modes.py."
+
+work_009_session:
+  id: work-009-2026-12-13
+  branch: feature/work-009-interventions
+  feature: FEATURE-027
+  status: implemented
+  discovery:
+    - "Observed: ADR 0019 excluded difficulty adjustment and intervention delivery until an execution boundary existed; the sandbox (ADR 0005, WORK-004) now runs assessments."
+    - "Observed: assignment completion is learner-reported, with no execution; assessment results are deterministic and mark AI-interpreted findings and evidence."
+    - "Observed: assessment assistance is recorded explicitly per attempt; with none recorded the level is unknown."
+    - "Observed: recommendation and intervention items in the adaptive schema allow extra properties, so new optional fields need no schema version change."
+  decisions: "Q-050..Q-053, 2026-12-13; ADR 0025 accepted, ADR 0019 marked amended. Q-041 default applied (AI-drafted findings are not a signal)."
+  done:
+    - "adaptive_learning: counting_results, recommend_difficulty (policy thresholds), difficulty on objective recommendations, intervention_for on accept, _update_interventions links later evidence and closes met interventions; store upserts interventions."
+    - "CLI: learning interventions; difficulty shown by plan, next, explain; accept reports a recorded intervention."
+    - "Docs: ADR 0025, ADR 0019 amendment pointer and index, ADAPTIVE_LEARNING_SPECIFICATION, CLI_SPECIFICATION, ARCHITECTURE."
+  verification:
+    mutation: "14 mutants of the new behavior; each caught by tests/unit/test_interventions.py (25 tests). The save mutant first survived and gained a test."

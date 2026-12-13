@@ -403,7 +403,8 @@ decision, and retention history is stored atomically under
 `.apprentice/adaptive_learning/records.json`. Learner decisions are appended
 separately. The engine is not an AI agent, does not execute assignments or
 assessments, and does not implement automatic difficulty changes or
-provider-based recommendations. See the
+provider-based recommendations. It suggests a difficulty from executed
+assessment results and tracks interventions the learner accepts (ADR 0025). See the
 [Adaptive Learning specification](ADAPTIVE_LEARNING_SPECIFICATION.md) for
 the evidence policy, supported CLI, and limitations.
 
