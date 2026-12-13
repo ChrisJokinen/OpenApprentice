@@ -373,6 +373,12 @@ def generate_refresher_plan(
             "Last-use information is context only; it is not treated as proof of "
             "forgotten knowledge or as a forgetting-rate calculation."
         )
+    if any(item.source != FamiliaritySource.SELF_REPORT for item in evidence):
+        reasons.append(
+            "Recorded competency evidence was applied: assessment-verified areas "
+            "are skipped unless changed or requested, and other qualifying "
+            "evidence is marked for confirmation."
+        )
     if request.familiar_areas or request.strong_areas:
         reasons.append(
             "Self-reported familiarity is marked for confirmation and is not treated "

@@ -253,3 +253,12 @@ links:
     status: implemented
     confidence: observed
     note: "Q-042 (check plus engine, no real steps), Q-043 (records check|migrate), Q-044 (backups kept), Q-045 (report, then --apply all or none). Tests raise a kind's version to 2 with test-only steps. Mutations caught: no backup copy, no removed-field check, no rollback, no change detection, newer treated as migratable, no problem refusal, no version check."
+  - feature: FEATURE-026
+    code:
+      - src/open_apprentice/adaptive_learning.py
+      - src/open_apprentice/cli/learning.py
+      - src/open_apprentice/cli/refresher.py
+      - src/open_apprentice/refresher/planning.py
+    tests:
+      - tests/unit/test_learning_modes.py
+    status: implemented

@@ -25,12 +25,20 @@ from open_apprentice.competency import (
     LocalCompetencyStore,
     analyze_profile,
 )
+from open_apprentice.curriculum.models import Curriculum
 from open_apprentice.curriculum.store import LocalCurriculumStore
 from open_apprentice.environment import (
+    MODES,
     LocalEnvironment,
+    load_yaml,
 )
 from open_apprentice.errors import (
     InvalidInputError,
+)
+from open_apprentice.refresher import (
+    LocalMigrationPlanStore,
+    MigrationPlan,
+    MigrationStatus,
 )
 
 
@@ -107,6 +115,15 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             if (instance.assessment_id, instance.assessment_version)
             in assessment_definitions
         )
+        # Q-047: an explicit --mode wins over the mode selected in config.yaml.
+        learning_mode = args.learning_mode or cast(
+            str | None, load_yaml(environment.config_path, "config")["learning_mode"]
+        )
+        migration_plan = (
+            _active_migration_plan(environment, curriculum)
+            if learning_mode == "version_upgrade"
+            else None
+        )
         state = build_learning_state(
             profile,
             curriculum,
@@ -115,6 +132,8 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             assessments=assessment_records,
             previous_path=previous,
             previous_retention=previous_retention,
+            learning_mode=learning_mode,
+            migration_plan=migration_plan,
         )
         store.save_state(state)
         print(
@@ -122,6 +141,9 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             f"{curriculum.curriculum_id}@{curriculum.curriculum_version} "
             f"({curriculum.language_id} {curriculum.language_version})."
         )
+        print(f"Learning mode: {learning_mode or 'not selected'}")
+        for reason in state.current_path.reasons[1:]:
+            print(f"  {reason}")
         if state.current_objective_ids:
             print(f"Next objective: {state.current_objective_ids[0]}")
         else:
@@ -163,6 +185,7 @@ def run_learning(args: argparse.Namespace, environment: LocalEnvironment) -> int
             f"{path['curriculum_version']} ({path['language_id']} "
             f"{path['language_version']})"
         )
+        print(f"Learning mode: {path.get('learning_mode') or 'not selected'}")
         for item in cast(list[dict[str, object]], path["activities"]):
             marker = "required" if item["required"] else "optional"
             print(f"- {item['objective_id']} [{item['state']}; {marker}]")
@@ -363,6 +386,12 @@ def add_learning_parser(command: CommandFactory) -> None:
         leaf.add_argument("curriculum_id")
         leaf.add_argument("--version", dest="curriculum_version")
         leaf.add_argument("--curriculum-path")
+        leaf.add_argument(
+            "--mode",
+            dest="learning_mode",
+            choices=MODES,
+            help="shape the path for this learning mode instead of the selected one",
+        )
         add_common_options(leaf)
     learning_export = learning_commands.add_parser(
         "export", help="export local adaptive records as JSON"
@@ -399,3 +428,22 @@ def add_retention_parser(command: CommandFactory) -> None:
     ):
         leaf = retention_commands.add_parser(action, help=help_text)
         add_common_options(leaf)
+
+
+def _active_migration_plan(
+    environment: LocalEnvironment, curriculum: Curriculum
+) -> MigrationPlan | None:
+    """The most recently updated unfinished plan to this curriculum's version."""
+    candidates = [
+        plan
+        for plan in LocalMigrationPlanStore(environment).list()
+        if plan.language_id == curriculum.language_id
+        and plan.target_version == curriculum.language_version
+        and plan.status not in {MigrationStatus.COMPLETED, MigrationStatus.ABANDONED}
+    ]
+    # Parsed, not compared as text: stored times may use different offsets.
+    return max(
+        candidates,
+        key=lambda plan: datetime.fromisoformat(plan.updated_at),
+        default=None,
+    )

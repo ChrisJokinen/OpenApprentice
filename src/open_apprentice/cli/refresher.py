@@ -8,12 +8,14 @@ import sys
 from dataclasses import asdict, replace
 from pathlib import Path
 
+from open_apprentice.adaptive_learning import competency_familiarity
 from open_apprentice.cli._common import (
     CommandFactory,
     add_common_options,
     confirm,
     environment_path,
 )
+from open_apprentice.competency.store import LocalCompetencyStore
 from open_apprentice.curriculum.generation import (
     GenerationRequest,
     generate_curriculum,
@@ -57,7 +59,8 @@ def run_refresher(args: argparse.Namespace) -> None:
         raise InvalidInputError(
             f"No target language version is declared for {args.language_id}."
         )
-    curriculum_store = LocalCurriculumStore(LocalEnvironment(environment_path(args)))
+    environment = LocalEnvironment(environment_path(args))
+    curriculum_store = LocalCurriculumStore(environment)
     curriculum = next(
         (
             item
@@ -101,7 +104,18 @@ def run_refresher(args: argparse.Namespace) -> None:
         mode=RefresherMode(args.mode),
         scope=RefresherScope(args.scope),
     )
-    plan = generate_refresher_plan(knowledge, curriculum, request)
+    # Q-046: recorded competency verifies or suggests familiarity.
+    profile = LocalCompetencyStore(environment).load()
+    evidence = (
+        competency_familiarity(
+            profile,
+            curriculum,
+            {entity.entity_id for entity in knowledge.entities},
+        )
+        if profile is not None
+        else ()
+    )
+    plan = generate_refresher_plan(knowledge, curriculum, request, evidence=evidence)
     print(json.dumps(asdict(plan), indent=2, ensure_ascii=False))
 
 
