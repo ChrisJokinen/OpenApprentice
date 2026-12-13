@@ -60,6 +60,10 @@ acceptance_criteria:
     given: "a reference solution written to each new definition's instructions"
     when: "it runs on go1.27.5"
     then: "go test passes and go vet and gofmt -l are clean (recorded in the pull request, solutions not shipped)"
+  - id: AC-6
+    given: "any shipped definition"
+    when: "it is checked"
+    then: "every required evidence requirement is cited by a rubric criterion and accepts a kind a learner can record (evidence add, verification, or explain); the go-toolchain transcript is recorded with `assessment evidence add` as unverified `other` evidence"
 
 out_of_scope:
   - "Approving the definitions (the maintainer's review, Q-023)."

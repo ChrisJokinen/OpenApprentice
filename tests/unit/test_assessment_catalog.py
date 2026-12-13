@@ -16,12 +16,13 @@ from open_apprentice.assessment import (
     LocalAssessmentStore,
     catalog,
 )
-from open_apprentice.assessment.catalog import bundled_assessments
+from open_apprentice.assessment.catalog import bundled_assessment, bundled_assessments
 from open_apprentice.assessment.models import (
     Assessment,
     EvidenceKind,
     assessment_from_dict,
 )
+from open_apprentice.assessment.recording import TOOL_KINDS
 from open_apprentice.cli import main
 from open_apprentice.competency.models import AssistanceLevel, CompetencyDimension
 from open_apprentice.competency.store import LocalCompetencyStore
@@ -410,3 +411,87 @@ def test_ac1_catalog_works_without_an_environment(
         for item in bundled_assessments()
     )
     assert not root.exists()
+
+
+# Kinds a learner can record: anything `evidence add` accepts, test results
+# through `verification add` or `verification run`, and explanations through
+# `explain`.
+RECORDABLE = (set(EvidenceKind) - TOOL_KINDS) | {
+    EvidenceKind.TEST_RESULT,
+    EvidenceKind.LEARNER_EXPLANATION,
+}
+
+
+@pytest.mark.parametrize("assessment", bundled_assessments(), ids=_key)
+def test_every_required_evidence_requirement_can_be_recorded(
+    assessment: Assessment,
+) -> None:
+    cited = {
+        requirement_id
+        for criterion in assessment.plan.rubric
+        for requirement_id in criterion.evidence_requirement_ids
+    }
+    for requirement in assessment.plan.evidence_requirements:
+        if not requirement.required:
+            continue
+        # evidence_records() derives its targets from the citing criteria.
+        assert requirement.requirement_id in cited, requirement.requirement_id
+        assert set(requirement.accepted_kinds) & RECORDABLE, requirement.requirement_id
+
+
+def test_the_toolchain_transcript_is_recorded_with_evidence_add(
+    environment: LocalEnvironment, capsys: pytest.CaptureFixture[str]
+) -> None:
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    store = LocalAssessmentStore(environment)
+    shipped = bundled_assessment("go-toolchain-practical", "1.0.0")
+    draft = replace(shipped, version="0.0.1", lifecycle=AssessmentLifecycle.DRAFT)
+    store.save_assessment(draft)
+    store.publish_assessment(draft.assessment_id, draft.version, profile)
+    instance = store.start(
+        draft.assessment_id,
+        draft.version,
+        profile,
+        environment_description="test environment",
+        language_version="go1.27",
+    )
+    capsys.readouterr()
+
+    assert (
+        _cli(
+            environment,
+            "evidence",
+            "add",
+            instance.instance_id,
+            "--requirement",
+            "tool-output",
+            "--reference",
+            "transcript.txt",
+        )
+        == 0
+    ), capsys.readouterr().err
+    recorded = store.get_instance(instance.instance_id).current_attempt.evidence
+    assert recorded
+    assert {item.kind for item in recorded} == {EvidenceKind.OTHER}
+    assert {item.dimension for item in recorded} == {
+        CompetencyDimension.APPLICATION,
+        CompetencyDimension.TROUBLESHOOTING,
+    }
+
+
+def test_the_toolchain_instructions_ask_for_a_run_after_the_vet_fix() -> None:
+    instructions = bundled_assessment("go-toolchain-practical", "1.0.0").instructions
+    vet_fix = next(
+        index
+        for index, item in enumerate(instructions)
+        if item.startswith("Fix only the go vet finding first")
+    )
+    divisor_fix = next(
+        index
+        for index, item in enumerate(instructions)
+        if item.startswith("Fix the defect that makes TestMean fail")
+    )
+
+    assert vet_fix < divisor_fix
+    assert "`go test ./...` again" in instructions[vet_fix]
