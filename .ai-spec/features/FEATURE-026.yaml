@@ -1,0 +1,112 @@
+id: FEATURE-026
+name: "Learning mode, refresher, and migration plans feed adaptation"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-046..Q-049
+created: "2026-12-13"
+work_item: WORK-010
+
+purpose: >
+  Let the learner's recorded competency and chosen learning mode shape what
+  OpenApprentice proposes next (success criterion 10). Today `refresh`
+  ignores the competency profile, so a learner who has already demonstrated
+  a topic is sent through it again (BUSINESS-001); migration-plan task
+  status feeds nothing; and the mode selected with `apprentice mode select`
+  is stored but never read (BUSINESS-009).
+
+charter_success_criteria: [10]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-046, Q-047, Q-048, Q-049]
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-009]
+  security: []
+  architecture: [ARCH-004]
+
+design: >
+  One rule decides whether a competency evaluation qualifies: the adaptive
+  policy's evidence sufficiency, the profile's target level, and the
+  curriculum's language and version. `build_learning_state` already uses
+  it; the refresher now uses it too.
+
+  Refresher (Q-046). `competency_familiarity(profile, curriculum)` turns
+  each competency's latest qualifying evaluations into familiarity
+  evidence for the competency's knowledge entities that the knowledge
+  model contains. An independent evaluation backed by evidence with an
+  assessment reference gives independently_verified (source assessment,
+  reference the assessment), which the existing baseline skips unless the
+  entity changed since a supplied prior version or the learner asked to
+  refresh it. Any other qualifying evaluation gives
+  evidence_suggests_familiarity, which keeps the objective and marks it for
+  confirmation. `apprentice refresh` passes this evidence when a profile
+  exists. Nothing is stored (Q-049).
+
+  Mode (Q-047, Q-048). `build_learning_state` takes the learning mode and,
+  for version_upgrade, the active migration plan. The full path is built
+  as before, then shaped: language_refresher leaves out demonstrated
+  objectives; version_upgrade moves objectives tied to the plan's open
+  tasks (not completed or deferred) to the front, keeping order otherwise;
+  targeted_competency_improvement keeps objectives whose competencies have
+  a gap insight; advanced_study keeps advanced and professional
+  objectives; proficiency_assessment keeps the path and first recommends a
+  diagnostic assessment for every objective that has no evaluation.
+  learn_from_scratch and no mode leave the path unchanged. The path
+  records `learning_mode` (an added optional field; older paths read as no
+  mode, so the schema version is unchanged) and a reason line naming the
+  mode, and the plan id for version_upgrade. Migration task status is never
+  competency evidence.
+
+  CLI. `learning plan|recommend` take `--mode MODE`; without it the mode in
+  config.yaml is used. The active migration plan is the most recently
+  updated plan for the curriculum's language whose target version is the
+  curriculum's version and whose status is not completed or abandoned.
+  `learning path` shows the mode.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a profile with an independent, assessment-backed, qualifying evaluation for a competency linked to knowledge entities"
+    when: "`apprentice refresh` runs"
+    then: "objectives whose entities are all verified are listed as skipped; the plan says competency evidence was applied"
+  - id: AC-2
+    given: "a qualifying evaluation without assessment evidence, or an assisted one"
+    when: "the refresher baseline is built"
+    then: "the first marks its entities evidence_suggests_familiarity and keeps them for confirmation; the second changes nothing"
+  - id: AC-3
+    given: "a verified entity that changed since a supplied prior version, or that the learner asked to refresh"
+    when: "a refresher plan is built"
+    then: "it is not skipped"
+  - id: AC-4
+    given: "learning_mode language_refresher and a demonstrated objective"
+    when: "`learning plan` runs"
+    then: "the path leaves it out, records the mode, and the next objective is the first required one not demonstrated"
+  - id: AC-5
+    given: "learning_mode version_upgrade and an active migration plan with an open task tied to a later objective"
+    when: "`learning plan` runs"
+    then: "that objective comes first and the reason names the plan; a completed task's objective keeps its place and adds no competency evidence"
+  - id: AC-6
+    given: "learning_mode proficiency_assessment and objectives with no evaluation"
+    when: "`learning plan` runs"
+    then: "a diagnostic assessment is recommended for each of them before any next-objective recommendation"
+  - id: AC-7
+    given: "learning_mode targeted_competency_improvement or advanced_study"
+    when: "`learning plan` runs"
+    then: "the path keeps only objectives with gap insights, or only advanced and professional objectives"
+  - id: AC-8
+    given: "learn_from_scratch, no mode, or a stored path written before this feature"
+    when: "`learning plan` runs or the path is read"
+    then: "the path is the same as before and an old path reads with no mode"
+  - id: AC-9
+    given: "`--mode` on the command line and a different mode in config.yaml"
+    when: "`learning plan` runs"
+    then: "the command-line mode is used"
+
+out_of_scope:
+  - "Storing refresher plans (Q-049)."
+  - "Migration task completion as competency evidence (Q-048)."
+  - "Generating a new curriculum per mode; modes shape the path of the selected curriculum."
+  - "Interventions and difficulty adjustment (WORK-009)."
+
+dependencies: [FEATURE-010, FEATURE-011, FEATURE-014]
+decisions:
+  - docs/architecture/decisions/0019-deterministic-adaptive-learning-and-retention.md

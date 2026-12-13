@@ -118,7 +118,8 @@ items:
     rules: [BUSINESS-001, BUSINESS-009]
     blocked_by: []
     order: 4
-    status: proposed
+    status: done
+    feature: FEATURE-026
 
   - id: WORK-011
     title: Versioned migration tooling for local record schemas

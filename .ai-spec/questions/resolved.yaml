@@ -543,3 +543,55 @@ questions:
     decided_by: developer
     date: "2026-12-12"
     follow_up: [WORK-011]
+
+  - id: Q-046
+    category: business
+    question: "How does a refresher plan use the competency profile (WORK-010)?"
+    answer: >-
+      Through each competency's knowledge entities. A qualifying evaluation
+      (the adaptive policy, target level, and language version) that is
+      independent and backed by assessment evidence marks its entities
+      independently_verified, so they are skipped. Any other qualifying
+      evaluation marks them evidence_suggests_familiarity: kept and marked
+      for confirmation. Self-reports are unchanged.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-010]
+
+  - id: Q-047
+    category: business
+    question: "What does the selected learning mode (config.yaml learning_mode) do to `learning plan`?"
+    answer: >-
+      It shapes the proposed path. learn_from_scratch or none: unchanged.
+      language_refresher: demonstrated objectives are left out.
+      version_upgrade: objectives tied to open tasks of the active migration
+      plan come first. proficiency_assessment: assessments are recommended
+      for objectives with no evidence before any instruction.
+      targeted_competency_improvement: only objectives with gaps.
+      advanced_study: only advanced and professional objectives. The path
+      records the mode; an explicit --mode overrides the configured one.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-010]
+
+  - id: Q-048
+    category: business
+    question: "Does migration-plan task status feed competency or adaptation?"
+    answer: >-
+      Adaptation only: objectives tied to open migration tasks are put first
+      in a version-upgrade path. A completed task is never competency
+      evidence; marking a task is not a demonstration.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-010]
+
+  - id: Q-049
+    category: architecture
+    question: "Are refresher plans stored for WORK-010?"
+    answer: >-
+      No. `refresh` keeps printing its plan; in language_refresher mode
+      `learning plan` applies the same evidence rule itself. No new record
+      kind.
+    decided_by: developer
+    date: "2026-12-13"
+    follow_up: [WORK-010]

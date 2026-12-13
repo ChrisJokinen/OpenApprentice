@@ -35,10 +35,17 @@ change affects the entity since a supplied previous version. Version changes
 do not erase existing evidence; changed areas are not skipped solely because
 older evidence was verified.
 
-Previous curriculum progress and assessment results are accepted as explicit
-evidence by the API, but the repository does not yet provide a learner-history
-or assessment store to populate them automatically. A task marked complete in
-a migration plan is not a mastery claim.
+`apprentice refresh` reads the local competency profile (FEATURE-026,
+Q-046). For each competency's knowledge entities, a qualifying evaluation
+(the adaptive policy's evidence rule, the target level, and the refresher's
+language version) that is independent and backed by an assessment
+reference marks the entities `independently_verified`, so they are skipped
+unless they changed since a supplied prior version or the learner asked to
+refresh them. Any other qualifying evaluation marks them
+`evidence_suggests_familiarity`: they stay in the plan for confirmation. The plan's
+reasons say when this evidence was applied. Refresher plans are still
+printed, not stored (Q-049). A task marked complete in a migration plan is
+not a mastery claim.
 
 ## Plan selection
 

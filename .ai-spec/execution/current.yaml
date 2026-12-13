@@ -421,3 +421,24 @@ work_011_session:
     - "Copilot, 8 comments, all confirmed and fixed: curriculum store (save_proposal, review events) and DiscoveryCache (save, invalidate) now take mutations.lock; rollback tracks a record before writing it and keeps restoring past a failed restore; apply compares the whole planning snapshot (added, removed, changed records); os.walk errors are reported invalid; records check/migrate need only .apprentice/ and a config.yaml entry, so a linked config is reported; review events must name known statuses; discovery records are checked for evidence references; feedback reports, aggregates, and proposals use their model loaders."
     - "Not changed: privacy settings already enforce the cohort minimum in the schema; agent approvals' status enum is in the schema."
     - "Each fix was reverted alone and its new test failed. Tests: 30 in test_records.py."
+
+work_010_session:
+  id: work-010-2026-12-13
+  branch: feature/work-010-refresher-adaptation
+  feature: FEATURE-026
+  status: implemented
+  discovery:
+    - "Observed: `apprentice refresh` passed no familiarity evidence, so demonstrated topics were never skipped (BUSINESS-001); docs/REFRESHER_SPECIFICATION.md recorded the gap."
+    - "Observed: config.yaml learning_mode (set by `mode select`) was read only by `status`; build_learning_state used only the curriculum's own learning_mode."
+    - "Observed: migration-plan task status fed nothing outside the plan."
+    - "Observed: the packaged Go taxonomy links all 18 competencies to knowledge entities and curriculum objectives."
+    - "Observed: learning-path entries in the adaptive record allow extra properties, so an optional learning_mode needs no schema version change or record migration."
+  decisions: "Q-046..Q-049, 2026-12-13."
+  done:
+    - "adaptive_learning: competency_familiarity (Q-046); _evaluation_qualifies shared by the path and the refresher; _shape_for_mode and proficiency-assessment diagnostics (Q-047); open migration tasks order a version-upgrade path, never evidence (Q-048); LearningPath.learning_mode."
+    - "CLI: learning plan|recommend --mode (config fallback), active migration plan lookup, mode shown by plan and path; refresh reads the local profile."
+    - "refresher/planning.py: a reason line when competency evidence is applied."
+    - "Docs: ADAPTIVE_LEARNING_SPECIFICATION (Learning modes), REFRESHER_SPECIFICATION, CLI_SPECIFICATION."
+  verification:
+    mutation: "14 mutants of the new behavior; each caught by tests/unit/test_learning_modes.py (19 tests)."
+    smoke: "Fresh environment: refresh with no profile unchanged (56 objectives, none skipped); learning plan still refuses without a profile; --mode listed in help."

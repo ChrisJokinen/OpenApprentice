@@ -405,7 +405,10 @@ of the main user configuration and refuses to overwrite an existing file.
 
 `learning plan CURRICULUM_ID` derives and stores a proposed path using an
 approved or published curriculum and existing competency, assessment, and
-assignment records. A curriculum is approved either by local review or by a
+assignment records. The learning mode chosen with `mode select` shapes the
+path; `--mode MODE` overrides it for one plan (FEATURE-026, see
+[Adaptive learning](ADAPTIVE_LEARNING_SPECIFICATION.md#learning-modes)).
+The path records the mode, and `learning path` shows it. A curriculum is approved either by local review or by a
 project approval shipped with a bundled revision (ADR 0024). Select an alternate curriculum route with `--curriculum-path`; choose
 a curriculum revision with `--version`. Planning does not make the path active
 or change competency records. `learning path|next|gaps|history|explain` inspect

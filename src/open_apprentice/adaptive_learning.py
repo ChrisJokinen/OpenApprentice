@@ -19,6 +19,7 @@ from open_apprentice.assignments.models import (
 from open_apprentice.competency.analysis import (
     CompetencyInsight,
     InsightConfidence,
+    InsightKind,
     analyze_profile,
 )
 from open_apprentice.competency.models import (
@@ -41,7 +42,11 @@ from open_apprentice.curriculum.models import (
 from open_apprentice.curriculum.models import (
     LearningPath as CurriculumLearningPath,
 )
+from open_apprentice.curriculum.models import (
+    ProficiencyLevel as CurriculumProficiencyLevel,
+)
 from open_apprentice.environment import (
+    MODES,
     LocalEnvironment,
     atomic_write,
     safe_child,
@@ -51,6 +56,14 @@ from open_apprentice.environment import (
 from open_apprentice.errors import InvalidInputError
 from open_apprentice.knowledge.models import JsonValue
 from open_apprentice.local import mutation_lock
+from open_apprentice.refresher.models import (
+    FamiliarityEvidence,
+    FamiliaritySource,
+    FamiliarityState,
+    LearningEvidenceType,
+    MigrationPlan,
+    TaskStatus,
+)
 
 
 class RecommendationKind(StrEnum):
@@ -165,6 +178,8 @@ class LearningPath:
     created_at: str
     updated_at: str
     schema_version: int = 1
+    # Added by FEATURE-026; a path stored before it reads as None.
+    learning_mode: str | None = None
 
 
 @dataclass(frozen=True)
@@ -294,6 +309,7 @@ def learning_path_from_dict(raw: dict[str, object]) -> LearningPath:
         created_at=_string(raw, "created_at"),
         updated_at=_string(raw, "updated_at"),
         schema_version=cast(int, raw["schema_version"]),
+        learning_mode=cast(str | None, raw.get("learning_mode")),
     )
 
 
@@ -344,10 +360,18 @@ def build_learning_state(
     previous_retention: tuple[RetentionRecord, ...] = (),
     policy: AdaptiveLearningPolicy = AdaptiveLearningPolicy(),
     now: str | None = None,
+    learning_mode: str | None = None,
+    migration_plan: MigrationPlan | None = None,
 ) -> LearningState:
-    """Derive a learner path and recommendations without changing proficiency."""
+    """Derive a learner path and recommendations without changing proficiency.
+
+    `learning_mode` (FEATURE-026, Q-047) shapes the path; for
+    version_upgrade, `migration_plan` puts objectives with open tasks first.
+    """
     timestamp = now or utc_now()
     _require_timestamp(timestamp)
+    if learning_mode is not None and learning_mode not in MODES:
+        raise InvalidInputError(f"Unknown learning mode {learning_mode!r}.")
     if curriculum.status.value not in {"approved", "published"}:
         raise InvalidInputError(
             "Adaptive learning requires an approved or published curriculum."
@@ -396,19 +420,8 @@ def build_learning_state(
         for competency in objective_competencies:
             dimension = _objective_dimension(objective.dimension, competency)
             evaluation = evaluations.get((competency.competency_id, dimension))
-            if evaluation is None or not _evaluation_sufficient(
-                profile, competency, evaluation, policy
-            ):
-                is_demonstrated = False
-                continue
-            target_level = dict(profile.target_proficiency).get(
-                competency.competency_id
-            )
-            if target_level is not None and evaluation.level.value < target_level:
-                is_demonstrated = False
-                continue
-            if not _evaluation_matches_language_context(
-                profile, competency, evaluation, curriculum
+            if evaluation is None or not _evaluation_qualifies(
+                profile, competency, evaluation, curriculum, policy
             ):
                 is_demonstrated = False
                 continue
@@ -463,6 +476,14 @@ def build_learning_state(
             )
         )
 
+    activities, mode_reasons = _shape_for_mode(
+        activities,
+        learning_mode,
+        objectives=objectives,
+        insights=insights,
+        migration_plan=migration_plan,
+        curriculum=curriculum,
+    )
     next_position = next(
         (
             index
@@ -482,6 +503,7 @@ def build_learning_state(
         or previous_path.language_version != curriculum.language_version
         or previous_path.activities != path_contents
         or previous_path.current_position != next_position
+        or previous_path.learning_mode != learning_mode
     )
     learning_path = LearningPath(
         path_id=(
@@ -492,6 +514,7 @@ def build_learning_state(
                 curriculum.curriculum_version,
                 selected_path.path_id,
                 repr(path_contents),
+                *((learning_mode,) if learning_mode else ()),
             )
         ),
         learner_reference=profile.student_id,
@@ -507,9 +530,11 @@ def build_learning_state(
             "Order follows the selected curriculum path and its declared "
             "prerequisites; only existing qualifying competency evaluations "
             "mark objectives demonstrated.",
+            *mode_reasons,
         ),
         created_at=previous_path.created_at if previous_path else timestamp,
         updated_at=timestamp,
+        learning_mode=learning_mode,
     )
 
     assessments_by_objective: dict[
@@ -538,8 +563,44 @@ def build_learning_state(
     retention_records = _retention_records(
         profile, previous_retention, policy, timestamp
     )
+    assessed_first: set[str] = set()
+    if learning_mode == "proficiency_assessment":
+        # Q-047: assess every objective with no evidence before instruction.
+        for activity in activities:
+            if activity.state == ActivityState.DEMONSTRATED:
+                continue
+            objective = objectives[activity.objective_id]
+            if any(
+                (
+                    competency.competency_id,
+                    _objective_dimension(objective.dimension, competency),
+                )
+                in evaluations
+                for competency in mapped[activity.objective_id]
+            ):
+                continue
+            assessed_first.add(activity.objective_id)
+            recommendations.append(
+                _recommendation(
+                    profile,
+                    objective,
+                    RecommendationKind.DIAGNOSTIC_ASSESSMENT,
+                    (),
+                    "Proficiency assessment mode: no competency evaluation exists "
+                    "for this objective yet. Assess it before any instruction; "
+                    "this does not assume ability or inability.",
+                    InsightConfidence.INSUFFICIENT_EVIDENCE,
+                    activity_reference=None,
+                    competency_ids=activity.competency_ids,
+                    required=activity.required,
+                    policy=policy,
+                    timestamp=timestamp,
+                )
+            )
     for activity in activities:
         if activity.state == ActivityState.DEMONSTRATED:
+            continue
+        if activity.objective_id in assessed_first:
             continue
         objective = objectives[activity.objective_id]
         recommendation_competencies = mapped[activity.objective_id]
@@ -1211,6 +1272,184 @@ def _retention_due_status(due: str | None, now: str) -> RetentionStatus:
     if due_date == today:
         return RetentionStatus.DUE
     return RetentionStatus.SCHEDULED
+
+
+_GAP_KINDS = frozenset(
+    {
+        InsightKind.KNOWLEDGE_GAP,
+        InsightKind.IMPLEMENTATION_GAP,
+        InsightKind.REASONING_GAP,
+        InsightKind.TESTING_GAP,
+        InsightKind.ENGINEERING_GAP,
+        InsightKind.RETENTION_GAP,
+    }
+)
+_ADVANCED_LEVELS = frozenset(
+    {CurriculumProficiencyLevel.ADVANCED, CurriculumProficiencyLevel.PROFESSIONAL}
+)
+# A task in these states still needs work; deferred ones were set aside.
+_OPEN_TASKS = frozenset(
+    {TaskStatus.NOT_STARTED, TaskStatus.IN_PROGRESS, TaskStatus.BLOCKED}
+)
+
+
+def _shape_for_mode(
+    activities: list[PathActivity],
+    learning_mode: str | None,
+    *,
+    objectives: dict[str, LearningObjective],
+    insights: tuple[CompetencyInsight, ...],
+    migration_plan: MigrationPlan | None,
+    curriculum: Curriculum,
+) -> tuple[list[PathActivity], tuple[str, ...]]:
+    """Apply the learner's selected mode to the full path (Q-047, Q-048)."""
+    if learning_mode in {None, "learn_from_scratch"}:
+        return activities, ()
+    label = f"Learning mode {learning_mode}"
+    if learning_mode == "language_refresher":
+        kept = [item for item in activities if item.state != ActivityState.DEMONSTRATED]
+        left_out = len(activities) - len(kept)
+        return kept, (
+            f"{label}: {left_out} objective(s) already demonstrated by qualifying "
+            "competency evidence are left out.",
+        )
+    if learning_mode == "version_upgrade":
+        if migration_plan is None:
+            return activities, (
+                f"{label}: no active migration plan targets "
+                f"{curriculum.language_id} {curriculum.language_version}; the "
+                "curriculum order is kept.",
+            )
+        open_objectives = {
+            objective_id
+            for task in migration_plan.tasks
+            if task.status in _OPEN_TASKS
+            for objective_id in task.objective_ids
+        }
+        first = [item for item in activities if item.objective_id in open_objectives]
+        rest = [item for item in activities if item.objective_id not in open_objectives]
+        return first + rest, (
+            f"{label}: {len(first)} objective(s) tied to open tasks of migration "
+            f"plan {migration_plan.plan_id} (revision {migration_plan.revision}, "
+            f"{migration_plan.source_version} to {migration_plan.target_version}) "
+            "come first. Task status is not competency evidence.",
+        )
+    if learning_mode == "targeted_competency_improvement":
+        gaps = {item.competency_id for item in insights if item.kind in _GAP_KINDS}
+        kept = [item for item in activities if set(item.competency_ids) & gaps]
+        return kept, (
+            f"{label}: only the {len(kept)} objective(s) whose competencies show "
+            "an evidence-backed gap are kept.",
+        )
+    if learning_mode == "advanced_study":
+        kept = [
+            item
+            for item in activities
+            if objectives[item.objective_id].proficiency_level in _ADVANCED_LEVELS
+        ]
+        return kept, (
+            f"{label}: only the {len(kept)} advanced and professional "
+            "objective(s) are kept.",
+        )
+    # proficiency_assessment keeps the path; its recommendations differ.
+    return activities, (
+        f"{label}: objectives with no competency evaluation are recommended for "
+        "assessment before any instruction.",
+    )
+
+
+def competency_familiarity(
+    profile: StudentCompetencyProfile,
+    curriculum: Curriculum,
+    entity_ids: frozenset[str] | set[str],
+    *,
+    policy: AdaptiveLearningPolicy = AdaptiveLearningPolicy(),
+) -> tuple[FamiliarityEvidence, ...]:
+    """Refresher familiarity from qualifying competency evaluations (Q-046).
+
+    An independent evaluation backed by assessment evidence verifies its
+    competency's knowledge entities; any other qualifying evaluation only
+    suggests familiarity. Entities outside `entity_ids` are ignored.
+    """
+    evidence_by_id = {item.evidence_id: item for item in profile.evidence}
+    results: list[FamiliarityEvidence] = []
+    evaluations = _latest_evaluations(profile)
+    for competency in profile.competencies:
+        entities = [
+            item for item in competency.knowledge_entity_ids if item in entity_ids
+        ]
+        if not entities:
+            continue
+        for (competency_id, _dimension), evaluation in sorted(
+            evaluations.items(), key=lambda item: (item[0][0], item[0][1].value)
+        ):
+            if competency_id != competency.competency_id:
+                continue
+            if not _evaluation_qualifies(
+                profile, competency, evaluation, curriculum, policy
+            ):
+                continue
+            assessment_refs = [
+                reference
+                for evidence_id in evaluation.evidence_ids
+                if (reference := evidence_by_id[evidence_id].assessment_reference)
+            ]
+            verified = bool(assessment_refs) and (
+                evaluation.independence == IndependenceStatus.INDEPENDENT
+            )
+            for entity_id in entities:
+                results.append(
+                    FamiliarityEvidence(
+                        entity_id,
+                        FamiliarityState.INDEPENDENTLY_VERIFIED
+                        if verified
+                        else FamiliarityState.EVIDENCE_SUGGESTS_FAMILIARITY,
+                        FamiliaritySource.ASSESSMENT
+                        if verified
+                        else FamiliaritySource.CURRICULUM_PROGRESS,
+                        _EVIDENCE_TYPES.get(evaluation.dimension),
+                        recorded_at=evaluation.evaluated_at,
+                        reference=assessment_refs[0]
+                        if verified
+                        else evaluation.evaluation_id,
+                        detail=(
+                            f"Competency {competency.competency_id} evaluation "
+                            f"{evaluation.evaluation_id} "
+                            f"({evaluation.dimension.value}, level "
+                            f"{evaluation.level.value})."
+                        ),
+                    )
+                )
+    return tuple(results)
+
+
+_EVIDENCE_TYPES = {
+    CompetencyDimension.RECOGNITION: LearningEvidenceType.RECOGNITION,
+    CompetencyDimension.RECALL: LearningEvidenceType.RECALL,
+    CompetencyDimension.UNDERSTANDING: LearningEvidenceType.EXPLANATION,
+    CompetencyDimension.REASONING: LearningEvidenceType.EXPLANATION,
+    CompetencyDimension.APPLICATION: LearningEvidenceType.PRACTICAL_APPLICATION,
+    CompetencyDimension.IMPLEMENTATION: LearningEvidenceType.INDEPENDENT_IMPLEMENTATION,
+    CompetencyDimension.TROUBLESHOOTING: LearningEvidenceType.TROUBLESHOOTING,
+}
+
+
+def _evaluation_qualifies(
+    profile: StudentCompetencyProfile,
+    competency: Competency,
+    evaluation: CompetencyEvaluation,
+    curriculum: Curriculum,
+    policy: AdaptiveLearningPolicy,
+) -> bool:
+    """Sufficient evidence, at the target level, for this language version."""
+    if not _evaluation_sufficient(profile, competency, evaluation, policy):
+        return False
+    target_level = dict(profile.target_proficiency).get(competency.competency_id)
+    if target_level is not None and evaluation.level.value < target_level:
+        return False
+    return _evaluation_matches_language_context(
+        profile, competency, evaluation, curriculum
+    )
 
 
 def _latest_evaluations(

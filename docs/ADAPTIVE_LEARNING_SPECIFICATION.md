@@ -81,6 +81,29 @@ or replace the learner-selected route. `learning accept|reject|defer` records
 learner action separately from performance. Alternative routes can be
 selected with `--curriculum-path`; consequential route changes remain explicit.
 
+## Learning modes
+
+The learning mode shapes the proposed path (FEATURE-026, Q-047). It comes
+from `--mode`, or else from the mode saved by `apprentice mode select`. The
+full path is built first, with the same evidence rules, and then:
+
+| Mode | Effect on the path |
+| --- | --- |
+| none, `learn_from_scratch` | Unchanged. |
+| `language_refresher` | Objectives already demonstrated by qualifying evidence are left out. |
+| `version_upgrade` | Objectives tied to open tasks (not started, in progress, or blocked) of the active migration plan come first; the rest keep their order. |
+| `proficiency_assessment` | The path is unchanged; a diagnostic assessment is recommended for every objective with no competency evaluation before any instruction. |
+| `targeted_competency_improvement` | Only objectives whose competencies have an evidence-backed gap insight. |
+| `advanced_study` | Only advanced and professional objectives. |
+
+The active migration plan is the most recently updated plan for the
+curriculum's language whose target version is the curriculum's version and
+whose status is not completed or abandoned. Migration task status only
+orders the path: marking a task complete is not competency evidence
+(Q-048). Each path records `learning_mode` and a reason naming the mode
+(and the plan). The field is optional, so a path stored before FEATURE-026
+reads as having no mode and the record keeps schema version 1.
+
 ## Retention scheduling
 
 An eligible successful competency evaluation creates a separate retention
@@ -152,8 +175,8 @@ the whole record and refuses to replace non-empty history.
 Implemented commands:
 
 ```text
-apprentice learning plan CURRICULUM_ID [--version VERSION] [--curriculum-path ID]
-apprentice learning recommend CURRICULUM_ID [--version VERSION] [--curriculum-path ID]
+apprentice learning plan CURRICULUM_ID [--version VERSION] [--curriculum-path ID] [--mode MODE]
+apprentice learning recommend CURRICULUM_ID [--version VERSION] [--curriculum-path ID] [--mode MODE]
 apprentice learning path
 apprentice learning next
 apprentice learning gaps
@@ -196,7 +219,7 @@ submissions, assessment conversations, and source files are not copied.
 
 Known incomplete work includes automatic prerequisite exemption review,
 cross-context performance-pattern classification beyond Section 11 analysis,
-preference-driven sequencing, automated difficulty adaptation, retention
+preference-driven sequencing beyond the learning mode, automated difficulty adaptation, retention
 assessment execution/CLI review, version-change lookup through the LKM,
 structured AI proposals, and detailed progress reporting. These are not
 claimed as implemented.
