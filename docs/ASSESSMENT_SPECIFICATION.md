@@ -425,7 +425,7 @@ conditions were met using the supplied records; it is not competency mastery.
 - Rootless Docker is not supported by the sandbox.
 - Verification results are caller-supplied records; verifier identity is not authenticated.
 - Each Go competency has one shipped assessment, so a second independent demonstration (Q-003) needs another task from elsewhere.
-- The sandbox does not run `go vet`, `gofmt`, or the race detector; the toolchain and concurrency assessments judge those by reading (Q-055, Q-057).
+- The sandbox does not run `go vet`, `gofmt`, or the race detector; the toolchain and concurrency assessments judge those by reading (Q-055, Q-057). The toolchain assessment's command transcript is learner-recorded `other` evidence, marked unverified.
 - The Test Evaluator sees recorded results only, never learner code (Q-040).
 - Only the Test Evaluator drafts findings from the CLI; findings a person enters directly still need the typed API.
 - Accepted AI-drafted findings do not become competency evidence (Q-041).

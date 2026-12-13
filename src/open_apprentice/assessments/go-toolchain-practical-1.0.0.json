@@ -18,9 +18,11 @@
   "instructions": [
     "Create these three files in a new directory exactly as shown:\n\ngo.mod:\n\n```\nmodule example.com/stats\n\ngo 1.27\n```\n\nstats.go:\n\n```go\npackage stats\n\nimport \"fmt\"\n\n// Mean returns the arithmetic mean of values, or an error for an empty slice.\nfunc Mean(values []float64) (float64, error) {\n  if len(values)==0 { return 0, fmt.Errorf(\"mean of %d values\", \"no\") }\n  sum := 0.0\n  for _, v := range values { sum += v }\n  return sum / float64(len(values)-1), nil\n}\n```\n\nstats_test.go:\n\n```go\npackage stats\n\nimport \"testing\"\n\nfunc TestMean(t *testing.T) {\n\tgot, err := Mean([]float64{1, 2, 3})\n\tif err != nil || got != 2 {\n\t\tt.Fatalf(\"Mean = %v, %v; want 2, nil\", got, err)\n\t}\n}\n```",
     "Run `go version`, `go build ./...`, `go vet ./...`, `gofmt -l .`, and `go test ./...` on the files as supplied, and keep their output.",
-    "Fix the module: remove the go vet finding, so that Mean of an empty slice returns the error message \"mean of no values\"; fix the defect that makes TestMean fail; and format every file with `gofmt -w .`.",
+    "Fix only the go vet finding first, so that Mean of an empty slice returns the error message \"mean of no values\". Run `go vet ./...` and `go test ./...` again and keep their output: TestMean now runs and fails.",
+    "Fix the defect that makes TestMean fail, and format every file with `gofmt -w .`.",
     "Add table-driven cases to stats_test.go for an empty slice (an error), a single value, and negative values.",
     "Run the five commands again and keep their output. `gofmt -l .` must print nothing.",
+    "Record the command output from all three runs as one piece of evidence of kind `other`; it is recorded as unverified and judged by reading.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Complete the debugging and explanation tasks."
   ],
@@ -32,7 +34,7 @@
   "deliverables": [
     "A reference to the submitted Go code and its tests",
     "The `go test ./...` result",
-    "The command output from before and after the repair",
+    "The command output from the three runs",
     "The written explanation",
     "The debugging write-up"
   ],
@@ -57,7 +59,7 @@
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Repair the module and extend its tests, as the instructions describe, and keep the command output from before and after.",
+        "description": "Repair the module and extend its tests, as the instructions describe, and keep the command output from the first run, after the vet fix, and after the repair.",
         "evidence_requirement_ids": [
           "source",
           "test-run",
@@ -70,9 +72,10 @@
       },
       {
         "task_id": "debug",
-        "description": "From the output of the first run, explain which command reported each problem and why. In particular, say why `go test ./...` failed before any test ran, and what `go build ./...` reported.",
+        "description": "From the recorded output, explain which command reported each problem and why. In particular, say why `go test ./...` failed before any test ran on the supplied files, what `go build ./...` reported, and what the test failure after the vet fix showed.",
         "evidence_requirement_ids": [
-          "debugging"
+          "debugging",
+          "tool-output"
         ],
         "permitted_assistance": [
           "A0",
@@ -110,9 +113,9 @@
       },
       {
         "requirement_id": "tool-output",
-        "description": "The output of `go version`, `go build ./...`, `go vet ./...`, `gofmt -l .`, and `go test ./...`, before and after the repair.",
+        "description": "The learner's transcript of the command output: the five commands on the supplied files, `go vet ./...` and `go test ./...` after the vet fix alone, and the five commands after the repair. Recorded by the learner and unverified.",
         "accepted_kinds": [
-          "static_analysis_result"
+          "other"
         ],
         "required": true
       },
@@ -164,7 +167,8 @@
         ],
         "evidence_requirement_ids": [
           "source",
-          "test-run"
+          "test-run",
+          "tool-output"
         ],
         "required": true
       },
@@ -199,7 +203,8 @@
           "Records that gofmt -l listed stats.go, and that after the vet fix, TestMean failed because of the divisor."
         ],
         "evidence_requirement_ids": [
-          "debugging"
+          "debugging",
+          "tool-output"
         ],
         "required": true
       },
@@ -237,7 +242,7 @@
     "limitations": [
       "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
-      "The sandbox runs only `go test` (Q-055). Whether the module is gofmt-formatted and the before-and-after command output are judged by reading the submission.",
+      "The sandbox runs only `go test` (Q-055). Whether the module is gofmt-formatted, and the command transcript, recorded by the learner as unverified `other` evidence, are judged by reading the submission.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
       "The tasks do not exercise go mod tidy, go work, build tags, cross-compilation, or go generate."
     ],
