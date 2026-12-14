@@ -125,6 +125,7 @@
         "observable_indicators": [
           "Letter uses a switch and returns the specified grade at every boundary.",
           "SumUntil uses for with range, skips negatives with continue, and stops with break without adding stop.",
+          "SumUntil checks each value against stop before skipping negatives, so a negative stop ends the loop.",
           "go test passes."
         ],
         "evidence_requirement_ids": [
@@ -187,10 +188,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Revision of go-control-flow-practical@1.0.0 for WORK-020, applying the maintainer's notes for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md and updating the sandbox limitation (WORK-004). Drafted with AI assistance (Claude). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Revision of go-control-flow-practical@1.0.0 for WORK-020, applying the maintainer's notes for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md and updating the sandbox limitation (WORK-004). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 45,
   "license": "CC-BY-4.0",
   "attribution": [

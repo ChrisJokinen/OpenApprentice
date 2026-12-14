@@ -16,6 +16,7 @@ charter_success_criteria: [8, 11]
 blocking_questions: []
 non_blocking_defaults: []
 decided_by_questions: [Q-003, Q-023, Q-024, Q-025, Q-054, Q-055, Q-056, Q-057]
+review: "Approved by the maintainer on 2026-12-14, 16 of 17 with changes (docs/reviews/go-assessments-1.0.0.md)."
 
 applicable_rules:
   business: [BUSINESS-002, BUSINESS-004, BUSINESS-013]

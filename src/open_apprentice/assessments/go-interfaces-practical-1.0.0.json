@@ -18,10 +18,10 @@
     "Create a package named `notify` in a new module.",
     "Declare `type Notifier interface { Notify(msg string) error }`.",
     "Declare `type Email struct { Address string; Sent []string }` and `type SMS struct { Number string; Sent []string }`, each with a pointer-receiver Notify method that appends msg to Sent. Email returns an error, and records nothing, when Address is empty; SMS does the same when msg is longer than 160 bytes. Add the compile-time checks `var _ Notifier = (*Email)(nil)` and `var _ Notifier = (*SMS)(nil)`.",
-    "Declare `type Multi []Notifier` with a Notify method that calls every notifier in order, continues after an error, and returns errors.Join of the errors (nil when there are none).",
+    "Declare `type Multi []Notifier` with a Notify method that calls every notifier in order, continues after an error, and returns errors.Join of the errors (nil when there are none). It skips nil entries.",
     "Write `func Describe(n Notifier) string` with a type switch. It returns \"email <address>\" for an *Email, \"sms <number>\" for an *SMS, \"multi <count>\" for a Multi, \"none\" for a nil Notifier, and \"unknown\" otherwise. A nil *Email or nil *SMS returns \"email (nil)\" or \"sms (nil)\" without panicking.",
-    "Write `func Emails(ns []Notifier) []string` that returns the Address of every *Email in ns, in order, using a comma-ok type assertion.",
-    "Write table-driven tests in `notify_test.go` that include at least these cases: Email with an empty address; SMS with a 161-byte message; Multi where the first notifier fails and the second still records the message; Describe for each case above, including a nil Notifier, a nil *Email, and a test-only type that satisfies Notifier; and Emails of a mixed slice.",
+    "Write `func Emails(ns []Notifier) []string` that returns the Address of every *Email in ns, in order, using a comma-ok type assertion. It skips a nil *Email.",
+    "Write table-driven tests in `notify_test.go` that include at least these cases: Email with an empty address; SMS with a 161-byte message; Multi where the first notifier fails and the second still records the message; Multi with a nil entry; Describe for each case above, including a nil Notifier, a nil *Email, and a test-only type that satisfies Notifier; and Emails of a mixed slice that includes a nil *Email.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -195,10 +195,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 75,
   "license": "CC-BY-4.0",
   "attribution": [

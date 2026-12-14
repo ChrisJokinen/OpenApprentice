@@ -18,7 +18,7 @@
     "Create a package named `notes` in a new module.",
     "Write `func NewHandler() http.Handler`, which returns an http.ServeMux that stores notes in memory and is safe for concurrent use. `POST /notes` stores the request body as a note and responds 201 Created with a Location header of /notes/{id}, where ids are \"1\", \"2\", and so on. An empty body responds 400, and a body over 1024 bytes responds 413, using http.MaxBytesReader. `GET /notes/{id}` responds 200 with the note as text/plain, or 404 for an unknown id. Use method patterns, so other methods on these paths respond 405.",
     "Write `func FetchNote(ctx context.Context, client *http.Client, baseURL, id string) (string, error)`. It builds the request with http.NewRequestWithContext, always closes the response body, returns the body for a 200 response, and otherwise returns an error that includes the status code.",
-    "Write tests in `notes_test.go` using net/http/httptest, with no other network access, that include at least these cases: POST then GET of a note through httptest.NewRecorder; POST with an empty body and with a 1025-byte body; GET of an unknown id; DELETE /notes/1 responding 405; FetchNote against httptest.NewServer for a stored note and for an unknown id; and FetchNote with an already cancelled context, checked with errors.Is for context.Canceled.",
+    "Write tests in `notes_test.go` using net/http/httptest, with no other network access, that include at least these cases: POST then GET of a note through httptest.NewRecorder; POST with an empty body, with a body of exactly 1024 bytes (201), and with a 1025-byte body; GET of an unknown id; DELETE /notes/1 responding 405; FetchNote against httptest.NewServer for a stored note and for an unknown id; and FetchNote with an already cancelled context, checked with errors.Is for context.Canceled.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -123,7 +123,7 @@
         "dimension": "application",
         "observable_indicators": [
           "The mux uses method patterns such as \"POST /notes\" and \"GET /notes/{id}\" with r.PathValue.",
-          "The store is guarded by a sync.Mutex, and the body size is limited with http.MaxBytesReader.",
+          "The store is guarded by a mutex or other synchronization, and the body size is limited with http.MaxBytesReader.",
           "FetchNote uses http.NewRequestWithContext and defers resp.Body.Close().",
           "go test passes."
         ],
@@ -189,10 +189,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 90,
   "license": "CC-BY-4.0",
   "attribution": [

@@ -70,7 +70,7 @@
       },
       {
         "task_id": "debug",
-        "description": "This function should add amount to every account: `func Raise(accounts []Account, amount int64) { for _, a := range accounts { a.Balance += amount } }`. Before running it, predict the balances after Raise([]Account{{\"a\", 1}, {\"b\", 2}}, 10). Then run it, record the actual result, explain it, and fix it.",
+        "description": "This function should add amount to every account:\n\n```go\nfunc Raise(accounts []Account, amount int64) {\n\tfor _, a := range accounts {\n\t\ta.Balance += amount\n\t}\n}\n```\n\nBefore running it, predict the balances after Raise([]Account{{\"a\", 1}, {\"b\", 2}}, 10). Then run it, record the actual result, explain it, and fix it.",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -81,7 +81,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: what does Go copy when you pass an Account and when you pass an *Account? Is Go call by value or call by reference? Why is it safe for Richest to return a pointer into the slice after the function returns, and what could make that pointer stop referring to the slice if the caller later appends to it? When is memory freed in Go, and what does the garbage collector need from you?",
+        "description": "In 100 to 250 words: what does Go copy when you pass an Account and when you pass an *Account? Is Go call by value or call by reference? Why is it safe for Richest to return a pointer into the slice after the function returns, and what could make that pointer stop referring to the slice if the caller later appends to it? Why is it also safe in Go, unlike in C, for a function to return the address of one of its local variables? When is memory freed in Go, and what does the garbage collector need from you?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -207,6 +207,7 @@
           "States that Go always passes by value, and that passing a pointer copies the pointer, not the Account.",
           "States that a value stays alive while anything references it, so returning a pointer is safe.",
           "Explains that append beyond capacity copies to a new array, so the old pointer refers to the old one.",
+          "States that the compiler moves a value that outlives its function to the heap (escape analysis), and the garbage collector keeps it while it is referenced.",
           "States that the garbage collector frees unreachable memory and that there is no manual free."
         ],
         "evidence_requirement_ids": [
@@ -234,10 +235,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

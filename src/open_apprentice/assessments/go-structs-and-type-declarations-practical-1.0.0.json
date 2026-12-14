@@ -16,7 +16,7 @@
   "difficulty": "beginner",
   "instructions": [
     "Create a package named `inventory` in a new module.",
-    "Declare `type SKU string` and `type Item struct { SKU SKU; Name string; Price int64 }`, where Price is in cents. Write `func (i Item) Label() string` that returns the SKU, the name, and the price in parentheses with two decimals, such as \"A1 Pen (19.99)\" for a price of 1999 and \"A2 Clip (0.05)\" for 5.",
+    "Declare `type SKU string` and `type Item struct { SKU SKU; Name string; Price int64 }`, where Price is in cents and is never negative. Write `func (i Item) Label() string` that returns the SKU, the name, and the price in parentheses with two decimals, such as \"A1 Pen (19.99)\" for a price of 1999 and \"A2 Clip (0.05)\" for 5.",
     "Declare `type Timestamps struct { Created, Updated time.Time }` with `func (t *Timestamps) Touch(now time.Time)`. It sets Created to now only if Created is the zero time, and always sets Updated to now.",
     "Declare `type Product struct { Item; Timestamps; Stock int }`, embedding both. Write `func (p Product) Label() string` that returns the embedded Item's label, with \" - out of stock\" appended when Stock is 0.",
     "Write table-driven tests in `inventory_test.go` that include at least these cases: Item.Label for prices 1999 and 5; Product.Label with Stock 0 and with Stock 3; reading the promoted fields Name and Price from a Product; Touch on a zero Product setting both times; a second Touch keeping Created and changing Updated; copying a Product and changing the copy's Stock without changing the original; and an Item used as a map key.",
@@ -65,7 +65,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: is a Product an Item? Can you pass a Product where an Item is expected, and why or why not? How does Go find p.Name and p.Touch, and what does Product.Label do to Item.Label? When is a named type such as SKU better than a plain string? Why can an Item be a map key, and what field type would stop that?",
+        "description": "In 100 to 250 words: is a Product an Item? Can you pass a Product where an Item is expected, and why or why not? How does Go find p.Name and p.Touch, and what does Product.Label do to Item.Label? When is a named type such as SKU better than a plain string? Why can an Item be a map key, and what field type would stop that? If Item and Timestamps both had a field named ID, what would p.ID do?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -165,7 +165,8 @@
           "States that embedding is composition, not inheritance: a Product is not an Item and must pass p.Item.",
           "States that fields and methods of embedded types are promoted unless the outer type declares the same name, which then hides them.",
           "Gives a reason for a named type, such as type safety or attaching methods.",
-          "States that structs are comparable when all their fields are, and that a slice, map, or function field prevents it."
+          "States that structs are comparable when all their fields are, and that a slice, map, or function field prevents it.",
+          "States that p.ID would be ambiguous at the same depth and would not compile, so p.Item.ID or p.Timestamps.ID must be used."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -191,10 +192,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

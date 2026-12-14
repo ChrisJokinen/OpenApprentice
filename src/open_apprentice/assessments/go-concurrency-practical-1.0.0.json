@@ -17,8 +17,8 @@
   "instructions": [
     "Create a package named `work` in a new module.",
     "Write `func ParallelMap(ctx context.Context, inputs []int, workers int, f func(context.Context, int) (int, error)) ([]int, error)`. It calls f once for each input, with at most workers calls running at a time (a workers value below 1 counts as 1), and returns the results in input order. When a call returns an error, it cancels the context given to the other calls, starts no new calls, and returns that first error. When ctx is done before every input is processed, it returns ctx.Err(); when ctx is already done, it calls f for no input. It returns only after every goroutine it started has finished.",
-    "Write `func Generate(ctx context.Context, n int) <-chan int`. It sends 0 to n-1 in order on an unbuffered channel from one goroutine and then closes the channel. When ctx is done, it stops sending and closes the channel, using select.",
-    "Write tests in `work_test.go` that do not use time.Sleep or depend on timing, and include at least these cases: results in input order with several workers; the number of calls running at once never above workers, measured with sync/atomic; one input whose f fails while the other calls block until their context is done, with ParallelMap returning that input's error; an already cancelled context; Generate read to the end; and Generate cancelled after reading three values, where reading continues until the channel closes and every value read is the next number in order.",
+    "Write `func Generate(ctx context.Context, n int) <-chan int`. It sends 0 to n-1 in order on an unbuffered channel from one goroutine and then closes the channel. When ctx is done, it stops sending and closes the channel, using select. It may still send a few values after cancellation, because select chooses at random among ready cases; tests must allow that.",
+    "Write tests in `work_test.go` that do not use time.Sleep or depend on timing (you may use testing/synctest), and include at least these cases: results in input order with several workers; the number of calls running at once never above workers, measured with sync/atomic; one input whose f fails while the other calls block until their context is done, with ParallelMap returning that input's error; an already cancelled context; Generate read to the end; and Generate cancelled after reading three values, where reading continues until the channel closes and every value read is the next number in order.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -67,7 +67,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 150 to 300 words: how did you limit the number of calls running at once, and how do you know every goroutine has finished when ParallelMap returns? What happens to a goroutine blocked on a send when nobody receives, and how does Generate avoid that? Why is the first error's context cancelled rather than each goroutine being stopped directly? Who should close a channel, and why? Name one data race your code could have had and what prevents it.",
+        "description": "In 150 to 300 words: how did you limit the number of calls running at once, and how do you know every goroutine has finished when ParallelMap returns? What happens to a goroutine blocked on a send when nobody receives, and how does Generate avoid that? Why is the first error's context cancelled rather than each goroutine being stopped directly? Who should close a channel, and why? Why can Generate still send values after cancel? Name one data race your code could have had and what prevents it.",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -167,7 +167,8 @@
           "Explains the concurrency limit and the wait for every started goroutine.",
           "States that a blocked sender leaks unless something unblocks it, and that select on ctx.Done() does.",
           "States that context propagates cancellation to calls that cooperate, and that goroutines cannot be killed from outside.",
-          "States that the sender closes a channel, never a receiver, and names a concrete race and its prevention."
+          "States that the sender closes a channel, never a receiver, and names a concrete race and its prevention.",
+          "States that when both the send and ctx.Done() are ready, select picks one at random, so a value can follow cancel."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -189,15 +190,16 @@
       "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
       "The sandbox runs `go test` without the race detector, on one CPU (Q-057). Correct synchronization is judged by reading the code; a learner may run `go test -race` locally, but its output is not verified.",
+      "A test that measures the most calls running at once can pass on code with no limit when the calls finish quickly, so the bound is judged by reading the code.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "The tasks do not exercise sync.Mutex-protected shared state, select with timeouts, errgroup, or testing/synctest."
+      "The tasks do not exercise sync.Mutex-protected shared state, select with timeouts, or errgroup."
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 90,
   "license": "CC-BY-4.0",
   "attribution": [

@@ -366,9 +366,11 @@ A shipped definition is `review_required` until the maintainer reviews it in
 its pull request, and `draft` afterwards, with the reviewer named in
 `provenance` (Q-006, Q-023). The maintainer approved the pilot on 2026-12-11
 ([review notes](reviews/go-assessment-pilot-1.0.0.md)), so a learner can import,
-validate, publish, and start each pilot definition. The FEATURE-028
-definitions and the 1.0.1 revisions are reviewed together in one pull request
-(Q-054); `apprentice assessment catalog` shows each definition's lifecycle. Definitions declare `license` `CC-BY-4.0` and an
+validate, publish, and start each pilot definition. The maintainer approved
+the FEATURE-028 definitions and the 1.0.1 revisions together on 2026-12-14
+(Q-054; [review notes](reviews/go-assessments-1.0.0.md)), so every shipped
+definition is a `draft`. `apprentice assessment catalog` shows each
+definition's lifecycle. Definitions declare `license` `CC-BY-4.0` and an
 `attribution`; these schema fields are optional for other definitions
 (Q-025).
 

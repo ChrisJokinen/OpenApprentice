@@ -19,9 +19,9 @@
     "Write `func Count(start, step int) iter.Seq[int]`, an endless sequence start, start+step, start+2*step, and so on.",
     "Write `func Take[V any](seq iter.Seq[V], n int) iter.Seq[V]`, the first n values of seq (none when n is 0 or less), and `func Filter[V any](seq iter.Seq[V], keep func(V) bool) iter.Seq[V]`.",
     "Write `func Enumerate[V any](seq iter.Seq[V]) iter.Seq2[int, V]`, which pairs each value with its 0-based position.",
-    "Write `func Lines(text string) iter.Seq2[int, string]`, which yields each line's 1-based number and text without its line ending, using strings.Lines.",
+    "Write `func Lines(text string) iter.Seq2[int, string]`, which yields each line's 1-based number and text without its trailing \\n or \\r\\n, using strings.Lines.",
     "Every iterator stops as soon as yield returns false, and Take does not read a value from seq beyond the n-th.",
-    "Write table-driven tests in `seqs_test.go` that include at least these cases: slices.Collect(Take(Count(0, 2), 4)); Take with n of 0; Filter of Count keeping multiples of 3, stopped with break after five values; Enumerate of slices.Values([]string{\"a\", \"b\"}); Lines of \"a\\nb\\n\", of \"a\\n\\nb\", and of \"\"; and a check, with a counting sequence, that Take(seq, 2) asks seq for exactly two values.",
+    "Write table-driven tests in `seqs_test.go` that include at least these cases: slices.Collect(Take(Count(0, 2), 4)); Take with n of 0; Filter of Count keeping multiples of 3, stopped with break after five values; Enumerate of slices.Values([]string{\"a\", \"b\"}); Lines of \"a\\nb\\n\" giving (1, \"a\") and (2, \"b\"), of \"a\\n\\nb\" giving (1, \"a\"), (2, \"\"), and (3, \"b\"), of \"a\\r\\nb\" giving (1, \"a\") and (2, \"b\"), and of \"\" giving nothing; and a check, with a counting sequence, that Take(seq, 2) asks seq for exactly two values.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -192,10 +192,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

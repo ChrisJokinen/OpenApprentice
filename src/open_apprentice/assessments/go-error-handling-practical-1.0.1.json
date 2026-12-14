@@ -18,11 +18,11 @@
     "Create a package named `config` in a new module.",
     "Declare `var ErrSyntax = errors.New(\"syntax error\")` and `var ErrMissingKey = errors.New(\"missing key\")`.",
     "Declare `type LineError struct { Line int; Err error }` with an Error method that includes the line number and an Unwrap method that returns Err.",
-    "Write `func Parse(input string) (map[string]string, error)`. Each line has the form key=value, with spaces around key and value trimmed. Blank lines and lines starting with # are skipped. A line without =, or with an empty key after trimming, such as `=value`, returns a *LineError with its 1-based line number and ErrSyntax. An empty value is allowed.",
+    "Write `func Parse(input string) (map[string]string, error)`. Each line has the form key=value, with spaces around key and value trimmed. Blank lines and lines starting with # are skipped. A line without =, or with an empty key after trimming, such as `=value`, returns a *LineError with its 1-based line number and ErrSyntax. The first = separates the key from the value, so a value may contain =. An empty value is allowed.",
     "Write `func Require(cfg map[string]string, key string) (string, error)`. A missing key returns an error that wraps ErrMissingKey with fmt.Errorf and %w, and names the key.",
     "Write `func Load(path string) (map[string]string, error)`. It opens the file, closes it with defer, and parses its contents. An error from opening the file is wrapped with %w and the path, so errors.Is(err, fs.ErrNotExist) is true for a missing file.",
     "Do not call panic anywhere in the package.",
-    "Write table-driven tests in `config_test.go` that include at least these cases: Parse of valid input with a comment and a blank line; Parse of a bad line, checked with errors.As for *LineError and its Line, and with errors.Is for ErrSyntax; Parse of `=value`, checked with errors.Is for ErrSyntax; Parse of `key=`, giving an empty value; Require of a missing key, checked with errors.Is for ErrMissingKey; Load of a missing file, checked with errors.Is for fs.ErrNotExist; and Load of a file written with t.TempDir().",
+    "Write table-driven tests in `config_test.go` that include at least these cases: Parse of valid input with a comment and a blank line; Parse of a bad line, checked with errors.As for *LineError and its Line, and with errors.Is for ErrSyntax; Parse of `=value`, checked with errors.Is for ErrSyntax; Parse of `key=`, giving an empty value; Parse of `k=a=b`, giving the value `a=b`; Require of a missing key, checked with errors.Is for ErrMissingKey; Load of a missing file, checked with errors.Is for fs.ErrNotExist; and Load of a file written with t.TempDir().",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -137,6 +137,7 @@
           "Require and Load wrap with %w and add context.",
           "Load closes the file with defer.",
           "The package contains no call to panic.",
+          "Parse returns ErrSyntax for an empty key, accepts an empty value, and splits at the first =.",
           "go test passes."
         ],
         "evidence_requirement_ids": [
@@ -220,10 +221,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Revision of go-error-handling-practical@1.0.0 for WORK-020, applying the maintainer's notes for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md and updating the sandbox limitation (WORK-004). Drafted with AI assistance (Claude). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Revision of go-error-handling-practical@1.0.0 for WORK-020, applying the maintainer's notes for 1.0.1 in docs/reviews/go-assessment-pilot-1.0.0.md and updating the sandbox limitation (WORK-004). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 75,
   "license": "CC-BY-4.0",
   "attribution": [
