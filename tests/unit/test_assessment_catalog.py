@@ -516,3 +516,20 @@ def test_an_approved_definition_publishes_as_shipped(
     assert "Reviewed and approved by the maintainer (ChrisJokinen)" in (
         assessment.provenance
     )
+
+
+def test_formatted_io_1_0_1_names_the_value_its_indicator_expects() -> None:
+    shipped = {_key(item): item for item in bundled_assessments()}
+    revision = shipped["go-formatted-io-practical@1.0.1"]
+    original = shipped["go-formatted-io-practical@1.0.0"]
+    (explain,) = [task for task in revision.plan.tasks if task.task_id == "explain"]
+    (criterion,) = [
+        item for item in revision.plan.rubric if item.criterion_id == "explanation"
+    ]
+
+    assert 'Line{Name: "Pen", Qty: 2, Price: 150}' in explain.description
+    assert any("Price shows as 150" in item for item in criterion.observable_indicators)
+    assert any("{Pen 2 $1.50}" in item for item in criterion.observable_indicators)
+    assert original.lifecycle == AssessmentLifecycle.DRAFT
+    assert "Line{" not in original.plan.tasks[-1].description
+    assert bundled_assessment("go-formatted-io-practical").version == "1.0.1"

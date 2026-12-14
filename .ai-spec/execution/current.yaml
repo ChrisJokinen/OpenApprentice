@@ -496,3 +496,5 @@ work_020_session:
     - "Maintainer reviewed all 17 one at a time on 2026-12-14 (branch chore/approve-go-assessments): 1 approved as is, 16 with changes; decisions in docs/reviews/go-assessments-1.0.0.md. Three corrected rubric answers that were wrong, each confirmed on go1.27.5: the shadowing fix with = returns 1, %q on a struct is rejected by vet, and a nil-Authors round trip is not DeepEqual."
     - "Changes applied through the generator (build/work020, not shipped); all 17 moved to draft with the reviewer in provenance, edited in place because none had been approved. Reference solutions extended with the new cases and rerun: go test, go vet, and gofmt -l clean for all 17."
     - "WORK-020 done."
+  review_pr_35:
+    - "Copilot, 1 comment, confirmed: the go-formatted-io %#v indicator expects Price 150 but the question named no Line value. PR #35 merged before the fix, so it ships as go-formatted-io-practical 1.0.1 (draft, maintainer-approved 2026-12-14); 1.0.0 unchanged. The generator still reproduces every released 1.0.0 byte for byte."

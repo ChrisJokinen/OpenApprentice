@@ -103,6 +103,19 @@ was confirmed by running Go 1.27.5.
   an indicator checks the rule from the pilot review (the stop check first;
   an empty key is a syntax error).
 
+## Later revision: go-formatted-io-practical 1.0.1
+
+Copilot's review of
+[pull request #35](https://github.com/ChrisJokinen/OpenApprentice/pull/35)
+found that the new `%#v` indicator expects `Price` to show as `150`, but the
+question did not name the `Line` to format, so a correct answer with another
+value could fail it. The pull request merged before the fix, so the fix ships
+as 1.0.1 and 1.0.0 is unchanged. In 1.0.1 the question formats
+`Line{Name: "Pen", Qty: 2, Price: 150}`, and the indicator gives the expected
+output: `{Pen 2 $1.50}` for `%v`, `{Name:Pen Qty:2 Price:$1.50}` for `%+v`,
+and `"Pen"` for `%q` on `Name`, as measured on go1.27.5. The maintainer
+approved 1.0.1 on 2026-12-14.
+
 ## Solvability check
 
 After the changes, reference solutions written to each definition's

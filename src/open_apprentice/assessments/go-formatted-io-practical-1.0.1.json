@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-formatted-io-practical",
+  "version": "1.0.1",
+  "name": "fmt: verbs, widths, and Stringer",
+  "description": "Format money with a Stringer, print an aligned table with widths and precision, and explain fmt's verbs and when String is called.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `report` in a new module.",
+    "Declare `type Money int64`, an amount in cents, with `func (m Money) String() string`. It returns \"$12.34\" for 1234, \"$0.05\" for 5, \"$0.00\" for 0, and \"-$12.34\" for -1234.",
+    "Declare `type Line struct { Name string; Qty int; Price Money }` and write `func Table(lines []Line) string`. Each line is written as `fmt.Sprintf(\"%-10.10s %5d %10s\\n\", name, qty, price)`, where price is Price times Qty, so names longer than 10 characters are cut. A final line uses the same format with the name \"TOTAL\", the total quantity, and the total price.",
+    "Write table-driven tests in `report_test.go` that include at least these cases: String for 1234, 5, 0, -5, and -1234; fmt.Sprint(Money(100)) giving \"$1.00\" and fmt.Sprintf(\"%d\", Money(100)) giving \"100\"; Table of no lines; and Table of two lines, one with a name longer than 10 characters, compared with the exact expected text.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-formatted-io",
+        "dimensions": [
+          "application",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-fmt"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Money, Line, and Table with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: which verbs make fmt call a String method, and why did %d print 100? What would happen if String used fmt.Sprintf(\"%v\", m)? What do the - flag, the width 10, and the precision .10 do in %-10.10s? What do %v, %+v, %#v, and %T print for Line{Name: \"Pen\", Qty: 2, Price: 150}, and what does %q print for its Name?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct formatting",
+        "description": "String and Table produce exactly the specified text.",
+        "measures": "Formatting values with fmt verbs, flags, width, and precision, and implementing fmt.Stringer.",
+        "rationale": "Exact output, including negative amounts and cut names, is direct evidence of fmt use.",
+        "competency_id": "go-formatted-io",
+        "dimension": "application",
+        "observable_indicators": [
+          "String handles negative amounts and pads cents to two digits.",
+          "String does not call fmt with %v or %s on m itself.",
+          "Table uses the given widths and precision and computes the totals.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Comparing exact formatted text, including signs, padding, and truncation.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-formatted-io",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains fmt verbs and Stringer",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding fmt's verbs, flags, width and precision, and the Stringer interface.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-formatted-io",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that %v and %s use String, while %d formats the integer itself.",
+          "States that formatting m with %v inside String recurses without end.",
+          "Explains left alignment, minimum width, and maximum length in %-10.10s.",
+          "Describes %v as {Pen 2 $1.50}, %+v as {Name:Pen Qty:2 Price:$1.50}, and %T as the type name, and states that %q prints Name as \"Pen\".",
+          "States that %#v prints Go syntax and does not call String, so Price shows as 150, not $1.50."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise fmt.Formatter, GoStringer, Scan functions, or text/tabwriter."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-14T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Revision of go-formatted-io-practical@1.0.0 from Copilot's review of pull request #35: the explanation question names the Line value that its %#v indicator expects, and the indicator gives the expected %v, %+v, and %q output. Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14; review notes in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 45,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
