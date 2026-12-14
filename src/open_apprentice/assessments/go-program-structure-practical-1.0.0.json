@@ -18,9 +18,8 @@
     "Create a new module with the module path `example.com/temperature` and `go 1.27` in its go.mod.",
     "In the directory `convert`, create package `convert` with `func CToF(c float64) float64` and `func FToC(f float64) float64`. Both round their result to one decimal place through one unexported helper, `func round1(v float64) float64`, that uses math.Round.",
     "In the directory `cmd/temperature`, create package `main`. Write `func run(args []string, out io.Writer) error`: args must be exactly a direction, `c2f` or `f2c`, and a number parsed with strconv.ParseFloat; it writes the converted value with `fmt.Fprintf(out, \"%.1f\\n\", value)`. Any other input returns a non-nil error and writes nothing. `main` calls `run(os.Args[1:], os.Stdout)` and, on an error, prints it to os.Stderr and exits with status 2.",
-    "Write `convert/convert_test.go` in package `convert` that includes at least these cases: CToF(100), CToF(-40), FToC(32), FToC(98.6), round1(2.25), and round1(-2.25).",
+    "Write `convert/convert_test.go` in package `convert` that includes at least these cases, with these expected results: CToF(100) is 212, CToF(-40) is -40, FToC(32) is 0, FToC(98.6) is 37, round1(2.25) is 2.3, and round1(-2.25) is -2.3 (math.Round rounds half away from zero).",
     "Write `cmd/temperature/main_test.go` in package `main` that includes at least these cases: run with `c2f 100` writes \"212.0\\n\"; run with no arguments, with an unknown direction, and with a value that is not a number each returns an error and writes nothing.",
-    "Build and run the command once with `go run ./cmd/temperature f2c 212`.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -66,7 +65,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: what is the difference between a module and a package, and how is the import path of `convert` formed? Why can main not call round1, while convert_test.go can? In what order does a Go program initialize and start: package-level variables, init functions, imported packages, and main? Why is the work in run instead of main?",
+        "description": "In 100 to 250 words: what is the difference between a module and a package, and how is the import path of `convert` formed? Why can main not call round1, while convert_test.go can? In what order does a Go program initialize and start: package-level variables, init functions, imported packages, and main? Why is the work in run instead of main? What did `go run ./cmd/temperature f2c 212` print, and what does `go run` do that `go build` does not?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -166,7 +165,8 @@
           "States that a module is a versioned set of packages named by go.mod, and that an import path is the module path plus the package directory.",
           "States that an identifier is exported when it starts with an upper-case letter, and that a test file in the same package sees unexported names.",
           "Orders initialization correctly: imported packages first, then package-level variables, then init functions, then main.main.",
-          "Explains that run can be tested without exiting the process or touching os.Args."
+          "Explains that run can be tested without exiting the process or touching os.Args.",
+          "Reports the output 100.0, and states that go run builds to a temporary location and runs the program, while go build only writes the binary."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -192,10 +192,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 45,
   "license": "CC-BY-4.0",
   "attribution": [

@@ -471,7 +471,7 @@ work_020_session:
   id: work-020-2026-12-13
   branch: feature/work-020-go-assessments
   feature: FEATURE-028
-  status: in_progress
+  status: done
   discovery:
     - "Observed: the pilot ships three definitions; 15 of 18 go-go1-27-competencies have none."
     - "Observed: the sandbox runs only the adapter's `go test -json` (with go test's built-in vet subset); `go vet` and gofmt are not run, and tests have no network."
@@ -492,3 +492,7 @@ work_020_session:
     - "Copilot, 3 comments, all on go-toolchain-practical, confirmed and fixed on fix/go-toolchain-assessment-evidence: the transcript requirement accepted only static_analysis_result, which `evidence add` refuses (now `other`, unverified); no criterion cited tool-output, so evidence_records() raised (now cited by implementation and tool-diagnosis); the instructions skipped the run after the vet fix that tool-diagnosis needs (now a separate step)."
     - "Edited 1.0.0 in place: it was never approved (review_required), so it is still under review rather than a released version. A learner who imported it keeps the old copy; the store does not replace a saved version."
     - "New test over every shipped definition: each required evidence requirement is cited and recordable. All three old-definition mutants fail; removing the citations alone fails two tests."
+  review_2026_12_14:
+    - "Maintainer reviewed all 17 one at a time on 2026-12-14 (branch chore/approve-go-assessments): 1 approved as is, 16 with changes; decisions in docs/reviews/go-assessments-1.0.0.md. Three corrected rubric answers that were wrong, each confirmed on go1.27.5: the shadowing fix with = returns 1, %q on a struct is rejected by vet, and a nil-Authors round trip is not DeepEqual."
+    - "Changes applied through the generator (build/work020, not shipped); all 17 moved to draft with the reviewer in provenance, edited in place because none had been approved. Reference solutions extended with the new cases and rerun: go test, go vet, and gofmt -l clean for all 17."
+    - "WORK-020 done."

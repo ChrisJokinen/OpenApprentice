@@ -70,7 +70,7 @@
       },
       {
         "task_id": "debug",
-        "description": "This function should return the sum, or 0 and the parse error for a bad line: `func Total(lines []string) (int, error) { total := 0; var err error; for _, line := range lines { n, err := strconv.Atoi(line); if err != nil { break }; total += n }; return total, err }`. Before running it, predict what it returns for [\"1\", \"x\", \"3\"]. Then run it, record the actual result, explain the difference using the scope of each err, and fix it.",
+        "description": "This function should return the sum, or 0 and the parse error for a bad line:\n\n```go\nfunc Total(lines []string) (int, error) {\n\ttotal := 0\n\tvar err error\n\tfor _, line := range lines {\n\t\tn, err := strconv.Atoi(line)\n\t\tif err != nil {\n\t\t\tbreak\n\t\t}\n\t\ttotal += n\n\t}\n\treturn total, err\n}\n```\n\nBefore running it, predict what it returns for [\"1\", \"x\", \"3\"]. Then run it, record the actual result, explain the difference using the scope of each err, and fix it.",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -188,7 +188,7 @@
         "observable_indicators": [
           "Records the actual result 1 and a nil error.",
           "Explains that := inside the loop declares a new err that hides the outer one, so the outer err stays nil.",
-          "Fixes it by returning from inside the loop or by assigning with = to the outer variables."
+          "Fixes it so that a bad line returns 0 and the strconv error, for example with return 0, err inside the loop."
         ],
         "evidence_requirement_ids": [
           "debugging"
@@ -204,7 +204,7 @@
         "competency_id": "go-declarations-and-scope",
         "dimension": "understanding",
         "observable_indicators": [
-          "Gives the zero values 0, \"\", nil, nil, and nil, and says that reading a nil slice or map is fine but writing to a nil map panics.",
+          "Gives the zero values 0, \"\", nil, nil, and nil, and says that reading a nil slice or map is fine, but writing to a nil map or dereferencing a nil pointer panics.",
           "States that new(Size) returns a *Size pointing to a zero Size, equivalent to declaring a variable and taking its address.",
           "States that iota counts the lines of a const block from 0 and that an omitted expression repeats the previous one.",
           "States that a variable declared in an if or for statement is visible only in that statement and its blocks."
@@ -234,10 +234,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

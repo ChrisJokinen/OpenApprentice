@@ -62,7 +62,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: which verbs make fmt call a String method, and why did %d print 100? What would happen if String used fmt.Sprintf(\"%v\", m)? What do the - flag, the width 10, and the precision .10 do in %-10.10s? What do %v, %+v, %#v, %T, and %q print for a struct such as Line?",
+        "description": "In 100 to 250 words: which verbs make fmt call a String method, and why did %d print 100? What would happen if String used fmt.Sprintf(\"%v\", m)? What do the - flag, the width 10, and the precision .10 do in %-10.10s? What do %v, %+v, %#v, and %T print for a Line, and what does %q print for its Name?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -162,7 +162,8 @@
           "States that %v and %s use String, while %d formats the integer itself.",
           "States that formatting m with %v inside String recurses without end.",
           "Explains left alignment, minimum width, and maximum length in %-10.10s.",
-          "Describes %v, %+v (field names), %#v (Go syntax), %T (type), and %q (quoted)."
+          "Describes %v, %+v (field names), and %T (type), and that %q prints Name as a quoted Go string.",
+          "States that %#v prints Go syntax and does not call String, so Price shows as 150, not $1.50."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -188,10 +189,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 45,
   "license": "CC-BY-4.0",
   "attribution": [

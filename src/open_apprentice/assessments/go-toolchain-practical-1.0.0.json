@@ -23,7 +23,6 @@
     "Add table-driven cases to stats_test.go for an empty slice (an error), a single value, and negative values.",
     "Run the five commands again and keep their output. `gofmt -l .` must print nothing.",
     "Record the command output from all three runs as one piece of evidence of kind `other`; it is recorded as unverified and judged by reading.",
-    "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Complete the debugging and explanation tasks."
   ],
   "constraints": [
@@ -248,10 +247,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 45,
   "license": "CC-BY-4.0",
   "attribution": [

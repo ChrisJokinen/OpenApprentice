@@ -495,3 +495,24 @@ def test_the_toolchain_instructions_ask_for_a_run_after_the_vet_fix() -> None:
 
     assert vet_fix < divisor_fix
     assert "`go test ./...` again" in instructions[vet_fix]
+
+
+@pytest.mark.parametrize("assessment", bundled_assessments(), ids=_key)
+def test_an_approved_definition_publishes_as_shipped(
+    environment: LocalEnvironment, assessment: Assessment
+) -> None:
+    if assessment.lifecycle != AssessmentLifecycle.DRAFT:
+        pytest.skip("awaiting the maintainer's review (Q-023)")
+    profile = LocalCompetencyStore(environment).load()
+    assert profile is not None
+    store = LocalAssessmentStore(environment)
+
+    store.save_assessment(assessment)
+    published = store.publish_assessment(
+        assessment.assessment_id, assessment.version, profile
+    )
+
+    assert published.lifecycle == AssessmentLifecycle.AVAILABLE
+    assert "Reviewed and approved by the maintainer (ChrisJokinen)" in (
+        assessment.provenance
+    )

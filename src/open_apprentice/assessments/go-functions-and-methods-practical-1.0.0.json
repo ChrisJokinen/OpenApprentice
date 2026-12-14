@@ -65,7 +65,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: what does a closure capture, and why do two counters not interfere? Why must Push and Pop have pointer receivers while Peek need not? What is the difference between the method value s.Push and the method expression (*Stack).Push? When does a function with multiple results read better than one returning a struct?",
+        "description": "In 100 to 250 words: what does a closure capture, and why do two counters not interfere? Why must Push and Pop have pointer receivers while Peek need not? What is the difference between the method value s.Push and the method expression (*Stack).Push? When does a function with multiple results read better than one returning a struct? Go style usually keeps one receiver kind per type: what would you choose for Stack in real code, and why?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -165,7 +165,8 @@
           "States that a closure captures variables, not copies of their values, and that each Counter call makes a new variable.",
           "States that a value receiver works on a copy, so methods that change the slice header need a pointer receiver.",
           "Distinguishes a method value, bound to s, from a method expression, which takes the receiver as its first argument.",
-          "Gives a reasonable rule for multiple results, such as a value with ok or error."
+          "Gives a reasonable rule for multiple results, such as a value with ok or error.",
+          "Gives a reasoned receiver choice for Stack, such as pointer receivers throughout for consistency because Push and Pop need one."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -191,10 +192,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

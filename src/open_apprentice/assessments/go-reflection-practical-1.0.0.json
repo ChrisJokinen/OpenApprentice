@@ -13,12 +13,12 @@
   "language_versions": [
     "go1.27"
   ],
-  "difficulty": "advanced",
+  "difficulty": "intermediate",
   "instructions": [
     "Create a package named `check` in a new module.",
     "Write `func Validate(v any) []string`. v must be a struct or a non-nil pointer to a struct; for any other value it returns []string{\"not a struct\"}, and for a nil pointer []string{\"nil\"}. Otherwise it returns one problem string per failing rule, in field order, and an empty, non-nil slice when there are none.",
-    "Validate reads the tag `check` of each exported field; unexported fields are ignored. The tag holds rules separated by commas. `required` fails when the field holds its zero value, with the problem \"<Field> is required\". `max=N` applies to string fields, by length in bytes, and to int fields of any size, by value, and fails above N with \"<Field> exceeds N\". Any other rule, or max on another kind of field, gives \"<Field>: bad rule <rule>\".",
-    "Write table-driven tests in `check_test.go` that include at least these cases: a valid struct; a missing required string and a zero required int; max on a string and on an int64; \"required,max=3\"; a pointer to a struct; a nil pointer; an int; an unexported field with a tag; and an unknown rule.",
+    "Validate reads the tag `check` of each exported field; unexported fields are ignored, and fields of embedded structs are not checked. The tag holds rules separated by commas. `required` fails when the field holds its zero value, with the problem \"<Field> is required\". `max=N` applies to string fields, by length in bytes, and to int fields of any size, by value, and fails above N with \"<Field> exceeds N\". Any other rule, or max on another kind of field, gives \"<Field>: bad rule <rule>\".",
+    "Write table-driven tests in `check_test.go` that include at least these cases: a valid struct; a missing required string and a zero required int; max on a string and on an int64; \"required,max=3\"; a pointer to a struct; a nil pointer; Validate(nil); an int; an unexported field with a tag; and an unknown rule.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -185,14 +185,14 @@
       "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "The tasks do not exercise setting values through reflect, calling methods by reflection, or building types at run time."
+      "The tasks do not exercise setting values through reflect, calling methods by reflection, building types at run time, or validating nested and embedded structs."
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 75,
   "license": "CC-BY-4.0",
   "attribution": [

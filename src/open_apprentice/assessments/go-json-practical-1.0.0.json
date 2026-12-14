@@ -20,7 +20,7 @@
     "Declare `var ErrMissingID = errors.New(\"missing id\")`.",
     "Write `func Encode(b Book) ([]byte, error)` with json.Marshal. For Book{ID: \"b1\", Title: \"Go\"} it returns exactly {\"id\":\"b1\",\"title\":\"Go\",\"authors\":[]}.",
     "Write `func Decode(data []byte) (Book, error)` with json.Unmarshal and the option json.RejectUnknownMembers(true). Any decoding error is returned wrapped with %w; a decoded book with an empty ID returns ErrMissingID.",
-    "Write table-driven tests in `catalog_test.go` that include at least these cases: the exact Encode output above; Encode with Year and ISBN set; a round trip through Encode and Decode; Decode of a document with an unknown member, checked with errors.As for *json.SemanticError; of truncated JSON, checked with errors.As for *jsontext.SyntacticError; of `{\"id\":\"b1\",\"year\":\"2020\"}`, checked with errors.As for *json.SemanticError; and of `{\"title\":\"Go\"}`, checked with errors.Is for ErrMissingID.",
+    "Write table-driven tests in `catalog_test.go` that include at least these cases: the exact Encode output above; Encode with Year and ISBN set; a round trip through Encode and Decode of a Book with at least one author; Decode of `{\"ID\":\"b1\"}`, rejected as an unknown member; Decode of a document with an unknown member, checked with errors.As for *json.SemanticError; of truncated JSON, checked with errors.As for *jsontext.SyntacticError; of `{\"id\":\"b1\",\"year\":\"2020\"}`, checked with errors.As for *json.SemanticError; and of `{\"title\":\"Go\"}`, checked with errors.Is for ErrMissingID.",
     "Run `go test ./...` and `go vet ./...`, and keep their output.",
     "Answer the explanation task in your own words."
   ],
@@ -64,7 +64,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 150 to 300 words: what is the difference between omitzero and omitempty? Why does Encode write \"authors\":[] for a nil slice, and what did encoding/json (v1) write? Why reject unknown members, and what is the risk of not doing so? What is the difference between a syntactic and a semantic error, and how would you report each to a user? Why is note never encoded?",
+        "description": "In 150 to 300 words: what is the difference between omitzero and omitempty? Why does Encode write \"authors\":[] for a nil slice, and what did encoding/json (v1) write? Why reject unknown members, and what is the risk of not doing so? What is the difference between a syntactic and a semantic error, and how would you report each to a user? Why is note never encoded? Why does a round trip of a Book with nil Authors not compare equal with reflect.DeepEqual? How does encoding/json/v2 match member names and treat duplicate names, compared with v1?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -164,7 +164,9 @@
           "States that omitzero omits the zero value and omitempty omits empty JSON values such as \"\", [], and {}.",
           "States that v2 encodes a nil slice as [] where v1 wrote null.",
           "Gives a risk of accepting unknown members, such as silently ignoring a misspelled field.",
-          "Distinguishes malformed JSON from well-formed JSON that does not fit the Go type, and states that unexported fields are not encoded."
+          "Distinguishes malformed JSON from well-formed JSON that does not fit the Go type, and states that unexported fields are not encoded.",
+          "States that nil Authors encode as [] and decode as an empty, non-nil slice, which reflect.DeepEqual does not equate with nil.",
+          "States that v2 matches names case-sensitively and rejects duplicate names, where v1 matched names in any case and accepted duplicates."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -190,10 +192,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

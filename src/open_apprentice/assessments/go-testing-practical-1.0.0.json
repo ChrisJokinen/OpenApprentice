@@ -17,7 +17,7 @@
   "difficulty": "beginner",
   "instructions": [
     "Create a package named `textutil` in a new module with this function, copied exactly:\n\n```go\n// Truncate shortens s to at most n runes. When it removes anything and n is\n// at least 4, the result ends with \"...\" and is still at most n runes long.\n// When n is less than 4, s is cut to n runes with no \"...\". A negative n\n// returns \"\".\nfunc Truncate(s string, n int) string {\n\tif len(s) <= n {\n\t\treturn s\n\t}\n\tif n < 4 {\n\t\treturn s[:n]\n\t}\n\treturn s[:n-3] + \"...\"\n}\n```",
-    "Before changing Truncate, write a table-driven test `TestTruncate` in `textutil_test.go` that runs each case with t.Run and a descriptive name, and includes at least these cases: a string shorter than n, a string exactly n runes long, \"hello world\" with n of 8, n of 3, n of 0, n of -1, and \"héllo wörld\" with n of 8 and with n of 3.",
+    "Before changing Truncate, write a table-driven test `TestTruncate` in `textutil_test.go` that runs each case with t.Run and a descriptive name, and includes at least these cases: a string shorter than n, returned unchanged; a string exactly n runes long, returned unchanged; \"hello world\" with n of 8 giving \"hello...\", with n of 3 giving \"hel\", with n of 0 giving \"\", and with n of -1 giving \"\"; and \"héllo wörld\" with n of 8 giving \"héllo...\" and with n of 3 giving \"hél\".",
     "Run `go test ./...` and keep the failing output.",
     "Fix Truncate so that every case passes without changing the documented behavior.",
     "Add `func ExampleTruncate()` with an // Output: comment, so that go test checks it.",
@@ -182,7 +182,7 @@
         "competency_id": "go-testing",
         "dimension": "troubleshooting",
         "observable_indicators": [
-          "Records the panic for n of -1, and, once it is fixed, the failing \"héllo wörld\" cases.",
+          "Records each failure and the panic for n of -1, running the tests again after fixing the panic when it hid later cases.",
           "Explains that len and slicing count bytes, so \"héllo wörld\" is cut in the wrong place or mid-rune.",
           "Explains how the subtest names and the reported got and want values pointed to each cause."
         ],
@@ -230,10 +230,10 @@
     ],
     "human_review_reason": null
   },
-  "lifecycle": "review_required",
+  "lifecycle": "draft",
   "created_at": "2026-12-13T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Awaiting the maintainer's review in its pull request (Q-006, Q-018, Q-023, Q-054).",
+  "provenance": "Drafted with AI assistance (Claude) for WORK-020 from the go-go1-27-competencies taxonomy, the go-go1-27-curriculum 0.1.0 objectives, and the approved pilot format (docs/reviews/go-assessment-pilot-1.0.0.md). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-14, with the changes recorded in docs/reviews/go-assessments-1.0.0.md (Q-006, Q-018, Q-023, Q-054).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [
