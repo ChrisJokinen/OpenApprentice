@@ -353,7 +353,9 @@ highest version shipped.
 
 Version 1.0.1 of `go-control-flow-practical` and `go-error-handling-practical`
 applies the pilot review's notes: the stop check in `SumUntil` comes first,
-and an empty key is a syntax error. Version 1.0.0 is unchanged.
+and an empty key is a syntax error. Version 1.0.1 of
+`go-formatted-io-practical` names the `Line` value its explanation question
+formats, so the expected `%#v` answer is defined. Each 1.0.0 is unchanged.
 
 Each definition requires independent work (A0 or A1) and a passing `go test`
 verification to pass, and keeps the learner's explanation as separate
