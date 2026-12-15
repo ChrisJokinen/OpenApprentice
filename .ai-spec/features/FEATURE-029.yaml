@@ -1,0 +1,76 @@
+id: FEATURE-029
+name: "Go curriculum revision 0.2.0 from the 0.1.0 review"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-058, Q-059
+created: "2026-12-15"
+work_item: WORK-019
+
+purpose: >
+  Ship a revised bundled Go curriculum that applies the maintainer's notes on
+  go-go1-27-curriculum@0.1.0 (docs/reviews/go-go1-27-curriculum-0.1.0.md):
+  plain, observable outcomes, declared prerequisites, more than one
+  proficiency level, sharper boundaries between overlapping objectives,
+  practical outcomes where the objective is practical, fmt and errors
+  required, and fuller specialization paths (success criterion 5).
+
+charter_success_criteria: [5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-005, Q-006, Q-018, Q-021, Q-058, Q-059]
+review: "Approved by the maintainer on 2026-12-15 with five changes (docs/reviews/go-go1-27-curriculum-0.2.0.md)."
+
+applicable_rules:
+  business: [BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: []
+
+design: >
+  A new bundled file, go-go1-27-0.2.0.json, revision 0.2.0 of
+  go-go1-27-curriculum. Local generation only increments the patch number,
+  so it cannot produce 0.2.0. Revision 0.1.0 and its approval record are
+  unchanged (ADR 0024). 0.2.0 reuses the 0.1.0 knowledge snapshot, because
+  the knowledge model has not changed. All 56 objective IDs are kept
+  (Q-058): objectives with a review note get new outcomes, and the twelve
+  approved as they are keep their wording. Prerequisites are explicit
+  `requires` relationships with justifications, and every learning path
+  includes the prerequisites of its objectives. The license is CC-BY-4.0.
+  Competency taxonomy 1.0.0 still maps 0.1.0. Because the objective IDs
+  are identical, its competencies apply to 0.2.0 unchanged, and the taxonomy
+  file is not edited. The maintainer reviews 0.2.0 in the same pull request,
+  and the project approval record names its content digest (Q-059).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the installed package"
+    when: "the curriculum store lists go-go1-27-curriculum"
+    then: "0.1.0 is unchanged with its approval and 0.2.0 is present; get without a version returns 0.2.0"
+  - id: AC-2
+    given: "revision 0.2.0"
+    when: "it is validated against its archived knowledge snapshot"
+    then: "it has no errors, covers every entity 0.1.0 covers, and has the same 56 objective IDs"
+  - id: AC-3
+    given: "revision 0.2.0"
+    when: "its outcomes are checked"
+    then: "no outcome uses the 0.1.0 template jargon ('knowledge model', 'knowledge entities', 'its documented behavior', 'explain its role')"
+  - id: AC-4
+    given: "revision 0.2.0"
+    when: "its structure is checked"
+    then: "objectives declare prerequisites through justified requires relationships, more than one proficiency level is used, fmt and errors are required, and each specialization path includes all of its related objectives"
+  - id: AC-5
+    given: "the maintainer's review of 0.2.0"
+    when: "the package loads"
+    then: "a project approval record for 0.2.0 matches its content digest, so its effective status is approved"
+  - id: AC-6
+    given: "competency taxonomy 1.0.0 and the shipped assessments"
+    when: "they are checked against 0.2.0"
+    then: "every objective they cite exists in 0.2.0, and every 0.2.0 objective is mapped by a competency"
+
+out_of_scope:
+  - "Changing objective IDs, merging objectives, or adding new ones (Q-058)."
+  - "A new taxonomy version or new assessment versions."
+  - "Fixing the generator's templates for locally generated curricula (WORK-016 may take this)."
+  - "Estimated study times."
+
+dependencies: [FEATURE-019, FEATURE-021]
+decisions: [docs/architecture/decisions/0024-project-approval-of-bundled-curricula.md]

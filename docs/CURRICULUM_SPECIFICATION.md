@@ -12,12 +12,28 @@ The Go proposal targets **only go1.27**. Its coverage is limited to the
 entities and evidence in the checked-in Language Knowledge Model (LKM); it
 does not establish coverage of all Go language rules or library APIs. See
 [Language Knowledge Model](LANGUAGE_KNOWLEDGE.md) for the source model and
-its limitations. The bundled proposal has no license in its file; the
-repository's CC BY 4.0 statement covers it. The maintainer approved it on
-2026-12-10 with notes for the next revision
-([review](reviews/go-go1-27-curriculum-0.1.0.md)), and its project approval
-record ships (see
+its limitations. Two revisions are bundled. Each ships a project approval
+record (see
 [Project approval of bundled revisions](#project-approval-of-bundled-revisions)).
+
+- **0.1.0** is the generated proposal. It has no license in its file; the
+  repository's CC BY 4.0 statement covers it. The maintainer approved it on
+  2026-12-10 with notes for the next revision
+  ([review](reviews/go-go1-27-curriculum-0.1.0.md)).
+- **0.2.0** applies those notes. It is CC-BY-4.0 and was approved on
+  2026-12-15 ([review](reviews/go-go1-27-curriculum-0.2.0.md)). Compared with
+  0.1.0:
+  - its outcomes are plain and observable;
+  - it declares 62 justified prerequisites;
+  - it uses beginner, intermediate, and advanced levels;
+  - it requires `fmt` and `errors`;
+  - its specialization paths hold every related objective.
+
+  It keeps the same 56 objective IDs (Q-058), so the competency taxonomy and
+  the shipped assessments apply to it unchanged. As the latest revision, it is
+  what commands use when no version is given. A locally generated revision
+  continues from it as 0.2.1. Local generation only increments the patch
+  number, so it never produces a bundled version.
 
 ## Domain and interchange
 

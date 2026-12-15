@@ -179,7 +179,8 @@ changing it needs a schema migration that does not exist yet.
 The Go taxonomy `go-go1-27-competencies` groups the 56 objectives of
 `go-go1-27-curriculum@0.1.0` into 18 concept-level competencies, so each
 concept is tracked once rather than once per overlapping objective. Every
-objective maps to exactly one competency. The groupings, prerequisites,
+objective maps to exactly one competency. Revision 0.2.0 keeps the same 56
+objective IDs (Q-058), so the taxonomy maps 0.2.0 unchanged. The groupings, prerequisites,
 dimensions, and criticality are authored judgments that a maintainer reviews
 before the taxonomy is approved. It covers programming-language competencies
 only; software engineering competencies are tracked separately and are not

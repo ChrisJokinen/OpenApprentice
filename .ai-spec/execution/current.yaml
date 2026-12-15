@@ -498,3 +498,20 @@ work_020_session:
     - "WORK-020 done."
   review_pr_35:
     - "Copilot, 1 comment, confirmed: the go-formatted-io %#v indicator expects Price 150 but the question named no Line value. PR #35 merged before the fix, so it ships as go-formatted-io-practical 1.0.1 (draft, maintainer-approved 2026-12-14); 1.0.0 unchanged. The generator still reproduces every released 1.0.0 byte for byte."
+
+work_019_session:
+  id: work-019-2026-12-15
+  branch: feature/work-019-curriculum-revision
+  feature: FEATURE-029
+  status: done
+  discovery:
+    - "Observed: taxonomy 1.0.0, all 20 shipped assessments, learner profiles, and assessment planning cite the 56 objective IDs of 0.1.0; merging objectives would need a new taxonomy and new versions of every assessment."
+    - "Observed: the taxonomy store holds one version per taxonomy id, and the current knowledge model still has the 0.1.0 snapshot fingerprint."
+    - "Observed: local generation increments only the patch number, so a bundled 0.2.0 cannot collide with a local revision."
+  decisions: "Q-058 (keep the 56 IDs, sharpen overlaps) and Q-059 (review in the same pull request), 2026-12-15."
+  done:
+    - "go-go1-27-0.2.0.json derived by a script kept out of the repository (build/work019/generate.py) from 0.1.0 and the review notes; 0.1.0 and its approval record unchanged; 0.2.0 reuses the 0.1.0 snapshot."
+    - "Maintainer review on 2026-12-15: six objective batches, then prerequisites, levels, and paths; five changes; approval record for digest sha256:32004a76...; docs/reviews/go-go1-27-curriculum-0.2.0.md."
+    - "Go claims in the new outcomes checked on go1.27.5."
+    - "Tests: new test_curriculum_revision.py (AC-1..AC-6). Tests that read the latest revision now ship or expect 0.2.0 (test_curriculum_approval, test_curriculum, and the planned fixtures in test_interventions and test_learning_modes)."
+    - "Taxonomy left at 1.0.0 mapping 0.1.0: its objective IDs are identical in 0.2.0."

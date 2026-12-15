@@ -693,3 +693,26 @@ questions:
     decided_by: developer
     date: "2026-12-13"
     follow_up: [WORK-020]
+
+  - id: Q-058
+    category: curriculum
+    question: "The 0.1.0 review asks to merge overlapping objectives, but competency taxonomy 1.0.0 and all 20 shipped assessments cite the 56 objective IDs. How does curriculum 0.2.0 handle the overlap?"
+    answer: >-
+      Keep all 56 objective IDs and sharpen the overlapping objectives so
+      each has a distinct outcome. The taxonomy already groups the overlaps
+      into one competency each, so taxonomy 1.0.0 and the 20 assessments
+      stay valid unchanged.
+    decided_by: developer
+    date: "2026-12-15"
+    follow_up: [WORK-019]
+
+  - id: Q-059
+    category: curriculum
+    question: "When does the maintainer review the AI-drafted curriculum 0.2.0?"
+    answer: >-
+      In the same pull request: the draft is presented in batches, and the
+      decisions, the review record, and the project approval record (ADR
+      0024) land together.
+    decided_by: developer
+    date: "2026-12-15"
+    follow_up: [WORK-019]

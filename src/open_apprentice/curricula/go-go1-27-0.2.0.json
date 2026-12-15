@@ -1,0 +1,2966 @@
+{
+  "schema_version": 1,
+  "curriculum_id": "go-go1-27-curriculum",
+  "name": "Go go1.27 curriculum",
+  "description": "A curriculum for learning Go 1.27 from scratch, limited to evidence-backed knowledge for go1.27. Objectives declare their prerequisites; intermediate and advanced objectives are recommended or optional in the beginner paths.",
+  "curriculum_version": "0.2.0",
+  "status": "draft",
+  "language": {
+    "language_id": "go",
+    "version": "go1.27",
+    "source_version": null
+  },
+  "audience": "Learners studying the declared language scope",
+  "proficiency_target": "beginner",
+  "learning_mode": "learn_from_scratch",
+  "scope_declaration": "Knowledge-model entities with an exact non-unknown, non-removed version state, a supported assertion status, and traceable evidence.",
+  "generation_scope": {
+    "included_categories": [],
+    "excluded_categories": [],
+    "study_time_minutes": null
+  },
+  "knowledge_model": {
+    "schema_version": 1,
+    "metadata_version": "1.0.0",
+    "fingerprint": "sha256:1086e0ac92999accce0092e2e0068d23e37bdc5a6fec6c39863210abd7b35498",
+    "snapshot_ref": "sha256:1086e0ac92999accce0092e2e0068d23e37bdc5a6fec6c39863210abd7b35498"
+  },
+  "provenance": {
+    "generator_version": "revision-of-0.1.0",
+    "created_at": "2026-12-15T12:00:00+00:00",
+    "updated_at": "2026-12-15T12:00:00+00:00",
+    "previous_version": "0.1.0",
+    "ai_assisted": true
+  },
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Knowledge references point to the Go specification, release notes, command documentation, and package documentation, which are not copied here."
+  ],
+  "objectives": [
+    {
+      "objective_id": "objective-feature-program-structure",
+      "title": "Program structure",
+      "outcome": "Write a runnable program with package main and func main, and explain that a package-level name, field, or method is exported when it begins with an upper-case letter.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-program-structure",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-variables-constants",
+      "title": "Variables and constants",
+      "outcome": "Declare variables with var and with := short declarations, state the zero value each type starts with, and explain that a constant's value is fixed at compile time.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-variables-constants",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-program-structure"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-control-flow",
+      "title": "Control flow",
+      "outcome": "Trace how control moves through a Go function: switch cases that do not fall through unless fallthrough is written, break and continue in nested loops with labels, and return from inside a loop.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-control-flow",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-functions-methods",
+      "title": "Methods and receivers",
+      "outcome": "Declare methods on a named type, choose between pointer and value receivers, and explain which receiver lets a method change the value it is called on.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-functions-methods",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-function-literal",
+        "objective-type-pointer"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-structs-embedding",
+      "title": "Struct embedding",
+      "outcome": "Embed one struct type in another to reuse its fields and methods, and explain that embedding is composition: the outer type does not become a subtype of the embedded one.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-structs-embedding",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-struct"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-interfaces",
+      "title": "Programming with interfaces",
+      "outcome": "Write a function that accepts an interface and pass it values of several concrete types, which satisfy the interface implicitly without declaring that they implement it.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-interfaces",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-interface-satisfaction"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-pointers",
+      "title": "Using pointers",
+      "outcome": "Use pointers to share and change a value across function calls, and decide when to pass a pointer rather than a copy.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-pointers",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-function-literal",
+        "objective-type-pointer"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-error-handling",
+      "title": "Handling errors",
+      "outcome": "Check the error a function returns, add context by wrapping it with fmt.Errorf and %w, and return it to the caller instead of ignoring it.",
+      "proficiency_level": "beginner",
+      "dimension": "practical_implementation",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-error-handling",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-error-values"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-generics",
+      "title": "Using and writing generic functions",
+      "outcome": "Call generic functions such as slices.Index, and write a simple generic function whose type parameter is constrained by any or comparable.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-generics",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-118",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-interface"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-generic-methods",
+      "title": "Generic methods",
+      "outcome": "Declare a method with its own type parameters, which Go 1.27 allows, and decide when a generic method is clearer than a generic function.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-generic-methods",
+          "entity_kind": "feature",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-type-parameter"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-goroutines",
+      "title": "Goroutines",
+      "outcome": "Start goroutines with the go statement and wait for them with sync.WaitGroup, and explain that a program ends when main returns, without waiting for other goroutines.",
+      "proficiency_level": "beginner",
+      "dimension": "practical_implementation",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-goroutines",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-function-literal"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-channels-select",
+      "title": "Channels and select",
+      "outcome": "Use select to wait on several channel operations at once, including a timeout or cancellation case, and close a channel to tell receivers that no more values will come.",
+      "proficiency_level": "beginner",
+      "dimension": "practical_implementation",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-channels-select",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-goroutines",
+        "objective-type-channel"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-defer-panic-recover",
+      "title": "defer, panic, and recover",
+      "outcome": "Use defer to release a resource when a function returns, and explain that panic is for unrecoverable programming errors, that recover stops a panic only when called by a deferred function, and that ordinary failures return an error instead.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-defer-panic-recover",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-error-handling"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-reflection",
+      "title": "Reflection",
+      "outcome": "Inspect a value's type and fields at run time with reflection, and explain why code should prefer static types and interfaces when they are enough.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-reflection",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-type-assertions-switches",
+      "title": "Type assertions and type switches",
+      "outcome": "Use the comma-ok form of a type assertion to test an interface value's dynamic type, explain that the single-result form panics when the assertion fails, and use a type switch to handle several types.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-type-assertions-switches",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-range-over-functions",
+      "title": "Range over iterator functions",
+      "outcome": "Range over iterator functions such as maps.Keys and slices.All, and explain that a break in the loop body stops the iterator.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-range-over-functions",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-123",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-function"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-new-initializer",
+      "title": "new with an initializer expression",
+      "outcome": "Use new with an initializer expression, such as new(42), to allocate a value and get its address, and compare it with plain new(T) and with &T{} composite literals.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-new-initializer",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-126",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-pointers"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-package-import",
+      "title": "Package and import declarations",
+      "outcome": "Write the package clause and import declarations, including grouped and renamed imports, and explain why the compiler rejects an unused import.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-package-import",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-program-structure"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-declarations",
+      "title": "Declaration syntax",
+      "outcome": "Write var, const, and type declarations, both single and grouped in parentheses, and use iota to number a group of constants.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-declarations",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-control-statements",
+      "title": "Control statement syntax",
+      "outcome": "Write if, switch, and for statements in each of their forms: with an init statement, a switch with no condition, and a for loop with a condition only, three clauses, or a range clause.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-control-statements",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-control-flow"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-function-literal",
+      "title": "Function declarations and literals",
+      "outcome": "Write function declarations with several or named results, and function literals that are assigned, passed as arguments, or capture variables as closures.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-function-literal",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-control-flow"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-type-declarations",
+      "title": "Type definitions and aliases",
+      "outcome": "Distinguish a type definition, such as type Celsius float64, which creates a new type that can have its own methods, from an alias, such as type C = float64, which is another name for the same type.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-type-declarations",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-118",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-declarations"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-interface-satisfaction",
+      "title": "Interface satisfaction and method sets",
+      "outcome": "Explain the documented Go rule for Interface satisfaction and method sets using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-interface-satisfaction",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-interface"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-variable-scope",
+      "title": "Declaration scope",
+      "outcome": "Explain the documented Go rule for Declaration scope using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-variable-scope",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-error-values",
+      "title": "Error values",
+      "outcome": "Explain the documented Go rule for Error values using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-error-values",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-error-interface"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-goroutine-communication",
+      "title": "Goroutine communication",
+      "outcome": "Explain the documented Go rule for Goroutine communication using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-goroutine-communication",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-channels-select"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-garbage-collection",
+      "title": "Memory management and garbage collection",
+      "outcome": "Explain that Go reclaims memory automatically once nothing refers to it, and state what the specification does not guarantee, such as when memory is reclaimed or whether a variable lives on the stack or the heap.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-garbage-collection",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-pointers"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-basic",
+      "title": "Basic types",
+      "outcome": "Choose among Go's basic types (bool, string, the integer and floating-point types, byte, and rune), and convert between numeric types explicitly, since Go does not convert typed values implicitly; only untyped constants adapt to the type they are used with.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-basic",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-array",
+      "title": "Arrays",
+      "outcome": "Declare arrays, and explain that an array's length is part of its type and that assigning or passing an array copies every element, unlike a slice.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-array",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-slice",
+      "title": "Slices",
+      "outcome": "Create slices with literals, make, and slice expressions, and explain that slices can share a backing array and that append may return a slice backed by a new array.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-slice",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-map",
+      "title": "Maps",
+      "outcome": "Create and use maps, test whether a key is present with the comma-ok form, and explain that writing to a nil map panics and that iteration order is not specified.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-map",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-struct",
+      "title": "Struct types",
+      "outcome": "Declare struct types and create values with composite literals, and explain that assigning a struct copies its fields and that two structs can be compared with == only if all their fields are comparable.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-struct",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-type-declarations"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-pointer",
+      "title": "Pointer types",
+      "outcome": "Declare pointer types, take an address with & and dereference with *, and state that the zero value of a pointer is nil.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-pointer",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables-constants"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-interface",
+      "title": "Interface types",
+      "outcome": "Declare interface types, and explain that an interface value holds a dynamic type and value and is nil only when it holds neither.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-interface",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-functions-methods"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-channel",
+      "title": "Channel types",
+      "outcome": "Declare buffered and unbuffered channels and send-only or receive-only channel types, and state when a send or a receive blocks.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-channel",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-goroutines"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-function",
+      "title": "Function types",
+      "outcome": "Use function types for parameters, results, and struct fields, and state that a function value can be compared only with nil.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-function",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-function-literal"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-type-parameter",
+      "title": "Type parameters",
+      "outcome": "Declare functions and types with type parameters, and explain when the compiler infers the type arguments and when they must be written.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "recommended",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-type-parameter",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-118",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-constraint"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-constraint",
+      "title": "Type constraints",
+      "outcome": "Write a type constraint as an interface, including type sets with ~ and union terms, and use the predeclared comparable constraint and cmp.Ordered.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "recommended",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-constraint",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-118",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-generics"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-error-interface",
+      "title": "The error interface",
+      "outcome": "Implement the error interface with a custom type, and explain why a nil pointer of that type stored in an error variable does not compare equal to nil.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-error-interface",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-interface"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-fmt",
+      "title": "fmt",
+      "outcome": "Print and format values with fmt.Println, fmt.Printf, and fmt.Sprintf, choosing verbs such as %v, %d, %s, and %q.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-fmt",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-program-structure"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-errors",
+      "title": "errors",
+      "outcome": "Use errors.Is and errors.As to test a wrapped error against a sentinel value or an error type, and create sentinel errors with errors.New.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-errors",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-error-handling"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-context",
+      "title": "context",
+      "outcome": "Describe the documented role of context and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-context",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-channels-select"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-net-http",
+      "title": "net/http",
+      "outcome": "Describe the documented role of net/http and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-net-http",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-error-handling",
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-reflect",
+      "title": "reflect",
+      "outcome": "Describe the documented role of reflect and identify a situation where that role is relevant.",
+      "proficiency_level": "advanced",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-reflect",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-reflection"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-slices",
+      "title": "slices",
+      "outcome": "Describe the documented role of slices and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-slices",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-123",
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-slice"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-iter",
+      "title": "iter",
+      "outcome": "Describe the documented role of iter and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "recommended",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-iter",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-123",
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-generics",
+        "objective-feature-range-over-functions"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-json-v2",
+      "title": "encoding/json/v2",
+      "outcome": "Describe the documented role of encoding/json/v2 and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "optional",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-json-v2",
+          "entity_kind": "library_package",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-127",
+            "go-stdlib-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-error-handling",
+        "objective-feature-structs-embedding"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-go",
+      "title": "The go command",
+      "outcome": "Create a module with go mod init, and build and run a program with go build and go run.",
+      "proficiency_level": "beginner",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-go",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-command-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-program-structure"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-gofmt",
+      "title": "gofmt",
+      "outcome": "Identify the documented role of gofmt in the Go toolchain and explain what that tool does.",
+      "proficiency_level": "beginner",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-gofmt",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-command-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-tool-go"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-go-test",
+      "title": "go test",
+      "outcome": "Write a _test.go file with a TestXxx function, run it with go test, and read the output of a failing test.",
+      "proficiency_level": "beginner",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-go-test",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-command-127",
+            "go-release-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-function-literal",
+        "objective-tool-go"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-go-vet",
+      "title": "go vet",
+      "outcome": "Identify the documented role of go vet in the Go toolchain and explain what that tool does.",
+      "proficiency_level": "beginner",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-go-vet",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-command-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-tool-go"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-packages",
+      "title": "Program organization",
+      "outcome": "Explain why a program is divided into packages and modules, and decide which names a package should export to keep its boundary small.",
+      "proficiency_level": "beginner",
+      "dimension": "design_and_engineering_judgment",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-packages",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-program-structure"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-abstraction",
+      "title": "Abstraction",
+      "outcome": "Explain abstraction as depending on what a value does rather than on its concrete type, and show how a Go interface lets one function work with several types.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-abstraction",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-concurrency",
+      "title": "Concurrency",
+      "outcome": "Explain concurrency as structuring a program into independently executing tasks, and distinguish it from parallelism, where tasks run at the same instant.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-concurrency",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-goroutines"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-error-handling",
+      "title": "Error handling as a design choice",
+      "outcome": "Explain why Go reports failures as ordinary returned values instead of exceptions, and what that means for every caller of a function that can fail.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-error-handling",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-error-handling"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-generic-programming",
+      "title": "Generic programming",
+      "outcome": "Explain generic programming as writing one function or type that works for many types, and decide when a generic function is clearer than an interface or duplicated code.",
+      "proficiency_level": "beginner",
+      "dimension": "design_and_engineering_judgment",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-generic-programming",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "go-release-118",
+            "go-spec-127"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-generics"
+      ],
+      "estimated_minutes": null
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "topic-shared-concepts",
+      "title": "Shared programming concepts",
+      "description": "Programming ideas Go shares with other languages, and how Go expresses them.",
+      "objective_ids": [
+        "objective-concept-abstraction",
+        "objective-concept-concurrency",
+        "objective-concept-error-handling",
+        "objective-concept-generic-programming",
+        "objective-concept-packages"
+      ]
+    },
+    {
+      "topic_id": "topic-language-mechanics",
+      "title": "Language mechanics and semantics",
+      "description": "The rules that decide what Go code means: scope, method sets, error values, communication between goroutines, and memory.",
+      "objective_ids": [
+        "objective-semantic-error-values",
+        "objective-semantic-garbage-collection",
+        "objective-semantic-goroutine-communication",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-variable-scope",
+        "objective-syntax-control-statements",
+        "objective-syntax-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-package-import",
+        "objective-syntax-type-declarations"
+      ]
+    },
+    {
+      "topic_id": "topic-types",
+      "title": "Types",
+      "description": "Go's built-in and composite types, and how values of each type behave.",
+      "objective_ids": [
+        "objective-type-array",
+        "objective-type-basic",
+        "objective-type-channel",
+        "objective-type-constraint",
+        "objective-type-error-interface",
+        "objective-type-function",
+        "objective-type-interface",
+        "objective-type-map",
+        "objective-type-pointer",
+        "objective-type-slice",
+        "objective-type-struct",
+        "objective-type-type-parameter"
+      ]
+    },
+    {
+      "topic_id": "topic-language-features",
+      "title": "Language features",
+      "description": "Writing Go: declarations, control flow, functions and methods, structs, pointers, interfaces, errors, generics, concurrency, and iterators.",
+      "objective_ids": [
+        "objective-feature-channels-select",
+        "objective-feature-control-flow",
+        "objective-feature-defer-panic-recover",
+        "objective-feature-error-handling",
+        "objective-feature-functions-methods",
+        "objective-feature-generic-methods",
+        "objective-feature-generics",
+        "objective-feature-goroutines",
+        "objective-feature-interfaces",
+        "objective-feature-new-initializer",
+        "objective-feature-pointers",
+        "objective-feature-program-structure",
+        "objective-feature-range-over-functions",
+        "objective-feature-reflection",
+        "objective-feature-structs-embedding",
+        "objective-feature-type-assertions-switches",
+        "objective-feature-variables-constants"
+      ]
+    },
+    {
+      "topic_id": "topic-standard-library",
+      "title": "Standard library",
+      "description": "Standard-library packages used in Go programs.",
+      "objective_ids": [
+        "objective-stdlib-context",
+        "objective-stdlib-errors",
+        "objective-stdlib-fmt",
+        "objective-stdlib-iter",
+        "objective-stdlib-json-v2",
+        "objective-stdlib-net-http",
+        "objective-stdlib-reflect",
+        "objective-stdlib-slices"
+      ]
+    },
+    {
+      "topic_id": "topic-toolchain",
+      "title": "Toolchain",
+      "description": "The go command and the tools that build, test, format, and check Go code.",
+      "objective_ids": [
+        "objective-tool-go",
+        "objective-tool-go-test",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "module-language-features",
+      "title": "Language features",
+      "description": "Writing Go: declarations, control flow, functions and methods, structs, pointers, interfaces, errors, generics, concurrency, and iterators.",
+      "topic_ids": [
+        "topic-language-features"
+      ],
+      "objective_ids": [
+        "objective-feature-channels-select",
+        "objective-feature-control-flow",
+        "objective-feature-defer-panic-recover",
+        "objective-feature-error-handling",
+        "objective-feature-functions-methods",
+        "objective-feature-generic-methods",
+        "objective-feature-generics",
+        "objective-feature-goroutines",
+        "objective-feature-interfaces",
+        "objective-feature-new-initializer",
+        "objective-feature-pointers",
+        "objective-feature-program-structure",
+        "objective-feature-range-over-functions",
+        "objective-feature-reflection",
+        "objective-feature-structs-embedding",
+        "objective-feature-type-assertions-switches",
+        "objective-feature-variables-constants"
+      ],
+      "required_objective_ids": [
+        "objective-feature-channels-select",
+        "objective-feature-control-flow",
+        "objective-feature-defer-panic-recover",
+        "objective-feature-error-handling",
+        "objective-feature-functions-methods",
+        "objective-feature-generics",
+        "objective-feature-goroutines",
+        "objective-feature-interfaces",
+        "objective-feature-pointers",
+        "objective-feature-program-structure",
+        "objective-feature-range-over-functions",
+        "objective-feature-structs-embedding",
+        "objective-feature-type-assertions-switches",
+        "objective-feature-variables-constants"
+      ],
+      "optional_objective_ids": [
+        "objective-feature-generic-methods",
+        "objective-feature-new-initializer",
+        "objective-feature-reflection"
+      ],
+      "order_hint": 0,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://go.dev/doc/go1.18",
+        "https://go.dev/doc/go1.23",
+        "https://go.dev/doc/go1.26",
+        "https://go.dev/doc/go1.27",
+        "https://go.dev/ref/spec",
+        "https://pkg.go.dev/std"
+      ]
+    },
+    {
+      "module_id": "module-types",
+      "title": "Types",
+      "description": "Go's built-in and composite types, and how values of each type behave.",
+      "topic_ids": [
+        "topic-types"
+      ],
+      "objective_ids": [
+        "objective-type-array",
+        "objective-type-basic",
+        "objective-type-channel",
+        "objective-type-constraint",
+        "objective-type-error-interface",
+        "objective-type-function",
+        "objective-type-interface",
+        "objective-type-map",
+        "objective-type-pointer",
+        "objective-type-slice",
+        "objective-type-struct",
+        "objective-type-type-parameter"
+      ],
+      "required_objective_ids": [
+        "objective-type-array",
+        "objective-type-basic",
+        "objective-type-channel",
+        "objective-type-error-interface",
+        "objective-type-function",
+        "objective-type-interface",
+        "objective-type-map",
+        "objective-type-pointer",
+        "objective-type-slice",
+        "objective-type-struct"
+      ],
+      "optional_objective_ids": [
+        "objective-type-constraint",
+        "objective-type-type-parameter"
+      ],
+      "order_hint": 1,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://go.dev/doc/go1.18",
+        "https://go.dev/ref/spec"
+      ]
+    },
+    {
+      "module_id": "module-language-mechanics",
+      "title": "Language mechanics and semantics",
+      "description": "The rules that decide what Go code means: scope, method sets, error values, communication between goroutines, and memory.",
+      "topic_ids": [
+        "topic-language-mechanics"
+      ],
+      "objective_ids": [
+        "objective-semantic-error-values",
+        "objective-semantic-garbage-collection",
+        "objective-semantic-goroutine-communication",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-variable-scope",
+        "objective-syntax-control-statements",
+        "objective-syntax-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-package-import",
+        "objective-syntax-type-declarations"
+      ],
+      "required_objective_ids": [
+        "objective-semantic-error-values",
+        "objective-semantic-garbage-collection",
+        "objective-semantic-goroutine-communication",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-variable-scope",
+        "objective-syntax-control-statements",
+        "objective-syntax-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-package-import",
+        "objective-syntax-type-declarations"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 2,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://go.dev/doc/go1.18",
+        "https://go.dev/ref/spec"
+      ]
+    },
+    {
+      "module_id": "module-toolchain",
+      "title": "Toolchain",
+      "description": "The go command and the tools that build, test, format, and check Go code.",
+      "topic_ids": [
+        "topic-toolchain"
+      ],
+      "objective_ids": [
+        "objective-tool-go",
+        "objective-tool-go-test",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt"
+      ],
+      "required_objective_ids": [
+        "objective-tool-go",
+        "objective-tool-go-test",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 3,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://go.dev/doc/go1.27",
+        "https://pkg.go.dev/cmd/go"
+      ]
+    },
+    {
+      "module_id": "module-standard-library",
+      "title": "Standard library",
+      "description": "Standard-library packages: fmt and errors in every program, and the others where a task needs them.",
+      "topic_ids": [
+        "topic-standard-library"
+      ],
+      "objective_ids": [
+        "objective-stdlib-context",
+        "objective-stdlib-errors",
+        "objective-stdlib-fmt",
+        "objective-stdlib-iter",
+        "objective-stdlib-json-v2",
+        "objective-stdlib-net-http",
+        "objective-stdlib-reflect",
+        "objective-stdlib-slices"
+      ],
+      "required_objective_ids": [
+        "objective-stdlib-errors",
+        "objective-stdlib-fmt"
+      ],
+      "optional_objective_ids": [
+        "objective-stdlib-context",
+        "objective-stdlib-iter",
+        "objective-stdlib-json-v2",
+        "objective-stdlib-net-http",
+        "objective-stdlib-reflect",
+        "objective-stdlib-slices"
+      ],
+      "order_hint": 4,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://go.dev/doc/go1.23",
+        "https://go.dev/doc/go1.27",
+        "https://pkg.go.dev/std"
+      ]
+    },
+    {
+      "module_id": "module-shared-concepts",
+      "title": "Shared programming concepts",
+      "description": "Programming ideas Go shares with other languages, explained through the Go features that express them.",
+      "topic_ids": [
+        "topic-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-concept-abstraction",
+        "objective-concept-concurrency",
+        "objective-concept-error-handling",
+        "objective-concept-generic-programming",
+        "objective-concept-packages"
+      ],
+      "required_objective_ids": [
+        "objective-concept-abstraction",
+        "objective-concept-concurrency",
+        "objective-concept-error-handling",
+        "objective-concept-generic-programming",
+        "objective-concept-packages"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 5,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://go.dev/doc/go1.18",
+        "https://go.dev/ref/spec"
+      ]
+    }
+  ],
+  "learning_paths": [
+    {
+      "path_id": "path-go-go1-27-all",
+      "title": "Go 1.27 complete curriculum",
+      "description": "Every objective in the curriculum, in prerequisite order. Intermediate and advanced objectives are recommended or optional.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "beginner",
+      "module_ids": [
+        "module-language-features",
+        "module-types",
+        "module-language-mechanics",
+        "module-toolchain",
+        "module-standard-library",
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-feature-program-structure",
+        "objective-stdlib-fmt",
+        "objective-concept-packages",
+        "objective-feature-variables-constants",
+        "objective-tool-go",
+        "objective-syntax-package-import",
+        "objective-type-basic",
+        "objective-type-pointer",
+        "objective-type-map",
+        "objective-syntax-declarations",
+        "objective-feature-control-flow",
+        "objective-semantic-variable-scope",
+        "objective-type-array",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt",
+        "objective-syntax-type-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-control-statements",
+        "objective-type-slice",
+        "objective-type-struct",
+        "objective-tool-go-test",
+        "objective-type-function",
+        "objective-feature-pointers",
+        "objective-feature-goroutines",
+        "objective-feature-functions-methods",
+        "objective-stdlib-slices",
+        "objective-feature-structs-embedding",
+        "objective-feature-range-over-functions",
+        "objective-semantic-garbage-collection",
+        "objective-feature-new-initializer",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-type-interface",
+        "objective-feature-channels-select",
+        "objective-feature-generics",
+        "objective-type-error-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-goroutine-communication",
+        "objective-stdlib-context",
+        "objective-type-constraint",
+        "objective-stdlib-iter",
+        "objective-concept-generic-programming",
+        "objective-semantic-error-values",
+        "objective-feature-interfaces",
+        "objective-type-type-parameter",
+        "objective-feature-error-handling",
+        "objective-feature-reflection",
+        "objective-concept-abstraction",
+        "objective-feature-type-assertions-switches",
+        "objective-feature-generic-methods",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-stdlib-net-http",
+        "objective-feature-defer-panic-recover",
+        "objective-stdlib-json-v2",
+        "objective-stdlib-reflect"
+      ],
+      "required_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-stdlib-fmt",
+        "objective-concept-packages",
+        "objective-feature-variables-constants",
+        "objective-tool-go",
+        "objective-syntax-package-import",
+        "objective-type-basic",
+        "objective-type-pointer",
+        "objective-type-map",
+        "objective-syntax-declarations",
+        "objective-feature-control-flow",
+        "objective-semantic-variable-scope",
+        "objective-type-array",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt",
+        "objective-syntax-type-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-control-statements",
+        "objective-type-slice",
+        "objective-type-struct",
+        "objective-tool-go-test",
+        "objective-type-function",
+        "objective-feature-pointers",
+        "objective-feature-goroutines",
+        "objective-feature-functions-methods",
+        "objective-feature-structs-embedding",
+        "objective-feature-range-over-functions",
+        "objective-semantic-garbage-collection",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-type-interface",
+        "objective-feature-channels-select",
+        "objective-feature-generics",
+        "objective-type-error-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-goroutine-communication",
+        "objective-concept-generic-programming",
+        "objective-semantic-error-values",
+        "objective-feature-interfaces",
+        "objective-feature-error-handling",
+        "objective-concept-abstraction",
+        "objective-feature-type-assertions-switches",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-feature-defer-panic-recover"
+      ],
+      "optional_objective_ids": [
+        "objective-stdlib-slices",
+        "objective-feature-new-initializer",
+        "objective-stdlib-context",
+        "objective-type-constraint",
+        "objective-stdlib-iter",
+        "objective-type-type-parameter",
+        "objective-feature-reflection",
+        "objective-feature-generic-methods",
+        "objective-stdlib-net-http",
+        "objective-stdlib-json-v2",
+        "objective-stdlib-reflect"
+      ]
+    },
+    {
+      "path_id": "path-go-go1-27-core",
+      "title": "Go language core",
+      "description": "The language and its tools, plus fmt and errors, which almost every Go program uses. The other standard-library packages are left out.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "beginner",
+      "module_ids": [
+        "module-language-features",
+        "module-types",
+        "module-language-mechanics",
+        "module-toolchain",
+        "module-standard-library",
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-feature-program-structure",
+        "objective-stdlib-fmt",
+        "objective-concept-packages",
+        "objective-feature-variables-constants",
+        "objective-tool-go",
+        "objective-syntax-package-import",
+        "objective-type-basic",
+        "objective-type-pointer",
+        "objective-type-map",
+        "objective-syntax-declarations",
+        "objective-feature-control-flow",
+        "objective-semantic-variable-scope",
+        "objective-type-array",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt",
+        "objective-syntax-type-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-control-statements",
+        "objective-type-slice",
+        "objective-type-struct",
+        "objective-tool-go-test",
+        "objective-type-function",
+        "objective-feature-pointers",
+        "objective-feature-goroutines",
+        "objective-feature-functions-methods",
+        "objective-feature-structs-embedding",
+        "objective-feature-range-over-functions",
+        "objective-semantic-garbage-collection",
+        "objective-feature-new-initializer",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-type-interface",
+        "objective-feature-channels-select",
+        "objective-feature-generics",
+        "objective-type-error-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-goroutine-communication",
+        "objective-type-constraint",
+        "objective-concept-generic-programming",
+        "objective-semantic-error-values",
+        "objective-feature-interfaces",
+        "objective-type-type-parameter",
+        "objective-feature-error-handling",
+        "objective-feature-reflection",
+        "objective-concept-abstraction",
+        "objective-feature-type-assertions-switches",
+        "objective-feature-generic-methods",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-feature-defer-panic-recover"
+      ],
+      "required_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-stdlib-fmt",
+        "objective-concept-packages",
+        "objective-feature-variables-constants",
+        "objective-tool-go",
+        "objective-syntax-package-import",
+        "objective-type-basic",
+        "objective-type-pointer",
+        "objective-type-map",
+        "objective-syntax-declarations",
+        "objective-feature-control-flow",
+        "objective-semantic-variable-scope",
+        "objective-type-array",
+        "objective-tool-go-vet",
+        "objective-tool-gofmt",
+        "objective-syntax-type-declarations",
+        "objective-syntax-function-literal",
+        "objective-syntax-control-statements",
+        "objective-type-slice",
+        "objective-type-struct",
+        "objective-tool-go-test",
+        "objective-type-function",
+        "objective-feature-pointers",
+        "objective-feature-goroutines",
+        "objective-feature-functions-methods",
+        "objective-feature-structs-embedding",
+        "objective-feature-range-over-functions",
+        "objective-semantic-garbage-collection",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-type-interface",
+        "objective-feature-channels-select",
+        "objective-feature-generics",
+        "objective-type-error-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-semantic-goroutine-communication",
+        "objective-concept-generic-programming",
+        "objective-semantic-error-values",
+        "objective-feature-interfaces",
+        "objective-feature-error-handling",
+        "objective-concept-abstraction",
+        "objective-feature-type-assertions-switches",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-feature-defer-panic-recover"
+      ],
+      "optional_objective_ids": [
+        "objective-feature-new-initializer",
+        "objective-type-constraint",
+        "objective-type-type-parameter",
+        "objective-feature-reflection",
+        "objective-feature-generic-methods"
+      ]
+    },
+    {
+      "path_id": "path-go-go1-27-abstraction",
+      "title": "Abstraction specialization",
+      "description": "A focused path through every objective related to this concept, with the objectives they require. It reuses curriculum objectives rather than duplicating them.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "beginner",
+      "module_ids": [
+        "module-language-features",
+        "module-types",
+        "module-language-mechanics",
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-feature-program-structure",
+        "objective-feature-variables-constants",
+        "objective-type-pointer",
+        "objective-feature-control-flow",
+        "objective-syntax-function-literal",
+        "objective-feature-functions-methods",
+        "objective-type-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-feature-interfaces",
+        "objective-concept-abstraction",
+        "objective-feature-type-assertions-switches"
+      ],
+      "required_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-feature-variables-constants",
+        "objective-type-pointer",
+        "objective-feature-control-flow",
+        "objective-syntax-function-literal",
+        "objective-feature-functions-methods",
+        "objective-type-interface",
+        "objective-semantic-interface-satisfaction",
+        "objective-feature-interfaces",
+        "objective-concept-abstraction",
+        "objective-feature-type-assertions-switches"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-go-go1-27-concurrency",
+      "title": "Concurrency specialization",
+      "description": "A focused path through every objective related to this concept, with the objectives they require. It reuses curriculum objectives rather than duplicating them.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "beginner",
+      "module_ids": [
+        "module-language-features",
+        "module-types",
+        "module-language-mechanics",
+        "module-standard-library",
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-feature-program-structure",
+        "objective-feature-variables-constants",
+        "objective-feature-control-flow",
+        "objective-syntax-function-literal",
+        "objective-feature-goroutines",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-feature-channels-select",
+        "objective-semantic-goroutine-communication",
+        "objective-stdlib-context"
+      ],
+      "required_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-feature-variables-constants",
+        "objective-feature-control-flow",
+        "objective-syntax-function-literal",
+        "objective-feature-goroutines",
+        "objective-type-channel",
+        "objective-concept-concurrency",
+        "objective-feature-channels-select",
+        "objective-semantic-goroutine-communication",
+        "objective-stdlib-context"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-go-go1-27-error-handling",
+      "title": "Error handling specialization",
+      "description": "A focused path through every objective related to this concept, with the objectives they require. It reuses curriculum objectives rather than duplicating them.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "beginner",
+      "module_ids": [
+        "module-language-features",
+        "module-types",
+        "module-language-mechanics",
+        "module-standard-library",
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-feature-program-structure",
+        "objective-feature-variables-constants",
+        "objective-type-pointer",
+        "objective-feature-control-flow",
+        "objective-syntax-function-literal",
+        "objective-feature-functions-methods",
+        "objective-type-interface",
+        "objective-type-error-interface",
+        "objective-semantic-error-values",
+        "objective-feature-error-handling",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-feature-defer-panic-recover"
+      ],
+      "required_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-feature-variables-constants",
+        "objective-type-pointer",
+        "objective-feature-control-flow",
+        "objective-syntax-function-literal",
+        "objective-feature-functions-methods",
+        "objective-type-interface",
+        "objective-type-error-interface",
+        "objective-semantic-error-values",
+        "objective-feature-error-handling",
+        "objective-stdlib-errors",
+        "objective-concept-error-handling",
+        "objective-feature-defer-panic-recover"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-go-go1-27-packages",
+      "title": "Program organization specialization",
+      "description": "A focused path through every objective related to this concept, with the objectives they require. It reuses curriculum objectives rather than duplicating them.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "beginner",
+      "module_ids": [
+        "module-language-features",
+        "module-language-mechanics",
+        "module-toolchain",
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-feature-program-structure",
+        "objective-concept-packages",
+        "objective-tool-go",
+        "objective-syntax-package-import"
+      ],
+      "required_objective_ids": [
+        "objective-feature-program-structure",
+        "objective-concept-packages",
+        "objective-tool-go",
+        "objective-syntax-package-import"
+      ],
+      "optional_objective_ids": []
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "requires-syntax-package-import--feature-program-structure",
+      "source_objective_id": "objective-syntax-package-import",
+      "target_objective_id": "objective-feature-program-structure",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Import declarations belong to a package, so the package clause and a runnable program come first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-packages--feature-program-structure",
+      "source_objective_id": "objective-concept-packages",
+      "target_objective_id": "objective-feature-program-structure",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Reasoning about package boundaries needs a working package and its exported names.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-variables-constants--feature-program-structure",
+      "source_objective_id": "objective-feature-variables-constants",
+      "target_objective_id": "objective-feature-program-structure",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Declarations are written inside a package, in a program that can be run.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-fmt--feature-program-structure",
+      "source_objective_id": "objective-stdlib-fmt",
+      "target_objective_id": "objective-feature-program-structure",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Printing with fmt needs a program to print from.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-go--feature-program-structure",
+      "source_objective_id": "objective-tool-go",
+      "target_objective_id": "objective-feature-program-structure",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "go build and go run act on a package main with a func main.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-command-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-basic--feature-variables-constants",
+      "source_objective_id": "objective-type-basic",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Choosing a basic type is done in a variable or constant declaration.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-declarations--feature-variables-constants",
+      "source_objective_id": "objective-syntax-declarations",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Grouped declarations and iota extend single variable and constant declarations.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-variable-scope--feature-variables-constants",
+      "source_objective_id": "objective-semantic-variable-scope",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Scope rules describe where a declared name is visible, so declarations come first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-type-declarations--syntax-declarations",
+      "source_objective_id": "objective-syntax-type-declarations",
+      "target_objective_id": "objective-syntax-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Type definitions and aliases are forms of the type declaration.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-control-flow--feature-variables-constants",
+      "source_objective_id": "objective-feature-control-flow",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Conditions and loops operate on declared variables.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-control-statements--feature-control-flow",
+      "source_objective_id": "objective-syntax-control-statements",
+      "target_objective_id": "objective-feature-control-flow",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The less common statement forms build on basic if, for, and switch.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-function-literal--feature-control-flow",
+      "source_objective_id": "objective-syntax-function-literal",
+      "target_objective_id": "objective-feature-control-flow",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Function bodies are built from if, for, and switch statements.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-functions-methods--syntax-function-literal",
+      "source_objective_id": "objective-feature-functions-methods",
+      "target_objective_id": "objective-syntax-function-literal",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A method is a function declared with a receiver.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-functions-methods--type-pointer",
+      "source_objective_id": "objective-feature-functions-methods",
+      "target_objective_id": "objective-type-pointer",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Choosing a pointer receiver needs pointer types.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-function--syntax-function-literal",
+      "source_objective_id": "objective-type-function",
+      "target_objective_id": "objective-syntax-function-literal",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Function types describe the function values that literals create.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-array--feature-variables-constants",
+      "source_objective_id": "objective-type-array",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Arrays are declared and assigned like other variables.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-slice--type-array",
+      "source_objective_id": "objective-type-slice",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A slice describes a segment of a backing array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-map--feature-variables-constants",
+      "source_objective_id": "objective-type-map",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Maps are declared and assigned like other variables.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-slices--type-slice",
+      "source_objective_id": "objective-stdlib-slices",
+      "target_objective_id": "objective-type-slice",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The slices package operates on slices.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-struct--syntax-type-declarations",
+      "source_objective_id": "objective-type-struct",
+      "target_objective_id": "objective-syntax-type-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Struct types are usually given a name with a type declaration.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-structs-embedding--type-struct",
+      "source_objective_id": "objective-feature-structs-embedding",
+      "target_objective_id": "objective-type-struct",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Embedding is a kind of struct field.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-pointer--feature-variables-constants",
+      "source_objective_id": "objective-type-pointer",
+      "target_objective_id": "objective-feature-variables-constants",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A pointer holds the address of a variable.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-pointers--type-pointer",
+      "source_objective_id": "objective-feature-pointers",
+      "target_objective_id": "objective-type-pointer",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Sharing a value through a pointer needs pointer types, & and *.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-pointers--syntax-function-literal",
+      "source_objective_id": "objective-feature-pointers",
+      "target_objective_id": "objective-syntax-function-literal",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Passing a pointer rather than a copy is a choice made at a function call.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-garbage-collection--feature-pointers",
+      "source_objective_id": "objective-semantic-garbage-collection",
+      "target_objective_id": "objective-feature-pointers",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Memory is reclaimed when no pointer refers to it.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-new-initializer--feature-pointers",
+      "source_objective_id": "objective-feature-new-initializer",
+      "target_objective_id": "objective-feature-pointers",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "new returns a pointer to the value it allocates.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-interface--feature-functions-methods",
+      "source_objective_id": "objective-type-interface",
+      "target_objective_id": "objective-feature-functions-methods",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An interface type is a set of methods.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-interface-satisfaction--type-interface",
+      "source_objective_id": "objective-semantic-interface-satisfaction",
+      "target_objective_id": "objective-type-interface",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Satisfaction is defined between a type's method set and an interface type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-interfaces--semantic-interface-satisfaction",
+      "source_objective_id": "objective-feature-interfaces",
+      "target_objective_id": "objective-semantic-interface-satisfaction",
+      "relationship_type": "requires",
+      "basis": "knowledge_technical_dependency",
+      "justification": "Interface satisfaction is defined by the language's interface and method-set rules.",
+      "knowledge_relationship_ref": "761bef68d44f270e",
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-abstraction--feature-interfaces",
+      "source_objective_id": "objective-concept-abstraction",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Interfaces are the Go example the abstraction objective explains.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-type-assertions-switches--feature-interfaces",
+      "source_objective_id": "objective-feature-type-assertions-switches",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Type assertions and type switches operate on interface values.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-error-interface--type-interface",
+      "source_objective_id": "objective-type-error-interface",
+      "target_objective_id": "objective-type-interface",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "error is a predeclared interface type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-error-values--type-error-interface",
+      "source_objective_id": "objective-semantic-error-values",
+      "target_objective_id": "objective-type-error-interface",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Error values are values of the error interface type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-error-handling--semantic-error-values",
+      "source_objective_id": "objective-feature-error-handling",
+      "target_objective_id": "objective-semantic-error-values",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Handling and wrapping errors works with error values.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-errors--feature-error-handling",
+      "source_objective_id": "objective-stdlib-errors",
+      "target_objective_id": "objective-feature-error-handling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "errors.Is and errors.As inspect errors that have been wrapped.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-error-handling--feature-error-handling",
+      "source_objective_id": "objective-concept-error-handling",
+      "target_objective_id": "objective-feature-error-handling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The design reasoning is explained from Go's own error handling.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-defer-panic-recover--feature-error-handling",
+      "source_objective_id": "objective-feature-defer-panic-recover",
+      "target_objective_id": "objective-feature-error-handling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Deciding when not to panic compares panic with returning an error.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-generics--type-interface",
+      "source_objective_id": "objective-feature-generics",
+      "target_objective_id": "objective-type-interface",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Constraints such as any and comparable are interfaces.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-generic-programming--feature-generics",
+      "source_objective_id": "objective-concept-generic-programming",
+      "target_objective_id": "objective-feature-generics",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Choosing between generics and interfaces needs both.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-constraint--feature-generics",
+      "source_objective_id": "objective-type-constraint",
+      "target_objective_id": "objective-feature-generics",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Custom constraints extend the simple constraints used when writing a first generic function.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-type-parameter--type-constraint",
+      "source_objective_id": "objective-type-type-parameter",
+      "target_objective_id": "objective-type-constraint",
+      "relationship_type": "requires",
+      "basis": "knowledge_technical_dependency",
+      "justification": "A type parameter declaration has a constraint.",
+      "knowledge_relationship_ref": "b6be86d3ab41577c",
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-generic-methods--type-type-parameter",
+      "source_objective_id": "objective-feature-generic-methods",
+      "target_objective_id": "objective-type-type-parameter",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A generic method declares its own type parameters.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-goroutines--syntax-function-literal",
+      "source_objective_id": "objective-feature-goroutines",
+      "target_objective_id": "objective-syntax-function-literal",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A go statement calls a function.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-concurrency--feature-goroutines",
+      "source_objective_id": "objective-concept-concurrency",
+      "target_objective_id": "objective-feature-goroutines",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Goroutines are the Go mechanism the concurrency objective explains.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-channel--feature-goroutines",
+      "source_objective_id": "objective-type-channel",
+      "target_objective_id": "objective-feature-goroutines",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Channels are used to communicate between goroutines.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-channels-select--type-channel",
+      "source_objective_id": "objective-feature-channels-select",
+      "target_objective_id": "objective-type-channel",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "select chooses among channel operations.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-channels-select--feature-goroutines",
+      "source_objective_id": "objective-feature-channels-select",
+      "target_objective_id": "objective-feature-goroutines",
+      "relationship_type": "requires",
+      "basis": "knowledge_technical_dependency",
+      "justification": "Channels communicate between concurrently executing goroutines.",
+      "knowledge_relationship_ref": "47ac33aa0f65b78f",
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-context--feature-channels-select",
+      "source_objective_id": "objective-stdlib-context",
+      "target_objective_id": "objective-feature-channels-select",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Cancellation is observed by selecting on a context's Done channel.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-range-over-functions--type-function",
+      "source_objective_id": "objective-feature-range-over-functions",
+      "target_objective_id": "objective-type-function",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An iterator is a function value with a particular function type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-iter--feature-range-over-functions",
+      "source_objective_id": "objective-stdlib-iter",
+      "target_objective_id": "objective-feature-range-over-functions",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Writing an iter.Seq comes after ranging over existing iterators.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-iter--feature-generics",
+      "source_objective_id": "objective-stdlib-iter",
+      "target_objective_id": "objective-feature-generics",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "iter.Seq and iter.Seq2 are generic types.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-reflection--feature-interfaces",
+      "source_objective_id": "objective-feature-reflection",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "reflect starts from an interface value's dynamic type and value.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-reflect--feature-reflection",
+      "source_objective_id": "objective-stdlib-reflect",
+      "target_objective_id": "objective-feature-reflection",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The reflect package API is studied after what reflection is for.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-json-v2--feature-structs-embedding",
+      "source_objective_id": "objective-stdlib-json-v2",
+      "target_objective_id": "objective-feature-structs-embedding",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "JSON encoding maps struct fields, including embedded ones, to object members.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-json-v2--feature-error-handling",
+      "source_objective_id": "objective-stdlib-json-v2",
+      "target_objective_id": "objective-feature-error-handling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Decoding reports malformed input as errors.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-net-http--feature-interfaces",
+      "source_objective_id": "objective-stdlib-net-http",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Handlers implement the http.Handler interface.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-net-http--feature-error-handling",
+      "source_objective_id": "objective-stdlib-net-http",
+      "target_objective_id": "objective-feature-error-handling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Request handling reports failures as errors.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-stdlib-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-gofmt--tool-go",
+      "source_objective_id": "objective-tool-gofmt",
+      "target_objective_id": "objective-tool-go",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Formatting is applied to a module's source files.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-command-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-go-vet--tool-go",
+      "source_objective_id": "objective-tool-go-vet",
+      "target_objective_id": "objective-tool-go",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "go vet is run on the packages of a module.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-command-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-go-test--tool-go",
+      "source_objective_id": "objective-tool-go-test",
+      "target_objective_id": "objective-tool-go",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "go test builds and runs a module's test files.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-command-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-go-test--syntax-function-literal",
+      "source_objective_id": "objective-tool-go-test",
+      "target_objective_id": "objective-syntax-function-literal",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A test is a TestXxx function.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-command-127"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-goroutine-communication--feature-channels-select",
+      "source_objective_id": "objective-semantic-goroutine-communication",
+      "target_objective_id": "objective-feature-channels-select",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The communication rules describe channel sends, receives, and select.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "go-spec-127"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered_entity_ids": [
+      "concept-abstraction",
+      "concept-concurrency",
+      "concept-error-handling",
+      "concept-generic-programming",
+      "concept-packages",
+      "feature-channels-select",
+      "feature-control-flow",
+      "feature-defer-panic-recover",
+      "feature-error-handling",
+      "feature-functions-methods",
+      "feature-generic-methods",
+      "feature-generics",
+      "feature-goroutines",
+      "feature-interfaces",
+      "feature-new-initializer",
+      "feature-pointers",
+      "feature-program-structure",
+      "feature-range-over-functions",
+      "feature-reflection",
+      "feature-structs-embedding",
+      "feature-type-assertions-switches",
+      "feature-variables-constants",
+      "semantic-error-values",
+      "semantic-garbage-collection",
+      "semantic-goroutine-communication",
+      "semantic-interface-satisfaction",
+      "semantic-variable-scope",
+      "stdlib-context",
+      "stdlib-errors",
+      "stdlib-fmt",
+      "stdlib-iter",
+      "stdlib-json-v2",
+      "stdlib-net-http",
+      "stdlib-reflect",
+      "stdlib-slices",
+      "syntax-control-statements",
+      "syntax-declarations",
+      "syntax-function-literal",
+      "syntax-package-import",
+      "syntax-type-declarations",
+      "tool-go",
+      "tool-go-test",
+      "tool-go-vet",
+      "tool-gofmt",
+      "type-array",
+      "type-basic",
+      "type-channel",
+      "type-constraint",
+      "type-error-interface",
+      "type-function",
+      "type-interface",
+      "type-map",
+      "type-pointer",
+      "type-slice",
+      "type-struct",
+      "type-type-parameter"
+    ],
+    "excluded_unknown_entity_ids": [],
+    "unresolved_knowledge_relationships": [
+      "2dc61bb4411416d8",
+      "ea579ca4b203748c"
+    ],
+    "denominator": 56,
+    "gaps": [
+      "This model is an explicitly scoped subset, not a complete Go specification.",
+      "Only representative language-version snapshots are represented; unknown version state is returned rather than inferred.",
+      "Language version identifiers are distinct from compiler patch versions.",
+      "Official source content hashes, publication dates for some older releases, and exact retrieval timestamps were not exposed by the retrieval interface.",
+      "Compiler and runtime observations are environment-specific and are not embedded as universal language claims.",
+      "There are no student records, course/assessment logic, or AI-generated canonical claims in this model.",
+      "Objective wording, proficiency levels, and prerequisites were drafted with AI assistance from the maintainer's review of 0.1.0 and require the maintainer's review of this revision; modes do not personalize the content.",
+      "The knowledge model contains no validated examples."
+    ]
+  },
+  "extensions": {}
+}

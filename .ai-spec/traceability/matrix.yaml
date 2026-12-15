@@ -275,3 +275,12 @@ links:
     tests:
       - tests/unit/test_assessment_catalog.py
     status: implemented
+  - feature: FEATURE-029
+    code:
+      - src/open_apprentice/curricula/go-go1-27-0.2.0.json
+      - src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.2.0.json
+    tests:
+      - tests/unit/test_curriculum_revision.py
+      - tests/unit/test_curriculum_approval.py
+      - tests/unit/test_curriculum.py
+    status: implemented

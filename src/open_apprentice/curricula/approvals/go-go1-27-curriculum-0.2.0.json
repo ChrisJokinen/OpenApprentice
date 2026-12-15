@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "curriculum_id": "go-go1-27-curriculum",
+  "curriculum_version": "0.2.0",
+  "content_digest": "sha256:32004a76eb740ccab4e1e48e5637b05c190b507594d1061a054baf0a8f084a9e",
+  "review": {
+    "status": "approved",
+    "reviewer": "ChrisJokinen",
+    "reviewed_on": "2026-12-15",
+    "method": "maintainer review in the WORK-019 pull request (Q-006, Q-059): the 56 objectives in six batches, then prerequisites, levels, and learning paths; notes in docs/reviews/go-go1-27-curriculum-0.2.0.md"
+  }
+}
