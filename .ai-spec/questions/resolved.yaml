@@ -794,3 +794,25 @@ questions:
     decided_by: developer
     date: "2026-12-16"
     follow_up: [WORK-016]
+
+  - id: Q-067
+    category: content
+    question: "Does the WORK-016 relationships slice add technical dependencies only, or also learning-sequence relationships copied from curriculum 0.2.0's prerequisites?"
+    answer: >-
+      Technical dependencies the specification states, only. Learning order
+      stays in curricula; the knowledge model holds no learning sequence, so
+      generated curricula report the new relationships for review.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]
+
+  - id: Q-068
+    category: content
+    question: "Which language versions does each new technical relationship apply to?"
+    answer: >-
+      Every modeled version in which both entities are known and that
+      version's specification states the dependency, citing that version's
+      specification.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]

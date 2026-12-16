@@ -307,3 +307,9 @@ links:
       - tests/unit/test_cli.py
       - tests/unit/test_curriculum.py
     status: implemented
+  - feature: FEATURE-033
+    code:
+      - src/open_apprentice/knowledge/go.json
+    tests:
+      - tests/unit/test_knowledge_relationships.py
+    status: implemented

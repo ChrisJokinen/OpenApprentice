@@ -19,7 +19,7 @@
     ],
     "known_implementations": ["Go toolchain"],
     "current_versions": ["go1.26", "go1.27"],
-    "metadata_version": "1.2.0",
+    "metadata_version": "1.3.0",
     "version_scheme": "Go language versions use major.minor identifiers; toolchain patch versions are separate identifiers."
   },
   "versions": [
@@ -1758,6 +1758,248 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "Both are selected standard-library areas; this does not assert API compatibility."
+    },
+    {
+      "source_id": "type-slice",
+      "target_id": "type-array",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A slice is a descriptor for a contiguous segment of an underlying array. (specification: Slice types)"
+    },
+    {
+      "source_id": "type-error-interface",
+      "target_id": "type-interface",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The predeclared type error is defined as an interface type. (specification: Errors)"
+    },
+    {
+      "source_id": "semantic-error-values",
+      "target_id": "type-error-interface",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Error values are values of the predeclared error interface, the conventional way to represent an error condition. (specification: Errors)"
+    },
+    {
+      "source_id": "feature-error-handling",
+      "target_id": "type-error-interface",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Go error handling returns values of the predeclared error interface. (specification: Errors)"
+    },
+    {
+      "source_id": "type-constraint",
+      "target_id": "type-interface",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A type constraint is an interface that defines the permissible type arguments. (specification: Type constraints)"
+    },
+    {
+      "source_id": "semantic-interface-satisfaction",
+      "target_id": "type-interface",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Implementing an interface is defined in terms of the interface type. (specification: Implementing an interface)"
+    },
+    {
+      "source_id": "feature-interfaces",
+      "target_id": "type-interface",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Programming with interfaces uses interface types. (specification: Interface types)"
+    },
+    {
+      "source_id": "feature-type-assertions-switches",
+      "target_id": "type-interface",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A type assertion applies to an expression of interface type. (specification: Type assertions)"
+    },
+    {
+      "source_id": "feature-channels-select",
+      "target_id": "type-channel",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A select statement chooses among channel send and receive operations. (specification: Select statements)"
+    },
+    {
+      "source_id": "semantic-goroutine-communication",
+      "target_id": "type-channel",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A channel is the mechanism by which concurrently executing functions communicate. (specification: Channel types)"
+    },
+    {
+      "source_id": "feature-goroutines",
+      "target_id": "syntax-function-literal",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A go statement starts a function call as an independent goroutine. (specification: Go statements)"
+    },
+    {
+      "source_id": "feature-defer-panic-recover",
+      "target_id": "syntax-function-literal",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A defer statement defers a function call until the surrounding function returns. (specification: Defer statements)"
+    },
+    {
+      "source_id": "feature-structs-embedding",
+      "target_id": "type-struct",
+      "relationship_type": "extends",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An embedded field is a struct field declared with a type but no explicit name. (specification: Struct types)"
+    },
+    {
+      "source_id": "feature-pointers",
+      "target_id": "type-pointer",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The address operator produces a value of a pointer type. (specification: Address operators)"
+    },
+    {
+      "source_id": "feature-functions-methods",
+      "target_id": "syntax-function-literal",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A method is a function with a receiver. (specification: Method declarations)"
+    },
+    {
+      "source_id": "feature-generic-methods",
+      "target_id": "type-type-parameter",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.27"],
+      "evidence_refs": ["go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The method declaration grammar allows a type parameter list after the method name. (specification: Method declarations)"
+    },
+    {
+      "source_id": "feature-range-over-functions",
+      "target_id": "type-function",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Ranging over a function uses a function value of an iterator function type. (specification: For range)"
+    },
+    {
+      "source_id": "feature-new-initializer",
+      "target_id": "type-pointer",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "new allocates a variable, which may be initialized from an expression, and returns a pointer to it. (specification: Allocation)"
+    },
+    {
+      "source_id": "feature-program-structure",
+      "target_id": "syntax-package-import",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A source file starts with a package clause followed by import declarations. (specification: Source file organization)"
+    },
+    {
+      "source_id": "semantic-variable-scope",
+      "target_id": "syntax-declarations",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Scope is defined for the identifiers that declarations bind. (specification: Declarations and scope)"
+    },
+    {
+      "source_id": "feature-control-flow",
+      "target_id": "syntax-control-statements",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Control flow is expressed with statements. (specification: Statements)"
+    },
+    {
+      "source_id": "feature-variables-constants",
+      "target_id": "syntax-declarations",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Variables and constants are introduced by declarations. (specification: Declarations and scope)"
     }
   ],
   "changes": [
@@ -2936,7 +3178,7 @@
       {"area_id": "standard_library", "status": "partially_represented", "notes": "Selected package overviews only; this does not represent the full standard library or member API signatures."},
       {"area_id": "apis", "status": "not_started", "notes": "Individual package members and complete signatures are not populated."},
       {"area_id": "toolchains", "status": "partially_represented", "notes": "Roles of selected official Go tools are documented; implementation matrices and tool-specific behavior are not."},
-      {"area_id": "concepts_and_relationships", "status": "partially_represented", "notes": "Selected Go mappings to shared programming concepts; no fixed curriculum sequence is encoded."},
+      {"area_id": "concepts_and_relationships", "status": "partially_represented", "notes": "Selected Go mappings to shared programming concepts, and technical dependencies the specification states, each scoped to the versions whose specification states it. No learning sequence is encoded: technical dependencies are not curriculum prerequisites. Standard-library and toolchain dependencies are not modeled."},
       {"area_id": "evidence", "status": "verified_for_selected_scope", "notes": "Claims cite retrieved official sources; source hashes and source retrieval timestamps are unavailable."},
       {"area_id": "behavioral_verification", "status": "partially_represented", "notes": "Each entity's example runs on go1.27.5 and passes; an example verifies only what it shows, not the entity's complete semantics, so no entity is marked behaviorally verified. Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."},
       {"area_id": "examples", "status": "verified_for_selected_scope", "notes": "One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0 and checked by go test on go1.27.5. Nothing is copied from the Go documentation. Earlier language versions have no examples."}
