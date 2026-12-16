@@ -1,0 +1,62 @@
+id: FEATURE-033
+name: "Technical relationships in the Go knowledge model"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-060, Q-067, Q-068
+created: "2026-12-16"
+work_item: WORK-016
+
+purpose: >
+  Add the technical dependencies between Go entities that the specification
+  states, so the knowledge model links more than 10 of its 56 entities
+  (docs/LANGUAGE_KNOWLEDGE.md: concepts and relationships partially
+  represented).
+
+charter_success_criteria: [4]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-060, Q-067, Q-068]
+review: "Approved by the maintainer on 2026-12-16 as drafted (docs/reviews/go-knowledge-relationships-1.3.0.md)."
+
+applicable_rules:
+  business: [BUSINESS-005]
+  security: []
+  architecture: []
+
+design: >
+  22 relationships with basis technical_dependency and status documented.
+  Each is tied to a specification section and a phrase from it; a version is
+  included only when both entities are known there and that version's
+  specification section contains the phrase, and the relationship cites that
+  version's specification (Q-068). requires and depends_on edges are
+  cycle-checked by the model. No learning_sequence relationship is added
+  (Q-067), so generated curricula keep the technical dependencies as
+  unresolved relationships for review and get no new prerequisites.
+  Metadata version 1.3.0.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "each new relationship"
+    when: "it is read"
+    then: "it is a documented technical dependency whose versions have both entities known and whose evidence is the specification of each of those versions"
+  - id: AC-2
+    given: "a curriculum generated for go1.27"
+    when: "it is generated from the new model"
+    then: "it has no knowledge-derived prerequisites, and the technical dependencies are listed as unresolved"
+  - id: AC-3
+    given: "the bundled curricula"
+    when: "they are validated against the new model"
+    then: "they have no errors"
+  - id: AC-4
+    given: "the model's metadata and scope"
+    when: "they are read"
+    then: "metadata is 1.3.0, and the relationship notes say technical dependencies are not curriculum prerequisites"
+
+out_of_scope:
+  - "Learning-sequence relationships, including copying the 0.2.0 prerequisites (Q-067)."
+  - "Standard-library and toolchain dependencies, which need package documentation."
+  - "Rescoping the 10 existing relationships."
+  - "New entities (a later WORK-016 slice)."
+
+dependencies: [FEATURE-021, FEATURE-032]
+decisions: [docs/architecture/decisions/0014-language-knowledge-model.md]

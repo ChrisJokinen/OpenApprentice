@@ -122,7 +122,9 @@ def test_ac3_version_states_record_availability_not_change(
 
 
 def test_ac4_scope_metadata_and_references(knowledge: LanguageKnowledge) -> None:
-    assert knowledge.language.metadata_version == "1.2.0"
+    # History arrived in 1.2.0; later metadata versions keep it.
+    version = knowledge.language.metadata_version.split(".")
+    assert tuple(int(part) for part in version) >= (1, 2, 0)
     notes = {item.area_id: item.notes for item in knowledge.scope.areas}
     assert "deprecate or remove no modeled entity" in notes["version_history"]
     assert "1.22" in notes["version_history"]

@@ -253,7 +253,7 @@ modeled language features and is not embedded as a universal fact.
 | Fundamentals, syntax, semantics, and types | Partially represented | Go 1.27 specification references, traced to the go1.18, go1.23, and go1.26 specifications; an entity absent from a version stays unknown, with the reason |
 | Standard library | Partially represented | Selected package overviews only; no complete member API inventory |
 | Tooling | Populated, evidence-backed | Selected official tool roles; no compiler/implementation matrix |
-| Concepts and relationships | Partially represented | Selected mappings; no fixed learning sequence |
+| Concepts and relationships | Partially represented | Selected concept mappings and 22 technical dependencies the specification states, each scoped to the versions whose specification states it; no learning sequence, and no standard-library or toolchain dependencies |
 | Behavioral verification | Partially represented | Each entity's example passes on go1.27.5 (evidence `go-examples-1275`). An example verifies only what it shows, so no entity is marked behaviorally verified. Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
 | Examples | Verified for the selected scope | One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0; none is copied from the Go documentation. Earlier versions have no examples |
 | Language and tool changes | Populated for Go 1.26 and 1.27 | Language changes and go command, go test, gofmt, and go vet behavior changes from the release notes; tool changes in 1.18 and 1.23 are not recorded |
@@ -298,6 +298,16 @@ self-reference, struct-literal field selectors, generalized function type
 inference) and the go command, go test, gofmt, and go vet behavior changes.
 The go1.27 states stay `available`, because curriculum validation treats a
 state that differs from the approved one as an error.
+
+### Relationships
+
+Metadata version 1.3.0 adds 22 technical dependencies, such as slice → array
+and select → channel types. Each one names the specification section that
+states it. It applies only to the versions in which both entities are known
+and that version's specification contains the statement, and it cites that
+specification. None is a learning sequence: the curriculum generator lists
+them as unresolved relationships for review and derives no prerequisites from
+them. Learning order stays in curricula (Q-067).
 
 ## Adding another language
 
