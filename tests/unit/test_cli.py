@@ -136,7 +136,10 @@ def test_knowledge_cli_queries_versioned_go_model(
     diff = capsys.readouterr().out
     assert "feature-range-over-functions: added" in diff
     assert "feature-generic-methods: added" in diff
-    assert "feature-generics: introduced -> available" in diff
+    # A recorded change replaces the bare state difference for its entity.
+    assert "feature-generics: modified" in diff
+    assert "feature-generics: introduced -> available" not in diff
+    assert "type-type-parameter: introduced -> available" in diff
 
 
 def test_noninteractive_init_requires_path(capsys: pytest.CaptureFixture[str]) -> None:

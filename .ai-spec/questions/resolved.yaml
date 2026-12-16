@@ -760,3 +760,37 @@ questions:
     decided_by: developer
     date: "2026-12-16"
     follow_up: [WORK-016]
+
+  - id: Q-064
+    category: content
+    question: "Go 1.18, 1.23, 1.26, and 1.27 deprecate no modeled Go entity. What does the WORK-016 version-history slice cover instead?"
+    answer: >-
+      The Go 1.26 and 1.27 language and tool changes, recorded as version
+      changes, and the go1.18, go1.23, and go1.26 version states, filled from
+      per-version sources. The scope notes state that no modeled entity is
+      deprecated.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]
+
+  - id: Q-065
+    category: content
+    question: "What may count as evidence that a Go entity was available in go1.18, go1.23, or go1.26?"
+    answer: >-
+      Per-version sources only: the specification at the release tag, and
+      the package or command documentation in the source tree at that tag.
+      Not the Go 1 compatibility promise, which would amount to cross-version
+      inheritance. An entity a version's sources do not show stays unknown.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]
+
+  - id: Q-066
+    category: content
+    question: "Does the version-history slice add the versions between the snapshots, such as go1.22 and go1.25?"
+    answer: >-
+      No. The four modeled versions stay; the versions between them are
+      recorded as a known gap in the version-history notes.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]

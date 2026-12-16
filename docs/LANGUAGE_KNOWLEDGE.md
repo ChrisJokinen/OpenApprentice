@@ -248,19 +248,22 @@ modeled language features and is not embedded as a universal fact.
 | Area | State | Notes |
 | --- | --- | --- |
 | Language metadata | Populated, evidence-backed | High-level facts from the Go specification |
-| Selected Go 1.18, 1.23, 1.26, 1.27 history | Populated, evidence-backed | Representative snapshots, not every release |
+| Selected Go 1.18, 1.23, 1.26, 1.27 history | Populated, evidence-backed | Representative snapshots, not every release. Historical states cite each version's specification and source tree; Go 1.19–1.22, 1.24, and 1.25 are not modeled |
 | Generics, iterator functions, generic methods, `new` initializer | Populated, evidence-backed | Release boundaries follow official release notes |
-| Fundamentals, syntax, semantics, and types | Partially represented | Current Go 1.27 specification references; earlier boundaries remain unknown unless release notes establish them |
+| Fundamentals, syntax, semantics, and types | Partially represented | Go 1.27 specification references, traced to the go1.18, go1.23, and go1.26 specifications; an entity absent from a version stays unknown, with the reason |
 | Standard library | Partially represented | Selected package overviews only; no complete member API inventory |
 | Tooling | Populated, evidence-backed | Selected official tool roles; no compiler/implementation matrix |
 | Concepts and relationships | Partially represented | Selected mappings; no fixed learning sequence |
 | Behavioral verification | Partially represented | Each entity's example passes on go1.27.5 (evidence `go-examples-1275`). An example verifies only what it shows, so no entity is marked behaviorally verified. Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
 | Examples | Verified for the selected scope | One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0; none is copied from the Go documentation. Earlier versions have no examples |
-| Deprecations/removals | Supported by schema, not populated in the selected Go scope | Do not infer absence from the empty change list |
+| Language and tool changes | Populated for Go 1.26 and 1.27 | Language changes and go command, go test, gofmt, and go vet behavior changes from the release notes; tool changes in 1.18 and 1.23 are not recorded |
+| Deprecations/removals | None in the modeled scope | The release notes of the four modeled versions deprecate or remove no modeled entity. Removed tool capabilities (bzr support, go tool doc) are recorded as behavior changes; unmodeled versions were not checked |
 
 The source retrieval interface did not expose exact retrieval timestamps or
 content hashes for the web-retrieved pages, so those fields remain `null` and
-the completeness report calls out the missing freshness data. The Go model
+the completeness report calls out the missing freshness data. The per-version
+specification and source-tree records added in metadata 1.2.0 carry a
+retrieval time, and the specifications carry a content hash. The Go model
 does not claim full language knowledge. The model contains no student data,
 curriculum, assessment, or AI-authored canonical claim.
 
@@ -277,6 +280,24 @@ are teaching material, and they change no entity's assertion status. The
 bundled curricula keep their archived snapshots, which predate the examples,
 so `curriculum validate` warns that the knowledge fingerprint
 differs from their baseline.
+
+### Version history
+
+Metadata version 1.2.0 fills the go1.18, go1.23, and go1.26 version states.
+Each state cites that version's specification, taken from the Go repository
+at the release tag (`go-spec-118`, `go-spec-123`, `go-spec-126`), or, for
+packages and tools, the documentation in the source tree at that tag
+(`go-source-118`, `go-source-123`, `go-source-126`). An entity that is absent
+from a version stays `unknown`, and its notes say why; nothing is inherited
+from another version. `encoding/json/v2` is `experimental` in go1.26, where it
+builds only with `GOEXPERIMENT=jsonv2`.
+
+Version states record availability. What changed in a release is a
+`VersionChange`: 1.2.0 adds the Go 1.26 and 1.27 language changes (generic
+self-reference, struct-literal field selectors, generalized function type
+inference) and the go command, go test, gofmt, and go vet behavior changes.
+The go1.27 states stay `available`, because curriculum validation treats a
+state that differs from the approved one as an error.
 
 ## Adding another language
 

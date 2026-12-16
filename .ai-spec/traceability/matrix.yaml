@@ -298,3 +298,12 @@ links:
       - tests/unit/test_curriculum_wording.py
       - tests/unit/test_curriculum.py
     status: implemented
+  - feature: FEATURE-032
+    code:
+      - src/open_apprentice/knowledge/go.json
+    tests:
+      - tests/unit/test_knowledge_history.py
+      - tests/unit/test_refresher.py
+      - tests/unit/test_cli.py
+      - tests/unit/test_curriculum.py
+    status: implemented

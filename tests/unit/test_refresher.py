@@ -181,7 +181,8 @@ def test_version_aware_refresher_selects_recorded_changes_only(knowledge, curric
         for reference in objective.knowledge_refs
     }
     assert "feature-range-over-functions" in selected_entities
-    assert "feature-generics" not in selected_entities
+    # No change is recorded for maps between go1.18 and go1.27.
+    assert "type-map" not in selected_entities
 
     baseline = build_refresher_baseline(
         knowledge,
@@ -206,12 +207,9 @@ def test_version_aware_refresher_selects_recorded_changes_only(knowledge, curric
 def test_version_comparison_preserves_intermediate_go_releases(knowledge, curriculum):
     comparison = compare_language_versions(knowledge, "go1.18", "go1.27", curriculum)
     assert comparison.release_sequence == ("go1.23", "go1.26", "go1.27")
-    assert [item.release for item in comparison.changes] == [
-        "go1.23",
-        "go1.26",
-        "go1.27",
-        "go1.27",
-    ]
+    releases = [item.release for item in comparison.changes]
+    assert releases == sorted(releases, key=comparison.release_sequence.index)
+    assert set(releases) == {"go1.23", "go1.26", "go1.27"}
     assert all(item.evidence_ids for item in comparison.changes)
     assert any(
         "scope" in item.lower() or "selected" in item.lower()
@@ -343,11 +341,32 @@ def test_compatibility_only_does_not_promote_optional_features(knowledge, curric
         MigrationGoal.COMPATIBILITY_ONLY,
         curriculum=curriculum,
     )
-    assert plan.changes == ()
-    assert plan.tasks == ()
-    assert any(
+    # Only changes that can break a build are selected: the recorded tool
+    # behavior changes. Added language features stay optional.
+    selected = {item.change_id for item in plan.changes}
+    assert selected == {
+        "change-go126-go-command",
+        "change-go127-go-command",
+        "change-go127-go-test",
+        "change-go127-gofmt",
+        "change-go127-go-vet",
+    }
+    assert {task.change_ids[0] for task in plan.tasks} == selected
+    assert not any(
         "not evidence that no changes exist" in item
         for item in plan.unresolved_questions
+    )
+
+    # go1.18 to go1.23 records only an added feature, so nothing is selected,
+    # and the plan says that is not evidence of compatibility.
+    earlier = generate_migration_plan(
+        knowledge, "go1.18", "go1.23", MigrationGoal.COMPATIBILITY_ONLY
+    )
+    assert earlier.changes == ()
+    assert earlier.tasks == ()
+    assert any(
+        "not evidence that no changes exist" in item
+        for item in earlier.unresolved_questions
     )
 
 
