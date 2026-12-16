@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "curriculum_id": "go-go1-27-curriculum",
+  "curriculum_version": "0.3.0",
+  "content_digest": "sha256:67ef503a0cc01ec0cb7a17f5e4518532d792cce80df9f2aa2ef52df24ff509a8",
+  "review": {
+    "status": "approved",
+    "reviewer": "ChrisJokinen",
+    "reviewed_on": "2026-12-16",
+    "method": "maintainer review in the WORK-016 new-entities pull request (Q-006, Q-069): the 16 knowledge entities, then the 16 new objectives with their prerequisites and paths, then taxonomy 1.1.0; notes in docs/reviews/go-knowledge-entities-1.4.0.md"
+  }
+}

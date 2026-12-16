@@ -176,11 +176,25 @@ that profile has no competencies, relationships, evidence, evaluations, or
 cross-language mappings. A populated profile is refused unchanged, because
 changing it needs a schema migration that does not exist yet.
 
-The Go taxonomy `go-go1-27-competencies` groups the 56 objectives of
-`go-go1-27-curriculum@0.1.0` into 18 concept-level competencies, so each
-concept is tracked once rather than once per overlapping objective. Every
-objective maps to exactly one competency. Revision 0.2.0 keeps the same 56
-objective IDs (Q-058), so the taxonomy maps 0.2.0 unchanged. The groupings, prerequisites,
+Each version of a taxonomy is its own file, `ID.json` or `ID-VERSION.json`, so
+an approved version is never edited in place (Q-071). `competency taxonomy
+list` shows every version. `show`, `apply`, and `student profile init
+--taxonomy` take `ID` for the latest version or `ID@VERSION` for an earlier
+one. A profile keeps the taxonomy version it was created from.
+
+The Go taxonomy `go-go1-27-competencies` groups curriculum objectives into
+concept-level competencies, so each concept is tracked once rather than once
+per overlapping objective. Every objective maps to exactly one competency.
+
+- 1.0.0 groups the 56 objectives of `go-go1-27-curriculum@0.1.0` into 18
+  competencies. Revision 0.2.0 keeps the same 56 objective IDs (Q-058), so
+  1.0.0 also applies to 0.2.0.
+- 1.1.0 maps the 72 objectives of 0.3.0 into 21 competencies
+  ([review](reviews/go-knowledge-entities-1.4.0.md)). It keeps the 18
+  competency IDs, extends 7 of them with the new objectives, and adds
+  strings and text, files and I/O, and time. It is the latest version.
+
+The groupings, prerequisites,
 dimensions, and criticality are authored judgments that a maintainer reviews
 before the taxonomy is approved. It covers programming-language competencies
 only; software engineering competencies are tracked separately and are not

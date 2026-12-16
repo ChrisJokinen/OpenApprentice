@@ -73,7 +73,7 @@ def revision(store: LocalCurriculumStore) -> Curriculum:
     return store.get(GO_CURRICULUM, "0.2.0")
 
 
-def test_ac1_both_revisions_ship_and_the_latest_is_0_2_0(
+def test_ac1_both_revisions_ship_unchanged(
     store: LocalCurriculumStore,
 ) -> None:
     versions = {
@@ -81,17 +81,17 @@ def test_ac1_both_revisions_ship_and_the_latest_is_0_2_0(
         for item in store.list()
         if item.curriculum_id == GO_CURRICULUM
     }
-    assert set(versions) == {"0.1.0", "0.2.0"}
+    # 0.3.0 (FEATURE-034) is a later revision; 0.1.0 and 0.2.0 stay.
+    assert {"0.1.0", "0.2.0"} <= set(versions)
     assert _content_digest(versions["0.1.0"]) == DIGEST_0_1_0
     assert versions["0.1.0"].license is None
-    assert store.get(GO_CURRICULUM).curriculum_version == "0.2.0"
 
 
 def test_ac1_local_generation_cannot_produce_the_bundled_version(
     store: LocalCurriculumStore,
 ) -> None:
-    # Local revisions are patch increments of the latest revision.
-    assert store.next_version(GO_CURRICULUM) == ("0.2.1", "0.2.0")
+    # Local revisions are patch increments of the latest revision, 0.3.0.
+    assert store.next_version(GO_CURRICULUM) == ("0.3.1", "0.3.0")
 
 
 def test_ac2_0_2_0_is_valid_and_keeps_the_objectives_and_coverage(
@@ -180,7 +180,7 @@ def test_ac6_the_taxonomy_and_assessments_apply_to_0_2_0(
     revision: Curriculum,
 ) -> None:
     objective_ids = {item.objective_id for item in revision.objectives}
-    taxonomy = BundledTaxonomyStore().get(GO_TAXONOMY)
+    taxonomy = BundledTaxonomyStore().get(f"{GO_TAXONOMY}@1.0.0")
     mapped = {
         objective_id
         for competency in taxonomy.competencies
@@ -198,7 +198,7 @@ def test_ac6_every_objective_dimension_is_one_its_competency_declares(
     # Adaptive learning records evidence for an objective in the competency
     # dimension it maps to; a dimension the competency lacks is rejected.
     curriculum = store.get(GO_CURRICULUM, version)
-    taxonomy = BundledTaxonomyStore().get(GO_TAXONOMY)
+    taxonomy = BundledTaxonomyStore().get(f"{GO_TAXONOMY}@1.0.0")
     mismatches = [
         (objective.objective_id, objective.dimension.value, competency.competency_id)
         for competency in taxonomy.competencies

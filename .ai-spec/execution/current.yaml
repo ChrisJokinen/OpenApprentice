@@ -577,3 +577,20 @@ work_016_relationships_session:
     - "build/work016c/candidates.py and merge.py (not shipped): 22 relationships, each checked against the section text of every version's specification; metadata 1.3.0."
     - "Tests: tests/unit/test_knowledge_relationships.py (AC-1..AC-4); test_knowledge_history.py no longer pins metadata 1.2.0."
     - "Maintainer review on 2026-12-16: approved as drafted; docs/reviews/go-knowledge-relationships-1.3.0.md."
+
+work_016_entities_session:
+  id: work-016-entities-2026-12-16
+  branch: feature/work-016-go-new-entities
+  feature: FEATURE-034
+  status: done
+  discovery:
+    - "Observed: adding entities does not invalidate approved curricula; validation checks references to existing entities, and the uncovered entities make current-model validation report incomplete."
+    - "Observed: the bundled taxonomy store kept one file per taxonomy ID, so a new version would have replaced approved 1.0.0."
+    - "Observed: maps and cmp are absent at tag go1.18; clear, min, and max are absent from the go1.18 specification (all Go 1.21)."
+    - "Observed: semantic-method-sets overlaps semantic-interface-satisfaction; the specification's Basic interfaces section links them in all four versions."
+  decisions: "Q-069 (entities, curriculum, and taxonomy in one PR), Q-070 (16 entities), Q-071 (versioned taxonomy files), 2026-12-16."
+  done:
+    - "build/work016d/ (not shipped): entities.py, verify.py, merge.py (metadata 1.4.0), curriculum.py (0.3.0 and its snapshot), taxonomy.py (1.1.0), approve.py (approval record)."
+    - "BundledTaxonomyStore lists every version and resolves ID or ID@VERSION; CLI help shows TAXONOMY_ID[@VERSION]."
+    - "Tests: tests/unit/test_knowledge_entities.py (AC-1, AC-3..AC-5); tests/sandbox/test_example_runs.py gains TestGoMod (AC-2); data-pinned assertions updated in test_knowledge.py, test_knowledge_history.py, test_knowledge_relationships.py, test_knowledge_examples.py, test_curriculum.py, test_curriculum_revision.py."
+    - "Maintainer review on 2026-12-16: three batches (entities, curriculum 0.3.0, taxonomy 1.1.0), all approved as drafted; docs/reviews/go-knowledge-entities-1.4.0.md."

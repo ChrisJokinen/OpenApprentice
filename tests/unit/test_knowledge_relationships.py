@@ -47,7 +47,8 @@ def test_ac1_each_relationship_cites_the_spec_of_each_version(
     knowledge: LanguageKnowledge,
 ) -> None:
     added = technical(knowledge)
-    assert len(added) == 22
+    # 22 in metadata 1.3.0, and one for method sets in 1.4.0.
+    assert len(added) == 23
     states = {
         (entity.entity_id, state.version_id): state.state
         for entity in knowledge.entities
@@ -97,6 +98,8 @@ def test_ac3_bundled_curricula_still_validate(
 
 
 def test_ac4_metadata_and_scope(knowledge: LanguageKnowledge) -> None:
-    assert knowledge.language.metadata_version == "1.3.0"
+    # Relationships arrived in 1.3.0; later metadata versions keep them.
+    version = knowledge.language.metadata_version.split(".")
+    assert tuple(int(part) for part in version) >= (1, 3, 0)
     notes = {item.area_id: item.notes for item in knowledge.scope.areas}
     assert "not curriculum prerequisites" in notes["concepts_and_relationships"]

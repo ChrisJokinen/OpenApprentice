@@ -816,3 +816,42 @@ questions:
     decided_by: developer
     date: "2026-12-16"
     follow_up: [WORK-016]
+
+  - id: Q-069
+    category: content
+    question: "Does the WORK-016 new-entities slice change only the knowledge model, or also ship a curriculum and taxonomy that cover the new entities?"
+    answer: >-
+      All three in one pull request: the new entities in the knowledge
+      model, curriculum 0.3.0 with an objective for each, and a competency
+      taxonomy revision that maps them, each reviewed in batches by the
+      maintainer.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]
+
+  - id: Q-070
+    category: content
+    question: "Which new Go entities does the slice add?"
+    answer: >-
+      Language fundamentals (constant expressions and iota; strings, bytes,
+      and runes; built-in functions; conversions; zero values; method sets),
+      the strings, strconv, io, os, sync, time, and testing packages, the
+      maps and cmp packages, and Go modules with go.mod: 16 entities, each
+      with per-version states and an example verified on go1.27.5. Method
+      sets stay a separate entity from interface satisfaction, linked by a
+      specification-backed relationship.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]
+
+  - id: Q-071
+    category: architecture
+    question: "The bundled taxonomy store keeps one file per taxonomy ID. How does a new taxonomy version ship without editing approved 1.0.0?"
+    answer: >-
+      As a versioned file, like curriculum revisions: 1.0.0 stays unchanged
+      and 1.1.0 ships beside it. The store lists every version, and
+      commands take the latest unless a version is given. Profiles built
+      from 1.0.0 keep it; there is still no profile migration.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]

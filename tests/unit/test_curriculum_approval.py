@@ -23,7 +23,7 @@ from open_apprentice.errors import ConfigurationError, InvalidInputError
 
 GO_CURRICULUM = "go-go1-27-curriculum"
 GO_VERSION = "0.1.0"
-LATEST_VERSION = "0.2.0"
+LATEST_VERSION = "0.3.0"
 GO_TAXONOMY = "go-go1-27-competencies"
 APPROVALS = Path(store_module.__file__).parents[1] / "curricula" / "approvals"
 
@@ -85,10 +85,10 @@ def test_ac1_project_approval_makes_the_bundled_revision_approved(
     store = LocalCurriculumStore(environment)
 
     assert store.get(GO_CURRICULUM, GO_VERSION).status == CurriculumStatus.APPROVED
-    # A record approves only its own revision; the latest, 0.2.0, needs its own.
+    # A record approves only its own revision; the latest, 0.3.0, needs its own.
     assert store.get(GO_CURRICULUM).status == CurriculumStatus.DRAFT
 
-    _ship(monkeypatch, _record(), _record(LATEST_VERSION))
+    _ship(monkeypatch, _record(), _record("0.2.0"), _record(LATEST_VERSION))
     store = LocalCurriculumStore(environment)
     assert store.get(GO_CURRICULUM).status == CurriculumStatus.APPROVED
     listed = {item.curriculum_version: item for item in store.list()}
@@ -248,7 +248,7 @@ def test_ac5_show_and_history_name_the_project_approval(
     _ship(monkeypatch, _record(LATEST_VERSION))
     assert main(["curriculum", "show", GO_CURRICULUM, "--path", root]) == 0
     shown = capsys.readouterr().out
-    assert "Version: 0.2.0" in shown
+    assert f"Version: {LATEST_VERSION}" in shown
     assert "Status: approved" in shown
     assert (
         "Project approval: approved by ChrisJokinen on 2026-12-10 "

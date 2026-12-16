@@ -1,0 +1,70 @@
+id: FEATURE-034
+name: "New Go entities with curriculum 0.3.0 and taxonomy 1.1.0"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-069, Q-070, Q-071
+created: "2026-12-16"
+work_item: WORK-016
+
+purpose: >
+  Widen the Go knowledge model's partially represented fundamentals,
+  standard library, and tooling with 16 entities, and keep the bundled
+  learning content complete for them: every entity is taught by an
+  objective and every objective is tracked by a competency (success
+  criteria 4 and 5).
+
+charter_success_criteria: [4, 5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-058, Q-061, Q-068, Q-069, Q-070, Q-071]
+review: "Approved by the maintainer on 2026-12-16 in three batches, all as drafted (docs/reviews/go-knowledge-entities-1.4.0.md)."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: []
+
+design: >
+  Knowledge metadata 1.4.0 adds 16 entities. Fundamentals cite each
+  version's specification section; packages and go.mod cite each tag's
+  source tree and, for go1.27, the package index or go command reference.
+  maps and cmp are unknown in go1.18, where they do not exist. Each entity
+  has one CC-BY-4.0 example that the sandbox test runs on go1.27.5; the
+  go.mod example is checked with go list -m. One relationship links
+  interface satisfaction to method sets (Basic interfaces). Curriculum
+  0.3.0 is a new bundled revision derived from 0.2.0: the 56 objectives
+  keep their IDs and wording, 16 objectives are added with prerequisites,
+  and it carries a snapshot of metadata 1.4.0. Taxonomy 1.1.0 ships as a
+  new versioned file mapping 0.3.0; 1.0.0 is unchanged. The bundled
+  taxonomy store lists every version and returns the latest unless a
+  version is given (Q-071).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the knowledge model"
+    when: "it is loaded"
+    then: "metadata is 1.4.0, it holds 72 entities, and each new entity has version states citing that version's sources and one verified example"
+  - id: AC-2
+    given: "the examples"
+    when: "the sandbox test runs them on go1.27.5"
+    then: "every example passes, including the go.mod example read by go list -m"
+  - id: AC-3
+    given: "curriculum 0.3.0"
+    when: "it is validated against its knowledge snapshot"
+    then: "it has no errors, covers all 72 entities, keeps the 56 objective IDs of 0.2.0, and has a project approval matching its digest"
+  - id: AC-4
+    given: "the bundled taxonomies"
+    when: "they are listed and loaded"
+    then: "1.0.0 is unchanged and still maps 0.1.0, 1.1.0 maps 0.3.0 with every objective mapped once, and commands default to 1.1.0"
+  - id: AC-5
+    given: "curricula 0.1.0 and 0.2.0, taxonomy 1.0.0, and the shipped assessments"
+    when: "they are validated"
+    then: "they have no errors"
+
+out_of_scope:
+  - "New assessments for the new entities."
+  - "Migrating existing profiles from taxonomy 1.0.0."
+  - "Individual package members and signatures (the apis area)."
+
+dependencies: [FEATURE-029, FEATURE-030, FEATURE-032, FEATURE-033]
+decisions: [docs/architecture/decisions/0014-language-knowledge-model.md, docs/architecture/decisions/0024-project-approval-of-bundled-curricula.md]

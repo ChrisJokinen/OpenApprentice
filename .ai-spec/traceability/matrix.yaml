@@ -313,3 +313,17 @@ links:
     tests:
       - tests/unit/test_knowledge_relationships.py
     status: implemented
+  - feature: FEATURE-034
+    code:
+      - src/open_apprentice/knowledge/go.json
+      - src/open_apprentice/curricula/go-go1-27-0.3.0.json
+      - src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.3.0.json
+      - src/open_apprentice/taxonomies/go-go1-27-competencies-1.1.0.json
+      - src/open_apprentice/competency/taxonomy.py
+      - src/open_apprentice/cli/competency.py
+    tests:
+      - tests/unit/test_knowledge_entities.py
+      - tests/sandbox/test_example_runs.py
+      - tests/unit/test_knowledge_examples.py
+      - tests/unit/test_curriculum_revision.py
+    status: implemented

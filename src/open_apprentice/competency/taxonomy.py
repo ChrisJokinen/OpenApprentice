@@ -202,43 +202,82 @@ def bundled_directory() -> Traversable | Path:
     return files("open_apprentice").joinpath("taxonomies")
 
 
-class BundledTaxonomyStore:
-    """Read the taxonomies packaged with OpenApprentice."""
+def _version_key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
 
-    def list_ids(self) -> tuple[str, ...]:
+
+class BundledTaxonomyStore:
+    """Read the taxonomies packaged with OpenApprentice.
+
+    Each version of a taxonomy is its own file, so an approved version is
+    never edited in place (Q-071): ``ID.json`` or ``ID-VERSION.json``. A
+    reference is ``ID`` for the latest version or ``ID@VERSION`` for one.
+    """
+
+    def _documents(self) -> tuple[TaxonomyDocument, ...]:
+        documents: dict[tuple[str, str], TaxonomyDocument] = {}
         directory = bundled_directory()
+        for resource in sorted(directory.iterdir(), key=lambda item: item.name):
+            if not resource.name.endswith(".json"):
+                continue
+            stem = resource.name.removesuffix(".json")
+            try:
+                raw: object = json.loads(resource.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                raise ConfigurationError(
+                    f"Invalid JSON in taxonomy file {stem!r}: {exc.msg}."
+                ) from exc
+            if not isinstance(raw, dict):
+                raise ConfigurationError(
+                    f"Taxonomy file {stem!r} must contain a JSON object."
+                )
+            document = taxonomy_document_from_dict(cast(dict[str, object], raw))
+            expected = {
+                document.taxonomy_id,
+                f"{document.taxonomy_id}-{document.taxonomy_version}",
+            }
+            if stem not in expected:
+                raise ConfigurationError(
+                    f"Taxonomy file {stem!r} declares {document.version_label}; "
+                    f"name it {document.taxonomy_id}-{document.taxonomy_version}.json."
+                )
+            key = (document.taxonomy_id, document.taxonomy_version)
+            if key in documents:
+                raise ConfigurationError(
+                    f"Taxonomy {document.version_label} is bundled more than once."
+                )
+            documents[key] = document
         return tuple(
-            sorted(
-                item.name.removesuffix(".json")
-                for item in directory.iterdir()
-                if item.name.endswith(".json")
-            )
+            documents[key]
+            for key in sorted(documents, key=lambda key: (key[0], _version_key(key[1])))
         )
 
-    def list(self) -> tuple[TaxonomyDocument, ...]:
-        return tuple(self.get(taxonomy_id) for taxonomy_id in self.list_ids())
+    def list_ids(self) -> tuple[str, ...]:
+        return tuple(dict.fromkeys(item.taxonomy_id for item in self._documents()))
 
-    def get(self, taxonomy_id: str) -> TaxonomyDocument:
-        if taxonomy_id not in self.list_ids():
+    def list(self) -> tuple[TaxonomyDocument, ...]:
+        """Every bundled version, oldest first within each taxonomy."""
+        return self._documents()
+
+    def get(self, reference: str) -> TaxonomyDocument:
+        """Return ``ID@VERSION``, or the latest version of ``ID``."""
+        taxonomy_id, _, version = reference.partition("@")
+        documents = [
+            item for item in self._documents() if item.taxonomy_id == taxonomy_id
+        ]
+        if not documents:
             available = ", ".join(self.list_ids()) or "none"
             raise InvalidInputError(
                 f"No bundled competency taxonomy {taxonomy_id!r}. "
                 f"Available: {available}."
             )
-        resource = bundled_directory().joinpath(f"{taxonomy_id}.json")
-        try:
-            raw: object = json.loads(resource.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            raise ConfigurationError(
-                f"Invalid JSON in taxonomy {taxonomy_id!r}: {exc.msg}."
-            ) from exc
-        if not isinstance(raw, dict):
-            raise ConfigurationError(
-                f"Taxonomy {taxonomy_id!r} must contain a JSON object."
-            )
-        document = taxonomy_document_from_dict(cast(dict[str, object], raw))
-        if document.taxonomy_id != taxonomy_id:
-            raise ConfigurationError(
-                f"Taxonomy file {taxonomy_id!r} declares id {document.taxonomy_id!r}."
-            )
-        return document
+        if not version:
+            return documents[-1]
+        for item in documents:
+            if item.taxonomy_version == version:
+                return item
+        versions = ", ".join(item.taxonomy_version for item in documents)
+        raise InvalidInputError(
+            f"No bundled version {version!r} of taxonomy {taxonomy_id!r}. "
+            f"Available: {versions}."
+        )

@@ -65,8 +65,8 @@ def test_go_generation_roundtrip_and_scoped_coverage(
     report = validate_curriculum(curriculum, knowledge)
     assert report.status == "valid_with_warnings"
     assert not report.errors
-    assert report.denominator == len(knowledge.entities) == 56
-    assert len(curriculum.objectives) == 56
+    assert report.denominator == len(knowledge.entities) == 72
+    assert len(curriculum.objectives) == 72
     assert len(curriculum.learning_paths) > 1
     assert all(objective.knowledge_refs for objective in curriculum.objectives)
     assert curriculum.unresolved_knowledge_relationships
@@ -418,6 +418,7 @@ def test_go_bundled_artifact_and_cli(
     listed = capsys.readouterr().out
     assert "go-go1-27-curriculum@0.1.0" in listed
     assert "go-go1-27-curriculum@0.2.0" in listed
+    assert "go-go1-27-curriculum@0.3.0" in listed
     assert (
         main(
             ["--path", str(tmp_path), "curriculum", "validate", "go-go1-27-curriculum"]
@@ -487,8 +488,8 @@ def test_go_bundled_artifact_and_cli(
         )
         == 0
     )
-    # Local generation continues from the latest revision, the bundled 0.2.0.
-    assert "@0.2.1" in capsys.readouterr().out
+    # Local generation continues from the latest revision, the bundled 0.3.0.
+    assert "@0.3.1" in capsys.readouterr().out
     assert (
         main(
             [
@@ -497,8 +498,8 @@ def test_go_bundled_artifact_and_cli(
                 "curriculum",
                 "diff",
                 "go-go1-27-curriculum",
-                "0.2.0",
-                "0.2.1",
+                "0.3.0",
+                "0.3.1",
             ]
         )
         == 0

@@ -181,7 +181,7 @@ items:
     order: 4
     status: in_progress
     feature: FEATURE-030
-    note: "Sliced (Q-060). Slice 1, FEATURE-030: one verified, CC-BY-4.0 example per entity (Q-061), checked by go test in the pinned golang:1.27.5 image. Slice 2, FEATURE-032: go1.18, go1.23, and go1.26 states from per-version sources and the Go 1.26 and 1.27 changes (Q-064, Q-065); no modeled entity is deprecated; versions between snapshots are a gap (Q-066). Slice 3, FEATURE-033: 22 spec-backed technical relationships, scoped per version (Q-067, Q-068); no learning sequence. Later slice: new entities (needs curriculum 0.3.0 and a taxonomy update). The generator wording is a separate pull request (Q-062): FEATURE-031, templates only (Q-063)."
+    note: "Sliced (Q-060). Slice 1, FEATURE-030: one verified, CC-BY-4.0 example per entity (Q-061), checked by go test in the pinned golang:1.27.5 image. Slice 2, FEATURE-032: go1.18, go1.23, and go1.26 states from per-version sources and the Go 1.26 and 1.27 changes (Q-064, Q-065); no modeled entity is deprecated; versions between snapshots are a gap (Q-066). Slice 3, FEATURE-033: 22 spec-backed technical relationships, scoped per version (Q-067, Q-068); no learning sequence. Slice 4, FEATURE-034: 16 new entities (Q-069, Q-070) with curriculum 0.3.0 and taxonomy 1.1.0, shipped as a versioned file beside 1.0.0 (Q-071). Remaining: assessments for the new objectives, and package member APIs. The generator wording is a separate pull request (Q-062): FEATURE-031, templates only (Q-063)."
 
   - id: WORK-017
     title: PHP language adapter plugin

@@ -313,8 +313,11 @@ def add_student_parser(command: CommandFactory) -> None:
     student_init.add_argument("--display-name")
     student_init.add_argument(
         "--taxonomy",
-        metavar="TAXONOMY_ID",
-        help="start the profile with an approved bundled competency taxonomy",
+        metavar="TAXONOMY_ID[@VERSION]",
+        help=(
+            "start the profile with an approved bundled competency taxonomy; "
+            "the latest version unless @VERSION is given"
+        ),
     )
     add_common_options(student_init)
     for action, help_text in (
@@ -380,7 +383,11 @@ def add_competency_parser(command: CommandFactory) -> None:
         ("apply", "add an approved taxonomy to an empty competency profile"),
     ):
         leaf = taxonomy_commands.add_parser(action, help=help_text)
-        leaf.add_argument("taxonomy_id")
+        leaf.add_argument(
+            "taxonomy_id",
+            metavar="TAXONOMY_ID[@VERSION]",
+            help="a bundled taxonomy; the latest version unless @VERSION is given",
+        )
         add_common_options(leaf)
 
 

@@ -3,7 +3,8 @@
 Every example becomes one package of a single Go module. Most are Example
 functions whose `// Output:` comment go test checks. The examples for the go
 command, gofmt, and go vet are files that a generated test runs that tool on,
-checking the text their expected_behavior states. go test then runs the whole
+and the go.mod example is a go.mod file that go list -m reads, each checking
+the text their expected_behavior states. go test then runs the whole
 module once in the sandbox.
 """
 
@@ -28,6 +29,7 @@ TOOL_CHECKS = {
     "tool-go": ("TestGoRun", "Output:\n"),
     "tool-gofmt": ("TestGofmt", "Output:\n"),
     "tool-go-vet": ("TestGoVet", "reports: "),
+    "tool-go-modules": ("TestGoMod", "Output:\n"),
 }
 # Compiling about 55 packages needs more than one learner run's limits.
 LIMITS = SandboxLimits(
@@ -106,6 +108,30 @@ func TestGoVet(t *testing.T) {
 	}
 	if want := @tool-go-vet@; !strings.Contains(stderr, want) {
 		t.Fatalf("go vet printed %q, want it to contain %q", stderr, want)
+	}
+}
+
+func TestGoMod(t *testing.T) {
+	gomod, err := os.ReadFile(filepath.Join("testdata", "tool-go-modules.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	files := map[string][]byte{
+		"go.mod":  gomod,
+		"main.go": []byte("package main\\n\\nfunc main() {}\\n"),
+	}
+	for name, data := range files {
+		if err := os.WriteFile(filepath.Join(dir, name), data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	out, stderr, err := run(dir, "go", "list", "-m", "-f", "{{.Path}} {{.GoVersion}}")
+	if err != nil {
+		t.Fatalf("go list: %v\\n%s", err, stderr)
+	}
+	if want := @tool-go-modules@; strings.TrimSpace(out) != want {
+		t.Fatalf("go list printed %q, want %q", out, want)
 	}
 }
 """
