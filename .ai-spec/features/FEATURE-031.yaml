@@ -1,0 +1,60 @@
+id: FEATURE-031
+name: "Plain wording in the curriculum generator's outcome templates"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-062, Q-063
+created: "2026-12-16"
+work_item: WORK-016
+
+purpose: >
+  Fix the template wording that the maintainer's review of
+  go-go1-27-curriculum@0.1.0 found in generated objectives: internal jargon
+  ("knowledge entities", "represented in the knowledge model"), "its" for
+  plural names, and bare capitalized names such as "Identify Array"
+  (docs/reviews/go-go1-27-curriculum-0.1.0.md, cross-cutting findings).
+
+charter_success_criteria: [4]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-062, Q-063]
+
+applicable_rules:
+  business: [BUSINESS-005]
+  security: []
+  architecture: []
+
+design: >
+  Only `_objective_outcome` in curriculum/generation.py changes. One template
+  per entity kind, as before. Capitalized prose names are lower-cased so they
+  read as common nouns; names that start in lower case or with an acronym
+  are code identifiers and keep their spelling. Type names are made plural,
+  so no article is needed. No template uses a pronoun whose number depends on
+  the name. The knowledge model is unchanged (Q-063), so two Go outcomes stay
+  awkward: "Use go command" and "error interfaces". Generated outcomes remain
+  a draft for human review. Bundled revisions 0.1.0 and 0.2.0 never change;
+  only new local generations use the new wording. The generator therefore no
+  longer reproduces 0.1.0 byte for byte: test_curriculum.py now checks that it
+  reproduces everything except the outcome text.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a curriculum generated from the Go knowledge model"
+    when: "its outcomes are read"
+    then: "none mentions knowledge entities, the knowledge model, or what is represented in it"
+  - id: AC-2
+    given: "the same curriculum"
+    when: "its outcomes are read"
+    then: "capitalized names read as lower-case common nouns, type names are plural, code identifiers keep their spelling, and no outcome uses \"its\""
+  - id: AC-3
+    given: "the same curriculum"
+    when: "it is validated"
+    then: "it has no errors, no duplicate outcome, and no outcome flagged as not observable"
+
+out_of_scope:
+  - "Prerequisites, levels, overlap, and importance from the 0.1.0 review (bundled 0.2.0 applies them)."
+  - "A knowledge-model field for the name as it reads in a sentence (Q-063)."
+  - "Library-package outcomes, which the review approved without a wording note."
+  - "Any change to the bundled revisions 0.1.0 and 0.2.0."
+
+dependencies: [FEATURE-029]
+decisions: []

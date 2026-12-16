@@ -532,3 +532,17 @@ work_016_session:
     - "Run on host go1.27.5: 54 packages ok, 57 tests pass, go vet and gofmt -l report nothing, a changed // Output fails. Same module in golang:1.27.5 by digest with --network none, read-only, non-root: 54 packages ok."
     - "Tests: tests/unit/test_knowledge_examples.py (AC-1, AC-2, AC-4, AC-5, shape for AC-3); tests/sandbox/test_example_runs.py (AC-3, runs in CI's sandbox job); sandbox_factory moved to tests/sandbox/conftest.py."
     - "Maintainer review on 2026-12-15: six batches, all approved as drafted; each example's attribution names the reviewer; docs/reviews/go-knowledge-examples-1.1.0.md."
+
+generator_wording_session:
+  id: generator-wording-2026-12-16
+  branch: fix/curriculum-generator-wording
+  feature: FEATURE-031
+  status: done
+  discovery:
+    - "Observed: _objective_outcome in curriculum/generation.py has one template per entity kind; no test asserted the old wording."
+    - "Observed: the knowledge model has no field for how a name reads in a sentence; a template-only prototype read correctly for 54 of 56 Go entities."
+  decisions: "Q-062 (separate pull request), Q-063 (templates only), 2026-12-16."
+  done:
+    - "New templates: no jargon, capitalized names lower-cased, type names plural, no number-dependent pronouns; library templates unchanged."
+    - "Tests: tests/unit/test_curriculum_wording.py (AC-1..AC-3). Bundled 0.1.0 and 0.2.0 unchanged."
+    - "test_go_bundled_artifact_and_cli regenerated 0.1.0 and expected an exact match; no spec requires that. It now expects a match on everything except the outcome text."

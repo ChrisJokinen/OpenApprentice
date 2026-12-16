@@ -749,3 +749,14 @@ questions:
     decided_by: developer
     date: "2026-12-15"
     follow_up: [WORK-016]
+
+  - id: Q-063
+    category: content
+    question: "Does the generator wording fix use templates only, or add a knowledge-model field for how an entity's name reads in a sentence?"
+    answer: >-
+      Templates only. The knowledge model is unchanged; the two Go outcomes
+      the templates cannot phrase well ("go command", "error interface") are
+      left to human review of the generated draft.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]

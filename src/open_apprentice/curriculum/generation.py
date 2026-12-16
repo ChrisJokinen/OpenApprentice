@@ -911,10 +911,13 @@ def _objective_classification(
 
 
 def _objective_outcome(kind: EntityKind, name: str, language: str) -> str:
+    # Templates are a conservative draft for human review (FEATURE-031). They
+    # avoid internal jargon and pronouns whose number depends on the name.
+    prose = _prose_name(name)
     if kind == EntityKind.CONCEPT:
         return (
-            f"Explain {name} and distinguish the shared concept from the "
-            "language-specific knowledge entities linked to it."
+            f"Explain {prose} as a general programming idea and show how "
+            f"{language} code expresses it."
         )
     if kind in {EntityKind.LIBRARY_PACKAGE, EntityKind.API}:
         return (
@@ -923,21 +926,41 @@ def _objective_outcome(kind: EntityKind, name: str, language: str) -> str:
         )
     if kind == EntityKind.TOOLCHAIN:
         return (
-            f"Identify the documented role of {name} in the {language} toolchain "
-            "and explain what that tool does."
+            f"Use {name} on a {language} module and explain what the tool does, "
+            "as documented."
         )
     if kind == EntityKind.SYNTAX:
-        return f"Identify {name} in a {language} source fragment and explain its role."
+        return f"Write {prose} in {language} source and explain the role of each part."
     if kind == EntityKind.SEMANTIC:
-        return f"Explain the documented {language} rule for {name} using an example."
+        return f"Explain the documented {language} rule for {prose} using an example."
     if kind == EntityKind.TYPE:
         return (
-            f"Identify {name} in {language} code and explain its documented behavior."
+            f"Declare and use {_plural(prose)} in {language} code and explain "
+            "their documented behavior."
         )
     return (
-        f"Identify {name} in {language} code and explain the documented behavior "
-        "represented in the knowledge model."
+        f"Write {language} code that uses {prose} and explain the documented "
+        "behavior it relies on."
     )
+
+
+def _prose_name(name: str) -> str:
+    """Lower-case a capitalized name so it reads as a common noun mid-sentence.
+
+    Names that start in lower case are code identifiers (fmt, go vet) and keep
+    their spelling, as do names that start with an acronym.
+    """
+    if name[:1].isupper() and not name[1:2].isupper():
+        return name[0].lower() + name[1:]
+    return name
+
+
+def _plural(phrase: str) -> str:
+    if phrase.endswith("s"):
+        return phrase
+    if re.search(r"(x|ch|sh)$", phrase):
+        return f"{phrase}es"
+    return f"{phrase}s"
 
 
 def _knowledge_relationship_id(item: KnowledgeRelationship) -> str:
