@@ -1281,7 +1281,7 @@
       "title": "Program organization",
       "outcome": "Explain why a program is divided into packages and modules, and decide which names a package should export to keep its boundary small.",
       "proficiency_level": "beginner",
-      "dimension": "design_and_engineering_judgment",
+      "dimension": "conceptual_understanding",
       "scope": "shared_programming_concept",
       "importance": "required",
       "knowledge_refs": [

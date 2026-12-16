@@ -5,7 +5,7 @@
 - Method: the 56 objectives were reviewed in six batches, then the
   prerequisites, levels and importance, and learning paths, in the WORK-019
   pull request (Q-006, Q-018, Q-059).
-- Content digest: `sha256:32004a76eb740ccab4e1e48e5637b05c190b507594d1061a054baf0a8f084a9e`
+- Content digest: `sha256:dabd3935e4cb52d3a803482180fde550fc77f08fd3b8733f7cb5d2071246d5f9`
 - Outcome: **approved**. Five changes were made during the review. The
   approval record is
   `src/open_apprentice/curricula/approvals/go-go1-27-curriculum-0.2.0.json`
@@ -78,9 +78,14 @@ assistance. Revision 0.1.0 and its approval record are unchanged.
 
 ## Changes made at approval
 
-- Generic programming (#4) and program organization (#5) ask the learner to
-  make a decision. Their dimension is now
-  `design_and_engineering_judgment`.
+- Generic programming (#4) asks the learner to make a decision. Its
+  dimension is now `design_and_engineering_judgment`. The review made the
+  same change to program organization (#5), but Copilot's review of the pull
+  request found that it maps #5 to the `reasoning` competency dimension,
+  which `go-program-structure` does not declare, so evidence for #5 was
+  rejected and paths containing it could not be completed. The maintainer
+  approved keeping #5 as `conceptual_understanding`, its 0.1.0 dimension,
+  before merge.
 - Basic types (#17) adds that only untyped constants adapt to the type they
   are used with.
 - Program structure (#39) says that a package-level name, field, or method

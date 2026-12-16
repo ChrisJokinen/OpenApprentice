@@ -2,7 +2,7 @@
   "schema_version": 1,
   "curriculum_id": "go-go1-27-curriculum",
   "curriculum_version": "0.2.0",
-  "content_digest": "sha256:32004a76eb740ccab4e1e48e5637b05c190b507594d1061a054baf0a8f084a9e",
+  "content_digest": "sha256:dabd3935e4cb52d3a803482180fde550fc77f08fd3b8733f7cb5d2071246d5f9",
   "review": {
     "status": "approved",
     "reviewer": "ChrisJokinen",

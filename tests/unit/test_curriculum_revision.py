@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from open_apprentice.adaptive_learning import _objective_dimension
 from open_apprentice.assessment.catalog import bundled_assessments
 from open_apprentice.competency.taxonomy import BundledTaxonomyStore
 from open_apprentice.curriculum import LocalCurriculumStore
@@ -188,3 +189,22 @@ def test_ac6_the_taxonomy_and_assessments_apply_to_0_2_0(
     assert mapped == objective_ids
     for assessment in bundled_assessments():
         assert set(assessment.plan.curriculum_objective_ids) <= objective_ids
+
+
+@pytest.mark.parametrize("version", ["0.1.0", "0.2.0"])
+def test_ac6_every_objective_dimension_is_one_its_competency_declares(
+    store: LocalCurriculumStore, version: str
+) -> None:
+    # Adaptive learning records evidence for an objective in the competency
+    # dimension it maps to; a dimension the competency lacks is rejected.
+    curriculum = store.get(GO_CURRICULUM, version)
+    taxonomy = BundledTaxonomyStore().get(GO_TAXONOMY)
+    mismatches = [
+        (objective.objective_id, objective.dimension.value, competency.competency_id)
+        for competency in taxonomy.competencies
+        for objective in curriculum.objectives
+        if objective.objective_id in competency.curriculum_objective_ids
+        and _objective_dimension(objective.dimension, competency)
+        not in competency.dimensions
+    ]
+    assert mismatches == []

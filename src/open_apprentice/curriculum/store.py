@@ -185,6 +185,20 @@ class LocalCurriculumStore:
             item for item in self.list() if item.curriculum_id == curriculum_id
         )
 
+    def latest_for_language(
+        self, language_id: str, language_version: str
+    ) -> Curriculum | None:
+        """Return the highest revision for a language version, if any."""
+        matches = [
+            item
+            for item in self.list()
+            if item.language_id == language_id
+            and item.language_version == language_version
+        ]
+        if not matches:
+            return None
+        return max(matches, key=lambda item: _version_tuple(item.curriculum_version))
+
     def next_version(self, curriculum_id: str) -> tuple[str, str | None]:
         revisions = self.revisions(curriculum_id)
         if not revisions:

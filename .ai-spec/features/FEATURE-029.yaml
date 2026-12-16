@@ -18,7 +18,7 @@ charter_success_criteria: [5]
 blocking_questions: []
 non_blocking_defaults: []
 decided_by_questions: [Q-005, Q-006, Q-018, Q-021, Q-058, Q-059]
-review: "Approved by the maintainer on 2026-12-15 with five changes (docs/reviews/go-go1-27-curriculum-0.2.0.md)."
+review: "Approved by the maintainer on 2026-12-15 with five changes; program organization (#5) kept conceptual_understanding after the PR #37 review (docs/reviews/go-go1-27-curriculum-0.2.0.md)."
 
 applicable_rules:
   business: [BUSINESS-010, BUSINESS-013]
