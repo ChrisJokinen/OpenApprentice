@@ -19,7 +19,7 @@
     ],
     "known_implementations": ["Go toolchain"],
     "current_versions": ["go1.26", "go1.27"],
-    "metadata_version": "1.0.0",
+    "metadata_version": "1.1.0",
     "version_scheme": "Go language versions use major.minor identifiers; toolchain patch versions are separate identifiers."
   },
   "versions": [
@@ -188,6 +188,22 @@
       "verification_method": "Official Go command documentation retrieved and inspected.",
       "verification_result": "passed",
       "license": "BSD-3-Clause"
+    },
+    {
+      "evidence_id": "go-examples-1275",
+      "source_type": "behavioral_verification",
+      "source_identifier": "openapprentice_knowledge_examples",
+      "source_url": null,
+      "publisher": "OpenApprentice contributors",
+      "applicable_version": "go1.27",
+      "toolchain_version": "go1.27.5",
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The examples section of this model, one example per entity.",
+      "verification_method": "go test runs every example as one module in the pinned golang:1.27.5 sandbox image: Example functions must print their // Output comment, and the go, gofmt, and go vet examples are checked by running that tool (tests/sandbox/test_example_runs.py). Each example verifies only what it shows.",
+      "verification_result": "passed",
+      "license": "CC-BY-4.0"
     }
   ],
   "entities": [
@@ -1720,7 +1736,971 @@
       "verification_status": "documented"
     }
   ],
-  "examples": [],
+  "examples": [
+    {
+      "example_id": "example-feature-program-structure",
+      "version_id": "go1.27",
+      "related_entity": "feature-program-structure",
+      "purpose": "Show a package clause, an import declaration, and a call to an exported name from another package.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\n// strings.ToUpper is usable here because package strings exports ToUpper:\n// its name begins with an upper-case letter.\nfunc Example() {\n\tfmt.Println(strings.ToUpper(\"go\"))\n\t// Output: GO\n}\n",
+      "expected_behavior": "Prints GO. go test compares the printed text with the // Output comment.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-variables-constants",
+      "version_id": "go1.27",
+      "related_entity": "feature-variables-constants",
+      "purpose": "Declare a variable with its zero value, a variable with :=, and a constant.",
+      "code": "package example\n\nimport \"fmt\"\n\nconst limit = 3\n\nfunc Example() {\n\tvar count int // the zero value of int is 0\n\tname := \"gopher\"\n\tcount += limit\n\tfmt.Println(name, count)\n\t// Output: gopher 3\n}\n",
+      "expected_behavior": "Prints gopher 3: count starts at its zero value 0 and adds the constant 3.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-control-flow",
+      "version_id": "go1.27",
+      "related_entity": "feature-control-flow",
+      "purpose": "Combine a three-clause for loop with an expressionless switch.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tfor i := 1; i <= 3; i++ {\n\t\tswitch {\n\t\tcase i%2 == 0:\n\t\t\tfmt.Println(i, \"even\")\n\t\tdefault:\n\t\t\tfmt.Println(i, \"odd\")\n\t\t}\n\t}\n\t// Output:\n\t// 1 odd\n\t// 2 even\n\t// 3 odd\n}\n",
+      "expected_behavior": "Prints each number from 1 to 3 with odd or even; a switch case does not fall through to the next one.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-functions-methods",
+      "version_id": "go1.27",
+      "related_entity": "feature-functions-methods",
+      "purpose": "Return two results from a function and change a struct through a pointer-receiver method.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Counter struct{ n int }\n\n// Add has a pointer receiver, so it changes the caller's Counter.\nfunc (c *Counter) Add(d int) { c.n += d }\n\nfunc divmod(a, b int) (int, int) { return a / b, a % b }\n\nfunc Example() {\n\tq, r := divmod(7, 2)\n\tvar c Counter\n\tc.Add(q)\n\tc.Add(r)\n\tfmt.Println(q, r, c.n)\n\t// Output: 3 1 4\n}\n",
+      "expected_behavior": "Prints 3 1 4: divmod returns the quotient and remainder, and both calls to Add change the same Counter.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-structs-embedding",
+      "version_id": "go1.27",
+      "related_entity": "feature-structs-embedding",
+      "purpose": "Embed a struct and use its promoted field and method.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Named struct{ Name string }\n\nfunc (n Named) Greet() string { return \"hi \" + n.Name }\n\ntype User struct {\n\tNamed // embedded: Name and Greet are promoted to User\n\tAge   int\n}\n\nfunc Example() {\n\tu := User{Named: Named{Name: \"Ann\"}, Age: 30}\n\tfmt.Println(u.Name, u.Age, u.Greet())\n\t// Output: Ann 30 hi Ann\n}\n",
+      "expected_behavior": "Prints Ann 30 hi Ann: u.Name and u.Greet reach the embedded Named value.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-interfaces",
+      "version_id": "go1.27",
+      "related_entity": "feature-interfaces",
+      "purpose": "Call one interface method on two different concrete types.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Shape interface{ Area() float64 }\n\ntype Rect struct{ W, H float64 }\n\nfunc (r Rect) Area() float64 { return r.W * r.H }\n\ntype Square struct{ S float64 }\n\nfunc (s Square) Area() float64 { return s.S * s.S }\n\nfunc Example() {\n\tfor _, s := range []Shape{Rect{W: 2, H: 3}, Square{S: 2}} {\n\t\tfmt.Println(s.Area())\n\t}\n\t// Output:\n\t// 6\n\t// 4\n}\n",
+      "expected_behavior": "Prints 6 and then 4: each call runs the Area method of the value stored in the interface.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-pointers",
+      "version_id": "go1.27",
+      "related_entity": "feature-pointers",
+      "purpose": "Change a caller's variable through a pointer.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc double(p *int) { *p *= 2 }\n\nfunc Example() {\n\tx := 21\n\tdouble(&x)\n\tfmt.Println(x)\n\t// Output: 42\n}\n",
+      "expected_behavior": "Prints 42: double receives the address of x and changes x through it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-error-handling",
+      "version_id": "go1.27",
+      "related_entity": "feature-error-handling",
+      "purpose": "Return an error, wrap it with %w, and check the cause with errors.Is.",
+      "code": "package example\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar ErrNotFound = errors.New(\"not found\")\n\nfunc find(key string) (string, error) {\n\treturn \"\", fmt.Errorf(\"find %q: %w\", key, ErrNotFound)\n}\n\nfunc Example() {\n\tif _, err := find(\"a\"); err != nil {\n\t\tfmt.Println(err)\n\t\tfmt.Println(errors.Is(err, ErrNotFound))\n\t}\n\t// Output:\n\t// find \"a\": not found\n\t// true\n}\n",
+      "expected_behavior": "Prints the wrapped message and then true: %w keeps ErrNotFound in the chain that errors.Is searches.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-generics",
+      "version_id": "go1.27",
+      "related_entity": "feature-generics",
+      "purpose": "Write a generic function with two type parameters and call it with inferred type arguments.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc Map[T, U any](s []T, f func(T) U) []U {\n\tout := make([]U, 0, len(s))\n\tfor _, v := range s {\n\t\tout = append(out, f(v))\n\t}\n\treturn out\n}\n\nfunc Example() {\n\tsquares := Map([]int{1, 2, 3}, func(n int) string { return strconv.Itoa(n * n) })\n\tfmt.Println(squares)\n\t// Output: [1 4 9]\n}\n",
+      "expected_behavior": "Prints [1 4 9]: T is inferred as int and U as string from the arguments.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-generic-methods",
+      "version_id": "go1.27",
+      "related_entity": "feature-generic-methods",
+      "purpose": "Declare a method with its own type parameter (Go 1.27) and call it with inferred and explicit type arguments.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Logger struct{ prefix string }\n\n// Format declares its own type parameter T; Logger itself is not generic.\nfunc (l Logger) Format[T any](v T) string {\n\treturn fmt.Sprintf(\"%s%v\", l.prefix, v)\n}\n\nfunc Example() {\n\tl := Logger{prefix: \"> \"}\n\tfmt.Println(l.Format(42))\n\tfmt.Println(l.Format[string](\"go\"))\n\t// Output:\n\t// > 42\n\t// > go\n}\n",
+      "expected_behavior": "Prints > 42 and > go: the first call infers T as int, the second names T explicitly.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-goroutines",
+      "version_id": "go1.27",
+      "related_entity": "feature-goroutines",
+      "purpose": "Start goroutines with the go statement and wait for them with a sync.WaitGroup.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc Example() {\n\tresults := make([]int, 3)\n\tvar wg sync.WaitGroup\n\tfor i := range 3 {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tresults[i] = i * i // each goroutine writes its own element\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(results)\n\t// Output: [0 1 4]\n}\n",
+      "expected_behavior": "Prints [0 1 4]: Wait returns after all three goroutines have finished, so every result is written.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-channels-select",
+      "version_id": "go1.27",
+      "related_entity": "feature-channels-select",
+      "purpose": "Receive from two channels with select and leave the loop with a labeled break.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tresults := make(chan string)\n\tquit := make(chan struct{})\n\tgo func() {\n\t\tresults <- \"first\"\n\t\tresults <- \"second\"\n\t\tclose(quit)\n\t}()\nloop:\n\tfor {\n\t\tselect {\n\t\tcase r := <-results:\n\t\t\tfmt.Println(r)\n\t\tcase <-quit:\n\t\t\tfmt.Println(\"quit\")\n\t\t\tbreak loop\n\t\t}\n\t}\n\t// Output:\n\t// first\n\t// second\n\t// quit\n}\n",
+      "expected_behavior": "Prints first, second, and quit in that order: each unbuffered send completes only when it is received, so quit closes after both results.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-defer-panic-recover",
+      "version_id": "go1.27",
+      "related_entity": "feature-defer-panic-recover",
+      "purpose": "Recover from a run-time panic in a deferred function, and show that deferred calls run when the function returns.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc safeDivide(a, b int) (q int, err error) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\terr = fmt.Errorf(\"recovered: %v\", r)\n\t\t}\n\t}()\n\treturn a / b, nil\n}\n\nfunc Example() {\n\tdefer fmt.Println(\"deferred runs last\")\n\tfmt.Println(safeDivide(6, 3))\n\tfmt.Println(safeDivide(1, 0))\n\t// Output:\n\t// 2 <nil>\n\t// 0 recovered: runtime error: integer divide by zero\n\t// deferred runs last\n}\n",
+      "expected_behavior": "Prints 2 <nil>, then the recovered division-by-zero error, then the deferred line when Example returns.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-reflection",
+      "version_id": "go1.27",
+      "related_entity": "feature-reflection",
+      "purpose": "Inspect a struct type's fields and tags at run time.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\ntype Point struct {\n\tX int `json:\"x\"`\n\tY int `json:\"y\"`\n}\n\nfunc Example() {\n\tt := reflect.TypeOf(Point{})\n\tfor i := range t.NumField() {\n\t\tf := t.Field(i)\n\t\tfmt.Println(f.Name, f.Type, f.Tag.Get(\"json\"))\n\t}\n\t// Output:\n\t// X int x\n\t// Y int y\n}\n",
+      "expected_behavior": "Prints each field's name, type, and json tag, read from the type at run time.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-type-assertions-switches",
+      "version_id": "go1.27",
+      "related_entity": "feature-type-assertions-switches",
+      "purpose": "Branch on a dynamic type with a type switch, and use the two-result form of a type assertion.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc describe(v any) string {\n\tswitch x := v.(type) {\n\tcase int:\n\t\treturn fmt.Sprintf(\"int %d\", x)\n\tcase string:\n\t\treturn fmt.Sprintf(\"string %q\", x)\n\tdefault:\n\t\treturn fmt.Sprintf(\"other %T\", x)\n\t}\n}\n\nfunc Example() {\n\tfmt.Println(describe(1))\n\tfmt.Println(describe(\"go\"))\n\tfmt.Println(describe(2.5))\n\tvar v any = \"hi\"\n\ts, ok := v.(string)\n\tfmt.Println(s, ok)\n\t_, ok = v.(int) // the two-result form reports failure instead of panicking\n\tfmt.Println(ok)\n\t// Output:\n\t// int 1\n\t// string \"go\"\n\t// other float64\n\t// hi true\n\t// false\n}\n",
+      "expected_behavior": "Prints one line per dynamic type, then hi true for the successful assertion and false for the failed one.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-range-over-functions",
+      "version_id": "go1.27",
+      "related_entity": "feature-range-over-functions",
+      "purpose": "Range over an iterator function and stop it early with break.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc countdown(n int) func(yield func(int) bool) {\n\treturn func(yield func(int) bool) {\n\t\tfor i := n; i > 0; i-- {\n\t\t\tif !yield(i) {\n\t\t\t\treturn // the loop body executed break\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc Example() {\n\tfor v := range countdown(5) {\n\t\tif v == 2 {\n\t\t\tbreak\n\t\t}\n\t\tfmt.Println(v)\n\t}\n\t// Output:\n\t// 5\n\t// 4\n\t// 3\n}\n",
+      "expected_behavior": "Prints 5, 4, and 3: break makes yield return false, and the iterator stops.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-123",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-feature-new-initializer",
+      "version_id": "go1.27",
+      "related_entity": "feature-new-initializer",
+      "purpose": "Use new with an initial value (Go 1.26) and with a type.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Config struct{ Retries *int }\n\nfunc Example() {\n\tc := Config{Retries: new(3)} // a pointer to a new int holding 3\n\tp := new(int)                // a pointer to a new zero int\n\tfmt.Println(*c.Retries, *p)\n\t// Output: 3 0\n}\n",
+      "expected_behavior": "Prints 3 0: new(3) allocates an int initialized to 3, and new(int) allocates a zero int.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-126",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-syntax-package-import",
+      "version_id": "go1.27",
+      "related_entity": "syntax-package-import",
+      "purpose": "Write a grouped import declaration with a renamed import.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\tstr \"strings\" // str is the local name for package strings\n)\n\nfunc Example() {\n\tfmt.Println(str.Repeat(\"ab\", 3))\n\t// Output: ababab\n}\n",
+      "expected_behavior": "Prints ababab: the package is referred to by its local name str.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-syntax-declarations",
+      "version_id": "go1.27",
+      "related_entity": "syntax-declarations",
+      "purpose": "Write grouped const and var declarations, iota, and a short variable declaration.",
+      "code": "package example\n\nimport \"fmt\"\n\nconst (\n\tRed = iota // iota starts at 0 in each const block\n\tGreen\n\tBlue\n)\n\nvar (\n\twidth, height = 4, 3\n)\n\nfunc Example() {\n\tarea := width * height\n\tfmt.Println(Red, Green, Blue, area)\n\t// Output: 0 1 2 12\n}\n",
+      "expected_behavior": "Prints 0 1 2 12: iota numbers the constants, and area is declared with :=.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-syntax-control-statements",
+      "version_id": "go1.27",
+      "related_entity": "syntax-control-statements",
+      "purpose": "Write an if statement and a switch statement with init statements, and a for range clause.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tm := map[string]int{\"a\": 1}\n\tif v, ok := m[\"a\"]; ok {\n\t\tfmt.Println(\"found\", v)\n\t}\n\tfor i, s := range []string{\"x\", \"y\"} {\n\t\tfmt.Println(i, s)\n\t}\n\tswitch day := 6; day {\n\tcase 6, 7:\n\t\tfmt.Println(\"weekend\")\n\tdefault:\n\t\tfmt.Println(\"weekday\")\n\t}\n\t// Output:\n\t// found 1\n\t// 0 x\n\t// 1 y\n\t// weekend\n}\n",
+      "expected_behavior": "Prints found 1, the index and value of each element, and weekend; v, ok, and day exist only inside their statements.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-syntax-function-literal",
+      "version_id": "go1.27",
+      "related_entity": "syntax-function-literal",
+      "purpose": "Write function literals, including a closure that keeps its own variable.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc counter() func() int {\n\tn := 0\n\treturn func() int {\n\t\tn++ // the closure keeps n between calls\n\t\treturn n\n\t}\n}\n\nfunc Example() {\n\tnext := counter()\n\tnext()\n\tnext()\n\tsquare := func(x int) int { return x * x }\n\tfmt.Println(next(), square(5))\n\t// Output: 3 25\n}\n",
+      "expected_behavior": "Prints 3 25: the third call to next returns 3 because the closure keeps n.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-syntax-type-declarations",
+      "version_id": "go1.27",
+      "related_entity": "syntax-type-declarations",
+      "purpose": "Declare a defined type with a method and an alias for it.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Celsius float64 // a new defined type\ntype Temp = Celsius  // an alias: another name for the same type\n\nfunc (c Celsius) String() string { return fmt.Sprintf(\"%.1f°C\", float64(c)) }\n\nfunc Example() {\n\tvar t Temp = 21.5\n\tf := 3.0\n\tfmt.Println(t, Celsius(f)) // float64 to Celsius needs a conversion\n\t// Output: 21.5°C 3.0°C\n}\n",
+      "expected_behavior": "Prints 21.5°C 3.0°C: a Temp is a Celsius, so it has the String method.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-interface-satisfaction",
+      "version_id": "go1.27",
+      "related_entity": "semantic-interface-satisfaction",
+      "purpose": "Show that a type satisfies an interface implicitly, and that a pointer-receiver method belongs only to the pointer type's method set.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Speaker interface{ Speak() string }\n\ntype Dog struct{}\n\nfunc (Dog) Speak() string { return \"woof\" }\n\ntype Cat struct{}\n\nfunc (*Cat) Speak() string { return \"meow\" }\n\n// A compile-time check: *Cat implements Speaker. Cat{} would not.\nvar _ Speaker = (*Cat)(nil)\n\nfunc Example() {\n\tvar s Speaker = Dog{}\n\tfmt.Println(s.Speak())\n\ts = &Cat{}\n\tfmt.Println(s.Speak())\n\t// Output:\n\t// woof\n\t// meow\n}\n",
+      "expected_behavior": "Prints woof and meow. Neither type declares that it implements Speaker; assigning a Cat value instead of &Cat{} would not compile.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-variable-scope",
+      "version_id": "go1.27",
+      "related_entity": "semantic-variable-scope",
+      "purpose": "Show a variable declared in an if statement shadowing an outer variable.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tx := 1\n\tif x := 2; x > 1 { // this x is a new variable scoped to the if\n\t\tfmt.Println(x)\n\t}\n\tfmt.Println(x)\n\t// Output:\n\t// 2\n\t// 1\n}\n",
+      "expected_behavior": "Prints 2 and then 1: the inner x shadows the outer x only inside the if statement.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-error-values",
+      "version_id": "go1.27",
+      "related_entity": "semantic-error-values",
+      "purpose": "Compare a returned error with a sentinel error value.",
+      "code": "package example\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar ErrEmpty = errors.New(\"empty input\")\n\nfunc parse(s string) error {\n\tif s == \"\" {\n\t\treturn ErrEmpty\n\t}\n\treturn nil\n}\n\nfunc Example() {\n\tfmt.Println(parse(\"\") == ErrEmpty)\n\tfmt.Println(errors.New(\"empty input\") == ErrEmpty) // each errors.New value is distinct\n\tfmt.Println(parse(\"x\") == nil)\n\t// Output:\n\t// true\n\t// false\n\t// true\n}\n",
+      "expected_behavior": "Prints true, false, true: an error is an ordinary value, and two errors with the same text are not equal.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-goroutine-communication",
+      "version_id": "go1.27",
+      "related_entity": "semantic-goroutine-communication",
+      "purpose": "Pass a result from a goroutine through a channel, which also orders the write before the read.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tvar msg string\n\tdone := make(chan bool)\n\tgo func() {\n\t\tmsg = \"hello\"\n\t\tdone <- true // the send happens before the receive completes\n\t}()\n\t<-done\n\tfmt.Println(msg)\n\t// Output: hello\n}\n",
+      "expected_behavior": "Prints hello: the channel receive guarantees that the goroutine's write to msg is visible.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-garbage-collection",
+      "version_id": "go1.27",
+      "related_entity": "semantic-garbage-collection",
+      "purpose": "Return the address of a local variable, which stays valid because memory is managed by the garbage collector.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc newCounter() *int {\n\tn := 0\n\treturn &n // safe: n lives as long as it is reachable\n}\n\nfunc Example() {\n\tp := newCounter()\n\t*p++\n\tfmt.Println(*p)\n\t// Output: 1\n}\n",
+      "expected_behavior": "Prints 1: the variable outlives the call that declared it. The example does not observe a collection.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-basic",
+      "version_id": "go1.27",
+      "related_entity": "type-basic",
+      "purpose": "Convert between numeric types and compare a string's bytes with its runes.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\ti := 7\n\tf := float64(i) / 2 // int to float64 needs an explicit conversion\n\tconst big = 1 << 40 // an untyped constant\n\tvar b byte = 'A'\n\ts := \"héllo\"\n\tfmt.Println(f, big, b, len(s), len([]rune(s)))\n\t// Output: 3.5 1099511627776 65 6 5\n}\n",
+      "expected_behavior": "Prints 3.5 1099511627776 65 6 5: len counts the six bytes of the string, and the rune slice has five characters.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-array",
+      "version_id": "go1.27",
+      "related_entity": "type-array",
+      "purpose": "Show that assigning an array copies its elements.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\ta := [3]int{1, 2, 3}\n\tb := a // copies all three elements\n\tb[0] = 100\n\tfmt.Println(a, b, len(a))\n\t// Output: [1 2 3] [100 2 3] 3\n}\n",
+      "expected_behavior": "Prints [1 2 3] [100 2 3] 3: changing the copy does not change the original.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-slice",
+      "version_id": "go1.27",
+      "related_entity": "type-slice",
+      "purpose": "Show that a slice shares its backing array, and that append writes into spare capacity.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\ts := []int{1, 2, 3, 4}\n\tt := s[1:3]\n\tt[0] = 20\n\tfmt.Println(s, t, len(t), cap(t))\n\tt = append(t, 30) // fits in t's capacity, so it overwrites s[3]\n\tfmt.Println(s)\n\t// Output:\n\t// [1 20 3 4] [20 3] 2 3\n\t// [1 20 3 30]\n}\n",
+      "expected_behavior": "Prints the shared change in s, then shows that append overwrote s[3] because t had spare capacity.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-map",
+      "version_id": "go1.27",
+      "related_entity": "type-map",
+      "purpose": "Insert, look up, and delete map entries, and read from a nil map.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tages := map[string]int{\"ann\": 30}\n\tages[\"bob\"] = 25\n\tv, ok := ages[\"cid\"]\n\tfmt.Println(v, ok, len(ages))\n\tdelete(ages, \"ann\")\n\tfmt.Println(ages)\n\tvar m map[string]int // nil: reading is allowed, writing would panic\n\tfmt.Println(m[\"x\"], len(m))\n\t// Output:\n\t// 0 false 2\n\t// map[bob:25]\n\t// 0 0\n}\n",
+      "expected_behavior": "Prints 0 false 2 for the missing key, the map after delete, and 0 0 for the nil map.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-struct",
+      "version_id": "go1.27",
+      "related_entity": "type-struct",
+      "purpose": "Create struct values with keyed and positional literals, and compare them.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Point struct{ X, Y int }\n\nfunc Example() {\n\tp := Point{X: 1} // Y gets its zero value\n\tq := Point{1, 0}\n\tfmt.Println(p, p == q)\n\tfmt.Printf(\"%+v\\n\", p)\n\t// Output:\n\t// {1 0} true\n\t// {X:1 Y:0}\n}\n",
+      "expected_behavior": "Prints {1 0} true and {X:1 Y:0}: structs with comparable fields can be compared with ==.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-pointer",
+      "version_id": "go1.27",
+      "related_entity": "type-pointer",
+      "purpose": "Walk a linked list of struct pointers and test a nil pointer.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Node struct {\n\tVal  int\n\tNext *Node\n}\n\nfunc Example() {\n\tlist := &Node{Val: 1, Next: &Node{Val: 2}}\n\tsum := 0\n\tfor n := list; n != nil; n = n.Next {\n\t\tsum += n.Val // n.Val dereferences the pointer automatically\n\t}\n\tvar p *Node\n\tfmt.Println(sum, p == nil)\n\t// Output: 3 true\n}\n",
+      "expected_behavior": "Prints 3 true: the loop follows Next pointers until it reaches nil.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-interface",
+      "version_id": "go1.27",
+      "related_entity": "type-interface",
+      "purpose": "Store values of different types in an empty interface and print the dynamic type.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tvar v any\n\tfmt.Println(v == nil)\n\tv = 42\n\tfmt.Printf(\"%v %T\\n\", v, v)\n\tv = \"go\"\n\tfmt.Printf(\"%v %T\\n\", v, v)\n\t// Output:\n\t// true\n\t// 42 int\n\t// go string\n}\n",
+      "expected_behavior": "Prints true for the empty interface, then each value with its dynamic type.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-channel",
+      "version_id": "go1.27",
+      "related_entity": "type-channel",
+      "purpose": "Use a buffered channel, close it, and receive from the closed channel.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\tch := make(chan string, 2)\n\tch <- \"a\"\n\tch <- \"b\"\n\tfmt.Println(len(ch), cap(ch))\n\tclose(ch)\n\tfor s := range ch {\n\t\tfmt.Println(s)\n\t}\n\tv, ok := <-ch // a closed, empty channel gives the zero value and false\n\tfmt.Printf(\"%q %v\\n\", v, ok)\n\t// Output:\n\t// 2 2\n\t// a\n\t// b\n\t// \"\" false\n}\n",
+      "expected_behavior": "Prints 2 2, the two buffered values, and then \"\" false from the closed channel.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-function",
+      "version_id": "go1.27",
+      "related_entity": "type-function",
+      "purpose": "Declare a function type and pass a function value of that type.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Op func(int, int) int\n\nfunc apply(op Op, a, b int) int { return op(a, b) }\n\nfunc Example() {\n\tadd := func(a, b int) int { return a + b }\n\tvar none Op // the zero value of a function type is nil\n\tfmt.Println(apply(add, 2, 3), none == nil)\n\t// Output: 5 true\n}\n",
+      "expected_behavior": "Prints 5 true: add has the Op signature, and an unset function value is nil.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-type-parameter",
+      "version_id": "go1.27",
+      "related_entity": "type-type-parameter",
+      "purpose": "Declare a generic type and instantiate it with a type argument.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Stack[T any] struct{ items []T }\n\nfunc (s *Stack[T]) Push(v T) { s.items = append(s.items, v) }\n\nfunc (s *Stack[T]) Pop() (T, bool) {\n\tvar zero T\n\tif len(s.items) == 0 {\n\t\treturn zero, false\n\t}\n\tv := s.items[len(s.items)-1]\n\ts.items = s.items[:len(s.items)-1]\n\treturn v, true\n}\n\nfunc Example() {\n\tvar s Stack[string]\n\ts.Push(\"a\")\n\ts.Push(\"b\")\n\tfmt.Println(s.Pop())\n\t// Output: b true\n}\n",
+      "expected_behavior": "Prints b true: Stack[string] is the generic Stack instantiated with string.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-constraint",
+      "version_id": "go1.27",
+      "related_entity": "type-constraint",
+      "purpose": "Write a constraint with a type set and ~, and call a function constrained by it.",
+      "code": "package example\n\nimport \"fmt\"\n\n// Number permits int, float64, and any type whose underlying type is one of them.\ntype Number interface{ ~int | ~float64 }\n\nfunc Sum[T Number](xs ...T) T {\n\tvar total T\n\tfor _, x := range xs {\n\t\ttotal += x\n\t}\n\treturn total\n}\n\ntype Score int\n\nfunc Example() {\n\tfmt.Println(Sum(1, 2, 3), Sum(1.5, 2.5), Sum(Score(4), Score(5)))\n\t// Output: 6 4 9\n}\n",
+      "expected_behavior": "Prints 6 4 9: Score is allowed because ~int includes types whose underlying type is int.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-type-error-interface",
+      "version_id": "go1.27",
+      "related_entity": "type-error-interface",
+      "purpose": "Implement the error interface, and show that a nil pointer stored in an error is not a nil error.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype NotFound struct{ Key string }\n\nfunc (e *NotFound) Error() string { return e.Key + \" not found\" }\n\nfunc lookup(key string) error {\n\tvar err *NotFound\n\tif key == \"\" {\n\t\terr = &NotFound{Key: \"empty key\"}\n\t}\n\treturn err // a mistake: a nil *NotFound becomes a non-nil error\n}\n\nfunc Example() {\n\tfmt.Println(lookup(\"\"))\n\tfmt.Println(lookup(\"x\") == nil)\n\t// Output:\n\t// empty key not found\n\t// false\n}\n",
+      "expected_behavior": "Prints the error message, then false: the returned interface holds a nil *NotFound, so it is not nil. Returning nil directly avoids this.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-fmt",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-fmt",
+      "purpose": "Format values with common fmt verbs, widths, and precision.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype P struct {\n\tName string\n\tAge  int\n}\n\nfunc Example() {\n\tp := P{\"Ann\", 30}\n\tfmt.Printf(\"%v|%+v|%T\\n\", p, p, p)\n\tfmt.Printf(\"%-4d|%5.2f|%q|%x\\n\", 7, 3.14159, \"go\", 255)\n\tfmt.Println(fmt.Sprintf(\"%03d\", 7))\n\t// Output:\n\t// {Ann 30}|{Name:Ann Age:30}|example.P\n\t// 7   | 3.14|\"go\"|ff\n\t// 007\n}\n",
+      "expected_behavior": "Prints the struct with %v, %+v, and %T, then a left-aligned integer, a float padded to width 5 with two decimals, a quoted string, hexadecimal, and a zero-padded number.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-errors",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-errors",
+      "purpose": "Use errors.As, errors.Is, errors.Unwrap, and errors.Join.",
+      "code": "package example\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype CodeError struct{ Code int }\n\nfunc (e *CodeError) Error() string { return fmt.Sprintf(\"code %d\", e.Code) }\n\nfunc Example() {\n\tbase := &CodeError{Code: 404}\n\terr := fmt.Errorf(\"fetch: %w\", base)\n\tvar ce *CodeError\n\tfmt.Println(errors.As(err, &ce), ce.Code)\n\tfmt.Println(errors.Is(err, base), errors.Unwrap(err) == base)\n\tfmt.Println(errors.Join(errors.New(\"a\"), errors.New(\"b\")))\n\t// Output:\n\t// true 404\n\t// true true\n\t// a\n\t// b\n}\n",
+      "expected_behavior": "Prints true 404 from errors.As, true true from errors.Is and errors.Unwrap, and the joined errors on two lines.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-context",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-context",
+      "purpose": "Cancel a context explicitly and let another one reach its deadline.",
+      "code": "package example\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc Example() {\n\tctx, cancel := context.WithCancel(context.Background())\n\tfmt.Println(ctx.Err())\n\tcancel()\n\t<-ctx.Done()\n\tfmt.Println(ctx.Err())\n\n\ttimed, stop := context.WithTimeout(context.Background(), time.Millisecond)\n\tdefer stop()\n\t<-timed.Done()\n\tfmt.Println(errors.Is(timed.Err(), context.DeadlineExceeded))\n\t// Output:\n\t// <nil>\n\t// context canceled\n\t// true\n}\n",
+      "expected_behavior": "Prints <nil> before cancel, context canceled after it, and true once the second context's deadline passes.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-net-http",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-net-http",
+      "purpose": "Route a request with a method pattern to a handler and record its response without a network.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n)\n\nfunc hello(w http.ResponseWriter, r *http.Request) {\n\tname := r.URL.Query().Get(\"name\")\n\tif name == \"\" {\n\t\thttp.Error(w, \"missing name\", http.StatusBadRequest)\n\t\treturn\n\t}\n\tfmt.Fprintf(w, \"hello %s\", name)\n}\n\nfunc Example() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"GET /hello\", hello)\n\tfor _, target := range []string{\"/hello?name=go\", \"/hello\"} {\n\t\trec := httptest.NewRecorder()\n\t\tmux.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, target, nil))\n\t\tfmt.Println(rec.Code, strings.TrimSpace(rec.Body.String()))\n\t}\n\t// Output:\n\t// 200 hello go\n\t// 400 missing name\n}\n",
+      "expected_behavior": "Prints 200 hello go and 400 missing name. httptest.NewRecorder records the response in memory, so no socket is opened.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-reflect",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-reflect",
+      "purpose": "Set a variable through reflect.Value, which works only through a pointer.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\nfunc Example() {\n\tx := 1\n\tv := reflect.ValueOf(&x).Elem() // addressable, so settable\n\tfmt.Println(v.Kind(), v.CanSet())\n\tv.SetInt(5)\n\tfmt.Println(x, reflect.ValueOf(x).CanSet())\n\t// Output:\n\t// int true\n\t// 5 false\n}\n",
+      "expected_behavior": "Prints int true, then 5 false: setting through the pointer changed x, and a Value made from a copy of x cannot be set.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-slices",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-slices",
+      "purpose": "Sort, search, and query a slice with package slices.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc Example() {\n\ts := []int{3, 1, 2}\n\tslices.Sort(s)\n\ti, found := slices.BinarySearch(s, 2)\n\tfmt.Println(s, i, found, slices.Contains(s, 5), slices.Index(s, 3))\n\t// Output: [1 2 3] 1 true false 2\n}\n",
+      "expected_behavior": "Prints [1 2 3] 1 true false 2: the sorted slice, where 2 was found, that 5 is absent, and the index of 3.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-123",
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-iter",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-iter",
+      "purpose": "Return an iter.Seq, collect it, and pull values from it one at a time.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"iter\"\n\t\"slices\"\n)\n\nfunc Evens(limit int) iter.Seq[int] {\n\treturn func(yield func(int) bool) {\n\t\tfor i := 0; i <= limit; i += 2 {\n\t\t\tif !yield(i) {\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc Example() {\n\tfmt.Println(slices.Collect(Evens(6)))\n\tnext, stop := iter.Pull(Evens(4))\n\tdefer stop()\n\tv, ok := next()\n\tfmt.Println(v, ok)\n\t// Output:\n\t// [0 2 4 6]\n\t// 0 true\n}\n",
+      "expected_behavior": "Prints [0 2 4 6] from slices.Collect, then 0 true from the first call to next.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-123",
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-json-v2",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-json-v2",
+      "purpose": "Marshal and unmarshal a struct with encoding/json/v2, including omitzero.",
+      "code": "package example\n\nimport (\n\t\"encoding/json/v2\"\n\t\"fmt\"\n)\n\ntype Book struct {\n\tTitle string `json:\"title\"`\n\tYear  int    `json:\"year,omitzero\"`\n}\n\nfunc Example() {\n\tb, err := json.Marshal(Book{Title: \"Go\"})\n\tfmt.Println(string(b), err)\n\tvar out Book\n\terr = json.Unmarshal([]byte(`{\"title\":\"Go\",\"year\":2009}`), &out)\n\tfmt.Println(out, err)\n\t// Output:\n\t// {\"title\":\"Go\"} <nil>\n\t// {Go 2009} <nil>\n}\n",
+      "expected_behavior": "Prints the JSON without year, because omitzero leaves out the zero value, and then the decoded struct.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-127",
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-tool-go",
+      "version_id": "go1.27",
+      "related_entity": "tool-go",
+      "purpose": "Run a main package with the go command.",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"hello from go run\")\n}\n",
+      "expected_behavior": "In a module directory holding this file as main.go, `go run .` builds and runs the program. Output:\nhello from go run",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-command-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-tool-gofmt",
+      "version_id": "go1.27",
+      "related_entity": "tool-gofmt",
+      "purpose": "Show the layout gofmt gives to badly formatted source.",
+      "code": "package main\nimport \"fmt\"\nfunc main(){\nx:=1\nif x>0{fmt.Println(\"positive\")}\n}\n",
+      "expected_behavior": "Running gofmt on this file prints it in standard layout. Output:\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tx := 1\n\tif x > 0 {\n\t\tfmt.Println(\"positive\")\n\t}\n}",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-command-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-tool-go-test",
+      "version_id": "go1.27",
+      "related_entity": "tool-go-test",
+      "purpose": "Write a test function and an example function that go test runs and checks.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"testing\"\n)\n\nfunc Add(a, b int) int { return a + b }\n\nfunc TestAdd(t *testing.T) {\n\tif got := Add(2, 3); got != 5 {\n\t\tt.Errorf(\"Add(2, 3) = %d, want 5\", got)\n\t}\n}\n\nfunc ExampleAdd() {\n\tfmt.Println(Add(2, 3))\n\t// Output: 5\n}\n",
+      "expected_behavior": "go test runs TestAdd, which fails only if t.Errorf is called, and ExampleAdd, whose printed output must match its // Output comment. Both pass.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-command-127",
+        "go-release-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-tool-go-vet",
+      "version_id": "go1.27",
+      "related_entity": "tool-go-vet",
+      "purpose": "Show a mistake that compiles but that go vet reports.",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tname := \"gopher\"\n\tfmt.Printf(\"hello %d\\n\", name)\n}\n",
+      "expected_behavior": "The program compiles, but `go vet .` in its module exits with an error and reports: fmt.Printf format %d has arg name of wrong type string",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-command-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-concept-packages",
+      "version_id": "go1.27",
+      "related_entity": "concept-packages",
+      "purpose": "Keep a helper unexported so that only the package's intended entry point is visible to other packages.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\n// Normalize is exported. trim is not, so other packages cannot depend on it.\nfunc Normalize(s string) string { return strings.ToLower(trim(s)) }\n\nfunc trim(s string) string { return strings.TrimSpace(s) }\n\nfunc Example() {\n\tfmt.Println(Normalize(\"  Hello \"))\n\t// Output: hello\n}\n",
+      "expected_behavior": "Prints hello. Inside the package both names are usable; another package could call only Normalize.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-concept-abstraction",
+      "version_id": "go1.27",
+      "related_entity": "concept-abstraction",
+      "purpose": "Write one function against the io.Writer interface and use it with two different destinations.",
+      "code": "package example\n\nimport (\n\t\"bytes\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n)\n\nfunc report(w io.Writer, total int) { fmt.Fprintf(w, \"total: %d\\n\", total) }\n\nfunc Example() {\n\tvar buf bytes.Buffer\n\treport(&buf, 3)      // writes to memory\n\treport(os.Stdout, 4) // writes to standard output\n\tfmt.Print(buf.String())\n\t// Output:\n\t// total: 4\n\t// total: 3\n}\n",
+      "expected_behavior": "Prints total: 4 directly and then total: 3 from the buffer: report depends only on the Write method.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-concept-concurrency",
+      "version_id": "go1.27",
+      "related_entity": "concept-concurrency",
+      "purpose": "Run independent tasks concurrently and combine their results in a way that does not depend on their order.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc Example() {\n\tjobs := []int{1, 2, 3, 4}\n\tresults := make(chan int, len(jobs))\n\tvar wg sync.WaitGroup\n\tfor _, j := range jobs {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tresults <- j * j\n\t\t}()\n\t}\n\twg.Wait()\n\tclose(results)\n\tsum := 0\n\tfor r := range results { // results arrive in any order\n\t\tsum += r\n\t}\n\tfmt.Println(sum)\n\t// Output: 30\n}\n",
+      "expected_behavior": "Prints 30 on every run: the tasks finish in any order, but the sum does not depend on it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-concept-error-handling",
+      "version_id": "go1.27",
+      "related_entity": "concept-error-handling",
+      "purpose": "Return errors as values, add context to them, and handle each one where it is returned.",
+      "code": "package example\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc parseAge(s string) (int, error) {\n\tn, err := strconv.Atoi(s)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\"parse age %q: %w\", s, err)\n\t}\n\tif n < 0 {\n\t\treturn 0, errors.New(\"age cannot be negative\")\n\t}\n\treturn n, nil\n}\n\nfunc Example() {\n\tfor _, in := range []string{\"42\", \"x\", \"-1\"} {\n\t\tn, err := parseAge(in)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(\"age\", n)\n\t}\n\t// Output:\n\t// age 42\n\t// error: parse age \"x\": strconv.Atoi: parsing \"x\": invalid syntax\n\t// error: age cannot be negative\n}\n",
+      "expected_behavior": "Prints age 42 and then one error line for each bad input; the caller checks every error where it is returned.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-concept-generic-programming",
+      "version_id": "go1.27",
+      "related_entity": "concept-generic-programming",
+      "purpose": "Write one function that works for every ordered type instead of one copy per type.",
+      "code": "package example\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\n// One generic function replaces MaxInt, MaxString, MaxFloat64, and so on.\n// (Go also has a built-in max.)\nfunc Max[T cmp.Ordered](a, b T) T {\n\tif a > b {\n\t\treturn a\n\t}\n\treturn b\n}\n\nfunc Example() {\n\tfmt.Println(Max(3, 7), Max(\"apple\", \"pear\"), Max(2.5, 1.5))\n\t// Output: 7 pear 2.5\n}\n",
+      "expected_behavior": "Prints 7 pear 2.5: the same function works for int, string, and float64.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-release-118",
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    }
+  ],
   "conflicts": [],
   "scope": {
     "declared_scope": [
@@ -1750,8 +2730,8 @@
       {"area_id": "toolchains", "status": "partially_represented", "notes": "Roles of selected official Go tools are documented; implementation matrices and tool-specific behavior are not."},
       {"area_id": "concepts_and_relationships", "status": "partially_represented", "notes": "Selected Go mappings to shared programming concepts; no fixed curriculum sequence is encoded."},
       {"area_id": "evidence", "status": "verified_for_selected_scope", "notes": "Claims cite retrieved official sources; source hashes and source retrieval timestamps are unavailable."},
-      {"area_id": "behavioral_verification", "status": "not_started", "notes": "The current model has no canonical feature-specific test cases; Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."},
-      {"area_id": "examples", "status": "not_started", "notes": "No code examples are included until they can be independently validated and attributed."}
+      {"area_id": "behavioral_verification", "status": "partially_represented", "notes": "Each entity's example runs on go1.27.5 and passes; an example verifies only what it shows, not the entity's complete semantics, so no entity is marked behaviorally verified. Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."},
+      {"area_id": "examples", "status": "verified_for_selected_scope", "notes": "One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0 and checked by go test on go1.27.5. Nothing is copied from the Go documentation. Earlier language versions have no examples."}
     ],
     "limitations": [
       "This model is an explicitly scoped subset, not a complete Go specification.",

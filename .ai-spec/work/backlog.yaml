@@ -179,7 +179,9 @@ items:
     rules: [BUSINESS-005]
     blocked_by: []
     order: 4
-    status: proposed
+    status: in_progress
+    feature: FEATURE-030
+    note: "Sliced (Q-060). Slice 1, FEATURE-030: one verified, CC-BY-4.0 example per entity (Q-061), checked by go test in the pinned golang:1.27.5 image. Later slices: new entities (needs curriculum 0.3.0 and a taxonomy update), version history and deprecations, relationships. The generator wording is a separate pull request (Q-062)."
 
   - id: WORK-017
     title: PHP language adapter plugin

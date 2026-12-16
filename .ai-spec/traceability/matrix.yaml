@@ -284,3 +284,10 @@ links:
       - tests/unit/test_curriculum_approval.py
       - tests/unit/test_curriculum.py
     status: implemented
+  - feature: FEATURE-030
+    code:
+      - src/open_apprentice/knowledge/go.json
+    tests:
+      - tests/unit/test_knowledge_examples.py
+      - tests/sandbox/test_example_runs.py
+    status: implemented
