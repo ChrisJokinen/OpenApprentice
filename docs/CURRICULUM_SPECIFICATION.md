@@ -241,7 +241,7 @@ Referenced evidence is limited to the LKM's official specification and
 documentation records; their source retrieval timestamps and hashes are
 missing. Its knowledge snapshot has no feature-level behavioral verification
 and no examples; the current knowledge model's verified examples (metadata
-1.1.0) came later. Package overviews are not full API knowledge.
+1.1.0) and per-version history (1.2.0) came later. Package overviews are not full API knowledge.
 
 Entire grammar coverage, complete standard-library APIs, detailed testing and
 debugging skills, synchronization patterns, performance guarantees,

@@ -546,3 +546,20 @@ generator_wording_session:
     - "New templates: no jargon, capitalized names lower-cased, type names plural, no number-dependent pronouns; library templates unchanged."
     - "Tests: tests/unit/test_curriculum_wording.py (AC-1..AC-3). Bundled 0.1.0 and 0.2.0 unchanged."
     - "test_go_bundled_artifact_and_cli regenerated 0.1.0 and expected an exact match; no spec requires that. It now expects a match on everything except the outcome text."
+
+work_016_history_session:
+  id: work-016-history-2026-12-16
+  branch: feature/work-016-go-version-history
+  feature: FEATURE-032
+  status: done
+  discovery:
+    - "Observed: go1.18, go1.23, and go1.26 had 51, 48, and 47 unknown entity states; the model recorded five changes and no deprecation."
+    - "Observed: the go1.18, go1.23, and go1.26 release notes deprecate or remove no modeled entity; Go 1.26 and 1.27 add language and tool changes the model lacked."
+    - "Observed: the specification is available at release tags go1.18, go1.23.0, and go1.26.0, and package and command docs in the source tree at those tags."
+    - "Observed: curriculum validation treats a version state differing from the approved one as an error, so changes are recorded as VersionChange records, not changed states."
+    - "Observed: syntax-declarations cited #Declarations, an anchor that no specification version has."
+  decisions: "Q-064 (changes + history), Q-065 (per-version sources), Q-066 (no new snapshots), 2026-12-16."
+  done:
+    - "build/work016b/merge.py (not shipped) writes 6 evidence records, the historical states, 8 changes, and metadata 1.2.0; every known historical state was checked against the downloaded source it cites."
+    - "Tests: tests/unit/test_knowledge_history.py (AC-1..AC-4); data-pinned assertions in test_refresher.py, test_curriculum.py, test_knowledge_examples.py, and test_cli.py updated."
+    - "Maintainer review on 2026-12-16: two batches (states and notes, change records), both approved as drafted; docs/reviews/go-knowledge-history-1.2.0.md."

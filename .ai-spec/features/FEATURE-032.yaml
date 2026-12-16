@@ -1,0 +1,70 @@
+id: FEATURE-032
+name: "Version history and changes in the Go knowledge model"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-060, Q-064, Q-065, Q-066
+created: "2026-12-16"
+work_item: WORK-016
+
+purpose: >
+  Replace the unknown go1.18, go1.23, and go1.26 version states of the Go
+  knowledge model with states backed by that version's own sources, and
+  record the Go 1.26 and 1.27 language and tool changes that the model
+  lacked (docs/LANGUAGE_KNOWLEDGE.md: historical boundaries unknown,
+  deprecations not populated).
+
+charter_success_criteria: [4]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-060, Q-064, Q-065, Q-066]
+review: "Approved by the maintainer on 2026-12-16 in two batches, both as drafted (docs/reviews/go-knowledge-history-1.2.0.md)."
+
+applicable_rules:
+  business: [BUSINESS-005]
+  security: []
+  architecture: []
+
+design: >
+  Six evidence records: the specification at release tags go1.18, go1.23.0,
+  and go1.26.0 (with a content hash), and the package and command
+  documentation in the source tree at those tags. A language entity is
+  available in a version when the section its grammar reference names is in
+  that version's specification; a package or tool is available when its
+  documentation file exists at that tag. Anything absent stays unknown, with
+  a note giving the reason (Q-065). encoding/json/v2 is experimental in go1.26.
+  Eight VersionChange records cover the Go 1.26 and 1.27 language changes and
+  the go command, go test, gofmt, and go vet behavior changes from the release
+  notes, stored in release order. Version states record availability only:
+  the go1.27 states do not change, because curriculum validation treats a
+  state different from the approved one as an error. No modeled entity is
+  deprecated or removed in the four versions (Q-064). Versions between the
+  snapshots are a recorded gap (Q-066). The syntax-declarations grammar
+  reference pointed to a #Declarations anchor that no specification has; it
+  now points to #Declarations_and_scope. Metadata version 1.2.0.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the go1.18, go1.23, and go1.26 states of every entity"
+    when: "they are read"
+    then: "each known state cites that version's specification or source-tree evidence, and each unknown state has no evidence and a note giving the reason"
+  - id: AC-2
+    given: "the Go 1.26 and 1.27 release notes"
+    when: "the model's changes are read"
+    then: "the language and tool changes are recorded with release-note evidence, in release order, and tool changes are behavior changes"
+  - id: AC-3
+    given: "the bundled curricula"
+    when: "they are validated against the current model"
+    then: "they have no errors, and no entity has a changed version state"
+  - id: AC-4
+    given: "the model's scope and metadata"
+    when: "completeness is reported"
+    then: "metadata is 1.2.0, the version-history notes name the unmodeled versions and state that no modeled entity is deprecated, and no grammar reference names a missing anchor"
+
+out_of_scope:
+  - "New version snapshots such as go1.22 or go1.25 (Q-066)."
+  - "Tool changes in go1.18 and go1.23."
+  - "New entities or relationships (later WORK-016 slices)."
+  - "Package members, which the model does not represent."
+
+dependencies: [FEATURE-021, FEATURE-030]
+decisions: [docs/architecture/decisions/0014-language-knowledge-model.md]

@@ -47,7 +47,11 @@ def test_ac1_every_entity_has_one_licensed_example(
         assert "reviewed by ChrisJokinen" in example.source_attribution
         assert example.purpose.strip() and example.expected_behavior.strip()
     assert by_entity == {item.entity_id: 1 for item in knowledge.entities}
-    assert knowledge.language.metadata_version == "1.1.0"
+    # Examples arrived in 1.1.0; later metadata versions keep them.
+    version = tuple(
+        int(part) for part in knowledge.language.metadata_version.split(".")
+    )
+    assert version >= (1, 1, 0)
 
 
 def test_ac2_examples_cite_the_run_and_an_official_source(

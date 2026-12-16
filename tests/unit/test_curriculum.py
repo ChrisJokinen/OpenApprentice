@@ -103,8 +103,9 @@ def test_generation_is_repeatable_and_modes_are_explicit(
 
 def test_version_upgrade_and_unknown_coverage(knowledge: LanguageKnowledge) -> None:
     old = generate_curriculum(knowledge, GenerationRequest("go", "go1.18"))
-    assert "feature-program-structure" in old.excluded_unknown_entity_ids
-    assert "feature-program-structure" not in old.covered_entity_ids
+    # Generic methods arrived in go1.27, so go1.18 has no known state for them.
+    assert "feature-generic-methods" in old.excluded_unknown_entity_ids
+    assert "feature-generic-methods" not in old.covered_entity_ids
     with pytest.raises(InvalidInputError, match="requires --from-version"):
         generate_curriculum(
             knowledge,
