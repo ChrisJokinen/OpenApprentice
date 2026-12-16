@@ -71,7 +71,12 @@ entities, avoid combining unrelated skills, and prefer independently
 assessable capabilities. Do not equate language-specific mechanisms merely
 because they map to a shared programming concept. The generated wording is
 a conservative template based on entity type, not a complete objective-writing
-or educational-quality validator. The generator assigns the requested level
+or educational-quality validator. Since FEATURE-031 the templates use no
+internal jargon, write capitalized names in lower case and type names in the
+plural ("Declare and use arrays in Go code"), and keep code identifiers such as
+`gofmt` as they are. Without a per-entity phrasing they cannot cover every
+name: for Go they still produce "Use go command" and "error interfaces"
+(Q-063). The bundled revisions keep their own approved wording. The generator assigns the requested level
 to its objectives; it does **not** infer a pedagogically sound depth or
 filter content by level. Human reviewers must check appropriateness.
 

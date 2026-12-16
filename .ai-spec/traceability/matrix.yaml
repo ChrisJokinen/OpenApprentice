@@ -291,3 +291,10 @@ links:
       - tests/unit/test_knowledge_examples.py
       - tests/sandbox/test_example_runs.py
     status: implemented
+  - feature: FEATURE-031
+    code:
+      - src/open_apprentice/curriculum/generation.py
+    tests:
+      - tests/unit/test_curriculum_wording.py
+      - tests/unit/test_curriculum.py
+    status: implemented

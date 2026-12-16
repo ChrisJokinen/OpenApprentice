@@ -399,7 +399,20 @@ def test_go_bundled_artifact_and_cli(
         GenerationRequest("go", "go1.27"),
         created_at=datetime.fromisoformat(bundled.created_at),
     )
-    assert regenerated == bundled
+    # 0.1.0 was generated before the outcome templates were reworded
+    # (FEATURE-031); everything else is still reproduced exactly.
+    old_outcomes = {item.objective_id: item.outcome for item in bundled.objectives}
+    assert regenerated != bundled
+    assert (
+        replace(
+            regenerated,
+            objectives=tuple(
+                replace(item, outcome=old_outcomes[item.objective_id])
+                for item in regenerated.objectives
+            ),
+        )
+        == bundled
+    )
     assert main(["--path", str(tmp_path), "curriculum", "list"]) == 0
     listed = capsys.readouterr().out
     assert "go-go1-27-curriculum@0.1.0" in listed
