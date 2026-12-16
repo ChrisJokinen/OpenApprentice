@@ -254,8 +254,8 @@ modeled language features and is not embedded as a universal fact.
 | Standard library | Partially represented | Selected package overviews only; no complete member API inventory |
 | Tooling | Populated, evidence-backed | Selected official tool roles; no compiler/implementation matrix |
 | Concepts and relationships | Partially represented | Selected mappings; no fixed learning sequence |
-| Behavioral verification | Not represented as feature evidence | Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
-| Examples | Not represented | No canonical code sample is marked verified or redistributed |
+| Behavioral verification | Partially represented | Each entity's example passes on go1.27.5 (evidence `go-examples-1275`). An example verifies only what it shows, so no entity is marked behaviorally verified. Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
+| Examples | Verified for the selected scope | One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0; none is copied from the Go documentation. Earlier versions have no examples |
 | Deprecations/removals | Supported by schema, not populated in the selected Go scope | Do not infer absence from the empty change list |
 
 The source retrieval interface did not expose exact retrieval timestamps or
@@ -263,6 +263,20 @@ content hashes for the web-retrieved pages, so those fields remain `null` and
 the completeness report calls out the missing freshness data. The Go model
 does not claim full language knowledge. The model contains no student data,
 curriculum, assessment, or AI-authored canonical claim.
+
+### Examples
+
+Metadata version 1.1.0 adds one example for each entity. Each `code` is a
+complete Go file. Most are Example functions whose `// Output:` comment go
+test checks. The go command, gofmt, and go vet examples state the output
+of running that tool, and a test runs the tool to check it.
+`tests/sandbox/test_example_runs.py` runs every example as one module in the
+pinned `golang:1.27.5` sandbox image, in the CI sandbox job. The examples
+were drafted with AI assistance and reviewed by the maintainer (Q-006); they
+are teaching material, and they change no entity's assertion status. The
+bundled curricula keep their archived snapshots, which predate the examples,
+so `curriculum validate` warns that the knowledge fingerprint
+differs from their baseline.
 
 ## Adding another language
 

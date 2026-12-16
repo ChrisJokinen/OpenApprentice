@@ -1,0 +1,71 @@
+id: FEATURE-030
+name: "Verified examples in the Go knowledge model"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-060, Q-061, Q-062
+created: "2026-12-15"
+work_item: WORK-016
+
+purpose: >
+  Give each of the 56 entities in the Go knowledge model one short example,
+  written for OpenApprentice, that runs on Go 1.27.5 and checks its own
+  result, so the model carries verified examples and behavioral evidence
+  where it had none (docs/LANGUAGE_KNOWLEDGE.md: examples and behavioral
+  verification "not started").
+
+charter_success_criteria: [4]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-060, Q-061, Q-062]
+review: "Approved by the maintainer on 2026-12-15 in six batches, all as drafted (docs/reviews/go-knowledge-examples-1.1.0.md)."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-013]
+  security: []
+  architecture: []
+
+design: >
+  Examples live in the `examples` section of knowledge/go.json, which the
+  schema already defines. Each `code` is a complete Go file. Most are Go
+  Example functions whose `// Output:` comment go test checks. The examples
+  for the go command, gofmt, and go vet are checked by running that tool on
+  the example. A sandbox test builds one module from the examples and runs
+  it with go test in the pinned golang:1.27.5 image (the CI sandbox job). One
+  new evidence record of type behavioral_verification describes that run;
+  each example cites it and the official source its entity cites. Entity
+  assertion statuses do not change: an example verifies what it shows, not
+  the entity's full semantics. The model's metadata version becomes 1.1.0.
+  The bundled curricula keep their archived snapshots; they report that the
+  current model differs from their baseline. The examples are AI-drafted and
+  reviewed by the maintainer in the pull request (Q-006).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the packaged Go knowledge model"
+    when: "it is loaded and validated"
+    then: "it is valid, and every entity has exactly one example for go1.27, licensed CC-BY-4.0 and owned by OpenApprentice contributors"
+  - id: AC-2
+    given: "each example"
+    when: "it is checked"
+    then: "it cites the behavioral-verification evidence record and an official source, its verification status is passed, and its test reference names the sandbox test"
+  - id: AC-3
+    given: "the examples and the pinned golang:1.27.5 image"
+    when: "the sandbox test runs them with go test"
+    then: "every example passes: each Example function's output matches, and each tool example produces the behavior its expected_behavior states"
+  - id: AC-4
+    given: "the bundled curricula 0.1.0 and 0.2.0"
+    when: "the package loads after the model changes"
+    then: "both are still valid against their archived snapshots, and their approval records still match"
+  - id: AC-5
+    given: "the model's scope"
+    when: "completeness is reported"
+    then: "examples and behavioral verification are no longer not_started, and the notes state that examples verify what they show, not complete semantics"
+
+out_of_scope:
+  - "New entities, version history, deprecations, or new relationships (later WORK-016 slices, Q-060)."
+  - "The curriculum generator's wording (Q-062)."
+  - "Changing any entity's assertion status."
+  - "A new curriculum revision or taxonomy version."
+
+dependencies: [FEATURE-021, FEATURE-029]
+decisions: [docs/architecture/decisions/0014-language-knowledge-model.md]

@@ -234,8 +234,9 @@ mechanics/semantics, types, language features, standard library, and toolchain.
 It has six paths, including shared core and concept-focused alternatives.
 Referenced evidence is limited to the LKM's official specification and
 documentation records; their source retrieval timestamps and hashes are
-missing. No feature-level behavioral verification or independently validated
-examples are present. Package overviews are not full API knowledge.
+missing. Its knowledge snapshot has no feature-level behavioral verification
+and no examples; the current knowledge model's verified examples (metadata
+1.1.0) came later. Package overviews are not full API knowledge.
 
 Entire grammar coverage, complete standard-library APIs, detailed testing and
 debugging skills, synchronization patterns, performance guarantees,

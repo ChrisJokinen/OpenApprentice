@@ -716,3 +716,36 @@ questions:
     decided_by: developer
     date: "2026-12-15"
     follow_up: [WORK-019]
+
+  - id: Q-060
+    category: content
+    question: "Which slice of WORK-016 (Go knowledge model coverage) comes first?"
+    answer: >-
+      Verified examples: one short example for each of the 56 existing
+      entities, each run on Go 1.27.5 and recorded as behaviorally verified.
+      No new entities, so the bundled curricula and taxonomy stay valid. New
+      entities, version history, and relationships are later slices.
+    decided_by: developer
+    date: "2026-12-15"
+    follow_up: [WORK-016]
+
+  - id: Q-061
+    category: content
+    question: "Under what license and ownership do the Go knowledge examples ship?"
+    answer: >-
+      Written for OpenApprentice and licensed CC-BY-4.0 like the other
+      bundled content (Q-015), attributed to OpenApprentice contributors.
+      Nothing is copied from the Go documentation.
+    decided_by: developer
+    date: "2026-12-15"
+    follow_up: [WORK-016]
+
+  - id: Q-062
+    category: content
+    question: "Does the WORK-016 examples work also fix the curriculum generator's 0.1.0 wording?"
+    answer: >-
+      No. The generator wording is a separate pull request and review; this
+      work changes only the knowledge model.
+    decided_by: developer
+    date: "2026-12-15"
+    follow_up: [WORK-016]
