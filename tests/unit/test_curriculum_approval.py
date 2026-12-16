@@ -23,27 +23,28 @@ from open_apprentice.errors import ConfigurationError, InvalidInputError
 
 GO_CURRICULUM = "go-go1-27-curriculum"
 GO_VERSION = "0.1.0"
+LATEST_VERSION = "0.2.0"
 GO_TAXONOMY = "go-go1-27-competencies"
 APPROVALS = Path(store_module.__file__).parents[1] / "curricula" / "approvals"
 
 
-def _bundled_digest() -> str:
+def _bundled_digest(version: str = GO_VERSION) -> str:
     curriculum = next(
         item
         for item in LocalCurriculumStore(
             LocalEnvironment(Path("/nonexistent"))
         )._bundled_curricula()
-        if (item.curriculum_id, item.curriculum_version) == (GO_CURRICULUM, GO_VERSION)
+        if (item.curriculum_id, item.curriculum_version) == (GO_CURRICULUM, version)
     )
     return _content_digest(curriculum)
 
 
-def _record(**overrides: Any) -> dict[str, Any]:
+def _record(version: str = GO_VERSION, **overrides: Any) -> dict[str, Any]:
     record: dict[str, Any] = {
         "schema_version": 1,
         "curriculum_id": GO_CURRICULUM,
-        "curriculum_version": GO_VERSION,
-        "content_digest": _bundled_digest(),
+        "curriculum_version": version,
+        "content_digest": _bundled_digest(version),
         "review": {
             "status": "approved",
             "reviewer": "ChrisJokinen",
@@ -84,9 +85,14 @@ def test_ac1_project_approval_makes_the_bundled_revision_approved(
     store = LocalCurriculumStore(environment)
 
     assert store.get(GO_CURRICULUM, GO_VERSION).status == CurriculumStatus.APPROVED
+    # A record approves only its own revision; the latest, 0.2.0, needs its own.
+    assert store.get(GO_CURRICULUM).status == CurriculumStatus.DRAFT
+
+    _ship(monkeypatch, _record(), _record(LATEST_VERSION))
+    store = LocalCurriculumStore(environment)
     assert store.get(GO_CURRICULUM).status == CurriculumStatus.APPROVED
-    listed = {item.curriculum_id: item for item in store.list()}
-    assert listed[GO_CURRICULUM].status == CurriculumStatus.APPROVED
+    listed = {item.curriculum_version: item for item in store.list()}
+    assert {item.status for item in listed.values()} == {CurriculumStatus.APPROVED}
 
 
 def test_ac1_learning_plan_accepts_the_project_approved_curriculum(
@@ -105,7 +111,7 @@ def test_ac1_learning_plan_accepts_the_project_approved_curriculum(
     assert main(["learning", "plan", GO_CURRICULUM, "--path", root]) != 0
     assert "approved or published" in capsys.readouterr().err
 
-    _ship(monkeypatch, _record())
+    _ship(monkeypatch, _record(LATEST_VERSION))
     assert main(["learning", "plan", GO_CURRICULUM, "--path", root]) == 0
 
 
@@ -239,9 +245,10 @@ def test_ac5_show_and_history_name_the_project_approval(
     assert main(["curriculum", "show", GO_CURRICULUM, "--path", root]) == 0
     assert "Project approval: none" in capsys.readouterr().out
 
-    _ship(monkeypatch, _record())
+    _ship(monkeypatch, _record(LATEST_VERSION))
     assert main(["curriculum", "show", GO_CURRICULUM, "--path", root]) == 0
     shown = capsys.readouterr().out
+    assert "Version: 0.2.0" in shown
     assert "Status: approved" in shown
     assert (
         "Project approval: approved by ChrisJokinen on 2026-12-10 "

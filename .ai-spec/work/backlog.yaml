@@ -210,8 +210,9 @@ items:
     blocked_by: []
     depends_on: [WORK-002]
     order: 4
-    status: proposed
-    note: "Ship a new bundled revision; never edit 0.1.0 (ADR 0024). Its version must be one local generation cannot produce (local revisions are 0.1.x patch increments), or fix the shared id/version space first. Set license CC-BY-4.0. The taxonomy maps 0.1.0 and needs a new version to move. Generator template fixes may suit WORK-016 as well. A new approval record needs the maintainer's review again."
+    status: done
+    feature: FEATURE-029
+    note: "Ship a new bundled revision; never edit 0.1.0 (ADR 0024). Its version must be one local generation cannot produce (local revisions are 0.1.x patch increments), or fix the shared id/version space first. Set license CC-BY-4.0. The taxonomy maps 0.1.0 and needs a new version to move. Generator template fixes may suit WORK-016 as well. A new approval record needs the maintainer's review again. Done 2026-12-15: bundled go-go1-27-0.2.0.json keeps the 56 objective IDs (Q-058), so taxonomy 1.0.0 and the assessments apply unchanged; 62 justified prerequisites, three levels, fmt and errors required, full specialization paths, CC-BY-4.0. Approved by the maintainer in the same pull request (Q-059, docs/reviews/go-go1-27-curriculum-0.2.0.md). Generator templates unchanged (WORK-016)."
 
   - id: WORK-020
     title: Assessments for the remaining Go competencies

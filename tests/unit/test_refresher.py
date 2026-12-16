@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -411,6 +412,7 @@ def test_cli_creates_and_lists_local_migration_plan(
     assert main([*update_args, "--yes"]) == 0
     assert main(["migrate", "show", plan_id, "--path", str(tmp_path)]) == 0
     revised = capsys.readouterr().out
+    assert '"curriculum_version": "0.2.0"' in revised
     assert '"status": "approved"' in revised
     assert "local-reviewer: Reviewed recorded evidence." in revised
 
@@ -421,3 +423,5 @@ def test_cli_creates_refresher_plan(tmp_path: Path, capsys: pytest.CaptureFixtur
     output = capsys.readouterr().out
     assert '"language_version": "go1.27"' in output
     assert '"objective_ids": [' in output
+    # Two Go revisions ship; the plan uses the newest (PR #37 review).
+    assert json.loads(output)["curriculum_version"] == "0.2.0"

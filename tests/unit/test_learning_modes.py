@@ -543,7 +543,7 @@ def test_an_unknown_mode_is_refused(curriculum) -> None:
 def planned(tmp_path: Path) -> tuple[LocalEnvironment, Curriculum]:
     """An environment whose bundled Go curriculum ships approved."""
     environment = initialize_environment(tmp_path / "env")
-    (curriculum,) = LocalCurriculumStore(environment).list()
+    curriculum = LocalCurriculumStore(environment).get("go-go1-27-curriculum")
     first = curriculum.learning_paths[0].objective_ids[0]
     LocalCompetencyStore(environment).create(_profile(curriculum, (first,)))
     return environment, curriculum

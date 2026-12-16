@@ -61,15 +61,8 @@ def run_refresher(args: argparse.Namespace) -> None:
         )
     environment = LocalEnvironment(environment_path(args))
     curriculum_store = LocalCurriculumStore(environment)
-    curriculum = next(
-        (
-            item
-            for item in curriculum_store.list()
-            if item.language_id == args.language_id
-            and item.language_version == target_version
-        ),
-        None,
-    )
+    # The newest revision, not the first listed (PR #37 review).
+    curriculum = curriculum_store.latest_for_language(args.language_id, target_version)
     default_level = (
         ProficiencyLevel.ADVANCED.value
         if args.mode == RefresherMode.ADVANCED.value
@@ -124,14 +117,8 @@ def run_migration(args: argparse.Namespace, environment: LocalEnvironment) -> No
     action = args.migrate_action
     if action == "plan":
         knowledge = JsonKnowledgeStore().get(args.language_id)
-        curriculum = next(
-            (
-                item
-                for item in LocalCurriculumStore(environment).list()
-                if item.language_id == args.language_id
-                and item.language_version == args.to_version
-            ),
-            None,
+        curriculum = LocalCurriculumStore(environment).latest_for_language(
+            args.language_id, args.to_version
         )
         plan = generate_migration_plan(
             knowledge,

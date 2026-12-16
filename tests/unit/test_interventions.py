@@ -443,7 +443,7 @@ def test_ac6_targeted_practice_closes_on_a_later_qualifying_evaluation(
 @pytest.fixture
 def planned(tmp_path: Path) -> tuple[LocalEnvironment, Curriculum]:
     environment = initialize_environment(tmp_path / "env")
-    (curriculum,) = LocalCurriculumStore(environment).list()
+    curriculum = LocalCurriculumStore(environment).get("go-go1-27-curriculum")
     first = curriculum.learning_paths[0].objective_ids[0]
     LocalCompetencyStore(environment).create(
         _with_assisted(_profile(curriculum, (first,)))

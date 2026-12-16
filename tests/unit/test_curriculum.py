@@ -401,7 +401,9 @@ def test_go_bundled_artifact_and_cli(
     )
     assert regenerated == bundled
     assert main(["--path", str(tmp_path), "curriculum", "list"]) == 0
-    assert "go-go1-27-curriculum@0.1.0" in capsys.readouterr().out
+    listed = capsys.readouterr().out
+    assert "go-go1-27-curriculum@0.1.0" in listed
+    assert "go-go1-27-curriculum@0.2.0" in listed
     assert (
         main(
             ["--path", str(tmp_path), "curriculum", "validate", "go-go1-27-curriculum"]
@@ -471,7 +473,8 @@ def test_go_bundled_artifact_and_cli(
         )
         == 0
     )
-    assert "@0.1.1" in capsys.readouterr().out
+    # Local generation continues from the latest revision, the bundled 0.2.0.
+    assert "@0.2.1" in capsys.readouterr().out
     assert (
         main(
             [
@@ -480,8 +483,8 @@ def test_go_bundled_artifact_and_cli(
                 "curriculum",
                 "diff",
                 "go-go1-27-curriculum",
-                "0.1.0",
-                "0.1.1",
+                "0.2.0",
+                "0.2.1",
             ]
         )
         == 0
