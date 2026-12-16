@@ -319,7 +319,7 @@ curriculum revision in place, not even its license: review histories record
 its content digest, so publish a new revision instead. The bundled Go
 curriculum 0.1.0 predates ADR 0010 and keeps `"license": null`; the README
 license statement covers it and the bundled knowledge models, whose format has
-no license field. Its revision 0.2.0 declares `"CC-BY-4.0"`. Identify the license and
+no license field. Its revisions 0.2.0 and 0.3.0 declare `"CC-BY-4.0"`. Identify the license and
 attribution for each curriculum package and third-party source; a third-party
 source recorded with `"license": null` is cited by link only. Public
 availability is not permission to copy or redistribute documentation,

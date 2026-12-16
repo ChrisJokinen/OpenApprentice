@@ -80,6 +80,9 @@ def test_ac1_only_later_additions_stay_unknown(knowledge: LanguageKnowledge) -> 
             "stdlib-slices",
             "stdlib-iter",
             "stdlib-json-v2",
+            # Added in Go 1.21 (metadata 1.4.0); 1.21 is not modeled.
+            "stdlib-maps",
+            "stdlib-cmp",
         },
         "go1.23": {
             "feature-generic-methods",

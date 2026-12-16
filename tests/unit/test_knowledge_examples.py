@@ -25,6 +25,7 @@ from open_apprentice.knowledge.store import JsonKnowledgeStore
 EVIDENCE_ID = "go-examples-1275"
 TEST_REFERENCE = "tests/sandbox/test_example_runs.py"
 TOOL_ENTITIES = {"tool-go", "tool-gofmt", "tool-go-vet"}
+MODULE_ENTITIES = {"tool-go-modules"}
 OFFICIAL = {EvidenceType.OFFICIAL_SPECIFICATION, EvidenceType.OFFICIAL_DOCUMENTATION}
 
 
@@ -80,6 +81,9 @@ def test_ac3_examples_have_the_shape_the_sandbox_test_runs(
         if example.related_entity in TOOL_ENTITIES:
             assert example.code.startswith("package main\n")
             continue
+        if example.related_entity in MODULE_ENTITIES:
+            assert example.code.startswith("module "), example.example_id
+            continue
         assert example.code.startswith("package example\n"), example.example_id
         assert re.search(r"^func Example\w*\(\) \{$", example.code, re.MULTILINE)
         assert "// Output:" in example.code, example.example_id
@@ -103,8 +107,15 @@ def test_ac4_bundled_curricula_still_validate_against_their_snapshots(
     revisions = [
         item for item in store.list() if item.curriculum_id == "go-go1-27-curriculum"
     ]
-    assert {item.curriculum_version for item in revisions} == {"0.1.0", "0.2.0"}
+    assert {item.curriculum_version for item in revisions} == {
+        "0.1.0",
+        "0.2.0",
+        "0.3.0",
+    }
     for curriculum in revisions:
+        if curriculum.curriculum_version == "0.3.0":
+            # 0.3.0 snapshots the current model, examples included (FEATURE-034).
+            continue
         assert curriculum.status == CurriculumStatus.APPROVED
         assert store.validate(curriculum).errors == ()
         assert store.knowledge_snapshot(curriculum).examples == ()

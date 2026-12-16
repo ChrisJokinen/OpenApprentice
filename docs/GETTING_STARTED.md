@@ -122,7 +122,7 @@ apprentice student profile init --taxonomy go-go1-27-competencies
 apprentice competency list
 ```
 
-The Go taxonomy groups the curriculum's objectives into 18 concepts, such as
+The Go taxonomy groups the curriculum's objectives into 21 concepts, such as
 control flow, interfaces, error handling, and concurrency, with the order in
 which to learn them.
 

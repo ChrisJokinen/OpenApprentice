@@ -19,7 +19,7 @@
     ],
     "known_implementations": ["Go toolchain"],
     "current_versions": ["go1.26", "go1.27"],
-    "metadata_version": "1.3.0",
+    "metadata_version": "1.4.0",
     "version_scheme": "Go language versions use major.minor identifiers; toolchain patch versions are separate identifiers."
   },
   "versions": [
@@ -201,7 +201,7 @@
       "publication_date": null,
       "content_hash": null,
       "excerpt_reference": "The examples section of this model, one example per entity.",
-      "verification_method": "go test runs every example as one module in the pinned golang:1.27.5 sandbox image: Example functions must print their // Output comment, and the go, gofmt, and go vet examples are checked by running that tool (tests/sandbox/test_example_runs.py). Each example verifies only what it shows.",
+      "verification_method": "go test runs every example as one module in the pinned golang:1.27.5 sandbox image: Example functions must print their // Output comment, the go, gofmt, and go vet examples are checked by running that tool, and the go.mod example by running go list -m (tests/sandbox/test_example_runs.py). Each example verifies only what it shows.",
       "verification_result": "passed",
       "license": "CC-BY-4.0"
     },
@@ -232,7 +232,7 @@
       "retrieved_at": "2026-12-16T13:00:00Z",
       "publication_date": null,
       "content_hash": null,
-      "excerpt_reference": "Package and command documentation in the Go source tree at tag go1.18: src/fmt/doc.go, src/errors/errors.go, src/context/context.go, src/net/http/doc.go, src/reflect/type.go, src/slices/slices.go, src/iter/iter.go, src/encoding/json/v2/doc.go, src/cmd/go/alldocs.go, src/cmd/gofmt/doc.go, src/cmd/vet/doc.go. Files absent at this tag are noted on the entity.",
+      "excerpt_reference": "Package and command documentation in the Go source tree at tag go1.18: src/fmt/doc.go, src/errors/errors.go, src/context/context.go, src/net/http/doc.go, src/reflect/type.go, src/slices/slices.go, src/iter/iter.go, src/encoding/json/v2/doc.go, src/cmd/go/alldocs.go, src/cmd/gofmt/doc.go, src/cmd/vet/doc.go, src/strings/strings.go, src/strconv/doc.go, src/io/io.go, src/os/file.go, src/sync/mutex.go, src/time/time.go, src/testing/testing.go. Files absent at this tag are noted on the entity.",
       "verification_method": "Each file retrieved from the Go repository at tag go1.18; a package or command is available where its documentation file exists.",
       "verification_result": "passed",
       "license": "BSD-3-Clause"
@@ -264,7 +264,7 @@
       "retrieved_at": "2026-12-16T13:00:00Z",
       "publication_date": null,
       "content_hash": null,
-      "excerpt_reference": "Package and command documentation in the Go source tree at tag go1.23.0: src/fmt/doc.go, src/errors/errors.go, src/context/context.go, src/net/http/doc.go, src/reflect/type.go, src/slices/slices.go, src/iter/iter.go, src/encoding/json/v2/doc.go, src/cmd/go/alldocs.go, src/cmd/gofmt/doc.go, src/cmd/vet/doc.go. Files absent at this tag are noted on the entity.",
+      "excerpt_reference": "Package and command documentation in the Go source tree at tag go1.23.0: src/fmt/doc.go, src/errors/errors.go, src/context/context.go, src/net/http/doc.go, src/reflect/type.go, src/slices/slices.go, src/iter/iter.go, src/encoding/json/v2/doc.go, src/cmd/go/alldocs.go, src/cmd/gofmt/doc.go, src/cmd/vet/doc.go, src/strings/strings.go, src/strconv/doc.go, src/io/io.go, src/os/file.go, src/sync/mutex.go, src/time/time.go, src/testing/testing.go, src/maps/maps.go, src/cmp/cmp.go. Files absent at this tag are noted on the entity.",
       "verification_method": "Each file retrieved from the Go repository at tag go1.23.0; a package or command is available where its documentation file exists.",
       "verification_result": "passed",
       "license": "BSD-3-Clause"
@@ -296,7 +296,7 @@
       "retrieved_at": "2026-12-16T13:00:00Z",
       "publication_date": null,
       "content_hash": null,
-      "excerpt_reference": "Package and command documentation in the Go source tree at tag go1.26.0: src/fmt/doc.go, src/errors/errors.go, src/context/context.go, src/net/http/doc.go, src/reflect/type.go, src/slices/slices.go, src/iter/iter.go, src/encoding/json/v2/doc.go, src/cmd/go/alldocs.go, src/cmd/gofmt/doc.go, src/cmd/vet/doc.go. Files absent at this tag are noted on the entity.",
+      "excerpt_reference": "Package and command documentation in the Go source tree at tag go1.26.0: src/fmt/doc.go, src/errors/errors.go, src/context/context.go, src/net/http/doc.go, src/reflect/type.go, src/slices/slices.go, src/iter/iter.go, src/encoding/json/v2/doc.go, src/cmd/go/alldocs.go, src/cmd/gofmt/doc.go, src/cmd/vet/doc.go, src/strings/strings.go, src/strconv/doc.go, src/io/io.go, src/os/file.go, src/sync/mutex.go, src/time/time.go, src/testing/testing.go, src/maps/maps.go, src/cmp/cmp.go. Files absent at this tag are noted on the entity.",
       "verification_method": "Each file retrieved from the Go repository at tag go1.26.0; a package or command is available where its documentation file exists.",
       "verification_result": "passed",
       "license": "BSD-3-Clause"
@@ -712,6 +712,30 @@
       "tool_role": null
     },
     {
+      "entity_id": "feature-builtin-functions",
+      "name": "Built-in functions",
+      "kind": "feature",
+      "description": "Predeclared functions such as len, cap, make, new, append, copy, delete, clear, min, max, panic, and recover; they have no Go signature and some accept types or several argument types.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-spec-118"], "notes": "clear, min, and max are absent from the go1.18 specification; they arrived in Go 1.21, which is not modeled."},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-spec-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-spec-127", "go-spec-118", "go-spec-123", "go-spec-126"],
+      "category": "callable",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Built-in_functions",
+      "semantics": "Built-in functions are predeclared in the universe block and cannot be used as function values.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": ["type-slice", "type-map"],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
       "entity_id": "syntax-package-import",
       "name": "Package and import declarations",
       "kind": "syntax",
@@ -948,6 +972,102 @@
       "package_id": null,
       "standard_library": null,
       "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-constant-expressions",
+      "name": "Constant expressions and iota",
+      "kind": "semantic",
+      "description": "Constant expressions are evaluated exactly at compile time; untyped constants take a type only where context requires one, and iota numbers successive constant specifications.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-spec-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-spec-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-spec-127", "go-spec-118", "go-spec-123", "go-spec-126"],
+      "category": "constant_evaluation",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Iota",
+      "semantics": "Within a constant declaration, iota is the index of the constant specification, starting at 0; an omitted expression list repeats the previous one.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": ["type-basic"],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-conversions",
+      "name": "Conversions",
+      "kind": "semantic",
+      "description": "An explicit conversion T(x) changes a value's type; Go performs no implicit conversion between named or numeric types, and conversions between strings, byte slices, and rune slices have defined meanings.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-spec-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-spec-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-spec-127", "go-spec-118", "go-spec-123", "go-spec-126"],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Conversions",
+      "semantics": "Converting a floating-point value to an integer truncates toward zero; converting an integer to string yields the UTF-8 encoding of that rune.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": ["type-basic", "type-string-rune"],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-zero-values",
+      "name": "Zero values",
+      "kind": "semantic",
+      "description": "Every variable declared without an initial value holds its type's zero value: false, 0, \"\", nil for pointers, slices, maps, channels, functions, and interfaces, and zero fields or elements for structs and arrays.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-spec-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-spec-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-spec-127", "go-spec-118", "go-spec-123", "go-spec-126"],
+      "category": "initialization",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#The_zero_value",
+      "semantics": "Reading a nil map behaves like reading an empty map; writing to a nil map panics.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": ["type-basic", "type-map", "type-struct", "type-pointer"],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-method-sets",
+      "name": "Method sets and receivers",
+      "kind": "semantic",
+      "description": "The method set of a type T contains its value-receiver methods; the method set of *T also contains its pointer-receiver methods. A pointer-receiver method can be called on an addressable value, which Go rewrites as (&x).m().",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-spec-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-spec-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-spec-127", "go-spec-118", "go-spec-123", "go-spec-126"],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#Method_sets",
+      "semantics": "Interface satisfaction uses the method set, so a value of type T does not implement an interface that needs a pointer-receiver method.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": ["type-struct", "type-pointer", "type-interface"],
       "replacement_ids": [],
       "tool_role": null
     },
@@ -1240,6 +1360,30 @@
       "tool_role": null
     },
     {
+      "entity_id": "type-string-rune",
+      "name": "Strings, bytes, and runes",
+      "kind": "type",
+      "description": "A string is an immutable sequence of bytes, conventionally UTF-8; indexing yields bytes, while a for range loop over a string decodes runes, the Unicode code points of type int32.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-spec-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-spec-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-spec-127", "go-spec-118", "go-spec-123", "go-spec-126"],
+      "category": "predeclared",
+      "syntax": null,
+      "grammar_reference": "https://go.dev/ref/spec#String_types",
+      "semantics": "len of a string counts bytes; s[i] is a byte; range over a string yields the byte index and the rune that starts there.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": ["type-basic"],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
       "entity_id": "stdlib-fmt",
       "name": "fmt",
       "kind": "library_package",
@@ -1432,6 +1576,222 @@
       "tool_role": null
     },
     {
+      "entity_id": "stdlib-strings",
+      "name": "strings",
+      "kind": "library_package",
+      "description": "Functions for searching, splitting, joining, and transforming UTF-8 strings, and Builder for building them efficiently.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-strconv",
+      "name": "strconv",
+      "kind": "library_package",
+      "description": "Conversions between strings and basic data types, such as Atoi, Itoa, ParseFloat, FormatInt, and Quote; parse failures return a *NumError.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-io",
+      "name": "io",
+      "kind": "library_package",
+      "description": "The Reader and Writer interfaces and helpers that work with any implementation, such as Copy, ReadAll, and LimitReader.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-os",
+      "name": "os",
+      "kind": "library_package",
+      "description": "A platform-independent interface to operating-system functionality: files, directories, environment variables, process arguments, and exit status.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-sync",
+      "name": "sync",
+      "kind": "library_package",
+      "description": "Basic synchronization primitives such as Mutex, RWMutex, WaitGroup, and Once; higher-level synchronization is usually done with channels.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-time",
+      "name": "time",
+      "kind": "library_package",
+      "description": "Measuring and displaying time: the Time and Duration types, time zones, formatting by reference layout, timers, and tickers.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-testing",
+      "name": "testing",
+      "kind": "library_package",
+      "description": "Support for automated tests, benchmarks, fuzz tests, and examples that go test runs: Test functions take *testing.T, and subtests run with T.Run.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-maps",
+      "name": "maps",
+      "kind": "library_package",
+      "description": "Generic functions for maps of any type, such as Clone, Equal, and DeleteFunc; the iterator functions All, Keys, Values, Insert, and Collect arrived in Go 1.23.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/maps is absent at tag go1.18."},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-release-123", "go-source-123"], "notes": "Iterator functions such as Keys are version-specific."},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-cmp",
+      "name": "cmp",
+      "kind": "library_package",
+      "description": "The Ordered constraint and the Compare, Less, and Or functions for comparing ordered values.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/cmp is absent at tag go1.18."},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-stdlib-127", "go-source-123", "go-source-126"],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
       "entity_id": "tool-go",
       "name": "go command",
       "kind": "toolchain",
@@ -1526,6 +1886,30 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": "Static analysis; reports likely mistakes rather than changing language rules."
+    },
+    {
+      "entity_id": "tool-go-modules",
+      "name": "Go modules and go.mod",
+      "kind": "toolchain",
+      "description": "A module is a collection of packages versioned together; its go.mod file declares the module path, the go version, and required modules, and go mod and go get maintain it.",
+      "assertion_status": "documented",
+      "versions": [
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-source-118"], "notes": null},
+        {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
+        {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
+        {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-command-127"], "notes": null}
+      ],
+      "evidence_refs": ["go-command-127", "go-source-118", "go-source-123", "go-source-126"],
+      "category": "dependency_management",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Module and dependency management through go.mod, go mod, and go get; the go directive sets the language version a module's code is compiled with."
     },
     {
       "entity_id": "concept-packages",
@@ -2000,6 +2384,17 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "Variables and constants are introduced by declarations. (specification: Declarations and scope)"
+    },
+    {
+      "source_id": "semantic-interface-satisfaction",
+      "target_id": "semantic-method-sets",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": ["go1.18", "go1.23", "go1.26", "go1.27"],
+      "evidence_refs": ["go-spec-118", "go-spec-123", "go-spec-126", "go-spec-127"],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A basic interface is implemented by the types whose method sets contain all of its methods. (specification: Basic interfaces)"
     }
   ],
   "changes": [
@@ -2480,6 +2875,23 @@
       ]
     },
     {
+      "example_id": "example-feature-builtin-functions",
+      "version_id": "go1.27",
+      "related_entity": "feature-builtin-functions",
+      "purpose": "Use make, append, copy, delete, len, cap, min, max, and clear on slices and maps.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\ts := make([]int, 0, 4)\n\ts = append(s, 3, 1, 2)\n\tdst := make([]int, 2)\n\tn := copy(dst, s) // copies min(len(dst), len(s)) elements\n\tm := map[string]int{\"a\": 1, \"b\": 2}\n\tdelete(m, \"a\")\n\tfmt.Println(len(s), cap(s), n, dst, len(m), min(3, 1, 2), max(3, 1, 2))\n\tclear(m) // removes every entry\n\tfmt.Println(len(m))\n\t// Output:\n\t// 3 4 2 [3 1] 1 1 3\n\t// 0\n}\n",
+      "expected_behavior": "Prints 3 4 2 [3 1] 1 1 3, then 0: append fills the slice within its capacity, copy copies two elements, delete and clear remove map entries.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
       "example_id": "example-syntax-package-import",
       "version_id": "go1.27",
       "related_entity": "syntax-package-import",
@@ -2641,6 +3053,74 @@
       "code": "package example\n\nimport \"fmt\"\n\nfunc newCounter() *int {\n\tn := 0\n\treturn &n // safe: n lives as long as it is reachable\n}\n\nfunc Example() {\n\tp := newCounter()\n\t*p++\n\tfmt.Println(*p)\n\t// Output: 1\n}\n",
       "expected_behavior": "Prints 1: the variable outlives the call that declared it. The example does not observe a collection.",
       "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-constant-expressions",
+      "version_id": "go1.27",
+      "related_entity": "semantic-constant-expressions",
+      "purpose": "Number constants with iota and evaluate an untyped constant larger than any integer type.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Weekday int\n\nconst (\n\tSunday Weekday = iota // iota is 0 in the first constant specification\n\tMonday                // the expression repeats, with iota 1\n\tTuesday\n)\n\n// An untyped constant is exact: 1 << 100 fits no integer type, but\n// shifting it back down gives a value that does.\nconst big = 1 << 100\nconst small = big >> 98\n\nfunc Example() {\n\tfmt.Println(Sunday, Monday, Tuesday, small)\n\t// Output: 0 1 2 4\n}\n",
+      "expected_behavior": "Prints 0 1 2 4: iota numbers the three weekdays, and the exact constant 1 << 100 shifted right by 98 is 4.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-conversions",
+      "version_id": "go1.27",
+      "related_entity": "semantic-conversions",
+      "purpose": "Convert between numeric types, a defined type, and string and byte-slice types.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype Celsius float64\n\nfunc Example() {\n\tf := 3.9\n\ti := int(f)     // truncates toward zero\n\tc := Celsius(f) // same underlying type, so the conversion is allowed\n\tb := []byte(\"go\")\n\ts := string(rune(65))\n\tfmt.Println(i, c, b, s)\n\t// Output: 3 3.9 [103 111] A\n}\n",
+      "expected_behavior": "Prints 3 3.9 [103 111] A: int truncates 3.9, Celsius keeps the value, the byte slice holds the UTF-8 bytes, and rune 65 is A.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-zero-values",
+      "version_id": "go1.27",
+      "related_entity": "semantic-zero-values",
+      "purpose": "Print the zero values of basic, pointer, map, and struct variables.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype point struct {\n\tX, Y  int\n\tLabel string\n}\n\nfunc Example() {\n\tvar n int\n\tvar s string\n\tvar p *point\n\tvar m map[string]int\n\tvar pt point\n\tfmt.Println(n, s == \"\", p == nil, m == nil, len(m), m[\"missing\"])\n\tfmt.Printf(\"%+v\\n\", pt)\n\t// Output:\n\t// 0 true true true 0 0\n\t// {X:0 Y:0 Label:}\n}\n",
+      "expected_behavior": "Prints 0 true true true 0 0, then {X:0 Y:0 Label:}: every variable starts at its zero value, and a nil map reads as empty.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-semantic-method-sets",
+      "version_id": "go1.27",
+      "related_entity": "semantic-method-sets",
+      "purpose": "Show value and pointer receivers, the automatic & on an addressable value, and which type implements an interface.",
+      "code": "package example\n\nimport \"fmt\"\n\ntype counter struct{ n int }\n\nfunc (c counter) Value() int { return c.n }\nfunc (c *counter) Inc()      { c.n++ }\n\ntype incrementer interface{ Inc() }\n\nfunc Example() {\n\tvar c counter\n\tc.Inc() // c is addressable, so this is (&c).Inc()\n\t// Only *counter's method set has Inc, so &c implements incrementer.\n\tvar i incrementer = &c\n\ti.Inc()\n\tfmt.Println(c.Value())\n\t// Output: 2\n}\n",
+      "expected_behavior": "Prints 2: both calls increment the same counter through a pointer receiver.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "tests/sandbox/test_example_runs.py",
@@ -2857,6 +3337,23 @@
       ]
     },
     {
+      "example_id": "example-type-string-rune",
+      "version_id": "go1.27",
+      "related_entity": "type-string-rune",
+      "purpose": "Show that len and indexing work on bytes while range and a []rune conversion work on runes.",
+      "code": "package example\n\nimport \"fmt\"\n\nfunc Example() {\n\ts := \"héllo\"\n\tfmt.Println(len(s))         // é is two bytes in UTF-8\n\tfmt.Println(len([]rune(s))) // five runes\n\tfor i, r := range s {\n\t\tif r == 'é' {\n\t\t\tfmt.Println(i, string(r))\n\t\t}\n\t}\n\tfmt.Println(s[1]) // the first byte of é\n\t// Output:\n\t// 6\n\t// 5\n\t// 1 é\n\t// 195\n}\n",
+      "expected_behavior": "Prints 6, 5, 1 é, and 195: the string has six bytes and five runes, é starts at byte 1, and its first byte is 0xC3.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-spec-127",
+        "go-examples-1275"
+      ]
+    },
+    {
       "example_id": "example-stdlib-fmt",
       "version_id": "go1.27",
       "related_entity": "stdlib-fmt",
@@ -2996,6 +3493,159 @@
       ]
     },
     {
+      "example_id": "example-stdlib-strings",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-strings",
+      "purpose": "Split, search, and join strings.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc Example() {\n\twords := strings.Fields(\" a  b c \")\n\tfmt.Println(words, strings.Contains(\"gopher\", \"go\"), strings.Join(words, \"-\"))\n\t// Output: [a b c] true a-b-c\n}\n",
+      "expected_behavior": "Prints [a b c] true a-b-c: Fields splits on runs of spaces and Join puts the words back together with a separator.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-strconv",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-strconv",
+      "purpose": "Parse an integer, report a parse error, and quote a string.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc Example() {\n\tn, err := strconv.Atoi(\"42\")\n\tfmt.Println(n+1, err)\n\t_, err = strconv.Atoi(\"4x2\")\n\tfmt.Println(err)\n\tfmt.Println(strconv.Quote(\"hi\"))\n\t// Output:\n\t// 43 <nil>\n\t// strconv.Atoi: parsing \"4x2\": invalid syntax\n\t// \"hi\"\n}\n",
+      "expected_behavior": "Prints 43 <nil>, then the Atoi syntax error, then \"hi\" with its quotes.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-io",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-io",
+      "purpose": "Copy from one io.Reader to an io.Writer through a LimitReader.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"strings\"\n)\n\nfunc Example() {\n\tr := strings.NewReader(\"hello, reader\")\n\tvar b strings.Builder\n\tn, err := io.Copy(&b, io.LimitReader(r, 5))\n\tfmt.Println(n, err, b.String())\n\t// Output: 5 <nil> hello\n}\n",
+      "expected_behavior": "Prints 5 <nil> hello: Copy stops after the five bytes LimitReader allows.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-os",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-os",
+      "purpose": "Detect a missing file with errors.Is and os.ErrNotExist.",
+      "code": "package example\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc Example() {\n\t_, err := os.ReadFile(\"no-such-file.txt\")\n\tfmt.Println(errors.Is(err, os.ErrNotExist))\n\tfmt.Println(len(os.Args) > 0) // os.Args[0] is the program name\n\t// Output:\n\t// true\n\t// true\n}\n",
+      "expected_behavior": "Prints true twice: reading a missing file returns an error that matches os.ErrNotExist, and os.Args always holds the program name.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-sync",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-sync",
+      "purpose": "Protect a shared total with a Mutex and wait for goroutines with a WaitGroup.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc Example() {\n\tvar mu sync.Mutex\n\tvar wg sync.WaitGroup\n\ttotal := 0\n\tfor i := 1; i <= 10; i++ {\n\t\twg.Add(1)\n\t\tgo func(n int) {\n\t\t\tdefer wg.Done()\n\t\t\tmu.Lock()\n\t\t\ttotal += n\n\t\t\tmu.Unlock()\n\t\t}(i)\n\t}\n\twg.Wait()\n\tfmt.Println(total)\n\t// Output: 55\n}\n",
+      "expected_behavior": "Prints 55 in every run: the Mutex serializes the additions and Wait returns after all ten goroutines finish.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-time",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-time",
+      "purpose": "Print a Duration, add it to a Time, and format the result.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc Example() {\n\td := 90 * time.Minute\n\tfmt.Println(d, d.Hours())\n\tt := time.Date(2026, time.December, 16, 9, 30, 0, 0, time.UTC)\n\tfmt.Println(t.Format(time.DateOnly), t.Add(d).Format(\"15:04\"), t.Weekday())\n\t// Output:\n\t// 1h30m0s 1.5\n\t// 2026-12-16 11:00 Wednesday\n}\n",
+      "expected_behavior": "Prints 1h30m0s 1.5, then 2026-12-16 11:00 Wednesday: layouts are written using the reference time.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-testing",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-testing",
+      "purpose": "Write a table-driven test with subtests next to an Example, both run by go test.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc TestFields(t *testing.T) {\n\ttests := []struct {\n\t\tin   string\n\t\twant int\n\t}{{\"a b\", 2}, {\"\", 0}, {\" x \", 1}}\n\tfor _, tc := range tests {\n\t\tt.Run(tc.in, func(t *testing.T) {\n\t\t\tif got := len(strings.Fields(tc.in)); got != tc.want {\n\t\t\t\tt.Errorf(\"len(Fields(%q)) = %d, want %d\", tc.in, got, tc.want)\n\t\t\t}\n\t\t})\n\t}\n}\n\nfunc Example() {\n\tfmt.Println(testing.Testing()) // true while go test runs this code\n\t// Output: true\n}\n",
+      "expected_behavior": "go test runs TestFields's three subtests, which pass, and the Example, which prints true.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-maps",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-maps",
+      "purpose": "Collect a map's keys in sorted order, clone the map, and compare two maps.",
+      "code": "package example\n\nimport (\n\t\"fmt\"\n\t\"maps\"\n\t\"slices\"\n)\n\nfunc Example() {\n\tm := map[string]int{\"b\": 2, \"a\": 1}\n\tkeys := slices.Sorted(maps.Keys(m))\n\tc := maps.Clone(m)\n\tc[\"c\"] = 3\n\tfmt.Println(keys, len(m), len(c), maps.Equal(m, c))\n\t// Output: [a b] 2 3 false\n}\n",
+      "expected_behavior": "Prints [a b] 2 3 false: the keys come back sorted, and changing the clone leaves the original unchanged.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-stdlib-cmp",
+      "version_id": "go1.27",
+      "related_entity": "stdlib-cmp",
+      "purpose": "Compare ordered values and pick the first non-zero value with Or.",
+      "code": "package example\n\nimport (\n\t\"cmp\"\n\t\"fmt\"\n)\n\nfunc Example() {\n\tfmt.Println(cmp.Compare(1, 2), cmp.Compare(\"b\", \"a\"), cmp.Or(\"\", \"default\"))\n\t// Output: -1 1 default\n}\n",
+      "expected_behavior": "Prints -1 1 default: Compare returns -1 or +1 by order, and Or skips the zero value \"\".",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-stdlib-127",
+        "go-examples-1275"
+      ]
+    },
+    {
       "example_id": "example-tool-go",
       "version_id": "go1.27",
       "related_entity": "tool-go",
@@ -3055,6 +3705,23 @@
       "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tname := \"gopher\"\n\tfmt.Printf(\"hello %d\\n\", name)\n}\n",
       "expected_behavior": "The program compiles, but `go vet .` in its module exits with an error and reports: fmt.Printf format %d has arg name of wrong type string",
       "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-15 (docs/reviews/go-knowledge-examples-1.1.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "tests/sandbox/test_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "go-command-127",
+        "go-examples-1275"
+      ]
+    },
+    {
+      "example_id": "example-tool-go-modules",
+      "version_id": "go1.27",
+      "related_entity": "tool-go-modules",
+      "purpose": "Declare a module path and go version in go.mod and read them back with go list.",
+      "code": "module example.com/greet\n\ngo 1.27\n",
+      "expected_behavior": "Running go list -m -f '{{.Path}} {{.GoVersion}}' in a module with this go.mod prints the module path and go version. Output:\nexample.com/greet 1.27",
+      "source_attribution": "Written for OpenApprentice with AI assistance; reviewed by ChrisJokinen on 2026-12-16 (docs/reviews/go-knowledge-entities-1.4.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "tests/sandbox/test_example_runs.py",
@@ -3170,14 +3837,14 @@
     ],
     "areas": [
       {"area_id": "language_metadata", "status": "complete_for_declared_scope", "notes": "Metadata is limited to cited high-level facts and one known Go toolchain implementation."},
-      {"area_id": "version_history", "status": "partially_represented", "notes": "Snapshots are Go 1.18, 1.23, 1.26, and 1.27. Historical states cite each version's specification and source tree; an entity absent from a version stays unknown, with the reason. Go 1.19-1.22, 1.24, and 1.25 are not modeled, so changes there (for example per-iteration loop variables in 1.22 and encoding/json/v2 as an experiment in 1.25) appear only in notes. Language and tool changes are recorded for 1.26 and 1.27; tool changes in 1.18 and 1.23 are not. The release notes of the four versions deprecate or remove no modeled entity."},
+      {"area_id": "version_history", "status": "partially_represented", "notes": "Snapshots are Go 1.18, 1.23, 1.26, and 1.27. Historical states cite each version's specification and source tree; an entity absent from a version stays unknown, with the reason. Go 1.19-1.22, 1.24, and 1.25 are not modeled, so changes there (for example the maps and cmp packages and the clear, min, and max built-ins in 1.21, per-iteration loop variables in 1.22, and encoding/json/v2 as an experiment in 1.25) appear only in notes. Language and tool changes are recorded for 1.26 and 1.27; tool changes in 1.18 and 1.23 are not. The release notes of the four versions deprecate or remove no modeled entity."},
       {"area_id": "fundamental_features", "status": "evidence_incomplete", "notes": "Selected features are documented for Go 1.27 and traced to the go1.18, go1.23, and go1.26 specifications; behavior between modeled versions is not reconstructed."},
       {"area_id": "syntax", "status": "partially_represented", "notes": "Selected grammar references and illustrative syntax only; no complete grammar ingestion."},
-      {"area_id": "semantics", "status": "partially_represented", "notes": "Selected rules only; memory-model and runtime guarantees are not exhaustively modeled."},
+      {"area_id": "semantics", "status": "partially_represented", "notes": "Selected rules, including constant expressions, conversions, zero values, and method sets; memory-model and runtime guarantees are not exhaustively modeled."},
       {"area_id": "type_system", "status": "partially_represented", "notes": "Selected type entities and relationships; compatibility and inference rules are incomplete."},
-      {"area_id": "standard_library", "status": "partially_represented", "notes": "Selected package overviews only; this does not represent the full standard library or member API signatures."},
+      {"area_id": "standard_library", "status": "partially_represented", "notes": "Overviews of 17 selected packages (fmt, errors, context, net/http, reflect, slices, iter, encoding/json/v2, strings, strconv, io, os, sync, time, testing, maps, and cmp); this does not represent the full standard library or member API signatures."},
       {"area_id": "apis", "status": "not_started", "notes": "Individual package members and complete signatures are not populated."},
-      {"area_id": "toolchains", "status": "partially_represented", "notes": "Roles of selected official Go tools are documented; implementation matrices and tool-specific behavior are not."},
+      {"area_id": "toolchains", "status": "partially_represented", "notes": "Roles of selected official Go tools and of Go modules and go.mod are documented; implementation matrices and tool-specific behavior are not."},
       {"area_id": "concepts_and_relationships", "status": "partially_represented", "notes": "Selected Go mappings to shared programming concepts, and technical dependencies the specification states, each scoped to the versions whose specification states it. No learning sequence is encoded: technical dependencies are not curriculum prerequisites. Standard-library and toolchain dependencies are not modeled."},
       {"area_id": "evidence", "status": "verified_for_selected_scope", "notes": "Claims cite retrieved official sources; source hashes and source retrieval timestamps are unavailable."},
       {"area_id": "behavioral_verification", "status": "partially_represented", "notes": "Each entity's example runs on go1.27.5 and passes; an example verifies only what it shows, not the entity's complete semantics, so no entity is marked behaviorally verified. Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."},

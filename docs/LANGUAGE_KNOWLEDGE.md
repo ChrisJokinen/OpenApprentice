@@ -251,9 +251,9 @@ modeled language features and is not embedded as a universal fact.
 | Selected Go 1.18, 1.23, 1.26, 1.27 history | Populated, evidence-backed | Representative snapshots, not every release. Historical states cite each version's specification and source tree; Go 1.19–1.22, 1.24, and 1.25 are not modeled |
 | Generics, iterator functions, generic methods, `new` initializer | Populated, evidence-backed | Release boundaries follow official release notes |
 | Fundamentals, syntax, semantics, and types | Partially represented | Go 1.27 specification references, traced to the go1.18, go1.23, and go1.26 specifications; an entity absent from a version stays unknown, with the reason |
-| Standard library | Partially represented | Selected package overviews only; no complete member API inventory |
-| Tooling | Populated, evidence-backed | Selected official tool roles; no compiler/implementation matrix |
-| Concepts and relationships | Partially represented | Selected concept mappings and 22 technical dependencies the specification states, each scoped to the versions whose specification states it; no learning sequence, and no standard-library or toolchain dependencies |
+| Standard library | Partially represented | Overviews of 17 selected packages; no complete member API inventory |
+| Tooling | Populated, evidence-backed | Selected official tool roles and Go modules (`go.mod`); no compiler/implementation matrix |
+| Concepts and relationships | Partially represented | Selected concept mappings and 23 technical dependencies the specification states, each scoped to the versions whose specification states it; no learning sequence, and no standard-library or toolchain dependencies |
 | Behavioral verification | Partially represented | Each entity's example passes on go1.27.5 (evidence `go-examples-1275`). An example verifies only what it shows, so no entity is marked behaviorally verified. Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
 | Examples | Verified for the selected scope | One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0; none is copied from the Go documentation. Earlier versions have no examples |
 | Language and tool changes | Populated for Go 1.26 and 1.27 | Language changes and go command, go test, gofmt, and go vet behavior changes from the release notes; tool changes in 1.18 and 1.23 are not recorded |
@@ -308,6 +308,33 @@ and that version's specification contains the statement, and it cites that
 specification. None is a learning sequence: the curriculum generator lists
 them as unresolved relationships for review and derives no prerequisites from
 them. Learning order stays in curricula (Q-067).
+
+### Entities added in 1.4.0
+
+Metadata version 1.4.0 adds 16 entities (Q-070), for 72 in all:
+
+- Language fundamentals: constant expressions and `iota`; strings, bytes, and
+  runes; built-in functions; conversions; zero values; method sets.
+- Packages: `strings`, `strconv`, `io`, `os`, `sync`, `time`, `testing`,
+  `maps`, and `cmp`.
+- Tooling: Go modules and `go.mod`.
+
+Version states:
+
+- Fundamentals cite each version's specification.
+- Packages and `go.mod` cite each tag's source tree. For go1.27, they cite the
+  package index or the go command reference.
+- `maps` and `cmp` stay unknown in go1.18, because they arrived in Go 1.21,
+  which is not modeled.
+
+Examples:
+
+- Each new entity has a verified example.
+- The `go.mod` example is a `go.mod` file that `go list -m` reads.
+
+One relationship links interface satisfaction to method sets. Curriculum 0.3.0
+and competency taxonomy 1.1.0 cover the new entities
+([review](reviews/go-knowledge-entities-1.4.0.md)).
 
 ## Adding another language
 

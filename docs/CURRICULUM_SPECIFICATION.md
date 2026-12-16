@@ -12,7 +12,7 @@ The Go proposal targets **only go1.27**. Its coverage is limited to the
 entities and evidence in the checked-in Language Knowledge Model (LKM); it
 does not establish coverage of all Go language rules or library APIs. See
 [Language Knowledge Model](LANGUAGE_KNOWLEDGE.md) for the source model and
-its limitations. Two revisions are bundled. Each ships a project approval
+its limitations. Three revisions are bundled. Each ships a project approval
 record (see
 [Project approval of bundled revisions](#project-approval-of-bundled-revisions)).
 
@@ -29,10 +29,22 @@ record (see
   - it requires `fmt` and `errors`;
   - its specialization paths hold every related objective.
 
-  It keeps the same 56 objective IDs (Q-058), so the competency taxonomy and
-  the shipped assessments apply to it unchanged. As the latest revision, it is
-  what commands use when no version is given. A locally generated revision
-  continues from it as 0.2.1. Local generation only increments the patch
+  It keeps the same 56 objective IDs (Q-058), so competency taxonomy 1.0.0
+  and the shipped assessments apply to it unchanged.
+- **0.3.0** adds an objective for each of the 16 entities in knowledge
+  metadata 1.4.0 and carries a snapshot of that model. It was approved on
+  2026-12-16 ([review](reviews/go-knowledge-entities-1.4.0.md)). Compared with
+  0.2.0:
+  - the 56 objectives keep their IDs and authored fields, and only their
+    knowledge references are refreshed;
+  - 33 new justified prerequisites bring the total to 95;
+  - interface satisfaction now requires method sets;
+  - the core path still leaves out every standard-library package except
+    `fmt` and `errors`.
+
+  Competency taxonomy 1.1.0 maps it. As the latest revision, 0.3.0 is what
+  commands use when no version is given. A locally generated revision
+  continues from it as 0.3.1. Local generation only increments the patch
   number, so it never produces a bundled version.
 
 ## Domain and interchange
@@ -233,16 +245,17 @@ unless `--version` is supplied.
 
 ## Go proposal coverage
 
-The bundled revision contains 56 objectives mapped one-to-one to 56 known Go
-1.27 LKM entities, grouped into six modules: shared concepts, language
-mechanics/semantics, types, language features, standard library, and toolchain.
+The latest bundled revision, 0.3.0, contains 72 objectives mapped one-to-one
+to the 72 known Go 1.27 LKM entities of metadata 1.4.0. They are grouped into
+six modules: shared concepts, language mechanics/semantics, types, language
+features, standard library, and toolchain.
 It has six paths, including shared core and concept-focused alternatives.
 Referenced evidence is limited to the LKM's official specification and
 documentation records; their source retrieval timestamps and hashes are
-missing. Its knowledge snapshot has no feature-level behavioral verification
-and no examples; the current knowledge model's verified examples (metadata
-1.1.0), per-version history (1.2.0), and technical relationships
-(1.3.0) came later. Package overviews are not full API knowledge.
+missing. 0.1.0 and 0.2.0 snapshot metadata 1.0.0, which has no examples.
+0.3.0 snapshots 1.4.0, which has one verified example per entity, per-version
+history, and technical relationships. No entity is marked behaviorally
+verified. Package overviews are not full API knowledge.
 
 Entire grammar coverage, complete standard-library APIs, detailed testing and
 debugging skills, synchronization patterns, performance guarantees,
