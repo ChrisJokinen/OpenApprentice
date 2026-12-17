@@ -609,3 +609,12 @@ work_016_assessments_session:
     - "build/work016e/ (not shipped): assess.py writes the ten definitions (--approved for the reviewed state); ref/ holds the reference solutions run on golang:1.27.5."
     - "Tests: tests/unit/test_assessment_coverage.py (AC-1..AC-4); test_assessment_catalog.py checks each definition against its taxonomy version and imports the highest version."
     - "Maintainer review on 2026-12-16: batch 1 (new definitions) and batch 2 (revisions) approved; Truncate replaced with Reverse in the strings definition; docs/reviews/go-assessments-1.1.0.md."
+
+work_016_close_session:
+  id: work-016-close-2026-12-17
+  branch: chore/close-work-016
+  status: done
+  decisions: "Q-074 (close WORK-016; package member APIs move to WORK-021), 2026-12-17."
+  done:
+    - "WORK-016 status done after five slices (FEATURE-030, FEATURE-032..FEATURE-035; FEATURE-031 was its generator-wording side PR)."
+    - "WORK-021 proposed: Go package members and signatures, to be scoped first."

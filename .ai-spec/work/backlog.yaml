@@ -7,9 +7,9 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-10"
+  updated_on: "2026-12-17"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-021
+  next_free_id: WORK-022
 
 items:
   - id: WORK-001
@@ -179,9 +179,9 @@ items:
     rules: [BUSINESS-005]
     blocked_by: []
     order: 4
-    status: in_progress
+    status: done
     feature: FEATURE-030
-    note: "Sliced (Q-060). Slice 1, FEATURE-030: one verified, CC-BY-4.0 example per entity (Q-061), checked by go test in the pinned golang:1.27.5 image. Slice 2, FEATURE-032: go1.18, go1.23, and go1.26 states from per-version sources and the Go 1.26 and 1.27 changes (Q-064, Q-065); no modeled entity is deprecated; versions between snapshots are a gap (Q-066). Slice 3, FEATURE-033: 22 spec-backed technical relationships, scoped per version (Q-067, Q-068); no learning sequence. Slice 4, FEATURE-034: 16 new entities (Q-069, Q-070) with curriculum 0.3.0 and taxonomy 1.1.0, shipped as a versioned file beside 1.0.0 (Q-071). Slice 5, FEATURE-035: assessments for the new objectives, three new definitions and seven 1.1.0 revisions (Q-072, Q-073). Remaining: package member APIs. The generator wording is a separate pull request (Q-062): FEATURE-031, templates only (Q-063)."
+    note: "Sliced (Q-060). Slice 1, FEATURE-030: one verified, CC-BY-4.0 example per entity (Q-061), checked by go test in the pinned golang:1.27.5 image. Slice 2, FEATURE-032: go1.18, go1.23, and go1.26 states from per-version sources and the Go 1.26 and 1.27 changes (Q-064, Q-065); no modeled entity is deprecated; versions between snapshots are a gap (Q-066). Slice 3, FEATURE-033: 22 spec-backed technical relationships, scoped per version (Q-067, Q-068); no learning sequence. Slice 4, FEATURE-034: 16 new entities (Q-069, Q-070) with curriculum 0.3.0 and taxonomy 1.1.0, shipped as a versioned file beside 1.0.0 (Q-071). Slice 5, FEATURE-035: assessments for the new objectives, three new definitions and seven 1.1.0 revisions (Q-072, Q-073). Closed 2026-12-17 by the developer (Q-074): package member APIs moved to WORK-021. The generator wording is a separate pull request (Q-062): FEATURE-031, templates only (Q-063)."
 
   - id: WORK-017
     title: PHP language adapter plugin
@@ -227,3 +227,13 @@ items:
     status: done
     feature: FEATURE-028
     note: "Follow the pilot's format (approved 2026-12-11). Fold in the 1.0.1 instruction notes in docs/reviews/go-assessment-pilot-1.0.0.md, as new versions, never edits to 1.0.0. Run reference solutions under go test before review. Each definition needs the maintainer's review in its pull request before it becomes draft (Q-023)."
+
+  - id: WORK-021
+    title: Model Go standard-library package members and signatures
+    why: "The knowledge model's apis area is not_started: the 17 modeled packages are overviews, with no member API inventory or signatures (docs/LANGUAGE_KNOWLEDGE.md). Split from WORK-016 when it closed (Q-074)."
+    success_criteria: [4]
+    rules: [BUSINESS-005]
+    blocked_by: []
+    depends_on: [WORK-016]
+    status: proposed
+    note: "Needs scoping before discovery passes: which packages and members (a curated set, such as the members existing objectives name, rather than a full inventory); whether the Go source tree's api/go1.N.txt files are the per-version evidence; and whether API entities get curriculum objectives, which would need a new curriculum and taxonomy revision."
