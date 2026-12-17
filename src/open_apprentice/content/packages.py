@@ -286,6 +286,66 @@ def _mappings(value: object) -> Iterable[dict[str, object]]:
             yield from _mappings(item)
 
 
+def write_manifest(path: Path) -> tuple[str, ...]:
+    """Rewrite the manifest's files list from the package's content files.
+
+    The other fields keep their values and order. Nothing is written when a
+    file is a symbolic link, outside the layout, or too large.
+    """
+    from open_apprentice.environment import atomic_write
+
+    root = Path(path)
+    if root.is_symlink() or not root.is_dir():
+        raise ContentPackageError(str(root), ["the package is not a directory"])
+    manifest_path = root / MANIFEST
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise ContentPackageError(str(root), [f"no {MANIFEST} at the package root"])
+    try:
+        with manifest_path.open("rb") as manifest_file:
+            data = manifest_file.read(MAX_FILE_BYTES + 1)
+        if len(data) > MAX_FILE_BYTES:
+            raise ContentPackageError(
+                str(root), [f"{MANIFEST}: larger than {MAX_FILE_BYTES} bytes"]
+            )
+        manifest: object = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ContentPackageError(str(root), [f"{MANIFEST}: not valid JSON"]) from exc
+    except OSError as exc:
+        raise ContentPackageError(
+            str(root), [f"{MANIFEST}: unreadable: {exc.strerror or exc}"]
+        ) from exc
+    if not isinstance(manifest, dict):
+        raise ContentPackageError(str(root), [f"{MANIFEST}: not a JSON object"])
+    problems: list[str] = []
+    files: list[dict[str, str]] = []
+    for directory, subdirectories, names in os.walk(root, followlinks=False):
+        base = Path(directory)
+        subdirectories[:] = sorted(name for name in subdirectories if not _hidden(name))
+        for name in sorted([*subdirectories, *names]):
+            entry = base / name
+            relative = entry.relative_to(root).as_posix()
+            if _hidden(name) or relative == MANIFEST:
+                continue
+            if entry.is_symlink():
+                problems.append(f"{relative}: symbolic link")
+            elif entry.is_file():
+                if not any(pattern.fullmatch(relative) for pattern, _ in _KINDS):
+                    problems.append(f"{relative}: not a content file; use {_LAYOUT}")
+                elif entry.stat().st_size > MAX_FILE_BYTES:
+                    problems.append(f"{relative}: larger than {MAX_FILE_BYTES} bytes")
+                else:
+                    digest = hashlib.sha256(entry.read_bytes()).hexdigest()
+                    files.append({"path": relative, "sha256": digest})
+    if problems:
+        raise ContentPackageError(str(root), problems)
+    files.sort(key=lambda item: item["path"])
+    manifest["files"] = files
+    atomic_write(
+        manifest_path, json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    )
+    return tuple(item["path"] for item in files)
+
+
 def _require_label(package: ContentPackage, label: str, source: Path) -> None:
     if package.label != label:
         raise ContentPackageError(
@@ -459,11 +519,19 @@ def _listed_files(
     return listed
 
 
+def _hidden(name: str) -> bool:
+    """Hidden paths, such as .git/, are never read, listed, or installed."""
+    return name.startswith(".")
+
+
 def _unlisted_entries(root: Path, listed: set[str]) -> list[str]:
     problems: list[str] = []
     for directory, subdirectories, names in os.walk(root, followlinks=False):
         base = Path(directory)
+        subdirectories[:] = [name for name in subdirectories if not _hidden(name)]
         for name in sorted([*subdirectories, *names]):
+            if _hidden(name):
+                continue
             path = base / name
             relative = path.relative_to(root).as_posix()
             if path.is_symlink():
