@@ -947,3 +947,27 @@ questions:
     decided_by: developer
     date: "2026-12-17"
     follow_up: [WORK-013]
+
+  - id: Q-080
+    category: scope
+    question: "What does `apprentice content remove` do when a learner's records still use the package?"
+    answer: >-
+      It refuses, lists every use, and removes nothing. There is no force
+      option. Imported assessments and applied taxonomies are copies and do
+      not count as uses.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]
+
+  - id: Q-081
+    category: architecture
+    question: "How does `content remove` find what uses a package?"
+    answer: >-
+      By scanning every record file that `records check` walks for a
+      curriculum_id and curriculum_version naming one of the package's
+      curricula, or a language_id naming a language it adds a knowledge
+      model for, plus other installed packages that depend on it. Not by a
+      per-store method, which a new record kind could miss.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]

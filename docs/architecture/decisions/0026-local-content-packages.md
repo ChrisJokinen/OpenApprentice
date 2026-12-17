@@ -6,7 +6,9 @@ Accepted by the maintainer on 2026-12-17 for work item WORK-013, from the
 decisions recorded as AI specification questions Q-075 to Q-078. Accepting
 it does not approve the content of any package. Amended by the maintainer the
 same day (Q-079, conflict C-011): packages install under `content/`, not
-`courses/`, which keeps the course registry.
+`courses/`, which keeps the course registry. Amended again by the maintainer
+the same day (Q-080, Q-081): `content remove` removes a package that nothing
+uses, and `content manifest` writes a package's file list.
 
 ## Context
 
@@ -108,11 +110,11 @@ no matching record follows the local review lifecycle of ADR 0015.
   digest never changes underneath a learner.
 - A package's approval record is a statement by the package's authors. It
   is reviewed outside the project and is not an authenticated signature.
-- No command removes a package. Deleting its folder by hand can make a
-  learner's stored records refer to content that is gone; a later decision
-  can add safe removal.
-- Out of scope for the first slice (Q-078):
-  - removing a package;
+- `content remove` refuses while a learner's records or another installed
+  package use the package (Q-080). It finds uses by scanning every record
+  file for the package's curricula and languages (Q-081). Deleting a
+  package's folder by hand still skips that check.
+- Out of scope (Q-078; removal added by Q-080):
   - downloading packages;
   - Markdown lessons;
   - moving the bundled Go content into a package;

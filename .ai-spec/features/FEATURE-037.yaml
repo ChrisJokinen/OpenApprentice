@@ -1,0 +1,72 @@
+id: FEATURE-037
+name: "Remove content packages and write manifests"
+status: approved
+approval: approved          # design approved by the maintainer 2026-12-17 (Q-080, Q-081); ADR 0026 amended
+created: "2026-12-17"
+work_item: WORK-013
+
+purpose: >
+  Let a learner remove an installed content package without leaving their
+  records referring to content that is gone, and let a package author build
+  the manifest's file list instead of computing sha256 digests by hand
+  (success criterion 5; ADR 0026).
+
+charter_success_criteria: [5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-080, Q-081]
+review: "Design approved by the maintainer on 2026-12-17; ADR 0026 amended the same day."
+
+applicable_rules:
+  business: [BUSINESS-013]
+  security: [SECURITY-009]
+  architecture: [ARCH-005]
+
+design: >
+  ADR 0026 (amended). content remove LABEL holds the mutation lock, refuses
+  while anything uses the package, and otherwise renames the package
+  directory away and deletes it. A use is a record under the environment
+  (the files records check walks) holding a curriculum_id and
+  curriculum_version naming a packaged curriculum or a language_id naming a
+  language the package adds a knowledge model for, or another installed
+  package that fails its checks without it. A package that already fails its
+  checks is removed without the scan. content manifest PATH needs an
+  existing content-package.json, rewrites only its files list (sorted, with
+  sha256 digests), ignores hidden paths, refuses links and files outside the
+  layout, writes atomically, and then reports the package's validation.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "an installed package whose curriculum or language a record names"
+    when: "content remove runs"
+    then: "it is refused, every use is listed by file, and the package stays installed"
+  - id: AC-2
+    given: "an installed package nothing uses"
+    when: "content remove runs"
+    then: "the package directory is gone and content list no longer shows it"
+  - id: AC-3
+    given: "another installed package that uses this package's content"
+    when: "content remove runs"
+    then: "it is refused and names the dependent package"
+  - id: AC-4
+    given: "an installed package that fails its checks"
+    when: "content remove runs"
+    then: "it is removed without the record scan"
+  - id: AC-5
+    given: "a package directory with a manifest whose files list is empty or stale"
+    when: "content manifest runs"
+    then: "files lists every content file sorted by path with its sha256, other fields keep their values and order, hidden paths are ignored, and a second run changes nothing"
+  - id: AC-6
+    given: "a package with a symbolic link or a file outside the layout, or no manifest"
+    when: "content manifest runs"
+    then: "it is refused with every problem named and the manifest is unchanged"
+
+out_of_scope:
+  - "Downloading packages."
+  - "Markdown lessons."
+  - "Moving the bundled Go content into a package."
+  - "Signatures."
+
+dependencies: [FEATURE-036]
+decisions: [docs/architecture/decisions/0026-local-content-packages.md]
