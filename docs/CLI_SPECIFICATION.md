@@ -98,7 +98,9 @@ apprentice [--path ENVIRONMENT] statistics summary|language|curriculum
 apprentice [--path ENVIRONMENT] privacy status|inspect|settings|telemetry
                      |pending|preview|clear-pending|export
 apprentice content validate PACKAGE_DIRECTORY
+apprentice content manifest PACKAGE_DIRECTORY
 apprentice [--path ENVIRONMENT] content install PACKAGE_DIRECTORY
+apprentice [--path ENVIRONMENT] content remove PACKAGE_ID@VERSION
 apprentice [--path ENVIRONMENT] content list
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
@@ -360,9 +362,11 @@ directory or student history.
 
 ### Content packages
 
-`content validate`, `content install`, and `content list` check, install, and
-list local content packages (ADR 0026). `content validate` needs no
-environment. An installed package is a copy under `content/`, separate from
+`content validate`, `content install`, `content remove`, and `content list`
+check, install, remove, and list local content packages (ADR 0026).
+`content manifest` writes a package's file list for its author. `content
+validate` and `content manifest` need no environment. `content remove`
+refuses while records or another installed package use the package. An installed package is a copy under `content/`, separate from
 the course registry. The format, checks, and loading rules are in
 [Content packages](CONTENT_PACKAGES.md).
 

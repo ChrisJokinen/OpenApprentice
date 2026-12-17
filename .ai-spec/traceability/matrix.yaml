@@ -359,3 +359,14 @@ links:
       - tests/unit/test_content_packages.py
       - tests/unit/test_content_loading.py
     status: implemented
+  - feature: FEATURE-037
+    code:
+      - src/open_apprentice/content/packages.py
+      - src/open_apprentice/content/__init__.py
+      - src/open_apprentice/cli/content.py
+      - src/open_apprentice/cli/app.py
+      - src/open_apprentice/records/migration.py
+    tests:
+      - tests/unit/test_content_remove.py
+      - tests/unit/test_content_manifest.py
+    status: implemented

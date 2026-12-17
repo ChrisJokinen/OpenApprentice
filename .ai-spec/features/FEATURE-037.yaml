@@ -1,6 +1,6 @@
 id: FEATURE-037
 name: "Remove content packages and write manifests"
-status: approved
+status: implemented
 approval: approved          # design approved by the maintainer 2026-12-17 (Q-080, Q-081); ADR 0026 amended
 created: "2026-12-17"
 work_item: WORK-013

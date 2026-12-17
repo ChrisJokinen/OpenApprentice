@@ -2,9 +2,9 @@
 
 A content package adds language content to OpenApprentice without a framework
 release. It can add knowledge models, curricula, competency taxonomies, and
-assessments (ADR 0026, FEATURE-036). Package content is untrusted data
-(SECURITY-009): only JSON is read, nothing in a package is executed, and every
-check runs again in every command that reads the package.
+assessments (ADR 0026, FEATURE-036, FEATURE-037). Package content is untrusted
+data (SECURITY-009): only JSON is read, nothing in a package is executed, and
+every check runs again in every command that reads the package.
 
 ## Layout
 
@@ -67,21 +67,51 @@ when any of these is true:
   (Q-077): the same curriculum, taxonomy, or assessment ID and version, or a
   knowledge model for a language that already has one.
 
+## Writing the manifest
+
+Write `content-package.json` with every field except the file list, then run:
+
+```sh
+apprentice content manifest ./my-package
+```
+
+It replaces `files` with every content file in the package, sorted by path,
+with its digest. The other fields keep their values and order. Hidden paths,
+such as `.git/`, are ignored. A symbolic link, a file outside the layout, or
+a file over 16 MiB is refused, and nothing is written. The command then runs
+the same checks as `content validate` and reports what is still wrong. Run
+it again after every change to a content file.
+
 ## Installing and listing
 
 ```sh
 apprentice content validate ./my-package
 apprentice content install ./my-package
 apprentice content list
+apprentice content remove my-package@1.0.0
 ```
 
 `content install` runs the same checks against the bundled and installed
 content. It then copies the package to
 `.apprentice/content/<package_id>/<version>/`, and refuses a package that is
 already installed. Getting a package from Git is your own clone: the command
-reads only the local directory and makes no network calls (Q-075). There is
-no command to remove a package yet. Deleting its folder by hand can leave
-your records referring to content that is gone.
+reads only the local directory and makes no network calls (Q-075). Hidden paths in the package, such as `.git/`, are not checked or copied.
+
+`content remove` takes the label `content list` shows. It refuses while
+anything still uses the package, lists each use, and removes nothing (Q-080).
+A use is either of these (Q-081):
+
+- a record in your environment that names one of the package's curricula
+  and its version, such as a learning plan, an assignment, or the review
+  history of that curriculum, or that names a language the package adds a
+  knowledge model for;
+- another installed package that fails its checks without this one.
+
+Imported assessments and applied taxonomies are copies, so they do not stop
+a removal. A package that already fails its checks is removed without this
+search, because nothing can be using its content. Deleting a package's
+folder by hand skips these checks and can leave your records referring to
+content that is gone.
 
 The course registry (`apprentice course`) is separate: registering a course
 does not install content, and installing content does not register a course
@@ -128,7 +158,6 @@ without a record starts as `draft` and follows the local review lifecycle.
 
 ## Not included yet
 
-- removing a package;
 - downloading packages;
 - Markdown lessons;
 - moving the bundled Go content into a package;

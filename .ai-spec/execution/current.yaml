@@ -640,8 +640,12 @@ work_013_content_remove_session:
   id: work-013-content-remove-2026-12-17
   branch: feature/work-013-content-remove-manifest
   feature: FEATURE-037
-  status: in_progress
+  status: done
   discovery:
     - "Observed: imported assessments are copied to assessments/definitions/ and applied taxonomies into competency/profile.json, so removing their package leaves those records whole."
     - "Observed: adaptive learning plans, assignments, feedback reports, refresher plans, and curriculum review events store curriculum_id and curriculum_version."
   decisions: "Q-080 (refuse while used), Q-081 (record scan); ADR 0026 amended 2026-12-17."
+  done:
+    - "open_apprentice.content: remove_package (lock, record scan, dependent packages, rename-then-delete) and write_manifest; validate ignores hidden paths."
+    - "apprentice content remove ID@VERSION and content manifest PATH; records.migration exposes walk_records and parse_record."
+    - "Tests: tests/unit/test_content_remove.py (AC-1..AC-4), tests/unit/test_content_manifest.py (AC-5, AC-6)."
