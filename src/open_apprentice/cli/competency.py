@@ -118,7 +118,7 @@ def _validated_taxonomy(
     environment: LocalEnvironment, taxonomy_id: str
 ) -> TaxonomyDocument:
     """Load a bundled taxonomy and check it against the curriculum it names."""
-    document = BundledTaxonomyStore().get(taxonomy_id)
+    document = BundledTaxonomyStore(environment).get(taxonomy_id)
     curricula = LocalCurriculumStore(environment)
     curriculum = curricula.get(document.curriculum_id, document.curriculum_version)
     validate_taxonomy_document(
@@ -130,7 +130,7 @@ def _validated_taxonomy(
 def _run_taxonomy(args: argparse.Namespace, environment: LocalEnvironment) -> int:
     action = args.taxonomy_command
     if action == "list":
-        documents = BundledTaxonomyStore().list()
+        documents = BundledTaxonomyStore(environment).list()
         if not documents:
             print("No bundled competency taxonomies.")
         for item in documents:
@@ -143,7 +143,7 @@ def _run_taxonomy(args: argparse.Namespace, environment: LocalEnvironment) -> in
             )
         return 0
     if action == "show":
-        document = BundledTaxonomyStore().get(args.taxonomy_id)
+        document = BundledTaxonomyStore(environment).get(args.taxonomy_id)
         print(f"Taxonomy: {document.version_label}")
         print(f"Name: {document.name}")
         print(f"Language: {document.language_id} {document.language_version}")

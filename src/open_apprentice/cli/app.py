@@ -44,6 +44,11 @@ from open_apprentice.cli.competency import (
     run_insights,
     run_student,
 )
+from open_apprentice.cli.content import (
+    add_content_parser,
+    run_content,
+    run_content_validate,
+)
 from open_apprentice.cli.curriculum import add_curriculum_parser, run_curriculum
 from open_apprentice.cli.environment import (
     add_config_parser,
@@ -139,6 +144,7 @@ def build_parser() -> argparse.ArgumentParser:
         add_language_parser,
         add_knowledge_parser,
         add_curriculum_parser,
+        add_content_parser,
         add_assignment_parser,
         add_assessment_parser,
         add_refresh_parser,
@@ -168,9 +174,14 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     if command_name == "init":
         return run_init(args, interactive, quiet)
     if command_name == "assessment" and args.assessment_command == "catalog":
-        return print_assessment_catalog()
+        catalog_environment = LocalEnvironment(environment_path(args))
+        return print_assessment_catalog(
+            catalog_environment if catalog_environment.is_initialized() else None
+        )
     if command_name == "sandbox":
         return run_sandbox(args)
+    if command_name == "content" and args.content_command == "validate":
+        return run_content_validate(args)
 
     environment = LocalEnvironment(environment_path(args))
     if command_name == "records" and args.records_command in {"check", "migrate"}:
@@ -205,6 +216,8 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return run_assessment(args, environment, interactive)
     elif command_name == "curriculum":
         run_curriculum(args, environment)
+    elif command_name == "content":
+        return run_content(args, environment)
     elif command_name == "refresh":
         run_refresher(args)
     elif command_name == "migrate":

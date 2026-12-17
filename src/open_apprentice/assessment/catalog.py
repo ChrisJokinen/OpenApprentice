@@ -12,7 +12,8 @@ from importlib.resources import files
 from typing import cast
 
 from open_apprentice.assessment.models import Assessment, assessment_from_dict
-from open_apprentice.environment import validate_document
+from open_apprentice.content import installed_documents
+from open_apprentice.environment import LocalEnvironment, validate_document
 from open_apprentice.errors import (
     ConfigurationError,
     InvalidInputError,
@@ -20,12 +21,15 @@ from open_apprentice.errors import (
 )
 
 
-def bundled_assessments() -> tuple[Assessment, ...]:
+def bundled_assessments(
+    environment: LocalEnvironment | None = None,
+) -> tuple[Assessment, ...]:
     """Every shipped definition, ordered by id and version.
 
     A definition that is not valid JSON, fails its schema, is not named
     ``<assessment_id>-<version>.json``, or repeats another's id and version is
-    a packaging error.
+    a packaging error. With an environment, definitions from installed
+    content packages are added (ADR 0026).
     """
     assessments: dict[tuple[str, str], Assessment] = {}
     for name, raw in _bundled_assessment_documents():
@@ -46,14 +50,24 @@ def bundled_assessments() -> tuple[Assessment, ...]:
                 f"Bundled assessment {name} repeats {key[0]}@{key[1]}."
             )
         assessments[key] = assessment
+    for _, item in installed_documents(environment, "assessment"):
+        # The package passed its checks, so nothing here repeats bundled
+        # content (Q-077).
+        assessment = assessment_from_dict(item.document)
+        assessments[(assessment.assessment_id, assessment.version)] = assessment
     return tuple(assessments[key] for key in sorted(assessments))
 
 
-def bundled_assessment(assessment_id: str, version: str | None = None) -> Assessment:
+def bundled_assessment(
+    assessment_id: str,
+    version: str | None = None,
+    *,
+    environment: LocalEnvironment | None = None,
+) -> Assessment:
     """One shipped definition; without a version, the highest one shipped."""
     matches = [
         item
-        for item in bundled_assessments()
+        for item in bundled_assessments(environment)
         if item.assessment_id == assessment_id
         and (version is None or item.version == version)
     ]

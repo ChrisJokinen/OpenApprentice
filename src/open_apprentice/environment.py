@@ -71,6 +71,7 @@ SCHEMAS = {
     "privacy_settings": "privacy-settings.schema.json",
     "content_proposal": "content-proposal.schema.json",
     "aggregate_payload": "aggregate-payload.schema.json",
+    "content_package": "content-package.schema.json",
 }
 
 
@@ -312,8 +313,11 @@ class LocalEnvironment:
     def logs_path(self) -> Path:
         return safe_child(self.control, "logs", "apprentice.log")
 
+    def is_initialized(self) -> bool:
+        return self.control.is_dir() and self.config_path.is_file()
+
     def require_initialized(self) -> None:
-        if not self.control.is_dir() or not self.config_path.is_file():
+        if not self.is_initialized():
             raise MissingConfigurationError(
                 f"No OpenApprentice environment at {self.root}; run `apprentice init`."
             )

@@ -7,7 +7,8 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Protocol, cast
 
-from open_apprentice.environment import atomic_write
+from open_apprentice.content import installed_documents
+from open_apprentice.environment import LocalEnvironment, atomic_write
 from open_apprentice.errors import ConfigurationError, InvalidInputError
 from open_apprentice.knowledge.models import LanguageKnowledge
 
@@ -21,9 +22,25 @@ class KnowledgeStore(Protocol):
 
 
 class JsonKnowledgeStore:
-    """Load packaged JSON models without coupling consumers to file layout."""
+    """Load packaged JSON models without coupling consumers to file layout.
 
-    def list_languages(self) -> tuple[str, ...]:
+    With an environment, models from installed content packages are added
+    to the bundled ones (ADR 0026); without one, only bundled models load.
+    """
+
+    def __init__(self, environment: LocalEnvironment | None = None) -> None:
+        self.environment = environment
+        self._installed: dict[str, dict[str, object]] | None = None
+
+    def _installed_models(self) -> dict[str, dict[str, object]]:
+        if self._installed is None:
+            self._installed = {
+                item.stem: item.document
+                for _, item in installed_documents(self.environment, "knowledge")
+            }
+        return self._installed
+
+    def _bundled_languages(self) -> tuple[str, ...]:
         directory = files("open_apprentice").joinpath("knowledge")
         return tuple(
             sorted(
@@ -33,12 +50,20 @@ class JsonKnowledgeStore:
             )
         )
 
+    def list_languages(self) -> tuple[str, ...]:
+        return tuple(sorted({*self._bundled_languages(), *self._installed_models()}))
+
     def get(self, language_id: str) -> LanguageKnowledge:
-        if language_id not in self.list_languages():
+        if language_id in self._bundled_languages():
+            resource = files("open_apprentice").joinpath(
+                "knowledge", f"{language_id}.json"
+            )
+            with resource.open("r", encoding="utf-8") as model_file:
+                return _load(model_file.read(), f"knowledge model {language_id!r}")
+        installed = self._installed_models().get(language_id)
+        if installed is None:
             raise InvalidInputError(f"No language knowledge model for {language_id!r}.")
-        resource = files("open_apprentice").joinpath("knowledge", f"{language_id}.json")
-        with resource.open("r", encoding="utf-8") as model_file:
-            return _load(model_file.read(), f"knowledge model {language_id!r}")
+        return LanguageKnowledge.from_dict(installed)
 
     def import_file(self, path: Path) -> LanguageKnowledge:
         if path.is_symlink() or not path.is_file():

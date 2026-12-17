@@ -191,6 +191,17 @@ governs) and `local_events`. The record is reviewed through a pull request;
 it is not an authenticated signature. Imported packages never receive a
 project approval.
 
+### Curricula from installed content packages
+
+An installed [content package](CONTENT_PACKAGES.md) can add curricula, their
+knowledge snapshots, and approval records in the same format (ADR 0026). A
+package's record counts when its digest matches, so the curriculum is
+`approved` as with a project approval. `curriculum show` labels it as the
+package's approval, naming the package, and never as a project approval.
+`curriculum history` adds the package label as `source` (Q-076).
+`curriculum show` also prints each revision's source: `bundled`, `local`, or
+the package label.
+
 ## Import, export, and privacy
 
 Export writes one inspectable JSON package including the curriculum, review

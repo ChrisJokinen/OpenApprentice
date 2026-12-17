@@ -331,6 +331,9 @@ rest of the 18 competencies of 1.0.0, and FEATURE-035 the three competencies
 competency maps to in one taxonomy version: 1.0.x definitions follow 1.0.0,
 and the new definitions and the 1.1.0 revisions follow 1.1.0 (Q-072).
 Without `--version`, `import --bundled` takes the highest version shipped.
+With an initialized environment, `assessment catalog` and `import --bundled`
+also include definitions from installed
+[content packages](CONTENT_PACKAGES.md) (ADR 0026).
 
 | Assessment | Competency | Tasks |
 | --- | --- | --- |

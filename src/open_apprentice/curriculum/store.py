@@ -14,6 +14,12 @@ from pathlib import Path
 from typing import Protocol, cast
 from uuid import uuid4
 
+from open_apprentice.content import (
+    ContentFile,
+    ContentPackage,
+    InstalledContent,
+    installed_packages,
+)
 from open_apprentice.curriculum.generation import (
     CurriculumValidationReport,
     knowledge_fingerprint,
@@ -45,7 +51,8 @@ _MAX_IMPORT_BYTES = 5 * 1024 * 1024
 
 @dataclass(frozen=True)
 class ProjectApproval:
-    """The maintainer's packaged approval of one bundled revision (ADR 0024)."""
+    """A packaged approval of one revision: the project's (ADR 0024) or a
+    content package's (ADR 0026)."""
 
     curriculum_id: str
     curriculum_version: str
@@ -54,9 +61,12 @@ class ProjectApproval:
     reviewed_on: str
     method: str
     record: str
+    # None for the project's own approval; the package label for an approval
+    # shipped in an installed content package (ADR 0026, Q-076).
+    source: str | None = None
 
     def to_dict(self) -> dict[str, object]:
-        return {
+        document: dict[str, object] = {
             "curriculum_id": self.curriculum_id,
             "curriculum_version": self.curriculum_version,
             "content_digest": self.content_digest,
@@ -66,6 +76,9 @@ class ProjectApproval:
             "method": self.method,
             "record": self.record,
         }
+        if self.source is not None:
+            document["source"] = self.source
+        return document
 
 
 class CurriculumStore(Protocol):
@@ -120,7 +133,8 @@ class LocalCurriculumStore:
         knowledge_store: JsonKnowledgeStore | None = None,
     ) -> None:
         self.environment = environment
-        self.knowledge_store = knowledge_store or JsonKnowledgeStore()
+        self.knowledge_store = knowledge_store or JsonKnowledgeStore(environment)
+        self._installed: InstalledContent | None = None
         self.root = environment.curricula_path
         self.snapshots = safe_child(self.root, "knowledge-snapshots")
         self._approvals: dict[tuple[str, str], ProjectApproval] | None = None
@@ -146,12 +160,14 @@ class LocalCurriculumStore:
                             f"Unsafe curriculum package: {package_path}"
                         )
                     packages.append(self._load_package(package_path))
+        # A local revision replaces a bundled or installed one with the same
+        # key; review history applies only to the revision that is kept.
         latest: dict[tuple[str, str], Curriculum] = {}
         for curriculum in packages:
             latest[(curriculum.curriculum_id, curriculum.curriculum_version)] = (
-                self._with_effective_status(curriculum)
+                curriculum
             )
-        return tuple(latest[key] for key in sorted(latest))
+        return tuple(self._with_effective_status(latest[key]) for key in sorted(latest))
 
     def get(self, curriculum_id: str, version: str | None = None) -> Curriculum:
         if not valid_curriculum_id(curriculum_id):
@@ -278,12 +294,11 @@ class LocalCurriculumStore:
                 "snapshots",
                 curriculum.knowledge_snapshot_ref.removeprefix("sha256:") + ".json",
             )
-            if not resource.is_file():
-                raise InvalidInputError(
-                    "The curriculum's archived knowledge snapshot is unavailable."
-                )
-            with resource.open("r", encoding="utf-8") as snapshot:
-                raw = json.load(snapshot)
+            if resource.is_file():
+                with resource.open("r", encoding="utf-8") as snapshot:
+                    raw = json.load(snapshot)
+            else:
+                raw = self._installed_snapshot(curriculum.knowledge_snapshot_ref)
             model = LanguageKnowledge.from_dict(cast(dict[str, object], raw))
         else:
             model = self._load_knowledge_snapshot(path)
@@ -611,6 +626,24 @@ class LocalCurriculumStore:
                 method=review["method"],
                 record=name,
             )
+        for package, item in self._installed_items("approval"):
+            # The package passed its checks, so the record matches a
+            # curriculum in the same package (ADR 0026).
+            key = (
+                cast(str, item.document["curriculum_id"]),
+                cast(str, item.document["curriculum_version"]),
+            )
+            review = cast(dict[str, str], item.document["review"])
+            approvals[key] = ProjectApproval(
+                curriculum_id=key[0],
+                curriculum_version=key[1],
+                content_digest=cast(str, item.document["content_digest"]),
+                reviewer=review["reviewer"],
+                reviewed_on=review["reviewed_on"],
+                method=review["method"],
+                record=item.path,
+                source=package.label,
+            )
         self._approvals = approvals
         return approvals
 
@@ -838,7 +871,48 @@ class LocalCurriculumStore:
                     f"Bundled curriculum {resource.name} must be a JSON object."
                 )
             results.append(Curriculum.from_dict(cast(dict[str, object], raw)))
+        results.extend(
+            Curriculum.from_dict(item.document)
+            for _, item in self._installed_items("curriculum")
+        )
         return tuple(results)
+
+    def _installed_content(self) -> InstalledContent:
+        if self._installed is None:
+            self._installed = installed_packages(self.environment)
+        return self._installed
+
+    def _installed_items(
+        self, kind: str
+    ) -> tuple[tuple[ContentPackage, ContentFile], ...]:
+        return tuple(
+            (package, item)
+            for package in self._installed_content().packages
+            for item in package.documents(kind)
+        )
+
+    def _installed_snapshot(self, reference: str) -> object:
+        stem = reference.removeprefix("sha256:")
+        for _, item in self._installed_items("snapshot"):
+            if item.stem == stem:
+                return item.document
+        raise InvalidInputError(
+            "The curriculum's archived knowledge snapshot is unavailable."
+        )
+
+    def source(self, curriculum: Curriculum) -> str:
+        """Where a revision comes from: bundled, a package label, or local."""
+        key = (curriculum.curriculum_id, curriculum.curriculum_version)
+        # Same precedence as get() and list(): a local revision wins.
+        if self._package_path(*key).is_file():
+            return "local"
+        for package, item in self._installed_items("curriculum"):
+            if (
+                item.document["curriculum_id"],
+                item.document["curriculum_version"],
+            ) == key:
+                return package.label
+        return "bundled"
 
     def _events(
         self, curriculum_id: str, version: str

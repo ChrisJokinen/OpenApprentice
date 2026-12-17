@@ -888,3 +888,62 @@ questions:
     decided_by: developer
     date: "2026-12-17"
     follow_up: [WORK-016, WORK-021]
+
+  - id: Q-075
+    category: architecture
+    question: "How does OpenApprentice find installed content packages (WORK-013, ADR 0006)?"
+    answer: >-
+      As local directories with a manifest. `apprentice content install PATH`
+      validates a package and copies it into the environment's courses
+      folder. Fetching from Git is the user's own clone, so the tool makes no
+      network calls, and no Python code comes with content.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]
+
+  - id: Q-076
+    category: business
+    question: "What counts as approval for a curriculum from an installed content package (ADR 0024 left it open)?"
+    answer: >-
+      A package's own approval record, in the ADR 0024 format, when its
+      content digest matches. It is shown as the package's approval, naming
+      the package and reviewer, never as a project approval. Without one, the
+      local review lifecycle applies.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]
+
+  - id: Q-077
+    category: architecture
+    question: "What happens when an installed package uses the same content ID and version as bundled content or another installed package?"
+    answer: >-
+      Installation is refused and names the conflict. Bundled content can
+      never be shadowed, so an ID and version always mean the same content.
+      A package may ship new IDs or new versions.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]
+
+  - id: Q-078
+    category: scope
+    question: "What does the first WORK-013 slice cover?"
+    answer: >-
+      Core loading: the manifest format, content validate, install, and
+      list, and loading installed knowledge models, curricula, taxonomies,
+      and assessments into the existing stores, tested with a fixture
+      package. The bundled Go content stays in the core package.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]
+
+  - id: Q-079
+    category: architecture
+    question: "ADR 0026 installs content packages under courses/, which already holds the course registry for `apprentice course`. How do they relate (C-011)?"
+    answer: >-
+      Separately. Content packages install to
+      <environment>/content/<package_id>/<version>/, matching the
+      `apprentice content` commands. courses/ and the course registry are
+      unchanged. ADR 0026 is amended for the location only.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-013]

@@ -41,7 +41,7 @@ def run_curriculum(args: argparse.Namespace, environment: LocalEnvironment) -> N
             )
         return
     if action == "generate":
-        knowledge = JsonKnowledgeStore().get(args.language_id)
+        knowledge = JsonKnowledgeStore(environment).get(args.language_id)
         language_version = args.language_version or (
             knowledge.language.current_versions[-1]
             if knowledge.language.current_versions
@@ -112,7 +112,16 @@ def run_curriculum(args: argparse.Namespace, environment: LocalEnvironment) -> N
         print(f"Modules: {len(curriculum.modules)}")
         print(f"Learning paths: {len(curriculum.learning_paths)}")
         print(f"License: {curriculum.license or 'not declared'}")
+        print(f"Source: {store.source(curriculum)}")
         approval = store.project_approval(curriculum)
+        if approval is not None and approval.source is not None:
+            # A package's approval is never shown as the project's (Q-076).
+            print(
+                f"Package approval: approved by {approval.reviewer} on "
+                f"{approval.reviewed_on} ({approval.method}; package "
+                f"{approval.source}, not a project approval)"
+            )
+            return
         print(
             "Project approval: "
             + (
@@ -164,7 +173,7 @@ def run_curriculum(args: argparse.Namespace, environment: LocalEnvironment) -> N
         print(json.dumps(diff_document, indent=2, ensure_ascii=False))
         return
     if action == "impact":
-        knowledge = JsonKnowledgeStore().get(curriculum.language_id)
+        knowledge = JsonKnowledgeStore(environment).get(curriculum.language_id)
         impact_report = store.change_impact(curriculum, knowledge)
         print(json.dumps(impact_report, indent=2, ensure_ascii=False))
         return
