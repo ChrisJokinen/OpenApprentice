@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import shutil
 from pathlib import Path
@@ -13,15 +14,17 @@ from open_apprentice.cli import main
 from open_apprentice.competency.taxonomy import BundledTaxonomyStore
 from open_apprentice.content import content_sources, install_package, installed_packages
 from open_apprentice.curriculum import LocalCurriculumStore
-from open_apprentice.curriculum.models import CurriculumStatus
+from open_apprentice.curriculum.models import Curriculum, CurriculumStatus
 from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.errors import InvalidInputError
+from open_apprentice.knowledge.models import LanguageKnowledge
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 from tests.unit.content_fixtures import (
     MANIFEST,
     TOY_ASSESSMENT,
     TOY_CURRICULUM,
     TOY_TAXONOMY,
+    toy_documents,
     toy_package,
 )
 
@@ -237,3 +240,36 @@ def test_ac6_a_learning_plan_accepts_the_package_approved_curriculum(
     )
     assert main(["learning", "plan", TOY_CURRICULUM, "--path", root]) == 0
     assert TOY_CURRICULUM in capsys.readouterr().out
+
+
+@pytest.fixture
+def local_and_packaged(tmp_path: Path) -> LocalEnvironment:
+    """A reviewed local toy-curriculum@1.0.0, then a package with another one."""
+    initialize_environment(tmp_path / "env")
+    environment = LocalEnvironment(tmp_path / "env")
+    documents = toy_documents(parts=("knowledge", "curriculum"))
+    raw = copy.deepcopy(documents[f"curricula/{TOY_CURRICULUM}-1.0.0.json"])
+    assert isinstance(raw, dict)
+    raw["name"] = "Local toy curriculum"
+    knowledge = LanguageKnowledge.from_dict(documents["knowledge/toy.json"])  # type: ignore[arg-type]
+    store = LocalCurriculumStore(environment)
+    store.save_proposal(Curriculum.from_dict(raw), knowledge)
+    store.review(
+        TOY_CURRICULUM, version="1.0.0", reviewer_id="reviewer", comment="Checked."
+    )
+    install_package(
+        environment, toy_package(tmp_path / "toy", parts=("knowledge", "curriculum"))
+    )
+    return environment
+
+
+def test_a_local_revision_takes_precedence_over_a_packaged_one(
+    local_and_packaged: LocalEnvironment,
+) -> None:
+    store = LocalCurriculumStore(local_and_packaged)
+
+    (listed,) = (c for c in store.list() if c.curriculum_id == TOY_CURRICULUM)
+
+    assert listed.name == "Local toy curriculum"
+    assert listed.status == CurriculumStatus.UNDER_REVIEW
+    assert store.source(store.get(TOY_CURRICULUM, "1.0.0")) == "local"

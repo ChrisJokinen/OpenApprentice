@@ -160,12 +160,14 @@ class LocalCurriculumStore:
                             f"Unsafe curriculum package: {package_path}"
                         )
                     packages.append(self._load_package(package_path))
+        # A local revision replaces a bundled or installed one with the same
+        # key; review history applies only to the revision that is kept.
         latest: dict[tuple[str, str], Curriculum] = {}
         for curriculum in packages:
             latest[(curriculum.curriculum_id, curriculum.curriculum_version)] = (
-                self._with_effective_status(curriculum)
+                curriculum
             )
-        return tuple(latest[key] for key in sorted(latest))
+        return tuple(self._with_effective_status(latest[key]) for key in sorted(latest))
 
     def get(self, curriculum_id: str, version: str | None = None) -> Curriculum:
         if not valid_curriculum_id(curriculum_id):
@@ -901,14 +903,15 @@ class LocalCurriculumStore:
     def source(self, curriculum: Curriculum) -> str:
         """Where a revision comes from: bundled, a package label, or local."""
         key = (curriculum.curriculum_id, curriculum.curriculum_version)
+        # Same precedence as get() and list(): a local revision wins.
+        if self._package_path(*key).is_file():
+            return "local"
         for package, item in self._installed_items("curriculum"):
             if (
                 item.document["curriculum_id"],
                 item.document["curriculum_version"],
             ) == key:
                 return package.label
-        if self._package_path(*key).is_file():
-            return "local"
         return "bundled"
 
     def _events(

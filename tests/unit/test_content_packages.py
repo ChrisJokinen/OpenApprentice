@@ -14,6 +14,7 @@ from open_apprentice.content import (
     ContentPackageError,
     install_package,
     installed_packages,
+    packages,
     validate_package,
 )
 from open_apprentice.environment import LocalEnvironment, initialize_environment
@@ -398,3 +399,52 @@ def test_a_curriculum_must_match_its_snapshot_fingerprint(tmp_path: Path) -> Non
     path = write_package(tmp_path / "toy", documents)
 
     assert "does not match its knowledge snapshot" in _problems(path)
+
+
+def test_an_oversized_manifest_is_refused_before_it_is_parsed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    package = toy_package(tmp_path / "toy")
+    monkeypatch.setattr(packages, "MAX_FILE_BYTES", 64)
+
+    assert f"{MANIFEST}: larger than 64 bytes" in _problems(package)
+
+
+def test_a_manifest_changed_during_install_is_refused_and_removed(
+    tmp_path: Path, environment: LocalEnvironment, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = toy_package(tmp_path / "toy")
+    real_validate = packages.validate_package
+
+    def validate_then_change(path: Path, **kwargs: object) -> object:
+        result = real_validate(path, **kwargs)  # type: ignore[arg-type]
+        if Path(path) == source:
+            manifest = json.loads((source / MANIFEST).read_text(encoding="utf-8"))
+            manifest["version"] = "1.0.1"
+            (source / MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+        return result
+
+    monkeypatch.setattr(packages, "validate_package", validate_then_change)
+
+    with pytest.raises(ContentPackageError, match="changed while it was being"):
+        install_package(environment, source)
+    content = environment.control / "content"
+    assert not (content / "toy-content" / "1.0.0").exists()
+    assert not (content / "toy-content" / "1.0.1").exists()
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_an_unreadable_package_directory_is_skipped(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    package = install_package(environment, toy_package(tmp_path / "toy"))
+    package_directory = package.root.parent
+    package_directory.chmod(0)
+    try:
+        content = installed_packages(environment)
+    finally:
+        package_directory.chmod(0o700)
+
+    assert content.packages == ()
+    ((label, reason),) = content.skipped
+    assert label == "toy-content" and reason.startswith("unreadable")

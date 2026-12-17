@@ -49,7 +49,8 @@ The `sha256` value is the lowercase hex digest of the file's exact bytes.
 needs no environment and reports every problem it finds. A package is refused
 when any of these is true:
 
-- the manifest is missing or invalid, or it requires a newer OpenApprentice;
+- the manifest is missing, invalid, or over 16 MiB, or it requires a newer
+  OpenApprentice;
 - a listed file is missing, outside the package, not in the layout above,
   over 16 MiB, or a symbolic link;
 - a file in the package is not listed in the manifest;
@@ -102,7 +103,8 @@ again, because installed files can change. A store keeps what it read for the
 rest of that command, so a package installed or changed meanwhile is seen by
 the next command. A package that fails is skipped, and `content list` shows why. Bundled
 content and other packages still load. `curriculum show` names each
-revision's source: `bundled`, `local`, or the package label.
+revision's source: `bundled`, `local`, or the package label. A local revision
+with the same curriculum ID and version replaces a bundled or packaged one.
 
 The refresher, version migration, and `curriculum generate --language`
 commands still accept only bundled languages.

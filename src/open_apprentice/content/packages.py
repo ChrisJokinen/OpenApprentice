@@ -160,6 +160,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
             raise ContentPackageError(str(source), [f"{label} is already installed"])
         current = installed_packages(environment)
         package = validate_package(source, installed=current.packages)
+        _require_label(package, label, source)
         content_root.mkdir(parents=True, exist_ok=True, mode=0o700)
         staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
         try:
@@ -181,12 +182,25 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
             if staging.exists():
                 shutil.rmtree(staging)
         try:
-            return validate_package(target, installed=current.packages)
+            copied = validate_package(target, installed=current.packages)
+            _require_label(copied, label, source)
+            return copied
         except BaseException:
             # The copy cannot be trusted or read: keep nothing, so a retry
             # is not refused as already installed.
             shutil.rmtree(target, ignore_errors=True)
             raise
+
+
+def _require_label(package: ContentPackage, label: str, source: Path) -> None:
+    if package.label != label:
+        raise ContentPackageError(
+            str(source),
+            [
+                f"{MANIFEST}: changed while it was being installed ({label} became "
+                f"{package.label})"
+            ],
+        )
 
 
 def installed_packages(environment: LocalEnvironment) -> InstalledContent:
@@ -200,13 +214,24 @@ def installed_packages(environment: LocalEnvironment) -> InstalledContent:
         return InstalledContent((), ())
     pending: list[tuple[str, Path]] = []
     skipped: dict[str, str] = {}
-    for package_directory in sorted(content_root.iterdir()):
+    try:
+        package_directories = sorted(content_root.iterdir())
+    except OSError as exc:
+        return InstalledContent(
+            (), ((CONTENT_DIRECTORY, f"unreadable: {exc.strerror or exc}"),)
+        )
+    for package_directory in package_directories:
         if package_directory.name.startswith("."):
             continue
         if package_directory.is_symlink() or not package_directory.is_dir():
             skipped[package_directory.name] = "not a package directory"
             continue
-        for version_directory in sorted(package_directory.iterdir()):
+        try:
+            version_directories = sorted(package_directory.iterdir())
+        except OSError as exc:
+            skipped[package_directory.name] = f"unreadable: {exc.strerror or exc}"
+            continue
+        for version_directory in version_directories:
             label = f"{package_directory.name}@{version_directory.name}"
             if version_directory.is_symlink() or not version_directory.is_dir():
                 skipped[label] = "not a package directory"
@@ -280,7 +305,13 @@ def _read_manifest(root: Path) -> dict[str, object]:
     if path.is_symlink() or not path.is_file():
         raise ContentPackageError(str(root), [f"no {MANIFEST} at the package root"])
     try:
-        raw: object = json.loads(path.read_text(encoding="utf-8"))
+        with path.open("rb") as manifest_file:
+            data = manifest_file.read(MAX_FILE_BYTES + 1)
+        if len(data) > MAX_FILE_BYTES:
+            raise ContentPackageError(
+                str(root), [f"{MANIFEST}: larger than {MAX_FILE_BYTES} bytes"]
+            )
+        raw: object = json.loads(data.decode("utf-8"))
         validate_document(raw, "content_package")
     except UnicodeDecodeError as exc:
         raise ContentPackageError(str(root), [f"{MANIFEST}: not valid UTF-8"]) from exc
