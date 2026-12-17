@@ -144,7 +144,8 @@ def check_records(
     index = _index(STEPS if steps is None else steps)
     errors: list[OSError] = []
     records = [
-        _check(environment, relative, index) for relative in _walk(environment, errors)
+        _check(environment, relative, index)
+        for relative in walk_records(environment, errors)
     ]
     # A directory that cannot be listed hides its records; never report it clean.
     records.extend(
@@ -176,7 +177,7 @@ def prepare_migration(
     prepared = []
     for item in report.migratable:
         text = _read_text(environment, item.path)
-        document = cast(Document, _parse(item.path, text))
+        document = cast(Document, parse_record(item.path, text))
         prepared.append(
             PreparedRecord(item, text, _run_steps(environment, item, document))
         )
@@ -239,7 +240,7 @@ def _restore(
 # Checking ------------------------------------------------------------------
 
 
-def _walk(environment: LocalEnvironment, errors: list[OSError]) -> Iterator[str]:
+def walk_records(environment: LocalEnvironment, errors: list[OSError]) -> Iterator[str]:
     control = environment.control
     if not control.is_dir() or control.is_symlink():
         return
@@ -277,7 +278,7 @@ def _check(
         )
     try:
         raw = _path(environment, relative).read_bytes()
-        document = _parse(relative, raw.decode("utf-8"))
+        document = parse_record(relative, raw.decode("utf-8"))
     except (OSError, OpenApprenticeError, ValueError, yaml.YAMLError) as exc:
         return RecordReport(
             relative, RecordStatus.INVALID, f"unreadable: {_reason(exc)}", kind=name
@@ -493,7 +494,7 @@ def _read_text(environment: LocalEnvironment, relative: str) -> str:
     return _path(environment, relative).read_bytes().decode("utf-8")
 
 
-def _parse(relative: str, text: str) -> object:
+def parse_record(relative: str, text: str) -> object:
     if relative.endswith(".yaml"):
         return yaml.safe_load(text)
     return json.loads(text)
