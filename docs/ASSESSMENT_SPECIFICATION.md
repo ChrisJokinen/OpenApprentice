@@ -324,11 +324,13 @@ the local store, after which the local validate, publish, and start workflow
 applies. A shipped file that fails its schema or schema version, is misnamed,
 or repeats another's id and version is a packaging error.
 
-The catalog has at least one definition for each of the 18 competencies of
-`go-go1-27-competencies` (FEATURE-019 for the pilot, FEATURE-028 for the
-rest). Each definition's curriculum objectives are the ones its competency
-maps to in the taxonomy. Without `--version`, `import --bundled` takes the
-highest version shipped.
+The catalog has at least one definition for each of the 21 competencies of
+`go-go1-27-competencies` 1.1.0. FEATURE-019 added the pilot, FEATURE-028 the
+rest of the 18 competencies of 1.0.0, and FEATURE-035 the three competencies
+1.1.0 adds. Each definition's curriculum objectives are the ones its
+competency maps to in one taxonomy version: 1.0.x definitions follow 1.0.0,
+and the new definitions and the 1.1.0 revisions follow 1.1.0 (Q-072).
+Without `--version`, `import --bundled` takes the highest version shipped.
 
 | Assessment | Competency | Tasks |
 | --- | --- | --- |
@@ -337,6 +339,7 @@ highest version shipped.
 | `go-control-flow-practical` | `go-control-flow` | Implement a grading switch and a loop with break and continue; explain the control flow. |
 | `go-functions-and-methods-practical` | `go-functions-and-methods` | Compose function values, build closures, write stack methods; explain closures and receivers. |
 | `go-arrays-slices-maps-practical` | `go-arrays-slices-maps` | Count and rank words; remove values without aliasing; diagnose an append aliasing surprise; explain. |
+| `go-strings-and-text-practical` | `go-strings-and-text` | Reverse text by runes, parse and format scores with strings and strconv; diagnose byte indexing; explain bytes and runes. |
 | `go-structs-and-type-declarations-practical` | `go-structs-and-type-declarations` | Model products with named types and embedding; explain embedding versus inheritance. |
 | `go-pointers-and-memory-practical` | `go-pointers-and-memory` | Change accounts through pointers; diagnose a range loop that changes copies; explain values, pointers, and garbage collection. |
 | `go-interfaces-practical` | `go-interfaces` | Satisfy a small interface, combine and inspect implementations; explain satisfaction and nil interfaces. |
@@ -346,6 +349,8 @@ highest version shipped.
 | `go-iterators-practical` | `go-iterators` | Write and compose `iter.Seq` and `iter.Seq2` iterators; explain the protocol. |
 | `go-reflection-practical` | `go-reflection` | Validate structs from their tags with reflect; explain reflection's costs. |
 | `go-formatted-io-practical` | `go-formatted-io` | Format money with a Stringer and an aligned table; explain fmt's verbs. |
+| `go-files-and-io-practical` | `go-files-and-io` | Count from any io.Reader, read and concatenate files; diagnose a missing-file check; explain readers and writers. |
+| `go-time-practical` | `go-time` | Parse, format, and compare appointment slots across a daylight-saving change; explain layouts and calendar arithmetic. |
 | `go-json-practical` | `go-json` | Encode and decode with `encoding/json/v2`, rejecting unknown members; explain its defaults and errors. |
 | `go-http-practical` | `go-http` | Serve and fetch notes with net/http, tested with httptest; explain handlers, bodies, and timeouts. |
 | `go-toolchain-practical` | `go-toolchain` | Repair a supplied module with go vet, gofmt, and go test; explain what each tool checks. |
@@ -356,6 +361,24 @@ applies the pilot review's notes: the stop check in `SumUntil` comes first,
 and an empty key is a syntax error. Version 1.0.1 of
 `go-formatted-io-practical` names the `Line` value its explanation question
 formats, so the expected `%#v` answer is defined. Each 1.0.0 is unchanged.
+
+Version 1.1.0 of seven definitions maps the objectives their competencies
+gain in taxonomy 1.1.0 (FEATURE-035, Q-072), and each 1.0.0 is unchanged:
+
+- `go-declarations-and-scope-practical`: bit flags with `1 << iota`, an
+  untyped constant, numeric conversions, and a type whose zero value is ready
+  to use, judged on the reasoning dimension.
+- `go-arrays-slices-maps-practical`: sorted keys and merging with the `maps`
+  package, and the built-in functions `min`, `max`, and `clear`.
+- `go-interfaces-practical`: a debugging task on a value whose method set
+  lacks a pointer-receiver method.
+- `go-generics-practical`: sorting with `cmp.Compare` and `cmp.Or`.
+- `go-concurrency-practical`: shared counts under `sync.Mutex`, and
+  initialization with `sync.Once`.
+- `go-testing-practical`: `t.Errorf` for table cases and `t.Fatalf` for a
+  precondition.
+- `go-toolchain-practical`: a build that the `go` line in `go.mod` rejects,
+  and reading a `go.mod` file's directives.
 
 Each definition requires independent work (A0 or A1) and a passing `go test`
 verification to pass, and keeps the learner's explanation as separate
@@ -370,7 +393,9 @@ its pull request, and `draft` afterwards, with the reviewer named in
 ([review notes](reviews/go-assessment-pilot-1.0.0.md)), so a learner can import,
 validate, publish, and start each pilot definition. The maintainer approved
 the FEATURE-028 definitions and the 1.0.1 revisions together on 2026-12-14
-(Q-054; [review notes](reviews/go-assessments-1.0.0.md)), so every shipped
+(Q-054; [review notes](reviews/go-assessments-1.0.0.md)), and the FEATURE-035
+definitions and 1.1.0 revisions in their pull request on 2026-12-16 (Q-073;
+[review notes](reviews/go-assessments-1.1.0.md)), so every shipped
 definition is a `draft`. `apprentice assessment catalog` shows each
 definition's lifecycle. Definitions declare `license` `CC-BY-4.0` and an
 `attribution`; these schema fields are optional for other definitions

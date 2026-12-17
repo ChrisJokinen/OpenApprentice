@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-toolchain-practical",
+  "version": "1.1.0",
+  "name": "Toolchain: repair a module with go vet, gofmt, and go test, and read go.mod",
+  "description": "Repair a supplied module that fails go vet, is not formatted, and has a defect, see the go line set the language version, and explain what each tool and each go.mod directive does.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create these three files in a new directory exactly as shown:\n\ngo.mod:\n\n```\nmodule example.com/stats\n\ngo 1.27\n```\n\nstats.go:\n\n```go\npackage stats\n\nimport \"fmt\"\n\n// Mean returns the arithmetic mean of values, or an error for an empty slice.\nfunc Mean(values []float64) (float64, error) {\n  if len(values)==0 { return 0, fmt.Errorf(\"mean of %d values\", \"no\") }\n  sum := 0.0\n  for _, v := range values { sum += v }\n  return sum / float64(len(values)-1), nil\n}\n```\n\nstats_test.go:\n\n```go\npackage stats\n\nimport \"testing\"\n\nfunc TestMean(t *testing.T) {\n\tgot, err := Mean([]float64{1, 2, 3})\n\tif err != nil || got != 2 {\n\t\tt.Fatalf(\"Mean = %v, %v; want 2, nil\", got, err)\n\t}\n}\n```",
+    "Run `go version`, `go build ./...`, `go vet ./...`, `gofmt -l .`, and `go test ./...` on the files as supplied, and keep their output.",
+    "Fix only the go vet finding first, so that Mean of an empty slice returns the error message \"mean of no values\". Run `go vet ./...` and `go test ./...` again and keep their output: TestMean now runs and fails.",
+    "Fix the defect that makes TestMean fail, and format every file with `gofmt -w .`.",
+    "Add table-driven cases to stats_test.go for an empty slice (an error), a single value, and negative values.",
+    "Run the five commands again and keep their output. `gofmt -l .` must print nothing.",
+    "Add this function to stats.go, then change the go line in go.mod to `go 1.21` and run `go build ./...` and keep its output. Change the go line back to `go 1.27`, run `go build ./...` again, and keep that output too:\n\n```go\n// Indexes returns 0 to n-1.\nfunc Indexes(n int) []int {\n\tvar s []int\n\tfor i := range n {\n\t\ts = append(s, i)\n\t}\n\treturn s\n}\n```",
+    "Record the command output from all three runs and the two builds with the changed go line as one piece of evidence of kind `other`; it is recorded as unverified and judged by reading.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The command output from the three runs and the two builds",
+    "The written explanation",
+    "The debugging write-up"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-toolchain",
+        "dimensions": [
+          "application",
+          "independence",
+          "troubleshooting",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-tool-go",
+      "objective-tool-gofmt",
+      "objective-tool-go-vet",
+      "objective-tool-go-modules"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Repair the module and extend its tests, as the instructions describe, and keep the command output from the first run, after the vet fix, after the repair, and from the two builds with the changed go line.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run",
+          "tool-output"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "From the recorded output, explain which command reported each problem and why. In particular, say why `go test ./...` failed before any test ran on the supplied files, what `go build ./...` reported, and what the test failure after the vet fix showed. Finally, say why `go build ./...` failed with `go 1.21` in go.mod although the installed Go is 1.27.",
+        "evidence_requirement_ids": [
+          "debugging",
+          "tool-output"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: what is the difference between `go build`, `go vet`, and `go test`, and which vet checks does `go test` run by itself? Why does Go have one standard format, and what does `gofmt -l` report? Read this go.mod:\n\n```\nmodule example.com/app\n\ngo 1.26\n\nrequire golang.org/x/text v0.21.0\n```\n\nWhat does each of its three directives mean? What would `go get golang.org/x/text@latest` change, and what does `go mod tidy` do when the code no longer imports golang.org/x/text?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "tool-output",
+        "description": "The learner's transcript of the command output: the five commands on the supplied files, `go vet ./...` and `go test ./...` after the vet fix alone, and the five commands after the repair. Recorded by the learner and unverified.",
+        "accepted_kinds": [
+          "other"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's diagnosis of the supplied code: what it does, why, and the fix.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Repaired, formatted, and vetted module",
+        "description": "The repaired module builds, passes go test and go vet, and is gofmt-formatted.",
+        "measures": "Using the go command, gofmt, and go vet to find and fix problems.",
+        "rationale": "A module that every tool accepts, with output from before and after, is direct evidence of using the toolchain.",
+        "competency_id": "go-toolchain",
+        "dimension": "application",
+        "observable_indicators": [
+          "The Errorf with a mismatched verb is replaced, for example with errors.New(\"mean of no values\").",
+          "Mean divides by len(values).",
+          "The command output shows the vet finding and test failure before, and clean go vet, empty gofmt -l, and passing go test after.",
+          "The command output shows the build with `go 1.21` failing and the build with `go 1.27` succeeding.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run",
+          "tool-output"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Adding cases for the error path and edge inputs of a supplied function.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-toolchain",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "tool-diagnosis",
+        "title": "Reads the tool output",
+        "description": "The debugging write-up matches each problem to the tool that reported it.",
+        "measures": "Interpreting go command, go vet, and gofmt output to locate problems.",
+        "rationale": "Knowing which tool reports what is how a developer finds problems before review.",
+        "competency_id": "go-toolchain",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records that go build succeeded, because a format mismatch is not a compile error.",
+          "Records that go vet reported the %d verb with a string argument, and that go test ran the same printf check and stopped before testing.",
+          "Records that gofmt -l listed stats.go, and that after the vet fix, TestMean failed because of the divisor.",
+          "Records the message that ranging over an int requires go1.22 or later because -lang was set to go1.21, and explains that the go line, not the installed Go, sets the language version."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "tool-output"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the tools",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the go command, gofmt, and go vet, and when to use each.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-toolchain",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that build compiles, vet reports suspicious but legal code, and test builds, runs a subset of vet checks, and runs tests.",
+          "States that one format ends style arguments and that gofmt -l lists files whose formatting differs.",
+          "States that module names the module path that imports start with, go sets the minimum Go version and the language version the code is compiled with, and require lists a dependency and its minimum version.",
+          "States that go get changes the required version in go.mod (and go.sum), and that go mod tidy removes requirements no package imports and adds missing ones."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "tool-diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "The sandbox runs only `go test` (Q-055). Whether the module is gofmt-formatted, and the command transcript, recorded by the learner as unverified `other` evidence, are judged by reading the submission.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise go work, build tags, cross-compilation, go generate, or a real go get or go mod tidy run, because the sandbox has no network."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-16T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Revision of go-toolchain-practical@1.0.0 for WORK-016 (FEATURE-035): maps the objectives its competency gains in go-go1-27-competencies 1.1.0 (Q-072). Adds a build with `go 1.21` in go.mod that rejects range over an int, and go.mod questions (modules). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-16; review notes in docs/reviews/go-assessments-1.1.0.md (Q-006, Q-023, Q-072, Q-073).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

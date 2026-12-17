@@ -327,3 +327,19 @@ links:
       - tests/unit/test_knowledge_examples.py
       - tests/unit/test_curriculum_revision.py
     status: implemented
+  - feature: FEATURE-035
+    code:
+      - src/open_apprentice/assessments/go-strings-and-text-practical-1.0.0.json
+      - src/open_apprentice/assessments/go-files-and-io-practical-1.0.0.json
+      - src/open_apprentice/assessments/go-time-practical-1.0.0.json
+      - src/open_apprentice/assessments/go-declarations-and-scope-practical-1.1.0.json
+      - src/open_apprentice/assessments/go-arrays-slices-maps-practical-1.1.0.json
+      - src/open_apprentice/assessments/go-interfaces-practical-1.1.0.json
+      - src/open_apprentice/assessments/go-generics-practical-1.1.0.json
+      - src/open_apprentice/assessments/go-concurrency-practical-1.1.0.json
+      - src/open_apprentice/assessments/go-testing-practical-1.1.0.json
+      - src/open_apprentice/assessments/go-toolchain-practical-1.1.0.json
+    tests:
+      - tests/unit/test_assessment_coverage.py
+      - tests/unit/test_assessment_catalog.py
+    status: implemented

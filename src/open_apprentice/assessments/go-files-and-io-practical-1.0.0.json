@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-files-and-io-practical",
+  "version": "1.0.0",
+  "name": "Files and I/O: readers, writers, and os",
+  "description": "Count lines, words, and bytes from any io.Reader, read and concatenate files with os and io.Copy, write a report to an io.Writer, fix a missing-file check, and explain why code takes interfaces.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `linecount` in a new module.",
+    "Declare `type Counts struct { Lines, Words, Bytes int }`.",
+    "Write `func Count(r io.Reader) (Counts, error)`. Lines is the number of newline bytes, Words is the number of words separated by white space, as strings.Fields or bytes.Fields splits them, and Bytes is the number of bytes read. If reading fails, it returns the zero Counts and the read error. For example, \"one two\\nthree\\n\" gives 2 lines, 3 words, and 14 bytes, and \"no newline\" gives 0 lines, 2 words, and 10 bytes.",
+    "Write `func CountFile(path string) (Counts, error)`. It opens the file with os.Open, closes it before returning, and counts it with Count. For a file that does not exist, errors.Is(err, os.ErrNotExist) is true.",
+    "Write `func WriteReport(w io.Writer, name string, c Counts) error`. It writes one line, such as \"a.txt: 2 lines, 3 words, 14 bytes\\n\", and returns the write error, if any.",
+    "Write `func Concat(dst io.Writer, paths ...string) (int64, error)`. It copies each file to dst in order with io.Copy and returns the total number of bytes copied. Each file is closed before the next is opened. At the first error it stops and returns the bytes copied so far and that error. With no paths it returns 0 and nil.",
+    "Write a corrected `func LoadConfig(path string) (string, error)` (see the debugging task). It returns the file's text, \"default\" and a nil error when the file does not exist, and \"\" and the error for any other failure.",
+    "Write tests in `linecount_test.go` that include at least these cases, creating files with t.TempDir and os.WriteFile: Count of \"\", of \"one two\\nthree\\n\", of \"no newline\", and of \"héllo\\n\" (1 line, 1 word, 7 bytes), read with strings.NewReader; Count of a reader whose Read always returns an error; CountFile of a file and of a missing path; WriteReport into a bytes.Buffer, compared with the exact expected text; Concat of two files into a bytes.Buffer, and of a first file, a missing file, and a second file, which returns the first file's length and an error for which errors.Is(err, os.ErrNotExist) is true; and LoadConfig of a missing file and of an existing one.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation",
+    "The debugging write-up"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-files-and-io",
+        "dimensions": [
+          "application",
+          "independence",
+          "troubleshooting",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-io",
+      "objective-stdlib-os"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Counts, Count, CountFile, WriteReport, Concat, and the corrected LoadConfig with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "This function should return \"default\" when the file does not exist:\n\n```go\nfunc LoadConfig(path string) (string, error) {\n\tdata, err := os.ReadFile(path)\n\tif err == os.ErrNotExist {\n\t\treturn \"default\", nil\n\t}\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\treturn string(data), nil\n}\n```\n\nBefore running it, predict what it returns for a path that does not exist. Then run it, record the actual result and the error's type (print it with %T), explain the difference, and fix it.",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: why does Count take an io.Reader rather than a file name or a *os.File, and what else could a caller pass it? What does io.Copy do, and how does it know when to stop, given that reaching the end of the input is not an error it returns? Why is closing each file inside Concat's loop better than `defer f.Close()` in the loop itself? How would a command-line program read its arguments, and what is the difference between os.Getenv and os.LookupEnv for a variable that is not set?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's diagnosis of the supplied code: what it does, why, and the fix.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct reading and writing",
+        "description": "Count, CountFile, WriteReport, Concat, and LoadConfig behave as specified, including every error case.",
+        "measures": "Writing code against io.Reader and io.Writer, and reading files and handling their errors with os.",
+        "rationale": "Working with any reader or writer, and reporting errors faithfully, is what makes I/O code reusable.",
+        "competency_id": "go-files-and-io",
+        "dimension": "application",
+        "observable_indicators": [
+          "Count takes an io.Reader and returns the read error.",
+          "CountFile and Concat close every file they open, and Concat closes each file before opening the next.",
+          "Concat stops at the first error and returns the bytes copied so far.",
+          "The missing-file errors satisfy errors.Is(err, os.ErrNotExist).",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests include every case the instructions list and use temporary files, not fixed paths.",
+        "measures": "Testing I/O code with in-memory readers and writers and with temporary files.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-files-and-io",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Files are created under t.TempDir, and the failing reader is a small type with a Read method.",
+          "Each case checks the exact expected result, and the missing-file cases use errors.Is."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "not-exist-diagnosis",
+        "title": "Diagnoses the missing-file check",
+        "description": "The debugging write-up explains the actual result and gives a working fix.",
+        "measures": "Troubleshooting an error comparison that misses a wrapped error.",
+        "rationale": "Comparing errors with == compiles and works for some errors, so the defect only shows when the error is wrapped.",
+        "competency_id": "go-files-and-io",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records the actual result \"\" and an error such as \"open ...: no such file or directory\", of type *fs.PathError.",
+          "Explains that os.ReadFile returns a *fs.PathError that wraps the not-exist error, so == against os.ErrNotExist is false.",
+          "Fixes it with errors.Is(err, os.ErrNotExist) and checks that a missing file now gives \"default\"."
+        ],
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains readers, writers, and os",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding io.Reader and io.Writer as interfaces, io.Copy, deferred closing, and reading the process environment.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-files-and-io",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that taking io.Reader lets callers pass a file, a strings.Reader, a bytes.Buffer, a network connection, or a test reader, and makes the function testable without files.",
+          "States that io.Copy reads from the source and writes to the destination until the source returns io.EOF, which it treats as success and reports as a nil error, or until an error occurs.",
+          "States that deferred calls run when the function returns, so a defer in a loop keeps every file open until the end.",
+          "States that os.Args holds the arguments, with the program name in os.Args[0], and that os.Getenv returns \"\" for an unset variable while os.LookupEnv also reports whether it is set."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "not-exist-diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise bufio, file permissions and modes, directories with os.ReadDir, io/fs, or checking the error from closing a written file."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-16T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-016 (FEATURE-035) from go-go1-27-competencies 1.1.0, the go-go1-27-curriculum 0.3.0 objectives, and the approved format of the earlier assessments (docs/reviews/go-assessments-1.0.0.md). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-16; review notes in docs/reviews/go-assessments-1.1.0.md (Q-006, Q-023, Q-072, Q-073).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

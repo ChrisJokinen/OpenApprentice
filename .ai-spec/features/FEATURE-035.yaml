@@ -1,0 +1,68 @@
+id: FEATURE-035
+name: "Assessments for curriculum 0.3.0 and taxonomy 1.1.0"
+status: implemented
+approval: approved          # blocking questions are 0; decided by Q-072, Q-073
+created: "2026-12-16"
+work_item: WORK-016
+
+purpose: >
+  Keep every competency and curriculum objective assessable after
+  FEATURE-034 added 16 objectives and three competencies, so that executed,
+  evaluated evidence exists for the new content (success criteria 8 and 11).
+
+charter_success_criteria: [8, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-006, Q-023, Q-054, Q-072, Q-073]
+review: "Approved by the maintainer on 2026-12-16 in two batches; the strings definition's Truncate was replaced with Reverse at the batch 2 review (docs/reviews/go-assessments-1.1.0.md)."
+
+applicable_rules:
+  business: [BUSINESS-002, BUSINESS-004, BUSINESS-013]
+  security: []
+  architecture: []
+
+design: >
+  Three new definitions at 1.0.0, one per competency that taxonomy 1.1.0
+  adds (go-strings-and-text, go-files-and-io, go-time), and a 1.1.0
+  revision of the definitions of the seven competencies that gain
+  objectives. Each maps exactly its competency's objectives in taxonomy
+  1.1.0 (Q-072); every 1.0.x definition is unchanged and still matches
+  taxonomy 1.0.0. The format follows FEATURE-028: an independent
+  implementation task verified by a required go test, a separate
+  explanation, a debugging task where the competency declares
+  troubleshooting, no proficiency level, CC-BY-4.0. Reference solutions
+  ran on go1.27.5 before review and are not shipped. The definitions ship
+  as maintainer-approved drafts (Q-073). No code changes: the catalog
+  loader reads every packaged file.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the latest version of every shipped definition"
+    when: "the catalog loads"
+    then: "every objective of curriculum 0.3.0 is covered, and each competency of taxonomy 1.1.0 has a definition whose objectives are exactly the ones the competency maps"
+  - id: AC-2
+    given: "each new definition and each 1.1.0 revision"
+    when: "it is checked"
+    then: "it passes FEATURE-019 AC-4 and AC-5 and FEATURE-028 AC-3 and AC-6 against taxonomy 1.1.0"
+  - id: AC-3
+    given: "the seven revised definitions"
+    when: "the catalog loads"
+    then: "1.0.0 is unchanged, and 1.1.0 keeps its objectives and rubric criteria and adds the new ones"
+  - id: AC-4
+    given: "the ten definitions"
+    when: "they are checked"
+    then: "each is a draft that names the maintainer and the review record, with the review changes applied"
+  - id: AC-5
+    given: "a reference solution written to each definition's added instructions"
+    when: "it runs on go1.27.5"
+    then: "go test passes and go vet and gofmt -l are clean (recorded in the review, solutions not shipped)"
+
+out_of_scope:
+  - "Running go vet, gofmt, or the race detector in the sandbox."
+  - "A real go get or go mod tidy run (the sandbox has no network)."
+  - "Proficiency levels or mastery claims."
+  - "Individual package members and signatures (the apis area)."
+
+dependencies: [FEATURE-019, FEATURE-028, FEATURE-034]
+decisions: [docs/architecture/decisions/0018-local-assessment-plans-evidence-and-outcomes.md]
