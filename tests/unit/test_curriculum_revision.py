@@ -187,7 +187,17 @@ def test_ac6_the_taxonomy_and_assessments_apply_to_0_2_0(
         for objective_id in competency.curriculum_objective_ids
     }
     assert mapped == objective_ids
-    for assessment in bundled_assessments():
+    # The 1.0.x definitions follow taxonomy 1.0.0; the FEATURE-035 definitions
+    # and 1.1.0 revisions follow taxonomy 1.1.0 and curriculum 0.3.0 (Q-072).
+    competencies = {item.competency_id for item in taxonomy.competencies}
+    earlier = [
+        assessment
+        for assessment in bundled_assessments()
+        if assessment.version.startswith("1.0.")
+        and assessment.plan.target_competencies[0].competency_id in competencies
+    ]
+    assert len(earlier) == 21  # 18 at 1.0.0 and three 1.0.1 revisions
+    for assessment in earlier:
         assert set(assessment.plan.curriculum_objective_ids) <= objective_ids
 
 

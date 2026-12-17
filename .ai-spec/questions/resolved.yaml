@@ -855,3 +855,26 @@ questions:
     decided_by: developer
     date: "2026-12-16"
     follow_up: [WORK-016]
+
+  - id: Q-072
+    category: business
+    question: "Curriculum 0.3.0 adds 16 objectives: 6 under three new competencies and 10 under seven extended ones. Which assessments cover them, given that each definition maps exactly the objectives its competency maps (FEATURE-028 AC-3)?"
+    answer: >-
+      Three new definitions at 1.0.0, one per new competency, and a 1.1.0
+      revision of each of the seven extended competencies' definitions.
+      Each maps exactly its competency's objectives in taxonomy 1.1.0, so
+      the exact-match rule holds. The 1.0.0 definitions stay unchanged and
+      still match taxonomy 1.0.0.
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]
+
+  - id: Q-073
+    category: business
+    question: "Do the new and revised assessment definitions ship as review_required for a later approval, or are they reviewed before they ship?"
+    answer: >-
+      Reviewed in batches in the same pull request, like FEATURE-034. They
+      ship as maintainer-approved drafts with a review record (Q-006, Q-023).
+    decided_by: developer
+    date: "2026-12-16"
+    follow_up: [WORK-016]

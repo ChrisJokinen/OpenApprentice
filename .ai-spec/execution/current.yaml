@@ -594,3 +594,18 @@ work_016_entities_session:
     - "BundledTaxonomyStore lists every version and resolves ID or ID@VERSION; CLI help shows TAXONOMY_ID[@VERSION]."
     - "Tests: tests/unit/test_knowledge_entities.py (AC-1, AC-3..AC-5); tests/sandbox/test_example_runs.py gains TestGoMod (AC-2); data-pinned assertions updated in test_knowledge.py, test_knowledge_history.py, test_knowledge_relationships.py, test_knowledge_examples.py, test_curriculum.py, test_curriculum_revision.py."
     - "Maintainer review on 2026-12-16: three batches (entities, curriculum 0.3.0, taxonomy 1.1.0), all approved as drafted; docs/reviews/go-knowledge-entities-1.4.0.md."
+
+work_016_assessments_session:
+  id: work-016-assessments-2026-12-16
+  branch: feature/work-016-go-assessments
+  feature: FEATURE-035
+  status: done
+  discovery:
+    - "Observed: FEATURE-028 AC-3 requires each definition's objectives to equal its competency's taxonomy mapping, and taxonomy 1.1.0 extends seven competencies, so their 1.0.0 definitions match only taxonomy 1.0.0."
+    - "Observed: go-testing-practical already sets a rune-aware Truncate on \"héllo wörld\"; the first strings draft repeated it."
+    - "Observed: without --version, import --bundled takes the highest version, so the catalog import test now picks that version."
+  decisions: "Q-072 (3 new definitions and 7 revisions at 1.1.0), Q-073 (batch review in the pull request), 2026-12-16."
+  done:
+    - "build/work016e/ (not shipped): assess.py writes the ten definitions (--approved for the reviewed state); ref/ holds the reference solutions run on golang:1.27.5."
+    - "Tests: tests/unit/test_assessment_coverage.py (AC-1..AC-4); test_assessment_catalog.py checks each definition against its taxonomy version and imports the highest version."
+    - "Maintainer review on 2026-12-16: batch 1 (new definitions) and batch 2 (revisions) approved; Truncate replaced with Reverse in the strings definition; docs/reviews/go-assessments-1.1.0.md."

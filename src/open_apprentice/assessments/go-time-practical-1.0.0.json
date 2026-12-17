@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-time-practical",
+  "version": "1.0.0",
+  "name": "Time: parsing, formatting, durations, and time zones",
+  "description": "Parse and format appointment slots with reference-time layouts, test whether slots overlap, repeat a slot weekly across a daylight-saving change, time a function, and explain how Go represents times.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `schedule` in a new module.",
+    "Declare `const Layout = \"2006-01-02 15:04\"` and write `func ParseSlot(s string, loc *time.Location) (time.Time, error)`, which parses s with Layout as a time in loc.",
+    "Write `func Label(t time.Time) string`, which formats t like \"Mon 2 Mar 09:00\": the weekday and month as three letters, the day without a leading zero, and a 24-hour time.",
+    "Write `func Overlaps(aStart time.Time, aLen time.Duration, bStart time.Time, bLen time.Duration) bool`. Each slot starts at its start time and ends at its start plus its length, and the end is not part of the slot, so a slot that ends at 10:00 does not overlap one that starts at 10:00.",
+    "Write `func Weekly(t time.Time, n int) []time.Time`, which returns n times one week apart, starting with t, all at the same wall-clock time in t's location, even across a daylight-saving change. Weekly(t, 0) returns an empty slice.",
+    "Write `func Timed(f func()) time.Duration`, which runs f and returns how long it took.",
+    "Write table-driven tests in `schedule_test.go` that include at least these cases. Load the America/New_York location with time.LoadLocation, and import `_ \"time/tzdata\"` in the test file so the test does not depend on the system's time zone database. ParseSlot of \"2026-03-02 09:00\" in New York, compared with time.Date using Equal, and of \"2026-02-30 09:00\", \"2026-03-02 9am\", and \"\" (errors); Label of 9:00 on 2 March 2026 and of 17:30 on 25 December 2026, giving \"Mon 2 Mar 09:00\" and \"Fri 25 Dec 17:30\"; Overlaps of two one-hour slots 30 minutes apart (true), of two adjacent one-hour slots in both orders (false), of a three-hour slot containing a one-hour slot (true), and of two identical slots (true); Weekly of 09:00 on 2 March 2026 in New York with n = 3, giving 09:00 on 2, 9, and 16 March, and with n = 0; and Timed of a function that sleeps 20 milliseconds, which takes at least 20 milliseconds.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-time",
+        "dimensions": [
+          "application",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-time"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement ParseSlot, Label, Overlaps, Weekly, and Timed with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: why is the layout written as \"2006-01-02 15:04\", and what does time.Parse do with the layout \"YYYY-MM-DD\"? In New York, daylight saving time starts on 8 March 2026. What do t.Add(7 * 24 * time.Hour) and t.AddDate(0, 0, 7) return for t at 09:00 on 2 March 2026, and why do they differ? Why compare times with Equal rather than ==? Why does time.Since measure elapsed time correctly even if the system clock is changed while f runs?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct times and durations",
+        "description": "ParseSlot, Label, Overlaps, Weekly, and Timed behave as specified, including the adjacent slots and the daylight-saving change.",
+        "measures": "Parsing and formatting with reference-time layouts, comparing times, and adding durations and calendar days.",
+        "rationale": "Off-by-one boundaries and time zone changes are where time code usually fails, so the cases target them.",
+        "competency_id": "go-time",
+        "dimension": "application",
+        "observable_indicators": [
+          "ParseSlot uses time.ParseInLocation, so the slot is in the given location, not UTC.",
+          "Label uses a layout such as \"Mon 2 Jan 15:04\".",
+          "Overlaps treats each slot as excluding its end, for example with Before on both starts and ends.",
+          "Weekly uses AddDate, so every time is at 09:00 local time.",
+          "Timed uses time.Now and time.Since, and go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so, include every case the instructions list, and compare times with Equal.",
+        "measures": "Choosing boundary cases for overlap and a date range that crosses a daylight-saving change.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-time",
+        "dimension": "application",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Times are compared with Equal, and the test imports time/tzdata.",
+          "The Timed test checks a lower bound only, not an exact duration."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains layouts, calendar arithmetic, and comparison",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding Go's reference-time layouts, the difference between durations and calendar days, and how times are compared and measured.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-time",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a layout is the reference time Mon Jan 2 15:04:05 MST 2006 written in the wanted format, and that \"YYYY-MM-DD\" contains no layout elements, so parsing \"2026-03-02\" with it fails.",
+          "States that Add(7*24h) adds exactly 168 hours and gives 10:00 on 9 March, because that week is an hour shorter, while AddDate adds seven calendar days and keeps 09:00.",
+          "States that == compares the location and monotonic clock reading as well as the instant, so the same instant in two locations is not ==, while Equal compares only the instant.",
+          "States that time.Now includes a monotonic clock reading and time.Since uses it, so changes to the wall clock do not affect the result."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise timers and tickers, time.After in select, Truncate and Round, ISO weeks, or parsing time zone abbreviations, and set no debugging task: the go-time competency declares no troubleshooting dimension."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-16T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-016 (FEATURE-035) from go-go1-27-competencies 1.1.0, the go-go1-27-curriculum 0.3.0 objectives, and the approved format of the earlier assessments (docs/reviews/go-assessments-1.0.0.md). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-16; review notes in docs/reviews/go-assessments-1.1.0.md (Q-006, Q-023, Q-072, Q-073).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

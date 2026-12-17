@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-declarations-and-scope-practical",
+  "version": "1.1.0",
+  "name": "Declarations: constants, conversions, zero values, and scope",
+  "description": "Declare a named type with iota constants and bit flags, format sizes, convert between numeric types, design a type whose zero value works, fix a shadowed error, and explain zero values, constants, conversions, and scope.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Create a package named `units` in a new module.",
+    "Declare `type Size int64` and, in one const block using iota, the constants KB, MB, and GB of type Size, equal to 1<<10, 1<<20, and 1<<30.",
+    "Declare `type Perm uint8` and, in a second const block using `1 << iota`, the flags Read, Write, and Exec equal to 1, 2, and 4. Write `func (p Perm) Has(q Perm) bool`, which reports whether p includes every flag in q, so (Read|Write).Has(Read) is true and (Read|Write).Has(Read|Exec) is false.",
+    "Declare the untyped constants `const Huge = 1 << 100` and `const Small = Huge >> 98`.",
+    "Write `func Format(s Size) string`. A negative size returns \"invalid\". Below KB it returns the size with \" B\", such as \"1023 B\". Below MB it returns the size in KB with one decimal, such as \"1.5 KB\"; below GB the size in MB, such as \"1.0 MB\"; otherwise the size in GB, such as \"5.0 GB\".",
+    "Write `func WholeKB(s Size) int64`, which returns s in whole kilobytes, truncated toward zero, by converting to float64 and back: 1536 gives 1 and -1536 gives -1.",
+    "Declare `type Counter struct { seen map[string]int }` with `func (c *Counter) Add(name string)` and `func (c *Counter) Count(name string) int`. Its zero value is ready to use: `var c Counter; c.Add(\"a\")` works without a constructor, and Count of a name never added returns 0.",
+    "Write a corrected `func Total(lines []string) (int, error)` (see the debugging task). It returns the sum of the lines parsed with strconv.Atoi and a nil error. At the first line that does not parse it returns 0 and the error from strconv.Atoi.",
+    "Write table-driven tests in `units_test.go` that include at least these cases: the values of KB, MB, and GB; Read, Write, and Exec, and Has of (Read|Write) with Read, Exec, Read|Write, Read|Exec, and 0; Small assigned to an int variable, equal to 4; Format of -1, 0, 1023, 1024, 1536, MB, and 5*GB; WholeKB of 0, 1023, 1536, -1536, and 5*MB; a zero Counter whose Count is 0 before and 2 after two Adds of the same name; and Total of an empty slice, of [\"1\", \"2\", \"3\"], and of [\"1\", \"x\", \"3\"], where the error is checked with errors.As for *strconv.NumError.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation",
+    "The debugging write-up"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-declarations-and-scope",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "reasoning",
+          "troubleshooting",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-variables-constants",
+      "objective-syntax-declarations",
+      "objective-semantic-variable-scope",
+      "objective-type-basic",
+      "objective-feature-new-initializer",
+      "objective-semantic-constant-expressions",
+      "objective-semantic-conversions",
+      "objective-semantic-zero-values"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Size, its constants, Perm and Has, Huge and Small, Format, WholeKB, Counter, and the corrected Total with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "This function should return the sum, or 0 and the parse error for a bad line:\n\n```go\nfunc Total(lines []string) (int, error) {\n\ttotal := 0\n\tvar err error\n\tfor _, line := range lines {\n\t\tn, err := strconv.Atoi(line)\n\t\tif err != nil {\n\t\t\tbreak\n\t\t}\n\t\ttotal += n\n\t}\n\treturn total, err\n}\n```\n\nBefore running it, predict what it returns for [\"1\", \"x\", \"3\"]. Then run it, record the actual result, explain the difference using the scope of each err, and fix it.",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: what is the zero value of a Size, a string, a slice, a map, and a pointer, and which of them can you use without initializing it? How did you make the zero Counter usable, and why is reading its nil map in Count safe while writing to it in Add would not be? What does new(Size) return, and how is it different from `var s Size` followed by &s? How does iota get its value in each line of a const block? Why does `const Huge = 1 << 100` compile, and why can Small be assigned to an int? What do int(f) give for a float64 f of 2.9 and of -2.9, and string(rune(65))? What is the scope of a variable declared in an if or for statement?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's diagnosis of the supplied code: what it does, why, and the fix.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct declarations and formatting",
+        "description": "The constants, Has, Format, WholeKB, Counter, and Total behave as specified, including the boundaries.",
+        "measures": "Declaring named types and iota constants, and writing code whose variables are in the intended scope.",
+        "rationale": "Correct boundaries and a working Total show that declarations and scope are under control.",
+        "competency_id": "go-declarations-and-scope",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "KB, MB, and GB are typed Size constants built with iota in one const block, and Read, Write, and Exec use 1 << iota.",
+          "Has tests p&q == q, so it is true only when every flag in q is set.",
+          "WholeKB converts with float64 and int64, which truncates toward zero.",
+          "The zero Counter works: Add creates the map when it is nil.",
+          "Format returns the specified string at every listed boundary.",
+          "Total returns 0 and the strconv error for a bad line, with no shadowed err variable.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Choosing inputs at each formatting boundary and for each Total outcome.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-declarations-and-scope",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "shadowing-diagnosis",
+        "title": "Diagnoses the shadowed variable",
+        "description": "The debugging write-up explains the actual result and gives a working fix.",
+        "measures": "Troubleshooting a variable shadowed by := in an inner block.",
+        "rationale": "Shadowing compiles cleanly, so only reasoning about scope finds it.",
+        "competency_id": "go-declarations-and-scope",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records the actual result 1 and a nil error.",
+          "Explains that := inside the loop declares a new err that hides the outer one, so the outer err stays nil.",
+          "Fixes it so that a bad line returns 0 and the strconv error, for example with return 0, err inside the loop."
+        ],
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "zero-value-design",
+        "title": "Designs a usable zero value",
+        "description": "Counter works without a constructor, and the explanation says why each zero value is or is not safe.",
+        "measures": "Designing types whose zero value is ready to use, and judging which zero values are safe as they are.",
+        "rationale": "Go code relies on usable zero values, and knowing when one panics is a design judgment, not a syntax rule.",
+        "competency_id": "go-declarations-and-scope",
+        "dimension": "reasoning",
+        "observable_indicators": [
+          "Add creates the map on first use, and Count reads the nil map, which returns 0.",
+          "States that reading a nil map is safe and writing to it panics, so the map must exist before the first write.",
+          "Names other zero values that are ready to use, such as a nil slice for append or a sync.Mutex, and ones that are not, such as a nil pointer."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "explanation"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains zero values, constants, conversions, new, iota, and scope",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding Go's declarations, zero values, untyped constants, conversions, allocation with new, and block scope.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-declarations-and-scope",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Gives the zero values 0, \"\", nil, nil, and nil, and says that reading a nil slice or map is fine, but writing to a nil map or dereferencing a nil pointer panics.",
+          "States that new(Size) returns a *Size pointing to a zero Size, equivalent to declaring a variable and taking its address.",
+          "States that iota counts the lines of a const block from 0 and that an omitted expression repeats the previous one, so 1 << iota doubles on each line.",
+          "States that untyped constant arithmetic is exact, so the intermediate 1 << 100 is allowed, and that Small, 4, fits int when it is used.",
+          "States that converting 2.9 and -2.9 to int truncates toward zero, giving 2 and -2, and that string(rune(65)) is \"A\", a character, not \"65\".",
+          "States that a variable declared in an if or for statement is visible only in that statement and its blocks."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "shadowing-diagnosis",
+        "zero-value-design",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise package-level variable initialization order, constant overflow errors, or the shadow analyzer (it is not part of `go vet` by default)."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-16T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Revision of go-declarations-and-scope-practical@1.0.0 for WORK-016 (FEATURE-035): maps the objectives its competency gains in go-go1-27-competencies 1.1.0 (Q-072). Adds bit flags with 1 << iota and an untyped constant (constant expressions), WholeKB and conversion questions (conversions), and a Counter whose zero value is ready, judged on the reasoning dimension (zero values). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-16; review notes in docs/reviews/go-assessments-1.1.0.md (Q-006, Q-023, Q-072, Q-073).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

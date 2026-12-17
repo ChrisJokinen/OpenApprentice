@@ -104,13 +104,29 @@ def test_the_pilot_ships_as_maintainer_approved_drafts(
         assert published.lifecycle == AssessmentLifecycle.AVAILABLE
 
 
-def _taxonomy() -> dict[str, dict[str, object]]:
+# Competencies that go-go1-27-competencies 1.1.0 adds (FEATURE-035).
+NEW_IN_1_1 = {"go-strings-and-text", "go-files-and-io", "go-time"}
+
+
+def _taxonomy(version: str = "1.0.0") -> dict[str, dict[str, object]]:
+    name = (
+        f"{GO_TAXONOMY}.json" if version == "1.0.0" else f"{GO_TAXONOMY}-{version}.json"
+    )
     document = json.loads(
         files("open_apprentice")
-        .joinpath("taxonomies", f"{GO_TAXONOMY}.json")
+        .joinpath("taxonomies", name)
         .read_text(encoding="utf-8")
     )
+    assert document["taxonomy_version"] == version
     return {item["competency_id"]: item for item in document["competencies"]}
+
+
+def _taxonomy_version(assessment: Assessment) -> str:
+    """The taxonomy version a definition's objectives follow (Q-072)."""
+    (target,) = assessment.plan.target_competencies
+    if target.competency_id in NEW_IN_1_1 or assessment.version.startswith("1.1."):
+        return "1.1.0"
+    return "1.0.0"
 
 
 def test_feature_028_ac1_every_go_competency_has_an_assessment() -> None:
@@ -120,8 +136,9 @@ def test_feature_028_ac1_every_go_competency_has_an_assessment() -> None:
         for target in assessment.plan.target_competencies
     }
 
-    assert targeted == set(_taxonomy())
+    assert targeted == set(_taxonomy("1.1.0"))
     assert len(_taxonomy()) == 18
+    assert len(_taxonomy("1.1.0")) == 21
 
 
 @pytest.mark.parametrize("assessment", bundled_assessments(), ids=_key)
@@ -129,7 +146,7 @@ def test_feature_028_ac3_objectives_match_the_taxonomy_mapping(
     assessment: Assessment,
 ) -> None:
     (target,) = assessment.plan.target_competencies
-    competency = _taxonomy()[target.competency_id]
+    competency = _taxonomy(_taxonomy_version(assessment))[target.competency_id]
 
     assert (
         list(assessment.plan.curriculum_objective_ids)
@@ -188,7 +205,9 @@ def test_ac1_catalog_lists_shipped_definitions_without_saving(
 def test_ac2_import_bundled_saves_the_definition_unchanged(
     environment: LocalEnvironment, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    shipped = bundled_assessments()[0]
+    first = bundled_assessments()[0].assessment_id
+    # Without --version, import takes the highest version shipped.
+    shipped = bundled_assessment(first)
 
     assert _cli(environment, "import", "--bundled", shipped.assessment_id) == 0
     assert f"{shipped.assessment_id}@{shipped.version}" in capsys.readouterr().out
@@ -391,7 +410,9 @@ def test_ac2_an_unrelated_broken_definition_does_not_block_import(
     broken = store.definitions / "go-unrelated" / "1.0.0.json"
     broken.parent.mkdir(parents=True)
     broken.write_text("{not json", encoding="utf-8")
-    shipped = bundled_assessments()[0]
+    first = bundled_assessments()[0].assessment_id
+    # Without --version, import takes the highest version shipped.
+    shipped = bundled_assessment(first)
 
     assert _cli(environment, "import", "--bundled", shipped.assessment_id) == 0
     capsys.readouterr()

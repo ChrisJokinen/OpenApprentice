@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "assessment_id": "go-generics-practical",
+  "version": "1.1.0",
+  "name": "Generics: type parameters, constraints, cmp, and generic methods",
+  "description": "Write generic functions with constraints, sort with the cmp package, write a generic set type with a generic method, and explain when generics are clearer than interfaces.",
+  "assessment_types": [
+    "practical_implementation",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "go",
+  "language_versions": [
+    "go1.27"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Create a package named `collections` in a new module.",
+    "Write `func Map[T, U any](s []T, f func(T) U) []U` and `func Filter[T any](s []T, keep func(T) bool) []T`. Both return a non-nil slice, even for empty input, and keep the input order.",
+    "Declare `type Number interface { ~int | ~int64 | ~float64 }` and write `func Sum[T Number](s []T) T`, which returns 0 for an empty slice.",
+    "Write `func MaxOf[T cmp.Ordered](s []T) (T, bool)`, which returns the zero value and false for an empty slice.",
+    "Write `func SortedBy[T any, K cmp.Ordered](s []T, key func(T) K) []T`, which returns a sorted copy of s ordered by key with cmp.Compare, keeps equal keys in their input order, and never modifies s.",
+    "Declare `type Set[T comparable] struct { items map[T]struct{} }` with `func NewSet[T comparable](items ...T) *Set[T]` and the methods `Add(v T)`, `Has(v T) bool`, and `Len() int`. The zero Set is ready to use.",
+    "Write the generic method `func (s *Set[T]) Transform[U comparable](f func(T) U) *Set[U]`, which returns a new set of f applied to every item.",
+    "Write table-driven tests in `collections_test.go` that include at least these cases: Map of ints to strings with strconv.Itoa; Map and Filter of an empty slice returning a non-nil slice; Filter keeping even numbers; Sum of a []float64 and of a slice of `type Cents int64`; Sum of an empty slice; MaxOf of strings and of an empty slice; SortedBy of `[]Person{{\"Cy\", 30}, {\"Ann\", 25}, {\"Bo\", 30}, {\"Al\", 25}}` by Age, giving Ann, Al, Cy, Bo, with a check that the input is unchanged; the same people sorted in the test with slices.SortFunc by Age and then Name using cmp.Or and cmp.Compare, giving Al, Ann, Bo, Cy; NewSet with duplicates; Add and Has on a zero Set; and Transform mapping two items to the same value. Declare `type Person struct { Name string; Age int }` in the test file.",
+    "Run `go test ./...` and `go vet ./...`, and keep their output.",
+    "Answer the explanation task in your own words."
+  ],
+  "constraints": [
+    "Use only the Go standard library and Go 1.27.",
+    "Work independently (A0) or with reference material such as the Go specification and package documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted Go code and its tests",
+    "The `go test ./...` result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "go-generics",
+        "dimensions": [
+          "implementation",
+          "independence",
+          "understanding"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-generics",
+      "objective-feature-generic-methods",
+      "objective-type-type-parameter",
+      "objective-type-constraint",
+      "objective-concept-generic-programming",
+      "objective-stdlib-cmp"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the generic functions, SortedBy, Set, and Transform with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 200 to 350 words: what does ~ mean in Number, and what would break without it? Why does Set need comparable and MaxOf need cmp.Ordered? What does a method's own type parameter, as in Transform, let you write that a type's parameters alone do not? Give one case in this package where an interface would have been the clearer choice than a type parameter, or say why none is, and when you would choose each in general. Why does SortedBy compare keys with cmp.Compare rather than with <, given a float64 key that can be NaN? What does cmp.Or return in your sort by Age and then Name?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted Go module or package, including its _test.go files.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The `go test ./...` result for the submitted code.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "go-test",
+        "method": "go test",
+        "description": "Run `go test ./...` on the submitted code with Go 1.27. Every test passes.",
+        "required": true
+      },
+      {
+        "requirement_id": "go-vet",
+        "method": "go vet",
+        "description": "Run `go vet ./...` on the submitted code. It reports no findings.",
+        "required": false
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct generic code",
+        "description": "The generic functions, constraints, Set, and its generic method behave as specified.",
+        "measures": "Writing generic functions, types, and methods with type parameters and constraints.",
+        "rationale": "Code that works for several instantiations, including a defined type such as Cents, is direct evidence of generic programming.",
+        "competency_id": "go-generics",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Number uses ~ so that Sum accepts Cents.",
+          "MaxOf uses cmp.Ordered, and Set uses comparable for its map keys.",
+          "SortedBy sorts a copy with a stable sort, such as slices.SortStableFunc, and cmp.Compare on the keys.",
+          "Add works on a zero Set, and Transform declares its own type parameter U.",
+          "go test passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The tests are table-driven where the instructions say so and include every case the instructions list.",
+        "measures": "Testing several type instantiations, empty inputs, and a defined type with an underlying type in the constraint.",
+        "rationale": "A test that misses a listed case cannot show that the behavior works.",
+        "competency_id": "go-generics",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected result.",
+          "The test sorts by two keys with slices.SortFunc and cmp.Or(cmp.Compare(...), cmp.Compare(...))."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains constraints and the choice of generics",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding type parameters, constraints, type sets, and when generics are clearer than interfaces.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "go-generics",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that ~int includes every type whose underlying type is int, so Cents satisfies Number.",
+          "States that map keys need comparable and that < needs an ordered type.",
+          "States that a generic method can introduce a type parameter that depends on the call, such as the result element type.",
+          "Gives a sound rule: generics for the same algorithm over different types, interfaces for different behavior behind one method set.",
+          "States that < is false for every comparison with NaN, so a sort using it can be inconsistent, while cmp.Compare orders NaN before every other value.",
+          "States that cmp.Or returns its first non-zero argument, so the Name comparison decides only when the ages are equal."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: `go test` runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required `go test` in the container sandbox, with no network (WORK-004). The sandbox does not run `go vet`, so a `go vet` result is a record supplied by the learner.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise type inference failures, generic type aliases, recursive constraints, or cmp.Less."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "draft",
+  "created_at": "2026-12-16T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Revision of go-generics-practical@1.0.0 for WORK-016 (FEATURE-035): maps the objectives its competency gains in go-go1-27-competencies 1.1.0 (Q-072). Adds SortedBy with cmp.Compare and a two-key sort with cmp.Or (cmp). Drafted with AI assistance (Claude). Reviewed and approved by the maintainer (ChrisJokinen) on 2026-12-16; review notes in docs/reviews/go-assessments-1.1.0.md (Q-006, Q-023, Q-072, Q-073).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
