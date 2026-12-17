@@ -257,7 +257,10 @@ def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list
     }
     languages = {item.stem for item in package.documents("knowledge")}
     uses: list[str] = []
-    for relative in walk_records(environment, []):
+    errors: list[OSError] = []
+    for relative in walk_records(environment, errors):
+        if _is_copy(relative):
+            continue
         path = environment.control.joinpath(*PurePosixPath(relative).parts)
         if path.is_symlink() or not path.is_file():
             continue
@@ -273,7 +276,22 @@ def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list
             if value.get("language_id") in languages:
                 found.append(f"{relative}: language {value['language_id']}")
         uses.extend(dict.fromkeys(found))
+    # A folder that cannot be read may hold a use: refuse rather than guess.
+    for error in errors:
+        where = Path(str(error.filename))
+        try:
+            relative = where.relative_to(environment.control).as_posix()
+        except ValueError:
+            relative = str(where)
+        uses.append(f"{relative}: could not be read, so its records were not checked")
     return uses
+
+
+def _is_copy(relative: str) -> bool:
+    """Records that hold their own copy of package content (Q-080, C-012)."""
+    return relative == "competency/profile.json" or relative.startswith(
+        "assessments/definitions/"
+    )
 
 
 def _mappings(value: object) -> Iterable[dict[str, object]]:

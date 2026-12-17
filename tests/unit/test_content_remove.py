@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -181,3 +182,35 @@ def test_cli_remove(
     (environment.control / "sessions" / "one.json").unlink()
     assert main(["--path", root, "content", "remove", LABEL]) == 0
     assert f"Removed {LABEL}." in capsys.readouterr().out
+
+
+def test_copied_records_do_not_block_removal(environment: LocalEnvironment) -> None:
+    # Applied taxonomies and imported assessments are copies (Q-080, C-012).
+    _record(
+        environment,
+        "competency/profile.json",
+        {"competencies": [{"language_id": "toy"}]},
+    )
+    _record(
+        environment,
+        "assessments/definitions/toy-strings-practical-1.0.0.json",
+        {"language_id": "toy"},
+    )
+
+    assert remove_package(environment, LABEL) == LABEL
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_an_unreadable_record_directory_blocks_removal(
+    environment: LocalEnvironment,
+) -> None:
+    _record(environment, "sessions/one.json", {"language_id": "go"})
+    sessions = environment.control / "sessions"
+    sessions.chmod(0)
+    try:
+        problems = _refused(environment)
+    finally:
+        sessions.chmod(0o700)
+
+    assert "sessions: could not be read" in problems
+    assert _installed(environment) == [LABEL]

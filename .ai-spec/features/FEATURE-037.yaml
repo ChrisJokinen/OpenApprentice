@@ -14,7 +14,7 @@ purpose: >
 charter_success_criteria: [5]
 
 blocking_questions: []
-non_blocking_defaults: []
+non_blocking_defaults: [Q-082]   # upgrading a package in use: not designed yet
 decided_by_questions: [Q-080, Q-081]
 review: "Design approved by the maintainer on 2026-12-17; ADR 0026 amended the same day."
 
@@ -30,7 +30,9 @@ design: >
   (the files records check walks) holding a curriculum_id and
   curriculum_version naming a packaged curriculum or a language_id naming a
   language the package adds a knowledge model for, or another installed
-  package that fails its checks without it. A package that already fails its
+  package that fails its checks without it. The copies competency/profile.json
+  and assessments/definitions/ are not scanned, and a folder the scan cannot
+  read refuses the removal (C-012). A package that already fails its
   checks is removed without the scan. content manifest PATH needs an
   existing content-package.json, rewrites only its files list (sorted, with
   sha256 digests), ignores hidden paths, refuses links and files outside the

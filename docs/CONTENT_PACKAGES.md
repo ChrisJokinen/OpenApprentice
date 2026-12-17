@@ -108,7 +108,8 @@ A use is either of these (Q-081):
 - another installed package that fails its checks without this one.
 
 Imported assessments and applied taxonomies are copies, so they do not stop
-a removal. A package that already fails its checks is removed without this
+a removal. A record folder that cannot be read stops it, because it might
+hold a use. A package that already fails its checks is removed without this
 search, because nothing can be using its content. Deleting a package's
 folder by hand skips these checks and can leave your records referring to
 content that is gone.
@@ -158,6 +159,8 @@ without a record starts as `draft` and follows the local review lifecycle.
 
 ## Not included yet
 
+- upgrading a package that your records use: it cannot be removed, and its
+  next version is refused as a collision (Q-082);
 - downloading packages;
 - Markdown lessons;
 - moving the bundled Go content into a package;

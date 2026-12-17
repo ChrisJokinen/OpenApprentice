@@ -967,7 +967,10 @@ questions:
       curriculum_id and curriculum_version naming one of the package's
       curricula, or a language_id naming a language it adds a knowledge
       model for, plus other installed packages that depend on it. Not by a
-      per-store method, which a new record kind could miss.
+      per-store method, which a new record kind could miss. The copies
+      named in Q-080 (competency/profile.json and assessments/definitions/)
+      are left out of the scan, and a folder the scan cannot read refuses
+      the removal (C-012, confirmed by the developer 2026-12-17).
     decided_by: developer
     date: "2026-12-17"
     follow_up: [WORK-013]

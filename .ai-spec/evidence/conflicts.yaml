@@ -218,3 +218,26 @@ conflicts:
     question: Q-079
     resolution: "ADR 0026 amended: content packages install under content/, and courses/ keeps the course registry unchanged."
     resolved_on: "2026-12-17"
+
+  - id: C-012
+    topic: Copied records block content package removal
+    documented: "Q-080 and docs/CONTENT_PACKAGES.md say imported assessments and applied taxonomies are copies and do not stop a removal. Q-081 says a use is any record holding a language_id that names a language the package adds a knowledge model for."
+    observed: >-
+      competency/profile.json competencies and assessments/definitions/*.json
+      carry language_id (competency-profile.schema.json,
+      assessment-definition.schema.json), so after `competency taxonomy
+      apply` of a packaged taxonomy, `content remove` refuses with
+      "competency/profile.json: language toy". Found by the FEATURE-037
+      branch review. Neither copy names a curriculum_id and version, and
+      neither is reloaded from the package after it is copied.
+    evidence:
+      - src/open_apprentice/content/packages.py
+      - src/open_apprentice/schemas/competency-profile.schema.json
+      - src/open_apprentice/schemas/assessment-definition.schema.json
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: fix-code
+    status: resolved
+    question: Q-081
+    resolution: "The developer kept Q-080: the scan leaves out competency/profile.json and assessments/definitions/, and Q-081 is narrowed to say so."
+    resolved_on: "2026-12-17"

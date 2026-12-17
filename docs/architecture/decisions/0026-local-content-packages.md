@@ -111,8 +111,9 @@ no matching record follows the local review lifecycle of ADR 0015.
 - A package's approval record is a statement by the package's authors. It
   is reviewed outside the project and is not an authenticated signature.
 - `content remove` refuses while a learner's records or another installed
-  package use the package (Q-080). It finds uses by scanning every record
-  file for the package's curricula and languages (Q-081). Deleting a
+  package use the package (Q-080). It finds uses by scanning the record
+  files, except copies of package content, for the package's curricula and
+  languages (Q-081). Deleting a
   package's folder by hand still skips that check.
 - Out of scope (Q-078; removal added by Q-080):
   - downloading packages;
