@@ -1,0 +1,131 @@
+# Content packages
+
+A content package adds language content to OpenApprentice without a framework
+release. It can add knowledge models, curricula, competency taxonomies, and
+assessments (ADR 0026, FEATURE-036). Package content is untrusted data
+(SECURITY-009): only JSON is read, nothing in a package is executed, and every
+check runs again each time the package is loaded.
+
+## Layout
+
+A package is a directory that mirrors the bundled content folders:
+
+```text
+my-package/
+├── content-package.json
+├── knowledge/<language_id>.json
+├── curricula/<curriculum_id>-<version>.json
+├── curricula/snapshots/<fingerprint>.json
+├── curricula/approvals/<curriculum_id>-<version>.json
+├── taxonomies/<taxonomy_id>-<version>.json
+└── assessments/<assessment_id>-<version>.json
+```
+
+Every folder is optional, but a package must contain at least one file. Each
+file uses the same format as its bundled counterpart, and its name must match
+the identity it declares.
+
+## Manifest
+
+`content-package.json` is validated by `content-package.schema.json`:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `schema_version` | yes | `1` |
+| `package_id` | yes | Lowercase identifier, such as `php-content` |
+| `version` | yes | `MAJOR.MINOR.PATCH` |
+| `name` | yes | Display name |
+| `description` | no | One paragraph |
+| `license` | yes | The content license, such as `CC-BY-4.0` |
+| `attribution` | no | Attribution statements |
+| `requires_open_apprentice` | yes | The lowest OpenApprentice version the package works with |
+| `files` | yes | Every content file, as `{"path": ..., "sha256": ...}` |
+
+The `sha256` value is the lowercase hex digest of the file's exact bytes.
+
+## Checks
+
+`apprentice content validate PATH` checks a package without installing it. It
+needs no environment and reports every problem it finds. A package is refused
+when any of these is true:
+
+- the manifest is missing or invalid, or it requires a newer OpenApprentice;
+- a listed file is missing, outside the package, not in the layout above,
+  over 16 MiB, or a symbolic link;
+- a file in the package is not listed in the manifest;
+- a file's digest differs from the manifest;
+- a file fails the schema for its kind, or its name does not match its
+  identity;
+- a packaged curriculum's status is not `draft` or `generated`;
+- a curriculum's knowledge snapshot is neither in the package nor bundled;
+- an approval record names no curriculum in the package, or its content
+  digest does not match that curriculum;
+- a taxonomy names a curriculum that is not available, or does not map it
+  correctly;
+- the package adds content that is already bundled or already installed
+  (Q-077): the same curriculum, taxonomy, or assessment ID and version, or a
+  knowledge model for a language that already has one.
+
+## Installing and listing
+
+```sh
+apprentice content validate ./my-package
+apprentice content install ./my-package
+apprentice content list
+```
+
+`content install` runs the same checks against the bundled and installed
+content. It then copies the package to
+`.apprentice/content/<package_id>/<version>/`, and refuses a package that is
+already installed. Getting a package from Git is your own clone: the command
+reads only the local directory and makes no network calls (Q-075). There is
+no command to remove a package yet. Deleting its folder by hand can leave
+your records referring to content that is gone.
+
+The course registry (`apprentice course`) is separate: registering a course
+does not install content, and installing content does not register a course
+(Q-079).
+
+## Loading
+
+With an environment, the knowledge, curriculum, taxonomy, and assessment
+commands use installed content beside the bundled content:
+
+- `knowledge list` and `knowledge show`;
+- `curriculum list`, `curriculum show`, and the review and plan commands;
+- `competency taxonomy list`, `competency taxonomy show`, and
+  `student profile init --taxonomy`;
+- `assessment catalog` and `assessment import --bundled`.
+
+Each load checks every installed package again, because installed files can
+change. A package that fails is skipped, and `content list` shows why. Bundled
+content and other packages still load. `curriculum show` names each
+revision's source: `bundled`, `local`, or the package label.
+
+The refresher, version migration, and `curriculum generate --language`
+commands still accept only bundled languages.
+
+## Approvals
+
+A package may ship approval records for its own curricula, in the
+[project approval format](architecture/decisions/0024-project-approval-of-bundled-curricula.md).
+A record counts only when its content digest matches the curriculum, so a
+curriculum it approves is `approved` without a local review (Q-076). It is a
+statement by the package's authors, reviewed outside this project, and is not
+an authenticated signature. `curriculum show` labels it as a package approval
+and never as a project approval:
+
+```text
+Package approval: approved by Toy Maintainer on 2026-12-17 (toy package review; package toy-content@1.0.0, not a project approval)
+```
+
+`curriculum history` includes the package label as `source`. A curriculum
+without a record starts as `draft` and follows the local review lifecycle.
+
+## Not included yet
+
+- removing a package;
+- downloading packages;
+- Markdown lessons;
+- moving the bundled Go content into a package;
+- signatures.

@@ -45,8 +45,9 @@ from open_apprentice.refresher.store import LocalMigrationPlanStore
 Document = dict[str, object]
 Validator = Callable[[Document, LocalEnvironment], None]
 
-# Not records: lock files, logs, and the backups this package makes.
-EXCLUDED_DIRECTORIES = ("tmp", "logs", "backups")
+# Not records: lock files, logs, the backups this package makes, and installed
+# content packages, which `apprentice content list` checks (ADR 0026).
+EXCLUDED_DIRECTORIES = ("tmp", "logs", "backups", "content")
 
 
 @dataclass(frozen=True)

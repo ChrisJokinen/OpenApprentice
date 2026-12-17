@@ -97,6 +97,9 @@ apprentice [--path ENVIRONMENT] statistics summary|language|curriculum
                      |assignments|assessments|record
 apprentice [--path ENVIRONMENT] privacy status|inspect|settings|telemetry
                      |pending|preview|clear-pending|export
+apprentice content validate PACKAGE_DIRECTORY
+apprentice [--path ENVIRONMENT] content install PACKAGE_DIRECTORY
+apprentice [--path ENVIRONMENT] content list
 apprentice [--path ENVIRONMENT] course list
 apprentice [--path ENVIRONMENT] course add COURSE_DIRECTORY
 apprentice [--path ENVIRONMENT] course show COURSE_ID
@@ -355,6 +358,14 @@ registered language to keep the environment consistent. Removing one deletes
 only its registration and clears active selection; it never deletes the course
 directory or student history.
 
+### Content packages
+
+`content validate`, `content install`, and `content list` check, install, and
+list local content packages (ADR 0026). `content validate` needs no
+environment. An installed package is a copy under `content/`, separate from
+the course registry. The format, checks, and loading rules are in
+[Content packages](CONTENT_PACKAGES.md).
+
 ### Modes and sessions
 
 Supported mode IDs are:
@@ -434,6 +445,7 @@ environment/
 │   ├── languages/registry.yaml
 │   ├── languages/<id>/language.yaml
 │   ├── courses/registry.yaml
+│   ├── content/<package-id>/<version>/
 │   ├── records/sessions/<uuid>.json
 │   ├── records/agent-executions/<uuid>.json
 │   ├── records/agent-approvals/<uuid>.json
@@ -471,7 +483,8 @@ the CLI preserves the original file and asks for explicit migration.
 ### Record compatibility and migration
 
 `records check` reads every file under `.apprentice/` except `tmp/`, `logs/`,
-and `backups/`, without following symbolic links, and reports each one that
+`backups/`, and the installed content packages in `content/`, without
+following symbolic links, and reports each one that
 is not current: `migratable` (an older version this CLI can migrate),
 `newer` (written by a newer OpenApprentice; never downgraded), `no_path` (an
 older version with no migration), `invalid` (unreadable, a symbolic link, not

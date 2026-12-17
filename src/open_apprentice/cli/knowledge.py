@@ -22,7 +22,7 @@ from open_apprentice.language_intelligence import LanguageDiscoveryEngine
 
 
 def run_knowledge(args: argparse.Namespace, environment: LocalEnvironment) -> None:
-    store = JsonKnowledgeStore()
+    store = JsonKnowledgeStore(environment)
     action = args.knowledge_command
     if action == "list":
         language_ids = store.list_languages()

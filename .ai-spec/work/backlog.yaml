@@ -149,7 +149,9 @@ items:
     rules: [BUSINESS-013, SECURITY-009]
     blocked_by: []
     order: 5
-    status: proposed
+    status: in_progress
+    feature: FEATURE-036
+    note: "Slice 1, FEATURE-036: local content packages (ADR 0026, accepted 2026-12-17; Q-075..Q-078)."
 
   - id: WORK-014
     title: Cache compiled schema validators per contract

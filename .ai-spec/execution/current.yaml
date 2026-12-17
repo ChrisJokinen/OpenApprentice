@@ -618,3 +618,20 @@ work_016_close_session:
   done:
     - "WORK-016 status done after five slices (FEATURE-030, FEATURE-032..FEATURE-035; FEATURE-031 was its generator-wording side PR)."
     - "WORK-021 proposed: Go package members and signatures, to be scoped first."
+
+work_013_content_packages_session:
+  id: work-013-content-packages-2026-12-17
+  branch: feature/work-013-content-packages
+  feature: FEATURE-036
+  status: done
+  discovery:
+    - "Observed: each store reads bundled content with importlib.resources; JsonKnowledgeStore, BundledTaxonomyStore, and the assessment catalog took no environment."
+    - "Observed: courses/ already held the course registry for `apprentice course` (C-011); packages install under content/ instead (Q-079)."
+    - "Observed: `records check` walks the whole control directory, so installed package files would be reported as unrecognized records; content/ is excluded."
+  decisions: "Q-075..Q-078 (local directories, labelled package approvals, refuse collisions, core loading), Q-079 (content/ location); ADR 0026 accepted 2026-12-17."
+  done:
+    - "content-package.schema.json and open_apprentice.content: validate_package, install_package, installed_packages, content_sources."
+    - "apprentice content validate|install|list; knowledge, curriculum, competency taxonomy, and assessment catalog/import commands load installed content."
+    - "Tests: tests/unit/test_content_packages.py (AC-1, AC-2), tests/unit/test_content_loading.py (AC-3..AC-6), fixture builder tests/unit/content_fixtures.py."
+  limits:
+    - "refresh, migrate, and curriculum generate --language accept only bundled languages."

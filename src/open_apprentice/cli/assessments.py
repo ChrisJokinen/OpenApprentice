@@ -106,9 +106,13 @@ def _assessment_verification_run(
     return 0
 
 
-def print_assessment_catalog() -> int:
-    """List packaged definitions; needs no local environment (FEATURE-019 AC-1)."""
-    shipped = bundled_assessments()
+def print_assessment_catalog(environment: LocalEnvironment | None = None) -> int:
+    """List packaged definitions; needs no local environment (FEATURE-019 AC-1).
+
+    With an initialized environment, definitions from installed content
+    packages are listed too (ADR 0026).
+    """
+    shipped = bundled_assessments(environment)
     if not shipped:
         print("No assessment definitions ship with this version.")
     for item in shipped:
@@ -340,7 +344,9 @@ def run_assessment(
             "Give either a file or --bundled ASSESSMENT_ID to import."
         )
     if action == "import" and args.bundled is not None:
-        assessment = bundled_assessment(args.bundled, args.version)
+        assessment = bundled_assessment(
+            args.bundled, args.version, environment=environment
+        )
         _save_imported_assessment(store, assessment)
         return 0
     if action == "import" and args.version is not None:

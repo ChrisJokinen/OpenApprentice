@@ -27,8 +27,9 @@ from open_apprentice.competency.models import (
     validate_taxonomy_against_curriculum,
     validate_taxonomy_against_knowledge,
 )
+from open_apprentice.content import installed_documents
 from open_apprentice.curriculum.models import Curriculum
-from open_apprentice.environment import validate_document
+from open_apprentice.environment import LocalEnvironment, validate_document
 from open_apprentice.errors import ConfigurationError, InvalidInputError
 from open_apprentice.knowledge.models import LanguageKnowledge
 
@@ -214,6 +215,11 @@ class BundledTaxonomyStore:
     reference is ``ID`` for the latest version or ``ID@VERSION`` for one.
     """
 
+    def __init__(self, environment: LocalEnvironment | None = None) -> None:
+        # With an environment, taxonomies from installed content packages are
+        # added to the bundled ones (ADR 0026).
+        self.environment = environment
+
     def _documents(self) -> tuple[TaxonomyDocument, ...]:
         documents: dict[tuple[str, str], TaxonomyDocument] = {}
         directory = bundled_directory()
@@ -247,6 +253,11 @@ class BundledTaxonomyStore:
                     f"Taxonomy {document.version_label} is bundled more than once."
                 )
             documents[key] = document
+        for _, item in installed_documents(self.environment, "taxonomy"):
+            # The package passed its checks, so nothing here repeats bundled
+            # content (Q-077).
+            document = taxonomy_document_from_dict(item.document)
+            documents[(document.taxonomy_id, document.taxonomy_version)] = document
         return tuple(
             documents[key]
             for key in sorted(documents, key=lambda key: (key[0], _version_key(key[1])))

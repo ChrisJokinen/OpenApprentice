@@ -1,0 +1,71 @@
+id: FEATURE-036
+name: "Local content packages"
+status: implemented
+approval: approved          # ADR 0026 accepted 2026-12-17; blocking questions are 0 (Q-075..Q-078)
+created: "2026-12-17"
+work_item: WORK-013
+
+purpose: >
+  Let language content (knowledge models, curricula, competency taxonomies,
+  and assessments) be distributed and installed apart from framework
+  releases, as untrusted data, so that a second language needs no core
+  change (success criterion 5; ADR 0006, ADR 0023, Q-015).
+
+charter_success_criteria: [5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-005, Q-015, Q-075, Q-076, Q-077, Q-078, Q-079]
+review: "ADR 0026 accepted by the maintainer on 2026-12-17 and amended the same day for the install location (Q-079, C-011)."
+
+applicable_rules:
+  business: [BUSINESS-013]
+  security: [SECURITY-009]
+  architecture: [ARCH-005]
+
+design: >
+  ADR 0026. A package is a directory that mirrors the bundled layout, with
+  content-package.json listing every file and its sha256. content validate
+  checks a package; content install also refuses collisions and copies it
+  atomically to <environment>/content/<package_id>/<version>/; content list
+  shows installed packages. Stores take an optional environment and, with
+  one, add installed content, re-checking digests and schemas on each load
+  and skipping a failing package with a reported reason. Package approval
+  records count when their digest matches and are labelled as the
+  package's, not the project's.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a valid fixture package"
+    when: "content validate runs"
+    then: "it passes, and a package with a bad manifest, a missing, unlisted, linked, oversized, or escaping file, a digest mismatch, or a schema error is refused with every problem named"
+  - id: AC-2
+    given: "a valid fixture package"
+    when: "content install runs"
+    then: "it is copied to content/<package_id>/<version>/ and content list shows it; a second install of it, or a package colliding with bundled or installed content, is refused and nothing is written"
+  - id: AC-3
+    given: "an installed package with a knowledge model, curriculum, snapshot, taxonomy, and assessment"
+    when: "the stores load with the environment"
+    then: "each item is listed and loaded beside the bundled content, with its source recorded"
+  - id: AC-4
+    given: "stores created without an environment"
+    when: "they load"
+    then: "only bundled content is returned, exactly as before"
+  - id: AC-5
+    given: "an installed package whose files changed after installation"
+    when: "the stores load"
+    then: "the package is skipped with a reported reason, and bundled and other installed content still load"
+  - id: AC-6
+    given: "an installed curriculum with a matching package approval record"
+    when: "it is shown or used for a learning plan"
+    then: "it counts as approved and is labelled as the package's approval; a record with another digest does not count; without a record, local review applies"
+
+out_of_scope:
+  - "Removing a package."
+  - "Downloading packages; the user clones the repository."
+  - "Markdown lessons."
+  - "Moving the bundled Go content into a package."
+  - "Signatures."
+
+dependencies: [FEATURE-016, FEATURE-017, FEATURE-018, FEATURE-019]
+decisions: [docs/architecture/decisions/0026-local-content-packages.md]

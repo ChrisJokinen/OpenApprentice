@@ -56,6 +56,8 @@ execution limitations are described in the
 The local assessment plans, rubric outcomes, evidence provenance, verification
 record boundaries, and human review limitations are described in the
 [Assessment specification](docs/ASSESSMENT_SPECIFICATION.md).
+Installing language content from local content packages, beside the bundled
+Go content, is described in [Content packages](docs/CONTENT_PACKAGES.md).
 The local-only repository feedback, content proposals, aggregate candidate
 statistics, consent controls, and privacy limitations are described in the
 [Privacy specification](docs/PRIVACY_SPECIFICATION.md) and

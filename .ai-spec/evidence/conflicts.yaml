@@ -196,3 +196,25 @@ conflicts:
     question: Q-029
     resolution: "evaluate_attempt no longer requires a later reproduction when the assistance history is complete and A0/A1 only; ASSESSMENT_SPECIFICATION states the rule (FEATURE-020, WORK-008)."
     resolved_on: "2026-12-11"
+
+  - id: C-011
+    topic: Content packages and the course registry share the courses folder
+    documented: "ADR 0026 (accepted 2026-12-17) installs content packages to <environment>/courses/<package_id>/<version>/. docs/CLI_SPECIFICATION.md (Courses) defines courses/registry.yaml and `apprentice course add|list|show|remove|switch`, which register external course directories by path with a course.yaml (id, name, language_id, supported_versions) and select the active course; registration loads no content."
+    observed: >-
+      initialize_environment creates courses/ and courses/registry.yaml
+      (src/open_apprentice/environment.py), and LocalWorkspace.add_course
+      registers a directory by path (src/open_apprentice/local.py). Two
+      meanings of "course" would share one folder: a registered course
+      directory for session selection, and an installed content package.
+    evidence:
+      - docs/architecture/decisions/0026-local-content-packages.md
+      - docs/CLI_SPECIFICATION.md
+      - src/open_apprentice/environment.py
+      - src/open_apprentice/local.py
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    question: Q-079
+    resolution: "ADR 0026 amended: content packages install under content/, and courses/ keeps the course registry unchanged."
+    resolved_on: "2026-12-17"
