@@ -878,3 +878,13 @@ questions:
     decided_by: developer
     date: "2026-12-16"
     follow_up: [WORK-016]
+
+  - id: Q-074
+    category: business
+    question: "WORK-016 has delivered examples, version history, relationships, new entities, and their assessments. Does it stay open for package member APIs?"
+    answer: >-
+      No. WORK-016 is done. Package member APIs become their own backlog
+      item, WORK-021, to be scoped before any work starts.
+    decided_by: developer
+    date: "2026-12-17"
+    follow_up: [WORK-016, WORK-021]
