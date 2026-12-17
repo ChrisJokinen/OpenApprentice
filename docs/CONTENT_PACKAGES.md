@@ -4,7 +4,7 @@ A content package adds language content to OpenApprentice without a framework
 release. It can add knowledge models, curricula, competency taxonomies, and
 assessments (ADR 0026, FEATURE-036). Package content is untrusted data
 (SECURITY-009): only JSON is read, nothing in a package is executed, and every
-check runs again each time the package is loaded.
+check runs again in every command that reads the package.
 
 ## Layout
 
@@ -97,8 +97,10 @@ commands use installed content beside the bundled content:
   `student profile init --taxonomy`;
 - `assessment catalog` and `assessment import --bundled`.
 
-Each load checks every installed package again, because installed files can
-change. A package that fails is skipped, and `content list` shows why. Bundled
+Every command that reads installed content checks every installed package
+again, because installed files can change. A store keeps what it read for the
+rest of that command, so a package installed or changed meanwhile is seen by
+the next command. A package that fails is skipped, and `content list` shows why. Bundled
 content and other packages still load. `curriculum show` names each
 revision's source: `bundled`, `local`, or the package label.
 

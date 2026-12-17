@@ -83,8 +83,10 @@ The knowledge, curriculum, taxonomy, and assessment stores take an optional
 environment. Without one, they behave exactly as before. With one, they add
 the content of each installed package to the bundled content.
 
-Each load checks the package's digests and schemas again, because installed
-files can change after installation. A package that fails is reported with
+A store checks the installed packages' digests and schemas again when it
+first reads them, because installed files can change after installation. It
+keeps that result for its lifetime, which for the CLI is one command, so a
+change made while a command runs is seen by the next command. A package that fails is reported with
 the reason and skipped. It never stops the bundled content or other packages
 from loading, as ADR 0023 does for adapters that fail to load. Each loaded
 item records its source: bundled, or `package_id@version`.

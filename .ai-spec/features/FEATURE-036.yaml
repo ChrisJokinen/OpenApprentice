@@ -29,8 +29,9 @@ design: >
   checks a package; content install also refuses collisions and copies it
   atomically to <environment>/content/<package_id>/<version>/; content list
   shows installed packages. Stores take an optional environment and, with
-  one, add installed content, re-checking digests and schemas on each load
-  and skipping a failing package with a reported reason. Package approval
+  one, add installed content, re-checking digests and schemas when a store
+  first reads them (once per command) and skipping a failing package with a
+  reported reason. Package approval
   records count when their digest matches and are labelled as the
   package's, not the project's.
 

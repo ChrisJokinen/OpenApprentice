@@ -292,3 +292,109 @@ def test_installed_packages_are_not_learner_records(
 
     paths = [item.path for item in check_records(environment).records]
     assert paths and not [path for path in paths if path.startswith("content/")]
+
+
+# Review of pull request #45
+
+
+def test_install_holds_the_environment_lock(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    from open_apprentice.environment import safe_child
+    from open_apprentice.errors import InvalidInputError
+    from open_apprentice.local import mutation_lock
+
+    source = toy_package(tmp_path / "toy")
+    lock = safe_child(environment.control, "tmp", "mutations.lock")
+    with mutation_lock(lock):
+        with pytest.raises(InvalidInputError, match="Another OpenApprentice command"):
+            install_package(environment, source)
+
+    assert not (environment.control / "content" / "toy-content").exists()
+
+
+def test_a_copy_whose_final_check_cannot_read_it_is_removed(
+    tmp_path: Path, environment: LocalEnvironment, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from open_apprentice.content import packages
+
+    real = packages.validate_package
+    calls: list[Path] = []
+
+    def unreadable_after_copy(path: Path, **kwargs: object) -> object:
+        calls.append(path)
+        if len(calls) == 2:
+            raise OSError("disk went away")
+        return real(path, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(packages, "validate_package", unreadable_after_copy)
+
+    with pytest.raises(OSError, match="disk went away"):
+        install_package(environment, toy_package(tmp_path / "toy"))
+
+    assert not (environment.control / "content" / "toy-content" / "1.0.0").exists()
+
+
+def test_cross_package_references_load_in_any_order(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    # The taxonomy's package sorts before the package holding its curriculum.
+    install_package(
+        environment,
+        toy_package(
+            tmp_path / "base", package_id="z-base", parts=("knowledge", "curriculum")
+        ),
+    )
+    install_package(
+        environment,
+        toy_package(tmp_path / "tax", package_id="a-taxonomy", parts=("taxonomy",)),
+    )
+
+    content = installed_packages(environment)
+
+    assert content.skipped == ()
+    assert [item.label for item in content.packages] == [
+        "z-base@1.0.0",
+        "a-taxonomy@1.0.0",
+    ]
+
+
+def test_a_manifest_that_is_not_utf8_is_a_problem(tmp_path: Path) -> None:
+    path = toy_package(tmp_path / "toy")
+    (path / MANIFEST).write_bytes(b"\xff\xfe{}")
+
+    assert "content-package.json: not valid UTF-8" in _problems(path)
+
+
+def test_an_unreadable_installed_package_is_skipped(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    package = install_package(environment, toy_package(tmp_path / "toy"))
+    (package.root / MANIFEST).write_bytes(b"\xff\xfe{}")
+
+    content = installed_packages(environment)
+
+    assert content.packages == ()
+    ((label, reason),) = content.skipped
+    assert label == "toy-content@1.0.0" and "not valid UTF-8" in reason
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_an_unreadable_content_file_is_a_problem(tmp_path: Path) -> None:
+    path = toy_package(tmp_path / "toy")
+    target = path / "knowledge" / "toy.json"
+    target.chmod(0)
+    try:
+        assert "knowledge/toy.json: unreadable" in _problems(path)
+    finally:
+        target.chmod(0o600)
+
+
+def test_a_curriculum_must_match_its_snapshot_fingerprint(tmp_path: Path) -> None:
+    documents = toy_documents(parts=("curriculum",))
+    curriculum = documents[f"curricula/{TOY_CURRICULUM}-1.0.0.json"]
+    assert isinstance(curriculum, dict)
+    curriculum["knowledge_model"]["fingerprint"] = "sha256:" + "1" * 64
+    path = write_package(tmp_path / "toy", documents)
+
+    assert "does not match its knowledge snapshot" in _problems(path)

@@ -141,7 +141,13 @@ def validate_package(
 
 
 def install_package(environment: LocalEnvironment, source: Path) -> ContentPackage:
-    """Validate a package and copy it to content/<package_id>/<version>/."""
+    """Validate a package and copy it to content/<package_id>/<version>/.
+
+    The environment's mutation lock is held from the collision checks to the
+    final check, so two installs cannot both pass against the same set.
+    """
+    from open_apprentice.local import mutation_lock
+
     source = Path(source)
     manifest = _read_manifest(source)
     label = f"{manifest['package_id']}@{manifest['version']}"
@@ -149,65 +155,94 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
     target = safe_child(
         content_root, cast(str, manifest["package_id"]), cast(str, manifest["version"])
     )
-    if target.exists() or target.is_symlink():
-        raise ContentPackageError(str(source), [f"{label} is already installed"])
-    current = installed_packages(environment)
-    package = validate_package(source, installed=current.packages)
-    content_root.mkdir(parents=True, exist_ok=True, mode=0o700)
-    staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
-    try:
-        for relative in (MANIFEST, *(item.path for item in package.files)):
-            data = (source / relative).read_bytes()
-            if relative != MANIFEST and hashlib.sha256(data).hexdigest() != (
-                _digest_of(manifest, relative)
-            ):
-                raise ContentPackageError(
-                    str(source), [f"{relative}: changed while it was being installed"]
-                )
-            destination = staging / relative
-            destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-            destination.write_bytes(data)
-        target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        os.rename(staging, target)
-    finally:
-        if staging.exists():
-            shutil.rmtree(staging)
-    try:
-        return validate_package(target, installed=current.packages)
-    except ContentPackageError:
-        # The source changed between the checks and the copy: keep nothing.
-        shutil.rmtree(target)
-        raise
+    with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        if target.exists() or target.is_symlink():
+            raise ContentPackageError(str(source), [f"{label} is already installed"])
+        current = installed_packages(environment)
+        package = validate_package(source, installed=current.packages)
+        content_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
+        try:
+            for relative in (MANIFEST, *(item.path for item in package.files)):
+                data = (source / relative).read_bytes()
+                if relative != MANIFEST and hashlib.sha256(data).hexdigest() != (
+                    _digest_of(manifest, relative)
+                ):
+                    raise ContentPackageError(
+                        str(source),
+                        [f"{relative}: changed while it was being installed"],
+                    )
+                destination = staging / relative
+                destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                destination.write_bytes(data)
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            os.rename(staging, target)
+        finally:
+            if staging.exists():
+                shutil.rmtree(staging)
+        try:
+            return validate_package(target, installed=current.packages)
+        except BaseException:
+            # The copy cannot be trusted or read: keep nothing, so a retry
+            # is not refused as already installed.
+            shutil.rmtree(target, ignore_errors=True)
+            raise
 
 
 def installed_packages(environment: LocalEnvironment) -> InstalledContent:
-    """Load every installed package, skipping any that fails its checks."""
+    """Load every installed package, skipping any that fails its checks.
+
+    A package may use content from another installed package, whatever their
+    names, so packages that fail are retried until no more of them load.
+    """
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
     if not content_root.is_dir():
         return InstalledContent((), ())
-    packages: list[ContentPackage] = []
-    skipped: list[tuple[str, str]] = []
+    pending: list[tuple[str, Path]] = []
+    skipped: dict[str, str] = {}
     for package_directory in sorted(content_root.iterdir()):
         if package_directory.name.startswith("."):
             continue
         if package_directory.is_symlink() or not package_directory.is_dir():
-            skipped.append((package_directory.name, "not a package directory"))
+            skipped[package_directory.name] = "not a package directory"
             continue
         for version_directory in sorted(package_directory.iterdir()):
             label = f"{package_directory.name}@{version_directory.name}"
             if version_directory.is_symlink() or not version_directory.is_dir():
-                skipped.append((label, "not a package directory"))
+                skipped[label] = "not a package directory"
                 continue
-            try:
-                package = validate_package(version_directory, installed=packages)
-            except ContentPackageError as exc:
-                skipped.append((label, "; ".join(exc.problems)))
-                continue
-            if package.label != label:
-                skipped.append((label, f"its manifest declares {package.label}"))
-                continue
-            packages.append(package)
-    return InstalledContent(tuple(packages), tuple(skipped))
+            pending.append((label, version_directory))
+    packages: list[ContentPackage] = []
+    progress = True
+    while pending and progress:
+        progress = False
+        failed: list[tuple[str, Path]] = []
+        for label, directory in pending:
+            reason = _load_reason(directory, label, packages)
+            if isinstance(reason, ContentPackage):
+                packages.append(reason)
+                skipped.pop(label, None)
+                progress = True
+            else:
+                skipped[label] = reason
+                failed.append((label, directory))
+        pending = failed
+    return InstalledContent(tuple(packages), tuple(sorted(skipped.items())))
+
+
+def _load_reason(
+    directory: Path, label: str, packages: list[ContentPackage]
+) -> ContentPackage | str:
+    """The loaded package, or why it was skipped."""
+    try:
+        package = validate_package(directory, installed=packages)
+    except ContentPackageError as exc:
+        return "; ".join(exc.problems)
+    except OSError as exc:
+        return f"unreadable: {exc.strerror or exc}"
+    if package.label != label:
+        return f"its manifest declares {package.label}"
+    return package
 
 
 def content_sources(environment: LocalEnvironment) -> dict[tuple[str, ...], str]:
@@ -247,6 +282,12 @@ def _read_manifest(root: Path) -> dict[str, object]:
     try:
         raw: object = json.loads(path.read_text(encoding="utf-8"))
         validate_document(raw, "content_package")
+    except UnicodeDecodeError as exc:
+        raise ContentPackageError(str(root), [f"{MANIFEST}: not valid UTF-8"]) from exc
+    except OSError as exc:
+        raise ContentPackageError(
+            str(root), [f"{MANIFEST}: unreadable: {exc.strerror or exc}"]
+        ) from exc
     except json.JSONDecodeError as exc:
         raise ContentPackageError(
             str(root), [f"{MANIFEST}: not valid JSON: {exc.msg}"]
@@ -311,10 +352,14 @@ def _read_listed(
     if not path.is_file():
         problems.append(f"{relative}: missing")
         return None
-    if path.stat().st_size > MAX_FILE_BYTES:
-        problems.append(f"{relative}: larger than {MAX_FILE_BYTES} bytes")
+    try:
+        if path.stat().st_size > MAX_FILE_BYTES:
+            problems.append(f"{relative}: larger than {MAX_FILE_BYTES} bytes")
+            return None
+        data = path.read_bytes()
+    except OSError as exc:
+        problems.append(f"{relative}: unreadable: {exc.strerror or exc}")
         return None
-    data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:
         problems.append(f"{relative}: digest does not match {MANIFEST}")
         return None
@@ -392,6 +437,7 @@ def _cross_reference_problems(
         taxonomy_document_from_dict,
         validate_taxonomy_document,
     )
+    from open_apprentice.curriculum.generation import knowledge_fingerprint
     from open_apprentice.curriculum.models import Curriculum
     from open_apprentice.curriculum.store import _content_digest
     from open_apprentice.knowledge.models import LanguageKnowledge
@@ -406,14 +452,23 @@ def _cross_reference_problems(
     }
     for item in package.documents("curriculum"):
         curriculum = Curriculum.from_dict(item.document)
-        if (
-            _snapshot_document(curriculum.knowledge_snapshot_ref, package, installed)
-            is None
-        ):
+        snapshot = _snapshot_document(
+            curriculum.knowledge_snapshot_ref, package, installed
+        )
+        if snapshot is None:
             problems.append(
                 f"{item.path}: its knowledge snapshot "
                 f"{curriculum.knowledge_snapshot_ref} is neither in the package "
                 "nor bundled"
+            )
+        elif (
+            knowledge_fingerprint(LanguageKnowledge.from_dict(snapshot))
+            != curriculum.knowledge_model_fingerprint
+        ):
+            problems.append(
+                f"{item.path}: its knowledge model fingerprint "
+                f"{curriculum.knowledge_model_fingerprint} does not match its "
+                "knowledge snapshot"
             )
     for item in package.documents("approval"):
         key = (
