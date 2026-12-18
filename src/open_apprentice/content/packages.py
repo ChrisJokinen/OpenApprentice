@@ -192,6 +192,196 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
             raise
 
 
+def remove_package(environment: LocalEnvironment, label: str) -> str:
+    """Remove an installed package that nothing uses (Q-080, Q-081).
+
+    A record naming one of its curricula or languages, or another installed
+    package that fails its checks without it, is a use. A package that
+    already fails its checks is removed without the scan: its content is not
+    loading, so nothing can rely on it.
+    """
+    from open_apprentice.local import mutation_lock
+
+    match = re.fullmatch(r"([^@/\\]+)@([^@/\\]+)", label)
+    if match is None:
+        raise ContentPackageError(label, ["name the package as id@version"])
+    content_root = safe_child(environment.control, CONTENT_DIRECTORY)
+    target = safe_child(content_root, match.group(1), match.group(2))
+    with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        current = installed_packages(environment)
+        package = next((item for item in current.packages if item.label == label), None)
+        if package is None and label not in dict(current.skipped):
+            raise ContentPackageError(label, [f"{label} is not installed"])
+        if package is not None:
+            others = [item for item in current.packages if item is not package]
+            uses = _dependent_packages(package, others) + _record_uses(
+                environment, package
+            )
+            if uses:
+                raise ContentPackageError(label, uses)
+        removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
+        os.rename(target, removing)
+        shutil.rmtree(removing)
+        try:
+            target.parent.rmdir()
+        except OSError:
+            pass  # other versions are still installed
+    return label
+
+
+def _dependent_packages(
+    package: ContentPackage, others: list[ContentPackage]
+) -> list[str]:
+    """Other packages that load now but would fail without ``package``."""
+    remaining = _load_all([(item.label, item.root) for item in others], {})
+    loaded = {item.label for item in remaining}
+    return [
+        f"package {item.label}: uses content from {package.label}"
+        for item in others
+        if item.label not in loaded
+    ]
+
+
+def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list[str]:
+    """Record files that name the package's curricula or languages."""
+    import yaml
+
+    from open_apprentice.records.migration import parse_record, walk_records
+
+    curricula = {
+        (
+            cast(str, item.document["curriculum_id"]),
+            cast(str, item.document["curriculum_version"]),
+        )
+        for item in package.documents("curriculum")
+    }
+    languages = {item.stem for item in package.documents("knowledge")}
+    uses: list[str] = []
+    errors: list[OSError] = []
+    for relative in walk_records(environment, errors):
+        if _is_copy(relative):
+            continue
+        path = environment.control.joinpath(*PurePosixPath(relative).parts)
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            document = parse_record(relative, path.read_bytes().decode("utf-8"))
+        except (OSError, ValueError, yaml.YAMLError):
+            continue  # unreadable records are reported by `records check`
+        found: list[str] = []
+        for value in _mappings(document):
+            # Records are not schema-checked here: compare strings only.
+            curriculum_id = value.get("curriculum_id")
+            curriculum_version = value.get("curriculum_version")
+            if (
+                isinstance(curriculum_id, str)
+                and isinstance(curriculum_version, str)
+                and (curriculum_id, curriculum_version) in curricula
+            ):
+                found.append(f"{relative}: {curriculum_id}@{curriculum_version}")
+            language_id = value.get("language_id")
+            if isinstance(language_id, str) and language_id in languages:
+                found.append(f"{relative}: language {language_id}")
+        uses.extend(dict.fromkeys(found))
+    # A folder that cannot be read may hold a use: refuse rather than guess.
+    for error in errors:
+        where = Path(str(error.filename))
+        try:
+            relative = where.relative_to(environment.control).as_posix()
+        except ValueError:
+            relative = str(where)
+        uses.append(f"{relative}: could not be read, so its records were not checked")
+    return uses
+
+
+def _is_copy(relative: str) -> bool:
+    """Records that hold their own copy of package content (Q-080, C-012)."""
+    return relative == "competency/profile.json" or relative.startswith(
+        "assessments/definitions/"
+    )
+
+
+def _mappings(value: object) -> Iterable[dict[str, object]]:
+    if isinstance(value, dict):
+        yield value
+        for item in value.values():
+            yield from _mappings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _mappings(item)
+
+
+def write_manifest(path: Path) -> tuple[str, ...]:
+    """Rewrite the manifest's files list from the package's content files.
+
+    The other fields keep their values and order. Nothing is written when a
+    file is a symbolic link, outside the layout, or too large.
+    """
+    from open_apprentice.environment import atomic_write
+
+    root = Path(path)
+    if root.is_symlink() or not root.is_dir():
+        raise ContentPackageError(str(root), ["the package is not a directory"])
+    manifest_path = root / MANIFEST
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        raise ContentPackageError(str(root), [f"no {MANIFEST} at the package root"])
+    try:
+        with manifest_path.open("rb") as manifest_file:
+            data = manifest_file.read(MAX_FILE_BYTES + 1)
+        if len(data) > MAX_FILE_BYTES:
+            raise ContentPackageError(
+                str(root), [f"{MANIFEST}: larger than {MAX_FILE_BYTES} bytes"]
+            )
+        manifest: object = json.loads(data.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ContentPackageError(str(root), [f"{MANIFEST}: not valid JSON"]) from exc
+    except OSError as exc:
+        raise ContentPackageError(
+            str(root), [f"{MANIFEST}: unreadable: {exc.strerror or exc}"]
+        ) from exc
+    if not isinstance(manifest, dict):
+        raise ContentPackageError(str(root), [f"{MANIFEST}: not a JSON object"])
+    problems: list[str] = []
+    files: list[dict[str, str]] = []
+    walk_errors: list[OSError] = []
+    for directory, subdirectories, names in os.walk(
+        root, onerror=walk_errors.append, followlinks=False
+    ):
+        base = Path(directory)
+        subdirectories[:] = sorted(name for name in subdirectories if not _hidden(name))
+        for name in sorted([*subdirectories, *names]):
+            entry = base / name
+            relative = entry.relative_to(root).as_posix()
+            if _hidden(name) or relative == MANIFEST:
+                continue
+            if entry.is_symlink():
+                problems.append(f"{relative}: symbolic link")
+            elif entry.is_file():
+                if not any(pattern.fullmatch(relative) for pattern, _ in _KINDS):
+                    problems.append(f"{relative}: not a content file; use {_LAYOUT}")
+                elif entry.stat().st_size > MAX_FILE_BYTES:
+                    problems.append(f"{relative}: larger than {MAX_FILE_BYTES} bytes")
+                else:
+                    digest = hashlib.sha256(entry.read_bytes()).hexdigest()
+                    files.append({"path": relative, "sha256": digest})
+    for error in walk_errors:
+        where = Path(str(error.filename))
+        relative = (
+            where.relative_to(root).as_posix()
+            if where.is_relative_to(root)
+            else str(where)
+        )
+        problems.append(f"{relative}: could not be read, so its files were not listed")
+    if problems:
+        raise ContentPackageError(str(root), problems)
+    files.sort(key=lambda item: item["path"])
+    manifest["files"] = files
+    atomic_write(
+        manifest_path, json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
+    )
+    return tuple(item["path"] for item in files)
+
+
 def _require_label(package: ContentPackage, label: str, source: Path) -> None:
     if package.label != label:
         raise ContentPackageError(
@@ -237,6 +427,14 @@ def installed_packages(environment: LocalEnvironment) -> InstalledContent:
                 skipped[label] = "not a package directory"
                 continue
             pending.append((label, version_directory))
+    packages = _load_all(pending, skipped)
+    return InstalledContent(tuple(packages), tuple(sorted(skipped.items())))
+
+
+def _load_all(
+    pending: list[tuple[str, Path]], skipped: dict[str, str]
+) -> list[ContentPackage]:
+    """Load package directories, retrying failures until no more load."""
     packages: list[ContentPackage] = []
     progress = True
     while pending and progress:
@@ -252,7 +450,7 @@ def installed_packages(environment: LocalEnvironment) -> InstalledContent:
                 skipped[label] = reason
                 failed.append((label, directory))
         pending = failed
-    return InstalledContent(tuple(packages), tuple(sorted(skipped.items())))
+    return packages
 
 
 def _load_reason(
@@ -357,11 +555,19 @@ def _listed_files(
     return listed
 
 
+def _hidden(name: str) -> bool:
+    """Hidden paths, such as .git/, are never read, listed, or installed."""
+    return name.startswith(".")
+
+
 def _unlisted_entries(root: Path, listed: set[str]) -> list[str]:
     problems: list[str] = []
     for directory, subdirectories, names in os.walk(root, followlinks=False):
         base = Path(directory)
+        subdirectories[:] = [name for name in subdirectories if not _hidden(name)]
         for name in sorted([*subdirectories, *names]):
+            if _hidden(name):
+                continue
             path = base / name
             relative = path.relative_to(root).as_posix()
             if path.is_symlink():

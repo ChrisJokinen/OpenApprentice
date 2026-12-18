@@ -47,6 +47,7 @@ from open_apprentice.cli.competency import (
 from open_apprentice.cli.content import (
     add_content_parser,
     run_content,
+    run_content_manifest,
     run_content_validate,
 )
 from open_apprentice.cli.curriculum import add_curriculum_parser, run_curriculum
@@ -182,6 +183,8 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
         return run_sandbox(args)
     if command_name == "content" and args.content_command == "validate":
         return run_content_validate(args)
+    if command_name == "content" and args.content_command == "manifest":
+        return run_content_manifest(args)
 
     environment = LocalEnvironment(environment_path(args))
     if command_name == "records" and args.records_command in {"check", "migrate"}:

@@ -54,7 +54,7 @@ resolve unrelated charter questions.
 | 0023 | [Language adapter interface, registry, and plugins](0023-language-adapter-interface-and-plugins.md) | Accepted, amended | Maintainer, 2026-12-08 (Q-013 to Q-015); 2026-12-11 (Q-030) |
 | 0024 | [Project approval of bundled curricula](0024-project-approval-of-bundled-curricula.md) | Accepted | Maintainer, 2026-12-10 (Q-019 to Q-021) |
 | 0025 | [Difficulty recommendations and learning interventions](0025-difficulty-recommendations-and-interventions.md) | Accepted | Maintainer, 2026-12-13 (Q-050 to Q-053) |
-| 0026 | [Local content packages](0026-local-content-packages.md) | Accepted, amended | Maintainer, 2026-12-17 (Q-075 to Q-078; Q-079) |
+| 0026 | [Local content packages](0026-local-content-packages.md) | Accepted, amended | Maintainer, 2026-12-17 (Q-075 to Q-078; Q-079; Q-080, Q-081) |
 
 ## ADR 0001: Use Python 3.11 as the initial core implementation
 
