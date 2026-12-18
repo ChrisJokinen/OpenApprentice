@@ -120,7 +120,9 @@ no matching record follows the local review lifecycle of ADR 0015.
 - `content upgrade` replaces an installed package with a higher version of
   the same package_id (Q-083). It refuses when the new version drops a
   curriculum revision or language that records use, or when another
-  installed package would fail (Q-082), and it never changes records.
+  installed package would fail (Q-082), and when a kept revision that
+  records use has changed content, because approved content is never
+  edited in place (Q-084). It never changes records.
   `content install` still refuses every collision (Q-077).
 - Out of scope (Q-078; removal added by Q-080, upgrade by Q-083):
   - downloading packages;

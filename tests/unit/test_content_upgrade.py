@@ -164,6 +164,43 @@ def test_copies_do_not_block_an_upgrade(
     assert _installed(environment) == [NEW]
 
 
+def _edited(root: Path) -> Path:
+    """A 2.0.0 that keeps toy-curriculum@1.0.0 with changed content."""
+    documents: dict[str, object] = {}
+    for curriculum_version in ("1.0.0", "2.0.0"):
+        documents.update(toy_documents(curriculum_version, ("knowledge", "curriculum")))
+    kept = documents[f"curricula/{TOY_CURRICULUM}-1.0.0.json"]
+    assert isinstance(kept, dict)
+    kept["description"] = "Edited after it was published."
+    return write_package(root, documents, version="2.0.0")
+
+
+def test_a_changed_revision_in_use_is_refused(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    _record(
+        environment,
+        "adaptive_learning/records.json",
+        {"plans": [{"curriculum_id": TOY_CURRICULUM, "curriculum_version": "1.0.0"}]},
+    )
+
+    problems = _refused(environment, _edited(tmp_path / "v2"))
+
+    assert (
+        "adaptive_learning/records.json: toy-curriculum@1.0.0 changed in "
+        "toy-content@2.0.0" in problems
+    )
+    assert _installed(environment) == [OLD]
+    assert _leftovers(environment) == []
+
+
+def test_a_changed_revision_nobody_uses_is_accepted(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    assert upgrade_package(environment, _edited(tmp_path / "v2")) == (OLD, NEW)
+    assert _installed(environment) == [NEW]
+
+
 # AC-3
 
 

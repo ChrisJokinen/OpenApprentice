@@ -998,3 +998,13 @@ questions:
     decided_by: developer
     date: "2026-12-18"
     follow_up: [WORK-013]
+
+  - id: Q-084
+    category: scope
+    question: "May content upgrade change a kept curriculum revision that records use?"
+    answer: >-
+      No. The upgrade is refused and names the revision. Approved content
+      is never edited in place, so authors publish a new revision instead.
+    decided_by: developer
+    date: "2026-12-18"
+    follow_up: [WORK-013]

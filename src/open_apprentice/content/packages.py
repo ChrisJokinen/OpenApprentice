@@ -258,8 +258,9 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
 
     Returns (old label, new label). Nothing changes unless the new version
     passes its checks, keeps every curriculum revision and language the
-    records use from the old one, and leaves the other packages loading. A
-    broken old version is replaced without the record and dependent checks.
+    records use from the old one, with each such revision unchanged (Q-084),
+    and leaves the other packages loading. A broken old version is replaced
+    without the record and dependent checks.
     """
     from open_apprentice.local import mutation_lock
 
@@ -279,12 +280,19 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
             problems = _upgrade_dependents(old, package, others)
             old_curricula, old_languages = _used_keys(old)
             new_curricula, new_languages = _used_keys(package)
-            curricula = old_curricula - new_curricula
+            # Approved content is never edited in place (Q-084): a kept
+            # revision whose content changed counts like a dropped one.
+            changed = _changed_curricula(old, package)
+            curricula = (old_curricula - new_curricula) | changed
             languages = old_languages - new_languages
             if curricula or languages:
                 matches, unreadable = _scan_records(environment, curricula, languages)
+                changed_keys = {f"{key[0]}@{key[1]}" for key in changed}
                 problems.extend(
-                    f"{record}: {key} is not in {new_label}" for record, key in matches
+                    f"{record}: {key} changed in {new_label}"
+                    if key in changed_keys
+                    else f"{record}: {key} is not in {new_label}"
+                    for record, key in matches
                 )
                 problems.extend(unreadable)
             if problems:
@@ -384,6 +392,25 @@ def _used_keys(package: ContentPackage) -> tuple[set[tuple[str, str]], set[str]]
         for item in package.documents("curriculum")
     }
     return curricula, {item.stem for item in package.documents("knowledge")}
+
+
+def _changed_curricula(
+    old: ContentPackage, new: ContentPackage
+) -> set[tuple[str, str]]:
+    """Curriculum revisions in both packages whose content differs."""
+    from open_apprentice.curriculum.models import Curriculum
+    from open_apprentice.curriculum.store import _content_digest
+
+    def digests(package: ContentPackage) -> dict[tuple[str, str], str]:
+        result: dict[tuple[str, str], str] = {}
+        for item in package.documents("curriculum"):
+            curriculum = Curriculum.from_dict(item.document)
+            key = (curriculum.curriculum_id, curriculum.curriculum_version)
+            result[key] = _content_digest(curriculum)
+        return result
+
+    before, after = digests(old), digests(new)
+    return {key for key in before.keys() & after.keys() if before[key] != after[key]}
 
 
 def _scan_records(
