@@ -8,7 +8,9 @@ it does not approve the content of any package. Amended by the maintainer the
 same day (Q-079, conflict C-011): packages install under `content/`, not
 `courses/`, which keeps the course registry. Amended again by the maintainer
 the same day (Q-080, Q-081): `content remove` removes a package that nothing
-uses, and `content manifest` writes a package's file list.
+uses, and `content manifest` writes a package's file list. Amended a third
+time on 2026-12-18 (Q-082, Q-083): `content upgrade` replaces an installed
+package with a higher version of the same package.
 
 ## Context
 
@@ -115,11 +117,18 @@ no matching record follows the local review lifecycle of ADR 0015.
   files, except copies of package content, for the package's curricula and
   languages (Q-081). Deleting a
   package's folder by hand still skips that check.
-- Out of scope (Q-078; removal added by Q-080):
+- `content upgrade` replaces an installed package with a higher version of
+  the same package_id (Q-083). It refuses when the new version drops a
+  curriculum revision or language that records use, or when another
+  installed package would fail (Q-082), and it never changes records.
+  `content install` still refuses every collision (Q-077).
+- Out of scope (Q-078; removal added by Q-080, upgrade by Q-083):
   - downloading packages;
   - Markdown lessons;
   - moving the bundled Go content into a package;
-  - signatures.
+  - signatures;
+  - downgrades, migrating records to new revisions, and keeping pieces of
+    the old version on upgrade.
 
 ## Human approval
 

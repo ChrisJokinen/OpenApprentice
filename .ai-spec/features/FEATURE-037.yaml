@@ -14,7 +14,7 @@ purpose: >
 charter_success_criteria: [5]
 
 blocking_questions: []
-non_blocking_defaults: [Q-082]   # upgrading a package in use: not designed yet
+non_blocking_defaults: []
 decided_by_questions: [Q-080, Q-081]
 review: "Design approved by the maintainer on 2026-12-17; ADR 0026 amended the same day."
 

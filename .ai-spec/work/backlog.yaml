@@ -151,7 +151,7 @@ items:
     order: 5
     status: in_progress
     feature: FEATURE-036
-    note: "Slice 1, FEATURE-036: local content packages (ADR 0026, accepted 2026-12-17; Q-075..Q-078). Slice 2, FEATURE-037: content remove and content manifest (Q-080, Q-081)."
+    note: "Slice 1, FEATURE-036: local content packages (ADR 0026, accepted 2026-12-17; Q-075..Q-078). Slice 2, FEATURE-037: content remove and content manifest (Q-080, Q-081). Slice 3, FEATURE-038: content upgrade (Q-082, Q-083)."
 
   - id: WORK-014
     title: Cache compiled schema validators per contract
