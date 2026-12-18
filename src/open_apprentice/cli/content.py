@@ -78,7 +78,8 @@ def run_content(args: argparse.Namespace, environment: LocalEnvironment) -> int:
 
 def add_content_parser(command: CommandFactory) -> None:
     content_parser = command(
-        "content", "validate, install, upgrade, remove, and list content packages"
+        "content",
+        "validate, manifest, install, upgrade, remove, and list content packages",
     )
     content_commands = content_parser.add_subparsers(
         dest="content_command", required=True
