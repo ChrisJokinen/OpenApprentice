@@ -150,3 +150,18 @@ def test_cli_manifest_reports_remaining_problems(
     captured = capsys.readouterr()
     assert "Wrote" in captured.out
     assert "999.0.0" in captured.err
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_manifest_refuses_an_unreadable_folder(
+    emptied: tuple[Path, dict[str, object]],
+) -> None:
+    root, _ = emptied
+    assessments = root / "assessments"
+    assessments.chmod(0)
+    try:
+        problems = _refused(root)
+    finally:
+        assessments.chmod(0o700)
+
+    assert "assessments: could not be read" in problems

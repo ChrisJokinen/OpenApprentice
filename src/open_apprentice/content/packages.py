@@ -270,11 +270,18 @@ def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list
             continue  # unreadable records are reported by `records check`
         found: list[str] = []
         for value in _mappings(document):
-            key = (value.get("curriculum_id"), value.get("curriculum_version"))
-            if key in curricula:
-                found.append(f"{relative}: {key[0]}@{key[1]}")
-            if value.get("language_id") in languages:
-                found.append(f"{relative}: language {value['language_id']}")
+            # Records are not schema-checked here: compare strings only.
+            curriculum_id = value.get("curriculum_id")
+            curriculum_version = value.get("curriculum_version")
+            if (
+                isinstance(curriculum_id, str)
+                and isinstance(curriculum_version, str)
+                and (curriculum_id, curriculum_version) in curricula
+            ):
+                found.append(f"{relative}: {curriculum_id}@{curriculum_version}")
+            language_id = value.get("language_id")
+            if isinstance(language_id, str) and language_id in languages:
+                found.append(f"{relative}: language {language_id}")
         uses.extend(dict.fromkeys(found))
     # A folder that cannot be read may hold a use: refuse rather than guess.
     for error in errors:
@@ -336,7 +343,10 @@ def write_manifest(path: Path) -> tuple[str, ...]:
         raise ContentPackageError(str(root), [f"{MANIFEST}: not a JSON object"])
     problems: list[str] = []
     files: list[dict[str, str]] = []
-    for directory, subdirectories, names in os.walk(root, followlinks=False):
+    walk_errors: list[OSError] = []
+    for directory, subdirectories, names in os.walk(
+        root, onerror=walk_errors.append, followlinks=False
+    ):
         base = Path(directory)
         subdirectories[:] = sorted(name for name in subdirectories if not _hidden(name))
         for name in sorted([*subdirectories, *names]):
@@ -354,6 +364,14 @@ def write_manifest(path: Path) -> tuple[str, ...]:
                 else:
                     digest = hashlib.sha256(entry.read_bytes()).hexdigest()
                     files.append({"path": relative, "sha256": digest})
+    for error in walk_errors:
+        where = Path(str(error.filename))
+        relative = (
+            where.relative_to(root).as_posix()
+            if where.is_relative_to(root)
+            else str(where)
+        )
+        problems.append(f"{relative}: could not be read, so its files were not listed")
     if problems:
         raise ContentPackageError(str(root), problems)
     files.sort(key=lambda item: item["path"])

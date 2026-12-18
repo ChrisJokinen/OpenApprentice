@@ -214,3 +214,15 @@ def test_an_unreadable_record_directory_blocks_removal(
 
     assert "sessions: could not be read" in problems
     assert _installed(environment) == [LABEL]
+
+
+def test_identifiers_that_are_not_strings_do_not_crash_removal(
+    environment: LocalEnvironment,
+) -> None:
+    _record(
+        environment,
+        "sessions/odd.json",
+        {"language_id": [], "curriculum_id": {}, "curriculum_version": []},
+    )
+
+    assert remove_package(environment, LABEL) == LABEL

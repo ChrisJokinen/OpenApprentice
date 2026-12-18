@@ -77,8 +77,9 @@ apprentice content manifest ./my-package
 
 It replaces `files` with every content file in the package, sorted by path,
 with its digest. The other fields keep their values and order. Hidden paths,
-such as `.git/`, are ignored. A symbolic link, a file outside the layout, or
-a file over 16 MiB is refused, and nothing is written. The command then runs
+such as `.git/`, are ignored. A symbolic link, a file outside the layout, a
+file over 16 MiB, or a folder that cannot be read is refused, and nothing is
+written. The command then runs
 the same checks as `content validate` and reports what is still wrong. Run
 it again after every change to a content file.
 
