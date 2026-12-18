@@ -15,6 +15,7 @@ from open_apprentice.content import (
     install_package,
     installed_packages,
     remove_package,
+    upgrade_package,
     validate_package,
     write_manifest,
 )
@@ -58,6 +59,10 @@ def run_content(args: argparse.Namespace, environment: LocalEnvironment) -> int:
     if args.content_command == "remove":
         print(f"Removed {remove_package(environment, args.label)}.")
         return 0
+    if args.content_command == "upgrade":
+        old_label, new_label = upgrade_package(environment, args.package)
+        print(f"Upgraded {old_label} to {new_label}.")
+        return 0
     installed = installed_packages(environment)
     if not installed.packages and not installed.skipped:
         print("No content packages are installed.")
@@ -96,6 +101,11 @@ def add_content_parser(command: CommandFactory) -> None:
     )
     remove.add_argument("label", help="installed package, as id@version")
     add_common_options(remove)
+    upgrade = content_commands.add_parser(
+        "upgrade", help="replace an installed content package with a higher version"
+    )
+    upgrade.add_argument("package", type=Path, help="content package directory")
+    add_common_options(upgrade)
     listing = content_commands.add_parser(
         "list", help="list installed content packages"
     )
