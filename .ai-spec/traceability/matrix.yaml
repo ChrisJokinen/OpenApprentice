@@ -370,3 +370,11 @@ links:
       - tests/unit/test_content_remove.py
       - tests/unit/test_content_manifest.py
     status: implemented
+  - feature: FEATURE-038
+    code:
+      - src/open_apprentice/content/packages.py
+      - src/open_apprentice/content/__init__.py
+      - src/open_apprentice/cli/content.py
+    tests:
+      - tests/unit/test_content_upgrade.py
+    status: implemented

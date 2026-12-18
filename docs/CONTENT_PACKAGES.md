@@ -2,9 +2,9 @@
 
 A content package adds language content to OpenApprentice without a framework
 release. It can add knowledge models, curricula, competency taxonomies, and
-assessments (ADR 0026, FEATURE-036, FEATURE-037). Package content is untrusted
-data (SECURITY-009): only JSON is read, nothing in a package is executed, and
-every check runs again in every command that reads the package.
+assessments (ADR 0026, FEATURE-036, FEATURE-037, FEATURE-038). Package content
+is untrusted data (SECURITY-009): only JSON is read, nothing in a package is
+executed, and every check runs again in every command that reads the package.
 
 ## Layout
 
@@ -88,6 +88,7 @@ it again after every change to a content file.
 ```sh
 apprentice content validate ./my-package
 apprentice content install ./my-package
+apprentice content upgrade ./my-package-v2
 apprentice content list
 apprentice content remove my-package@1.0.0
 ```
@@ -114,6 +115,38 @@ hold a use. A package that already fails its checks is removed without this
 search, because nothing can be using its content. Deleting a package's
 folder by hand skips these checks and can leave your records referring to
 content that is gone.
+
+## Upgrading
+
+`content upgrade` replaces an installed package with a higher version of the
+same `package_id` (Q-083). `content install` still refuses every collision
+(Q-077). The command refuses, and changes nothing, when:
+
+- no version of the package is installed (use `content install`), the
+  version is equal ("already installed"), or it is lower ("downgrades are
+  not supported");
+- several versions of the package are installed;
+- the new package fails the install checks, with the old version left out of
+  the collision check;
+- the new version drops a curriculum revision or a language that your
+  records use, such as `adaptive_learning/records.json:
+  toy-curriculum@1.0.0 is not in toy-content@2.0.0`. This is the same scan
+  as `content remove`: applied taxonomies and imported assessments are
+  copies and do not count, only the dropped content is searched, and a
+  record folder that cannot be read stops the upgrade in that case. Authors
+  keep old revisions in the new version for this reason (Q-082);
+- another installed package would fail without the old version's content.
+
+Every problem is listed. A broken old version, one that `content list`
+shows as skipped, is replaced without the records and dependent checks.
+
+The command holds the environment lock. It stages a copy of the new package,
+renames the old version away, moves the new one in, and checks it again. If
+that fails, the old version is put back. Records are never changed. On
+success it prints `Upgraded toy-content@1.0.0 to toy-content@2.0.0.`
+
+Downgrades, moving records to new revisions, and keeping pieces of the old
+version are not included.
 
 The course registry (`apprentice course`) is separate: registering a course
 does not install content, and installing content does not register a course
@@ -160,8 +193,6 @@ without a record starts as `draft` and follows the local review lifecycle.
 
 ## Not included yet
 
-- upgrading a package that your records use: it cannot be removed, and its
-  next version is refused as a collision (Q-082);
 - downloading packages;
 - Markdown lessons;
 - moving the bundled Go content into a package;

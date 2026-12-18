@@ -100,6 +100,7 @@ apprentice [--path ENVIRONMENT] privacy status|inspect|settings|telemetry
 apprentice content validate PACKAGE_DIRECTORY
 apprentice content manifest PACKAGE_DIRECTORY
 apprentice [--path ENVIRONMENT] content install PACKAGE_DIRECTORY
+apprentice [--path ENVIRONMENT] content upgrade PACKAGE_DIRECTORY
 apprentice [--path ENVIRONMENT] content remove PACKAGE_ID@VERSION
 apprentice [--path ENVIRONMENT] content list
 apprentice [--path ENVIRONMENT] course list
@@ -362,12 +363,16 @@ directory or student history.
 
 ### Content packages
 
-`content validate`, `content install`, `content remove`, and `content list`
-check, install, remove, and list local content packages (ADR 0026).
+`content validate`, `content install`, `content upgrade`, `content remove`,
+and `content list` check, install, upgrade, remove, and list local content
+packages (ADR 0026). `content upgrade` replaces an installed package with a
+higher version of the same package and refuses a downgrade or a version that
+drops content your records use.
 `content manifest` writes a package's file list for its author. `content
 validate` and `content manifest` need no environment. `content remove`
-refuses while records or another installed package use the package. An installed package is a copy under `content/`, separate from
-the course registry. The format, checks, and loading rules are in
+refuses while records or another installed package use the package. An
+installed package is a copy under `content/`, separate from the course
+registry. The format, checks, and loading rules are in
 [Content packages](CONTENT_PACKAGES.md).
 
 ### Modes and sessions

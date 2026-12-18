@@ -1,6 +1,6 @@
 id: FEATURE-038
 name: "Upgrade content packages"
-status: approved
+status: implemented
 approval: approved          # design approved by the maintainer 2026-12-18 (Q-082, Q-083); ADR 0026 amended
 created: "2026-12-18"
 work_item: WORK-013
