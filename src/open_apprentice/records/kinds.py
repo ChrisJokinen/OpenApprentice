@@ -231,6 +231,12 @@ RECORD_KINDS: tuple[RecordKind, ...] = (
         contract="aggregate_feedback",
     ),
     _kind(
+        "aggregate_export_record",
+        rf"feedback/aggregate-exports/{_NAME}\.json",
+        _contract("aggregate_export_record"),
+        contract="aggregate_export_record",
+    ),
+    _kind(
         "content_proposal",
         rf"feedback/proposals/{_NAME}\.json",
         _loader(ContentProposal.from_dict),

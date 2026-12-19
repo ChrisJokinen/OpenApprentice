@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+from open_apprentice import __version__
 from open_apprentice.environment import (
     LocalEnvironment,
     atomic_write,
@@ -49,6 +50,7 @@ class LocalFeedbackStore:
         self.reports = safe_child(self.root, "reports")
         self.aggregates = safe_child(self.root, "aggregates")
         self.proposals = safe_child(self.root, "proposals")
+        self.aggregate_exports = safe_child(self.root, "aggregate-exports")
         self.settings_path = safe_child(environment.control, "privacy", "settings.json")
         self.lock_path = safe_child(environment.control, "tmp", "mutations.lock")
 
@@ -512,6 +514,78 @@ class LocalFeedbackStore:
             + ["No external telemetry destination or sender is configured."],
             "payload": payload,
         }
+
+    def aggregate_export(self) -> dict[str, object]:
+        """The aggregates a person may hand over by hand, as one document."""
+        settings = self.settings()
+        purpose = settings["purposes"][ConsentPurpose.LEARNING_STATISTICS.value]
+        if not purpose["enabled"] or not purpose["consent_reference"]:
+            raise InvalidInputError(
+                "Exporting aggregates requires the learning_statistics consent "
+                "purpose; enable it with privacy settings --purpose "
+                "learning_statistics --enable."
+            )
+        minimum = settings["minimum_cohort_size"]
+        payloads: list[dict[str, object]] = []
+        for event in self.list_aggregates():
+            if aggregate_suppressed(event, minimum_cohort_size=minimum):
+                continue
+            payload = event.to_payload(consent_granted=True)
+            validate_document(payload, "aggregate_payload")
+            payloads.append(payload)
+        if not payloads:
+            raise InvalidInputError(
+                "No aggregate statistics meet the current minimum cohort size; "
+                "nothing to export."
+            )
+        document: dict[str, object] = {
+            "schema_version": 1,
+            "export_type": "aggregate_statistics",
+            "framework_version": __version__,
+            "submission": "manual_issue_or_pull_request",
+            "provenance": "human_entered_aggregate_counts",
+            "aggregates": payloads,
+        }
+        validate_document(document, "aggregate_export")
+        return document
+
+    def write_aggregate_export(
+        self, document: dict[str, object], destination: Path
+    ) -> Path:
+        """Write the export file, then a log entry; never overwrite."""
+        validate_document(document, "aggregate_export")
+        aggregates = document["aggregates"]
+        assert isinstance(aggregates, list)
+        target = destination.expanduser().resolve()
+        export_id = str(uuid4())
+        record = {
+            "schema_version": 1,
+            "export_id": export_id,
+            "exported_at": utc_now(),
+            "destination": str(target),
+            "aggregate_count": len(aggregates),
+        }
+        validate_document(record, "aggregate_export_record")
+        log_path = safe_child(self.aggregate_exports, f"{export_id}.json")
+        with mutation_lock(self.lock_path):
+            if target.exists():
+                raise InvalidInputError(
+                    f"Refusing to overwrite existing export: {target}"
+                )
+            try:
+                atomic_write(
+                    target,
+                    json.dumps(document, indent=2, ensure_ascii=False) + "\n",
+                    overwrite=False,
+                )
+            except OSError as exc:
+                raise InvalidInputError(f"Could not write export: {target}") from exc
+            atomic_write(
+                log_path,
+                json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                overwrite=False,
+            )
+        return log_path
 
     def settings(self) -> dict[str, Any]:
         if not self.settings_path.exists():

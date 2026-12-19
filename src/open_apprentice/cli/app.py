@@ -206,7 +206,7 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     elif command_name == "feedback":
         return run_feedback(args, environment, interactive)
     elif command_name == "statistics":
-        return run_statistics(args, environment)
+        return run_statistics(args, environment, interactive)
     elif command_name == "privacy":
         return run_privacy(args, environment, interactive)
     elif command_name == "assignment" and args.assignment_command == "tutor":
