@@ -32,7 +32,8 @@ design: >
   unless the new package passes the install checks with the old version
   left out of the collision check, every curriculum revision and language
   the learner's records use from the old version is still in the new one
-  with unchanged content (Q-084; the record scan of content remove: the copies
+  with unchanged content, starting status, and package approval (Q-084; the
+  record scan of content remove: the copies
   competency/profile.json and assessments/definitions/ are skipped and an
   unreadable folder refuses), and the other installed packages still load
   with the new version in place. Problems with the package itself are

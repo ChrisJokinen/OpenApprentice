@@ -136,15 +136,18 @@ same `package_id` (Q-083). `content install` still refuses every collision
   record folder that cannot be read stops the upgrade in that case. Authors
   keep old revisions in the new version for this reason (Q-082);
 - the new version keeps a curriculum revision that your records use but
-  changes its content, such as `adaptive_learning/records.json:
+  changes its content, its starting status, or whether a package approval
+  counts for it, such as `adaptive_learning/records.json:
   toy-curriculum@1.0.0 changed in toy-content@2.0.0`. A kept revision your
   records use must be unchanged: approved content is never edited in place,
   so publish a new revision instead (Q-084);
-- another installed package would fail without the old version's content.
+- another installed package would fail without the old version's content,
+  or the new version and the installed packages would depend on each other
+  so that neither could load first.
 
 Problems with the package itself are reported first; use and dependency
-problems are listed, all of them, once it passes. A broken old version, one that `content list`
-shows as skipped, is replaced without the records and dependent checks.
+problems are listed, all of them, once it passes. A broken old version, one
+that `content list` shows as skipped, is replaced without the records and dependent checks.
 
 The command holds the environment lock. It stages a copy of the new package,
 renames the old version away, moves the new one in, and checks it again. If

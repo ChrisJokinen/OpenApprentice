@@ -372,14 +372,28 @@ def _installed_version(
 def _upgrade_dependents(
     old: ContentPackage, new: ContentPackage, others: list[ContentPackage]
 ) -> list[str]:
-    """Other packages that load now but would fail with ``new`` in place of ``old``."""
-    remaining = _load_all([(item.label, item.root) for item in others], {}, seed=[new])
+    """Packages that would not load with ``new`` in place of ``old``.
+
+    The new version loads beside the others as an equal, not first, so a
+    dependency cycle that the next normal load could not resolve is refused.
+    """
+    skipped: dict[str, str] = {}
+    remaining = _load_all(
+        [*((item.label, item.root) for item in others), (new.label, new.root)],
+        skipped,
+    )
     loaded = {item.label for item in remaining}
-    return [
+    problems = [
         f"package {item.label}: would not load with {new.label} in place of {old.label}"
         for item in others
         if item.label not in loaded
     ]
+    if new.label not in loaded:
+        problems.append(
+            f"{new.label}: would not load with the installed packages: "
+            f"{skipped.get(new.label, 'unknown reason')}"
+        )
+    return problems
 
 
 def _used_keys(package: ContentPackage) -> tuple[set[tuple[str, str]], set[str]]:
@@ -397,16 +411,32 @@ def _used_keys(package: ContentPackage) -> tuple[set[tuple[str, str]], set[str]]
 def _changed_curricula(
     old: ContentPackage, new: ContentPackage
 ) -> set[tuple[str, str]]:
-    """Curriculum revisions in both packages whose content differs."""
+    """Curriculum revisions in both packages that differ (Q-084).
+
+    A revision differs when its content, its starting status, or whether a
+    package approval counts for it differs: each of these is what a learner's
+    review history was checked against.
+    """
     from open_apprentice.curriculum.models import Curriculum
     from open_apprentice.curriculum.store import _content_digest
 
-    def digests(package: ContentPackage) -> dict[tuple[str, str], str]:
-        result: dict[tuple[str, str], str] = {}
+    def digests(
+        package: ContentPackage,
+    ) -> dict[tuple[str, str], tuple[str, str, bool]]:
+        approvals = {
+            (
+                item.document.get("curriculum_id"),
+                item.document.get("curriculum_version"),
+                item.document.get("content_digest"),
+            )
+            for item in package.documents("approval")
+        }
+        result: dict[tuple[str, str], tuple[str, str, bool]] = {}
         for item in package.documents("curriculum"):
             curriculum = Curriculum.from_dict(item.document)
             key = (curriculum.curriculum_id, curriculum.curriculum_version)
-            result[key] = _content_digest(curriculum)
+            digest = _content_digest(curriculum)
+            result[key] = (digest, curriculum.status.value, (*key, digest) in approvals)
         return result
 
     before, after = digests(old), digests(new)

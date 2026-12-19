@@ -338,3 +338,80 @@ def test_cli_upgrade(
         main(["--path", str(environment.root), "content", "upgrade", str(source)]) == 0
     )
     assert f"Upgraded {OLD} to {NEW}." in capsys.readouterr().out
+
+
+def _plan_using(environment: LocalEnvironment, version: str = "1.0.0") -> None:
+    _record(
+        environment,
+        "adaptive_learning/records.json",
+        {"plans": [{"curriculum_id": TOY_CURRICULUM, "curriculum_version": version}]},
+    )
+
+
+def test_a_kept_revision_with_another_status_is_refused(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    # Same content digest, another starting status: review history breaks.
+    documents: dict[str, object] = {}
+    for curriculum_version in ("1.0.0", "2.0.0"):
+        documents.update(toy_documents(curriculum_version, ("knowledge", "curriculum")))
+    kept = documents[f"curricula/{TOY_CURRICULUM}-1.0.0.json"]
+    assert isinstance(kept, dict)
+    kept["status"] = "generated"
+    _plan_using(environment)
+
+    problems = _refused(
+        environment, write_package(tmp_path / "v2", documents, version="2.0.0")
+    )
+
+    assert "toy-curriculum@1.0.0 changed in toy-content@2.0.0" in problems
+    assert _installed(environment) == [OLD]
+
+
+def test_a_kept_revision_that_loses_its_approval_is_refused(tmp_path: Path) -> None:
+    initialize_environment(tmp_path / "env")
+    environment = LocalEnvironment(tmp_path / "env")
+    approved = ("knowledge", "curriculum", "approval")
+    install_package(
+        environment, _version(tmp_path / "v1", "1.0.0", ["1.0.0"], approved)
+    )
+    _plan_using(environment)
+
+    problems = _refused(
+        environment, _version(tmp_path / "v2", "2.0.0", ["1.0.0", "2.0.0"])
+    )
+
+    assert "toy-curriculum@1.0.0 changed in toy-content@2.0.0" in problems
+    assert _installed(environment) == [OLD]
+
+
+def _taxonomy_for(curriculum_version: str, taxonomy_version: str) -> dict[str, object]:
+    taxonomy = toy_documents(curriculum_version, ("taxonomy",))[
+        "taxonomies/toy-competencies-1.0.0.json"
+    ]
+    assert isinstance(taxonomy, dict)
+    taxonomy["taxonomy_version"] = taxonomy_version
+    for competency in taxonomy["competencies"]:
+        competency["taxonomy_version"] = f"toy-competencies@{taxonomy_version}"
+    return {f"taxonomies/toy-competencies-{taxonomy_version}.json": taxonomy}
+
+
+def test_an_upgrade_that_creates_a_dependency_cycle_is_refused(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    # B adds curriculum 2.0.0 and a taxonomy for A's curriculum 1.0.0.
+    b_documents = toy_documents("2.0.0", ("curriculum",))
+    b_documents.update(_taxonomy_for("1.0.0", "1.0.0"))
+    install_package(
+        environment, write_package(tmp_path / "b", b_documents, package_id="b-extra")
+    )
+    # A 2.0.0 keeps 1.0.0 and adds a taxonomy for B's curriculum 2.0.0.
+    a_documents = toy_documents("1.0.0", ("knowledge", "curriculum"))
+    a_documents.update(_taxonomy_for("2.0.0", "2.0.0"))
+
+    problems = _refused(
+        environment, write_package(tmp_path / "v2", a_documents, version="2.0.0")
+    )
+
+    assert "toy-content@2.0.0" in problems
+    assert sorted(_installed(environment)) == ["b-extra@1.0.0", OLD]
