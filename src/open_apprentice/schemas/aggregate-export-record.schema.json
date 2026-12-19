@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/aggregate-export-record.schema.json",
+  "title": "OpenApprentice local log entry for an aggregate statistics export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "export_id", "exported_at", "destination",
+    "aggregate_count"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "export_id": {"type": "string", "pattern": "^[a-f0-9-]{36}$"},
+    "exported_at": {"type": "string", "minLength": 1},
+    "destination": {"type": "string", "minLength": 1},
+    "aggregate_count": {"type": "integer", "minimum": 1}
+  }
+}

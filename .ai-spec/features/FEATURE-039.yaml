@@ -1,0 +1,72 @@
+id: FEATURE-039
+name: "Aggregate statistics export"
+status: implemented
+approval: approved          # design approved by the developer 2026-12-19 (Q-086, Q-087)
+created: "2026-12-19"
+work_item: WORK-012
+
+purpose: >
+  Let the data owner write the locally recorded cohort aggregates to a file
+  for manual submission as an issue or pull request, without any automatic
+  sender (success criterion 14; Q-004; ADR 0020).
+
+charter_success_criteria: [14]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-004, Q-086, Q-087]
+review: "Design approved by the developer on 2026-12-19."
+
+applicable_rules:
+  security: [SECURITY-003, SECURITY-004]
+
+design: >
+  apprentice statistics export FILE [--yes] writes the locally recorded
+  cohort aggregates that clear the current minimum cohort size, each in the
+  existing aggregate-payload format (no aggregate_id, no created_at),
+  inside a small header document: schema_version, export_type
+  "aggregate_statistics", framework_version, submission
+  "manual_issue_or_pull_request", provenance
+  "human_entered_aggregate_counts", and aggregates. The command prints the
+  whole document and asks the data owner to confirm; --yes confirms outside
+  a terminal (Q-086). It refuses without the learning_statistics purpose
+  consent, so consent_reference is never null; the telemetry master switch
+  is not required, because nothing is transmitted (Q-087). It refuses when
+  no aggregate is eligible and when the file exists, so it never
+  overwrites. Each export writes a local log entry at
+  .apprentice/feedback/aggregate-exports/<uuid>.json with export_id,
+  exported_at, destination, and aggregate_count. Nothing is ever sent.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "locally recorded aggregates that clear the minimum cohort size"
+    when: "statistics export runs and the data owner confirms"
+    then: "the file holds the unsuppressed aggregates in the payload format inside the header document"
+  - id: AC-2
+    given: "no learning_statistics purpose consent"
+    when: "statistics export runs"
+    then: "it is refused and writes nothing; the telemetry switch is not required"
+  - id: AC-3
+    given: "no eligible aggregate, or a file that already exists"
+    when: "statistics export runs"
+    then: "it is refused with the reason and never overwrites"
+  - id: AC-4
+    given: "an export about to be written"
+    when: "statistics export runs"
+    then: "the whole document is shown and nothing is written until the data owner confirms"
+  - id: AC-5
+    given: "a completed export"
+    when: "it finishes"
+    then: "a local log entry records export_id, exported_at, destination, and aggregate_count"
+  - id: AC-6
+    given: "any export"
+    when: "statistics export runs"
+    then: "nothing is sent over any network"
+
+out_of_scope:
+  - "Any automatic sender or network transmission."
+  - "A per-record approval status."
+  - "Submitting the issue or pull request."
+
+dependencies: []
+decisions: [docs/architecture/decisions/0020-local-feedback-and-privacy-controls.md]

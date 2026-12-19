@@ -95,6 +95,7 @@ apprentice [--path ENVIRONMENT] feedback proposal list|create|show|edit
                      |validate|approve|export|delete
 apprentice [--path ENVIRONMENT] statistics summary|language|curriculum
                      |assignments|assessments|record
+apprentice [--path ENVIRONMENT] statistics export FILE [--yes]
 apprentice [--path ENVIRONMENT] privacy status|inspect|settings|telemetry
                      |pending|preview|clear-pending|export
 apprentice content validate PACKAGE_DIRECTORY
@@ -593,6 +594,14 @@ contents, source code, student records, conversations, and session payloads.
 Student data stays local; the CLI has no telemetry transmission or external
 feedback submission service. Statistics are human-entered cohort aggregates,
 not analytics over private learner records.
+
+`statistics export FILE [--yes]` writes the aggregates that clear the minimum
+cohort size to a new file for manual submission as an issue or pull request. It
+requires the `learning_statistics` purpose consent (not the telemetry switch),
+prints the whole document, and asks for confirmation; outside a terminal it
+needs `--yes`. It creates a missing parent folder, refuses an existing file, and
+logs each export under `.apprentice/feedback/aggregate-exports/`. It sends
+nothing.
 
 Managed paths reject traversal and symlinked control files/directories. Writes
 use same-directory atomic replacement. Initialization creates missing files

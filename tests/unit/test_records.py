@@ -142,6 +142,7 @@ EXAMPLES = {
     "curriculum": "curricula/c/0.1.0.json",
     "feedback_report": "feedback/reports/r.json",
     "aggregate_feedback": "feedback/aggregates/a.json",
+    "aggregate_export_record": "feedback/aggregate-exports/e.json",
     "content_proposal": "feedback/proposals/p.json",
     "privacy_settings": "privacy/settings.json",
     "migration_plan": "migrations/plan-1/1.json",

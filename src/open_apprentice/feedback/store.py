@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
+from open_apprentice import __version__
 from open_apprentice.environment import (
     LocalEnvironment,
     atomic_write,
@@ -49,6 +50,7 @@ class LocalFeedbackStore:
         self.reports = safe_child(self.root, "reports")
         self.aggregates = safe_child(self.root, "aggregates")
         self.proposals = safe_child(self.root, "proposals")
+        self.aggregate_exports = safe_child(self.root, "aggregate-exports")
         self.settings_path = safe_child(environment.control, "privacy", "settings.json")
         self.lock_path = safe_child(environment.control, "tmp", "mutations.lock")
 
@@ -513,6 +515,100 @@ class LocalFeedbackStore:
             "payload": payload,
         }
 
+    def aggregate_export(self) -> dict[str, object]:
+        """The aggregates a person may hand over by hand, as one document."""
+        settings = self.settings()
+        purpose = settings["purposes"][ConsentPurpose.LEARNING_STATISTICS.value]
+        if not purpose["enabled"] or not purpose["consent_reference"]:
+            raise InvalidInputError(
+                "Exporting aggregates requires the learning_statistics consent "
+                "purpose; enable it with privacy settings --purpose "
+                "learning_statistics --enable."
+            )
+        minimum = settings["minimum_cohort_size"]
+        payloads: list[dict[str, object]] = []
+        for event in self.list_aggregates():
+            if aggregate_suppressed(event, minimum_cohort_size=minimum):
+                continue
+            payload = event.to_payload(consent_granted=True)
+            validate_document(payload, "aggregate_payload")
+            payloads.append(payload)
+        if not payloads:
+            raise InvalidInputError(
+                "No aggregate statistics meet the current minimum cohort size; "
+                "nothing to export."
+            )
+        document: dict[str, object] = {
+            "schema_version": 1,
+            "export_type": "aggregate_statistics",
+            "framework_version": __version__,
+            "submission": "manual_issue_or_pull_request",
+            "provenance": "human_entered_aggregate_counts",
+            "aggregates": payloads,
+        }
+        validate_document(document, "aggregate_export")
+        return document
+
+    def write_aggregate_export(
+        self, document: dict[str, object], destination: Path
+    ) -> Path:
+        """Write the export file, then a log entry; never overwrite."""
+        validate_document(document, "aggregate_export")
+        aggregates = document["aggregates"]
+        assert isinstance(aggregates, list)
+        # Resolve the folder only: a link at the destination itself must be
+        # refused, not followed.
+        expanded = destination.expanduser()
+        target = expanded.parent.resolve() / expanded.name
+        export_id = str(uuid4())
+        record = {
+            "schema_version": 1,
+            "export_id": export_id,
+            "exported_at": utc_now(),
+            "destination": str(target),
+            "aggregate_count": len(aggregates),
+        }
+        validate_document(record, "aggregate_export_record")
+        log_path = safe_child(self.aggregate_exports, f"{export_id}.json")
+        with mutation_lock(self.lock_path):
+            # Consent or the threshold may have changed while the data owner
+            # read the document; export only what is still eligible.
+            try:
+                current = self.aggregate_export()
+            except InvalidInputError as exc:
+                raise InvalidInputError(
+                    f"The export changed since it was shown; run it again. {exc}"
+                ) from exc
+            if current != document:
+                raise InvalidInputError(
+                    "The export changed since it was shown; run it again."
+                )
+            if target.is_symlink() or target.exists():
+                raise InvalidInputError(
+                    f"Refusing to overwrite existing export: {target}"
+                )
+            try:
+                atomic_write(
+                    target,
+                    json.dumps(document, indent=2, ensure_ascii=False) + "\n",
+                    overwrite=False,
+                )
+            except OSError as exc:
+                raise InvalidInputError(f"Could not write export: {target}") from exc
+            try:
+                atomic_write(
+                    log_path,
+                    json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                    overwrite=False,
+                )
+            except OSError as exc:
+                target.unlink(missing_ok=True)
+                raise InvalidInputError(
+                    "Could not record the export in the local log; the export "
+                    f"file was removed: {target}"
+                ) from exc
+        return log_path
+
     def settings(self) -> dict[str, Any]:
         if not self.settings_path.exists():
             return PrivacySettings().to_dict()
@@ -618,6 +714,16 @@ class LocalFeedbackStore:
                 "count": len(self.list_aggregates()),
                 "transmitted_automatically": False,
                 "external_transmission_available": False,
+            },
+            "local_aggregate_export_log": {
+                "classification": "B; destination paths may reveal local account names",
+                "location": ".apprentice/feedback/aggregate-exports/",
+                "count": (
+                    len(list(self.aggregate_exports.glob("*.json")))
+                    if self.aggregate_exports.exists()
+                    else 0
+                ),
+                "transmitted_automatically": False,
             },
             "local_content_proposals": {
                 "classification": "D until reviewed; user-approved export only",
