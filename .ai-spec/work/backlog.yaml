@@ -7,9 +7,9 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-17"
+  updated_on: "2026-12-18"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-022
+  next_free_id: WORK-023
 
 items:
   - id: WORK-001
@@ -149,9 +149,9 @@ items:
     rules: [BUSINESS-013, SECURITY-009]
     blocked_by: []
     order: 5
-    status: in_progress
+    status: done
     feature: FEATURE-036
-    note: "Slice 1, FEATURE-036: local content packages (ADR 0026, accepted 2026-12-17; Q-075..Q-078). Slice 2, FEATURE-037: content remove and content manifest (Q-080, Q-081). Slice 3, FEATURE-038: content upgrade (Q-082, Q-083)."
+    note: "Slice 1, FEATURE-036: local content packages (ADR 0026, accepted 2026-12-17; Q-075..Q-078). Slice 2, FEATURE-037: content remove and content manifest (Q-080, Q-081). Slice 3, FEATURE-038: content upgrade (Q-082..Q-084). Closed 2026-12-18 by the developer (Q-085): the minor robustness findings from the three branch reviews moved to WORK-022. Downloads, signatures, Markdown lessons, and moving the Go content into a package stay out of scope (Q-078)."
 
   - id: WORK-014
     title: Cache compiled schema validators per contract
@@ -239,3 +239,13 @@ items:
     depends_on: [WORK-016]
     status: proposed
     note: "Needs scoping before discovery passes: which packages and members (a curated set, such as the members existing objectives name, rather than a full inventory); whether the Go source tree's api/go1.N.txt files are the per-version evidence; and whether API entities get curriculum objectives, which would need a new curriculum and taxonomy revision."
+
+  - id: WORK-022
+    title: Content package robustness follow-ups
+    why: "Minor findings from the FEATURE-036..FEATURE-038 branch reviews, none affecting normal use. Split from WORK-013 when it closed (Q-085)."
+    success_criteria: [5]
+    rules: [BUSINESS-013, SECURITY-009]
+    blocked_by: []
+    depends_on: [WORK-013]
+    status: proposed
+    note: "Candidates: a failed cleanup (an old entry that is a file, or a partial rmtree after a removal or upgrade) leaves a hidden content/.remove-*; a partial delete during an upgrade rollback leaves the new version beside the restored old one, so later upgrades are refused ('several versions') until it is removed with content remove; skipped entries named only by a package directory cannot be removed, and an @ in a stray name gives a generic filesystem error; an unreadable content/<id>/ gives 'is not installed'; deeply nested JSON in a record raises RecursionError (shared with records check); content manifest leaves content-package.json at mode 0600; records written under other locks can race the remove scan; a refused removal says 'was refused'; content validate does not report an unreadable folder itself; missing tests for the upgrade rename-failure paths, a manifest that really changes mid-copy, and a dropped plus a changed revision in one refusal."

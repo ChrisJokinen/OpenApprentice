@@ -1008,3 +1008,13 @@ questions:
     decided_by: developer
     date: "2026-12-18"
     follow_up: [WORK-013]
+
+  - id: Q-085
+    category: scope
+    question: "WORK-013 has delivered install and load, remove and manifest, and upgrade. Does it stay open for the minor review findings?"
+    answer: >-
+      No. WORK-013 is done. The minor robustness findings from the three
+      branch reviews become their own backlog item, WORK-022.
+    decided_by: developer
+    date: "2026-12-18"
+    follow_up: [WORK-013, WORK-022]
