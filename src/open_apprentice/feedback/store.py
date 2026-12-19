@@ -556,7 +556,10 @@ class LocalFeedbackStore:
         validate_document(document, "aggregate_export")
         aggregates = document["aggregates"]
         assert isinstance(aggregates, list)
-        target = destination.expanduser().resolve()
+        # Resolve the folder only: a link at the destination itself must be
+        # refused, not followed.
+        expanded = destination.expanduser()
+        target = expanded.parent.resolve() / expanded.name
         export_id = str(uuid4())
         record = {
             "schema_version": 1,
@@ -568,7 +571,19 @@ class LocalFeedbackStore:
         validate_document(record, "aggregate_export_record")
         log_path = safe_child(self.aggregate_exports, f"{export_id}.json")
         with mutation_lock(self.lock_path):
-            if target.exists():
+            # Consent or the threshold may have changed while the data owner
+            # read the document; export only what is still eligible.
+            try:
+                current = self.aggregate_export()
+            except InvalidInputError as exc:
+                raise InvalidInputError(
+                    f"The export changed since it was shown; run it again. {exc}"
+                ) from exc
+            if current != document:
+                raise InvalidInputError(
+                    "The export changed since it was shown; run it again."
+                )
+            if target.is_symlink() or target.exists():
                 raise InvalidInputError(
                     f"Refusing to overwrite existing export: {target}"
                 )
@@ -580,11 +595,18 @@ class LocalFeedbackStore:
                 )
             except OSError as exc:
                 raise InvalidInputError(f"Could not write export: {target}") from exc
-            atomic_write(
-                log_path,
-                json.dumps(record, indent=2, ensure_ascii=False) + "\n",
-                overwrite=False,
-            )
+            try:
+                atomic_write(
+                    log_path,
+                    json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                    overwrite=False,
+                )
+            except OSError as exc:
+                target.unlink(missing_ok=True)
+                raise InvalidInputError(
+                    "Could not record the export in the local log; the export "
+                    f"file was removed: {target}"
+                ) from exc
         return log_path
 
     def settings(self) -> dict[str, Any]:

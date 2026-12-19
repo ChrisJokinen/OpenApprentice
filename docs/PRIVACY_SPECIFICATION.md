@@ -160,13 +160,18 @@ can submit by hand as a GitHub issue or pull request. It sends nothing.
   master switch is not required, because nothing is transmitted.
 - The command prints the whole document and asks the data owner to confirm
   before writing. Outside a terminal it needs `--yes`; without it, nothing is
-  written.
-- It refuses when no aggregate is eligible and when the destination file
-  exists; it never overwrites. A missing parent folder is created. A
-  destination that cannot be written gives `Could not write export: <path>`.
+  written. If consent, the threshold, or the stored aggregates change before
+  the write, it refuses and asks for a new run instead of writing what was
+  shown.
+- It refuses when no aggregate is eligible and when the destination file or
+  a symbolic link already exists there; it never overwrites. A missing parent
+  folder is created. A destination that cannot be written gives
+  `Could not write export: <path>`.
 - Each export writes a local log entry under
   `.apprentice/feedback/aggregate-exports/` with the export ID, time,
-  destination, and aggregate count. The entry is listed by `privacy inspect`;
+  destination, and aggregate count. If that entry cannot be written, the new
+  export file is removed and the command says so. The entry is listed by
+  `privacy inspect`;
   the destination path may reveal local account names, and
   `privacy clear-pending` does not delete it.
 

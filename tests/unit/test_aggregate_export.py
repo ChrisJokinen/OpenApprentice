@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from uuid import uuid4
 
@@ -186,6 +187,62 @@ def test_an_unwritable_destination_is_refused(tmp_path: Path) -> None:
         store.write_aggregate_export(document, blocker / "out.json")
 
     assert not (store.root / "aggregate-exports").exists()
+
+
+@pytest.mark.parametrize("change", ["consent", "threshold"])
+def test_an_export_that_changed_since_it_was_shown_is_refused(
+    tmp_path: Path, change: str
+) -> None:
+    store = _ready_store(tmp_path)
+    _create_aggregate(store)
+    document = store.aggregate_export()
+    if change == "consent":
+        store.set_purpose(ConsentPurpose.LEARNING_STATISTICS, False)
+    else:
+        store.set_minimum_cohort_size(25)
+    out = tmp_path / "out.json"
+
+    with pytest.raises(InvalidInputError, match="changed since it was shown"):
+        store.write_aggregate_export(document, out)
+
+    assert not out.exists()
+    assert not (store.root / "aggregate-exports").exists()
+
+
+@pytest.mark.skipif(os.name != "posix", reason="symbolic links")
+def test_a_dangling_symlink_destination_is_refused(tmp_path: Path) -> None:
+    store = _ready_store(tmp_path)
+    _create_aggregate(store)
+    document = store.aggregate_export()
+    elsewhere = tmp_path / "elsewhere.json"
+    out = tmp_path / "out.json"
+    out.symlink_to(elsewhere)
+
+    with pytest.raises(InvalidInputError, match="Refusing to overwrite"):
+        store.write_aggregate_export(document, out)
+
+    assert not elsewhere.exists()
+    assert not (store.root / "aggregate-exports").exists()
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_a_failed_log_write_removes_the_export(tmp_path: Path) -> None:
+    store = _ready_store(tmp_path)
+    _create_aggregate(store)
+    document = store.aggregate_export()
+    log_folder = store.root / "aggregate-exports"
+    log_folder.mkdir()
+    log_folder.chmod(0o500)
+    out = tmp_path / "out.json"
+
+    try:
+        with pytest.raises(InvalidInputError, match="export file was removed"):
+            store.write_aggregate_export(document, out)
+    finally:
+        log_folder.chmod(0o700)
+
+    assert not out.exists()
+    assert list(log_folder.iterdir()) == []
 
 
 def test_export_log_is_a_known_record(tmp_path: Path) -> None:
