@@ -673,3 +673,12 @@ work_013_close_session:
   done:
     - "WORK-013 status done after three slices (FEATURE-036, FEATURE-037, FEATURE-038)."
     - "WORK-022 proposed: content package robustness follow-ups from the branch reviews."
+
+work_012_aggregate_export_session:
+  id: work-012-aggregate-export-2026-12-19
+  branch: feature/work-012-aggregate-export
+  feature: FEATURE-039
+  status: in_progress
+  decisions: "Q-086 (the data owner approves at export time, after seeing the whole document), Q-087 (learning_statistics purpose consent required; telemetry switch not), 2026-12-19. The PRIVACY_SPECIFICATION Class E line change is approved and made in a later task."
+  done:
+    - "FEATURE-039 recorded as approved; Q-086 and Q-087 resolved."

@@ -140,7 +140,9 @@ items:
     rules: [SECURITY-003, SECURITY-004]
     blocked_by: []
     order: 5
-    status: proposed
+    status: in_progress
+    feature: FEATURE-039
+    note: "FEATURE-039: apprentice statistics export FILE [--yes] writes the locally recorded cohort aggregates that clear the minimum cohort size, after the data owner confirms the whole document (Q-086). The learning_statistics purpose consent is required; the telemetry switch is not, because nothing is sent (Q-087). No automatic sender; submission stays a manual issue or pull request (Q-004, ADR 0020)."
 
   - id: WORK-013
     title: Course packaging, validation, and distribution tooling
