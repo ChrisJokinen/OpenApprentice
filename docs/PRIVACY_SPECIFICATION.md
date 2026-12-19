@@ -132,7 +132,8 @@ attest that they represent distinct contributors. OpenApprentice cannot verify
 independence, completeness, cohort membership, or the user's attestation. The
 threshold is a conservative suppression rule, **not an anonymity guarantee**.
 Unusual language/version and content combinations may still be identifying,
-so no transfer is enabled. Differential privacy is not implemented and no
+so no automatic transfer is enabled; a manual export is the data owner's
+decision. Differential privacy is not implemented and no
 noise is added.
 
 The local record includes an internal random record ID and creation time. The
@@ -165,7 +166,9 @@ can submit by hand as a GitHub issue or pull request. It sends nothing.
   destination that cannot be written gives `Could not write export: <path>`.
 - Each export writes a local log entry under
   `.apprentice/feedback/aggregate-exports/` with the export ID, time,
-  destination, and aggregate count.
+  destination, and aggregate count. The entry is listed by `privacy inspect`;
+  the destination path may reveal local account names, and
+  `privacy clear-pending` does not delete it.
 
 An export is not a claim of anonymity. The minimum cohort size is a
 suppression rule, and the data owner remains responsible for what they submit.

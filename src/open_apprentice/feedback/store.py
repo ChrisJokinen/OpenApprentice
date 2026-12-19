@@ -693,6 +693,16 @@ class LocalFeedbackStore:
                 "transmitted_automatically": False,
                 "external_transmission_available": False,
             },
+            "local_aggregate_export_log": {
+                "classification": "B; destination paths may reveal local account names",
+                "location": ".apprentice/feedback/aggregate-exports/",
+                "count": (
+                    len(list(self.aggregate_exports.glob("*.json")))
+                    if self.aggregate_exports.exists()
+                    else 0
+                ),
+                "transmitted_automatically": False,
+            },
             "local_content_proposals": {
                 "classification": "D until reviewed; user-approved export only",
                 "location": ".apprentice/feedback/proposals/",

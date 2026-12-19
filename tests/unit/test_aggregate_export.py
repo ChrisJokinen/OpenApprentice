@@ -118,6 +118,33 @@ def test_export_refuses_when_nothing_is_eligible(tmp_path: Path) -> None:
         store.aggregate_export()
 
 
+def test_a_missing_destination_folder_is_created(tmp_path: Path) -> None:
+    store = _ready_store(tmp_path)
+    _create_aggregate(store)
+    out = tmp_path / "new" / "dir" / "out.json"
+
+    store.write_aggregate_export(store.aggregate_export(), out)
+
+    assert out.exists()
+    assert len(list((store.root / "aggregate-exports").glob("*.json"))) == 1
+
+
+def test_the_privacy_inventory_lists_the_export_log(tmp_path: Path) -> None:
+    store = _ready_store(tmp_path)
+    _create_aggregate(store)
+    assert store.inventory()["local_aggregate_export_log"]["count"] == 0
+    store.write_aggregate_export(store.aggregate_export(), tmp_path / "out.json")
+
+    entry = store.inventory()["local_aggregate_export_log"]
+
+    assert entry == {
+        "classification": "B; destination paths may reveal local account names",
+        "location": ".apprentice/feedback/aggregate-exports/",
+        "count": 1,
+        "transmitted_automatically": False,
+    }
+
+
 def test_export_writes_the_file_and_a_log(tmp_path: Path) -> None:
     store = _ready_store(tmp_path)
     _create_aggregate(store)
@@ -175,7 +202,9 @@ def test_export_log_is_a_known_record(tmp_path: Path) -> None:
     assert main(["--path", str(store.environment.root), "records", "check"]) == 0
 
 
-def test_cli_export_needs_confirmation(tmp_path: Path) -> None:
+def test_cli_export_needs_confirmation(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
     store = _ready_store(tmp_path)
     _create_aggregate(store)
     out = tmp_path / "out.json"
@@ -186,6 +215,7 @@ def test_cli_export_needs_confirmation(tmp_path: Path) -> None:
 
     assert code != 0
     assert not out.exists()
+    assert "Aggregate export cancelled." in capsys.readouterr().err
 
 
 def test_cli_export(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
