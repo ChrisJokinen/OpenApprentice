@@ -974,3 +974,37 @@ questions:
     decided_by: developer
     date: "2026-12-17"
     follow_up: [WORK-013]
+
+  - id: Q-082
+    category: scope
+    question: "How does a learner upgrade a content package that their records use?"
+    answer: >-
+      When the new version drops a curriculum revision or language that
+      records use, the upgrade is refused and lists what is missing,
+      matching content remove (Q-080). Package authors keep old revisions,
+      as the bundled content does.
+    decided_by: developer
+    date: "2026-12-18"
+    follow_up: [WORK-013]
+
+  - id: Q-083
+    category: architecture
+    question: "How is an upgrade requested?"
+    answer: >-
+      By a separate `content upgrade` command that accepts only a higher
+      version of an installed package_id. `content install` keeps refusing
+      every collision (Q-077), so it never replaces content silently.
+      Downgrades are refused.
+    decided_by: developer
+    date: "2026-12-18"
+    follow_up: [WORK-013]
+
+  - id: Q-084
+    category: scope
+    question: "May content upgrade change a kept curriculum revision that records use?"
+    answer: >-
+      No. The upgrade is refused and names the revision. Approved content
+      is never edited in place, so authors publish a new revision instead.
+    decided_by: developer
+    date: "2026-12-18"
+    follow_up: [WORK-013]

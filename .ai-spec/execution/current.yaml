@@ -649,3 +649,18 @@ work_013_content_remove_session:
     - "open_apprentice.content: remove_package (lock, record scan, dependent packages, rename-then-delete) and write_manifest; validate ignores hidden paths."
     - "apprentice content remove ID@VERSION and content manifest PATH; records.migration exposes walk_records and parse_record."
     - "Tests: tests/unit/test_content_remove.py (AC-1..AC-4), tests/unit/test_content_manifest.py (AC-5, AC-6)."
+
+work_013_content_upgrade_session:
+  id: work-013-content-upgrade-2026-12-18
+  branch: feature/work-013-content-upgrade
+  feature: FEATURE-038
+  status: done
+  discovery:
+    - "Observed: content install refuses every collision (Q-077), so a package in use cannot be replaced by its next version without a separate command."
+  decisions: "Q-082 (refuse when the new version drops a used revision or language), Q-083 (separate content upgrade command, higher versions only); ADR 0026 amended 2026-12-18."
+  done:
+    - "FEATURE-038 recorded as approved; Q-082 and Q-083 resolved."
+    - "open_apprentice.content: upgrade_package (lock, install checks without the old version, record scan of dropped revisions and languages, dependent packages, stage-rename-move with rollback)."
+    - "apprentice content upgrade PACKAGE_DIRECTORY; higher versions of the same package_id only."
+    - "Tests: tests/unit/test_content_upgrade.py. Docs: docs/CONTENT_PACKAGES.md (Upgrading), docs/CLI_SPECIFICATION.md."
+  verification: "pytest -q: 854 passed, 10 skipped; ruff check and format --check clean; mypy src clean; validate_repository.py and check_ai_spec.py pass."

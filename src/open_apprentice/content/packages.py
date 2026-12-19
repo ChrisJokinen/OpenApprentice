@@ -1,4 +1,4 @@
-"""Local content packages: validate, install, and load (FEATURE-036, ADR 0026).
+"""Local content packages: validate, install, upgrade, and load (FEATURE-036, ADR 0026).
 
 A content package is a directory that mirrors the bundled content layout, with
 ``content-package.json`` at its root listing every file and its sha256 digest.
@@ -14,7 +14,7 @@ import os
 import re
 import shutil
 import uuid
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from functools import cache
 from importlib.resources import files
@@ -164,18 +164,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
         content_root.mkdir(parents=True, exist_ok=True, mode=0o700)
         staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
         try:
-            for relative in (MANIFEST, *(item.path for item in package.files)):
-                data = (source / relative).read_bytes()
-                if relative != MANIFEST and hashlib.sha256(data).hexdigest() != (
-                    _digest_of(manifest, relative)
-                ):
-                    raise ContentPackageError(
-                        str(source),
-                        [f"{relative}: changed while it was being installed"],
-                    )
-                destination = staging / relative
-                destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-                destination.write_bytes(data)
+            _stage_copy(source, manifest, package, staging)
             target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             os.rename(staging, target)
         finally:
@@ -214,8 +203,12 @@ def remove_package(environment: LocalEnvironment, label: str) -> str:
             raise ContentPackageError(label, [f"{label} is not installed"])
         if package is not None:
             others = [item for item in current.packages if item is not package]
-            uses = _dependent_packages(package, others) + _record_uses(
-                environment, package
+            curricula, languages = _used_keys(package)
+            matches, unreadable = _scan_records(environment, curricula, languages)
+            uses = (
+                _dependent_packages(package, others)
+                + [f"{record}: {key}" for record, key in matches]
+                + unreadable
             )
             if uses:
                 raise ContentPackageError(label, uses)
@@ -242,12 +235,169 @@ def _dependent_packages(
     ]
 
 
-def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list[str]:
-    """Record files that name the package's curricula or languages."""
-    import yaml
+def _stage_copy(
+    source: Path, manifest: dict[str, object], package: ContentPackage, staging: Path
+) -> None:
+    """Copy the validated package's files to ``staging``, rechecking digests."""
+    for relative in (MANIFEST, *(item.path for item in package.files)):
+        data = (source / relative).read_bytes()
+        if relative != MANIFEST and hashlib.sha256(data).hexdigest() != (
+            _digest_of(manifest, relative)
+        ):
+            raise ContentPackageError(
+                str(source),
+                [f"{relative}: changed while it was being installed"],
+            )
+        destination = staging / relative
+        destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        destination.write_bytes(data)
 
-    from open_apprentice.records.migration import parse_record, walk_records
 
+def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, str]:
+    """Replace the installed version of a package with a higher one (Q-082, Q-083).
+
+    Returns (old label, new label). Nothing changes unless the new version
+    passes its checks, keeps every curriculum revision and language the
+    records use from the old one, with each such revision unchanged (Q-084),
+    and leaves the other packages loading. A broken old version is replaced
+    without the record and dependent checks.
+    """
+    from open_apprentice.local import mutation_lock
+
+    source = Path(source)
+    manifest = _read_manifest(source)
+    package_id = cast(str, manifest["package_id"])
+    new_label = f"{package_id}@{manifest['version']}"
+    content_root = safe_child(environment.control, CONTENT_DIRECTORY)
+    target = safe_child(content_root, package_id, cast(str, manifest["version"]))
+    with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        current = installed_packages(environment)
+        old, old_label = _installed_version(current, package_id, new_label, source)
+        others = [item for item in current.packages if item is not old]
+        package = validate_package(source, installed=others)
+        _require_label(package, new_label, source)
+        if old is not None:
+            problems = _upgrade_dependents(old, package, others)
+            old_curricula, old_languages = _used_keys(old)
+            new_curricula, new_languages = _used_keys(package)
+            # Approved content is never edited in place (Q-084): a kept
+            # revision whose content changed counts like a dropped one.
+            changed = _changed_curricula(old, package)
+            curricula = (old_curricula - new_curricula) | changed
+            languages = old_languages - new_languages
+            if curricula or languages:
+                matches, unreadable = _scan_records(environment, curricula, languages)
+                changed_keys = {f"{key[0]}@{key[1]}" for key in changed}
+                problems.extend(
+                    f"{record}: {key} changed in {new_label}"
+                    if key in changed_keys
+                    else f"{record}: {key} is not in {new_label}"
+                    for record, key in matches
+                )
+                problems.extend(unreadable)
+            if problems:
+                raise ContentPackageError(str(source), problems)
+        old_root = safe_child(
+            content_root, package_id, old_label.removeprefix(f"{package_id}@")
+        )
+        staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
+        removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
+        try:
+            _stage_copy(source, manifest, package, staging)
+            os.rename(old_root, removing)
+            moved_in = False
+            try:
+                os.rename(staging, target)
+                moved_in = True
+                copied = validate_package(target, installed=others)
+                _require_label(copied, new_label, source)
+            except BaseException:
+                # Put the environment back as it was: the old version stays.
+                if moved_in:
+                    shutil.rmtree(target, ignore_errors=True)
+                os.rename(removing, old_root)
+                raise
+        finally:
+            if staging.exists():
+                shutil.rmtree(staging)
+        shutil.rmtree(removing)
+    return old_label, new_label
+
+
+def _installed_version(
+    current: InstalledContent, package_id: str, new_label: str, source: Path
+) -> tuple[ContentPackage | None, str]:
+    """The one installed version an upgrade replaces, and its label.
+
+    The package is None when that version is installed but fails its checks.
+    """
+    prefix = f"{package_id}@"
+    loaded = [item for item in current.packages if item.package_id == package_id]
+    labels = [item.label for item in loaded] + [
+        label for label, _ in current.skipped if label.startswith(prefix)
+    ]
+    if not labels:
+        raise ContentPackageError(
+            str(source), [f"{package_id} is not installed; use content install"]
+        )
+    if len(labels) > 1:
+        raise ContentPackageError(
+            str(source),
+            [
+                f"several versions of {package_id} are installed "
+                f"({', '.join(sorted(labels))}); remove all but one to upgrade"
+            ],
+        )
+    old_label = labels[0]
+    try:
+        old_version = _version_tuple(old_label.removeprefix(prefix))
+    except ValueError:
+        raise ContentPackageError(
+            str(source), [f"{old_label}: its version is not a version number"]
+        ) from None
+    new_version = _version_tuple(new_label.removeprefix(prefix))
+    if new_version == old_version:
+        raise ContentPackageError(str(source), [f"{new_label} is already installed"])
+    if new_version < old_version:
+        raise ContentPackageError(
+            str(source),
+            [
+                f"{new_label} is lower than the installed {old_label}; "
+                "downgrades are not supported"
+            ],
+        )
+    return (loaded[0] if loaded else None), old_label
+
+
+def _upgrade_dependents(
+    old: ContentPackage, new: ContentPackage, others: list[ContentPackage]
+) -> list[str]:
+    """Packages that would not load with ``new`` in place of ``old``.
+
+    The new version loads beside the others as an equal, not first, so a
+    dependency cycle that the next normal load could not resolve is refused.
+    """
+    skipped: dict[str, str] = {}
+    remaining = _load_all(
+        [*((item.label, item.root) for item in others), (new.label, new.root)],
+        skipped,
+    )
+    loaded = {item.label for item in remaining}
+    problems = [
+        f"package {item.label}: would not load with {new.label} in place of {old.label}"
+        for item in others
+        if item.label not in loaded
+    ]
+    if new.label not in loaded:
+        problems.append(
+            f"{new.label}: would not load with the installed packages: "
+            f"{skipped.get(new.label, 'unknown reason')}"
+        )
+    return problems
+
+
+def _used_keys(package: ContentPackage) -> tuple[set[tuple[str, str]], set[str]]:
+    """The curriculum (id, version) pairs and language ids a package provides."""
     curricula = {
         (
             cast(str, item.document["curriculum_id"]),
@@ -255,8 +405,59 @@ def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list
         )
         for item in package.documents("curriculum")
     }
-    languages = {item.stem for item in package.documents("knowledge")}
-    uses: list[str] = []
+    return curricula, {item.stem for item in package.documents("knowledge")}
+
+
+def _changed_curricula(
+    old: ContentPackage, new: ContentPackage
+) -> set[tuple[str, str]]:
+    """Curriculum revisions in both packages that differ (Q-084).
+
+    A revision differs when its content, its starting status, or whether a
+    package approval counts for it differs: each of these is what a learner's
+    review history was checked against.
+    """
+    from open_apprentice.curriculum.models import Curriculum
+    from open_apprentice.curriculum.store import _content_digest
+
+    def digests(
+        package: ContentPackage,
+    ) -> dict[tuple[str, str], tuple[str, str, bool]]:
+        approvals = {
+            (
+                item.document.get("curriculum_id"),
+                item.document.get("curriculum_version"),
+                item.document.get("content_digest"),
+            )
+            for item in package.documents("approval")
+        }
+        result: dict[tuple[str, str], tuple[str, str, bool]] = {}
+        for item in package.documents("curriculum"):
+            curriculum = Curriculum.from_dict(item.document)
+            key = (curriculum.curriculum_id, curriculum.curriculum_version)
+            digest = _content_digest(curriculum)
+            result[key] = (digest, curriculum.status.value, (*key, digest) in approvals)
+        return result
+
+    before, after = digests(old), digests(new)
+    return {key for key in before.keys() & after.keys() if before[key] != after[key]}
+
+
+def _scan_records(
+    environment: LocalEnvironment,
+    curricula: set[tuple[str, str]],
+    languages: set[str],
+) -> tuple[list[tuple[str, str]], list[str]]:
+    """Record files that name the curricula or languages.
+
+    Returns the (record, key description) matches and the problems for record
+    folders that could not be read.
+    """
+    import yaml
+
+    from open_apprentice.records.migration import parse_record, walk_records
+
+    matches: list[tuple[str, str]] = []
     errors: list[OSError] = []
     for relative in walk_records(environment, errors):
         if _is_copy(relative):
@@ -268,7 +469,7 @@ def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list
             document = parse_record(relative, path.read_bytes().decode("utf-8"))
         except (OSError, ValueError, yaml.YAMLError):
             continue  # unreadable records are reported by `records check`
-        found: list[str] = []
+        found: list[tuple[str, str]] = []
         for value in _mappings(document):
             # Records are not schema-checked here: compare strings only.
             curriculum_id = value.get("curriculum_id")
@@ -278,20 +479,23 @@ def _record_uses(environment: LocalEnvironment, package: ContentPackage) -> list
                 and isinstance(curriculum_version, str)
                 and (curriculum_id, curriculum_version) in curricula
             ):
-                found.append(f"{relative}: {curriculum_id}@{curriculum_version}")
+                found.append((relative, f"{curriculum_id}@{curriculum_version}"))
             language_id = value.get("language_id")
             if isinstance(language_id, str) and language_id in languages:
-                found.append(f"{relative}: language {language_id}")
-        uses.extend(dict.fromkeys(found))
+                found.append((relative, f"language {language_id}"))
+        matches.extend(dict.fromkeys(found))
     # A folder that cannot be read may hold a use: refuse rather than guess.
+    unreadable: list[str] = []
     for error in errors:
         where = Path(str(error.filename))
         try:
             relative = where.relative_to(environment.control).as_posix()
         except ValueError:
             relative = str(where)
-        uses.append(f"{relative}: could not be read, so its records were not checked")
-    return uses
+        unreadable.append(
+            f"{relative}: could not be read, so its records were not checked"
+        )
+    return matches, unreadable
 
 
 def _is_copy(relative: str) -> bool:
@@ -432,10 +636,15 @@ def installed_packages(environment: LocalEnvironment) -> InstalledContent:
 
 
 def _load_all(
-    pending: list[tuple[str, Path]], skipped: dict[str, str]
+    pending: list[tuple[str, Path]],
+    skipped: dict[str, str],
+    seed: Sequence[ContentPackage] = (),
 ) -> list[ContentPackage]:
-    """Load package directories, retrying failures until no more load."""
-    packages: list[ContentPackage] = []
+    """Load package directories, retrying failures until no more load.
+
+    ``seed`` packages count as loaded from the start.
+    """
+    packages: list[ContentPackage] = list(seed)
     progress = True
     while pending and progress:
         progress = False

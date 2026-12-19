@@ -11,6 +11,7 @@ from open_apprentice.content.packages import (
     installed_documents,
     installed_packages,
     remove_package,
+    upgrade_package,
     validate_package,
     write_manifest,
 )
@@ -26,6 +27,7 @@ __all__ = [
     "installed_documents",
     "installed_packages",
     "remove_package",
+    "upgrade_package",
     "validate_package",
     "write_manifest",
 ]

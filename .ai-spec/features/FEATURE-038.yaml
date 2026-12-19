@@ -1,0 +1,79 @@
+id: FEATURE-038
+name: "Upgrade content packages"
+status: implemented
+approval: approved          # design approved by the maintainer 2026-12-18 (Q-082, Q-083); ADR 0026 amended
+created: "2026-12-18"
+work_item: WORK-013
+
+purpose: >
+  Let a learner replace an installed content package with a higher version
+  of the same package without breaking the records that use it (success
+  criterion 5; ADR 0026).
+
+charter_success_criteria: [5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-082, Q-083, Q-084]
+review: "Design approved by the maintainer on 2026-12-18; ADR 0026 amended the same day."
+
+applicable_rules:
+  business: [BUSINESS-013]
+  security: [SECURITY-009]
+  architecture: [ARCH-005]
+
+design: >
+  ADR 0026 (amended). content upgrade PACKAGE_DIRECTORY replaces an
+  installed package with a higher version of the same package_id. It
+  refuses when none is installed (use content install), for an equal
+  version (already installed), for a lower version (downgrades are not
+  supported), and when several versions of that package_id are installed.
+  It holds the environment mutation lock. It refuses, changing nothing,
+  unless the new package passes the install checks with the old version
+  left out of the collision check, every curriculum revision and language
+  the learner's records use from the old version is still in the new one
+  with unchanged content, starting status, and package approval (Q-084; the
+  record scan of content remove: the copies
+  competency/profile.json and assessments/definitions/ are skipped and an
+  unreadable folder refuses), and the other installed packages still load
+  with the new version in place. Problems with the package itself are
+  reported first; use and dependency problems are listed, all of them,
+  once it passes. A broken old version, one already failing
+  its checks, is replaced without the records and dependent checks. The
+  swap stages a copy, renames the old version away, moves the new one in,
+  runs the final check, and puts the old version back if anything fails; on
+  success the old files are deleted. Records are never changed.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "an installed package and a higher version that keeps every curriculum revision and language the records use"
+    when: "content upgrade runs"
+    then: "the new version replaces the old one, the old files are gone, and the records keep working unchanged"
+  - id: AC-2
+    given: "a higher version that drops or changes a used curriculum revision, or drops a used language"
+    when: "content upgrade runs"
+    then: "it is refused, lists what is missing, and the old version stays installed"
+  - id: AC-3
+    given: "another installed package that would fail to load with the new version"
+    when: "content upgrade runs"
+    then: "it is refused, names the dependent package, and the old version stays installed"
+  - id: AC-4
+    given: "no installed version of the package_id, an equal or lower version, or several installed versions"
+    when: "content upgrade runs"
+    then: "it is refused with the reason and nothing changes"
+  - id: AC-5
+    given: "a final check that fails after the new version is moved in"
+    when: "content upgrade runs"
+    then: "the old version is put back and the environment is as before"
+  - id: AC-6
+    given: "an installed version that already fails its checks"
+    when: "content upgrade runs"
+    then: "it is replaced without the records and dependent checks"
+
+out_of_scope:
+  - "Downgrades."
+  - "Migrating records to new curriculum revisions."
+  - "Keeping pieces of the old version."
+
+dependencies: [FEATURE-036, FEATURE-037]
+decisions: [docs/architecture/decisions/0026-local-content-packages.md]
