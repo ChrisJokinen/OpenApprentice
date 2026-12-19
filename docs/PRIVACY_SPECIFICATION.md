@@ -46,7 +46,7 @@ changes require human review and are never applied automatically.
 | B — Local operational information | CLI logs, local configuration, broad tool versions, consent settings, local curriculum review metadata | Local environment and owning subsystem; logs are bounded and omit payloads | No automatic sharing; explicit user-controlled export only |
 | C — Private student information | Profiles, submissions, conversations, assessment results, competencies, histories, individual statistics | Existing student-local stores; Section 15 has no access to their contents | Never framework telemetry or repository feedback |
 | D — Potentially sensitive derived information | Individual difficulty observations, unique learning sequences, rare combinations, small cohorts, detailed timestamps | Private/local unless sufficiently aggregated and reviewed | Never exported as an individual event; unknown or small cohorts are suppressed |
-| E — Approved aggregate framework feedback | A cohort aggregate approved under a separately reviewed sharing policy | Not currently produced or transmitted by this implementation | No automatic transmission is implemented. Current aggregate candidates remain Class D; an export is not a claim of anonymity or submission. |
+| E — Approved aggregate framework feedback | A cohort aggregate approved under a separately reviewed sharing policy | Produced only by `statistics export` after the data owner approves it; never transmitted | No automatic transmission is implemented. An export is not a claim of anonymity, and submitting it is a manual step. |
 
 Feedback prose, content proposals, curriculum reviewer identifiers/comments,
 and aggregate candidates are treated as Class D while local, even when they
@@ -141,6 +141,35 @@ time value, includes a non-unique purpose/notice consent reference, and has no
 stable machine or learner identifier. It is schema-validated before display.
 The exact preview is still a candidate, not an available network request.
 
+## Manual aggregate export
+
+`apprentice statistics export FILE [--yes]` writes the locally recorded
+aggregates that clear the current minimum cohort size to a file the data owner
+can submit by hand as a GitHub issue or pull request. It sends nothing.
+
+- Only aggregates that are not suppressed under the current minimum cohort
+  size are included, so raising the threshold after recording leaves earlier
+  aggregates out. Each item uses the aggregate-payload format: no aggregate ID
+  and no creation time.
+- The document has `schema_version`, `export_type`, `framework_version`,
+  `submission` (`manual_issue_or_pull_request`), `provenance`
+  (`human_entered_aggregate_counts`), and `aggregates`. It holds no export
+  time and no identifiers.
+- The `learning_statistics` purpose consent must be enabled. The telemetry
+  master switch is not required, because nothing is transmitted.
+- The command prints the whole document and asks the data owner to confirm
+  before writing. Outside a terminal it needs `--yes`; without it, nothing is
+  written.
+- It refuses when no aggregate is eligible and when the destination file
+  exists; it never overwrites. A missing parent folder is created. A
+  destination that cannot be written gives `Could not write export: <path>`.
+- Each export writes a local log entry under
+  `.apprentice/feedback/aggregate-exports/` with the export ID, time,
+  destination, and aggregate count.
+
+An export is not a claim of anonymity. The minimum cohort size is a
+suppression rule, and the data owner remains responsible for what they submit.
+
 ## Consent and transmission boundary
 
 Telemetry is disabled by default. The local settings file
@@ -182,6 +211,7 @@ apprentice feedback list|create|show|edit|validate|approve|export|delete
 apprentice feedback proposal list|create|show|edit|validate|approve|export|delete
 apprentice statistics summary|language|curriculum|assignments|assessments
 apprentice statistics record ...
+apprentice statistics export FILE [--yes]
 ```
 
 `privacy inspect` reports locations, counts, classifications, sharing status,
