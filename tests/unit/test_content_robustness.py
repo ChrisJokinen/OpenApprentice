@@ -250,3 +250,16 @@ def test_upgrading_an_unreadable_package_folder_gives_the_reason(
 
     assert "toy-content: unreadable" in problems
     assert "use content install" not in problems
+
+
+# AC-4
+
+
+def test_a_deeply_nested_record_does_not_stop_removal(
+    environment: LocalEnvironment,
+) -> None:
+    record = environment.control / "sessions" / "deep.json"
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text('{"a":' * 5000 + "1" + "}" * 5000, encoding="utf-8")
+
+    assert remove_package(environment, OLD) == OLD
