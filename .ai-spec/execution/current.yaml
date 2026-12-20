@@ -690,7 +690,12 @@ work_022_content_robustness_session:
   id: work-022-content-robustness-2026-12-19
   branch: feature/work-022-content-robustness
   feature: FEATURE-040
-  status: in_progress
+  status: done
   decisions: "Design approved by the developer 2026-12-19: sweep stale content leftovers under the lock, best-effort cleanup, rename-then-delete rollback, report an unreadable package folder, refuse records nested over 100 levels. WORK-023 records the deferred WORK-012 minors."
   done:
     - "FEATURE-040 recorded as approved; WORK-022 in progress; WORK-023 added."
+    - "content/packages.py: _sweep_leftovers (.remove-*, .install-*) under the lock in install, remove, upgrade; best-effort _delete that never follows links; _discard renames a failed new version away before deleting it; upgrade parks the old version at content/.previous-*, which the sweep never deletes; an unreadable content/<id>/ is reported as '<id>: unreadable: <reason>'."
+    - "records/migration.py: parse_record refuses records nested more than MAX_RECORD_DEPTH (100) levels, or too deep for the parser, as 'too deeply nested'."
+    - "Final review: no Critical or Important; one Minor re-graded Important (the sweep could delete an interrupted upgrade's old version) and fixed; two Minors noted under WORK-022."
+    - "Docs: CONTENT_PACKAGES, CLI_SPECIFICATION (records check invalid reasons). FEATURE-040 implemented, traceability row added. WORK-022 stays in_progress for its remaining candidates."
+  verification: "pytest -q: 893 passed, 10 skipped in 707.31s; ruff check and format --check clean; mypy src clean (94 files); validate_repository.py and check_ai_spec.py pass; markdown check OK on changed docs."

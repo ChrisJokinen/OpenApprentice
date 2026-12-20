@@ -1,6 +1,6 @@
 id: FEATURE-040
 name: "Content package robustness"
-status: approved
+status: implemented
 approval: approved          # design approved by the developer 2026-12-19
 created: "2026-12-19"
 work_item: WORK-022

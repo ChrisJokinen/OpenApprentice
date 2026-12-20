@@ -497,8 +497,9 @@ the CLI preserves the original file and asks for explicit migration.
 following symbolic links, and reports each one that
 is not current: `migratable` (an older version this CLI can migrate),
 `newer` (written by a newer OpenApprentice; never downgraded), `no_path` (an
-older version with no migration), `invalid` (unreadable, a symbolic link, not
-an object, no schema version, or failing validation; a directory that
+older version with no migration), `invalid` (unreadable, including a record
+nested more than 100 levels deep, a symbolic link, not an object, no schema
+version, or failing validation; a directory that
 cannot be listed is reported invalid too), or `unrecognized` (not a known
 kind of record; listed, not checked). Current records are validated with the
 same schema and loader their store uses. A linked `config.yaml` is reported

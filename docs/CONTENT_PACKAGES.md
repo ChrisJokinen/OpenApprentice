@@ -116,6 +116,22 @@ search, because nothing can be using its content. Deleting a package's
 folder by hand skips these checks and can leave your records referring to
 content that is gone.
 
+If a package folder under `content/` cannot be read, `content remove` and
+`content upgrade` name it with the reason, such as
+`toy-content: unreadable: Permission denied`, instead of saying the package
+is not installed.
+
+Install, remove, and upgrade work in hidden `content/.install-*` and
+`content/.remove-*` folders. If deleting one fails after the change has
+been made, the command still succeeds, and the next install, remove, or
+upgrade deletes the leftover (FEATURE-040). A leftover that is a link is
+removed without following it. During an upgrade the old version waits in a
+`content/.previous-*` folder, which is never deleted automatically: if the
+command is stopped before it can put the old version back, you can move it
+back to `content/<package_id>/<version>/` yourself. A record nested more than 100 levels deep
+cannot be read: the search for uses skips it, as it skips any record it
+cannot read, and `records check` reports it invalid.
+
 ## Upgrading
 
 `content upgrade` replaces an installed package with a higher version of the
@@ -151,7 +167,9 @@ that `content list` shows as skipped, is replaced without the records and depend
 
 The command holds the environment lock. It stages a copy of the new package,
 renames the old version away, moves the new one in, and checks it again. If
-that fails, the old version is put back. Records are never changed. On
+that fails, the old version is put back, and the new version's folder is
+renamed away before it is deleted, so a half-deleted version is never left
+beside the old one. Records are never changed. On
 success it prints `Upgraded toy-content@1.0.0 to toy-content@2.0.0.`
 
 Downgrades, moving records to new revisions, and keeping pieces of the old
