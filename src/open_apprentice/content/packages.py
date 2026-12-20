@@ -195,13 +195,16 @@ def remove_package(environment: LocalEnvironment, label: str) -> str:
     if match is None:
         raise ContentPackageError(label, ["name the package as id@version"])
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
-    target = safe_child(content_root, match.group(1), match.group(2))
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
         _sweep_leftovers(content_root)
         current = installed_packages(environment)
         package = next((item for item in current.packages if item.label == label), None)
         if package is None and label not in dict(current.skipped):
-            raise ContentPackageError(label, [f"{label} is not installed"])
+            folder_problem = _unreadable_package(current, match.group(1))
+            raise ContentPackageError(
+                label, [folder_problem or f"{label} is not installed"]
+            )
+        target = safe_child(content_root, match.group(1), match.group(2))
         if package is not None:
             others = [item for item in current.packages if item is not package]
             curricula, languages = _used_keys(package)
@@ -270,11 +273,11 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
     package_id = cast(str, manifest["package_id"])
     new_label = f"{package_id}@{manifest['version']}"
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
-    target = safe_child(content_root, package_id, cast(str, manifest["version"]))
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
         _sweep_leftovers(content_root)
         current = installed_packages(environment)
         old, old_label = _installed_version(current, package_id, new_label, source)
+        target = safe_child(content_root, package_id, cast(str, manifest["version"]))
         others = [item for item in current.packages if item is not old]
         package = validate_package(source, installed=others)
         _require_label(package, new_label, source)
@@ -323,6 +326,14 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
             _delete(staging)
         _delete(removing)
     return old_label, new_label
+
+
+def _unreadable_package(current: InstalledContent, package_id: str) -> str | None:
+    """The problem for a package folder that could not be listed, if any."""
+    reason = dict(current.skipped).get(package_id)
+    if reason is not None and reason.startswith("unreadable:"):
+        return f"{package_id}: {reason}"
+    return None
 
 
 _LEFTOVER_PREFIXES = (".remove-", ".install-")
@@ -386,8 +397,10 @@ def _installed_version(
         label for label, _ in current.skipped if label.startswith(prefix)
     ]
     if not labels:
+        unreadable = _unreadable_package(current, package_id)
         raise ContentPackageError(
-            str(source), [f"{package_id} is not installed; use content install"]
+            str(source),
+            [unreadable or f"{package_id} is not installed; use content install"],
         )
     if len(labels) > 1:
         raise ContentPackageError(

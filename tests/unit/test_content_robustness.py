@@ -208,3 +208,45 @@ def test_a_failed_install_check_leaves_no_partial_package(
 def test_refusals_are_unchanged(environment: LocalEnvironment) -> None:
     with pytest.raises(ContentPackageError, match="is not installed"):
         remove_package(environment, "toy-content@9.9.9")
+
+
+# AC-3
+
+
+def _problems_with_unreadable_folder(
+    environment: LocalEnvironment, action: Callable[[], object]
+) -> str:
+    folder = environment.control / "content" / "toy-content"
+    folder.chmod(0)
+    try:
+        with pytest.raises(ContentPackageError) as raised:
+            action()
+    finally:
+        folder.chmod(0o700)
+    return "\n".join(raised.value.problems)
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_removing_from_an_unreadable_package_folder_gives_the_reason(
+    environment: LocalEnvironment,
+) -> None:
+    problems = _problems_with_unreadable_folder(
+        environment, lambda: remove_package(environment, OLD)
+    )
+
+    assert "toy-content: unreadable" in problems
+    assert "is not installed" not in problems
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_upgrading_an_unreadable_package_folder_gives_the_reason(
+    tmp_path: Path, environment: LocalEnvironment
+) -> None:
+    source = _version(tmp_path / "v2", "2.0.0", ["1.0.0", "2.0.0"])
+
+    problems = _problems_with_unreadable_folder(
+        environment, lambda: upgrade_package(environment, source)
+    )
+
+    assert "toy-content: unreadable" in problems
+    assert "use content install" not in problems
