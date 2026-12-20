@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-20"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-027
+  next_free_id: WORK-028
 
 items:
   - id: WORK-001
@@ -292,6 +292,17 @@ items:
     rules: [ARCH-003, SECURITY-006]
     blocked_by: []
     depends_on: [WORK-017]
-    status: proposed
+    status: in_progress
+    feature: FEATURE-043
     note: "Candidates: the Go adapter runs a go found on PATH inside the project (go.py discover), which the PHP adapter now refuses; two PHP interpreters with the same version get the same side-by-side tool and evidence id; a versioned php that links to a file named php is labelled (php); a pre-release such as 8.4.0RC1 is compared as 8.4.0; constraints with a trailing comma or a split operator ('^8.1,', '> =8.1') are evaluated instead of refused."
+
+  - id: WORK-027
+    title: Go standard-library members follow-ups
+    why: "Minor findings from the FEATURE-041 final review, none affecting normal use. Deferred when WORK-021 closed."
+    success_criteria: [4]
+    rules: [BUSINESS-005]
+    blocked_by: []
+    depends_on: [WORK-021]
+    status: proposed
+    note: "Candidates: the AC-5 test checks only a subset of the approved-curricula result; the history test accepts go-api evidence for every entity kind, not only api entities; test_knowledge_entities imports MEMBERS from test_knowledge_apis instead of a shared helper; the refresher baseline gains 34 unknown entries for the api entities."
 
