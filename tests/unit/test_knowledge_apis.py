@@ -16,6 +16,7 @@ from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.knowledge.models import (
     AssertionStatus,
     EntityKind,
+    EvidenceType,
     KnowledgeEntity,
     LanguageKnowledge,
     VersionState,
@@ -217,6 +218,24 @@ def test_the_api_evidence_records(knowledge: LanguageKnowledge) -> None:
         for file in headers.get(tag, set()):
             assert file in (record.excerpt_reference or "")
     assert headers, "the fixture records its source files"
+
+
+def test_descriptions_cite_the_member_documentation(
+    knowledge: LanguageKnowledge,
+) -> None:
+    # Signatures and states rest on the api files; what a description says a
+    # member does rests on its doc comment at go1.27.0.
+    record = next(
+        item for item in knowledge.evidence if item.evidence_id == "go-doc-127"
+    )
+    assert record.source_type == EvidenceType.OFFICIAL_DOCUMENTATION
+    assert record.applicable_version == "go1.27"
+    assert record.retrieved_at is not None
+    assert record.source_url == "https://github.com/golang/go/tree/go1.27.0/src"
+    for entity_id in MEMBERS:
+        refs = _entity(knowledge, entity_id).evidence_refs
+        assert "go-doc-127" in refs, entity_id
+        assert "go-api-127" in refs, entity_id
 
 
 # AC-4

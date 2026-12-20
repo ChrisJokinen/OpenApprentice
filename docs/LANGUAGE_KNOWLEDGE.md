@@ -362,7 +362,10 @@ files at each modeled tag (Q-089), cited as `go-api-118`, `go-api-123`,
   each file's SHA-256, and the tests check every signature and state
   against it.
 
-API entities have no examples (Q-091) and no curriculum objectives (Q-090).
+Each description was checked against the member's doc comment in the Go
+source tree at tag `go1.27.0`, cited as `go-doc-127` alongside the api
+evidence. API entities have no examples (Q-091) and no curriculum objectives
+(Q-090).
 Approved curricula still validate against their saved snapshots; `curriculum
 validate` checks the current model, so it lists the API entities as missing
 coverage and reports the bundled curriculum as `incomplete`

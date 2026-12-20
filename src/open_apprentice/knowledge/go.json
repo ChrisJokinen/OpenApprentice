@@ -364,6 +364,22 @@
       "verification_method": "Each file retrieved from the Go repository at tag go1.27.0; a member is listed where its declaration line appears.",
       "verification_result": "passed",
       "license": "BSD-3-Clause"
+    },
+    {
+      "evidence_id": "go-doc-127",
+      "source_type": "official_documentation",
+      "source_identifier": "go_source_doc_comments",
+      "source_url": "https://github.com/golang/go/tree/go1.27.0/src",
+      "publisher": "The Go Authors",
+      "applicable_version": "go1.27",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-20T20:58:12Z",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Doc comments of the 34 modeled standard-library members in the Go source tree at tag go1.27.0: src/cmp/cmp.go, src/errors/errors.go, src/errors/wrap.go, src/fmt/errors.go, src/fmt/print.go, src/io/io.go, src/iter/iter.go, src/maps/iter.go, src/net/http/server.go, src/os/error.go, src/os/file.go, src/slices/iter.go, src/slices/slices.go, src/slices/sort.go, src/strconv/number.go, src/strings/builder.go, src/sync/mutex.go, src/sync/once.go, src/sync/waitgroup.go.",
+      "verification_method": "Each file retrieved from the Go repository at tag go1.27.0; each member's description was checked against its doc comment.",
+      "verification_result": "passed",
+      "license": "BSD-3-Clause"
     }
   ],
   "entities": [
@@ -1867,7 +1883,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1891,7 +1907,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1915,7 +1931,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1939,7 +1955,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1963,7 +1979,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1987,7 +2003,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2011,7 +2027,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2035,7 +2051,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2059,7 +2075,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2083,7 +2099,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2107,7 +2123,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2131,7 +2147,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2155,7 +2171,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2179,7 +2195,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2203,7 +2219,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2219,7 +2235,7 @@
       "entity_id": "api-iter-seq",
       "name": "iter.Seq",
       "kind": "api",
-      "description": "Iterator function type over sequences of single values, usable with range.",
+      "description": "Iterator function type over sequences of individual values, usable with range.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
@@ -2227,7 +2243,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2243,7 +2259,7 @@
       "entity_id": "api-iter-seq2",
       "name": "iter.Seq2",
       "kind": "api",
-      "description": "Iterator function type over sequences of pairs of values, usable with range.",
+      "description": "Iterator function type over sequences of pairs of values, most commonly key-value pairs, usable with range.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
@@ -2251,7 +2267,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2275,7 +2291,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2299,7 +2315,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2315,7 +2331,7 @@
       "entity_id": "api-os-errnotexist",
       "name": "os.ErrNotExist",
       "kind": "api",
-      "description": "Error reported when a file or directory does not exist; test for it with errors.Is.",
+      "description": "Portable error meaning \"file does not exist\"; test errors returned from package os against it with errors.Is.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
@@ -2323,7 +2339,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2347,7 +2363,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2371,7 +2387,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2395,7 +2411,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2419,7 +2435,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2443,7 +2459,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2459,7 +2475,7 @@
       "entity_id": "api-slices-sortfunc",
       "name": "slices.SortFunc",
       "kind": "api",
-      "description": "Sorts a slice in place in ascending order as determined by a comparison function.",
+      "description": "Sorts a slice in ascending order as determined by a comparison function; the sort is not guaranteed to be stable.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
@@ -2467,7 +2483,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2491,7 +2507,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2515,7 +2531,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2539,7 +2555,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2563,7 +2579,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2587,7 +2603,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2611,7 +2627,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2627,7 +2643,7 @@
       "entity_id": "api-sync-once",
       "name": "sync.Once",
       "kind": "api",
-      "description": "Performs exactly one action, however many goroutines call its Do method.",
+      "description": "Object that performs exactly one action, through its Do method.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
@@ -2635,7 +2651,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2659,7 +2675,7 @@
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127"],
+      "evidence_refs": ["go-api-118", "go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,

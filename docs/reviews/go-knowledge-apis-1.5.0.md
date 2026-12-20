@@ -6,7 +6,11 @@
   api entities with their signatures, version states, and descriptions.
 - Outcome: **pending maintainer review**.
 
-Descriptions were drafted with AI assistance. Signatures and version states
+Descriptions were drafted with AI assistance and then checked against each
+member's doc comment in the Go source tree at tag `go1.27.0` (`go-doc-127`),
+which every member entity cites. That check reworded five descriptions:
+`iter.Seq`, `iter.Seq2`, `os.ErrNotExist`, `slices.SortFunc`, and
+`sync.Once`. Signatures and version states
 were drafted by a script from the Go source tree's `api/go1.N.txt` files and
 are checked against the committed fixture
 `tests/unit/fixtures/go-api-1.5.0.txt` by `tests/unit/test_knowledge_apis.py`.
@@ -66,24 +70,24 @@ notation is kept as written:
 | `io.Copy` | `func Copy(Writer, Reader) (int64, error)` | Copies from a Reader to a Writer until end of file or an error, and returns the number of bytes copied. | available | available | available | available |
 | `io.Reader` | `type Reader interface { Read }` | Interface wrapping the basic Read method, which reads up to len(p) bytes into p. | available | available | available | available |
 | `io.Writer` | `type Writer interface { Write }` | Interface wrapping the basic Write method, which writes len(p) bytes from p. | available | available | available | available |
-| `iter.Seq` | `type Seq[$0 interface{}] func(func($0) bool)` | Iterator function type over sequences of single values, usable with range. | unknown | introduced | available | available |
-| `iter.Seq2` | `type Seq2[$0 interface{}, $1 interface{}] func(func($0, $1) bool)` | Iterator function type over sequences of pairs of values, usable with range. | unknown | introduced | available | available |
+| `iter.Seq` | `type Seq[$0 interface{}] func(func($0) bool)` | Iterator function type over sequences of individual values, usable with range. | unknown | introduced | available | available |
+| `iter.Seq2` | `type Seq2[$0 interface{}, $1 interface{}] func(func($0, $1) bool)` | Iterator function type over sequences of pairs of values, most commonly key-value pairs, usable with range. | unknown | introduced | available | available |
 | `maps.Keys` | `func Keys[$0 interface{ ~map[$1]$2 }, $1 comparable, $2 interface{}]($0) iter.Seq[$1]` | Returns an iterator over the keys of a map, in no particular order. | unknown | introduced | available | available |
 | `maps.Values` | `func Values[$0 interface{ ~map[$1]$2 }, $1 comparable, $2 interface{}]($0) iter.Seq[$2]` | Returns an iterator over the values of a map, in no particular order. | unknown | introduced | available | available |
-| `os.ErrNotExist` | `var ErrNotExist error` | Error reported when a file or directory does not exist; test for it with errors.Is. | available | available | available | available |
+| `os.ErrNotExist` | `var ErrNotExist error` | Portable error meaning "file does not exist"; test errors returned from package os against it with errors.Is. | available | available | available | available |
 | `os.Open` | `func Open(string) (*File, error)` | Opens the named file for reading. | available | available | available | available |
 | `os.ReadFile` | `func ReadFile(string) ([]uint8, error)` | Reads the named file and returns its whole contents. | available | available | available | available |
 | `os.WriteFile` | `func WriteFile(string, []uint8, fs.FileMode) error` | Writes data to the named file, creating it with the given permissions if necessary and truncating it otherwise. | available | available | available | available |
 | `slices.All` | `func All[$0 interface{ ~[]$1 }, $1 interface{}]($0) iter.Seq2[int, $1]` | Returns an iterator over the index-value pairs of a slice, in order. | unknown | introduced | available | available |
 | `slices.Index` | `func Index[$0 interface{ ~[]$1 }, $1 comparable]($0, $1) int` | Returns the index of the first occurrence of a value in a slice, or -1 if it is not present. | unknown | available | available | available |
-| `slices.SortFunc` | `func SortFunc[$0 interface{ ~[]$1 }, $1 interface{}]($0, func($1, $1) int)` | Sorts a slice in place in ascending order as determined by a comparison function. | unknown | available | available | available |
+| `slices.SortFunc` | `func SortFunc[$0 interface{ ~[]$1 }, $1 interface{}]($0, func($1, $1) int)` | Sorts a slice in ascending order as determined by a comparison function; the sort is not guaranteed to be stable. | unknown | available | available | available |
 | `slices.Sorted` | `func Sorted[$0 cmp.Ordered](iter.Seq[$0]) []$0` | Collects the values of an iterator into a new slice and returns it sorted. | unknown | introduced | available | available |
 | `strconv.Atoi` | `func Atoi(string) (int, error)` | Converts a decimal string to an int. | available | available | available | available |
 | `strconv.Itoa` | `func Itoa(int) string` | Returns the decimal string representation of an int. | available | available | available | available |
 | `strconv.ParseFloat` | `func ParseFloat(string, int) (float64, error)` | Converts a string to a floating-point number of the given bit size. | available | available | available | available |
 | `strings.Builder` | `type Builder struct` | Builds a string efficiently using Write methods, minimizing memory copying. | available | available | available | available |
 | `sync.Mutex` | `type Mutex struct` | Mutual exclusion lock; its zero value is an unlocked mutex. | available | available | available | available |
-| `sync.Once` | `type Once struct` | Performs exactly one action, however many goroutines call its Do method. | available | available | available | available |
+| `sync.Once` | `type Once struct` | Object that performs exactly one action, through its Do method. | available | available | available | available |
 | `sync.WaitGroup` | `type WaitGroup struct` | Waits for a collection of goroutines or tasks to finish. | available | available | available | available |
 
 Entity ids are `api-<package path with - for />-<member in lower case>`,
