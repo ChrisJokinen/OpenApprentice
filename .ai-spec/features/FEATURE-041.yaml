@@ -1,0 +1,70 @@
+id: FEATURE-041
+name: "Go standard-library members"
+status: implemented
+approval: approved          # design approved by the developer 2026-12-20 (Q-088..Q-091)
+created: "2026-12-20"
+work_item: WORK-021
+
+purpose: >
+  Model the Go standard-library package members that the approved
+  curriculum already names, each with its signature and the Go versions it
+  is available in, so the knowledge model's apis area is no longer empty
+  (success criterion 4).
+
+charter_success_criteria: [4]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-074, Q-088, Q-089, Q-090, Q-091]
+review: "Design approved by the developer on 2026-12-20."
+
+applicable_rules:
+  business: [BUSINESS-005]
+
+design: >
+  The Go knowledge model, metadata version 1.5.0, gains 34 api entities, one
+  for each standard-library member that curriculum 0.3.0 names (Q-088).
+  Each names its package entity, is documented, and carries as its signature
+  the member's declaration line from the Go source tree's api/go1.N.txt
+  files, with the "pkg <path>, " prefix and the trailing issue number
+  removed and the api tool's $0 type-parameter notation kept. Version states
+  for go1.18, go1.23, go1.26, and go1.27 follow the api files at each tag
+  (Q-089): introduced where that version's own file adds the member,
+  available where an earlier file does (noting an unmodeled introducing
+  release), and unknown where no file at the tag lists it, with a note
+  naming the release that adds it. Four evidence records (go-api-118,
+  go-api-123, go-api-126, go-api-127) cite the api folder at each tag, and a
+  test fixture keeps the exact lines used with each file's SHA-256. Member
+  entities get no curriculum objectives (Q-090) and no examples (Q-091).
+  Approved curricula keep validating against their saved knowledge
+  snapshots.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the packaged Go knowledge model"
+    when: "it is loaded"
+    then: "it has exactly the 34 api entities, each with its package entity, a description, and the signature from the api files"
+  - id: AC-2
+    given: "each api entity and modeled Go version"
+    when: "its version state is read"
+    then: "it is introduced, available, or unknown as the api files at that tag show, with notes for unmodeled introducing releases and absences"
+  - id: AC-3
+    given: "the model's evidence"
+    when: "it is read"
+    then: "go-api-118, go-api-123, go-api-126, and go-api-127 cite the api folder at each tag with a retrieval time"
+  - id: AC-4
+    given: "the completeness report"
+    when: "it is produced"
+    then: "metadata version is 1.5.0 and the apis area is partially_represented"
+  - id: AC-5
+    given: "the bundled approved curricula"
+    when: "they are validated"
+    then: "they report no new errors; against the current model the api entities show only as missing coverage"
+
+out_of_scope:
+  - "Examples for member entities (Q-091)."
+  - "Curriculum objectives, curriculum or taxonomy revisions (Q-090)."
+  - "Relationships between members, members beyond the 34, and a committed generator."
+
+dependencies: [FEATURE-034]
+decisions: []

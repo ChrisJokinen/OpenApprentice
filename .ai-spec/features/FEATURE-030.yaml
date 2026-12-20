@@ -43,7 +43,7 @@ acceptance_criteria:
   - id: AC-1
     given: "the packaged Go knowledge model"
     when: "it is loaded and validated"
-    then: "it is valid, and every entity has exactly one example for go1.27, licensed CC-BY-4.0 and owned by OpenApprentice contributors"
+    then: "it is valid, and every entity except api member entities (Q-091) has exactly one example for go1.27, licensed CC-BY-4.0 and owned by OpenApprentice contributors"
   - id: AC-2
     given: "each example"
     when: "it is checked"

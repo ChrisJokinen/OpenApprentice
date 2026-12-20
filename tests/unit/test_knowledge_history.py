@@ -56,9 +56,12 @@ def test_ac1_historical_states_cite_that_versions_sources(
                 assert state.notes, (entity.entity_id, version)
                 assert state.evidence_refs == ()
                 continue
-            assert {f"go-spec-{short}", f"go-source-{short}"} & set(
-                state.evidence_refs
-            ), (entity.entity_id, version)
+            # Standard-library members cite the api files at the tag (Q-089).
+            assert {
+                f"go-spec-{short}",
+                f"go-source-{short}",
+                f"go-api-{short}",
+            } & set(state.evidence_refs), (entity.entity_id, version)
             assert set(state.evidence_refs) <= set(entity.evidence_refs)
 
 
@@ -71,6 +74,34 @@ def test_ac1_only_later_additions_stay_unknown(knowledge: LanguageKnowledge) -> 
             if state.version_id == version and state.state == VersionState.UNKNOWN
         }
         for version in HISTORICAL
+    }
+    # Standard-library members added after a modeled version (FEATURE-041).
+    later_members = {
+        version: {
+            entity_id for entity_id in unknown[version] if entity_id.startswith("api-")
+        }
+        for version in HISTORICAL
+    }
+    assert later_members == {
+        "go1.18": {
+            "api-cmp-compare",
+            "api-cmp-less",
+            "api-cmp-or",
+            "api-cmp-ordered",
+            "api-iter-seq",
+            "api-iter-seq2",
+            "api-maps-keys",
+            "api-maps-values",
+            "api-slices-all",
+            "api-slices-index",
+            "api-slices-sortfunc",
+            "api-slices-sorted",
+        },
+        "go1.23": set(),
+        "go1.26": set(),
+    }
+    unknown = {
+        version: ids - later_members[version] for version, ids in unknown.items()
     }
     assert unknown == {
         "go1.18": {

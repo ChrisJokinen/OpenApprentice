@@ -1040,3 +1040,42 @@ questions:
     decided_by: developer
     date: "2026-12-19"
     follow_up: [WORK-012]
+
+  - id: Q-088
+    category: business
+    question: "Which Go standard-library members does WORK-021 model?"
+    answer: >-
+      The 34 members that curriculum 0.3.0's objectives name, not a full
+      inventory.
+    decided_by: developer
+    date: "2026-12-20"
+    follow_up: [WORK-021]
+
+  - id: Q-089
+    category: business
+    question: "What is the per-version evidence for a standard-library member?"
+    answer: >-
+      The Go source tree's api/go1.N.txt files at each modeled tag; the
+      member's signature is its declaration line there.
+    decided_by: developer
+    date: "2026-12-20"
+    follow_up: [WORK-021]
+
+  - id: Q-090
+    category: business
+    question: "Do standard-library member entities get curriculum objectives?"
+    answer: >-
+      No. They are knowledge only; no curriculum or taxonomy revision.
+    decided_by: developer
+    date: "2026-12-20"
+    follow_up: [WORK-021]
+
+  - id: Q-091
+    category: business
+    question: "Do standard-library member entities get verified examples?"
+    answer: >-
+      No. This narrows FEATURE-030 AC-1 to entities other than api member
+      entities; the scope notes say member entities have no examples.
+    decided_by: developer
+    date: "2026-12-20"
+    follow_up: [WORK-021]

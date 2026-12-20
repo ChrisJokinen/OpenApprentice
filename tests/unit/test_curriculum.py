@@ -65,8 +65,8 @@ def test_go_generation_roundtrip_and_scoped_coverage(
     report = validate_curriculum(curriculum, knowledge)
     assert report.status == "valid_with_warnings"
     assert not report.errors
-    assert report.denominator == len(knowledge.entities) == 72
-    assert len(curriculum.objectives) == 72
+    assert report.denominator == len(knowledge.entities) == 106
+    assert len(curriculum.objectives) == 106
     assert len(curriculum.learning_paths) > 1
     assert all(objective.knowledge_refs for objective in curriculum.objectives)
     assert curriculum.unresolved_knowledge_relationships
@@ -474,7 +474,12 @@ def test_go_bundled_artifact_and_cli(
         )
         == 0
     )
-    assert '"status": "valid_with_warnings"' in capsys.readouterr().out
+    # validate and approve report against the current model, whose
+    # standard-library members have no objectives (Q-090, FEATURE-041).
+    out = capsys.readouterr().out
+    assert '"status": "incomplete"' in out
+    assert '"errors": []' in out
+    assert '"api-strings-builder"' in out
     assert (
         main(
             [
