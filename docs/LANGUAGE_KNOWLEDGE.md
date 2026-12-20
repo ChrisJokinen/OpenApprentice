@@ -350,7 +350,7 @@ Signatures and versions come from the Go source tree's `api/go1.N.txt`
 files at each modeled tag (Q-089), cited as `go-api-118`, `go-api-123`,
 `go-api-126`, and `go-api-127`:
 
-- The signature is the member's declaration line, without the `pkg <path>, `
+- The signature is the member's declaration line, without the `pkg <path>,`
   prefix and the issue number. The api tool's notation is kept: type
   parameters are `$0`, `$1`, `any` is `interface{}`, an interface lists only
   its method names, and a type set such as `cmp.Ordered`'s is not shown.

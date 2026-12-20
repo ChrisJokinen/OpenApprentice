@@ -25,7 +25,7 @@ are checked against the committed fixture
 ## Signatures
 
 Each signature is the member's declaration line from the api file, with the
-`pkg <path>, ` prefix and the trailing issue number removed. The api tool's
+`pkg <path>,` prefix and the trailing issue number removed. The api tool's
 notation is kept as written:
 
 - type parameters appear as `$0`, `$1`, and so on;
