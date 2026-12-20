@@ -1079,3 +1079,18 @@ questions:
     decided_by: developer
     date: "2026-12-20"
     follow_up: [WORK-021]
+
+  - id: Q-092
+    category: scope
+    question: "Does the Go proof of concept work well enough to release WORK-017, the real PHP adapter, under Q-013?"
+    answer: >-
+      Yes. Build the PHP adapter now, in this repository as a separate
+      installable package under plugins/php/ (distribution
+      open-apprentice-php, entry point open_apprentice.languages), never
+      imported by the core. The first release declares identification,
+      toolchain detection, project inspection, and documentation sources.
+      Sandboxed PHPUnit test execution and the PHP content package are
+      separate backlog items.
+    decided_by: developer
+    date: "2026-12-20"
+    follow_up: [WORK-017, WORK-024, WORK-025]

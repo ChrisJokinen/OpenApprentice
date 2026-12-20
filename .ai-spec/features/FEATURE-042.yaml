@@ -1,0 +1,89 @@
+id: FEATURE-042
+name: "PHP language adapter plugin"
+status: approved
+approval: approved          # scope approved by the developer 2026-12-20 (Q-092)
+created: "2026-12-20"
+work_item: WORK-017
+
+purpose: >
+  A learner with PHP installed can have OpenApprentice recognise a PHP
+  project, list every PHP toolchain and Composer it finds, read the PHP
+  version the project's composer.json requires, and list the official PHP
+  documentation sources, by installing one separate package. It is the
+  second real language and proves ADR 0023: adding it changes no core code.
+
+charter_success_criteria: [2, 13]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-013, Q-014, Q-015, Q-092]
+review: "Scope approved by the developer on 2026-12-20."
+
+applicable_rules:
+  business: [BUSINESS-007, BUSINESS-014]
+  security: [SECURITY-006]
+  architecture: [ARCH-003]
+
+design: >
+  A separate distribution, open-apprentice-php, lives in plugins/php/ with
+  the import package open_apprentice_php. Its pyproject declares the
+  entry point php = "open_apprentice_php.adapter:PhpLanguageAdapter" in the
+  open_apprentice.languages group and depends on open-apprentice; the core
+  never imports it. The adapter declares contract version 2 and the
+  identification, toolchain_detection, project_inspection, and
+  documentation_sources capabilities, not test_execution (WORK-024).
+  Markers are composer.json and .php. Discovery reads composer.json
+  (regular file, no symlink, at most 1 MiB, JSON) for the require.php
+  constraint and never runs a project file. It finds php on PATH and
+  versioned interpreters (php8.3, php83) on PATH, and composer. Every
+  command runs from a fresh temporary directory: php with -n (no php.ini),
+  composer with --no-plugins and network disabled. The installed version
+  comes from php -n --version; three environment values (PHP_VERSION,
+  PHP_OS_FAMILY, PHP_INT_SIZE) from php -n -r with fixed code; the smoke
+  check is php -n -l on a generated file. Each interpreter is checked
+  against the constraint using Composer's constraint syntax (^, ~, wildcards,
+  comparisons, hyphen ranges, AND by space or comma, OR by ||); one that
+  does not satisfy it is incompatible and recorded as a conflict, and a
+  constraint the adapter cannot read is an unresolved question, never a
+  guess. Documentation sources are the PHP Manual and its language
+  reference and migration guides (CC-BY-3.0, the PHP Documentation Group),
+  and the PHP 8 ChangeLog and RFC wiki (license not asserted, cited by link
+  only). There is no maintained formal specification to register.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "open-apprentice-php is installed"
+    when: "the process-wide registry loads"
+    then: "php is registered as third-party from open-apprentice-php with exactly the four declared capabilities, and no core module imports the plugin"
+  - id: AC-2
+    given: "a project with composer.json or a top-level .php file"
+    when: "its language is identified"
+    then: "it is identified as php from the manifest or the extension"
+  - id: AC-3
+    given: "php, versioned php interpreters, and composer on PATH"
+    when: "the project is discovered"
+    then: "each is listed with its version, and an interpreter that does not satisfy the require.php constraint is incompatible and reported as a conflict"
+  - id: AC-4
+    given: "a missing, oversized, symlinked, malformed, or constraint-free composer.json, or a constraint the adapter cannot read"
+    when: "the project is discovered"
+    then: "discovery completes with the reason recorded and no compatibility claim made"
+  - id: AC-5
+    given: "any discovery"
+    when: "commands are run"
+    then: "every command runs from a temporary directory outside the project, php with -n and composer with --no-plugins, and no project file is executed"
+  - id: AC-6
+    given: "the adapter"
+    when: "documentation sources are listed"
+    then: "the PHP Manual, language reference, migration guides, ChangeLog, and RFC wiki are listed with their licenses, and no source claims to be a formal specification"
+  - id: AC-7
+    given: "a real php on PATH (CI)"
+    when: "the project is discovered"
+    then: "the installed version is read and the generated smoke file lints"
+
+out_of_scope:
+  - "Test execution and sandbox images (WORK-024)."
+  - "Any PHP knowledge model, curriculum, taxonomy, or assessments (WORK-025)."
+  - "Publishing the distribution to a package index."
+  - "Reading config.platform.php, require-dev, or composer.lock."
+
+dependencies: [FEATURE-016]

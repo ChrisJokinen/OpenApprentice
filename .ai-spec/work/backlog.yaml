@@ -7,9 +7,9 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-19"
+  updated_on: "2026-12-20"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-024
+  next_free_id: WORK-026
 
 items:
   - id: WORK-001
@@ -195,8 +195,9 @@ items:
     blocked_by: []
     depends_on: [WORK-007]
     order: 6
-    status: proposed
-    note: "Deferred until the Go proof of concept works (Q-013, BUSINESS-014). Ships as a separate adapter package with its content in a separate content package (Q-014, Q-015)."
+    status: in_progress
+    feature: FEATURE-042
+    note: "Released by Q-092 (2026-12-20): the Go proof of concept works. Ships as plugins/php/ (open-apprentice-php) with identification, toolchain detection, project inspection, and documentation sources. Sandboxed PHPUnit runs are WORK-024; PHP content is WORK-025 (Q-014, Q-015)."
 
   - id: WORK-018
     title: Apply the CC BY 4.0 content license
@@ -263,3 +264,23 @@ items:
     depends_on: [WORK-012]
     status: proposed
     note: "Candidates: CLI_SPECIFICATION does not list every statistics export refusal; production asserts narrow types in the export code; the export schema's aggregates items are bare objects; the existing-destination check runs only after the confirmation prompt; a destination inside .apprentice/feedback/aggregates/ is not rejected; the local_aggregate_export_log inventory entry lacks external_transmission_available; FEATURE-039 applicable_rules omits empty keys."
+
+  - id: WORK-024
+    title: PHP test execution in the sandbox
+    why: "The PHP adapter (FEATURE-042) does not yet declare test execution, so PHP assessments cannot run learner tests. PHP's runner, PHPUnit, is installed per project through Composer, unlike Go's built-in go test."
+    success_criteria: [7]
+    rules: [SECURITY-007, ARCH-003]
+    blocked_by: []
+    depends_on: [WORK-017]
+    status: proposed
+    note: "To decide first: the pinned php images per version, how composer install runs in the network-allowed prepare step without running Composer scripts or plugins, and how PHPUnit's JUnit or TeamCity output is summarized."
+
+  - id: WORK-025
+    title: PHP content package
+    why: "A learner can only study PHP with a knowledge model, curriculum, competency taxonomy, and assessments for it, shipped as a content package separate from the adapter (Q-015)."
+    success_criteria: [4, 5, 8]
+    rules: [BUSINESS-005, BUSINESS-013, ARCH-005]
+    blocked_by: []
+    depends_on: [WORK-017]
+    status: proposed
+    note: "To decide first: which PHP versions and topics, and what counts as evidence when PHP has no maintained formal specification (the manual and migration guides are CC BY 3.0; RFCs are cited by link only)."
