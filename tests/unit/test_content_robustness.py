@@ -263,3 +263,34 @@ def test_a_deeply_nested_record_does_not_stop_removal(
     record.write_text('{"a":' * 5000 + "1" + "}" * 5000, encoding="utf-8")
 
     assert remove_package(environment, OLD) == OLD
+
+
+def test_a_parked_old_version_is_never_swept(
+    tmp_path: Path, environment: LocalEnvironment, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # If the rollback cannot put the old version back, it stays recoverable.
+    source = _version(tmp_path / "v2", "2.0.0", ["1.0.0", "2.0.0"])
+    target = environment.control / "content" / "toy-content" / "2.0.0"
+    old_root = environment.control / "content" / "toy-content" / "1.0.0"
+    monkeypatch.setattr(packages, "validate_package", _failing_check_on(target))
+    real_rename = os.rename
+
+    def rename(source_path: object, destination: object) -> None:
+        if Path(str(destination)) == old_root:
+            raise OSError("cannot restore")
+        real_rename(source_path, destination)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(packages.os, "rename", rename)
+    with pytest.raises(OSError, match="cannot restore"):
+        upgrade_package(environment, source)
+    monkeypatch.undo()
+
+    # Reinstalling sweeps leftovers.
+    install_package(environment, _version(tmp_path / "again", "1.0.0", ["1.0.0"]))
+
+    parked = [
+        item
+        for item in (environment.control / "content").iterdir()
+        if item.name.startswith(".") and (item / "content-package.json").exists()
+    ]
+    assert len(parked) == 1

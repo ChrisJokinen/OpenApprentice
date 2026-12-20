@@ -306,10 +306,12 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
             content_root, package_id, old_label.removeprefix(f"{package_id}@")
         )
         staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
-        removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
+        # The old version is parked where the leftover sweep never looks: if
+        # this command dies before putting it back, it is still recoverable.
+        parked = safe_child(content_root, f".previous-{uuid.uuid4().hex}")
         try:
             _stage_copy(source, manifest, package, staging)
-            os.rename(old_root, removing)
+            os.rename(old_root, parked)
             moved_in = False
             try:
                 os.rename(staging, target)
@@ -320,11 +322,11 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
                 # Put the environment back as it was: the old version stays.
                 if moved_in:
                     _discard(content_root, target)
-                os.rename(removing, old_root)
+                os.rename(parked, old_root)
                 raise
         finally:
             _delete(staging)
-        _delete(removing)
+        _discard(content_root, parked)
     return old_label, new_label
 
 
