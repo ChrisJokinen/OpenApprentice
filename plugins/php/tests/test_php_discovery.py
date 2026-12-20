@@ -361,3 +361,52 @@ def test_report_words_versions_and_constraint_as_evidence(
         "compiler_introspection",
         "behavioral_verification",
     }
+
+
+def test_php_and_composer_inside_the_project_are_never_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A project's vendor/bin on PATH (direnv) must not run project code."""
+    _bin(tmp_path, monkeypatch, "php", "composer")
+    project = _project(tmp_path, _requires("^8.2"))
+    for name in ("vendor/bin/composer", "bin/php"):
+        planted = project / name
+        planted.parent.mkdir(parents=True, exist_ok=True)
+        planted.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        planted.chmod(0o755)
+    monkeypatch.setenv(
+        "PATH",
+        os.pathsep.join(
+            [str(project / "vendor/bin"), str(project / "bin"), os.environ["PATH"]]
+        ),
+    )
+    fake = FakePhp({"php": "8.3.6", "composer": "2.7.1"})
+
+    inspection = PhpLanguageAdapter(fake).discover(project)
+    tools = _tools(inspection)
+
+    assert fake.requests == []
+    assert tools["php"].status == ToolStatus.NOT_EXECUTABLE  # type: ignore[attr-defined]
+    assert tools["composer"].status == ToolStatus.NOT_EXECUTABLE  # type: ignore[attr-defined]
+    assert not inspection.toolchain_ready
+    inside = [
+        item for item in inspection.unresolved_questions if "inside the project" in item
+    ]
+    assert len(inside) == 2, inspection.unresolved_questions
+
+
+def test_distribution_version_suffix_keeps_versions_consistent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Ubuntu's PHP_VERSION is 8.1.2-1ubuntu2.19; the toolchain says 8.1.2."""
+    _bin(tmp_path, monkeypatch, "php")
+    monkeypatch.setitem(ENVIRONMENT, "PHP_VERSION", "8.1.2-1ubuntu2.19")
+    fake = FakePhp({"php": "8.1.2-1ubuntu2.19"})
+
+    inspection = PhpLanguageAdapter(fake).discover(
+        _project(tmp_path, _requires("^8.1"))
+    )
+
+    assert inspection.installed_version == "8.1.2"
+    assert inspection.environment["PHP_VERSION"] == "8.1.2-1ubuntu2.19"
+    assert {item.applicable_version for item in inspection.introspection} == {"8.1.2"}

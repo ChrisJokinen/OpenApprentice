@@ -119,12 +119,22 @@ class PhpLanguageAdapter:
         diagnostic = project.get("diagnostic")
         if isinstance(diagnostic, str):
             unresolved.append(diagnostic)
-        php_path = shutil.which("php")
-        composer_path = shutil.which("composer")
+        php_path, php_inside = _outside_project(shutil.which("php"), project_path)
+        composer_path, composer_inside = _outside_project(
+            shutil.which("composer"), project_path
+        )
+        for name, inside in (("php", php_inside), ("composer", composer_inside)):
+            if inside:
+                unresolved.append(
+                    f"The {name} found on PATH is inside the project ({inside}) and "
+                    "was not run; project files are never executed."
+                )
         versioned = _versioned_executables(php_path, project_path)
         with tempfile.TemporaryDirectory(prefix="open-apprentice-php-") as directory:
             workdir = Path(directory)
-            primary = self._interpreter("php", "PHP interpreter", php_path, workdir)
+            primary = self._interpreter(
+                "php", "PHP interpreter", php_path, workdir, php_inside
+            )
             alternates = [
                 self._interpreter(
                     "php-side-by-side",
@@ -134,7 +144,7 @@ class PhpLanguageAdapter:
                 )
                 for path in versioned
             ]
-            composer = self._composer(composer_path, workdir)
+            composer = self._composer(composer_path, workdir, composer_inside)
             ready = primary.status == ToolStatus.AVAILABLE and php_path is not None
             environment: dict[str, str | None] = dict.fromkeys(ENVIRONMENT_KEYS)
             introspection: tuple[IntrospectionFinding, ...] = ()
@@ -152,12 +162,12 @@ class PhpLanguageAdapter:
                         "The generated PHP file did not lint: "
                         f"{verification.status.value}."
                     )
-        if php_path is None:
+        if php_path is None and php_inside is None:
             unresolved.append(
                 "The default php executable is not installed; the active PHP "
                 "interpreter is unknown."
             )
-        elif primary.version is None:
+        elif php_path is not None and primary.version is None:
             unresolved.append("The php executable gave no readable version.")
         conflicts: list[str] = []
         checked: list[ToolchainRecord] = []
@@ -295,8 +305,24 @@ class PhpLanguageAdapter:
         )
 
     def _interpreter(
-        self, tool_id: str, name: str, path: str | None, workdir: Path
+        self,
+        tool_id: str,
+        name: str,
+        path: str | None,
+        workdir: Path,
+        inside: str | None = None,
     ) -> ToolchainRecord:
+        if inside is not None:
+            return _record(
+                tool_id,
+                name,
+                ToolCategory.INTERPRETER,
+                "php",
+                inside,
+                None,
+                ToolStatus.NOT_EXECUTABLE,
+                "Not run: the executable is inside the project.",
+            )
         if path is None:
             return _record(
                 tool_id,
@@ -337,8 +363,21 @@ class PhpLanguageAdapter:
             None if version else _diagnostic(result),
         )
 
-    def _composer(self, path: str | None, workdir: Path) -> ToolchainRecord:
+    def _composer(
+        self, path: str | None, workdir: Path, inside: str | None = None
+    ) -> ToolchainRecord:
         method = "composer --version --no-plugins --no-interaction"
+        if inside is not None:
+            return _record(
+                "composer",
+                "Composer",
+                ToolCategory.PACKAGE_MANAGER,
+                "composer",
+                inside,
+                None,
+                ToolStatus.NOT_EXECUTABLE,
+                "Not run: the executable is inside the project.",
+            )
         if path is None:
             return _record(
                 "composer",
@@ -395,7 +434,7 @@ class PhpLanguageAdapter:
                 value=values[key],
                 supported=values[key] is not None,
                 method="php -n -r with fixed code printing three PHP constants",
-                applicable_version=values["PHP_VERSION"] or version,
+                applicable_version=version or values["PHP_VERSION"],
                 evidence_id=f"php-constant-{key.lower().replace('_', '-')}",
                 diagnostic=None if values[key] is not None else "Value unavailable.",
             )
@@ -509,6 +548,20 @@ def _compatibility(
             f"The composer.json PHP constraint {constraint!r} could not be "
             f"evaluated: {exc}"
         )
+
+
+def _outside_project(
+    path: str | None, project_path: Path
+) -> tuple[str | None, str | None]:
+    """The path if it may run, else None and how it is shown: <project>/..."""
+    if path is None:
+        return None, None
+    project_root = project_path.resolve()
+    for candidate in (Path(path).absolute(), Path(path).resolve()):
+        if candidate.is_relative_to(project_root):
+            shown = candidate.relative_to(project_root).as_posix()
+            return None, f"<project>/{shown}"
+    return path, None
 
 
 def _versioned_executables(

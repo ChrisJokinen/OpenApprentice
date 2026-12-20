@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-20"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-026
+  next_free_id: WORK-027
 
 items:
   - id: WORK-001
@@ -284,3 +284,14 @@ items:
     depends_on: [WORK-017]
     status: proposed
     note: "To decide first: which PHP versions and topics, and what counts as evidence when PHP has no maintained formal specification (the manual and migration guides are CC BY 3.0; RFCs are cited by link only)."
+
+  - id: WORK-026
+    title: Language adapter discovery follow-ups
+    why: "Minor findings from the FEATURE-042 final review, none affecting normal use, and one gap the PHP fix exposed in the Go adapter. Deferred when WORK-017 closed."
+    success_criteria: [2]
+    rules: [ARCH-003, SECURITY-006]
+    blocked_by: []
+    depends_on: [WORK-017]
+    status: proposed
+    note: "Candidates: the Go adapter runs a go found on PATH inside the project (go.py discover), which the PHP adapter now refuses; two PHP interpreters with the same version get the same side-by-side tool and evidence id; a versioned php that links to a file named php is labelled (php); a pre-release such as 8.4.0RC1 is compared as 8.4.0; constraints with a trailing comma or a split operator ('^8.1,', '> =8.1') are evaluated instead of refused."
+

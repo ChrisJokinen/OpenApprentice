@@ -40,7 +40,10 @@ def test_real_php_is_inspected(real_php: str, tmp_path: Path) -> None:
     assert re.fullmatch(r"\d+\.\d+\.\d+", inspection.installed_version)
     assert tools["php"].status == ToolStatus.AVAILABLE
     assert tools["php"].executable_path == real_php
-    assert inspection.environment["PHP_VERSION"] == inspection.installed_version
+    # Distribution builds add a suffix, such as 8.1.2-1ubuntu2.19.
+    assert str(inspection.environment["PHP_VERSION"]).startswith(
+        inspection.installed_version
+    )
     assert inspection.environment["PHP_INT_SIZE"] in {"4", "8"}
     (verification,) = inspection.behavioral_verifications
     assert verification.status == VerificationStatus.PASSED, verification.output
