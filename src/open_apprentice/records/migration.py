@@ -14,7 +14,7 @@ import hashlib
 import json
 import os
 import shutil
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from contextlib import ExitStack
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -494,10 +494,37 @@ def _read_text(environment: LocalEnvironment, relative: str) -> str:
     return _path(environment, relative).read_bytes().decode("utf-8")
 
 
+MAX_RECORD_DEPTH = 100  # far deeper than any record this CLI writes (FEATURE-040)
+
+
 def parse_record(relative: str, text: str) -> object:
-    if relative.endswith(".yaml"):
-        return yaml.safe_load(text)
-    return json.loads(text)
+    """Parse a record, refusing one nested too deeply to handle safely."""
+    try:
+        document: object = (
+            yaml.safe_load(text) if relative.endswith(".yaml") else json.loads(text)
+        )
+    except RecursionError:
+        raise ValueError("too deeply nested") from None
+    if _depth_exceeds(document, MAX_RECORD_DEPTH):
+        raise ValueError("too deeply nested")
+    return document
+
+
+def _depth_exceeds(document: object, limit: int) -> bool:
+    """Whether lists and objects nest more than limit levels, without recursion."""
+    stack: list[tuple[object, int]] = [(document, 0)]
+    while stack:
+        value, depth = stack.pop()
+        if isinstance(value, dict):
+            children: Iterable[object] = value.values()
+        elif isinstance(value, list):
+            children = value
+        else:
+            continue
+        if depth + 1 > limit:
+            return True
+        stack.extend((child, depth + 1) for child in children)
+    return False
 
 
 def _reason(exc: BaseException) -> str:

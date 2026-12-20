@@ -42,6 +42,7 @@ from open_apprentice.records.migration import (
     RecordStatus,
     apply_migration,
     check_records,
+    parse_record,
     prepare_migration,
 )
 from tests.unit.test_language_adapters import PhpLikeAdapter, _php_project
@@ -609,3 +610,36 @@ def test_ac9_the_privacy_inventory_lists_migration_backups(
     assert entry["location"] == ".apprentice/backups/"
     assert entry["classification"] == "C"
     assert entry["deleted_automatically"] is False
+
+
+def _nested(depth: int) -> str:
+    return '{"a":' * depth + "1" + "}" * depth
+
+
+@pytest.mark.parametrize("depth", [5000, 200000])
+def test_a_deeply_nested_record_is_reported_invalid(
+    environment: LocalEnvironment, depth: int
+) -> None:
+    # FEATURE-040 AC-4.
+    settings = environment.control / "privacy" / "settings.json"
+    settings.parent.mkdir(exist_ok=True)
+    settings.write_text(_nested(depth), encoding="utf-8")
+
+    report = check_records(environment)
+
+    entry = next(
+        item for item in report.records if item.path == "privacy/settings.json"
+    )
+    assert entry.status is RecordStatus.INVALID
+    assert "too deeply nested" in entry.detail
+
+
+def test_a_record_at_the_depth_limit_parses() -> None:
+    assert isinstance(parse_record("x.json", _nested(100)), dict)
+    with pytest.raises(ValueError, match="too deeply nested"):
+        parse_record("x.json", _nested(101))
+
+
+def test_a_deep_yaml_record_is_too_deeply_nested() -> None:
+    with pytest.raises(ValueError, match="too deeply nested"):
+        parse_record("x.yaml", "[" * 5000 + "]" * 5000)

@@ -156,6 +156,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
         content_root, cast(str, manifest["package_id"]), cast(str, manifest["version"])
     )
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        _sweep_leftovers(content_root)
         if target.exists() or target.is_symlink():
             raise ContentPackageError(str(source), [f"{label} is already installed"])
         current = installed_packages(environment)
@@ -168,8 +169,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
             target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             os.rename(staging, target)
         finally:
-            if staging.exists():
-                shutil.rmtree(staging)
+            _delete(staging)
         try:
             copied = validate_package(target, installed=current.packages)
             _require_label(copied, label, source)
@@ -177,7 +177,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
         except BaseException:
             # The copy cannot be trusted or read: keep nothing, so a retry
             # is not refused as already installed.
-            shutil.rmtree(target, ignore_errors=True)
+            _discard(content_root, target)
             raise
 
 
@@ -195,12 +195,16 @@ def remove_package(environment: LocalEnvironment, label: str) -> str:
     if match is None:
         raise ContentPackageError(label, ["name the package as id@version"])
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
-    target = safe_child(content_root, match.group(1), match.group(2))
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        _sweep_leftovers(content_root)
         current = installed_packages(environment)
         package = next((item for item in current.packages if item.label == label), None)
         if package is None and label not in dict(current.skipped):
-            raise ContentPackageError(label, [f"{label} is not installed"])
+            folder_problem = _unreadable_package(current, match.group(1))
+            raise ContentPackageError(
+                label, [folder_problem or f"{label} is not installed"]
+            )
+        target = safe_child(content_root, match.group(1), match.group(2))
         if package is not None:
             others = [item for item in current.packages if item is not package]
             curricula, languages = _used_keys(package)
@@ -214,7 +218,7 @@ def remove_package(environment: LocalEnvironment, label: str) -> str:
                 raise ContentPackageError(label, uses)
         removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
         os.rename(target, removing)
-        shutil.rmtree(removing)
+        _delete(removing)
         try:
             target.parent.rmdir()
         except OSError:
@@ -269,10 +273,11 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
     package_id = cast(str, manifest["package_id"])
     new_label = f"{package_id}@{manifest['version']}"
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
-    target = safe_child(content_root, package_id, cast(str, manifest["version"]))
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        _sweep_leftovers(content_root)
         current = installed_packages(environment)
         old, old_label = _installed_version(current, package_id, new_label, source)
+        target = safe_child(content_root, package_id, cast(str, manifest["version"]))
         others = [item for item in current.packages if item is not old]
         package = validate_package(source, installed=others)
         _require_label(package, new_label, source)
@@ -301,10 +306,12 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
             content_root, package_id, old_label.removeprefix(f"{package_id}@")
         )
         staging = safe_child(content_root, f".install-{uuid.uuid4().hex}")
-        removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
+        # The old version is parked where the leftover sweep never looks: if
+        # this command dies before putting it back, it is still recoverable.
+        parked = safe_child(content_root, f".previous-{uuid.uuid4().hex}")
         try:
             _stage_copy(source, manifest, package, staging)
-            os.rename(old_root, removing)
+            os.rename(old_root, parked)
             moved_in = False
             try:
                 os.rename(staging, target)
@@ -314,14 +321,69 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
             except BaseException:
                 # Put the environment back as it was: the old version stays.
                 if moved_in:
-                    shutil.rmtree(target, ignore_errors=True)
-                os.rename(removing, old_root)
+                    _discard(content_root, target)
+                os.rename(parked, old_root)
                 raise
         finally:
-            if staging.exists():
-                shutil.rmtree(staging)
-        shutil.rmtree(removing)
+            _delete(staging)
+        _discard(content_root, parked)
     return old_label, new_label
+
+
+def _unreadable_package(current: InstalledContent, package_id: str) -> str | None:
+    """The problem for a package folder that could not be listed, if any."""
+    reason = dict(current.skipped).get(package_id)
+    if reason is not None and reason.startswith("unreadable:"):
+        return f"{package_id}: {reason}"
+    return None
+
+
+_LEFTOVER_PREFIXES = (".remove-", ".install-")
+
+
+def _sweep_leftovers(content_root: Path) -> None:
+    """Delete stale .remove-* and .install-* entries (FEATURE-040).
+
+    Only install, remove, and upgrade make them, and only while holding the
+    mutation lock, so any found while the lock is held were left by a
+    command that could not finish its cleanup.
+    """
+    try:
+        entries = list(content_root.iterdir())
+    except OSError:
+        return  # missing or unreadable: nothing this sweep can clean
+    for entry in entries:
+        if entry.name.startswith(_LEFTOVER_PREFIXES):
+            _delete(entry)
+
+
+def _delete(path: Path) -> None:
+    """Delete a file, link, or folder if possible; never follow a link.
+
+    Cleanup is best effort: the change it follows has already taken effect,
+    and the next install, remove, or upgrade sweeps what is left.
+    """
+    try:
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+        elif path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+    except OSError:
+        pass
+
+
+def _discard(content_root: Path, path: Path) -> None:
+    """Move a folder out of its place at once, then delete it.
+
+    A delete that stops partway then leaves a hidden leftover, never a
+    half-deleted package version.
+    """
+    removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
+    try:
+        os.rename(path, removing)
+    except OSError:
+        removing = path  # could not move it: delete what can be deleted
+    _delete(removing)
 
 
 def _installed_version(
@@ -337,8 +399,10 @@ def _installed_version(
         label for label, _ in current.skipped if label.startswith(prefix)
     ]
     if not labels:
+        unreadable = _unreadable_package(current, package_id)
         raise ContentPackageError(
-            str(source), [f"{package_id} is not installed; use content install"]
+            str(source),
+            [unreadable or f"{package_id} is not installed; use content install"],
         )
     if len(labels) > 1:
         raise ContentPackageError(
@@ -622,6 +686,13 @@ def installed_packages(environment: LocalEnvironment) -> InstalledContent:
             continue
         try:
             version_directories = sorted(package_directory.iterdir())
+            # A folder that can be listed but not searched names its versions
+            # without letting them be inspected: it is unreadable too.
+            for version_directory in version_directories:
+                try:
+                    version_directory.lstat()
+                except FileNotFoundError:
+                    pass  # removed since it was listed; skipped below
         except OSError as exc:
             skipped[package_directory.name] = f"unreadable: {exc.strerror or exc}"
             continue

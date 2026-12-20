@@ -386,3 +386,11 @@ links:
     tests:
       - tests/unit/test_aggregate_export.py
     status: implemented
+  - feature: FEATURE-040
+    code:
+      - src/open_apprentice/content/packages.py
+      - src/open_apprentice/records/migration.py
+    tests:
+      - tests/unit/test_content_robustness.py
+      - tests/unit/test_records.py
+    status: implemented
