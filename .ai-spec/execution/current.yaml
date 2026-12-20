@@ -673,3 +673,15 @@ work_013_close_session:
   done:
     - "WORK-013 status done after three slices (FEATURE-036, FEATURE-037, FEATURE-038)."
     - "WORK-022 proposed: content package robustness follow-ups from the branch reviews."
+
+work_012_aggregate_export_session:
+  id: work-012-aggregate-export-2026-12-19
+  branch: feature/work-012-aggregate-export
+  feature: FEATURE-039
+  status: done
+  decisions: "Q-086 (the data owner approves at export time, after seeing the whole document), Q-087 (learning_statistics purpose consent required; telemetry switch not), 2026-12-19. The PRIVACY_SPECIFICATION Class E line change is approved and made."
+  done:
+    - "FEATURE-039 recorded as approved; Q-086 and Q-087 resolved."
+    - "apprentice statistics export FILE [--yes]: aggregate_export and write_aggregate_export in feedback/store.py; export document and export log schemas; aggregate_export_record registered in records/kinds.py."
+    - "Docs: PRIVACY_SPECIFICATION (Class E row, Manual aggregate export, command list), CLI_SPECIFICATION, DATA_FLOW. FEATURE-039 implemented, WORK-012 done, traceability row added."
+  verification: "pytest -q: 870 passed, 10 skipped in 466.74s; ruff check and format --check clean; mypy src clean (94 files); validate_repository.py and check_ai_spec.py pass; markdown check OK on changed docs."

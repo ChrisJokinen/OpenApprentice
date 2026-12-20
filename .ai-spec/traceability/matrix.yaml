@@ -378,3 +378,11 @@ links:
     tests:
       - tests/unit/test_content_upgrade.py
     status: implemented
+  - feature: FEATURE-039
+    code:
+      - src/open_apprentice/feedback/store.py
+      - src/open_apprentice/cli/statistics.py
+      - src/open_apprentice/records/kinds.py
+    tests:
+      - tests/unit/test_aggregate_export.py
+    status: implemented

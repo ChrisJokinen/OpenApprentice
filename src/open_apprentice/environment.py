@@ -71,6 +71,8 @@ SCHEMAS = {
     "privacy_settings": "privacy-settings.schema.json",
     "content_proposal": "content-proposal.schema.json",
     "aggregate_payload": "aggregate-payload.schema.json",
+    "aggregate_export": "aggregate-export.schema.json",
+    "aggregate_export_record": "aggregate-export-record.schema.json",
     "content_package": "content-package.schema.json",
 }
 

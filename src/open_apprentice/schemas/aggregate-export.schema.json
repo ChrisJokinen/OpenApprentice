@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openapprentice.dev/schemas/aggregate-export.schema.json",
+  "title": "OpenApprentice aggregate statistics export for manual submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "export_type", "framework_version", "submission",
+    "provenance", "aggregates"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "export_type": {"const": "aggregate_statistics"},
+    "framework_version": {"type": "string", "minLength": 1, "maxLength": 64},
+    "submission": {"const": "manual_issue_or_pull_request"},
+    "provenance": {"const": "human_entered_aggregate_counts"},
+    "aggregates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "object"}
+    }
+  }
+}

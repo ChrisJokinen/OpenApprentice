@@ -1018,3 +1018,25 @@ questions:
     decided_by: developer
     date: "2026-12-18"
     follow_up: [WORK-013, WORK-022]
+
+  - id: Q-086
+    category: privacy
+    question: "How does the data owner approve an aggregate export (Q-004)?"
+    answer: >-
+      At export time. The command shows exactly what will be written and
+      asks for confirmation; there is no separate per-record approval
+      status.
+    decided_by: developer
+    date: "2026-12-19"
+    follow_up: [WORK-012]
+
+  - id: Q-087
+    category: privacy
+    question: "Which consent switches must be on to export aggregates for manual submission?"
+    answer: >-
+      The learning_statistics purpose consent is required (the payload's
+      consent_reference must not be null). The telemetry master switch is
+      not, because nothing is transmitted.
+    decided_by: developer
+    date: "2026-12-19"
+    follow_up: [WORK-012]

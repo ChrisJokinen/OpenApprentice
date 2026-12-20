@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 from uuid import uuid4
 
 from open_apprentice import __version__
 from open_apprentice.cli._common import (
     CommandFactory,
     add_common_options,
+    confirm,
     json_text,
 )
 from open_apprentice.environment import (
@@ -45,8 +47,28 @@ def _parse_aggregate_counts(values: list[str]) -> dict[str, int]:
     return result
 
 
-def run_statistics(args: argparse.Namespace, environment: LocalEnvironment) -> int:
+def run_statistics(
+    args: argparse.Namespace, environment: LocalEnvironment, interactive: bool
+) -> int:
     store = LocalFeedbackStore(environment)
+    if args.statistics_command == "export":
+        document = store.aggregate_export()
+        print(json_text(document))
+        if not confirm(
+            f"Write these aggregate statistics to {args.file} for manual "
+            "submission? Nothing will be sent.",
+            yes=args.yes,
+            interactive=interactive,
+        ):
+            raise InvalidInputError("Aggregate export cancelled.")
+        store.write_aggregate_export(document, args.file)
+        aggregates = document["aggregates"]
+        assert isinstance(aggregates, list)
+        print(
+            f"Exported {len(aggregates)} aggregate(s) to {args.file} for manual "
+            "submission; nothing was sent."
+        )
+        return 0
     if args.statistics_command == "record":
         event_type = AggregateType(args.event_type)
         counts = _parse_aggregate_counts(args.count)
@@ -162,6 +184,13 @@ def add_statistics_parser(command: CommandFactory) -> None:
         ),
     )
     add_common_options(statistics_record)
+    statistics_export = statistics_commands.add_parser(
+        "export",
+        help="write consented, unsuppressed aggregates to a file for manual submission",
+    )
+    statistics_export.add_argument("file", type=Path)
+    statistics_export.add_argument("--yes", action="store_true")
+    add_common_options(statistics_export)
     for action, help_text in (
         ("summary", "show recorded aggregate observations without percentages"),
         ("language", "show language-feature difficulty aggregates"),
