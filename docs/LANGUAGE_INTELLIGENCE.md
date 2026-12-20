@@ -232,8 +232,10 @@ the executor qualifies:
 
 ```toml
 [project.entry-points."open_apprentice.languages"]
-php = "openapprentice_php:PhpLanguageAdapter"
+php = "open_apprentice_php.adapter:PhpLanguageAdapter"
 ```
+
+This is the PHP adapter's own declaration; see [The PHP adapter](#the-php-adapter).
 
 **An installed adapter is code that OpenApprentice runs.** It is imported
 whenever a command reads the registry, and it runs its own discovery
@@ -260,20 +262,54 @@ and retrieval contracts; associate findings with versions; and test missing
 executables, timeouts, malformed output, offline behavior, and generated-only
 verification fixtures. Do not declare a capability the adapter cannot
 provide. The Go adapter, `open_apprentice.language_intelligence.go`, is the
-reference implementation; a PHP-shaped fake adapter in
-`tests/unit/test_language_adapters.py` shows a manifest that declares a
-version constraint and several side-by-side toolchains.
+reference implementation of a built-in adapter, and the PHP adapter below of
+a plugin.
+
+### The PHP adapter
+
+The PHP adapter is a separate distribution, `open-apprentice-php`, kept in
+this repository under [`plugins/php/`](../plugins/php/README.md) and
+installed with `python -m pip install ./plugins/php` (FEATURE-042). The core
+never imports it; a test fails the build if a core module names it. It
+declares contract version 2 with identification, toolchain detection,
+project inspection, and documentation sources. It does not yet run tests
+(WORK-024), and no PHP knowledge model, curriculum, or taxonomy exists yet
+(WORK-025).
+
+| Concern | What the adapter does |
+| --- | --- |
+| Identification | `composer.json` at the project root, or a top-level `.php` file. |
+| Declared version | `require.php` from `composer.json`, read only if it is a regular file of at most 1 MiB, exactly as written. |
+| Toolchains | `php` and every versioned interpreter on `PATH` (`php8.3`, `php83`) outside the project, each with its version from `php -n --version`, plus `composer --version`. |
+| Compatibility | Each interpreter is checked against the constraint using Composer's syntax (`^`, `~`, `8.2.*`, comparisons, `8.1 - 8.3`, AND by space or comma, OR by `\|\|`). One that does not satisfy it is `incompatible` and reported as a conflict. A constraint the adapter cannot read, such as one with a stability flag, is an unresolved question, never a guess. |
+| Introspection | `PHP_VERSION`, `PHP_OS_FAMILY`, and `PHP_INT_SIZE`, printed by fixed code through `php -n -r`. |
+| Verification | `php -n -l` on a generated file; no project file is read by PHP or executed. |
+| Documentation | The PHP Manual, its language reference, and its migration guides (CC BY 3.0, the PHP Documentation Group), and the PHP 8 ChangeLog and the RFC wiki (license not asserted, cited by link only). PHP has no maintained formal specification, so none is registered. |
+
+Every command runs from a new temporary directory, never the project. A
+`php` or `composer` that `PATH` finds inside the project, such as
+`vendor/bin/composer` added by direnv, is reported as not executable and is
+not run.
+Commands also run with a `PATH` that leaves out project and relative
+folders, because Composer starts through `#!/usr/bin/env php`, which would
+otherwise find a `php` in a project folder on `PATH`.
+`php` runs with `-n`, so no `php.ini` and no `auto_prepend_file` is read;
+Composer runs with `--no-plugins`, `--no-interaction`, and
+`COMPOSER_DISABLE_NETWORK=1`. Composer itself is a PHP program and uses the
+learner's normal PHP configuration to start.
 
 ## Known limitations
 
-- Go is the sole implemented adapter; no other language is claimed as
-  discovered.
+- Go is the only built-in adapter. PHP is an installable plugin covering
+  discovery and documentation sources only: it cannot run tests, and there is
+  no PHP learning content.
 - Go package/module metadata and selected environment keys are collected,
   not a complete compiler capability matrix or language feature database.
 - Go source version applicability is not yet resolved to individual retrieved
   documentation pages; retrieved source version and revision may be unknown.
-- The source registry currently supplies no known license declarations;
-  results correctly show unknown license metadata.
+- The Go sources declare no license, and the PHP ChangeLog and RFC wiki
+  none either; results show their license as unknown. Only the PHP Manual
+  sources declare one (CC BY 3.0).
 - Network retrieval is bounded and source-level; it is not a full-site crawler
   or a documentation mirror.
 - The generated behavior check is a narrow smoke test and is not an

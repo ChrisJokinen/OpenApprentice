@@ -23,16 +23,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install package and development tools
-        run: python -m pip install -e ".[dev]"
+      - name: Install package, the PHP adapter plugin, and development tools
+        run: python -m pip install -e ".[dev]" -e plugins/php
       - name: Check formatting and lint
         run: |
           ruff check .
           ruff format --check .
       - name: Type check
-        run: mypy src/open_apprentice
+        run: mypy src/open_apprentice plugins/php/src/open_apprentice_php
       - name: Run tests with coverage
-        run: pytest --cov=open_apprentice --cov-config=pyproject.toml --cov-report=term-missing
+        env:
+          # The runner image ships php; a missing one fails the real-PHP check.
+          OPEN_APPRENTICE_REQUIRE_PHP: "1"
+        run: pytest --cov=open_apprentice --cov=open_apprentice_php --cov-config=pyproject.toml --cov-report=term-missing
 
   sandbox:
     # SECURITY-007: the sandbox guarantees are claimed only because these
@@ -45,8 +48,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install package and development tools
-        run: python -m pip install -e ".[dev]"
+      - name: Install package, the PHP adapter plugin, and development tools
+        # pytest collects plugins/php/tests before deselecting by marker.
+        run: python -m pip install -e ".[dev]" -e plugins/php
       - name: Pull the pinned Go sandbox image
         run: |
           image=$(python -c "from open_apprentice.language_intelligence.go import GO_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")

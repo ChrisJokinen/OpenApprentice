@@ -640,3 +640,20 @@ def test_test_execution_needs_contract_version_2_and_its_methods() -> None:
         registry.register(DeclaredOnly, distribution="half-pkg")
 
     assert registry.ids() == ("sandboxed", "versiononeplain")
+
+
+def test_core_never_imports_a_language_plugin() -> None:
+    """Adding PHP needs no core change (ADR 0023, FEATURE-042 AC-1)."""
+    plugin_root = SOURCE_ROOT.parents[1] / "plugins"
+    plugin_packages = {
+        path.name for path in plugin_root.glob("*/src/*") if path.is_dir()
+    }
+    assert "open_apprentice_php" in plugin_packages
+
+    mentions = [
+        str(path.relative_to(SOURCE_ROOT))
+        for path in sorted(SOURCE_ROOT.rglob("*.py"))
+        if any(name in path.read_text(encoding="utf-8") for name in plugin_packages)
+    ]
+
+    assert mentions == []

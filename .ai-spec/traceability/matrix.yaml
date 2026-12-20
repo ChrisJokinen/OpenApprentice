@@ -403,3 +403,16 @@ links:
       - tests/unit/test_knowledge_history.py
       - tests/unit/test_knowledge_examples.py
     status: implemented
+  - feature: FEATURE-042
+    code:
+      - plugins/php/pyproject.toml
+      - plugins/php/src/open_apprentice_php/adapter.py
+      - plugins/php/src/open_apprentice_php/constraints.py
+      - .github/workflows/ci.yml
+    tests:
+      - plugins/php/tests/test_php_plugin.py
+      - plugins/php/tests/test_php_discovery.py
+      - plugins/php/tests/test_php_constraints.py
+      - plugins/php/tests/test_php_real_toolchain.py
+      - tests/unit/test_language_adapters.py
+    status: implemented
