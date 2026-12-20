@@ -101,7 +101,8 @@ into a language-specific type checker in this release.
 
 Library entities identify standard-library packages separately from language
 features. The Go seed includes a selected set of package overviews, not every
-package or member signature. Toolchain entities describe the role of tools
+package, and API entities for the package members its curriculum names, not
+every member signature. Toolchain entities describe the role of tools
 such as the `go` command, `gofmt`, `go test`, and `go vet`; their behavior is
 not asserted to be language semantics.
 
@@ -251,11 +252,12 @@ modeled language features and is not embedded as a universal fact.
 | Selected Go 1.18, 1.23, 1.26, 1.27 history | Populated, evidence-backed | Representative snapshots, not every release. Historical states cite each version's specification and source tree; Go 1.19–1.22, 1.24, and 1.25 are not modeled |
 | Generics, iterator functions, generic methods, `new` initializer | Populated, evidence-backed | Release boundaries follow official release notes |
 | Fundamentals, syntax, semantics, and types | Partially represented | Go 1.27 specification references, traced to the go1.18, go1.23, and go1.26 specifications; an entity absent from a version stays unknown, with the reason |
-| Standard library | Partially represented | Overviews of 17 selected packages; no complete member API inventory |
+| Standard library | Partially represented | Overviews of 17 selected packages |
+| APIs | Partially represented | 34 members that curriculum 0.3.0 names, with signatures and version states from the `api/go1.N.txt` files; no complete member inventory |
 | Tooling | Populated, evidence-backed | Selected official tool roles and Go modules (`go.mod`); no compiler/implementation matrix |
 | Concepts and relationships | Partially represented | Selected concept mappings and 23 technical dependencies the specification states, each scoped to the versions whose specification states it; no learning sequence, and no standard-library or toolchain dependencies |
-| Behavioral verification | Partially represented | Each entity's example passes on go1.27.5 (evidence `go-examples-1275`). An example verifies only what it shows, so no entity is marked behaviorally verified. Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
-| Examples | Verified for the selected scope | One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0; none is copied from the Go documentation. Earlier versions have no examples |
+| Behavioral verification | Partially represented | Each entity's example passes on go1.27.5 (API members have none) (evidence `go-examples-1275`). An example verifies only what it shows, so no entity is marked behaviorally verified. Section 7's arithmetic smoke fixture is intentionally not general semantics evidence |
+| Examples | Verified for the selected scope | One example per entity except API members for go1.27, written for OpenApprentice under CC-BY-4.0; none is copied from the Go documentation. Earlier versions have no examples |
 | Language and tool changes | Populated for Go 1.26 and 1.27 | Language changes and go command, go test, gofmt, and go vet behavior changes from the release notes; tool changes in 1.18 and 1.23 are not recorded |
 | Deprecations/removals | None in the modeled scope | The release notes of the four modeled versions deprecate or remove no modeled entity. Removed tool capabilities (bzr support, go tool doc) are recorded as behavior changes; unmodeled versions were not checked |
 
@@ -335,6 +337,36 @@ Examples:
 One relationship links interface satisfaction to method sets. Curriculum 0.3.0
 and competency taxonomy 1.1.0 cover the new entities
 ([review](reviews/go-knowledge-entities-1.4.0.md)).
+
+### Entities added in 1.5.0
+
+Metadata version 1.5.0 adds 34 API entities (FEATURE-041), for 106 in all:
+the standard-library members that curriculum 0.3.0's objectives name, such
+as `strings.Builder`, `fmt.Errorf`, `errors.Is`, `io.Reader`, `sync.WaitGroup`,
+`slices.SortFunc`, `maps.Keys`, `iter.Seq`, and `cmp.Compare` (Q-088). Each
+names its package entity.
+
+Signatures and versions come from the Go source tree's `api/go1.N.txt`
+files at each modeled tag (Q-089), cited as `go-api-118`, `go-api-123`,
+`go-api-126`, and `go-api-127`:
+
+- The signature is the member's declaration line, without the `pkg <path>, `
+  prefix and the issue number. The api tool's notation is kept: type
+  parameters are `$0`, `$1`, `any` is `interface{}`, an interface lists only
+  its method names, and a type set such as `cmp.Ordered`'s is not shown.
+- A member is `introduced` in the version whose own file adds it,
+  `available` in later versions (a note names an unmodeled adding release,
+  such as go1.21), and `unknown` where no file at the tag lists it, with a
+  note naming the release that adds it.
+- `tests/unit/fixtures/go-api-1.5.0.txt` keeps the exact lines used, with
+  each file's SHA-256, and the tests check every signature and state
+  against it.
+
+API entities have no examples (Q-091) and no curriculum objectives (Q-090).
+Approved curricula still validate against their saved snapshots; `curriculum
+validate` checks the current model, so it lists the API entities as missing
+coverage and reports the bundled curriculum as `incomplete`
+([review](reviews/go-knowledge-apis-1.5.0.md)).
 
 ## Adding another language
 

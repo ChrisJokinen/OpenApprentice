@@ -268,6 +268,15 @@ missing. 0.1.0 and 0.2.0 snapshot metadata 1.0.0, which has no examples.
 history, and technical relationships. No entity is marked behaviorally
 verified. Package overviews are not full API knowledge.
 
+The current model, metadata 1.5.0, adds 34 standard-library member (API)
+entities that have no objectives (Q-090, FEATURE-041). 0.3.0 still validates
+against its 1.4.0 snapshot, but `curriculum validate` and `curriculum
+approve` check the current model, so they report 0.3.0 as `incomplete` and
+list the 34 API entities as missing; `incomplete` does not block approval.
+A curriculum generated from the current model gets one objective per entity,
+106 in all, with the API members in the standard-library module, for its
+reviewer to keep or remove.
+
 Entire grammar coverage, complete standard-library APIs, detailed testing and
 debugging skills, synchronization patterns, performance guarantees,
 historical version boundaries, and unsupported or unmodeled topics remain

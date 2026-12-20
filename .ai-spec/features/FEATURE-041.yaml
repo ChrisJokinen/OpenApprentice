@@ -1,6 +1,6 @@
 id: FEATURE-041
 name: "Go standard-library members"
-status: approved
+status: implemented
 approval: approved          # design approved by the developer 2026-12-20 (Q-088..Q-091)
 created: "2026-12-20"
 work_item: WORK-021

@@ -394,3 +394,12 @@ links:
       - tests/unit/test_content_robustness.py
       - tests/unit/test_records.py
     status: implemented
+  - feature: FEATURE-041
+    code:
+      - src/open_apprentice/knowledge/go.json
+    tests:
+      - tests/unit/test_knowledge_apis.py
+      - tests/unit/fixtures/go-api-1.5.0.txt
+      - tests/unit/test_knowledge_history.py
+      - tests/unit/test_knowledge_examples.py
+    status: implemented

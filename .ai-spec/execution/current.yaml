@@ -704,7 +704,12 @@ work_021_go_stdlib_members_session:
   id: work-021-go-stdlib-members-2026-12-20
   branch: feature/work-021-go-stdlib-members
   feature: FEATURE-041
-  status: in_progress
+  status: done
   decisions: "Q-088..Q-091, 2026-12-20: the 34 members curriculum 0.3.0 names; api/go1.N.txt evidence; no objectives; no examples. Entities drafted by an uncommitted script and checked against a committed fixture."
   done:
     - "FEATURE-041 recorded as approved; Q-088..Q-091 resolved; FEATURE-030 AC-1 narrowed per Q-091."
+    - "go.json metadata 1.5.0: 34 api entities (signature from the api files, package_id, documented), version states for go1.18/1.23/1.26/1.27 (unknown states cite no evidence, per the existing convention), go-api-118/123/126/127 evidence; fixture tests/unit/fixtures/go-api-1.5.0.txt with each cited file's SHA-256; apis area partially_represented."
+    - "Tests: test_knowledge_apis.py; counts 72 -> 106; examples exclude api entities (Q-091); history accepts go-api evidence; curriculum validate/approve now report the bundled 0.3.0 as incomplete against the current model (no errors)."
+    - "Final review: no Critical; fixed nonexistent api/go1.0.txt citations, stale completeness notes, cmp NaN wording, and CURRICULUM_SPECIFICATION. Four minors deferred (test strength, shared MEMBERS helper, refresher baseline)."
+    - "Docs: LANGUAGE_KNOWLEDGE (coverage table, 1.5.0 section), CURRICULUM_SPECIFICATION, docs/reviews/go-knowledge-apis-1.5.0.md (pending maintainer review). FEATURE-041 implemented, WORK-021 done, traceability row added."
+  verification: "pytest -q: 903 passed, 10 skipped in 567.55s; ruff check and format --check clean; mypy src clean (94 files); validate_repository.py and check_ai_spec.py pass; markdown check OK on changed docs."
