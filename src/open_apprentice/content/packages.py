@@ -686,6 +686,13 @@ def installed_packages(environment: LocalEnvironment) -> InstalledContent:
             continue
         try:
             version_directories = sorted(package_directory.iterdir())
+            # A folder that can be listed but not searched names its versions
+            # without letting them be inspected: it is unreadable too.
+            for version_directory in version_directories:
+                try:
+                    version_directory.lstat()
+                except FileNotFoundError:
+                    pass  # removed since it was listed; skipped below
         except OSError as exc:
             skipped[package_directory.name] = f"unreadable: {exc.strerror or exc}"
             continue

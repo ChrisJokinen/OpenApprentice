@@ -214,10 +214,10 @@ def test_refusals_are_unchanged(environment: LocalEnvironment) -> None:
 
 
 def _problems_with_unreadable_folder(
-    environment: LocalEnvironment, action: Callable[[], object]
+    environment: LocalEnvironment, action: Callable[[], object], mode: int = 0
 ) -> str:
     folder = environment.control / "content" / "toy-content"
-    folder.chmod(0)
+    folder.chmod(mode)
     try:
         with pytest.raises(ContentPackageError) as raised:
             action()
@@ -226,12 +226,17 @@ def _problems_with_unreadable_folder(
     return "\n".join(raised.value.problems)
 
 
+# 0: cannot be listed. 0o400: listed, but its entries cannot be inspected.
+UNREADABLE_MODES = pytest.mark.parametrize("mode", [0, 0o400])
+
+
 @pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+@UNREADABLE_MODES
 def test_removing_from_an_unreadable_package_folder_gives_the_reason(
-    environment: LocalEnvironment,
+    environment: LocalEnvironment, mode: int
 ) -> None:
     problems = _problems_with_unreadable_folder(
-        environment, lambda: remove_package(environment, OLD)
+        environment, lambda: remove_package(environment, OLD), mode
     )
 
     assert "toy-content: unreadable" in problems
@@ -239,13 +244,14 @@ def test_removing_from_an_unreadable_package_folder_gives_the_reason(
 
 
 @pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+@UNREADABLE_MODES
 def test_upgrading_an_unreadable_package_folder_gives_the_reason(
-    tmp_path: Path, environment: LocalEnvironment
+    tmp_path: Path, environment: LocalEnvironment, mode: int
 ) -> None:
     source = _version(tmp_path / "v2", "2.0.0", ["1.0.0", "2.0.0"])
 
     problems = _problems_with_unreadable_folder(
-        environment, lambda: upgrade_package(environment, source)
+        environment, lambda: upgrade_package(environment, source), mode
     )
 
     assert "toy-content: unreadable" in problems
@@ -294,3 +300,18 @@ def test_a_parked_old_version_is_never_swept(
         if item.name.startswith(".") and (item / "content-package.json").exists()
     ]
     assert len(parked) == 1
+
+
+@pytest.mark.skipif(os.name != "posix" or os.geteuid() == 0, reason="file permissions")
+def test_a_folder_whose_versions_cannot_be_inspected_is_listed_as_unreadable(
+    environment: LocalEnvironment,
+) -> None:
+    folder = environment.control / "content" / "toy-content"
+    folder.chmod(0o400)
+    try:
+        skipped = dict(installed_packages(environment).skipped)
+    finally:
+        folder.chmod(0o700)
+
+    assert skipped["toy-content"].startswith("unreadable:")
+    assert OLD not in skipped
