@@ -156,6 +156,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
         content_root, cast(str, manifest["package_id"]), cast(str, manifest["version"])
     )
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        _sweep_leftovers(content_root)
         if target.exists() or target.is_symlink():
             raise ContentPackageError(str(source), [f"{label} is already installed"])
         current = installed_packages(environment)
@@ -168,8 +169,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
             target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             os.rename(staging, target)
         finally:
-            if staging.exists():
-                shutil.rmtree(staging)
+            _delete(staging)
         try:
             copied = validate_package(target, installed=current.packages)
             _require_label(copied, label, source)
@@ -177,7 +177,7 @@ def install_package(environment: LocalEnvironment, source: Path) -> ContentPacka
         except BaseException:
             # The copy cannot be trusted or read: keep nothing, so a retry
             # is not refused as already installed.
-            shutil.rmtree(target, ignore_errors=True)
+            _discard(content_root, target)
             raise
 
 
@@ -197,6 +197,7 @@ def remove_package(environment: LocalEnvironment, label: str) -> str:
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
     target = safe_child(content_root, match.group(1), match.group(2))
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        _sweep_leftovers(content_root)
         current = installed_packages(environment)
         package = next((item for item in current.packages if item.label == label), None)
         if package is None and label not in dict(current.skipped):
@@ -214,7 +215,7 @@ def remove_package(environment: LocalEnvironment, label: str) -> str:
                 raise ContentPackageError(label, uses)
         removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
         os.rename(target, removing)
-        shutil.rmtree(removing)
+        _delete(removing)
         try:
             target.parent.rmdir()
         except OSError:
@@ -271,6 +272,7 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
     content_root = safe_child(environment.control, CONTENT_DIRECTORY)
     target = safe_child(content_root, package_id, cast(str, manifest["version"]))
     with mutation_lock(safe_child(environment.control, "tmp", "mutations.lock")):
+        _sweep_leftovers(content_root)
         current = installed_packages(environment)
         old, old_label = _installed_version(current, package_id, new_label, source)
         others = [item for item in current.packages if item is not old]
@@ -314,14 +316,61 @@ def upgrade_package(environment: LocalEnvironment, source: Path) -> tuple[str, s
             except BaseException:
                 # Put the environment back as it was: the old version stays.
                 if moved_in:
-                    shutil.rmtree(target, ignore_errors=True)
+                    _discard(content_root, target)
                 os.rename(removing, old_root)
                 raise
         finally:
-            if staging.exists():
-                shutil.rmtree(staging)
-        shutil.rmtree(removing)
+            _delete(staging)
+        _delete(removing)
     return old_label, new_label
+
+
+_LEFTOVER_PREFIXES = (".remove-", ".install-")
+
+
+def _sweep_leftovers(content_root: Path) -> None:
+    """Delete stale .remove-* and .install-* entries (FEATURE-040).
+
+    Only install, remove, and upgrade make them, and only while holding the
+    mutation lock, so any found while the lock is held were left by a
+    command that could not finish its cleanup.
+    """
+    try:
+        entries = list(content_root.iterdir())
+    except OSError:
+        return  # missing or unreadable: nothing this sweep can clean
+    for entry in entries:
+        if entry.name.startswith(_LEFTOVER_PREFIXES):
+            _delete(entry)
+
+
+def _delete(path: Path) -> None:
+    """Delete a file, link, or folder if possible; never follow a link.
+
+    Cleanup is best effort: the change it follows has already taken effect,
+    and the next install, remove, or upgrade sweeps what is left.
+    """
+    try:
+        if path.is_symlink() or path.is_file():
+            path.unlink()
+        elif path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+    except OSError:
+        pass
+
+
+def _discard(content_root: Path, path: Path) -> None:
+    """Move a folder out of its place at once, then delete it.
+
+    A delete that stops partway then leaves a hidden leftover, never a
+    half-deleted package version.
+    """
+    removing = safe_child(content_root, f".remove-{uuid.uuid4().hex}")
+    try:
+        os.rename(path, removing)
+    except OSError:
+        removing = path  # could not move it: delete what can be deleted
+    _delete(removing)
 
 
 def _installed_version(
