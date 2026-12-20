@@ -1,0 +1,63 @@
+# Lines from the Go source tree's api/go1.N.txt files used for the api entities
+# of knowledge model metadata 1.5.0 (FEATURE-041, Q-089). Retrieved 2026-12-20T19:28:27Z from
+# https://raw.githubusercontent.com/golang/go/<tag>/api/<file>.
+# Header: sha256 of each cited file at each tag. Rows: <earliest modeled tag> <file> <line>.
+# sha256 go1.18 api/go1.10.txt 1308203a74f886322e11310f48485e452f8ebe76125d4e1bad24ed661ffe12c6
+# sha256 go1.18 api/go1.13.txt 869de88033980773b8c27859e56c3398b71f1c1a215fc3c4f7bc157e31ebb682
+# sha256 go1.18 api/go1.16.txt be28e74957d17777b333960932d91222dede6bd89672e87ada20fa32ac80a70a
+# sha256 go1.18 api/go1.txt d53d96327d8106e7e19ad840b25019563713606300c6b92a2a096d3b33ed7c6d
+# sha256 go1.23.0 api/go1.10.txt 1308203a74f886322e11310f48485e452f8ebe76125d4e1bad24ed661ffe12c6
+# sha256 go1.23.0 api/go1.13.txt 869de88033980773b8c27859e56c3398b71f1c1a215fc3c4f7bc157e31ebb682
+# sha256 go1.23.0 api/go1.16.txt 5dd9794572bfc048724c393c4c8d0e3f50b3c589d33584d03a2f23242feec32a
+# sha256 go1.23.0 api/go1.21.txt 829b857b8f45eebbe559b0a93f98d6a362f081f0ffcbc5471c4fbe7bcabb97ee
+# sha256 go1.23.0 api/go1.22.txt 98ace6a08a207a864d67c5a079f1d42e4849af27d70cff1ef7f913090dc0337c
+# sha256 go1.23.0 api/go1.23.txt 468b5cb8c5369892f2037d9284981924c144bfd7edc96a3aa344ef4f6707c8fa
+# sha256 go1.23.0 api/go1.txt d53d96327d8106e7e19ad840b25019563713606300c6b92a2a096d3b33ed7c6d
+# sha256 go1.26.0 api/go1.10.txt 1308203a74f886322e11310f48485e452f8ebe76125d4e1bad24ed661ffe12c6
+# sha256 go1.26.0 api/go1.13.txt 869de88033980773b8c27859e56c3398b71f1c1a215fc3c4f7bc157e31ebb682
+# sha256 go1.26.0 api/go1.16.txt 5dd9794572bfc048724c393c4c8d0e3f50b3c589d33584d03a2f23242feec32a
+# sha256 go1.26.0 api/go1.21.txt 829b857b8f45eebbe559b0a93f98d6a362f081f0ffcbc5471c4fbe7bcabb97ee
+# sha256 go1.26.0 api/go1.22.txt 98ace6a08a207a864d67c5a079f1d42e4849af27d70cff1ef7f913090dc0337c
+# sha256 go1.26.0 api/go1.23.txt 468b5cb8c5369892f2037d9284981924c144bfd7edc96a3aa344ef4f6707c8fa
+# sha256 go1.26.0 api/go1.txt d53d96327d8106e7e19ad840b25019563713606300c6b92a2a096d3b33ed7c6d
+# sha256 go1.27.0 api/go1.10.txt 1308203a74f886322e11310f48485e452f8ebe76125d4e1bad24ed661ffe12c6
+# sha256 go1.27.0 api/go1.13.txt 869de88033980773b8c27859e56c3398b71f1c1a215fc3c4f7bc157e31ebb682
+# sha256 go1.27.0 api/go1.16.txt e0deee658c3dea90d3c99687c5707b9419afe0fa06c2bc60ca60baed3e74f417
+# sha256 go1.27.0 api/go1.21.txt 829b857b8f45eebbe559b0a93f98d6a362f081f0ffcbc5471c4fbe7bcabb97ee
+# sha256 go1.27.0 api/go1.22.txt 98ace6a08a207a864d67c5a079f1d42e4849af27d70cff1ef7f913090dc0337c
+# sha256 go1.27.0 api/go1.23.txt 468b5cb8c5369892f2037d9284981924c144bfd7edc96a3aa344ef4f6707c8fa
+# sha256 go1.27.0 api/go1.txt d53d96327d8106e7e19ad840b25019563713606300c6b92a2a096d3b33ed7c6d
+go1.18 api/go1.10.txt pkg strings, type Builder struct
+go1.18 api/go1.13.txt pkg errors, func As(error, interface{}) bool
+go1.18 api/go1.13.txt pkg errors, func Is(error, error) bool
+go1.18 api/go1.16.txt pkg os, func ReadFile(string) ([]uint8, error)
+go1.18 api/go1.16.txt pkg os, func WriteFile(string, []uint8, fs.FileMode) error
+go1.18 api/go1.txt pkg errors, func New(string) error
+go1.18 api/go1.txt pkg fmt, func Errorf(string, ...interface{}) error
+go1.18 api/go1.txt pkg fmt, func Printf(string, ...interface{}) (int, error)
+go1.18 api/go1.txt pkg fmt, func Println(...interface{}) (int, error)
+go1.18 api/go1.txt pkg fmt, func Sprintf(string, ...interface{}) string
+go1.18 api/go1.txt pkg io, func Copy(Writer, Reader) (int64, error)
+go1.18 api/go1.txt pkg io, type Reader interface { Read }
+go1.18 api/go1.txt pkg io, type Writer interface { Write }
+go1.18 api/go1.txt pkg net/http, type Handler interface { ServeHTTP }
+go1.18 api/go1.txt pkg os, func Open(string) (*File, error)
+go1.18 api/go1.txt pkg os, var ErrNotExist error
+go1.18 api/go1.txt pkg strconv, func Atoi(string) (int, error)
+go1.18 api/go1.txt pkg strconv, func Itoa(int) string
+go1.18 api/go1.txt pkg strconv, func ParseFloat(string, int) (float64, error)
+go1.18 api/go1.txt pkg sync, type Mutex struct
+go1.18 api/go1.txt pkg sync, type Once struct
+go1.18 api/go1.txt pkg sync, type WaitGroup struct
+go1.23.0 api/go1.21.txt pkg cmp, func Compare[$0 Ordered]($0, $0) int #59488
+go1.23.0 api/go1.21.txt pkg cmp, func Less[$0 Ordered]($0, $0) bool #59488
+go1.23.0 api/go1.21.txt pkg cmp, type Ordered interface {} #59488
+go1.23.0 api/go1.21.txt pkg slices, func Index[$0 interface{ ~[]$1 }, $1 comparable]($0, $1) int #57433
+go1.23.0 api/go1.21.txt pkg slices, func SortFunc[$0 interface{ ~[]$1 }, $1 interface{}]($0, func($1, $1) int) #60091
+go1.23.0 api/go1.22.txt pkg cmp, func Or[$0 comparable](...$0) $0 #60204
+go1.23.0 api/go1.23.txt pkg iter, type Seq2[$0 interface{}, $1 interface{}] func(func($0, $1) bool) #61897
+go1.23.0 api/go1.23.txt pkg iter, type Seq[$0 interface{}] func(func($0) bool) #61897
+go1.23.0 api/go1.23.txt pkg maps, func Keys[$0 interface{ ~map[$1]$2 }, $1 comparable, $2 interface{}]($0) iter.Seq[$1] #61900
+go1.23.0 api/go1.23.txt pkg maps, func Values[$0 interface{ ~map[$1]$2 }, $1 comparable, $2 interface{}]($0) iter.Seq[$2] #61900
+go1.23.0 api/go1.23.txt pkg slices, func All[$0 interface{ ~[]$1 }, $1 interface{}]($0) iter.Seq2[int, $1] #61899
+go1.23.0 api/go1.23.txt pkg slices, func Sorted[$0 cmp.Ordered](iter.Seq[$0]) []$0 #61899

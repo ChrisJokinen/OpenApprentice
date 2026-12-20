@@ -16,6 +16,7 @@ from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.knowledge.models import (
     AssertionStatus,
     CompletenessStatus,
+    EntityKind,
     EvidenceType,
     LanguageKnowledge,
     VerificationResult,
@@ -47,7 +48,10 @@ def test_ac1_every_entity_has_one_licensed_example(
         # Q-006: AI-assisted content names its human reviewer.
         assert "reviewed by ChrisJokinen" in example.source_attribution
         assert example.purpose.strip() and example.expected_behavior.strip()
-    assert by_entity == {item.entity_id: 1 for item in knowledge.entities}
+    # Standard-library member entities have no examples (Q-091).
+    assert by_entity == {
+        item.entity_id: 1 for item in knowledge.entities if item.kind != EntityKind.API
+    }
     # Examples arrived in 1.1.0; later metadata versions keep them.
     version = tuple(
         int(part) for part in knowledge.language.metadata_version.split(".")

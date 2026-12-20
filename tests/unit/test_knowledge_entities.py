@@ -26,6 +26,7 @@ from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.errors import ConfigurationError, InvalidInputError
 from open_apprentice.knowledge.models import LanguageKnowledge, VersionState
 from open_apprentice.knowledge.store import JsonKnowledgeStore
+from tests.unit.test_knowledge_apis import MEMBERS
 
 GO_CURRICULUM = "go-go1-27-curriculum"
 GO_TAXONOMY = "go-go1-27-competencies"
@@ -72,7 +73,8 @@ def test_ac1_new_entities_cite_each_versions_sources(
         int(part) for part in knowledge.language.metadata_version.split(".")
     )
     assert version >= (1, 4, 0)
-    assert len(knowledge.entities) == 72
+    # 72 in 1.4.0, plus the 34 standard-library members of 1.5.0 (FEATURE-041).
+    assert len(knowledge.entities) == 106
     entities = {item.entity_id: item for item in knowledge.entities}
     assert NEW <= entities.keys()
     examples = {item.related_entity: item for item in knowledge.examples}
@@ -125,8 +127,14 @@ def test_ac3_curriculum_0_3_0_covers_every_entity_and_keeps_0_2_0(
     report = store.validate(latest)
     assert report.errors == ()
     assert report.missing_entity_ids == ()
-    assert set(report.covered_entity_ids) == {e.entity_id for e in knowledge.entities}
-    assert store.knowledge_snapshot(latest) == knowledge
+    # 0.3.0 keeps the 1.4.0 snapshot it was approved against. The current
+    # model adds only the standard-library members, which have no objectives
+    # (Q-090), and leaves every snapshot entity unchanged.
+    snapshot = store.knowledge_snapshot(latest)
+    assert set(report.covered_entity_ids) == {e.entity_id for e in snapshot.entities}
+    current = {e.entity_id: e for e in knowledge.entities}
+    assert current.keys() == {e.entity_id for e in snapshot.entities} | MEMBERS.keys()
+    assert all(current[e.entity_id] == e for e in snapshot.entities)
 
     previous = store.get(GO_CURRICULUM, "0.2.0")
     old = {item.objective_id: item for item in previous.objectives}

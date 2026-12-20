@@ -347,7 +347,7 @@ def test_discovery_reconciliation_adds_provenance_but_not_canonical_claims(
     assert report.added_evidence[0].applicable_version is None
     assert report.candidate_claims[0].evidence_type.value == "behavioral_verification"
     assert report.requires_human_review is True
-    assert len(go_model.entities) == 72
+    assert len(go_model.entities) == 106
 
     updated = append_approved_evidence(go_model, report)
     assert len(updated.evidence) == len(go_model.evidence) + 2
