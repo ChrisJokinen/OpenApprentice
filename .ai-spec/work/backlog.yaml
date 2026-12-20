@@ -239,8 +239,9 @@ items:
     rules: [BUSINESS-005]
     blocked_by: []
     depends_on: [WORK-016]
-    status: proposed
-    note: "Needs scoping before discovery passes: which packages and members (a curated set, such as the members existing objectives name, rather than a full inventory); whether the Go source tree's api/go1.N.txt files are the per-version evidence; and whether API entities get curriculum objectives, which would need a new curriculum and taxonomy revision."
+    status: in_progress
+    feature: FEATURE-041
+    note: "Scoped 2026-12-20: the 34 members curriculum 0.3.0 names (Q-088), evidence from api/go1.N.txt at each modeled tag (Q-089), no curriculum objectives (Q-090), no examples (Q-091). Previously: needs scoping before discovery passes: which packages and members (a curated set, such as the members existing objectives name, rather than a full inventory); whether the Go source tree's api/go1.N.txt files are the per-version evidence; and whether API entities get curriculum objectives, which would need a new curriculum and taxonomy revision."
 
   - id: WORK-022
     title: Content package robustness follow-ups

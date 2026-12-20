@@ -699,3 +699,12 @@ work_022_content_robustness_session:
     - "Final review: no Critical or Important; one Minor re-graded Important (the sweep could delete an interrupted upgrade's old version) and fixed; two Minors noted under WORK-022."
     - "Docs: CONTENT_PACKAGES, CLI_SPECIFICATION (records check invalid reasons). FEATURE-040 implemented, traceability row added. WORK-022 stays in_progress for its remaining candidates."
   verification: "pytest -q: 893 passed, 10 skipped in 707.31s; ruff check and format --check clean; mypy src clean (94 files); validate_repository.py and check_ai_spec.py pass; markdown check OK on changed docs."
+
+work_021_go_stdlib_members_session:
+  id: work-021-go-stdlib-members-2026-12-20
+  branch: feature/work-021-go-stdlib-members
+  feature: FEATURE-041
+  status: in_progress
+  decisions: "Q-088..Q-091, 2026-12-20: the 34 members curriculum 0.3.0 names; api/go1.N.txt evidence; no objectives; no examples. Entities drafted by an uncommitted script and checked against a committed fixture."
+  done:
+    - "FEATURE-041 recorded as approved; Q-088..Q-091 resolved; FEATURE-030 AC-1 narrowed per Q-091."
