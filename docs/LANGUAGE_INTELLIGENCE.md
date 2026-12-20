@@ -290,6 +290,9 @@ Every command runs from a new temporary directory, never the project. A
 `php` or `composer` that `PATH` finds inside the project, such as
 `vendor/bin/composer` added by direnv, is reported as not executable and is
 not run.
+Commands also run with a `PATH` that leaves out project and relative
+folders, because Composer starts through `#!/usr/bin/env php`, which would
+otherwise find a `php` in a project folder on `PATH`.
 `php` runs with `-n`, so no `php.ini` and no `auto_prepend_file` is read;
 Composer runs with `--no-plugins`, `--no-interaction`, and
 `COMPOSER_DISABLE_NETWORK=1`. Composer itself is a PHP program and uses the

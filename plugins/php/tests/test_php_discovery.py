@@ -410,3 +410,55 @@ def test_distribution_version_suffix_keeps_versions_consistent(
     assert inspection.installed_version == "8.1.2"
     assert inspection.environment["PHP_VERSION"] == "8.1.2-1ubuntu2.19"
     assert {item.applicable_version for item in inspection.introspection} == {"8.1.2"}
+
+
+def test_commands_run_with_a_path_free_of_project_and_relative_folders(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Composer starts through '#!/usr/bin/env php', which searches PATH."""
+    outside = _bin(tmp_path, monkeypatch, "php", "composer")
+    project = _project(tmp_path, _requires("^8.2"))
+    (project / "bin").mkdir()
+    planted = project / "bin" / "php"
+    planted.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    planted.chmod(0o755)
+    # The outside folder comes first, so php and composer resolve outside.
+    monkeypatch.setenv(
+        "PATH", os.pathsep.join([str(outside), str(project / "bin"), "relative/bin"])
+    )
+    fake = FakePhp({"php": "8.3.6", "composer": "2.7.1"})
+
+    PhpLanguageAdapter(fake).discover(project)
+
+    assert {Path(item.executable).name for item in fake.requests} >= {"composer"}
+    for request in fake.requests:
+        path = (request.environment or {}).get("PATH")
+        assert path == str(outside.resolve()), (request.executable, path)
+
+
+def test_executable_found_through_a_relative_path_entry_is_run_by_absolute_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _bin(tmp_path, monkeypatch, "php")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PATH", "bin")
+    fake = FakePhp({"php": "8.3.6"})
+
+    PhpLanguageAdapter(fake).discover(_project(tmp_path, _requires("^8.2")))
+
+    assert fake.requests
+    assert all(Path(item.executable).is_absolute() for item in fake.requests)
+
+
+def test_constraint_with_an_oversized_number_is_unreadable_not_a_crash(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _bin(tmp_path, monkeypatch, "php")
+    project = _project(tmp_path, _requires("^" + "9" * 5000))
+
+    inspection = PhpLanguageAdapter(FakePhp({"php": "8.3.6"})).discover(project)
+
+    assert inspection.conflicts == ()
+    assert any(
+        "could not be evaluated" in item for item in inspection.unresolved_questions
+    )

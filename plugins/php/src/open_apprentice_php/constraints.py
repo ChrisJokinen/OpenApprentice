@@ -104,7 +104,10 @@ def _between(lower: Version, upper: Version) -> Check:
 
 
 def _numbers(text: str) -> list[int]:
-    return [int(part) for part in text.split(".")]
+    try:
+        return [int(part) for part in text.split(".")]
+    except ValueError as exc:  # beyond Python's integer-string limit
+        raise UnsupportedConstraintError(f"Number too long in {text[:20]!r}.") from exc
 
 
 def _pad(parts: list[int]) -> Version:

@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import tempfile
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -68,6 +69,14 @@ function add(int $left, int $right): int
     return $left + $right;
 }
 """
+
+
+@dataclass(frozen=True)
+class _Session:
+    """Where discovery commands run, and the PATH they see."""
+
+    directory: Path
+    search_path: str
 
 
 class PhpLanguageAdapter:
@@ -131,31 +140,31 @@ class PhpLanguageAdapter:
                 )
         versioned = _versioned_executables(php_path, project_path)
         with tempfile.TemporaryDirectory(prefix="open-apprentice-php-") as directory:
-            workdir = Path(directory)
+            session = _Session(Path(directory), _search_path(project_path))
             primary = self._interpreter(
-                "php", "PHP interpreter", php_path, workdir, php_inside
+                "php", "PHP interpreter", php_path, session, php_inside
             )
             alternates = [
                 self._interpreter(
                     "php-side-by-side",
                     f"PHP interpreter ({Path(path).name})",
                     path,
-                    workdir,
+                    session,
                 )
                 for path in versioned
             ]
-            composer = self._composer(composer_path, workdir, composer_inside)
+            composer = self._composer(composer_path, session, composer_inside)
             ready = primary.status == ToolStatus.AVAILABLE and php_path is not None
             environment: dict[str, str | None] = dict.fromkeys(ENVIRONMENT_KEYS)
             introspection: tuple[IntrospectionFinding, ...] = ()
             verifications: tuple[BehavioralVerification, ...] = ()
             if ready and php_path is not None:
                 environment, introspection, issue = self._environment(
-                    php_path, workdir, primary.version
+                    php_path, session, primary.version
                 )
                 if issue:
                     unresolved.append(issue)
-                verification = self._lint_check(php_path, workdir, primary.version)
+                verification = self._lint_check(php_path, session, primary.version)
                 verifications = (verification,)
                 if verification.status != VerificationStatus.PASSED:
                     unresolved.append(
@@ -309,7 +318,7 @@ class PhpLanguageAdapter:
         tool_id: str,
         name: str,
         path: str | None,
-        workdir: Path,
+        session: _Session,
         inside: str | None = None,
     ) -> ToolchainRecord:
         if inside is not None:
@@ -345,7 +354,7 @@ class PhpLanguageAdapter:
                 ToolStatus.NOT_EXECUTABLE,
                 "Executable permission check.",
             )
-        result = self._run(path, ("-n", "--version"), workdir)
+        result = self._run(path, ("-n", "--version"), session)
         match = PHP_VERSION_PATTERN.search(result.standard_output)
         version = match.group(1) if match and result.exit_code == 0 else None
         if tool_id == "php-side-by-side":
@@ -364,7 +373,7 @@ class PhpLanguageAdapter:
         )
 
     def _composer(
-        self, path: str | None, workdir: Path, inside: str | None = None
+        self, path: str | None, session: _Session, inside: str | None = None
     ) -> ToolchainRecord:
         method = "composer --version --no-plugins --no-interaction"
         if inside is not None:
@@ -392,7 +401,7 @@ class PhpLanguageAdapter:
         result = self._run(
             path,
             ("--version", "--no-plugins", "--no-interaction"),
-            workdir,
+            session,
             COMPOSER_ENVIRONMENT,
         )
         match = COMPOSER_VERSION_PATTERN.search(result.standard_output)
@@ -410,10 +419,10 @@ class PhpLanguageAdapter:
         )
 
     def _environment(
-        self, php_path: str, workdir: Path, version: str | None
+        self, php_path: str, session: _Session, version: str | None
     ) -> tuple[dict[str, str | None], tuple[IntrospectionFinding, ...], str | None]:
         empty: dict[str, str | None] = dict.fromkeys(ENVIRONMENT_KEYS)
-        result = self._run(php_path, ("-n", "-r", ENVIRONMENT_CODE), workdir)
+        result = self._run(php_path, ("-n", "-r", ENVIRONMENT_CODE), session)
         if result.exit_code != 0:
             return empty, (), f"PHP constants were unavailable: {_diagnostic(result)}"
         try:
@@ -443,10 +452,10 @@ class PhpLanguageAdapter:
         return values, findings, None
 
     def _lint_check(
-        self, php_path: str, workdir: Path, version: str | None
+        self, php_path: str, session: _Session, version: str | None
     ) -> BehavioralVerification:
-        (workdir / SMOKE_FILE).write_text(SMOKE_SOURCE, encoding="utf-8")
-        result = self._run(php_path, ("-n", "-l", SMOKE_FILE), workdir)
+        (session.directory / SMOKE_FILE).write_text(SMOKE_SOURCE, encoding="utf-8")
+        result = self._run(php_path, ("-n", "-l", SMOKE_FILE), session)
         if result.timed_out or result.output_limit_exceeded or result.exit_code is None:
             status = VerificationStatus.INDETERMINATE
         elif result.exit_code == 0:
@@ -479,7 +488,7 @@ class PhpLanguageAdapter:
         self,
         executable: str,
         arguments: tuple[str, ...],
-        workdir: Path,
+        session: _Session,
         environment: dict[str, str] | None = None,
     ) -> ProcessResult:
         try:
@@ -487,10 +496,10 @@ class PhpLanguageAdapter:
                 ProcessRequest(
                     executable=executable,
                     arguments=arguments,
-                    working_directory=workdir,
+                    working_directory=session.directory,
                     timeout_seconds=self.timeout_seconds,
                     output_limit_bytes=self.output_limit_bytes,
-                    environment=environment,
+                    environment={"PATH": session.search_path, **(environment or {})},
                 )
             )
         except OSError as exc:
@@ -561,7 +570,30 @@ def _outside_project(
         if candidate.is_relative_to(project_root):
             shown = candidate.relative_to(project_root).as_posix()
             return None, f"<project>/{shown}"
-    return path, None
+    # which() may return a path relative to the current directory; commands
+    # run elsewhere, so run exactly the file that was checked.
+    return str(Path(path).absolute()), None
+
+
+def _search_path(project_path: Path) -> str:
+    """PATH without project or relative folders, for every command we run.
+
+    Composer starts through '#!/usr/bin/env php', which searches PATH, so a
+    project folder on PATH could otherwise supply the php it runs.
+    """
+    project_root = project_path.resolve()
+    kept: list[str] = []
+    for raw_directory in os.environ.get("PATH", "").split(os.pathsep):
+        directory = Path(raw_directory).expanduser()
+        if not raw_directory or not directory.is_absolute():
+            continue
+        try:
+            resolved = directory.resolve()
+        except OSError:
+            continue
+        if not resolved.is_relative_to(project_root):
+            kept.append(str(resolved))
+    return os.pathsep.join(dict.fromkeys(kept))
 
 
 def _versioned_executables(

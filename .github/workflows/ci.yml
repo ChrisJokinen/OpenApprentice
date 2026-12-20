@@ -48,8 +48,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install package and development tools
-        run: python -m pip install -e ".[dev]"
+      - name: Install package, the PHP adapter plugin, and development tools
+        # pytest collects plugins/php/tests before deselecting by marker.
+        run: python -m pip install -e ".[dev]" -e plugins/php
       - name: Pull the pinned Go sandbox image
         run: |
           image=$(python -c "from open_apprentice.language_intelligence.go import GO_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")

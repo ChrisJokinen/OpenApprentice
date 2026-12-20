@@ -56,3 +56,10 @@ def test_installed_version_with_a_suffix_is_compared_by_its_numbers() -> None:
     assert satisfies("8.3.6-1ubuntu1", "^8.3")
     with pytest.raises(UnsupportedConstraintError):
         satisfies("unknown", "^8.3")
+
+
+def test_oversized_number_is_refused() -> None:
+    with pytest.raises(UnsupportedConstraintError):
+        satisfies("8.3.0", "^" + "9" * 5000)
+    with pytest.raises(UnsupportedConstraintError):
+        satisfies("9" * 5000, "^8.3")
