@@ -7,9 +7,9 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-18"
+  updated_on: "2026-12-19"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-023
+  next_free_id: WORK-024
 
 items:
   - id: WORK-001
@@ -249,5 +249,16 @@ items:
     rules: [BUSINESS-013, SECURITY-009]
     blocked_by: []
     depends_on: [WORK-013]
+    status: in_progress
+    feature: FEATURE-040
+    note: "FEATURE-040 fixes the cases a user can hit: stale content/.remove-* and .install-* leftovers are swept and a failed cleanup no longer fails the command (including an old entry that is a file); rollback never leaves a half-deleted version; an unreadable content/<id>/ is reported with its reason; records nested more than 100 levels deep are reported, not crashed on. Remaining candidates: skipped entries named only by a package directory cannot be removed, and an @ in a stray name gives a generic filesystem error; content manifest leaves content-package.json at mode 0600; records written under other locks can race the remove scan; a refused removal says 'was refused'; content validate does not report an unreadable folder itself; missing tests for the upgrade rename-failure paths, a manifest that really changes mid-copy, and a dropped plus a changed revision in one refusal."
+
+  - id: WORK-023
+    title: Aggregate export follow-ups
+    why: "Minor findings from the FEATURE-039 branch and Copilot reviews, none affecting normal use. Deferred when WORK-012 closed."
+    success_criteria: [14]
+    rules: [SECURITY-003, SECURITY-004]
+    blocked_by: []
+    depends_on: [WORK-012]
     status: proposed
-    note: "Candidates: a failed cleanup (an old entry that is a file, or a partial rmtree after a removal or upgrade) leaves a hidden content/.remove-*; a partial delete during an upgrade rollback leaves the new version beside the restored old one, so later upgrades are refused ('several versions') until it is removed with content remove; skipped entries named only by a package directory cannot be removed, and an @ in a stray name gives a generic filesystem error; an unreadable content/<id>/ gives 'is not installed'; deeply nested JSON in a record raises RecursionError (shared with records check); content manifest leaves content-package.json at mode 0600; records written under other locks can race the remove scan; a refused removal says 'was refused'; content validate does not report an unreadable folder itself; missing tests for the upgrade rename-failure paths, a manifest that really changes mid-copy, and a dropped plus a changed revision in one refusal."
+    note: "Candidates: CLI_SPECIFICATION does not list every statistics export refusal; production asserts narrow types in the export code; the export schema's aggregates items are bare objects; the existing-destination check runs only after the confirmation prompt; a destination inside .apprentice/feedback/aggregates/ is not rejected; the local_aggregate_export_log inventory entry lacks external_transmission_available; FEATURE-039 applicable_rules omits empty keys."

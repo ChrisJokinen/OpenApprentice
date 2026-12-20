@@ -1,0 +1,68 @@
+id: FEATURE-040
+name: "Content package robustness"
+status: approved
+approval: approved          # design approved by the developer 2026-12-19
+created: "2026-12-19"
+work_item: WORK-022
+
+purpose: >
+  Keep content install, remove, and upgrade from leaving the environment in
+  a state the learner cannot recover from with the CLI, and keep the record
+  scan and records check from crashing on a pathological record (success
+  criterion 5; ADR 0026).
+
+charter_success_criteria: [5]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-085]
+review: "Design approved by the developer on 2026-12-19."
+
+applicable_rules:
+  business: [BUSINESS-013]
+  security: [SECURITY-009]
+  architecture: [ARCH-005]
+
+design: >
+  Entries directly under content/ named .remove-* or .install-* are made
+  only by install, remove, and upgrade while they hold the environment
+  mutation lock, so any found while the lock is held are stale: each of the
+  three commands deletes them right after taking the lock. Deletion of such
+  leftovers is best effort (a file or link is unlinked and never followed,
+  a folder is removed, and a filesystem error is ignored), so a cleanup
+  failure after the package change has taken effect never fails the
+  command; the next command sweeps it. Undoing a new version (upgrade
+  rollback, or a failed final check on install) first renames the folder to
+  content/.remove-<id> and then deletes it, so content/<id>/<version> is
+  never left half-deleted beside the restored version. When a package
+  folder content/<id>/ cannot be read, remove and upgrade report
+  "<id>: unreadable: <reason>" instead of "is not installed". parse_record
+  refuses a record nested more than 100 levels deep, or one the parser
+  cannot read for its depth, as "too deeply nested": the content record
+  scan skips it like any unreadable record, and records check reports it
+  invalid. Messages for existing refusals are unchanged.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "stale .remove-* or .install-* entries under content/, or a cleanup that fails after a removal or upgrade"
+    when: "content install, remove, or upgrade runs"
+    then: "the leftovers are deleted, links are not followed, and a failed cleanup does not fail the command"
+  - id: AC-2
+    given: "an upgrade or install whose final check fails and whose delete of the new folder fails partway"
+    when: "the change is rolled back"
+    then: "no half-deleted version is left at content/<id>/<version>, and a retry works"
+  - id: AC-3
+    given: "a package folder content/<id>/ that cannot be read"
+    when: "content remove or upgrade names that package"
+    then: "it is refused with '<id>: unreadable: <reason>', not 'is not installed'"
+  - id: AC-4
+    given: "a record nested more than 100 levels deep"
+    when: "records check or the content record scan reads it"
+    then: "records check reports it invalid as too deeply nested and the scan skips it; neither crashes"
+
+out_of_scope:
+  - "The other WORK-022 candidates listed in its backlog note."
+  - "Changing any refusal rule of install, remove, or upgrade."
+
+dependencies: [FEATURE-036, FEATURE-037, FEATURE-038]
+decisions: [docs/architecture/decisions/0026-local-content-packages.md]

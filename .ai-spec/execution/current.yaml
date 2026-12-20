@@ -685,3 +685,12 @@ work_012_aggregate_export_session:
     - "apprentice statistics export FILE [--yes]: aggregate_export and write_aggregate_export in feedback/store.py; export document and export log schemas; aggregate_export_record registered in records/kinds.py."
     - "Docs: PRIVACY_SPECIFICATION (Class E row, Manual aggregate export, command list), CLI_SPECIFICATION, DATA_FLOW. FEATURE-039 implemented, WORK-012 done, traceability row added."
   verification: "pytest -q: 870 passed, 10 skipped in 466.74s; ruff check and format --check clean; mypy src clean (94 files); validate_repository.py and check_ai_spec.py pass; markdown check OK on changed docs."
+
+work_022_content_robustness_session:
+  id: work-022-content-robustness-2026-12-19
+  branch: feature/work-022-content-robustness
+  feature: FEATURE-040
+  status: in_progress
+  decisions: "Design approved by the developer 2026-12-19: sweep stale content leftovers under the lock, best-effort cleanup, rename-then-delete rollback, report an unreadable package folder, refuse records nested over 100 levels. WORK-023 records the deferred WORK-012 minors."
+  done:
+    - "FEATURE-040 recorded as approved; WORK-022 in progress; WORK-023 added."
