@@ -146,9 +146,15 @@ def _expected(name: str, version_id: str) -> tuple[VersionState, str | None]:
     )
     modeled = {number for number, _, _ in MODELED.values()}
     if first > previous and first not in modeled:
+        # Go 1.0's file is api/go1.txt; there is no api/go1.0.txt.
+        release, file = (
+            ("go1", "api/go1.txt")
+            if first == 0
+            else (f"go1.{first}", f"api/go1.{first}.txt")
+        )
         return (
             VersionState.AVAILABLE,
-            f"Added in go1.{first} (api/go1.{first}.txt), which is not modeled.",
+            f"Added in {release} ({file}), which is not modeled.",
         )
     return VersionState.AVAILABLE, None
 
@@ -226,6 +232,20 @@ def test_scope_reports_apis_partially_represented(
         for area in report["areas"]  # type: ignore[union-attr]
     }
     assert areas["apis"]["status"] == "partially_represented"  # type: ignore[index]
+    # No area may still claim that member signatures or member examples exist
+    # where they do not.
+    library = areas["standard_library"]["notes"]  # type: ignore[index]
+    assert "member API signatures" not in library
+    verification = areas["behavioral_verification"]["notes"]  # type: ignore[index]
+    assert "API member" in verification
+
+
+def test_cmp_descriptions_state_how_nan_compares(
+    knowledge: LanguageKnowledge,
+) -> None:
+    # A NaN is less than any non-NaN value and equal to another NaN.
+    for entity_id in ("api-cmp-compare", "api-cmp-less"):
+        assert "non-NaN" in _entity(knowledge, entity_id).description
 
 
 # AC-5

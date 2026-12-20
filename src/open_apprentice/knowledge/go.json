@@ -1859,7 +1859,7 @@
       "entity_id": "api-cmp-compare",
       "name": "cmp.Compare",
       "kind": "api",
-      "description": "Compares two ordered values and returns -1, 0, or +1, treating NaN as less than any other value.",
+      "description": "Compares two ordered values and returns -1, 0, or +1; a NaN is less than any non-NaN value and equal to another NaN.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
@@ -1883,7 +1883,7 @@
       "entity_id": "api-cmp-less",
       "name": "cmp.Less",
       "kind": "api",
-      "description": "Reports whether one ordered value is less than another, treating NaN as less than any other value.",
+      "description": "Reports whether one ordered value is less than another; a NaN is less than any non-NaN value.",
       "assertion_status": "documented",
       "versions": [
         {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
@@ -2006,7 +2006,7 @@
       "description": "Returns an error whose message is the given text; each call returns a distinct error.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2030,7 +2030,7 @@
       "description": "Formats according to a format specifier and returns the result as an error, wrapping any operand given with the %w verb.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2054,7 +2054,7 @@
       "description": "Formats according to a format specifier and writes to standard output.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2078,7 +2078,7 @@
       "description": "Formats its operands using their default formats, separated by spaces and followed by a newline, and writes to standard output.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2102,7 +2102,7 @@
       "description": "Formats according to a format specifier and returns the resulting string.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2126,7 +2126,7 @@
       "description": "Interface implemented by anything that responds to an HTTP request through its ServeHTTP method.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2150,7 +2150,7 @@
       "description": "Copies from a Reader to a Writer until end of file or an error, and returns the number of bytes copied.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2174,7 +2174,7 @@
       "description": "Interface wrapping the basic Read method, which reads up to len(p) bytes into p.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2198,7 +2198,7 @@
       "description": "Interface wrapping the basic Write method, which writes len(p) bytes from p.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2318,7 +2318,7 @@
       "description": "Error reported when a file or directory does not exist; test for it with errors.Is.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2342,7 +2342,7 @@
       "description": "Opens the named file for reading.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2510,7 +2510,7 @@
       "description": "Converts a decimal string to an int.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2534,7 +2534,7 @@
       "description": "Returns the decimal string representation of an int.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2558,7 +2558,7 @@
       "description": "Converts a string to a floating-point number of the given bit size.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2606,7 +2606,7 @@
       "description": "Mutual exclusion lock; its zero value is an unlocked mutex.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2630,7 +2630,7 @@
       "description": "Performs exactly one action, however many goroutines call its Do method.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -2654,7 +2654,7 @@
       "description": "Waits for a collection of goroutines or tasks to finish.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1.0 (api/go1.0.txt), which is not modeled."},
+        {"version_id": "go1.18", "state": "available", "evidence_refs": ["go-api-118"], "notes": "Added in go1 (api/go1.txt), which is not modeled."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
@@ -4722,12 +4722,12 @@
       {"area_id": "syntax", "status": "partially_represented", "notes": "Selected grammar references and illustrative syntax only; no complete grammar ingestion."},
       {"area_id": "semantics", "status": "partially_represented", "notes": "Selected rules, including constant expressions, conversions, zero values, and method sets; memory-model and runtime guarantees are not exhaustively modeled."},
       {"area_id": "type_system", "status": "partially_represented", "notes": "Selected type entities and relationships; compatibility and inference rules are incomplete."},
-      {"area_id": "standard_library", "status": "partially_represented", "notes": "Overviews of 17 selected packages (fmt, errors, context, net/http, reflect, slices, iter, encoding/json/v2, strings, strconv, io, os, sync, time, testing, maps, and cmp); this does not represent the full standard library or member API signatures."},
+      {"area_id": "standard_library", "status": "partially_represented", "notes": "Overviews of 17 selected packages (fmt, errors, context, net/http, reflect, slices, iter, encoding/json/v2, strings, strconv, io, os, sync, time, testing, maps, and cmp); this does not represent the full standard library. Member signatures are limited to the 34 api entities (see apis)."},
       {"area_id": "apis", "status": "partially_represented", "notes": "34 standard-library members that curriculum 0.3.0 names, each with its signature and version states from the api/go1.N.txt files; no complete member inventory and no examples (WORK-021)."},
       {"area_id": "toolchains", "status": "partially_represented", "notes": "Roles of selected official Go tools and of Go modules and go.mod are documented; implementation matrices and tool-specific behavior are not."},
       {"area_id": "concepts_and_relationships", "status": "partially_represented", "notes": "Selected Go mappings to shared programming concepts, and technical dependencies the specification states, each scoped to the versions whose specification states it. No learning sequence is encoded: technical dependencies are not curriculum prerequisites. Standard-library and toolchain dependencies are not modeled."},
       {"area_id": "evidence", "status": "verified_for_selected_scope", "notes": "Claims cite retrieved official sources; source hashes and source retrieval timestamps are unavailable."},
-      {"area_id": "behavioral_verification", "status": "partially_represented", "notes": "Each entity's example runs on go1.27.5 and passes; an example verifies only what it shows, not the entity's complete semantics, so no entity is marked behaviorally verified. Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."},
+      {"area_id": "behavioral_verification", "status": "partially_represented", "notes": "Each entity's example runs on go1.27.5 and passes (API member entities have none, Q-091); an example verifies only what it shows, not the entity's complete semantics, so no entity is marked behaviorally verified. Section 7's generated arithmetic smoke check is not evidence for the modeled semantics."},
       {"area_id": "examples", "status": "verified_for_selected_scope", "notes": "One example per entity for go1.27, written for OpenApprentice under CC-BY-4.0 and checked by go test on go1.27.5. Nothing is copied from the Go documentation. Earlier language versions have no examples. API member entities have no examples (Q-091)."}
     ],
     "limitations": [
