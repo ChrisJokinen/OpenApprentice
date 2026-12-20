@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-apprentice-php"
+version = "0.1.0"
+description = "PHP language adapter for OpenApprentice"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "OpenApprentice contributors" },
+]
+dependencies = [
+  "open-apprentice",
+]
+
+[project.entry-points."open_apprentice.languages"]
+php = "open_apprentice_php.adapter:PhpLanguageAdapter"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+open_apprentice_php = ["py.typed"]
