@@ -577,10 +577,13 @@ and learning history are preserved.
 
 The CLI depends on small typed Python `Protocol` interfaces for configuration
 validation, provider/language/course registries, environment detection, session
-management, and student record access. Initial implementations are in-tree.
-There is no dynamic plugin loader. Per the approved decision, revisit this
-boundary and transition to a general extension mechanism when Go language
-integration work begins.
+management, and student record access. Language adapters are the one
+extension point loaded from installed packages: the registry reads the
+`open_apprentice.languages` entry-point group, so an installed plugin such as
+the PHP adapter adds a language to every `language` command without a core
+change ([ADR 0023](architecture/decisions/0023-language-adapter-interface-and-plugins.md)).
+Providers have no plugin loader, and course content is installed as data
+content packages ([ADR 0026](architecture/decisions/0026-local-content-packages.md)), never as code.
 
 Provider invocation implements the Section 5 `ProviderAdapter` contract;
 selection remains metadata-only. Language registration does not implement

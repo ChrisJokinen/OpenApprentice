@@ -33,13 +33,14 @@ security controls all follow the same review and privacy expectations.
 ## Run checks
 
 Use Python 3.11 or newer. From the repository root, install the development
-extras and run:
+extras and the PHP adapter plugin in `plugins/php/`, whose tests `pytest`
+also collects, and run:
 
 ```sh
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev]" -e plugins/php
 ruff check .
 ruff format --check .
-mypy src/open_apprentice
+mypy src/open_apprentice plugins/php/src/open_apprentice_php
 pytest
 python scripts/validate_repository.py
 ```

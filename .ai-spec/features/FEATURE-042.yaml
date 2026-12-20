@@ -1,6 +1,6 @@
 id: FEATURE-042
 name: "PHP language adapter plugin"
-status: approved
+status: implemented
 approval: approved          # scope approved by the developer 2026-12-20 (Q-092)
 created: "2026-12-20"
 work_item: WORK-017

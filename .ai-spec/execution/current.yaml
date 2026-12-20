@@ -713,3 +713,16 @@ work_021_go_stdlib_members_session:
     - "Final review: no Critical; fixed nonexistent api/go1.0.txt citations, stale completeness notes, cmp NaN wording, and CURRICULUM_SPECIFICATION. Four minors deferred (test strength, shared MEMBERS helper, refresher baseline)."
     - "Docs: LANGUAGE_KNOWLEDGE (coverage table, 1.5.0 section), CURRICULUM_SPECIFICATION, docs/reviews/go-knowledge-apis-1.5.0.md (pending maintainer review). FEATURE-041 implemented, WORK-021 done, traceability row added."
   verification: "pytest -q: 903 passed, 10 skipped in 567.55s; ruff check and format --check clean; mypy src clean (94 files); validate_repository.py and check_ai_spec.py pass; markdown check OK on changed docs."
+
+work_017_php_adapter_session:
+  id: work-017-php-adapter-2026-12-20
+  branch: feature/work-017-php-adapter
+  feature: FEATURE-042
+  status: done
+  decisions: "Q-092, 2026-12-20: the Go proof of concept works; build the PHP adapter in plugins/php/ as open-apprentice-php with four capabilities; test execution is WORK-024 and PHP content WORK-025."
+  done:
+    - "FEATURE-042 recorded as approved; Q-092 resolved; WORK-024 and WORK-025 added."
+    - "plugins/php/: open_apprentice_php.constraints (Composer constraint evaluation, refusing unsupported syntax) and open_apprentice_php.adapter (composer.json require.php, php/versioned php/composer detection, incompatible interpreters as conflicts, three PHP constants, php -n -l on a generated file, five documentation sources with licenses). Commands run from a temporary directory, php -n, composer --no-plugins with network disabled."
+    - "Core: no source change; a test fails if a core module names a plugin package. Root pyproject collects plugins/php/tests and treats open_apprentice_php as first party; CI installs the plugin, type-checks it, and requires a real php (OPEN_APPRENTICE_REQUIRE_PHP=1)."
+    - "Docs: LANGUAGE_INTELLIGENCE (The PHP adapter, limitations), DEVELOPMENT (repository map), CONTRIBUTING (setup), CLI_SPECIFICATION (stale 'no dynamic plugin loader' paragraph corrected), plugins/php/README.md. FEATURE-042 implemented, WORK-017 done, traceability row added."
+

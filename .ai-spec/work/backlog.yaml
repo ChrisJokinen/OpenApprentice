@@ -195,7 +195,7 @@ items:
     blocked_by: []
     depends_on: [WORK-007]
     order: 6
-    status: in_progress
+    status: done
     feature: FEATURE-042
     note: "Released by Q-092 (2026-12-20): the Go proof of concept works. Ships as plugins/php/ (open-apprentice-php) with identification, toolchain detection, project inspection, and documentation sources. Sandboxed PHPUnit runs are WORK-024; PHP content is WORK-025 (Q-014, Q-015)."
 

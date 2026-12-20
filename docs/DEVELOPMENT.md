@@ -32,6 +32,7 @@ until there is an approved design and concrete content.
 | `src/open_apprentice/knowledge/` | Canonical typed language knowledge contracts and the storage interface; keep discovery evidence and learner data separate. |
 | `src/open_apprentice/assessment/` | Section 13 assessment plans, attempts, evidence, verification records, and outcomes; consume Section 11/12 contracts without executing code or awarding proficiency. |
 | `src/open_apprentice/refresher/` | Section 10 refresher and migration planning; consume the canonical knowledge and curriculum APIs and keep migration records local. |
+| `plugins/php/` | The PHP language adapter, a separately installable distribution (`open-apprentice-php`) found through the `open_apprentice.languages` entry point; the core never imports it (ADR 0023). |
 | `tests/unit/` | Contributors own deterministic tests for individual behavior. Add integration, contract, security, and end-to-end areas when those test suites have concrete responsibilities. |
 | `scripts/` | Maintainers own repository-only validation and maintenance helpers; these are not application APIs. |
 | `src/open_apprentice/agent_definitions/` | Canonical packaged provider-independent agent contracts; do not duplicate them in provider directories or runtime caches. |

@@ -66,7 +66,7 @@ strict = true
 files = ["src/open_apprentice"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "plugins/php/tests"]
 pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config"]
 markers = [
@@ -75,7 +75,7 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["open_apprentice"]
+source = ["open_apprentice", "open_apprentice_php"]
 
 [tool.coverage.report]
 show_missing = true
