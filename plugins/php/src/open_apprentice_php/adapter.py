@@ -9,6 +9,11 @@ with plugins and network disabled.
 
 from __future__ import annotations
 
+import json
+import os
+import re
+import shutil
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -22,10 +27,47 @@ from open_apprentice.language_intelligence.contract import (
 )
 from open_apprentice.language_intelligence.models import (
     Authority,
+    BehavioralVerification,
     DocumentationSource,
+    EvidenceConflict,
+    EvidenceRecord,
+    EvidenceType,
+    Finding,
+    IntrospectionFinding,
     SourceCategory,
+    ToolCategory,
+    ToolchainRecord,
+    ToolStatus,
+    VerificationStatus,
 )
-from open_apprentice.providers.process import ProcessExecutor, SubprocessExecutor
+from open_apprentice.providers.process import (
+    ProcessExecutor,
+    ProcessRequest,
+    ProcessResult,
+    SubprocessExecutor,
+)
+from open_apprentice_php.constraints import UnsupportedConstraintError, satisfies
+
+MAX_MANIFEST_BYTES = 1_048_576
+PHP_VERSION_PATTERN = re.compile(r"^PHP (\d+\.\d+\.\d+)", re.MULTILINE)
+COMPOSER_VERSION_PATTERN = re.compile(r"Composer version (\d+\.\d+\.\d+)")
+# Debian names side-by-side interpreters php8.3, Alpine php83.
+VERSIONED_PHP = re.compile(r"php\d+(?:\.\d+)?")
+ENVIRONMENT_KEYS = ("PHP_VERSION", "PHP_OS_FAMILY", "PHP_INT_SIZE")
+ENVIRONMENT_CODE = (
+    "echo json_encode(['PHP_VERSION' => PHP_VERSION, "
+    "'PHP_OS_FAMILY' => PHP_OS_FAMILY, 'PHP_INT_SIZE' => PHP_INT_SIZE]);"
+)
+COMPOSER_ENVIRONMENT = {"COMPOSER_DISABLE_NETWORK": "1", "COMPOSER_NO_INTERACTION": "1"}
+SMOKE_FILE = "discovery_check.php"
+SMOKE_SOURCE = """<?php
+declare(strict_types=1);
+
+function add(int $left, int $right): int
+{
+    return $left + $right;
+}
+"""
 
 
 class PhpLanguageAdapter:
@@ -70,15 +112,508 @@ class PhpLanguageAdapter:
         self.output_limit_bytes = output_limit_bytes
 
     def discover(self, project_path: Path) -> LanguageInspection:
-        raise NotImplementedError
+        project = parse_composer_manifest(project_path)
+        constraint = project.get("php_constraint")
+        constraint = constraint if isinstance(constraint, str) else None
+        unresolved: list[str] = []
+        diagnostic = project.get("diagnostic")
+        if isinstance(diagnostic, str):
+            unresolved.append(diagnostic)
+        php_path = shutil.which("php")
+        composer_path = shutil.which("composer")
+        versioned = _versioned_executables(php_path, project_path)
+        with tempfile.TemporaryDirectory(prefix="open-apprentice-php-") as directory:
+            workdir = Path(directory)
+            primary = self._interpreter("php", "PHP interpreter", php_path, workdir)
+            alternates = [
+                self._interpreter(
+                    "php-side-by-side",
+                    f"PHP interpreter ({Path(path).name})",
+                    path,
+                    workdir,
+                )
+                for path in versioned
+            ]
+            composer = self._composer(composer_path, workdir)
+            ready = primary.status == ToolStatus.AVAILABLE and php_path is not None
+            environment: dict[str, str | None] = dict.fromkeys(ENVIRONMENT_KEYS)
+            introspection: tuple[IntrospectionFinding, ...] = ()
+            verifications: tuple[BehavioralVerification, ...] = ()
+            if ready and php_path is not None:
+                environment, introspection, issue = self._environment(
+                    php_path, workdir, primary.version
+                )
+                if issue:
+                    unresolved.append(issue)
+                verification = self._lint_check(php_path, workdir, primary.version)
+                verifications = (verification,)
+                if verification.status != VerificationStatus.PASSED:
+                    unresolved.append(
+                        "The generated PHP file did not lint: "
+                        f"{verification.status.value}."
+                    )
+        if php_path is None:
+            unresolved.append(
+                "The default php executable is not installed; the active PHP "
+                "interpreter is unknown."
+            )
+        elif primary.version is None:
+            unresolved.append("The php executable gave no readable version.")
+        conflicts: list[str] = []
+        checked: list[ToolchainRecord] = []
+        for record in (primary, *alternates):
+            compatible, issue = _compatibility(record.version, constraint)
+            if issue and issue not in unresolved:
+                unresolved.append(issue)
+            if compatible is False:
+                label = Path(record.executable_path or record.executable).name
+                conflicts.append(
+                    f"PHP {record.version} ({label}) does not satisfy the "
+                    f"composer.json constraint {constraint}."
+                )
+                record = _replace_status(record, ToolStatus.INCOMPATIBLE, conflicts[-1])
+            checked.append(record)
+        primary, alternates = checked[0], checked[1:]
+        lint = _derived(primary, "php-lint", "PHP lint (php -l)")
+        installed = [record.version for record in checked if record.version]
+        return LanguageInspection(
+            installed_version=primary.version,
+            installed_versions=tuple(dict.fromkeys(installed)),
+            environment=environment,
+            project=project,
+            toolchains=(primary, lint, *alternates, composer),
+            introspection=introspection,
+            behavioral_verifications=verifications,
+            conflicts=tuple(conflicts),
+            unresolved_questions=tuple(unresolved),
+            declared_version=constraint,
+            toolchain_ready=primary.status == ToolStatus.AVAILABLE,
+            environment_complete=bool(environment.get("PHP_VERSION")),
+        )
 
     def report(
         self, inspection: LanguageInspection, observed_at: str
     ) -> InspectionReport:
-        raise NotImplementedError
+        """Word the PHP toolchain and composer.json observations as evidence."""
+        evidence: list[EvidenceRecord] = []
+        findings: list[Finding] = []
+
+        def observe(
+            evidence_id: str, description: str, claim: str, version: str
+        ) -> None:
+            evidence.append(
+                EvidenceRecord(
+                    evidence_id=evidence_id,
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    description=description,
+                    source_id=None,
+                    source_url=None,
+                    applicable_version=version,
+                    observed_at=observed_at,
+                    confidence=1.0,
+                )
+            )
+            findings.append(
+                Finding(
+                    claim=claim,
+                    evidence_type=EvidenceType.TOOLCHAIN_OBSERVATION,
+                    evidence_ids=(evidence_id,),
+                    applicable_version=version,
+                    confidence=1.0,
+                )
+            )
+
+        declared = inspection.declared_version
+        primary = next(
+            (item for item in inspection.toolchains if item.tool_id == "php"), None
+        )
+        if primary is not None and primary.version:
+            observe(
+                "php-version",
+                f"php -n --version reported PHP {primary.version}.",
+                f"The active PHP interpreter reports version {primary.version}.",
+                primary.version,
+            )
+        if declared:
+            observe(
+                "project-php-constraint",
+                f"composer.json requires PHP {declared}.",
+                f"The project requires PHP {declared} in composer.json.",
+                declared,
+            )
+        for tool in inspection.toolchains:
+            if tool.tool_id.startswith("php-side-by-side-") and tool.version:
+                observe(
+                    f"versioned-{tool.tool_id}",
+                    f"{tool.executable} reported PHP {tool.version}.",
+                    f"An installed PHP interpreter reports version {tool.version}.",
+                    tool.version,
+                )
+            if tool.tool_id == "composer" and tool.version:
+                observe(
+                    "composer-version",
+                    f"composer --version reported Composer {tool.version}.",
+                    f"Composer {tool.version} is installed.",
+                    tool.version,
+                )
+        conflicts: list[EvidenceConflict] = []
+        for tool in inspection.toolchains:
+            interpreter = tool.tool_id == "php" or tool.tool_id.startswith(
+                "php-side-by-side-"
+            )
+            if (
+                not interpreter
+                or tool.status != ToolStatus.INCOMPATIBLE
+                or tool.version is None
+            ):
+                continue
+            evidence_id = (
+                "php-version" if tool.tool_id == "php" else f"versioned-{tool.tool_id}"
+            )
+            conflicts.append(
+                EvidenceConflict(
+                    description=tool.diagnostic or "",
+                    claims=(
+                        f"Installed PHP version is {tool.version}.",
+                        f"composer.json requires PHP {declared}.",
+                    ),
+                    evidence_ids=(evidence_id, "project-php-constraint"),
+                    applicable_versions=(tool.version, str(declared)),
+                )
+            )
+        return InspectionReport(
+            evidence=tuple(evidence),
+            findings=tuple(findings),
+            conflict_details=tuple(conflicts),
+            stage_notes={
+                "toolchain_discovery": "PHP interpreters and Composer inspected.",
+                "environment_inspection": "Three PHP constants read with php -n -r.",
+                "documentation_source_discovery": "Official PHP sources registered.",
+                "compiler_introspection": "PHP constants read; no php.ini loaded.",
+                "behavioral_verification": "Generated PHP file linted with php -l.",
+            },
+        )
+
+    def _interpreter(
+        self, tool_id: str, name: str, path: str | None, workdir: Path
+    ) -> ToolchainRecord:
+        if path is None:
+            return _record(
+                tool_id,
+                name,
+                ToolCategory.INTERPRETER,
+                "php",
+                None,
+                None,
+                ToolStatus.NOT_INSTALLED,
+                "php -n --version",
+            )
+        if not os.access(path, os.X_OK):
+            return _record(
+                tool_id,
+                name,
+                ToolCategory.INTERPRETER,
+                "php",
+                path,
+                None,
+                ToolStatus.NOT_EXECUTABLE,
+                "Executable permission check.",
+            )
+        result = self._run(path, ("-n", "--version"), workdir)
+        match = PHP_VERSION_PATTERN.search(result.standard_output)
+        version = match.group(1) if match and result.exit_code == 0 else None
+        if tool_id == "php-side-by-side":
+            suffix = re.sub(r"[^a-zA-Z0-9]+", "-", version or Path(path).name)
+            tool_id = f"php-side-by-side-{suffix.strip('-')}"
+        return _record(
+            tool_id,
+            name,
+            ToolCategory.INTERPRETER,
+            Path(path).name,
+            path,
+            version,
+            _status(result, version),
+            "php -n --version",
+            None if version else _diagnostic(result),
+        )
+
+    def _composer(self, path: str | None, workdir: Path) -> ToolchainRecord:
+        method = "composer --version --no-plugins --no-interaction"
+        if path is None:
+            return _record(
+                "composer",
+                "Composer",
+                ToolCategory.PACKAGE_MANAGER,
+                "composer",
+                None,
+                None,
+                ToolStatus.NOT_INSTALLED,
+                method,
+            )
+        result = self._run(
+            path,
+            ("--version", "--no-plugins", "--no-interaction"),
+            workdir,
+            COMPOSER_ENVIRONMENT,
+        )
+        match = COMPOSER_VERSION_PATTERN.search(result.standard_output)
+        version = match.group(1) if match and result.exit_code == 0 else None
+        return _record(
+            "composer",
+            "Composer",
+            ToolCategory.PACKAGE_MANAGER,
+            "composer",
+            path,
+            version,
+            _status(result, version),
+            method,
+            None if version else _diagnostic(result),
+        )
+
+    def _environment(
+        self, php_path: str, workdir: Path, version: str | None
+    ) -> tuple[dict[str, str | None], tuple[IntrospectionFinding, ...], str | None]:
+        empty: dict[str, str | None] = dict.fromkeys(ENVIRONMENT_KEYS)
+        result = self._run(php_path, ("-n", "-r", ENVIRONMENT_CODE), workdir)
+        if result.exit_code != 0:
+            return empty, (), f"PHP constants were unavailable: {_diagnostic(result)}"
+        try:
+            raw = json.loads(result.standard_output)
+        except json.JSONDecodeError:
+            return empty, (), "php -r returned malformed JSON."
+        if not isinstance(raw, dict):
+            return empty, (), "php -r returned an unexpected JSON shape."
+        values: dict[str, str | None] = {
+            key: str(raw[key])
+            if isinstance(raw.get(key), str | int) and raw[key] != ""
+            else None
+            for key in ENVIRONMENT_KEYS
+        }
+        findings = tuple(
+            IntrospectionFinding(
+                name=f"php.{key}",
+                value=values[key],
+                supported=values[key] is not None,
+                method="php -n -r with fixed code printing three PHP constants",
+                applicable_version=values["PHP_VERSION"] or version,
+                evidence_id=f"php-constant-{key.lower().replace('_', '-')}",
+                diagnostic=None if values[key] is not None else "Value unavailable.",
+            )
+            for key in ENVIRONMENT_KEYS
+        )
+        return values, findings, None
+
+    def _lint_check(
+        self, php_path: str, workdir: Path, version: str | None
+    ) -> BehavioralVerification:
+        (workdir / SMOKE_FILE).write_text(SMOKE_SOURCE, encoding="utf-8")
+        result = self._run(php_path, ("-n", "-l", SMOKE_FILE), workdir)
+        if result.timed_out or result.output_limit_exceeded or result.exit_code is None:
+            status = VerificationStatus.INDETERMINATE
+        elif result.exit_code == 0:
+            status = VerificationStatus.PASSED
+        else:
+            status = VerificationStatus.FAILED
+        return BehavioralVerification(
+            verification_id="php-generated-lint-v1",
+            claim="The installed PHP interpreter can parse a generated PHP file.",
+            language_id="php",
+            language_version=version,
+            toolchain_id="php",
+            fixture_id="php-generated-typed-function-v1",
+            execution_method=(
+                "php -n -l on a built-in generated file in a temporary directory; "
+                "no project or student source is read or executed"
+            ),
+            expected_result="php -l reports no syntax errors.",
+            actual_result={
+                VerificationStatus.PASSED: "No syntax errors detected.",
+                VerificationStatus.FAILED: "php -l reported an error.",
+                VerificationStatus.INDETERMINATE: "php -l timed out or overflowed.",
+            }[status],
+            status=status,
+            output=_combined(result)[:16_384],
+            observed_at=_now(),
+        )
+
+    def _run(
+        self,
+        executable: str,
+        arguments: tuple[str, ...],
+        workdir: Path,
+        environment: dict[str, str] | None = None,
+    ) -> ProcessResult:
+        try:
+            return self.process_executor.run(
+                ProcessRequest(
+                    executable=executable,
+                    arguments=arguments,
+                    working_directory=workdir,
+                    timeout_seconds=self.timeout_seconds,
+                    output_limit_bytes=self.output_limit_bytes,
+                    environment=environment,
+                )
+            )
+        except OSError as exc:
+            return ProcessResult("", str(exc), 127, 0.0)
 
     def documentation_sources(self) -> tuple[DocumentationSource, ...]:
         return php_documentation_sources()
+
+
+def parse_composer_manifest(project_path: Path) -> dict[str, object]:
+    """Read require.php from a bounded composer.json; never follow a link."""
+    manifest = project_path / "composer.json"
+
+    def unread(reason: str, found: bool = True) -> dict[str, object]:
+        return {"manifest_found": found, "php_constraint": None, "diagnostic": reason}
+
+    if manifest.is_symlink():
+        return unread("composer.json is a symbolic link and was not read.")
+    if not manifest.is_file():
+        return unread(
+            "No composer.json was found; the project's PHP version is unknown.",
+            found=False,
+        )
+    try:
+        if manifest.stat().st_size > MAX_MANIFEST_BYTES:
+            return unread("composer.json exceeds the 1 MiB inspection limit.")
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError, RecursionError) as exc:
+        return unread(f"composer.json could not be read: {exc}")
+    if not isinstance(data, dict):
+        return unread("composer.json is not a JSON object.")
+    require = data.get("require")
+    if require is None:
+        return unread("composer.json does not require a PHP version.")
+    if not isinstance(require, dict):
+        return unread("composer.json's require is not an object.")
+    if "php" not in require:
+        return unread("composer.json does not require a PHP version.")
+    constraint = require["php"]
+    if not isinstance(constraint, str):
+        return unread("composer.json's require.php is not a string.")
+    return {"manifest_found": True, "php_constraint": constraint}
+
+
+def _compatibility(
+    version: str | None, constraint: str | None
+) -> tuple[bool | None, str | None]:
+    """Whether a version meets the constraint; None when that is unknown."""
+    if version is None or constraint is None:
+        return None, None
+    try:
+        return satisfies(version, constraint), None
+    except UnsupportedConstraintError as exc:
+        return None, (
+            f"The composer.json PHP constraint {constraint!r} could not be "
+            f"evaluated: {exc}"
+        )
+
+
+def _versioned_executables(
+    active_path: str | None, project_path: Path
+) -> tuple[str, ...]:
+    """php8.3-style interpreters on PATH, outside the project, not the active one."""
+    paths: list[str] = []
+    active = Path(active_path).resolve() if active_path else None
+    project_root = project_path.resolve()
+    for raw_directory in os.environ.get("PATH", "").split(os.pathsep):
+        directory = Path(raw_directory).expanduser()
+        if not raw_directory or not directory.is_absolute():
+            continue
+        try:
+            resolved_directory = directory.resolve()
+            if resolved_directory.is_relative_to(project_root):
+                continue
+            for candidate in sorted(resolved_directory.iterdir()):
+                if not VERSIONED_PHP.fullmatch(candidate.name):
+                    continue
+                if not candidate.is_file() or not os.access(candidate, os.X_OK):
+                    continue
+                resolved = candidate.resolve()
+                if resolved != active and not resolved.is_relative_to(project_root):
+                    paths.append(str(resolved))
+        except OSError:
+            continue
+    return tuple(dict.fromkeys(paths))
+
+
+def _record(
+    tool_id: str,
+    name: str,
+    category: ToolCategory,
+    executable: str,
+    path: str | None,
+    version: str | None,
+    status: ToolStatus,
+    method: str,
+    diagnostic: str | None = None,
+) -> ToolchainRecord:
+    return ToolchainRecord(
+        tool_id=tool_id,
+        name=name,
+        category=category,
+        executable=executable,
+        executable_path=path,
+        status=status,
+        version=version,
+        version_method=method,
+        detected_at=_now(),
+        diagnostic=diagnostic,
+    )
+
+
+def _replace_status(
+    record: ToolchainRecord, status: ToolStatus, diagnostic: str
+) -> ToolchainRecord:
+    return _record(
+        record.tool_id,
+        record.name,
+        record.category,
+        record.executable,
+        record.executable_path,
+        record.version,
+        status,
+        record.version_method,
+        diagnostic,
+    )
+
+
+def _derived(primary: ToolchainRecord, tool_id: str, name: str) -> ToolchainRecord:
+    return _record(
+        tool_id,
+        name,
+        ToolCategory.STATIC_ANALYZER,
+        primary.executable,
+        primary.executable_path,
+        primary.version,
+        primary.status,
+        "The php executable and php -n --version",
+        primary.diagnostic,
+    )
+
+
+def _status(result: ProcessResult, version: str | None) -> ToolStatus:
+    if version:
+        return ToolStatus.AVAILABLE
+    if result.exit_code not in (0, None) or result.timed_out:
+        return ToolStatus.FAILED
+    return ToolStatus.VERSION_UNKNOWN
+
+
+def _combined(result: ProcessResult) -> str:
+    parts = (result.standard_output, result.standard_error)
+    return "\n".join(part for part in parts if part).strip()
+
+
+def _diagnostic(result: ProcessResult) -> str:
+    if result.timed_out:
+        return "command timed out"
+    if result.output_limit_exceeded:
+        return "command output exceeded the configured limit"
+    output = _combined(result)
+    return f"exit status {result.exit_code}" + (f": {output[:512]}" if output else "")
 
 
 def _now() -> str:
