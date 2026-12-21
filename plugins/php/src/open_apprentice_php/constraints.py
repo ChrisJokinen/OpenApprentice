@@ -46,6 +46,10 @@ def _parse_group(group: str) -> Check:
     hyphen = _HYPHEN.fullmatch(group)
     if hyphen:
         return _hyphen_range(hyphen.group(1), hyphen.group(2))
+    if re.search(r"^,|,$|,\s*,", group.strip()):
+        raise UnsupportedConstraintError(f"Stray comma in {group!r}.")
+    if re.search(r"[<>=!~^]\s+[<>=!~^]", group):
+        raise UnsupportedConstraintError(f"Operator split by a space in {group!r}.")
     # Composer allows a space between an operator and its version.
     joined = re.sub(r"(>=|<=|==|!=|>|<|=|\^|~)\s+", r"\1", group)
     terms = [term for term in re.split(r"\s*,\s*|\s+", joined) if term]
