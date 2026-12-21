@@ -37,7 +37,9 @@ def summarize_teamcity(output: str) -> TestRunSummary:
     locations: dict[str, str] = {}
     suites: list[str] = []
     timed_out = False
-    for line in output.splitlines():
+    # Lines end at LF only: splitlines() would also split at characters such
+    # as U+2028 inside a message, losing the testFailed event they belong to.
+    for line in output.split("\n"):
         stripped = line.strip()
         if stripped == TIMED_OUT_MARKER:
             timed_out = True

@@ -124,3 +124,15 @@ def test_teamcity_escapes_are_decoded() -> None:
 
     assert summary.failed_tests == ("T::it's [x] a|b",)
     assert "line\nnext é" in summary.diagnostics
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\x85", "\x0c", "\x1e"])
+def test_a_unicode_line_separator_in_a_message_keeps_the_failure(
+    separator: str,
+) -> None:
+    output = _fixture("failed").replace("identical.", f"identical.{separator}more")
+
+    summary = summarize_teamcity(output)
+
+    assert summary.status == TestOutcome.FAILED
+    assert summary.failed_tests == ("Tests\\FailingTest::testFails",)
