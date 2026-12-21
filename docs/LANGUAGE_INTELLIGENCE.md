@@ -276,9 +276,8 @@ this repository under [`plugins/php/`](../plugins/php/README.md) and
 installed with `python -m pip install ./plugins/php` (FEATURE-042). The core
 never imports it; a test fails the build if a core module names it. It
 declares contract version 2 with identification, toolchain detection,
-project inspection, and documentation sources. It does not yet run tests
-(WORK-024), and no PHP knowledge model, curriculum, or taxonomy exists yet
-(WORK-025).
+project inspection, documentation sources, and test execution (FEATURE-044).
+No PHP knowledge model, curriculum, or taxonomy exists yet (WORK-025).
 
 | Concern | What the adapter does |
 | --- | --- |
@@ -288,6 +287,7 @@ project inspection, and documentation sources. It does not yet run tests
 | Compatibility | Each interpreter is checked against the constraint using Composer's syntax (`^`, `~`, `8.2.*`, comparisons, `8.1 - 8.3`, AND by space or comma, OR by `\|\|`). One that does not satisfy it is `incompatible` and reported as a conflict. A constraint the adapter cannot read, such as one with a stability flag, a stray comma, or an operator split by a space, is an unresolved question, never a guess. A pre-release interpreter is recorded with its marker (`8.4.0RC1`) and not judged against the constraint; a distribution build suffix such as `-1ubuntu2.19` is not a pre-release. |
 | Introspection | `PHP_VERSION`, `PHP_OS_FAMILY`, and `PHP_INT_SIZE`, printed by fixed code through `php -n -r`. |
 | Verification | `php -n -l` on a generated file; no project file is read by PHP or executed. |
+| Test execution | PHPUnit in the official `composer` image pinned by digest, which carries one PHP version (8.5); see [Running tests in the sandbox](ASSESSMENT_SPECIFICATION.md#running-tests-in-the-sandbox). |
 | Documentation | The PHP Manual, its language reference, and its migration guides (CC BY 3.0, the PHP Documentation Group), and the PHP 8 ChangeLog and the RFC wiki (license not asserted, cited by link only). PHP has no maintained formal specification, so none is registered. |
 
 Every command runs from a new temporary directory, never the project. A
@@ -305,8 +305,8 @@ learner's normal PHP configuration to start.
 ## Known limitations
 
 - Go is the only built-in adapter. PHP is an installable plugin covering
-  discovery and documentation sources only: it cannot run tests, and there is
-  no PHP learning content.
+  discovery, documentation sources, and test execution on one PHP version;
+  there is no PHP learning content.
 - Go package/module metadata and selected environment keys are collected,
   not a complete compiler capability matrix or language feature database.
 - Go source version applicability is not yet resolved to individual retrieved

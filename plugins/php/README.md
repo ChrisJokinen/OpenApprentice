@@ -20,8 +20,13 @@ never runs a project file. What it does and does not do is described in
 An installed adapter is code that OpenApprentice runs; install it only from
 a source you trust.
 
-The adapter ships no learning content. Running PHP tests in the sandbox and
-a PHP content package are planned separately.
+It also runs a project's PHPUnit tests in the container sandbox, on the PHP
+version of its pinned image; the project must commit a `composer.lock` that
+includes `phpunit/phpunit`. Download the image first with
+`apprentice sandbox pull php`.
+
+The adapter ships no learning content; a PHP content package is planned
+separately.
 
 Licensed under the MIT License, as the rest of OpenApprentice's code
 ([LICENSE](../../LICENSE)).
