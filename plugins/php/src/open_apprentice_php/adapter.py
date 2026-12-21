@@ -14,7 +14,7 @@ import os
 import re
 import shutil
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -50,7 +50,12 @@ from open_apprentice.providers.process import (
 from open_apprentice_php.constraints import UnsupportedConstraintError, satisfies
 
 MAX_MANIFEST_BYTES = 1_048_576
-PHP_VERSION_PATTERN = re.compile(r"^PHP (\d+\.\d+\.\d+)", re.MULTILINE)
+# A pre-release marker stays part of the version (8.4.0RC1); a distribution
+# build suffix such as -1ubuntu2.19 does not.
+PHP_VERSION_PATTERN = re.compile(
+    r"^PHP (\d+\.\d+\.\d+(?:-?(?i:alpha|beta|RC|dev)\d*)?)", re.MULTILINE
+)
+PRE_RELEASE = re.compile(r"\d(?:-?(?i:alpha|beta|RC|dev)\d*)$")
 COMPOSER_VERSION_PATTERN = re.compile(r"Composer version (\d+\.\d+\.\d+)")
 # Debian names side-by-side interpreters php8.3, Alpine php83.
 VERSIONED_PHP = re.compile(r"php\d+(?:\.\d+)?")
@@ -153,6 +158,7 @@ class PhpLanguageAdapter:
                 )
                 for path in versioned
             ]
+            alternates = _distinct_ids(alternates)
             composer = self._composer(composer_path, session, composer_inside)
             ready = primary.status == ToolStatus.AVAILABLE and php_path is not None
             environment: dict[str, str | None] = dict.fromkeys(ENVIRONMENT_KEYS)
@@ -550,6 +556,11 @@ def _compatibility(
     """Whether a version meets the constraint; None when that is unknown."""
     if version is None or constraint is None:
         return None, None
+    if PRE_RELEASE.search(version):
+        return None, (
+            f"PHP {version} is a pre-release; its compatibility with the "
+            f"composer.json constraint {constraint} is not judged."
+        )
     try:
         return satisfies(version, constraint), None
     except UnsupportedConstraintError as exc:
@@ -565,14 +576,20 @@ def _outside_project(
     """The path if it may run, else None and how it is shown: <project>/..."""
     if path is None:
         return None, None
-    project_root = project_path.resolve()
-    for candidate in (Path(path).absolute(), Path(path).resolve()):
-        if candidate.is_relative_to(project_root):
-            shown = candidate.relative_to(project_root).as_posix()
-            return None, f"<project>/{shown}"
+    given = Path(path).absolute()
+    # Both spellings of the project, and of the executable: as given, with
+    # its folders resolved (a project link keeps its name), and fully
+    # resolved. A linked folder above the project must not hide its files.
+    roots = (project_path.absolute(), project_path.resolve())
+    candidates = (given, given.parent.resolve() / given.name, given.resolve())
+    for candidate in candidates:
+        for root in roots:
+            if candidate.is_relative_to(root):
+                shown = candidate.relative_to(root).as_posix()
+                return None, f"<project>/{shown}"
     # which() may return a path relative to the current directory; commands
     # run elsewhere, so run exactly the file that was checked.
-    return str(Path(path).absolute()), None
+    return str(given), None
 
 
 def _search_path(project_path: Path) -> str:
@@ -601,6 +618,7 @@ def _versioned_executables(
 ) -> tuple[str, ...]:
     """php8.3-style interpreters on PATH, outside the project, not the active one."""
     paths: list[str] = []
+    seen: set[Path] = set()
     active = Path(active_path).resolve() if active_path else None
     project_root = project_path.resolve()
     for raw_directory in os.environ.get("PATH", "").split(os.pathsep):
@@ -617,11 +635,35 @@ def _versioned_executables(
                 if not candidate.is_file() or not os.access(candidate, os.X_OK):
                     continue
                 resolved = candidate.resolve()
-                if resolved != active and not resolved.is_relative_to(project_root):
-                    paths.append(str(resolved))
+                if resolved == active or resolved in seen:
+                    continue
+                if resolved.is_relative_to(project_root):
+                    continue
+                seen.add(resolved)
+                # Run and label it by the name PATH found, such as php8.2,
+                # even when it links to a file named php; run it from the
+                # folder that was checked, never through a project link.
+                paths.append(str(candidate))
         except OSError:
             continue
-    return tuple(dict.fromkeys(paths))
+    return tuple(paths)
+
+
+def _distinct_ids(records: list[ToolchainRecord]) -> list[ToolchainRecord]:
+    """Give interpreters that report the same version distinct tool ids."""
+    taken: set[str] = set()
+    distinct: list[ToolchainRecord] = []
+    for record in records:
+        tool_id = record.tool_id
+        if tool_id in taken:
+            name = Path(record.executable_path or record.executable).name
+            tool_id = f"{tool_id}-{re.sub(r'[^a-zA-Z0-9]+', '-', name).strip('-')}"
+            base, count = tool_id, 2
+            while tool_id in taken:
+                tool_id, count = f"{base}-{count}", count + 1
+        taken.add(tool_id)
+        distinct.append(replace(record, tool_id=tool_id))
+    return distinct
 
 
 def _record(

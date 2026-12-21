@@ -462,3 +462,133 @@ def test_constraint_with_an_oversized_number_is_unreadable_not_a_crash(
     assert any(
         "could not be evaluated" in item for item in inspection.unresolved_questions
     )
+
+
+# FEATURE-043: ids, labels, and pre-releases.
+
+
+def test_same_version_interpreters_get_distinct_ids(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    first = _bin(tmp_path, monkeypatch, "php", "php8.3", "php83")
+    second = tmp_path / "other"
+    second.mkdir()
+    (second / "php8.3").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    (second / "php8.3").chmod(0o755)
+    monkeypatch.setenv("PATH", os.pathsep.join([str(first), str(second)]))
+    adapter = PhpLanguageAdapter(
+        FakePhp({"php": "8.4.1", "php8.3": "8.3.6", "php83": "8.3.6"})
+    )
+
+    inspection = adapter.discover(_project(tmp_path, _requires("^8.4")))
+    report = adapter.report(inspection, "2026-12-20T00:00:00Z")
+    ids = [tool.tool_id for tool in inspection.toolchains]
+
+    side = [item for item in ids if item.startswith("php-side-by-side-")]
+    assert len(side) == 3 and len(set(side)) == 3, side
+    assert "php-side-by-side-8-3-6" in side
+    evidence_ids = [item.evidence_id for item in report.evidence]
+    assert len(evidence_ids) == len(set(evidence_ids))
+    assert len({item.evidence_ids for item in report.conflict_details}) == 3
+
+
+def test_linked_versioned_php_is_labelled_by_its_path_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    directory = _bin(tmp_path, monkeypatch, "php")
+    real = tmp_path / "opt" / "php" / "8.2" / "bin" / "php"
+    real.parent.mkdir(parents=True)
+    real.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    real.chmod(0o755)
+    (directory / "php8.2").symlink_to(real)
+    fake = FakePhp({"php": "8.3.6", "php8.2": "8.2.18"})
+
+    inspection = PhpLanguageAdapter(fake).discover(
+        _project(tmp_path, _requires("^8.3"))
+    )
+    tool = _tools(inspection)["php-side-by-side-8-2-18"]
+
+    assert tool.executable == "php8.2"  # type: ignore[attr-defined]
+    assert tool.name == "PHP interpreter (php8.2)"  # type: ignore[attr-defined]
+    assert inspection.conflicts == (
+        "PHP 8.2.18 (php8.2) does not satisfy the composer.json constraint ^8.3.",
+    )
+
+
+@pytest.mark.parametrize(
+    "version", ["8.4.0RC1", "8.4.0-dev", "8.4.0beta2", "8.4.0alpha1"]
+)
+def test_pre_release_is_recorded_and_not_judged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: str
+) -> None:
+    _bin(tmp_path, monkeypatch, "php")
+
+    inspection = PhpLanguageAdapter(FakePhp({"php": version})).discover(
+        _project(tmp_path, _requires("8.4.0"))
+    )
+
+    assert inspection.installed_version == version
+    assert _tools(inspection)["php"].status == ToolStatus.AVAILABLE  # type: ignore[attr-defined]
+    assert inspection.conflicts == ()
+    assert any("not judged" in item for item in inspection.unresolved_questions)
+
+
+def test_distribution_suffix_is_still_judged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _bin(tmp_path, monkeypatch, "php")
+
+    inspection = PhpLanguageAdapter(FakePhp({"php": "8.1.2-1ubuntu2.19"})).discover(
+        _project(tmp_path, _requires("^8.3"))
+    )
+
+    assert inspection.installed_version == "8.1.2"
+    assert _tools(inspection)["php"].status == ToolStatus.INCOMPATIBLE  # type: ignore[attr-defined]
+    assert not any("not judged" in item for item in inspection.unresolved_questions)
+
+
+def test_versioned_php_through_a_linked_project_folder_runs_the_checked_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A project folder on PATH that links outside must not be run through."""
+    outside = _bin(tmp_path, monkeypatch, "php", "php8.2")
+    project = _project(tmp_path, _requires("^8.2"))
+    (project / "bin").symlink_to(outside, target_is_directory=True)
+    monkeypatch.setenv("PATH", os.pathsep.join([str(project / "bin"), str(outside)]))
+    monkeypatch.setattr(
+        "open_apprentice_php.adapter.shutil.which",
+        lambda name: str(outside / name) if name == "php" else None,
+    )
+    fake = FakePhp({"php": "8.3.6", "php8.2": "8.2.18"})
+
+    PhpLanguageAdapter(fake).discover(project)
+    run = [Path(item.executable) for item in fake.requests]
+
+    assert outside / "php8.2" in run
+    assert not any(path.is_relative_to(project) for path in run), run
+
+
+def test_php_linked_from_a_project_reached_through_a_linked_folder_is_never_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With /alias -> /real, /alias/project/bin/php is still the project's."""
+    outside = _bin(tmp_path, monkeypatch, "php")
+    real = tmp_path / "real"
+    real.mkdir()
+    (tmp_path / "alias").symlink_to(real, target_is_directory=True)
+    project = tmp_path / "alias" / "project"
+    project.mkdir()
+    (project / "composer.json").write_text(json.dumps(_requires("^8.2")), "utf-8")
+    (project / "bin").mkdir()
+    (project / "bin" / "php").symlink_to(outside / "php")
+    monkeypatch.setenv("PATH", str(project / "bin"))
+    fake = FakePhp({"php": "8.3.6"})
+
+    inspection = PhpLanguageAdapter(fake).discover(project)
+
+    assert fake.requests == []
+    assert _tools(inspection)["php"].status == ToolStatus.NOT_EXECUTABLE  # type: ignore[attr-defined]
+    assert any(
+        "inside the project (<project>/bin/php)" in item
+        for item in inspection.unresolved_questions
+    ), inspection.unresolved_questions

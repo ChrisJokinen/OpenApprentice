@@ -727,3 +727,17 @@ work_017_php_adapter_session:
     - "Docs: LANGUAGE_INTELLIGENCE (The PHP adapter, limitations), DEVELOPMENT (repository map), CONTRIBUTING (setup), CLI_SPECIFICATION (stale 'no dynamic plugin loader' paragraph corrected), plugins/php/README.md. FEATURE-042 implemented, WORK-017 done, traceability row added."
     - "Final review: no Critical; fixed a php or composer found on PATH inside the project being run (Important) and introspection versions on suffixed distribution builds; four minors and the matching Go gap recorded as WORK-026."
   verification: "pytest -q (plugin installed): 963 passed, 11 skipped in 897.97s; the skip added is the real-PHP check, which passed in a python:3.12-slim container with Debian php8.4 and Composer (59 passed, OPEN_APPRENTICE_REQUIRE_PHP=1); ruff check and format --check clean; mypy src/open_apprentice plus the plugin clean (97 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors and lychee --offline OK on changed docs."
+
+work_026_adapter_follow_ups_session:
+  id: work-026-adapter-follow-ups-2026-12-20
+  branch: feature/work-026-adapter-discovery-follow-ups
+  feature: FEATURE-043
+  status: done
+  decisions: "Design approved by the developer 2026-12-20: pre-releases recorded and not judged (option a); no PATH sanitizing for Go commands. WORK-027 records the WORK-021 minors."
+  done:
+    - "Go: a go or gofmt found on PATH inside the project, by path or resolved file, is not_executable and never run, with an unresolved question; versioned go1.x resolving into the project is skipped; paths from relative PATH entries are made absolute before running."
+    - "PHP: distinct side-by-side ids for same-version interpreters; labels and execution by PATH name, deduplicated by resolved file; pre-release versions recorded and not judged; constraints with stray commas or split operators refused."
+    - "Final review: no Critical; fixed a relative-PATH go running the project's bin/go and the gofmt question lost when go is unusable; five minors recorded as WORK-028."
+    - "Docs: LANGUAGE_INTELLIGENCE. FEATURE-043 implemented, WORK-026 done, traceability row added."
+  verification: "pytest -q (plugin installed): 987 passed, 11 skipped in 646.30s; real-PHP check in python:3.12-slim with Debian php8.4 and Composer: 78 passed (before the Go-only review fixes); ruff check and format --check clean; mypy core plus plugin clean (97 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors; lychee --offline OK."
+

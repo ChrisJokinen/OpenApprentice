@@ -1,0 +1,71 @@
+id: FEATURE-043
+name: "Language adapter discovery follow-ups"
+status: implemented
+approval: approved          # design approved by the developer 2026-12-20
+created: "2026-12-20"
+work_item: WORK-026
+
+purpose: >
+  Close the gaps the FEATURE-042 review found: the built-in Go adapter must
+  never run a go or gofmt that lives inside the project, as the PHP adapter
+  already refuses, and the PHP adapter must report identical-version
+  interpreters, linked interpreters, pre-release builds, and malformed
+  constraints without guessing.
+
+charter_success_criteria: [2]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: []
+review: "Design approved by the developer on 2026-12-20, with pre-releases recorded and not judged (option a)."
+
+applicable_rules:
+  security: [SECURITY-006]
+  architecture: [ARCH-003]
+
+design: >
+  Go: a go or gofmt that PATH resolves inside the project, by its path or
+  its resolved file, is recorded as not executable with the reason as an
+  unresolved question and is never run; a versioned go1.x whose resolved
+  file is inside the project is skipped. Go commands keep their PATH,
+  because Go discovery looks nothing up on it. PHP: a side-by-side
+  interpreter whose version id is taken gains its file name as a suffix;
+  versioned interpreters are labelled and run by the name PATH found, and
+  deduplicated by resolved file; a version with a pre-release marker
+  (alpha, beta, RC, dev) is recorded with it, such as 8.4.0RC1, and not
+  judged against the constraint, with an unresolved question saying so;
+  distribution suffixes such as -1ubuntu2.19 are unchanged; a constraint
+  with a leading, trailing, or doubled comma, or an operator split by a
+  space, is refused as unreadable.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a go or gofmt that PATH finds inside the project"
+    when: "Go is discovered"
+    then: "it is not run, its record is not_executable, and an unresolved question names it"
+  - id: AC-2
+    given: "a versioned go1.x on PATH whose resolved file is inside the project"
+    when: "Go is discovered"
+    then: "it is not run"
+  - id: AC-3
+    given: "two PHP interpreters that report the same version"
+    when: "PHP is discovered"
+    then: "their tool ids and evidence ids are distinct"
+  - id: AC-4
+    given: "a versioned php on PATH that links to a file named php"
+    when: "PHP is discovered"
+    then: "it is labelled by its PATH name and listed once"
+  - id: AC-5
+    given: "a PHP interpreter reporting a pre-release such as 8.4.0RC1"
+    when: "PHP is discovered against a constraint"
+    then: "its version is 8.4.0RC1, it is neither compatible nor incompatible, and an unresolved question says compatibility was not judged"
+  - id: AC-6
+    given: "a constraint such as '^8.1,', ',^8.1', '^8.1,,^8.2', or '> =8.1'"
+    when: "it is evaluated"
+    then: "it is refused as unreadable"
+
+out_of_scope:
+  - "Sanitizing PATH for Go commands."
+  - "Composer stability flags or ordering pre-releases."
+
+dependencies: [FEATURE-042]

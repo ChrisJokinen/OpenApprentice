@@ -20,6 +20,8 @@ from open_apprentice_php.constraints import UnsupportedConstraintError, satisfie
         (">=8.1 <8.4", ["8.1.0", "8.3.9"], ["8.0.9", "8.4.0"]),
         (">=8.1,<8.4", ["8.1.0", "8.3.9"], ["8.0.9", "8.4.0"]),
         (">=8.1, <8.4", ["8.3.9"], ["8.4.0"]),
+        (">=8.1 , <8.4", ["8.3.9"], ["8.4.0"]),
+        (">= 8.1", ["8.1.0"], ["8.0.9"]),
         (">8.1", ["8.1.1"], ["8.1.0"]),
         ("<=8.2", ["8.2.0"], ["8.2.1"]),
         ("8.1 - 8.3", ["8.1.0", "8.3.9"], ["8.0.9", "8.4.0"]),
@@ -45,7 +47,23 @@ def test_constraint_admits_and_rejects_versions(
 
 @pytest.mark.parametrize(
     "constraint",
-    ["", "   ", "^8.2@dev", "dev-main", ">=", "abc", "^8.2 ||", "8.1 -", "^^8"],
+    [
+        "",
+        "   ",
+        "^8.2@dev",
+        "dev-main",
+        ">=",
+        "abc",
+        "^8.2 ||",
+        "8.1 -",
+        "^^8",
+        "^8.1,",
+        ",^8.1",
+        "^8.1,,^8.2",
+        "^8.1, ,^8.2",
+        "> =8.1",
+        ">= =8.1",
+    ],
 )
 def test_unreadable_constraint_is_refused_not_guessed(constraint: str) -> None:
     with pytest.raises(UnsupportedConstraintError):

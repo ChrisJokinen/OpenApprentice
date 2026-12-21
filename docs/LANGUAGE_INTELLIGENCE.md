@@ -5,7 +5,8 @@
 The Language Intelligence Engine collects version-aware evidence consumed by
 the Section 8 Language Knowledge Model. It is not that model: it does not
 produce curricula, lessons, assignments, competency assessments, or student
-profiles. Go is the only implemented language adapter. Language registration
+profiles. Go is the only built-in language adapter; PHP is an installable
+plugin ([The PHP adapter](#the-php-adapter)). Language registration
 alone does not mean that discovery has run or that a language is fully
 discovered.
 
@@ -53,7 +54,10 @@ available, incompatible, and failed states. Go inspection records the active
 `go` version separately from the `go.mod` `go` and `toolchain` directives.
 Versioned Go executables found beside the active executable are inventoried
 but not selected automatically. A project/toolchain discrepancy is retained
-as a conflict rather than silently resolved.
+as a conflict rather than silently resolved. A `go` or `gofmt` that `PATH`
+finds inside the project, or that links to a file there, is recorded as not
+executable and never run; versioned executables that resolve into the
+project are skipped.
 
 Go inspection uses argument-list subprocess calls through the shared process
 executor with timeouts, output bounds, and a controlled environment. It uses
@@ -280,8 +284,8 @@ project inspection, and documentation sources. It does not yet run tests
 | --- | --- |
 | Identification | `composer.json` at the project root, or a top-level `.php` file. |
 | Declared version | `require.php` from `composer.json`, read only if it is a regular file of at most 1 MiB, exactly as written. |
-| Toolchains | `php` and every versioned interpreter on `PATH` (`php8.3`, `php83`) outside the project, each with its version from `php -n --version`, plus `composer --version`. |
-| Compatibility | Each interpreter is checked against the constraint using Composer's syntax (`^`, `~`, `8.2.*`, comparisons, `8.1 - 8.3`, AND by space or comma, OR by `\|\|`). One that does not satisfy it is `incompatible` and reported as a conflict. A constraint the adapter cannot read, such as one with a stability flag, is an unresolved question, never a guess. |
+| Toolchains | `php` and every versioned interpreter on `PATH` (`php8.3`, `php83`) outside the project, labelled by the name `PATH` found and listed once per file, each with its version from `php -n --version`, plus `composer --version`. Two interpreters with the same version get distinct ids, the second suffixed with its file name. |
+| Compatibility | Each interpreter is checked against the constraint using Composer's syntax (`^`, `~`, `8.2.*`, comparisons, `8.1 - 8.3`, AND by space or comma, OR by `\|\|`). One that does not satisfy it is `incompatible` and reported as a conflict. A constraint the adapter cannot read, such as one with a stability flag, a stray comma, or an operator split by a space, is an unresolved question, never a guess. A pre-release interpreter is recorded with its marker (`8.4.0RC1`) and not judged against the constraint; a distribution build suffix such as `-1ubuntu2.19` is not a pre-release. |
 | Introspection | `PHP_VERSION`, `PHP_OS_FAMILY`, and `PHP_INT_SIZE`, printed by fixed code through `php -n -r`. |
 | Verification | `php -n -l` on a generated file; no project file is read by PHP or executed. |
 | Documentation | The PHP Manual, its language reference, and its migration guides (CC BY 3.0, the PHP Documentation Group), and the PHP 8 ChangeLog and the RFC wiki (license not asserted, cited by link only). PHP has no maintained formal specification, so none is registered. |
