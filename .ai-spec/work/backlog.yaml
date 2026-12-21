@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-20"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-029
+  next_free_id: WORK-030
 
 items:
   - id: WORK-001
@@ -272,8 +272,9 @@ items:
     rules: [SECURITY-007, ARCH-003]
     blocked_by: []
     depends_on: [WORK-017]
-    status: proposed
-    note: "To decide first: the pinned php images per version, how composer install runs in the network-allowed prepare step without running Composer scripts or plugins, and how PHPUnit's JUnit or TeamCity output is summarized."
+    status: done
+    feature: FEATURE-044
+    note: "Decided in FEATURE-044 (2026-12-21): one composer image pinned by digest (PHP 8.5), because the php images cannot unpack Composer packages; composer.lock with phpunit/phpunit required; composer install --no-scripts --no-plugins into /deps; PHPUnit TeamCity output. Several PHP versions wait for WORK-025 (approach B: a separate prepare image)."
 
   - id: WORK-025
     title: PHP content package
@@ -315,4 +316,13 @@ items:
     depends_on: [WORK-026]
     status: proposed
     note: "Candidates: the pre-release marker has no right boundary, so a suffix such as -devuan1 would read as -dev; two same-version interpreters with the same file name in different folders have identical labels and conflict text; the PHP probe version_pattern used by environment detection reports an RC build as 8.4.0; suffixed side-by-side ids depend on PATH order; LANGUAGE_INTELLIGENCE does not mention the -2 counter for a third same-name interpreter."
+  - id: WORK-029
+    title: PHP test execution follow-ups
+    why: "Findings from the FEATURE-044 final review, none giving a false pass. Deferred when WORK-024 closed."
+    success_criteria: [7]
+    rules: [SECURITY-007, ARCH-004]
+    blocked_by: []
+    depends_on: [WORK-024]
+    status: proposed
+    note: "Candidates: an --unisolated host run is refused for any PHP version but the pinned 8.5, because the plan is built before the run branches (decide with WORK-025's versions); PHPUnit exiting 1 without a testFailed line (failOnWarning, runner warnings) is recorded as an untrusted result without PHPUnit's WARNINGS! summary; the timeout marker needs GNU timeout's exit 124, so BusyBox timeout on a host gives an execution failure; a composer.lock that is a directory is reported as missing; a lock entry without a dist falls back to a git or Mercurial source clone, which is not refused."
 

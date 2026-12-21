@@ -426,4 +426,16 @@ links:
       - plugins/php/tests/test_php_discovery.py
       - plugins/php/tests/test_php_constraints.py
     status: implemented
+  - feature: FEATURE-044
+    code:
+      - plugins/php/src/open_apprentice_php/adapter.py
+      - plugins/php/src/open_apprentice_php/teamcity.py
+      - src/open_apprentice/assessment/recording.py
+      - .github/workflows/ci.yml
+    tests:
+      - plugins/php/tests/test_php_teamcity.py
+      - plugins/php/tests/test_php_test_execution.py
+      - plugins/php/tests/test_php_sandbox.py
+      - plugins/php/tests/test_php_plugin.py
+    status: implemented
 

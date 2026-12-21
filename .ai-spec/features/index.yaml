@@ -11,7 +11,7 @@
 metadata:
   backfilled_on: "2026-12-08"
   method: "Merge history (pull requests 4-15), section specifications, and ADRs."
-  next_free_id: FEATURE-044
+  next_free_id: FEATURE-045
 
 features:
   - id: FEATURE-004

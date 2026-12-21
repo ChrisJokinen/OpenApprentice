@@ -285,6 +285,32 @@ Each guarantee is checked against a real runtime by
 `tests/sandbox/test_guarantees.py`, which continuous integration runs with
 Docker and rootless Podman (SECURITY-007).
 
+PHP tests run the same way with the PHP adapter plugin (FEATURE-044), with
+these differences:
+
+- The image is the official `composer` image pinned by digest, because the
+  `php` images cannot unpack Composer packages. It carries one PHP version
+  (8.5); an attempt for another version is refused.
+  `apprentice sandbox pull php` downloads it.
+- The project must commit a `composer.lock` that includes
+  `phpunit/phpunit`; otherwise the run is refused before anything starts.
+- The dependency step runs `composer install --no-scripts --no-plugins`
+  with network, installing into `/deps`, so Composer scripts and plugins do
+  not run while the network is on. A lock entry without a dist archive
+  falls back to cloning its source with git or Mercurial; that fallback is
+  not restricted. Packages come from Packagist and the download addresses in
+  the lock file, pinned to exact versions and commits. Unlike Go's checksum
+  database, Composer has no central record of package checksums, and many
+  lock entries carry none.
+- The tests run offline with `php vendor/bin/phpunit --teamcity` under
+  `timeout`, the copy's `vendor` replaced by a link to the prepared one so
+  the project's `phpunit.xml` bootstrap finds it. The status comes from
+  PHPUnit's TeamCity lines: a failed or erroring test is `failed`, no tests
+  is `not_run`, and output that stops before the suites finish is
+  `execution_failure`.
+- `plugins/php/tests/test_php_sandbox.py` runs passing, failing, and
+  offline PHPUnit projects in the real sandbox in continuous integration.
+
 Without a usable container runtime, `--unisolated` runs the learner's own
 project on the host against a disposable copy, using the host toolchain. The
 record has `isolation: none` and a limitation stating that the run had

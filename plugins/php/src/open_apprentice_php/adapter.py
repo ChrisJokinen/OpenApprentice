@@ -18,12 +18,16 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
+from open_apprentice.errors import InvalidInputError
 from open_apprentice.language_intelligence.contract import (
     CONTRACT_VERSION,
     AdapterCapability,
     InspectionReport,
     LanguageInspection,
     LanguageMarkers,
+    SandboxImage,
+    TestExecutionPlan,
+    TestRunSummary,
     ToolchainProbe,
 )
 from open_apprentice.language_intelligence.models import (
@@ -48,8 +52,56 @@ from open_apprentice.providers.process import (
     SubprocessExecutor,
 )
 from open_apprentice_php.constraints import UnsupportedConstraintError, satisfies
+from open_apprentice_php.teamcity import TIMED_OUT_MARKER, summarize_teamcity
 
 MAX_MANIFEST_BYTES = 1_048_576
+# Lock files list every package with its metadata, so they run larger.
+MAX_LOCK_BYTES = 8 * 1_048_576
+
+# The official composer image pinned by digest (FEATURE-044): it carries the
+# zip extension, unzip, and git that Composer needs, which the php images
+# lack, and one PHP version. Each change is reviewed in a pull request.
+PHP_SANDBOX_IMAGES = (
+    SandboxImage(
+        repository="docker.io/library/composer",
+        tag="2.11.4",
+        digest="sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e",
+        toolchain_version="PHP 8.5.14",
+    ),
+)
+PHP_TEST_METHOD = "phpunit"
+# Runs PHPUnit from the project copy. In the sandbox the copy's vendor is
+# replaced by a link to the one prepared in /deps, so the project's own
+# phpunit.xml bootstrap finds it; on the learner's machine their own vendor
+# is used. When timeout stops PHPUnit, one marker line says so.
+PHPUNIT_WRAPPER = f"""\
+if [ -n "${{OPEN_APPRENTICE_VENDOR:-}}" ]; then
+  rm -rf vendor && ln -s "$OPEN_APPRENTICE_VENDOR" vendor || exit 3
+fi
+if command -v timeout >/dev/null 2>&1; then
+  timeout "$1" php vendor/bin/phpunit --teamcity
+  status=$?
+  [ "$status" -eq 124 ] && echo '{TIMED_OUT_MARKER}'
+  exit "$status"
+fi
+exec php vendor/bin/phpunit --teamcity
+"""
+_PREPARE_COMMAND = (
+    "composer",
+    "install",
+    "--no-scripts",
+    "--no-plugins",
+    "--no-interaction",
+    "--no-progress",
+    "--prefer-dist",
+)
+_PREPARE_ENVIRONMENT = {
+    "COMPOSER_VENDOR_DIR": "/deps/vendor",
+    "COMPOSER_BIN_DIR": "/deps/vendor/bin",
+    "COMPOSER_HOME": "/tmp/composer",
+    "COMPOSER_CACHE_DIR": "/tmp/composer-cache",
+    "HOME": "/tmp",
+}
 # A pre-release marker stays part of the version (8.4.0RC1); a distribution
 # build suffix such as -1ubuntu2.19 does not.
 PHP_VERSION_PATTERN = re.compile(
@@ -96,6 +148,7 @@ class PhpLanguageAdapter:
             AdapterCapability.TOOLCHAIN_DETECTION,
             AdapterCapability.PROJECT_INSPECTION,
             AdapterCapability.DOCUMENTATION_SOURCES,
+            AdapterCapability.TEST_EXECUTION,
         }
     )
     markers = LanguageMarkers(
@@ -511,6 +564,27 @@ class PhpLanguageAdapter:
         except OSError as exc:
             return ProcessResult("", str(exc), 127, 0.0)
 
+    def sandbox_images(self) -> tuple[SandboxImage, ...]:
+        return PHP_SANDBOX_IMAGES
+
+    def test_execution_plan(
+        self, language_version: str, project_path: Path, timeout_seconds: int
+    ) -> TestExecutionPlan:
+        image = _sandbox_image(language_version)
+        _require_phpunit_lock(project_path)
+        return TestExecutionPlan(
+            method=PHP_TEST_METHOD,
+            image=image,
+            test_command=("sh", "-c", PHPUNIT_WRAPPER, "sh", f"{timeout_seconds}s"),
+            test_environment={"OPEN_APPRENTICE_VENDOR": "/deps/vendor", "HOME": "/tmp"},
+            # With network; no scripts or plugins, so no project code runs.
+            prepare_command=_PREPARE_COMMAND,
+            prepare_environment=dict(_PREPARE_ENVIRONMENT),
+        )
+
+    def summarize_test_output(self, output: str) -> TestRunSummary:
+        return summarize_teamcity(output)
+
     def documentation_sources(self) -> tuple[DocumentationSource, ...]:
         return php_documentation_sources()
 
@@ -820,4 +894,48 @@ def php_documentation_sources() -> tuple[DocumentationSource, ...]:
             attribution,
             restriction,
         ) in definitions
+    )
+
+
+def _sandbox_image(language_version: str) -> SandboxImage:
+    """The pinned image for a version such as 8.5, 8.5.14, or PHP 8.5."""
+    version = re.sub(r"^\D+", "", language_version.strip())
+    for image in PHP_SANDBOX_IMAGES:
+        pinned = re.sub(r"^\D+", "", image.toolchain_version)
+        if version and (pinned == version or pinned.startswith(version + ".")):
+            return image
+    available = ", ".join(image.toolchain_version for image in PHP_SANDBOX_IMAGES)
+    raise InvalidInputError(
+        f"No sandbox image is pinned for PHP {language_version!r}; pinned: {available}."
+    )
+
+
+def _require_phpunit_lock(project_path: Path) -> None:
+    """Refuse unless composer.lock, read without running anything, has PHPUnit."""
+    lock = project_path / "composer.lock"
+    if lock.is_symlink():
+        raise InvalidInputError("composer.lock is a symbolic link and was not read.")
+    if not lock.is_file():
+        raise InvalidInputError(
+            "The project has no composer.lock; commit composer.lock so the sandbox "
+            "installs the exact dependencies the tests were written against."
+        )
+    try:
+        if lock.stat().st_size > MAX_LOCK_BYTES:
+            raise InvalidInputError("composer.lock exceeds the 8 MiB inspection limit.")
+        data = json.loads(lock.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError, RecursionError) as exc:
+        raise InvalidInputError(f"composer.lock could not be read: {exc}") from exc
+    if not isinstance(data, dict):
+        raise InvalidInputError("composer.lock is not a JSON object.")
+    for key in ("packages", "packages-dev"):
+        packages = data.get(key)
+        if isinstance(packages, list) and any(
+            isinstance(item, dict) and item.get("name") == "phpunit/phpunit"
+            for item in packages
+        ):
+            return
+    raise InvalidInputError(
+        "composer.lock does not include phpunit/phpunit; add it with "
+        "`composer require --dev phpunit/phpunit`."
     )

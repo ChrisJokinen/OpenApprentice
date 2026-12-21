@@ -1,0 +1,21 @@
+PHPUnit 13.5.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+
+##teamcity[testCount count='1' flowId='9']
+##teamcity[testSuiteStarted name='Tests\ErroringTest' locationHint='php_qn:///app/tests/ErroringTest.php::\Tests\ErroringTest' flowId='9']
+##teamcity[testStarted name='testThrows' locationHint='php_qn:///app/tests/ErroringTest.php::\Tests\ErroringTest::testThrows' flowId='9']
+##teamcity[testFailed name='testThrows' message='RuntimeException: boom' details='/app/tests/ErroringTest.php:5|n' duration='0' flowId='9']
+##teamcity[testFinished name='testThrows' duration='0' flowId='9']
+##teamcity[testSuiteFinished name='Tests\ErroringTest' flowId='9']
+Time: 00:00.001, Memory: 22.00 MB
+
+There was 1 error:
+
+1) Tests\ErroringTest::testThrows
+RuntimeException: boom
+
+/app/tests/ErroringTest.php:5
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
