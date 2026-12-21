@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "package_id": "php-content",
+  "version": "0.1.0",
+  "name": "PHP content",
+  "description": "PHP learning content for OpenApprentice. Version 0.1.0 is layer 1: a cited knowledge model of the PHP 8.0 to 8.5 language core.",
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+  ],
+  "requires_open_apprentice": "0.1.0",
+  "files": [
+    {
+      "path": "knowledge/php.json",
+      "sha256": "14b7319762c75c768c9e85056d069be37ae2e873708e2f4583b97b3c0d8e69c9"
+    }
+  ]
+}

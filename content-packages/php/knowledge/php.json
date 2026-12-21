@@ -1,0 +1,1919 @@
+{
+  "schema_version": 1,
+  "language": {
+    "language_id": "php",
+    "name": "PHP",
+    "description": "A widely used, open source, general-purpose scripting language especially suited for web development; code runs on the server and can be embedded in HTML.",
+    "language_family": null,
+    "paradigms": [
+      "imperative",
+      "procedural",
+      "object-oriented"
+    ],
+    "typing_classification": "dynamically typed; optional type declarations are checked at run time, coercively by default or strictly per file with declare(strict_types=1)",
+    "execution_model": "scripts run by the PHP interpreter (the PHP parser) as a web server module, through CGI, or from the command line",
+    "specification_status": "no maintained formal specification; the PHP Manual's language reference is the primary documentation",
+    "official_website": "https://www.php.net/",
+    "primary_documentation": [
+      "https://www.php.net/manual/en/langref.php",
+      "https://www.php.net/supported-versions.php"
+    ],
+    "known_implementations": [
+      "PHP"
+    ],
+    "current_versions": [
+      "8.5"
+    ],
+    "metadata_version": "0.1.0",
+    "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
+  },
+  "versions": [
+    {
+      "version_id": "8.0",
+      "release_date": null,
+      "support_status": "end_of_life",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "PHP"
+      ],
+      "documentation_refs": [
+        "php-supported-versions",
+        "php-eol",
+        "php-manual-langref",
+        "php-migration-80-new",
+        "php-migration-80-incompatible"
+      ],
+      "compatibility_notes": "php.net lists PHP 8.0 as end of life on 26 Nov 2023; the last release was 8.0.30."
+    },
+    {
+      "version_id": "8.1",
+      "release_date": null,
+      "support_status": "end_of_life",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "PHP"
+      ],
+      "documentation_refs": [
+        "php-supported-versions",
+        "php-eol",
+        "php-manual-langref",
+        "php-migration-81-new",
+        "php-migration-81-incompatible",
+        "php-migration-81-deprecated"
+      ],
+      "compatibility_notes": "php.net lists PHP 8.1 as end of life on 31 Dec 2025; the last release was 8.1.34."
+    },
+    {
+      "version_id": "8.2",
+      "release_date": "2022-12-08",
+      "support_status": "maintenance",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "PHP"
+      ],
+      "documentation_refs": [
+        "php-supported-versions",
+        "php-manual-langref",
+        "php-migration-82-new",
+        "php-migration-82-deprecated"
+      ],
+      "compatibility_notes": "Security fixes only until 31 Dec 2026, per php.net's supported versions page."
+    },
+    {
+      "version_id": "8.3",
+      "release_date": "2023-11-23",
+      "support_status": "maintenance",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "PHP"
+      ],
+      "documentation_refs": [
+        "php-supported-versions",
+        "php-manual-langref",
+        "php-migration-83-new",
+        "php-migration-83-incompatible",
+        "php-migration-83-deprecated"
+      ],
+      "compatibility_notes": "Security fixes only until 31 Dec 2027, per php.net's supported versions page."
+    },
+    {
+      "version_id": "8.4",
+      "release_date": "2024-11-21",
+      "support_status": "maintenance",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "PHP"
+      ],
+      "documentation_refs": [
+        "php-supported-versions",
+        "php-manual-langref",
+        "php-migration-84-new",
+        "php-migration-84-incompatible",
+        "php-migration-84-deprecated"
+      ],
+      "compatibility_notes": "Active support until 31 Dec 2026, then security fixes until 31 Dec 2028. Recorded as maintenance because 8.5 is the selected current version."
+    },
+    {
+      "version_id": "8.5",
+      "release_date": "2025-11-20",
+      "support_status": "current",
+      "specification_revision": null,
+      "applicable_implementations": [
+        "PHP"
+      ],
+      "documentation_refs": [
+        "php-supported-versions",
+        "php-manual-langref",
+        "php-migration-85-new",
+        "php-migration-85-incompatible",
+        "php-migration-85-deprecated"
+      ],
+      "compatibility_notes": "Selected current version: the version the OpenApprentice PHP sandbox runs (PHP 8.5.14). Active support until 31 Dec 2027. php.net also lists PHP 8.6 (released 19 Nov 2026), which this model does not cover."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "php-supported-versions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_supported_versions",
+      "source_url": "https://www.php.net/supported-versions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Supported versions table: initial release, active support, and security support dates for PHP 8.2 to 8.6.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-eol",
+      "source_type": "official_documentation",
+      "source_identifier": "php_eol",
+      "source_url": "https://www.php.net/eol.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.1",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Unsupported branches: end-of-life dates and last releases of PHP 8.0 and 8.1.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-introduction",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_introduction",
+      "source_url": "https://www.php.net/manual/en/introduction.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Introduction: what PHP is, server-side execution, and procedural or object-oriented style.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-langref",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_langref",
+      "source_url": "https://www.php.net/manual/en/langref.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Language Reference table of contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-types-intro",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_types_intro",
+      "source_url": "https://www.php.net/manual/en/language.types.intro.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Types, Introduction: the built-in types, dynamic typing, and get_debug_type().",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-type-declarations",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_type_declarations",
+      "source_url": "https://www.php.net/manual/en/language.types.declarations.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Type declarations: where types may be declared, the changelog, nullable, union, intersection, DNF, return-only types, mixed, and strict typing.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-type-juggling",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_type_juggling",
+      "source_url": "https://www.php.net/manual/en/language.types.type-juggling.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Type juggling: conversion contexts, coercive typing, union coercion order, and casts.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-numeric-strings",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_numeric_strings",
+      "source_url": "https://www.php.net/manual/en/language.types.numeric-strings.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Numeric strings: numeric, leading-numeric, and non-numeric strings and the PHP 8.0 behavior.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-integer",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_integer",
+      "source_url": "https://www.php.net/manual/en/language.types.integer.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Integers: size, literal syntax, overflow, integer division, and float-to-int conversion.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-float",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_float",
+      "source_url": "https://www.php.net/manual/en/language.types.float.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Floating point numbers: precision, comparison, and NAN.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-null",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_null",
+      "source_url": "https://www.php.net/manual/en/language.types.null.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "NULL: the unit type and the removed (unset) cast.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-object",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_object",
+      "source_url": "https://www.php.net/manual/en/language.types.object.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Objects: initialization and conversion to object.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-array",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_array",
+      "source_url": "https://www.php.net/manual/en/language.types.array.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Arrays: ordered maps, key casting, next-key rules, destructuring, unpacking, and copying.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-constants",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_constants",
+      "source_url": "https://www.php.net/manual/en/language.oop5.constants.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Class constants: visibility, final constants, typed constants, and dynamic fetch.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-80-new",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_80_new",
+      "source_url": "https://www.php.net/manual/en/migration80.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.0",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 7.4.x to PHP 8.0.x: new features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-80-incompatible",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_80_incompatible",
+      "source_url": "https://www.php.net/manual/en/migration80.incompatible.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.0",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 7.4.x to PHP 8.0.x: backward incompatible changes, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-81-new",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_81_new",
+      "source_url": "https://www.php.net/manual/en/migration81.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.1",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.0.x to PHP 8.1.x: new features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-81-incompatible",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_81_incompatible",
+      "source_url": "https://www.php.net/manual/en/migration81.incompatible.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.1",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.0.x to PHP 8.1.x: backward incompatible changes, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-81-deprecated",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_81_deprecated",
+      "source_url": "https://www.php.net/manual/en/migration81.deprecated.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.1",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.0.x to PHP 8.1.x: deprecated features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-82-new",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_82_new",
+      "source_url": "https://www.php.net/manual/en/migration82.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.2",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.1.x to PHP 8.2.x: new features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-82-deprecated",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_82_deprecated",
+      "source_url": "https://www.php.net/manual/en/migration82.deprecated.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.2",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.1.x to PHP 8.2.x: deprecated features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-83-new",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_83_new",
+      "source_url": "https://www.php.net/manual/en/migration83.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.3",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.2.x to PHP 8.3.x: new features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-83-incompatible",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_83_incompatible",
+      "source_url": "https://www.php.net/manual/en/migration83.incompatible.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.3",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.2.x to PHP 8.3.x: backward incompatible changes, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-83-deprecated",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_83_deprecated",
+      "source_url": "https://www.php.net/manual/en/migration83.deprecated.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.3",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.2.x to PHP 8.3.x: deprecated features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-84-new",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_84_new",
+      "source_url": "https://www.php.net/manual/en/migration84.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.4",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.3.x to PHP 8.4.x: new features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-84-incompatible",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_84_incompatible",
+      "source_url": "https://www.php.net/manual/en/migration84.incompatible.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.4",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.3.x to PHP 8.4.x: backward incompatible changes, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-84-deprecated",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_84_deprecated",
+      "source_url": "https://www.php.net/manual/en/migration84.deprecated.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.4",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.3.x to PHP 8.4.x: deprecated features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-85-new",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_85_new",
+      "source_url": "https://www.php.net/manual/en/migration85.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.4.x to PHP 8.5.x: new features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-85-incompatible",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_85_incompatible",
+      "source_url": "https://www.php.net/manual/en/migration85.incompatible.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.4.x to PHP 8.5.x: backward incompatible changes, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-85-deprecated",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_85_deprecated",
+      "source_url": "https://www.php.net/manual/en/migration85.deprecated.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.4.x to PHP 8.5.x: deprecated features, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "type-scalar",
+      "name": "Scalar types: bool, int, float, string",
+      "kind": "type",
+      "description": "PHP's four scalar types are bool, int, float, and string. A variable's type is decided at run time by the value it holds; values move between scalar types by type juggling.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-types-intro",
+            "php-manual-type-declarations"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-types-intro",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-types-intro",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-types-intro",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-types-intro",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-types-intro",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-types-intro",
+        "php-manual-type-declarations"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.intro.php",
+      "semantics": "Only the canonical names are types: boolean or integer in a declaration is read as a class name, not as bool or int.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-null",
+      "name": "null",
+      "kind": "type",
+      "description": "null is PHP's unit type, whose only value is null (case-insensitive). A variable is null when it was assigned null, is undefined, or was unset().",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-null",
+            "php-manual-type-declarations",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "The (unset) cast, deprecated in PHP 7.2, was removed. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-null",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-null",
+            "php-manual-type-declarations",
+            "php-migration-82-new"
+          ],
+          "notes": "null can be used as a standalone type, for example a return type of null."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-null",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-null",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-null",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-null",
+        "php-manual-type-declarations",
+        "php-migration-80-incompatible",
+        "php-migration-82-new"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.null.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-array",
+      "name": "Arrays (ordered maps)",
+      "kind": "type",
+      "description": "A PHP array is an ordered map from int or string keys to values of any type. One structure serves as list, hash table, dictionary, stack, and queue; [] and array() create one.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "An array or object used as a key throws TypeError (7.4 raised a warning); reading an undefined key raises E_WARNING (7.4: E_NOTICE); $array{0} offset syntax was removed. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-81-new",
+            "php-migration-81-deprecated"
+          ],
+          "notes": "Unpacking arrays with string keys is allowed; creating an array from false (autovivification) is deprecated."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "After a negative key n, the next implicit key is n+1 instead of 0."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Using null as an array offset is deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-array",
+        "php-migration-80-incompatible",
+        "php-migration-81-new",
+        "php-migration-81-deprecated",
+        "php-migration-83-incompatible",
+        "php-migration-85-deprecated"
+      ],
+      "category": "composite_type",
+      "syntax": "$a = [1, 2, 'key' => 'value'];",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.array.php",
+      "semantics": "Assigning an array copies it by value; assigning by reference shares it.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-object",
+      "name": "Objects",
+      "kind": "type",
+      "description": "An object is an instance of a class, created with new. Converting another value to object gives a stdClass instance: array keys become properties and a scalar is stored in a property named scalar.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-object",
+            "php-migration-80-new"
+          ],
+          "notes": "$object::class returns an object's class name, as get_class($object) does. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-object"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-object",
+            "php-migration-82-deprecated"
+          ],
+          "notes": "Creating dynamic properties is deprecated unless the class has #[\\AllowDynamicProperties]; stdClass still allows them."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-object"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-object"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-object"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-object",
+        "php-migration-80-new",
+        "php-migration-82-deprecated"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.object.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-mixed",
+      "name": "mixed",
+      "kind": "type",
+      "description": "mixed accepts any value. It cannot be part of a composite (union or intersection) type.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-80-new"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-never",
+      "name": "never",
+      "kind": "type",
+      "description": "never is a return-only type for a function that never returns normally: it throws, calls exit(), or does not terminate.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-81-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-81-new"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-void",
+      "name": "void",
+      "kind": "type",
+      "description": "void is a return-only type for a function that returns no value.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-81-deprecated"
+          ],
+          "notes": "Returning by reference from a void function is deprecated."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-81-deprecated"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-nullable",
+      "name": "Nullable types (?T)",
+      "kind": "type",
+      "description": "?T accepts T or null and is identical to T|null.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "A parameter whose default resolves to null only at run time is no longer implicitly nullable. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "An implicitly nullable parameter (T $x = null) is deprecated; write ?T or T|null."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-80-incompatible",
+        "php-migration-84-deprecated"
+      ],
+      "category": "type_system",
+      "syntax": "function find(?int $id): ?User",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-union",
+      "name": "Union types",
+      "kind": "type",
+      "description": "A union type T1|T2 accepts a value of any member type. Redundant members, such as bool|false, are compile-time errors.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-82-new"
+          ],
+          "notes": "null and false may stand alone, true is a type, and unions may contain intersections in DNF."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-80-new",
+        "php-migration-82-new"
+      ],
+      "category": "type_system",
+      "syntax": "function f(int|string $id): void",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-intersection",
+      "name": "Intersection types",
+      "kind": "type",
+      "description": "An intersection type A&B accepts a value that satisfies every member. Every member must be a class or interface type; static is not allowed.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-81-new"
+          ],
+          "notes": "Intersection types cannot yet be combined with union types."
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-82-new"
+          ],
+          "notes": "Intersections can be combined with unions in disjunctive normal form."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "self and parent may be members when the class they refer to is known at compile time."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ],
+      "category": "type_system",
+      "syntax": "function count(Countable&Traversable $items): int",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-dnf",
+      "name": "Disjunctive normal form (DNF) types",
+      "kind": "type",
+      "description": "A DNF type is a union of intersection types and single types, with each intersection in parentheses.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "Not available before PHP 8.2, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "Not available before PHP 8.2, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-migration-82-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-migration-82-new"
+      ],
+      "category": "type_system",
+      "syntax": "function f((A&B)|null $x): void",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-type-juggling",
+      "name": "Type juggling and casts",
+      "kind": "semantic",
+      "description": "PHP converts a value's type to suit its context: numeric, string, logical, integral and string, comparative, and function contexts. Explicit casts are (int), (bool), (float), (string), (array), and (object).",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-juggling",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Arithmetic or bitwise operations on arrays, resources, or plain objects, or on a non-numeric string, throw TypeError; the (real) and (unset) casts were removed. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-juggling",
+            "php-migration-81-deprecated"
+          ],
+          "notes": "Passing null to a non-nullable parameter of a built-in function, and implicitly converting a float with a fractional part to int, are deprecated."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-juggling"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-juggling"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-juggling"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-type-juggling",
+            "php-migration-85-deprecated",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Non-canonical casts (boolean), (integer), (double), and (binary) are deprecated; a (void) cast discards a result; casting a float not representable as int, or NAN, warns."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-juggling",
+        "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
+        "php-migration-85-deprecated",
+        "php-migration-85-incompatible"
+      ],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.type-juggling.php",
+      "semantics": "Without strict_types, a value not in a union type is coerced to the first of int, float, string, bool that it can become.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-strict-types",
+      "name": "Strict typing (declare(strict_types=1))",
+      "kind": "feature",
+      "description": "By default, scalar type declarations coerce values. declare(strict_types=1) at the top of a file makes calls from that file, and its return values, accept only the exact scalar type, except that int is accepted for float.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations"
+      ],
+      "category": "type_system",
+      "syntax": "declare(strict_types=1);",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.declarations.php",
+      "semantics": "The caller's file decides: a coercive file calling a function declared in a strict file is still coerced. Calls made from inside built-in functions are not affected.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-numeric-strings",
+      "name": "Numeric strings and string-to-number comparison",
+      "kind": "semantic",
+      "description": "A numeric string can be read as an int or float. A leading-numeric string (\"10 apples\") uses its numeric prefix with a warning; a non-numeric string throws TypeError in arithmetic. Comparing a number with a non-numeric string compares them as strings.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-numeric-strings",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "PHP 7.4 compared a number with a non-numeric string as numbers, so 0 == \"foo\" was true; from 8.0 it is false. Trailing whitespace is allowed in numeric strings; leading-numeric use raises E_WARNING (7.4: E_NOTICE) and non-numeric use throws TypeError (7.4: E_WARNING and 0). Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-numeric-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-numeric-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-numeric-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-numeric-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-numeric-strings"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-numeric-strings",
+        "php-migration-80-incompatible"
+      ],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.numeric-strings.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-integer-float-limits",
+      "name": "Integer and float limits",
+      "kind": "semantic",
+      "description": "int is a signed, platform-sized integer (PHP_INT_MIN to PHP_INT_MAX, usually 64-bit); PHP has no unsigned integers, and overflow produces a float. float is usually an IEEE 754 double, so decimal fractions such as 0.1 are inexact and floats should not be compared for exact equality.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-integer",
+            "php-manual-float"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-integer",
+            "php-manual-float",
+            "php-migration-81-new",
+            "php-migration-81-deprecated"
+          ],
+          "notes": "Octal literals accept a 0o or 0O prefix; implicit conversion of a float that loses precision to int is deprecated."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-integer",
+            "php-manual-float"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-integer",
+            "php-manual-float"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-integer",
+            "php-manual-float"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-integer",
+            "php-manual-float",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Casting a float that cannot be represented as int emits E_WARNING; before 8.5 no diagnostic was issued."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-integer",
+        "php-manual-float",
+        "php-migration-81-new",
+        "php-migration-81-deprecated",
+        "php-migration-85-incompatible"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.integer.php",
+      "semantics": "There is no integer division operator: 1/2 is the float 0.5, and intdiv() divides integers. Casting a float to int rounds toward zero.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-typed-class-constants",
+      "name": "Typed class constants",
+      "kind": "feature",
+      "description": "Class, interface, trait, and enum constants can declare a type.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-manual-class-constants"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-manual-class-constants"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-manual-class-constants"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-manual-class-constants",
+            "php-migration-83-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-manual-class-constants"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-type-declarations",
+            "php-manual-class-constants"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations",
+        "php-manual-class-constants",
+        "php-migration-83-new"
+      ],
+      "category": "declaration",
+      "syntax": "public const string NAME = 'x';",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.constants.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    }
+  ],
+  "relationships": [],
+  "changes": [],
+  "examples": [],
+  "conflicts": [],
+  "scope": {
+    "declared_scope": [
+      "language_metadata",
+      "version_history",
+      "fundamental_features",
+      "syntax",
+      "semantics",
+      "type_system",
+      "standard_library",
+      "apis",
+      "toolchains",
+      "concepts_and_relationships",
+      "evidence",
+      "behavioral_verification",
+      "examples"
+    ],
+    "areas": [
+      {
+        "area_id": "language_metadata",
+        "status": "complete_for_declared_scope",
+        "notes": "Cited high-level facts from the PHP Manual introduction, the language reference, and php.net's supported versions and end-of-life pages."
+      },
+      {
+        "area_id": "version_history",
+        "status": "partially_represented",
+        "notes": "Snapshots are PHP 8.0 to 8.5. Each language change from the 8.0 to 8.5 migration guides that touches a modeled entity is recorded; standard library, extension, and ini changes are not (layer 3). PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
+      },
+      {
+        "area_id": "fundamental_features",
+        "status": "evidence_incomplete",
+        "notes": "The language core as the PHP Manual's language reference documents it. The manual is a single living document, so a state for an older version rests on the manual's version notes and the migration guides, not on a per-version copy."
+      },
+      {
+        "area_id": "syntax",
+        "status": "partially_represented",
+        "notes": "Illustrative syntax for selected constructs; PHP has no maintained formal grammar, and none is ingested."
+      },
+      {
+        "area_id": "semantics",
+        "status": "partially_represented",
+        "notes": "Selected rules: type juggling, numeric strings, comparison, references and copy-on-write, scope, and the class model."
+      },
+      {
+        "area_id": "type_system",
+        "status": "partially_represented",
+        "notes": "Built-in and declared types, composite types, and strict_types; variance rules are not modeled."
+      },
+      {
+        "area_id": "standard_library",
+        "status": "not_started",
+        "notes": "Layer 3 of the PHP content package."
+      },
+      {
+        "area_id": "apis",
+        "status": "not_started",
+        "notes": "Layer 3 of the PHP content package."
+      },
+      {
+        "area_id": "toolchains",
+        "status": "not_started",
+        "notes": "Layer 3 (Composer, PHPUnit, and the CLI)."
+      },
+      {
+        "area_id": "concepts_and_relationships",
+        "status": "not_started",
+        "notes": "Relationships are layer 2 of the PHP content package."
+      },
+      {
+        "area_id": "evidence",
+        "status": "partially_represented",
+        "notes": "Every entity and change cites PHP Manual pages retrieved on 2026-12-21; facts are paraphrased with a link."
+      },
+      {
+        "area_id": "behavioral_verification",
+        "status": "not_started",
+        "notes": "No behavior has been run against a PHP toolchain; layer 2 adds runnable examples."
+      },
+      {
+        "area_id": "examples",
+        "status": "not_started",
+        "notes": "Layer 2 of the PHP content package."
+      }
+    ],
+    "limitations": [
+      "This model is an explicitly scoped subset of the PHP language core, not a complete description of PHP.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21.",
+      "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
+      "PHP 7.x and PHP 8.6 are not modeled.",
+      "Content hashes and publication dates were not exposed by the retrieval interface.",
+      "No behavior has been run against a PHP toolchain; nothing here is behaviorally verified.",
+      "There are no student records, course or assessment logic, or AI-generated canonical claims in this model."
+    ]
+  }
+}
