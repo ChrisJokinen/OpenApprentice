@@ -230,11 +230,13 @@ class GoLanguageAdapter:
                         ToolStatus.NOT_EXECUTABLE,
                         "Executable permission check.",
                     ),
+                    gofmt_record,
                 ),
                 introspection=(),
                 behavioral_verifications=(),
                 conflicts=(),
                 unresolved_questions=(
+                    *unresolved,
                     "Go executable was found but cannot be executed.",
                 ),
                 declared_version=_declared(project),
@@ -871,7 +873,9 @@ def _outside_project(
         if candidate.is_relative_to(project_root):
             shown = candidate.relative_to(project_root).as_posix()
             return None, f"<project>/{shown}"
-    return path, None
+    # which() may return a path relative to the current directory; commands
+    # run in the project, so run exactly the file that was checked.
+    return str(Path(path).absolute()), None
 
 
 def _version_tuple(value: str) -> tuple[int, ...]:

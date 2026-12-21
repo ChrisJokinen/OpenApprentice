@@ -676,3 +676,52 @@ def test_versioned_go_resolving_into_the_project_is_skipped(
     monkeypatch.setenv("PATH", str(outside))
 
     assert GoLanguageAdapter._versioned_executables(None, project) == ()
+
+
+def test_go_found_through_a_relative_path_entry_runs_the_checked_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Commands run in the project; a relative path would find its bin/go."""
+    from open_apprentice.language_intelligence.go import GoLanguageAdapter
+
+    project = _project(tmp_path)
+    _planted(project, "go")
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    checked = _planted(elsewhere, "go")
+    monkeypatch.chdir(elsewhere)
+    monkeypatch.setenv("PATH", "bin")
+    process = FakeProcessExecutor()
+
+    GoLanguageAdapter(process).discover(project)
+
+    assert process.requests
+    assert {request.executable for request in process.requests} == {str(checked)}
+
+
+def test_unexecutable_go_still_reports_gofmt_inside_the_project(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from open_apprentice.language_intelligence.go import GoLanguageAdapter
+
+    project = _project(tmp_path)
+    outside = tmp_path / "outside" / "go"
+    outside.parent.mkdir()
+    outside.write_text("not executable\n", encoding="utf-8")
+    found = {"go": str(outside), "gofmt": str(_planted(project, "gofmt"))}
+    monkeypatch.setattr(
+        "open_apprentice.language_intelligence.go.shutil.which", found.get
+    )
+    monkeypatch.setenv("PATH", "")
+    process = FakeProcessExecutor()
+
+    inspection = GoLanguageAdapter(process).discover(project)
+    tools = {tool.tool_id: tool for tool in inspection.toolchains}
+
+    assert process.requests == []
+    assert tools["go"].status == ToolStatus.NOT_EXECUTABLE
+    assert tools["gofmt"].status == ToolStatus.NOT_EXECUTABLE
+    assert any(
+        "gofmt" in q and "inside the project" in q
+        for q in inspection.unresolved_questions
+    )
