@@ -357,6 +357,214 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-variable-scope",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_variable_scope",
+      "source_url": "https://www.php.net/manual/en/language.variables.scope.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Variable scope: function scope, global, $GLOBALS, and static variables.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-references-whatare",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_references_whatare",
+      "source_url": "https://www.php.net/manual/en/language.references.whatare.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "References Explained: what references are (symbol table aliases).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-references-whatdo",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_references_whatdo",
+      "source_url": "https://www.php.net/manual/en/language.references.whatdo.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "References Explained: assign, pass, and return by reference; references in arrays and foreach.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-gc-refcounting",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_gc_refcounting",
+      "source_url": "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Garbage Collection, Reference Counting Basics: zval containers, refcount, is_ref, and cycles.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-object-references",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_object_references",
+      "source_url": "https://www.php.net/manual/en/language.oop5.references.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Classes and Objects, Objects and references: object variables hold an identifier.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-comparison",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_comparison",
+      "source_url": "https://www.php.net/manual/en/language.operators.comparison.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Comparison Operators: equality and identity, spaceship, comparison by type, ternary, and null coalescing.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-assignment",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_assignment",
+      "source_url": "https://www.php.net/manual/en/language.operators.assignment.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Assignment Operators: by value, by reference, compound, and null coalescing assignment.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-classes-basics",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_classes_basics",
+      "source_url": "https://www.php.net/manual/en/language.oop5.basic.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Classes and Objects, The Basics: nullsafe operator, ::class on objects, and new with expressions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-match",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_match",
+      "source_url": "https://www.php.net/manual/en/control-structures.match.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, match.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-functional-operators",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_functional_operators",
+      "source_url": "https://www.php.net/manual/en/language.operators.functional.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Functional Operators: the pipe operator.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-foreach",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_foreach",
+      "source_url": "https://www.php.net/manual/en/control-structures.foreach.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, foreach: by value, by reference, and destructuring.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-string",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_string",
+      "source_url": "https://www.php.net/manual/en/language.types.string.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Strings: syntaxes, interpolation, offsets, and the details of the string type (bytes and encodings).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-function-arguments",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_function_arguments",
+      "source_url": "https://www.php.net/manual/en/functions.arguments.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Function parameters and arguments: by reference, defaults, variadics, unpacking, and named arguments.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-migration-80-new",
       "source_type": "official_documentation",
       "source_identifier": "php_migration_80_new",
@@ -776,7 +984,7 @@
       "entity_id": "type-array",
       "name": "Arrays (ordered maps)",
       "kind": "type",
-      "description": "A PHP array is an ordered map from int or string keys to values of any type. One structure serves as list, hash table, dictionary, stack, and queue; [] and array() create one.",
+      "description": "A PHP array is an ordered map from int or string keys to values of any type. [] and array() create one.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -1811,6 +2019,1286 @@
       "syntax": "public const string NAME = 'x';",
       "grammar_reference": "https://www.php.net/manual/en/language.oop5.constants.php",
       "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-variable-scope",
+      "name": "Variable scope, global, and $GLOBALS",
+      "kind": "semantic",
+      "description": "Variables outside functions are global; a function sees only its own variables. global $x binds a global into the function, $GLOBALS holds every global, and an included file takes the scope of the line that includes it.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-variable-scope",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Reading an undefined variable raises E_WARNING (7.4: E_NOTICE). Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-variable-scope",
+            "php-migration-81-incompatible"
+          ],
+          "notes": "Writing to $GLOBALS as a whole (for example array_pop($GLOBALS)) is an error; writing one element still works."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-variable-scope",
+        "php-migration-80-incompatible",
+        "php-migration-81-incompatible"
+      ],
+      "category": "scope",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.variables.scope.php",
+      "semantics": "Arrow functions capture variables from the enclosing scope automatically.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-references",
+      "name": "References (&)",
+      "kind": "feature",
+      "description": "A PHP reference makes two names refer to the same variable content; it is a symbol-table alias, not a pointer. References are made by assigning (=&), passing to an & parameter, and returning by reference.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-references-whatare",
+            "php-manual-references-whatdo"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-references-whatare",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-references-whatare",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-references-whatare",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-references-whatare",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-references-whatare",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-references-whatare",
+        "php-manual-references-whatdo"
+      ],
+      "category": "reference",
+      "syntax": "$b = &$a;",
+      "grammar_reference": "https://www.php.net/manual/en/language.references.whatare.php",
+      "semantics": "References stored inside an array stay references when the array is copied, which the manual calls potentially dangerous.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-copy-on-write",
+      "name": "Value semantics and shared containers",
+      "kind": "semantic",
+      "description": "Assigning a scalar or an array copies it by value: changing the copy does not change the original. PHP does not copy the value container until it needs to; assignment shares it and increments its reference count. Object variables hold an object identifier, so assigning or passing an object shares the same object without being a reference.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-gc-refcounting",
+            "php-manual-object-references",
+            "php-manual-array"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-gc-refcounting",
+            "php-manual-object-references",
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-gc-refcounting",
+            "php-manual-object-references",
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-gc-refcounting",
+            "php-manual-object-references",
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-gc-refcounting",
+            "php-manual-object-references",
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-gc-refcounting",
+            "php-manual-object-references",
+            "php-manual-array"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-assignment",
+        "php-manual-gc-refcounting",
+        "php-manual-object-references",
+        "php-manual-array"
+      ],
+      "category": "memory",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.references.php",
+      "semantics": "clone makes an independent object; & makes a true alias of the variable.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-static-variables",
+      "name": "Static variables",
+      "kind": "feature",
+      "description": "A static variable in a function keeps its value between calls while staying local to the function.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-variable-scope",
+            "php-migration-81-incompatible"
+          ],
+          "notes": "An inherited, not overridden, method shares its static variables with the parent's method."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-variable-scope",
+            "php-migration-83-new"
+          ],
+          "notes": "Initializers may be arbitrary expressions, such as function calls; before 8.3 only constant expressions."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variable-scope"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-variable-scope",
+        "php-migration-81-incompatible",
+        "php-migration-83-new"
+      ],
+      "category": "scope",
+      "syntax": "static $count = 0;",
+      "grammar_reference": "https://www.php.net/manual/en/language.variables.scope.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-equality-identity",
+      "name": "Equality (==) and identity (===)",
+      "kind": "semantic",
+      "description": "== compares after type juggling; === is true only when the values are equal and of the same type, and does no conversion. The manual recommends === and !== in most cases.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "A number compared with a non-numeric string is compared as strings: 0 == \"a\" was true in 7.4 and is false from 8.0. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-migration-84-incompatible"
+          ],
+          "notes": "Comparing self-referencing arrays or objects throws Error instead of a fatal error."
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Loosely comparing an uncomparable object, such as an enum case, with a bool always uses (bool) on the object."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-comparison",
+        "php-migration-80-incompatible",
+        "php-migration-84-incompatible",
+        "php-migration-85-incompatible"
+      ],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.comparison.php",
+      "semantics": "Arrays are == when they have the same key/value pairs, and === when the order and types match too. Objects of the same class compare property by property.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-spaceship",
+      "name": "Spaceship operator (<=>)",
+      "kind": "syntax",
+      "description": "$a <=> $b returns an int less than, equal to, or greater than zero as $a is less than, equal to, or greater than $b, using PHP's comparison rules.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-comparison"
+      ],
+      "category": "expression",
+      "syntax": "usort($items, fn($a, $b) => $a->price <=> $b->price);",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.comparison.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-null-coalescing",
+      "name": "Null coalescing (?? and ??=)",
+      "kind": "syntax",
+      "description": "$a ?? $b gives $a when it exists and is not null, otherwise $b, without a warning for an undefined variable, key, or property on the left. $a ??= $b assigns $b only when $a is unset or null.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-assignment"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-assignment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-assignment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-assignment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-assignment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-assignment"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-comparison",
+        "php-manual-assignment"
+      ],
+      "category": "expression",
+      "syntax": "$action = $_POST['action'] ?? 'default';",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.comparison.php",
+      "semantics": "?? binds more loosely than concatenation and arithmetic, so 'Mr. ' . ($name ?? 'Anonymous') needs its parentheses.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-nullsafe",
+      "name": "Nullsafe operator (?->)",
+      "kind": "syntax",
+      "description": "$a?->b gives null instead of an error when $a is null, and skips the rest of the chain.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-classes-basics",
+        "php-migration-80-new"
+      ],
+      "category": "expression",
+      "syntax": "$name = $repository?->getUser(5)?->name;",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.basic.php",
+      "semantics": "The manual advises it for values where null is expected; an error is better signaled by an exception.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-match",
+      "name": "match expression",
+      "kind": "feature",
+      "description": "match compares its subject with each arm using ===, evaluates only the matching arm, and returns its value. Arms do not fall through, several conditions can share an arm, and no match without a default throws UnhandledMatchError.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-match",
+            "php-migration-80-new"
+          ],
+          "notes": "match became a reserved keyword."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-match"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-match",
+        "php-migration-80-new"
+      ],
+      "category": "control_flow",
+      "syntax": "$label = match ($status) { 200, 201 => 'ok', 404 => 'missing', default => 'error' };",
+      "grammar_reference": "https://www.php.net/manual/en/control-structures.match.php",
+      "semantics": "match (true) lets arms be arbitrary conditions, such as ranges.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-pipe-operator",
+      "name": "Pipe operator (|>)",
+      "kind": "syntax",
+      "description": "value |> callable passes the left value to a callable that takes one parameter and gives its result, so calls chain left to right.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-functional-operators"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-functional-operators"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-functional-operators"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-functional-operators"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-functional-operators"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.5",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-functional-operators",
+            "php-migration-85-new"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-functional-operators",
+        "php-migration-85-new"
+      ],
+      "category": "expression",
+      "syntax": "$length = \"Hello World\" |> trim(...) |> strlen(...);",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.functional.php",
+      "semantics": "The callable must accept the value as its only required parameter and not by reference. An arrow function on the right must be in parentheses.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-spread-unpacking",
+      "name": "Spread and argument unpacking (...)",
+      "kind": "syntax",
+      "description": "... in an array literal expands an array or Traversable in place, with array_merge() semantics; ... in a call unpacks one into arguments.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-function-arguments",
+            "php-migration-80-new"
+          ],
+          "notes": "In a call, string keys are passed as named arguments. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-function-arguments",
+            "php-migration-81-new"
+          ],
+          "notes": "Arrays with string keys can be unpacked into arrays (a fatal error before 8.1), and named arguments may follow unpacking."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-array",
+        "php-manual-function-arguments",
+        "php-migration-80-new",
+        "php-migration-81-new"
+      ],
+      "category": "expression",
+      "syntax": "$all = [...$defaults, ...$overrides]; f(...$args);",
+      "grammar_reference": "https://www.php.net/manual/en/functions.arguments.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-destructuring",
+      "name": "Array destructuring ([] and list())",
+      "kind": "syntax",
+      "description": "[$a, $b] = $array or list($a, $b) = $array assigns elements to variables. Keys may be named, as in ['id' => $id] = $row, elements may be skipped, and [$a, $b] = [$b, $a] swaps.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-foreach"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-foreach"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-foreach"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-foreach"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-foreach"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-manual-foreach",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Destructuring a value that is not an array, other than null, emits a warning."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-array",
+        "php-manual-foreach",
+        "php-migration-85-incompatible"
+      ],
+      "category": "declaration",
+      "syntax": "[$first, , $third] = $values;",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.array.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-foreach-by-reference",
+      "name": "foreach by value and by reference",
+      "kind": "semantic",
+      "description": "foreach gives each element by value unless the loop variable is written &$value, which lets the loop modify the array. After such a loop, $value still references the last element: unset($value) before reusing the name.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-foreach",
+            "php-manual-references-whatdo"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-foreach",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-foreach",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-foreach",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-foreach",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-foreach",
+            "php-manual-references-whatdo"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-foreach",
+        "php-manual-references-whatdo"
+      ],
+      "category": "iteration",
+      "syntax": "foreach ($items as &$item) { $item *= 2; } unset($item);",
+      "grammar_reference": "https://www.php.net/manual/en/control-structures.foreach.php",
+      "semantics": "foreach does not move the internal array pointer used by current() and key().",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-array-key-coercion",
+      "name": "Array key coercion",
+      "kind": "semantic",
+      "description": "Array keys are int or string. A decimal integer string such as \"8\" becomes the int 8 (\"08\" does not), a float is truncated, a bool becomes 0 or 1, and null becomes \"\". Keys that collide overwrite each other.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "An array or object as a key throws TypeError (7.4: a warning). Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "After a negative key n, the next implicit key is n+1 (before 8.3: 0)."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-array",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "null as a key is deprecated; use an empty string."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-array",
+        "php-migration-80-incompatible",
+        "php-migration-83-incompatible",
+        "php-migration-85-deprecated"
+      ],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.array.php",
+      "semantics": "Without a key, a new element gets the largest integer key used so far plus one.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-string-interpolation",
+      "name": "String interpolation",
+      "kind": "feature",
+      "description": "Double-quoted strings and heredocs expand variables: simply, as in \"$name\" and \"$user->name\", or with braces, as in \"{$order['id']}\" and \"{$a->b->c}\". Single-quoted strings and nowdocs do not.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-string",
+            "php-migration-82-deprecated"
+          ],
+          "notes": "The \"${var}\" and \"${expr}\" forms are deprecated; use \"{$var}\"."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-string",
+        "php-migration-82-deprecated"
+      ],
+      "category": "expression",
+      "syntax": "\"Hello, {$user->name}!\"",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.string.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-heredoc-nowdoc",
+      "name": "Heredoc and nowdoc",
+      "kind": "syntax",
+      "description": "<<<ID starts a heredoc, a multi-line string that interpolates like a double-quoted string; <<<'ID' starts a nowdoc, which does not interpolate. The closing identifier may be indented, and that indentation is removed from every line.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-string"
+      ],
+      "category": "expression",
+      "syntax": "$sql = <<<SQL\n    SELECT * FROM users\n    SQL;",
+      "grammar_reference": "https://www.php.net/manual/en/language.types.string.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-bytes-vs-multibyte",
+      "name": "Strings are bytes, not characters",
+      "kind": "concept",
+      "description": "A PHP string is a sequence of bytes with a length; it does not record an encoding. strlen(), substr(), and strpos() count bytes, so they can split a multibyte UTF-8 character. The mb_* functions count characters in a given encoding.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-string"
+      ],
+      "category": "shared_programming_concept",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.types.string.php",
+      "semantics": "For \"e\\u{0301}\", strlen() is 3, mb_strlen($text, 'UTF-8') is 2, and grapheme_strlen() is 1.",
       "signature": null,
       "package_id": null,
       "standard_library": null,

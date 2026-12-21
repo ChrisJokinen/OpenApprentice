@@ -33,6 +33,24 @@ EXPECTED_ENTITIES = frozenset(
         "semantic-numeric-strings",
         "semantic-integer-float-limits",
         "feature-typed-class-constants",
+        # Variables, expressions, control flow, arrays, strings
+        "semantic-variable-scope",
+        "feature-references",
+        "semantic-copy-on-write",
+        "feature-static-variables",
+        "semantic-equality-identity",
+        "syntax-spaceship",
+        "syntax-null-coalescing",
+        "syntax-nullsafe",
+        "feature-match",
+        "syntax-pipe-operator",
+        "syntax-spread-unpacking",
+        "syntax-destructuring",
+        "semantic-foreach-by-reference",
+        "semantic-array-key-coercion",
+        "feature-string-interpolation",
+        "syntax-heredoc-nowdoc",
+        "concept-bytes-vs-multibyte",
     }
 )
 
