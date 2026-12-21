@@ -41,7 +41,8 @@
         "php-eol",
         "php-manual-langref",
         "php-migration-80-new",
-        "php-migration-80-incompatible"
+        "php-migration-80-incompatible",
+        "php-migration-80-deprecated"
       ],
       "compatibility_notes": "php.net lists PHP 8.0 as end of life on 26 Nov 2023; the last release was 8.0.30."
     },
@@ -1216,6 +1217,22 @@
       "publication_date": null,
       "content_hash": null,
       "excerpt_reference": "Migrating from PHP 7.4.x to PHP 8.0.x: backward incompatible changes, PHP Core.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-80-deprecated",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_80_deprecated",
+      "source_url": "https://www.php.net/manual/en/migration80.deprecated.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.0",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 7.4.x to PHP 8.0.x: deprecated features, PHP Core.",
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "CC-BY-3.0"
@@ -3417,8 +3434,7 @@
           "state": "changed",
           "evidence_refs": [
             "php-manual-array",
-            "php-manual-function-arguments",
-            "php-migration-80-new"
+            "php-manual-function-arguments"
           ],
           "notes": "In a call, string keys are passed as named arguments. Predates PHP 8.0; earlier versions are not modeled."
         },
@@ -3472,7 +3488,6 @@
       "evidence_refs": [
         "php-manual-array",
         "php-manual-function-arguments",
-        "php-migration-80-new",
         "php-migration-81-new"
       ],
       "category": "expression",
@@ -4023,9 +4038,10 @@
           "state": "changed",
           "evidence_refs": [
             "php-manual-function-arguments",
-            "php-migration-80-new"
+            "php-migration-80-new",
+            "php-migration-80-deprecated"
           ],
-          "notes": "A trailing comma is allowed in parameter lists; declaring an optional parameter before a required one is deprecated. Predates PHP 8.0; earlier versions are not modeled."
+          "notes": "A trailing comma is allowed in parameter lists; declaring an optional parameter before a required one is deprecated (T $x = null stays allowed). Predates PHP 8.0; earlier versions are not modeled."
         },
         {
           "version_id": "8.1",
@@ -4059,7 +4075,7 @@
             "php-manual-function-arguments",
             "php-migration-84-deprecated"
           ],
-          "notes": "An implicitly nullable parameter (T $x = null) is deprecated."
+          "notes": "An implicitly nullable parameter (T $x = null) and an optional parameter before a required one are deprecated."
         },
         {
           "version_id": "8.5",
@@ -4073,6 +4089,7 @@
       "evidence_refs": [
         "php-manual-function-arguments",
         "php-migration-80-new",
+        "php-migration-80-deprecated",
         "php-migration-81-incompatible",
         "php-migration-84-deprecated"
       ],
@@ -4098,8 +4115,7 @@
           "version_id": "8.0",
           "state": "changed",
           "evidence_refs": [
-            "php-manual-anonymous-functions",
-            "php-migration-80-new"
+            "php-manual-anonymous-functions"
           ],
           "notes": "The use list may end with a trailing comma. Predates PHP 8.0; earlier versions are not modeled."
         },
@@ -4148,7 +4164,6 @@
       ],
       "evidence_refs": [
         "php-manual-anonymous-functions",
-        "php-migration-80-new",
         "php-migration-83-new",
         "php-migration-85-new"
       ],
@@ -5740,12 +5755,12 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "introduced",
+          "state": "changed",
           "evidence_refs": [
             "php-migration-80-incompatible",
             "php-manual-diagnostic-errors"
           ],
-          "notes": "This entity records a change in PHP 8.0 rather than a construct."
+          "notes": "This entity records the PHP 8.0 change itself; PHP 7.4 reported these conditions with the milder diagnostics described."
         },
         {
           "version_id": "8.1",
@@ -6435,7 +6450,1640 @@
     }
   ],
   "relationships": [],
-  "changes": [],
+  "changes": [
+    {
+      "change_id": "change-php80-null-removed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-null",
+      "change_type": "removed",
+      "description": "The (unset) cast is removed. PHP 7.4 still accepted it, deprecated since 7.2; it always produced null.",
+      "technical_impact": "Removes previously deprecated usage.",
+      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.0.",
+      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.0.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-object-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-object",
+      "change_type": "modified",
+      "description": "$object::class returns an object's class name, as get_class($object) does; in 7.4, ::class worked only on class names.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-mixed-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-mixed",
+      "change_type": "added",
+      "description": "The mixed type is added, and mixed becomes a reserved name.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-nullable-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-nullable",
+      "change_type": "behavior_changed",
+      "description": "A parameter whose default resolves to null only at run time, such as a constant, no longer makes the type implicitly nullable; in 7.4 it did. Declare ?T or use a literal = null.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-union-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-union",
+      "change_type": "added",
+      "description": "Union types such as int|string are added.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-type-juggling-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-type-juggling",
+      "change_type": "behavior_changed",
+      "description": "Arithmetic and bitwise operators on arrays, resources, or objects without operator overloading throw TypeError (array + array still works).",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-type-juggling-removed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-type-juggling",
+      "change_type": "removed",
+      "description": "The (real) cast, deprecated in 7.4, is removed; use (float).",
+      "technical_impact": "Removes previously deprecated usage.",
+      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.0.",
+      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.0.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-numeric-strings-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-numeric-strings",
+      "change_type": "behavior_changed",
+      "description": "Numeric strings may have trailing whitespace. A leading-numeric string such as \"5 apples\" raises E_WARNING (7.4: E_NOTICE), and a non-numeric string in arithmetic throws TypeError (7.4: E_WARNING and the value 0).",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-variable-scope-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-variable-scope",
+      "change_type": "behavior_changed",
+      "description": "Reading an undefined variable raises E_WARNING instead of the 7.4 E_NOTICE.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-equality-identity-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-equality-identity",
+      "change_type": "behavior_changed",
+      "description": "A number compared loosely with a non-numeric string is compared as strings: 0 == \"foo\" and 0 == \"\" were true in 7.4 and are false in 8.0. Comparisons with numeric strings, such as 42 == \" 42\", are unchanged.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-nullsafe-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-nullsafe",
+      "change_type": "added",
+      "description": "The nullsafe operator ?-> is added. In 7.4 every step of a chain needed its own null check.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-match-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-match",
+      "change_type": "added",
+      "description": "The match expression is added and match becomes a reserved keyword. PHP 7.4 had only switch, which compares loosely and falls through.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-array-key-coercion-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-array-key-coercion",
+      "change_type": "behavior_changed",
+      "description": "Using an array or object as an array key throws TypeError; PHP 7.4 raised a warning.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-array-removed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-array",
+      "change_type": "removed",
+      "description": "Curly-brace offset access, $array{0}, deprecated in 7.4, is removed; use $array[0].",
+      "technical_impact": "Removes previously deprecated usage.",
+      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.0.",
+      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.0.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-named-arguments-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-named-arguments",
+      "change_type": "added",
+      "description": "Named arguments are added. In 7.4 arguments were positional only.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-default-variadic-parameters-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-default-variadic-parameters",
+      "change_type": "modified",
+      "description": "A parameter list may end with a trailing comma; in 7.4 that was a syntax error in declarations.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-default-variadic-parameters-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-default-variadic-parameters",
+      "change_type": "deprecated",
+      "description": "A parameter with a default followed by a required parameter is deprecated, because the default can never be used; T $x = null stays allowed. PHP 7.4 accepted it silently.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.0, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-80-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-closure-binding-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-closure-binding",
+      "change_type": "behavior_changed",
+      "description": "Unbinding $this is no longer allowed for closures from Closure::fromCallable() or ReflectionMethod::getClosure(), or for closures that use $this.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-constructor-promotion-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-constructor-promotion",
+      "change_type": "added",
+      "description": "Constructor property promotion is added. In 7.4 each property was declared and assigned separately.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-late-static-binding-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-late-static-binding",
+      "change_type": "behavior_changed",
+      "description": "Calling a non-static method statically throws Error; PHP 7.4 allowed it with a deprecation notice.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-late-static-binding-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-late-static-binding",
+      "change_type": "modified",
+      "description": "static can be used as a return type.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-abstract-final-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-abstract-final",
+      "change_type": "behavior_changed",
+      "description": "A method signature incompatible with the parent's (an LSP violation) is always a fatal error; 7.4 sometimes only warned. final on a private method other than the constructor warns.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-interfaces-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-interfaces",
+      "change_type": "modified",
+      "description": "The Stringable interface is added and implemented automatically by any class that defines __toString().",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-traits-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-traits",
+      "change_type": "modified",
+      "description": "Traits may declare abstract private methods, which the using class must implement.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-traits-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-traits",
+      "change_type": "behavior_changed",
+      "description": "Abstract trait method signatures are checked against the implementing method, and an ambiguous method reference in an alias is a fatal error.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-magic-methods-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-magic-methods",
+      "change_type": "behavior_changed",
+      "description": "Magic methods that declare types must match the documented signatures, and a method named like its class is no longer a constructor; in 7.4 such a method was a constructor.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-anonymous-classes-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-anonymous-classes",
+      "change_type": "behavior_changed",
+      "description": "The generated name of an anonymous class starts with its first parent or interface, such as ParentClass@anonymous, instead of class@anonymous.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-throwable-hierarchy-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "type-throwable-hierarchy",
+      "change_type": "modified",
+      "description": "The ValueError class is added.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-exceptions-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-exceptions",
+      "change_type": "modified",
+      "description": "throw is an expression, usable in ??, ternaries, and arrow functions (in 7.4 it was a statement), and catch may omit its variable.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-engine-errors-in-8-0-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-engine-errors-in-8-0",
+      "change_type": "behavior_changed",
+      "description": "Many engine diagnostics become stricter. Several warnings become Error exceptions, among them writing a property of a non-object and using an undefined unqualified constant, which 7.4 treated as a string. Many notices become warnings, error_reporting defaults to E_ALL, and @ no longer silences fatal errors.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-attributes-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-attributes",
+      "change_type": "added",
+      "description": "Attributes (#[...]) are added. In 7.4, #[ began a comment.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-namespaces-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-namespaces",
+      "change_type": "behavior_changed",
+      "description": "Namespaced names cannot contain whitespace, and reserved keywords may be namespace segments.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-array-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "type-array",
+      "change_type": "deprecated",
+      "description": "Creating an array by writing to a variable that holds false (autovivification from false) is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-never-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "type-never",
+      "change_type": "added",
+      "description": "The return-only type never is added, and never becomes a reserved name.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-void-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "type-void",
+      "change_type": "deprecated",
+      "description": "Returning by reference from a void function is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-intersection-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "type-intersection",
+      "change_type": "added",
+      "description": "Intersection types such as A&B are added; they cannot yet be combined with union types.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-type-juggling-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "semantic-type-juggling",
+      "change_type": "deprecated",
+      "description": "Passing null to a non-nullable scalar parameter of a built-in function is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-integer-float-limits-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "semantic-integer-float-limits",
+      "change_type": "modified",
+      "description": "Octal literals accept an explicit 0o or 0O prefix.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-integer-float-limits-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "semantic-integer-float-limits",
+      "change_type": "deprecated",
+      "description": "Implicitly converting a float with a fractional part to int, losing precision, is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-variable-scope-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "semantic-variable-scope",
+      "change_type": "behavior_changed",
+      "description": "Writing to $GLOBALS as a whole, for example array_pop($GLOBALS), is an error; reading it and writing single elements still work.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.1 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.1, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-81-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-static-variables-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-static-variables",
+      "change_type": "behavior_changed",
+      "description": "An inherited, not overridden, method shares its static variables with the parent's method instead of having its own copy.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.1 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.1, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-81-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-spread-unpacking-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "syntax-spread-unpacking",
+      "change_type": "modified",
+      "description": "Arrays with string keys can be unpacked into arrays, which was a fatal error before, and a named argument may follow argument unpacking.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-named-arguments-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-named-arguments",
+      "change_type": "modified",
+      "description": "A named argument may follow argument unpacking, as in f(...$args, flag: true).",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-default-variadic-parameters-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-default-variadic-parameters",
+      "change_type": "behavior_changed",
+      "description": "An optional parameter declared before a required one is treated as required.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.1 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.1, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-81-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-first-class-callable-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "syntax-first-class-callable",
+      "change_type": "added",
+      "description": "First-class callable syntax, such as strlen(...), is added; it is equivalent to Closure::fromCallable().",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-readonly-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-readonly",
+      "change_type": "added",
+      "description": "readonly properties are added, and readonly becomes a keyword.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-abstract-final-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-abstract-final",
+      "change_type": "modified",
+      "description": "Class constants can be declared final.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-interfaces-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-interfaces",
+      "change_type": "modified",
+      "description": "Interface constants can be overridden by implementing classes.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-traits-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-traits",
+      "change_type": "deprecated",
+      "description": "Calling a static method or reading a static property directly on a trait is deprecated; go through a class that uses it.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-enums-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-enums",
+      "change_type": "added",
+      "description": "Enumerations (enum) are added, pure and backed.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-new-in-initializers-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-new-in-initializers",
+      "change_type": "added",
+      "description": "new can be used in parameter defaults, static variable and global constant initializers, and attribute arguments.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-fibers-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "feature-fibers",
+      "change_type": "added",
+      "description": "Fibers are added.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-null-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "type-null",
+      "change_type": "modified",
+      "description": "null can be used as a standalone type.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-object-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "type-object",
+      "change_type": "deprecated",
+      "description": "Creating a dynamic property is deprecated unless the class has #[\\AllowDynamicProperties]; stdClass is unaffected.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.2, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-82-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-union-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "type-union",
+      "change_type": "modified",
+      "description": "false can be used standalone and true is added as a type.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-intersection-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "type-intersection",
+      "change_type": "modified",
+      "description": "Intersection types can be combined with union types in disjunctive normal form.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-dnf-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "type-dnf",
+      "change_type": "added",
+      "description": "DNF types, such as (A&B)|null, are added.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-string-interpolation-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "feature-string-interpolation",
+      "change_type": "deprecated",
+      "description": "The \"${var}\" and \"${expr}\" interpolation forms are deprecated; use \"{$var}\" and \"{${expr}}\".",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.2, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-82-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-readonly-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "feature-readonly",
+      "change_type": "modified",
+      "description": "Classes can be declared readonly.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-traits-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "feature-traits",
+      "change_type": "modified",
+      "description": "Traits can define constants.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-enums-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "feature-enums",
+      "change_type": "modified",
+      "description": "Enum properties, such as Suit::Hearts->value, can be read in constant expressions.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-attributes-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "feature-attributes",
+      "change_type": "modified",
+      "description": "The #[\\SensitiveParameter] attribute is added to redact arguments in backtraces.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-typed-class-constants-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-typed-class-constants",
+      "change_type": "added",
+      "description": "Class, interface, trait, and enum constants can declare a type.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-static-variables-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-static-variables",
+      "change_type": "modified",
+      "description": "Static variable initializers may be arbitrary expressions; before 8.3 they had to be constant expressions.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-array-key-coercion-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "semantic-array-key-coercion",
+      "change_type": "behavior_changed",
+      "description": "After a negative key n, the next implicit key is n+1; before 8.3 it was 0.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.3 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-83-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-closures-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-closures",
+      "change_type": "modified",
+      "description": "Closures created from magic methods accept named arguments.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-readonly-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-readonly",
+      "change_type": "modified",
+      "description": "Readonly properties can be reinitialized in __clone(), and anonymous classes can be readonly.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-traits-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-traits",
+      "change_type": "modified",
+      "description": "A method imported from a trait can be made final: use T { foo as final; }.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-traits-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-traits",
+      "change_type": "behavior_changed",
+      "description": "Static properties from a trait are redeclared in each using class instead of being shared with the parent class.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.3 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-83-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-override-attribute-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-override-attribute",
+      "change_type": "added",
+      "description": "The #[\\Override] attribute is added for methods.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-anonymous-classes-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-anonymous-classes",
+      "change_type": "modified",
+      "description": "Anonymous classes can be declared readonly.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-migration-83-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-nullable-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "type-nullable",
+      "change_type": "deprecated",
+      "description": "An implicitly nullable parameter, T $x = null, is deprecated; write ?T or T|null.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-default-variadic-parameters-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-default-variadic-parameters",
+      "change_type": "deprecated",
+      "description": "An optional parameter before a required one is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-equality-identity-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "semantic-equality-identity",
+      "change_type": "behavior_changed",
+      "description": "Recursion while comparing throws an Error exception instead of a fatal E_ERROR.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.4 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-84-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-asymmetric-visibility-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-asymmetric-visibility",
+      "change_type": "added",
+      "description": "Asymmetric property visibility, such as public private(set), is added.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-property-hooks-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-property-hooks",
+      "change_type": "added",
+      "description": "Property hooks are added.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-readonly-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-readonly",
+      "change_type": "behavior_changed",
+      "description": "Indirect modification of a readonly property inside __clone(), such as $ref = &$this->prop, is no longer allowed.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.4 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-84-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-engine-errors-in-8-0-removed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "semantic-engine-errors-in-8-0",
+      "change_type": "removed",
+      "description": "The E_STRICT error level is removed.",
+      "technical_impact": "Removes previously deprecated usage.",
+      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.4.",
+      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.4.",
+      "evidence_refs": [
+        "php-migration-84-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-engine-errors-in-8-0-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "semantic-engine-errors-in-8-0",
+      "change_type": "deprecated",
+      "description": "The E_STRICT constant is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-attributes-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-attributes",
+      "change_type": "modified",
+      "description": "The #[\\Deprecated] attribute is added for functions, methods, and class constants.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-namespaces-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-namespaces",
+      "change_type": "modified",
+      "description": "The same symbol name may be declared in a later namespace block of the same file.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-pipe-operator-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "syntax-pipe-operator",
+      "change_type": "added",
+      "description": "The pipe operator |> is added.",
+      "technical_impact": "Adds new syntax or a new type to the language.",
+      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-type-juggling-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-type-juggling",
+      "change_type": "deprecated",
+      "description": "The non-canonical casts (boolean), (integer), (double), and (binary) are deprecated; use (bool), (int), (float), and (string).",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-type-juggling-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-type-juggling",
+      "change_type": "modified",
+      "description": "Casts may be used in constant expressions.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-integer-float-limits-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-integer-float-limits",
+      "change_type": "behavior_changed",
+      "description": "Casting a float, or a float-like string, that cannot be represented as int emits a warning, and so does casting NAN to another type.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.5 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-85-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-equality-identity-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-equality-identity",
+      "change_type": "behavior_changed",
+      "description": "Loosely comparing an uncomparable object, such as an enum case, with a bool always uses (bool) on the object.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.5 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-85-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-array-key-coercion-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-array-key-coercion",
+      "change_type": "deprecated",
+      "description": "Using null as an array offset, or in array_key_exists(), is deprecated; use an empty string.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-destructuring-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "syntax-destructuring",
+      "change_type": "behavior_changed",
+      "description": "Destructuring a value that is not an array, other than null, emits a warning.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.5 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-85-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-closures-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-closures",
+      "change_type": "modified",
+      "description": "Closures can be used in constant expressions: parameter and property defaults, attribute arguments, and constants.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-first-class-callable-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "syntax-first-class-callable",
+      "change_type": "modified",
+      "description": "First-class callables can be used in constant expressions.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-closure-binding-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-closure-binding",
+      "change_type": "deprecated",
+      "description": "Binding an instance to a static closure, binding methods to non-instances, unbinding $this where it is used, and rebinding the scope of a closure created from a function or method are deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-constructor-promotion-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-constructor-promotion",
+      "change_type": "modified",
+      "description": "Promoted properties can be final; final alone promotes a public property.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-asymmetric-visibility-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-asymmetric-visibility",
+      "change_type": "modified",
+      "description": "Static properties can have asymmetric visibility.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-readonly-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-readonly",
+      "change_type": "modified",
+      "description": "clone is a function that can set properties, readonly ones included, on the copy.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-clone-and-compare-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-clone-and-compare",
+      "change_type": "modified",
+      "description": "clone can be called as a function with an array of properties to set on the copy.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-traits-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-traits",
+      "change_type": "behavior_changed",
+      "description": "Traits are bound before the parent class.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.5 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-85-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-magic-methods-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-magic-methods",
+      "change_type": "deprecated",
+      "description": "__sleep() and __wakeup() are soft-deprecated in favor of __serialize() and __unserialize(), and returning null from __debugInfo() is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-override-attribute-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-override-attribute",
+      "change_type": "modified",
+      "description": "#[\\Override] can be applied to properties.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-engine-errors-in-8-0-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-engine-errors-in-8-0",
+      "change_type": "modified",
+      "description": "Fatal errors, such as exceeding the maximum execution time, include a backtrace.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-attributes-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-attributes",
+      "change_type": "modified",
+      "description": "Attributes can be applied to non-class constants; #[\\NoDiscard] and #[\\DelayedTargetValidation] are added.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-attributes-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-attributes",
+      "change_type": "behavior_changed",
+      "description": "Applying #[\\Attribute] to an abstract class, enum, interface, or trait is a compile-time error.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.5 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-85-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-sapi-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "concept-sapi",
+      "change_type": "deprecated",
+      "description": "Deriving $_SERVER['argc'] and $_SERVER['argv'] from the query string in non-CLI SAPIs is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    }
+  ],
   "examples": [],
   "conflicts": [],
   "scope": {

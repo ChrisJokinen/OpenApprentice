@@ -205,3 +205,63 @@ def test_layer_1_has_no_relationships_or_examples() -> None:
 
     assert model.relationships == ()
     assert model.examples == ()
+
+
+# AC-4
+
+LANDMARK_CHANGES = {
+    ("feature-match", "8.0", "added"),
+    ("feature-enums", "8.1", "added"),
+    ("feature-fibers", "8.1", "added"),
+    ("feature-readonly", "8.2", "modified"),
+    ("feature-typed-class-constants", "8.3", "added"),
+    ("feature-property-hooks", "8.4", "added"),
+    ("syntax-pipe-operator", "8.5", "added"),
+}
+
+
+def test_ac4_changes_name_modeled_entities_and_versions() -> None:
+    model = _model()
+    entity_ids = {entity.entity_id for entity in model.entities}
+    urls = _evidence_urls()
+
+    assert model.changes
+    for change in model.changes:
+        assert change.affected_entity in entity_ids, change.change_id
+        assert change.target_version in SNAPSHOTS, change.change_id
+        assert change.previous_version is None, change.change_id
+        assert change.evidence_refs, change.change_id
+        for ref in change.evidence_refs:
+            assert "/migration" in urls[ref], (change.change_id, ref)
+
+
+def test_ac4_each_release_has_changes() -> None:
+    targets = {change.target_version for change in _model().changes}
+
+    assert targets == set(SNAPSHOTS)
+
+
+def test_ac4_landmark_changes() -> None:
+    triples = {
+        (change.affected_entity, change.target_version, change.change_type)
+        for change in _model().changes
+    }
+
+    assert sorted(LANDMARK_CHANGES - triples) == []
+
+
+def test_ac4_introduced_states_match_added_changes() -> None:
+    model = _model()
+    added = {
+        (change.affected_entity, change.target_version)
+        for change in model.changes
+        if change.change_type == "added"
+    }
+    introduced = {
+        (entity.entity_id, record.version_id)
+        for entity in model.entities
+        for record in entity.versions
+        if record.state == "introduced"
+    }
+
+    assert added == introduced
