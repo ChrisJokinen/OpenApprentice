@@ -104,10 +104,16 @@ def locked(sandbox: ContainerSandbox, tmp_path: Path) -> Path:
     template = tmp_path / "template"
     template.mkdir()
     (template / "composer.json").write_text(json.dumps(COMPOSER_JSON))
+    runtime = sandbox.runtime
+    # As the runner does: rootless Podman maps the user only with keep-id.
+    keep_id = (
+        ("--userns", "keep-id") if runtime.name == "podman" and runtime.rootless else ()
+    )
     _control(
-        sandbox.runtime.executable,
+        runtime.executable,
         "run",
         "--rm",
+        *keep_id,
         "--user",
         f"{os.getuid()}:{os.getgid()}",
         "--env",
