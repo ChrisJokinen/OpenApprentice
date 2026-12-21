@@ -565,6 +565,358 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-anonymous-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_anonymous_functions",
+      "source_url": "https://www.php.net/manual/en/functions.anonymous.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Anonymous functions: Closure objects, use, $this binding, static closures, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-arrow-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_arrow_functions",
+      "source_url": "https://www.php.net/manual/en/functions.arrow.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Arrow Functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-first-class-callable",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_first_class_callable",
+      "source_url": "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "First class callable syntax.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-closure-bind",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_closure_bind",
+      "source_url": "https://www.php.net/manual/en/closure.bind.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Closure::bind: bound object, class scope, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-constructors",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_constructors",
+      "source_url": "https://www.php.net/manual/en/language.oop5.decon.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Constructors and Destructors: constructor promotion and new in initializers.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-visibility",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_visibility",
+      "source_url": "https://www.php.net/manual/en/language.oop5.visibility.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Visibility, including asymmetric property visibility.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-properties",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_properties",
+      "source_url": "https://www.php.net/manual/en/language.oop5.properties.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Properties: typed, readonly, and dynamic properties.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-property-hooks",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_property_hooks",
+      "source_url": "https://www.php.net/manual/en/language.oop5.property-hooks.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Property Hooks.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-late-static-binding",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_late_static_binding",
+      "source_url": "https://www.php.net/manual/en/language.oop5.late-static-bindings.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Late Static Bindings.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-static",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_static",
+      "source_url": "https://www.php.net/manual/en/language.oop5.static.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Static Keyword: static properties and methods.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-abstract",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_abstract",
+      "source_url": "https://www.php.net/manual/en/language.oop5.abstract.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Class Abstraction, including abstract properties.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-final",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_final",
+      "source_url": "https://www.php.net/manual/en/language.oop5.final.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Final Keyword.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-interfaces",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_interfaces",
+      "source_url": "https://www.php.net/manual/en/language.oop5.interfaces.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Object Interfaces, including interface properties.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-traits",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_traits",
+      "source_url": "https://www.php.net/manual/en/language.oop5.traits.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Traits: precedence, conflict resolution, members, and version notes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-enum-basics",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_enum_basics",
+      "source_url": "https://www.php.net/manual/en/language.enumerations.basics.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Enumerations: basic enumerations.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-enum-backed",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_enum_backed",
+      "source_url": "https://www.php.net/manual/en/language.enumerations.backed.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Enumerations: backed enumerations.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-enum-listing",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_enum_listing",
+      "source_url": "https://www.php.net/manual/en/language.enumerations.listing.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Enumerations: value listing with cases().",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-magic-methods",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_magic_methods",
+      "source_url": "https://www.php.net/manual/en/language.oop5.magic.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Magic Methods.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-cloning",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_cloning",
+      "source_url": "https://www.php.net/manual/en/language.oop5.cloning.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Object Cloning, including clone with properties.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-object-comparison",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_object_comparison",
+      "source_url": "https://www.php.net/manual/en/language.oop5.object-comparison.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Comparing Objects.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-anonymous-classes",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_anonymous_classes",
+      "source_url": "https://www.php.net/manual/en/language.oop5.anonymous.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Anonymous classes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-override",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_override",
+      "source_url": "https://www.php.net/manual/en/class.override.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The Override attribute and its changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-migration-80-new",
       "source_type": "official_documentation",
       "source_identifier": "php_migration_80_new",
@@ -3299,6 +3651,1642 @@
       "syntax": null,
       "grammar_reference": "https://www.php.net/manual/en/language.types.string.php",
       "semantics": "For \"e\\u{0301}\", strlen() is 3, mb_strlen($text, 'UTF-8') is 2, and grapheme_strlen() is 1.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-named-arguments",
+      "name": "Named arguments",
+      "kind": "feature",
+      "description": "Arguments can be passed by parameter name (name: value), in any order and skipping optional parameters, after any positional arguments. Passing a parameter twice is an Error.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces",
+            "php-migration-81-new"
+          ],
+          "notes": "A named argument may follow argument unpacking."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-function-arguments",
+        "php-manual-interfaces",
+        "php-migration-80-new",
+        "php-migration-81-new"
+      ],
+      "category": "callable",
+      "syntax": "htmlspecialchars($text, double_encode: false);",
+      "grammar_reference": "https://www.php.net/manual/en/functions.arguments.php",
+      "semantics": "Because callers can name parameters, the manual advises that implementations keep the parameter names of the interface they implement.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-default-variadic-parameters",
+      "name": "Default and variadic parameters",
+      "kind": "feature",
+      "description": "A parameter may have a constant-expression default, used only when the argument is omitted (passing null does not use it). ...$rest collects the remaining arguments into an array, optionally typed or by reference.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-migration-80-new"
+          ],
+          "notes": "A trailing comma is allowed in parameter lists; declaring an optional parameter before a required one is deprecated. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-migration-81-incompatible"
+          ],
+          "notes": "An optional parameter before a required one is treated as required."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-function-arguments",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "An implicitly nullable parameter (T $x = null) is deprecated."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-function-arguments",
+        "php-migration-80-new",
+        "php-migration-81-incompatible",
+        "php-migration-84-deprecated"
+      ],
+      "category": "callable",
+      "syntax": "function log(string $level = 'info', string ...$messages): void",
+      "grammar_reference": "https://www.php.net/manual/en/functions.arguments.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-closures",
+      "name": "Anonymous functions (closures)",
+      "kind": "feature",
+      "description": "function (...) use (...) { ... } creates a Closure object. use copies outer variables when the closure is created, or binds them with use (&$x). A closure declared in a method is bound to $this; a static closure is not.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-anonymous-functions",
+            "php-migration-80-new"
+          ],
+          "notes": "The use list may end with a trailing comma. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-anonymous-functions",
+            "php-migration-83-new"
+          ],
+          "notes": "Closures created from magic methods accept named arguments."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-anonymous-functions",
+            "php-migration-85-new"
+          ],
+          "notes": "Closures can be used in constant expressions, such as parameter defaults and attribute arguments."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-functions",
+        "php-migration-80-new",
+        "php-migration-83-new",
+        "php-migration-85-new"
+      ],
+      "category": "callable",
+      "syntax": "$add = function (int $x) use ($offset): int { return $x + $offset; };",
+      "grammar_reference": "https://www.php.net/manual/en/functions.anonymous.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-arrow-functions",
+      "name": "Arrow functions (fn)",
+      "kind": "feature",
+      "description": "fn (params) => expression is a one-expression closure that captures the outer variables it uses, by value and automatically; it cannot change them.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arrow-functions"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arrow-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arrow-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arrow-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arrow-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arrow-functions"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-arrow-functions"
+      ],
+      "category": "callable",
+      "syntax": "$doubled = array_map(fn(int $x) => $x * $factor, $values);",
+      "grammar_reference": "https://www.php.net/manual/en/functions.arrow.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-first-class-callable",
+      "name": "First-class callable syntax (f(...))",
+      "kind": "syntax",
+      "description": "Appending (...) to a call expression, as in strlen(...), $obj->method(...), or Foo::method(...), creates a Closure, as Closure::fromCallable() does. The closure keeps the visibility scope where it was created.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-first-class-callable"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-first-class-callable",
+            "php-migration-81-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-first-class-callable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-first-class-callable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-first-class-callable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-first-class-callable",
+            "php-migration-85-new"
+          ],
+          "notes": "First-class callables can be used in constant expressions."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-first-class-callable",
+        "php-migration-81-new",
+        "php-migration-85-new"
+      ],
+      "category": "callable",
+      "syntax": "$len = strlen(...);",
+      "grammar_reference": "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
+      "semantics": "It cannot be combined with ?-> and does not apply to new Foo(...).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-closure-binding",
+      "name": "Closure binding and static closures",
+      "kind": "semantic",
+      "description": "Closure::bind() and bindTo() copy a closure with a new bound $this and class scope; the scope decides which private and protected members it can reach. A static closure has no bound object.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-closure-bind",
+            "php-manual-anonymous-functions",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Unbinding $this is no longer allowed for closures from Closure::fromCallable() or ReflectionMethod::getClosure(), or for closures that use $this. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-closure-bind",
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-closure-bind",
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-closure-bind",
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-closure-bind",
+            "php-manual-anonymous-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-closure-bind",
+            "php-manual-anonymous-functions",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Binding an instance to a static closure, and other invalid bindings that already warned, are deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-closure-bind",
+        "php-manual-anonymous-functions",
+        "php-migration-80-incompatible",
+        "php-migration-85-deprecated"
+      ],
+      "category": "callable",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/closure.bind.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-constructor-promotion",
+      "name": "Constructor property promotion",
+      "kind": "feature",
+      "description": "A constructor parameter with a modifier (such as a visibility or readonly) also declares a property and assigns the argument to it.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-migration-85-new"
+          ],
+          "notes": "final may promote a property; on its own it promotes a public property."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-constructors",
+        "php-migration-80-new",
+        "php-migration-85-new"
+      ],
+      "category": "declaration",
+      "syntax": "public function __construct(private int $x, private int $y = 0) {}",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.decon.php",
+      "semantics": "A promoted parameter cannot be typed callable. A default value belongs to the parameter, not the property.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-visibility",
+      "name": "Visibility (public, protected, private)",
+      "kind": "semantic",
+      "description": "public members are accessible everywhere, protected members within the class and its parents and children, private members only within the declaring class. Objects of the same class can reach each other's private members. Members default to public.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-visibility"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.visibility.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-asymmetric-visibility",
+      "name": "Asymmetric property visibility",
+      "kind": "feature",
+      "description": "A typed property can have a narrower write visibility than read visibility, as in public private(set) string $title. A private(set) property is implicitly final.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-visibility"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-visibility",
+            "php-migration-84-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-visibility",
+            "php-migration-85-new"
+          ],
+          "notes": "Static properties may have asymmetric visibility."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-visibility",
+        "php-migration-84-new",
+        "php-migration-85-new"
+      ],
+      "category": "abstraction",
+      "syntax": "public private(set) string $title;",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.visibility.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-property-hooks",
+      "name": "Property hooks",
+      "kind": "feature",
+      "description": "A property can define get and set hooks that run on read and write. A property whose hooks never use its own storage is virtual. Interfaces and abstract classes can require hooked properties.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-property-hooks",
+            "php-manual-interfaces",
+            "php-manual-abstract"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-property-hooks",
+            "php-manual-interfaces",
+            "php-manual-abstract"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-property-hooks",
+            "php-manual-interfaces",
+            "php-manual-abstract"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-property-hooks",
+            "php-manual-interfaces",
+            "php-manual-abstract"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-property-hooks",
+            "php-manual-interfaces",
+            "php-manual-abstract",
+            "php-migration-84-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-property-hooks",
+            "php-manual-interfaces",
+            "php-manual-abstract"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-property-hooks",
+        "php-manual-interfaces",
+        "php-manual-abstract",
+        "php-migration-84-new"
+      ],
+      "category": "abstraction",
+      "syntax": "public string $fullName { get => $this->first . ' ' . $this->last; }",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.property-hooks.php",
+      "semantics": "Hooks cannot be combined with readonly. A hooked property cannot be unset, and isset() calls the get hook.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-readonly",
+      "name": "Readonly properties and classes",
+      "kind": "feature",
+      "description": "A readonly typed property can be initialized once, from the scope that declares it; any later write throws Error.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-properties"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-migration-81-new"
+          ],
+          "notes": "readonly became a keyword."
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-migration-82-new"
+          ],
+          "notes": "Classes can be declared readonly, as in readonly class Point { ... }."
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-migration-83-new"
+          ],
+          "notes": "Readonly properties can be reinitialized in __clone(), and anonymous classes can be readonly."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-migration-84-incompatible"
+          ],
+          "notes": "Readonly properties are implicitly protected(set), so child classes may initialize them; indirect modification in __clone() is not allowed."
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-migration-85-new",
+            "php-manual-cloning"
+          ],
+          "notes": "clone($obj, ['prop' => $value]) sets properties, readonly ones included, on the copy."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-properties",
+        "php-migration-81-new",
+        "php-migration-82-new",
+        "php-migration-83-new",
+        "php-migration-84-incompatible",
+        "php-migration-85-new",
+        "php-manual-cloning"
+      ],
+      "category": "declaration",
+      "syntax": "public function __construct(public readonly string $id) {}",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.properties.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-late-static-binding",
+      "name": "Static members and late static binding",
+      "kind": "semantic",
+      "description": "Static properties and methods belong to the class and are reached with ::. Inside a method, self:: names the class where the code is written, while static:: resolves at run time to the class that was called.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-static",
+            "php-manual-late-static-binding",
+            "php-migration-80-incompatible",
+            "php-migration-80-new"
+          ],
+          "notes": "Calling a non-static method statically throws Error (7.4: deprecated); static is allowed as a return type. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-static",
+            "php-manual-late-static-binding",
+            "php-migration-81-deprecated"
+          ],
+          "notes": "Calling a static method or accessing a static property directly on a trait is deprecated."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-static",
+            "php-manual-late-static-binding"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-static",
+            "php-manual-late-static-binding"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-static",
+            "php-manual-late-static-binding"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-static",
+            "php-manual-late-static-binding"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-static",
+        "php-manual-late-static-binding",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-81-deprecated"
+      ],
+      "category": "abstraction",
+      "syntax": "return new static();",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.late-static-bindings.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-abstract-final",
+      "name": "Abstract and final",
+      "kind": "feature",
+      "description": "An abstract class cannot be instantiated, and a class with an abstract member must be abstract; concrete children implement every abstract method with a compatible signature. final prevents extending a class or overriding a method, constant, or property.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-abstract",
+            "php-manual-final",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Incompatible method signatures are always a fatal error; final on a private method other than the constructor warns. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-abstract",
+            "php-manual-final",
+            "php-migration-81-new"
+          ],
+          "notes": "Class constants can be final."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-abstract",
+            "php-manual-final"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-abstract",
+            "php-manual-final"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-abstract",
+            "php-manual-final"
+          ],
+          "notes": "Properties can be final, and abstract properties declare required hooks."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-abstract",
+            "php-manual-final"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-abstract",
+        "php-manual-final",
+        "php-migration-80-incompatible",
+        "php-migration-81-new"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.abstract.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-interfaces",
+      "name": "Interfaces",
+      "kind": "feature",
+      "description": "An interface declares public methods, and constants, that implementing classes must provide; a class may implement several interfaces, and an interface may extend several.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-interfaces",
+            "php-migration-80-new"
+          ],
+          "notes": "A class with __toString() implements Stringable automatically. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-interfaces",
+            "php-migration-81-new"
+          ],
+          "notes": "Interface constants can be overridden by implementing classes."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-interfaces"
+          ],
+          "notes": "Interfaces can declare properties with get or set requirements."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-interfaces"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-interfaces",
+        "php-migration-80-new",
+        "php-migration-81-new"
+      ],
+      "category": "abstraction",
+      "syntax": "class Report implements Countable, JsonSerializable { ... }",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.interfaces.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-traits",
+      "name": "Traits",
+      "kind": "feature",
+      "description": "A trait is a group of methods, properties, and constants that classes include with use, for reuse across single inheritance. Class members override trait members, which override inherited ones; insteadof and as resolve conflicts between traits.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-traits",
+            "php-migration-80-new",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Traits may declare abstract private methods; abstract trait method signatures are checked; ambiguous alias references are a fatal error. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-traits",
+            "php-migration-81-deprecated"
+          ],
+          "notes": "Accessing a static member directly on a trait is deprecated."
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-traits",
+            "php-migration-82-new"
+          ],
+          "notes": "Traits can define constants."
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-traits",
+            "php-migration-83-new",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "use T { foo as final; } is allowed; a trait's static properties are redeclared per using class rather than shared with the parent."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-traits"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-traits",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Traits are bound before the parent class; per the manual, a trait property or constant that the parent also declares takes precedence instead of a fatal error."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-traits",
+        "php-migration-80-new",
+        "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
+        "php-migration-82-new",
+        "php-migration-83-new",
+        "php-migration-83-incompatible",
+        "php-migration-85-incompatible"
+      ],
+      "category": "abstraction",
+      "syntax": "use Hello, World { Hello::greet insteadof World; World::greet as protected greetWorld; }",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.traits.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-enums",
+      "name": "Enumerations (enum)",
+      "kind": "feature",
+      "description": "An enum declares a type with a fixed set of cases. Each case is a singleton object compared with ===; every enum has cases(). A backed enum gives each case a unique int or string value, with from() (throws ValueError) and tryFrom() (returns null).",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-enum-basics",
+            "php-manual-enum-backed",
+            "php-manual-enum-listing"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-enum-basics",
+            "php-manual-enum-backed",
+            "php-manual-enum-listing",
+            "php-migration-81-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-enum-basics",
+            "php-manual-enum-backed",
+            "php-manual-enum-listing",
+            "php-migration-82-new"
+          ],
+          "notes": "Enum properties, such as Suit::Hearts->value, can be read in constant expressions."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-enum-basics",
+            "php-manual-enum-backed",
+            "php-manual-enum-listing"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-enum-basics",
+            "php-manual-enum-backed",
+            "php-manual-enum-listing"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-enum-basics",
+            "php-manual-enum-backed",
+            "php-manual-enum-listing"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-enum-basics",
+        "php-manual-enum-backed",
+        "php-manual-enum-listing",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ],
+      "category": "type_system",
+      "syntax": "enum Suit: string { case Hearts = 'H'; case Spades = 'S'; }",
+      "grammar_reference": "https://www.php.net/manual/en/language.enumerations.basics.php",
+      "semantics": "Enum cases cannot be ordered: < and > comparisons are always false.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-magic-methods",
+      "name": "Magic methods",
+      "kind": "feature",
+      "description": "Methods whose names start with __ are called by PHP itself: __construct, __destruct, __get, __set, __isset, __unset, __call, __callStatic, __toString, __invoke, __clone, __serialize, __unserialize, __sleep, __wakeup, __set_state, and __debugInfo. All but __construct, __destruct, and __clone must be public.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-magic-methods",
+            "php-migration-80-incompatible",
+            "php-migration-80-new"
+          ],
+          "notes": "Declared parameter and return types must match the documented signatures; __toString() implies Stringable; a method named like its class is no longer a constructor. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-magic-methods"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-magic-methods"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-magic-methods"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-magic-methods"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-magic-methods",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "__sleep() and __wakeup() are soft-deprecated in favor of __serialize() and __unserialize(); __debugInfo() returning null is deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-magic-methods",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-85-deprecated"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.magic.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-clone-and-compare",
+      "name": "Cloning and comparing objects",
+      "kind": "semantic",
+      "description": "clone makes a shallow copy and then calls __clone() on the copy. == on objects is true for instances of the same class with equal properties, compared recursively; === is true only for the same instance.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-cloning",
+            "php-manual-object-comparison"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-cloning",
+            "php-manual-object-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-cloning",
+            "php-manual-object-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-cloning",
+            "php-manual-object-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-cloning",
+            "php-manual-object-comparison"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-cloning",
+            "php-manual-object-comparison",
+            "php-migration-85-new"
+          ],
+          "notes": "clone is a function with an optional array of properties to set on the copy."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-cloning",
+        "php-manual-object-comparison",
+        "php-migration-85-new"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.cloning.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-new-in-initializers",
+      "name": "new in initializers",
+      "kind": "feature",
+      "description": "new ClassName(...) can be used as a parameter default, a static variable or global constant initializer, and an attribute argument.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-manual-function-arguments"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-manual-function-arguments",
+            "php-migration-81-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constructors",
+            "php-manual-function-arguments"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-constructors",
+        "php-manual-function-arguments",
+        "php-migration-81-new"
+      ],
+      "category": "initialization",
+      "syntax": "public function __construct(private Logger $logger = new NullLogger()) {}",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.decon.php",
+      "semantics": "The class name must be static, and anonymous classes and argument unpacking are not allowed there.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-override-attribute",
+      "name": "#[\\Override]",
+      "kind": "feature",
+      "description": "#[\\Override] marks a member meant to override a parent member or implement an interface member; PHP reports a compile-time error if there is none.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-override"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-override"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-override"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-override",
+            "php-migration-83-new"
+          ],
+          "notes": "Methods only."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-override"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-override",
+            "php-migration-85-new"
+          ],
+          "notes": "Can be applied to properties."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-override",
+        "php-migration-83-new",
+        "php-migration-85-new"
+      ],
+      "category": "declaration",
+      "syntax": "#[\\Override] public function count(): int",
+      "grammar_reference": "https://www.php.net/manual/en/class.override.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-anonymous-classes",
+      "name": "Anonymous classes",
+      "kind": "feature",
+      "description": "new class(args) extends X implements Y { ... } declares and instantiates a one-off class that can take constructor arguments, extend, implement, and use traits.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-anonymous-classes",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "The generated name starts with the first parent or interface, such as ParentClass@anonymous. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-classes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-classes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-anonymous-classes",
+            "php-migration-83-new"
+          ],
+          "notes": "Anonymous classes can be readonly."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-classes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-anonymous-classes"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-classes",
+        "php-migration-80-incompatible",
+        "php-migration-83-new"
+      ],
+      "category": "declaration",
+      "syntax": "$logger = new class implements Logger { public function log(string $m): void {} };",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.anonymous.php",
+      "semantics": "Its generated name is an implementation detail and should not be relied on.",
       "signature": null,
       "package_id": null,
       "standard_library": null,

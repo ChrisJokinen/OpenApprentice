@@ -51,6 +51,28 @@ EXPECTED_ENTITIES = frozenset(
         "feature-string-interpolation",
         "syntax-heredoc-nowdoc",
         "concept-bytes-vs-multibyte",
+        # Functions, classes and objects
+        "feature-named-arguments",
+        "feature-default-variadic-parameters",
+        "feature-closures",
+        "feature-arrow-functions",
+        "syntax-first-class-callable",
+        "semantic-closure-binding",
+        "feature-constructor-promotion",
+        "semantic-visibility",
+        "feature-asymmetric-visibility",
+        "feature-property-hooks",
+        "feature-readonly",
+        "semantic-late-static-binding",
+        "feature-abstract-final",
+        "feature-interfaces",
+        "feature-traits",
+        "feature-enums",
+        "feature-magic-methods",
+        "semantic-clone-and-compare",
+        "feature-new-in-initializers",
+        "feature-override-attribute",
+        "feature-anonymous-classes",
     }
 )
 
