@@ -244,7 +244,8 @@ def version_covered(version: str, supported: tuple[str, ...]) -> bool:
 
 
 def _numeric(version: str) -> str:
-    return version.lstrip("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    """The version from its first digit: go1.27.5 and PHP 8.3.6 become 1.27.5, 8.3.6."""
+    return re.sub(r"^\D+", "", version)
 
 
 def sandbox_verification(

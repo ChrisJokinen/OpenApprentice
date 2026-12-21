@@ -21,20 +21,21 @@ from open_apprentice.language_intelligence.registry import (
 )
 from open_apprentice_php.adapter import PhpLanguageAdapter
 
-FOUR_CAPABILITIES = {
+CAPABILITIES = {
     AdapterCapability.IDENTIFICATION,
     AdapterCapability.TOOLCHAIN_DETECTION,
     AdapterCapability.PROJECT_INSPECTION,
     AdapterCapability.DOCUMENTATION_SOURCES,
+    AdapterCapability.TEST_EXECUTION,
 }
 
 
-def test_adapter_declares_contract_2_and_exactly_four_capabilities() -> None:
+def test_adapter_declares_contract_2_and_its_five_capabilities() -> None:
     adapter = PhpLanguageAdapter()
 
     assert (adapter.language_id, adapter.display_name) == ("php", "PHP")
     assert adapter.contract_version == CONTRACT_VERSION == 2
-    assert adapter.capabilities == FOUR_CAPABILITIES
+    assert adapter.capabilities == CAPABILITIES
     assert adapter.markers.manifests == frozenset({"composer.json"})
     assert adapter.markers.extensions == frozenset({".php"})
 
@@ -47,7 +48,7 @@ def test_installed_distribution_registers_php_as_third_party() -> None:
     assert registry.failures() == ()
     assert loaded["php"].distribution == "open-apprentice-php"
     assert loaded["php"].origin == AdapterOrigin.THIRD_PARTY
-    assert set(loaded["php"].capabilities) == {item.value for item in FOUR_CAPABILITIES}
+    assert set(loaded["php"].capabilities) == {item.value for item in CAPABILITIES}
     assert loaded["go"].origin == AdapterOrigin.BUILT_IN
 
 
