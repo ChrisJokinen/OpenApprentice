@@ -1,6 +1,6 @@
 id: FEATURE-045
 name: "PHP content package, layer 1: language core knowledge model"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-21"
 work_item: WORK-025
