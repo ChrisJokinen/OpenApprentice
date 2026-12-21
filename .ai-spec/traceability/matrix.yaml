@@ -416,3 +416,14 @@ links:
       - plugins/php/tests/test_php_real_toolchain.py
       - tests/unit/test_language_adapters.py
     status: implemented
+  - feature: FEATURE-043
+    code:
+      - src/open_apprentice/language_intelligence/go.py
+      - plugins/php/src/open_apprentice_php/adapter.py
+      - plugins/php/src/open_apprentice_php/constraints.py
+    tests:
+      - tests/unit/test_language_intelligence.py
+      - plugins/php/tests/test_php_discovery.py
+      - plugins/php/tests/test_php_constraints.py
+    status: implemented
+

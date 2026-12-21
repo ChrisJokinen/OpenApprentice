@@ -1,6 +1,6 @@
 id: FEATURE-043
 name: "Language adapter discovery follow-ups"
-status: approved
+status: implemented
 approval: approved          # design approved by the developer 2026-12-20
 created: "2026-12-20"
 work_item: WORK-026
