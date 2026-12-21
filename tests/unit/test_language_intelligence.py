@@ -604,3 +604,75 @@ def test_ai_analysis_rejects_missing_or_unknown_evidence_references() -> None:
     assert outcome.findings[0].evidence_type == EvidenceType.AI_INFERENCE
     assert not outcome.findings[0].evidence_ids
     assert any("unknown source IDs" in item for item in outcome.unresolved_questions)
+
+
+# FEATURE-043: a go or gofmt inside the project is never run.
+
+
+def _planted(project: Path, name: str) -> Path:
+    path = project / "bin" / name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    path.chmod(0o755)
+    return path
+
+
+def test_go_and_gofmt_inside_the_project_are_never_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from open_apprentice.language_intelligence.go import GoLanguageAdapter
+
+    project = _project(tmp_path)
+    planted = {name: str(_planted(project, name)) for name in ("go", "gofmt")}
+    monkeypatch.setattr(
+        "open_apprentice.language_intelligence.go.shutil.which", planted.get
+    )
+    monkeypatch.setenv("PATH", "")
+    process = FakeProcessExecutor()
+
+    inspection = GoLanguageAdapter(process).discover(project)
+    tools = {tool.tool_id: tool for tool in inspection.toolchains}
+
+    assert process.requests == []
+    assert tools["go"].status == ToolStatus.NOT_EXECUTABLE
+    assert tools["gofmt"].status == ToolStatus.NOT_EXECUTABLE
+    assert tools["go"].executable_path == "<project>/bin/go"
+    inside = [q for q in inspection.unresolved_questions if "inside the project" in q]
+    assert len(inside) == 2, inspection.unresolved_questions
+    assert not any("not installed" in q for q in inspection.unresolved_questions)
+
+
+def test_go_linked_from_outside_into_the_project_is_never_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from open_apprentice.language_intelligence.go import GoLanguageAdapter
+
+    project = _project(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "go").symlink_to(_planted(project, "go"))
+    monkeypatch.setattr(
+        "open_apprentice.language_intelligence.go.shutil.which",
+        lambda name: str(outside / "go") if name == "go" else None,
+    )
+    monkeypatch.setenv("PATH", "")
+    process = FakeProcessExecutor()
+
+    inspection = GoLanguageAdapter(process).discover(project)
+
+    assert process.requests == []
+    assert inspection.toolchains[0].status == ToolStatus.NOT_EXECUTABLE
+
+
+def test_versioned_go_resolving_into_the_project_is_skipped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from open_apprentice.language_intelligence.go import GoLanguageAdapter
+
+    project = _project(tmp_path)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "go1.23.1").symlink_to(_planted(project, "go1.23.1"))
+    monkeypatch.setenv("PATH", str(outside))
+
+    assert GoLanguageAdapter._versioned_executables(None, project) == ()

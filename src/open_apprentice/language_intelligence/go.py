@@ -142,39 +142,56 @@ class GoLanguageAdapter:
 
     def discover(self, project_path: Path) -> GoInspection:
         project = parse_go_module(project_path)
-        go_path = shutil.which("go")
-        gofmt_path = shutil.which("gofmt")
+        go_path, go_inside = _outside_project(shutil.which("go"), project_path)
+        gofmt_path, gofmt_inside = _outside_project(shutil.which("gofmt"), project_path)
         versioned_paths = self._versioned_executables(go_path, project_path)
         conflicts: list[str] = []
-        unresolved: list[str] = []
+        unresolved: list[str] = [
+            f"The {name} found on PATH is inside the project ({inside}) and was "
+            "not run; project files are never executed."
+            for name, inside in (("go", go_inside), ("gofmt", gofmt_inside))
+            if inside
+        ]
+        gofmt_record = self._tool_record(
+            "gofmt",
+            "gofmt",
+            ToolCategory.FORMATTER,
+            gofmt_inside or gofmt_path,
+            None,
+            ToolStatus.AVAILABLE
+            if gofmt_path and os.access(gofmt_path, os.X_OK)
+            else ToolStatus.NOT_EXECUTABLE
+            if gofmt_path or gofmt_inside
+            else ToolStatus.NOT_INSTALLED,
+            "Not run: the executable is inside the project."
+            if gofmt_inside
+            else "Executable resolution; standalone version not queried.",
+        )
         if go_path is None:
             alternate_records, alternate_versions = self._inspect_alternates(
                 versioned_paths, project_path, project
             )
-            go_record = self._unavailable_tool(
-                "go", "Go toolchain", ToolCategory.COMPILER, "go version"
-            )
-            toolchains = (
-                go_record,
+            go_record = (
                 self._tool_record(
-                    "gofmt",
-                    "gofmt",
-                    ToolCategory.FORMATTER,
-                    gofmt_path,
+                    "go",
+                    "Go toolchain",
+                    ToolCategory.COMPILER,
+                    go_inside,
                     None,
-                    ToolStatus.AVAILABLE
-                    if gofmt_path and os.access(gofmt_path, os.X_OK)
-                    else ToolStatus.NOT_EXECUTABLE
-                    if gofmt_path
-                    else ToolStatus.NOT_INSTALLED,
-                    "Executable resolution; standalone version not queried.",
-                ),
-                *alternate_records,
+                    ToolStatus.NOT_EXECUTABLE,
+                    "Not run: the executable is inside the project.",
+                )
+                if go_inside
+                else self._unavailable_tool(
+                    "go", "Go toolchain", ToolCategory.COMPILER, "go version"
+                )
             )
-            unresolved.append(
-                "The default go executable is not installed; runtime inspection "
-                "through PATH is unavailable."
-            )
+            toolchains = (go_record, gofmt_record, *alternate_records)
+            if not go_inside:
+                unresolved.append(
+                    "The default go executable is not installed; runtime "
+                    "inspection through PATH is unavailable."
+                )
             if alternate_versions:
                 unresolved.append(
                     "Versioned Go executables were detected but not selected as "
@@ -257,21 +274,7 @@ class GoLanguageAdapter:
                 _diagnostic(version_result),
             )
         ]
-        toolchains_list.append(
-            self._tool_record(
-                "gofmt",
-                "gofmt",
-                ToolCategory.FORMATTER,
-                gofmt_path,
-                None,
-                ToolStatus.AVAILABLE
-                if gofmt_path and os.access(gofmt_path, os.X_OK)
-                else ToolStatus.NOT_EXECUTABLE
-                if gofmt_path
-                else ToolStatus.NOT_INSTALLED,
-                "Executable resolution; standalone version not queried.",
-            )
-        )
+        toolchains_list.append(gofmt_record)
         for tool_id, name, category in (
             ("go-test", "Go test runner", ToolCategory.TEST_RUNNER),
             ("go-package-manager", "Go package manager", ToolCategory.PACKAGE_MANAGER),
@@ -573,6 +576,8 @@ class GoLanguageAdapter:
                     if not candidate.is_file() or not os.access(candidate, os.X_OK):
                         continue
                     resolved = candidate.resolve()
+                    if resolved.is_relative_to(project_root):
+                        continue
                     if resolved != active_resolved:
                         paths.append(str(resolved))
             except OSError:
@@ -853,6 +858,20 @@ class GoLanguageAdapter:
             version_method=method,
             detected_at=_now(),
         )
+
+
+def _outside_project(
+    path: str | None, project_path: Path
+) -> tuple[str | None, str | None]:
+    """The path if it may run, else None and how it is shown: <project>/..."""
+    if path is None:
+        return None, None
+    project_root = project_path.resolve()
+    for candidate in (Path(path).absolute(), Path(path).resolve()):
+        if candidate.is_relative_to(project_root):
+            shown = candidate.relative_to(project_root).as_posix()
+            return None, f"<project>/{shown}"
+    return path, None
 
 
 def _version_tuple(value: str) -> tuple[int, ...]:
