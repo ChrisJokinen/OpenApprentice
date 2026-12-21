@@ -1,0 +1,71 @@
+PHPUnit 13.5.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+
+##teamcity[testCount count='9' flowId='16']
+##teamcity[testSuiteStarted name='CLI Arguments' flowId='16']
+##teamcity[testSuiteStarted name='Tests\ErroringTest' locationHint='php_qn:///app/tests/ErroringTest.php::\Tests\ErroringTest' flowId='16']
+##teamcity[testStarted name='testThrows' locationHint='php_qn:///app/tests/ErroringTest.php::\Tests\ErroringTest::testThrows' flowId='16']
+##teamcity[testFailed name='testThrows' message='RuntimeException: boom' details='/app/tests/ErroringTest.php:5|n' duration='0' flowId='16']
+##teamcity[testFinished name='testThrows' duration='1' flowId='16']
+##teamcity[testSuiteFinished name='Tests\ErroringTest' flowId='16']
+##teamcity[testSuiteStarted name='Tests\FailingTest' locationHint='php_qn:///app/tests/FailingTest.php::\Tests\FailingTest' flowId='16']
+##teamcity[testStarted name='testPasses' locationHint='php_qn:///app/tests/FailingTest.php::\Tests\FailingTest::testPasses' flowId='16']
+##teamcity[testFinished name='testPasses' duration='0' flowId='16']
+##teamcity[testStarted name='testFails' locationHint='php_qn:///app/tests/FailingTest.php::\Tests\FailingTest::testFails' flowId='16']
+##teamcity[testFailed name='testFails' message='Failed asserting that two strings are identical.' details='/app/tests/FailingTest.php:6|n' duration='0' type='comparisonFailure' actual='|'b||c|'' expected='|'it|'s |[a|]|'' flowId='16']
+##teamcity[testFinished name='testFails' duration='1' flowId='16']
+##teamcity[testSuiteFinished name='Tests\FailingTest' flowId='16']
+##teamcity[testSuiteStarted name='Tests\PassingTest' locationHint='php_qn:///app/tests/PassingTest.php::\Tests\PassingTest' flowId='16']
+##teamcity[testStarted name='testAdds' locationHint='php_qn:///app/tests/PassingTest.php::\Tests\PassingTest::testAdds' flowId='16']
+##teamcity[testFinished name='testAdds' duration='0' flowId='16']
+##teamcity[testStarted name='testQuote' locationHint='php_qn:///app/tests/PassingTest.php::\Tests\PassingTest::testQuote' flowId='16']
+##teamcity[testFinished name='testQuote' duration='0' flowId='16']
+##teamcity[testSuiteFinished name='Tests\PassingTest' flowId='16']
+##teamcity[testSuiteStarted name='Tests\ProviderTest' locationHint='php_qn:///app/tests/ProviderTest.php::\Tests\ProviderTest' flowId='16']
+##teamcity[testSuiteStarted name='testSame' locationHint='php_qn:///app/tests/ProviderTest.php::\Tests\ProviderTest::testSame' flowId='16']
+##teamcity[testStarted name='testSame with data set #0' locationHint='php_qn:///app/tests/ProviderTest.php::\Tests\ProviderTest::testSame with data set #0' flowId='16']
+##teamcity[testFinished name='testSame with data set #0' duration='0' flowId='16']
+##teamcity[testStarted name='testSame with data set #1' locationHint='php_qn:///app/tests/ProviderTest.php::\Tests\ProviderTest::testSame with data set #1' flowId='16']
+##teamcity[testFailed name='testSame with data set #1' message='Failed asserting that 3 is identical to 2.' details='/app/tests/ProviderTest.php:8|n' duration='0' flowId='16']
+##teamcity[testFinished name='testSame with data set #1' duration='1' flowId='16']
+##teamcity[testSuiteFinished name='testSame' flowId='16']
+##teamcity[testSuiteFinished name='Tests\ProviderTest' flowId='16']
+##teamcity[testSuiteStarted name='Tests\SkippedTest' locationHint='php_qn:///app/tests/SkippedTest.php::\Tests\SkippedTest' flowId='16']
+##teamcity[testStarted name='testSkips' locationHint='php_qn:///app/tests/SkippedTest.php::\Tests\SkippedTest::testSkips' flowId='16']
+##teamcity[testIgnored name='testSkips' message='later' duration='0' flowId='16']
+##teamcity[testFinished name='testSkips' duration='0' flowId='16']
+##teamcity[testStarted name='testPasses' locationHint='php_qn:///app/tests/SkippedTest.php::\Tests\SkippedTest::testPasses' flowId='16']
+##teamcity[testFinished name='testPasses' duration='0' flowId='16']
+##teamcity[testSuiteFinished name='Tests\SkippedTest' flowId='16']
+##teamcity[testSuiteFinished name='CLI Arguments' flowId='16']
+Time: 00:00.006, Memory: 22.00 MB
+
+There was 1 error:
+
+1) Tests\ErroringTest::testThrows
+RuntimeException: boom
+
+/app/tests/ErroringTest.php:5
+
+--
+
+There were 2 failures:
+
+1) Tests\FailingTest::testFails
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'it's [a]'
++'b|c'
+
+/app/tests/FailingTest.php:6
+
+2) Tests\ProviderTest::testSame#1 with data (2, 3)
+Failed asserting that 3 is identical to 2.
+
+/app/tests/ProviderTest.php:8
+
+ERRORS!
+Tests: 9, Assertions: 7, Errors: 1, Failures: 2, Skipped: 1.

@@ -1,0 +1,16 @@
+PHPUnit 13.5.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+
+##teamcity[testCount count='2' flowId='11']
+##teamcity[testSuiteStarted name='Tests\SkippedTest' locationHint='php_qn:///app/tests/SkippedTest.php::\Tests\SkippedTest' flowId='11']
+##teamcity[testStarted name='testSkips' locationHint='php_qn:///app/tests/SkippedTest.php::\Tests\SkippedTest::testSkips' flowId='11']
+##teamcity[testIgnored name='testSkips' message='later' duration='0' flowId='11']
+##teamcity[testFinished name='testSkips' duration='0' flowId='11']
+##teamcity[testStarted name='testPasses' locationHint='php_qn:///app/tests/SkippedTest.php::\Tests\SkippedTest::testPasses' flowId='11']
+##teamcity[testFinished name='testPasses' duration='0' flowId='11']
+##teamcity[testSuiteFinished name='Tests\SkippedTest' flowId='11']
+Time: 00:00.001, Memory: 22.00 MB
+
+OK, but some tests were skipped!
+Tests: 2, Assertions: 1, Skipped: 1.

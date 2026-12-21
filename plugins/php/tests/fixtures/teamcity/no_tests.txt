@@ -1,0 +1,5 @@
+PHPUnit 13.5.4 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+
+No tests executed!
