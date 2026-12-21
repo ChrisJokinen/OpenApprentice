@@ -741,3 +741,17 @@ work_026_adapter_follow_ups_session:
     - "Docs: LANGUAGE_INTELLIGENCE. FEATURE-043 implemented, WORK-026 done, traceability row added."
   verification: "pytest -q (plugin installed): 987 passed, 11 skipped in 646.30s; real-PHP check in python:3.12-slim with Debian php8.4 and Composer: 78 passed (before the Go-only review fixes); ruff check and format --check clean; mypy core plus plugin clean (97 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors; lychee --offline OK."
 
+
+work_024_php_sandbox_tests_session:
+  id: work-024-php-sandbox-tests-2026-12-21
+  branch: feature/work-024-php-sandbox-tests
+  feature: FEATURE-044
+  status: done
+  decisions: "Design approved by the developer 2026-12-21: approach A, one composer image pinned by digest for both steps (PHP 8.5), because the php images cannot unpack Composer packages; composer.lock with phpunit/phpunit required; packages from Packagist and the lock's dist sources, with no central checksum database documented as a limitation. WORK-029 records the review's deferred findings."
+  done:
+    - "PHP plugin: TeamCity summarizer from captured PHPUnit 13.5.4 output; test_execution declared with the composer:2.11.4 image by digest, the lock checks, composer install --no-scripts --no-plugins into /deps, and a PHPUnit wrapper under timeout with a timed-out marker."
+    - "Core: version_covered accepts a host version reported as 'PHP 8.3.6'."
+    - "Real-sandbox tests for passing, failing, offline, and project-vendor cases; CI pulls the PHP image."
+    - "Final review: no Critical; I-1 (host runs refused for unpinned versions) ruled as the approved design and recorded in WORK-029; the prepare-step safety sentence narrowed to what is tested (SECURITY-007); four minors in WORK-029."
+    - "Docs: LANGUAGE_INTELLIGENCE, ASSESSMENT_SPECIFICATION, plugin README. FEATURE-044 implemented, WORK-024 done, traceability row added."
+  verification: "pytest -q (plugin installed): 1023 passed, 17 skipped in 676.86s; PHP sandbox tests against real Docker (python:3.12 container on the host socket): 3 passed, and a wrapper mutation made the vendor test fail; ruff check and format --check clean; mypy core plus plugin clean (98 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors; lychee --offline OK."

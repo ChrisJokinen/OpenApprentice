@@ -1,0 +1,90 @@
+id: FEATURE-044
+name: "PHP test execution in the sandbox"
+status: implemented
+approval: approved          # design approved by the developer 2026-12-21
+created: "2026-12-21"
+work_item: WORK-024
+
+purpose: >
+  Let PHP assessments run a learner's PHPUnit tests in the sandbox, as Go
+  assessments already do, so PHP work can be evaluated deterministically.
+  The PHP adapter declares test execution; the language-neutral runner is
+  unchanged.
+
+charter_success_criteria: [7]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: []
+review: "Design approved by the developer on 2026-12-21: approach A (one composer image for both steps, one PHP version) and packages from Packagist and the lock file's dist sources, with the missing central checksum database documented as a limitation."
+
+applicable_rules:
+  security: [SECURITY-007, SECURITY-008]
+  architecture: [ARCH-003, ARCH-004]
+
+approaches: >
+  A (chosen): both steps run in the official composer:2 image pinned by
+  digest, so one PHP version (the image's, 8.5.x today); no core change.
+  B: composer:2 prepares and php:8.x-cli runs the tests per PHP version;
+  needs a separate prepare image in the plan, the runner, and sandbox pull,
+  so it waits for WORK-025 to choose versions. C: php:8.x-cli alone cannot
+  work: it has no zip extension, unzip, or git to unpack Composer packages,
+  and the sandbox cannot install them (non-root, read-only root).
+
+design: >
+  Image: docker.io/library/composer at its current 2.x tag, pinned by
+  digest, toolchain_version the PHP version it ships; a plan for any other
+  PHP version is refused naming the pinned one. Plan time, reading files
+  only: composer.lock is required (refused: "commit composer.lock") and
+  must list phpunit/phpunit in packages or packages-dev (refused
+  otherwise). Prepare, with network: composer install --no-scripts
+  --no-plugins --no-interaction --no-progress --prefer-dist, with the vendor
+  and bin directories in /deps and Composer's home and cache in /tmp, so no
+  project code runs while the network is on and the read-only project copy
+  is untouched; packages come from Packagist and their recorded dist
+  sources, pinned by the lock (the Composer counterpart of Q-002's Go
+  module proxy). Test, offline: one fixed shell wrapper owned by the
+  adapter links the project copy's vendor to the prepared /deps/vendor
+  (container only, so the project's own phpunit.xml bootstrap works), runs
+  php vendor/bin/phpunit --teamcity under timeout, and on timeout prints
+  one marker line. The unisolated host run uses the learner's own vendor
+  and skips timeout where the host lacks it. Summary: TeamCity lines on
+  standard output are parsed into passed, failed (any testFailed), timed
+  out (the marker), or not run (no tests); other lines become diagnostics;
+  an unfinished stream without the marker is refused, so the runner
+  records an execution failure. Status still comes only from the output,
+  checked against the exit code (ARCH-004).
+
+acceptance_criteria:
+  - id: AC-1
+    given: "the PHP adapter"
+    when: "its capabilities are listed"
+    then: "test_execution is declared and sandbox_images returns the pinned composer image"
+  - id: AC-2
+    given: "a project without composer.lock, or whose lock lacks phpunit/phpunit"
+    when: "a test execution plan is requested"
+    then: "it is refused with a message naming what is missing"
+  - id: AC-3
+    given: "a PHP version other than the pinned image's"
+    when: "a test execution plan is requested"
+    then: "it is refused naming the pinned version"
+  - id: AC-4
+    given: "a valid project"
+    when: "the plan is built"
+    then: "prepare runs composer install with scripts and plugins disabled and vendor in /deps; the test step runs PHPUnit with TeamCity output under the runner timeout"
+  - id: AC-5
+    given: "TeamCity output that passes, fails, errors, has no tests, times out, or stops early"
+    when: "it is summarized"
+    then: "it is passed, failed (with failed test names), failed, not run, timed out, or refused, respectively"
+  - id: AC-6
+    given: "a container runtime and the pinned image"
+    when: "a small PHP project's tests run in the real sandbox"
+    then: "a passing and a failing project are recorded as passed and failed, with the tests offline"
+
+out_of_scope:
+  - "More than one PHP version (approach B, with WORK-025)."
+  - "Projects without composer.lock, and PHP test runners other than PHPUnit."
+  - "Code coverage and PHPUnit's JUnit output."
+
+dependencies: [FEATURE-042]
+decisions: []

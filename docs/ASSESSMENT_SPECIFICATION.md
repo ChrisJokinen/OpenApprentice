@@ -295,8 +295,10 @@ these differences:
 - The project must commit a `composer.lock` that includes
   `phpunit/phpunit`; otherwise the run is refused before anything starts.
 - The dependency step runs `composer install --no-scripts --no-plugins`
-  with network, installing into `/deps`, so no project code runs while the
-  network is on. Packages come from Packagist and the download addresses in
+  with network, installing into `/deps`, so Composer scripts and plugins do
+  not run while the network is on. A lock entry without a dist archive
+  falls back to cloning its source with git or Mercurial; that fallback is
+  not restricted. Packages come from Packagist and the download addresses in
   the lock file, pinned to exact versions and commits. Unlike Go's checksum
   database, Composer has no central record of package checksums, and many
   lock entries carry none.
