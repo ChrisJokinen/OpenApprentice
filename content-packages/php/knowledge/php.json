@@ -917,6 +917,278 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-throwable-errors",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_throwable_errors",
+      "source_url": "https://www.php.net/manual/en/language.error-handling.throwable.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Error Handling, Throwable errors: the Throwable hierarchy, unwinding, and uncaught throwables.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-diagnostic-errors",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_diagnostic_errors",
+      "source_url": "https://www.php.net/manual/en/language.error-handling.diagnostic.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Error Handling, Diagnostic errors: reporting, display, logging, handlers, and @.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-try-catch",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_try_catch",
+      "source_url": "https://www.php.net/manual/en/control-structures.try-catch.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, try and catch.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-finally",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_finally",
+      "source_url": "https://www.php.net/manual/en/control-structures.finally.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, finally.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-throw",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_throw",
+      "source_url": "https://www.php.net/manual/en/control-structures.throw.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, throw.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-generators-overview",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_generators_overview",
+      "source_url": "https://www.php.net/manual/en/language.generators.overview.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Generators overview.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-generators-syntax",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_generators_syntax",
+      "source_url": "https://www.php.net/manual/en/language.generators.syntax.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Generator syntax: yield, keys, references, yield from, and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-traversable",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_traversable",
+      "source_url": "https://www.php.net/manual/en/class.traversable.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The Traversable interface.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-iteratoraggregate",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_iteratoraggregate",
+      "source_url": "https://www.php.net/manual/en/class.iteratoraggregate.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The IteratorAggregate interface.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fibers",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fibers",
+      "source_url": "https://www.php.net/manual/en/language.fibers.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Fibers.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-attributes-overview",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_attributes_overview",
+      "source_url": "https://www.php.net/manual/en/language.attributes.overview.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Attributes overview.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-namespaces-rationale",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_namespaces_rationale",
+      "source_url": "https://www.php.net/manual/en/language.namespaces.rationale.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Namespaces overview.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-namespaces-fallback",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_namespaces_fallback",
+      "source_url": "https://www.php.net/manual/en/language.namespaces.fallback.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Namespaces: fallback to the global space.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-include",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_include",
+      "source_url": "https://www.php.net/manual/en/function.include.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "include: path resolution, failure, scope, and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-install-general",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_install_general",
+      "source_url": "https://www.php.net/manual/en/install.general.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "General Installation Considerations: server module (SAPI), CGI or FastCGI, and command line.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-cli-differences",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_cli_differences",
+      "source_url": "https://www.php.net/manual/en/features.commandline.differences.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Command line usage: differences from other SAPIs.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-gc-collecting-cycles",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_gc_collecting_cycles",
+      "source_url": "https://www.php.net/manual/en/features.gc.collecting-cycles.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-21",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Garbage Collection: collecting cycles.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-migration-80-new",
       "source_type": "official_documentation",
       "source_identifier": "php_migration_80_new",
@@ -5287,6 +5559,873 @@
       "syntax": "$logger = new class implements Logger { public function log(string $m): void {} };",
       "grammar_reference": "https://www.php.net/manual/en/language.oop5.anonymous.php",
       "semantics": "Its generated name is an implementation detail and should not be relied on.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-throwable-hierarchy",
+      "name": "Throwable, Error, and Exception",
+      "kind": "type",
+      "description": "Throwable is the root interface of everything that can be thrown. Error, for engine and programming errors such as TypeError, ValueError, ArgumentCountError, and UnhandledMatchError, and Exception, for application conditions, both implement it. User classes extend Exception or Error; they cannot implement Throwable directly.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-throwable-errors",
+            "php-manual-throw",
+            "php-migration-80-new"
+          ],
+          "notes": "ValueError was added. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-throwable-errors",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-throwable-errors",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-throwable-errors",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-throwable-errors",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-throwable-errors",
+            "php-manual-throw"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-throwable-errors",
+        "php-manual-throw",
+        "php-migration-80-new"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/language.error-handling.throwable.php",
+      "semantics": "catch (Exception $e) does not catch an Error; the manual advises against catching Error, which signals a programming error.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-exceptions",
+      "name": "throw, try, catch, and finally",
+      "kind": "feature",
+      "description": "throw unwinds the call stack to the first matching catch, running finally blocks on the way; an uncaught throwable goes to set_exception_handler() or ends the script. One catch can list several classes with |. finally always runs unless the script is terminated abruptly, for example by exit().",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-try-catch",
+            "php-manual-finally",
+            "php-manual-throw",
+            "php-migration-80-new"
+          ],
+          "notes": "throw is an expression (7.4: a statement), and catch may omit the variable, as in catch (NotFound). Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-try-catch",
+            "php-manual-finally",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-try-catch",
+            "php-manual-finally",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-try-catch",
+            "php-manual-finally",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-try-catch",
+            "php-manual-finally",
+            "php-manual-throw"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-try-catch",
+            "php-manual-finally",
+            "php-manual-throw"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-try-catch",
+        "php-manual-finally",
+        "php-manual-throw",
+        "php-migration-80-new"
+      ],
+      "category": "error_handling",
+      "syntax": "try { ... } catch (NotFound | Forbidden $e) { ... } finally { ... }",
+      "grammar_reference": "https://www.php.net/manual/en/control-structures.try-catch.php",
+      "semantics": "A return in finally replaces the try or catch return value and discards an exception in flight.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-engine-errors-in-8-0",
+      "name": "PHP 8.0 engine error reclassification",
+      "kind": "semantic",
+      "description": "PHP 8.0 made many engine diagnostics stricter: several warnings became Error exceptions, many notices became warnings, E_ALL became the default error_reporting, and @ no longer silences fatal errors.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-migration-80-incompatible",
+            "php-manual-diagnostic-errors"
+          ],
+          "notes": "This entity records a change in PHP 8.0 rather than a construct."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-migration-80-incompatible",
+            "php-manual-diagnostic-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-migration-80-incompatible",
+            "php-manual-diagnostic-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-migration-80-incompatible",
+            "php-manual-diagnostic-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-migration-80-incompatible",
+            "php-manual-diagnostic-errors",
+            "php-migration-84-incompatible",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "The E_STRICT error level was removed and the E_STRICT constant deprecated."
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-migration-80-incompatible",
+            "php-manual-diagnostic-errors",
+            "php-migration-85-new"
+          ],
+          "notes": "Fatal errors, such as exceeding the maximum execution time, include a backtrace."
+        }
+      ],
+      "evidence_refs": [
+        "php-migration-80-incompatible",
+        "php-manual-diagnostic-errors",
+        "php-migration-84-incompatible",
+        "php-migration-84-deprecated",
+        "php-migration-85-new"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/migration80.incompatible.php",
+      "semantics": "Examples: writing a property of a non-object, or an undefined unqualified constant, throws Error (7.4: a warning, or the name as a string); reading an undefined variable, property, or array key warns (7.4: a notice).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-generators",
+      "name": "Generators and yield from",
+      "kind": "feature",
+      "description": "A function containing yield returns a Generator that produces values lazily as it is iterated, keeping its local state between values; this saves memory compared with building an array. yield $key => $value sets keys, yield from delegates to an array, Traversable, or generator, and return sets a value read with getReturn().",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-generators-overview",
+            "php-manual-generators-syntax"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-generators-overview",
+            "php-manual-generators-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-generators-overview",
+            "php-manual-generators-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-generators-overview",
+            "php-manual-generators-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-generators-overview",
+            "php-manual-generators-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-generators-overview",
+            "php-manual-generators-syntax"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-generators-overview",
+        "php-manual-generators-syntax"
+      ],
+      "category": "iteration",
+      "syntax": "function lines($file) { foreach (file($file) as $line) { yield $line; } }",
+      "grammar_reference": "https://www.php.net/manual/en/language.generators.syntax.php",
+      "semantics": "A generator is forward-only: once it has advanced past its first yield, it cannot be rewound.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "type-iterator-interfaces",
+      "name": "Traversable, Iterator, and IteratorAggregate",
+      "kind": "type",
+      "description": "Traversable marks objects that foreach can iterate in a custom way. A class implements it through Iterator or through IteratorAggregate, whose getIterator() returns another Traversable, such as a generator.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-traversable",
+            "php-manual-iteratoraggregate"
+          ],
+          "notes": "Abstract classes may implement Traversable, provided their concrete subclasses implement Iterator or IteratorAggregate. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-traversable",
+            "php-manual-iteratoraggregate"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-traversable",
+            "php-manual-iteratoraggregate"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-traversable",
+            "php-manual-iteratoraggregate"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-traversable",
+            "php-manual-iteratoraggregate"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-traversable",
+            "php-manual-iteratoraggregate"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-traversable",
+        "php-manual-iteratoraggregate"
+      ],
+      "category": "iteration",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/class.traversable.php",
+      "semantics": "Without these interfaces, foreach over an object iterates its visible properties.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-fibers",
+      "name": "Fibers",
+      "kind": "feature",
+      "description": "A Fiber runs a function with its own call stack that can be suspended from any depth with Fiber::suspend() and resumed later with resume(). Values pass both ways through start(), suspend(), and resume(); control passes explicitly between the fiber and its caller.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fibers"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fibers",
+            "php-migration-81-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fibers"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fibers"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fibers"
+          ],
+          "notes": "Switching fibers inside an object destructor is allowed."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fibers"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fibers",
+        "php-migration-81-new"
+      ],
+      "category": "concurrency",
+      "syntax": "$fiber = new Fiber(function (): void { $x = Fiber::suspend('ready'); });",
+      "grammar_reference": "https://www.php.net/manual/en/language.fibers.php",
+      "semantics": "Unlike a generator, a suspending function needs no special return type and its callers need not change.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-attributes",
+      "name": "Attributes",
+      "kind": "feature",
+      "description": "#[Name(args)] attaches structured metadata to classes, functions, methods, parameters, properties, and constants. Attributes do nothing by themselves; code reads them through Reflection (getAttributes(), newInstance()). A class marked #[Attribute] can be used as one.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-attributes-overview",
+            "php-migration-80-new",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "#[ starts an attribute instead of a comment."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-attributes-overview"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-attributes-overview",
+            "php-migration-82-new",
+            "php-migration-82-deprecated"
+          ],
+          "notes": "#[\\SensitiveParameter] redacts arguments in backtraces; #[\\AllowDynamicProperties] exempts a class from the dynamic-property deprecation."
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-attributes-overview",
+            "php-migration-83-new"
+          ],
+          "notes": "#[\\Override] was added."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-attributes-overview",
+            "php-migration-84-new"
+          ],
+          "notes": "#[\\Deprecated] was added."
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-attributes-overview",
+            "php-migration-85-new",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Attributes can be applied to non-class constants; #[\\NoDiscard] and #[\\DelayedTargetValidation] were added; #[\\Attribute] on an abstract class, enum, interface, or trait is a compile-time error."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-attributes-overview",
+        "php-migration-80-new",
+        "php-migration-80-incompatible",
+        "php-migration-82-new",
+        "php-migration-82-deprecated",
+        "php-migration-83-new",
+        "php-migration-84-new",
+        "php-migration-85-new",
+        "php-migration-85-incompatible"
+      ],
+      "category": "declaration",
+      "syntax": "#[Route('/users', methods: ['GET'])]",
+      "grammar_reference": "https://www.php.net/manual/en/language.attributes.overview.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-namespaces",
+      "name": "Namespaces and use",
+      "kind": "feature",
+      "description": "Namespaces group classes, interfaces, functions, and constants under a prefix to avoid name collisions; use imports a name and can alias it with as. Inside a namespace, an unqualified class name always refers to that namespace, while an unqualified function or constant falls back to the global one.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-fallback",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Namespaced names cannot contain whitespace, and reserved keywords may be namespace segments. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-fallback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-fallback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-fallback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-fallback",
+            "php-migration-84-new"
+          ],
+          "notes": "The same symbol name may be declared in a later namespace block of the same file."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-fallback"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-namespaces-rationale",
+        "php-manual-namespaces-fallback",
+        "php-migration-80-incompatible",
+        "php-migration-84-new"
+      ],
+      "category": "program_organization",
+      "syntax": "namespace App\\Billing; use App\\Users\\User as Customer;",
+      "grammar_reference": "https://www.php.net/manual/en/language.namespaces.php",
+      "semantics": "A global class inside a namespace needs a leading backslash, as in \\Exception.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-include-require",
+      "name": "include and require",
+      "kind": "feature",
+      "description": "include, require, include_once, and require_once load and run another PHP file. A missing file is a warning for include and a fatal error for require; the _once forms skip a file already loaded. The included code shares the variable scope of the including line, and the file may return a value.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-include"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-include"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-include"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-include"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-include"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-include"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-include"
+      ],
+      "category": "program_organization",
+      "syntax": "$config = require __DIR__ . '/config.php';",
+      "grammar_reference": "https://www.php.net/manual/en/function.include.php",
+      "semantics": "Relative paths are searched in include_path and may resolve against the working directory; __DIR__ makes a path unambiguous.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-sapi",
+      "name": "SAPIs: how PHP runs",
+      "kind": "concept",
+      "description": "PHP runs under a SAPI: as a module inside a web server, as a CGI or FastCGI process (such as PHP-FPM), or as the command-line interpreter. The CLI SAPI sends no HTTP headers, has no execution time limit, and fills $argv; php_sapi_name() reports the SAPI in use.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-general",
+            "php-manual-cli-differences"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-general",
+            "php-manual-cli-differences"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-general",
+            "php-manual-cli-differences"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-general",
+            "php-manual-cli-differences"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-general",
+            "php-manual-cli-differences"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-install-general",
+            "php-manual-cli-differences",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Deriving $_SERVER['argc'] and $_SERVER['argv'] from the query string in non-CLI SAPIs is deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-install-general",
+        "php-manual-cli-differences",
+        "php-migration-85-deprecated"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/install.general.php",
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-reference-counting-gc",
+      "name": "Reference counting and cycle collection",
+      "kind": "concept",
+      "description": "Each value lives in a container (a zval) with a reference count; when the count reaches zero, the value is freed at once. Circular references never reach zero, so a cycle collector runs when its root buffer passes a threshold; gc_collect_cycles() forces a run and zend.enable_gc turns it off.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-gc-refcounting",
+            "php-manual-gc-collecting-cycles"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-gc-refcounting",
+            "php-manual-gc-collecting-cycles"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-gc-refcounting",
+            "php-manual-gc-collecting-cycles"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-gc-refcounting",
+            "php-manual-gc-collecting-cycles"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-gc-refcounting",
+            "php-manual-gc-collecting-cycles"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-gc-refcounting",
+            "php-manual-gc-collecting-cycles"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-gc-refcounting",
+        "php-manual-gc-collecting-cycles"
+      ],
+      "category": "memory_management",
+      "syntax": null,
+      "grammar_reference": "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
+      "semantics": "Without the collector, a cycle leaks until the end of the request, which matters most in long-running processes.",
       "signature": null,
       "package_id": null,
       "standard_library": null,

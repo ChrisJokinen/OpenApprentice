@@ -73,6 +73,18 @@ EXPECTED_ENTITIES = frozenset(
         "feature-new-in-initializers",
         "feature-override-attribute",
         "feature-anonymous-classes",
+        # Errors, generators, fibers, attributes, namespaces, execution model
+        "type-throwable-hierarchy",
+        "feature-exceptions",
+        "semantic-engine-errors-in-8-0",
+        "feature-generators",
+        "type-iterator-interfaces",
+        "feature-fibers",
+        "feature-attributes",
+        "feature-namespaces",
+        "feature-include-require",
+        "concept-sapi",
+        "concept-reference-counting-gc",
     }
 )
 
