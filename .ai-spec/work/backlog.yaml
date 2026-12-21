@@ -9,7 +9,7 @@
 metadata:
   updated_on: "2026-12-20"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-028
+  next_free_id: WORK-029
 
 items:
   - id: WORK-001
@@ -305,4 +305,14 @@ items:
     depends_on: [WORK-021]
     status: proposed
     note: "Candidates: the AC-5 test checks only a subset of the approved-curricula result; the history test accepts go-api evidence for every entity kind, not only api entities; test_knowledge_entities imports MEMBERS from test_knowledge_apis instead of a shared helper; the refresher baseline gains 34 unknown entries for the api entities."
+
+  - id: WORK-028
+    title: PHP adapter reporting follow-ups
+    why: "Minor findings from the FEATURE-043 final review, none affecting normal use. Deferred when WORK-026 closed."
+    success_criteria: [2]
+    rules: [ARCH-003]
+    blocked_by: []
+    depends_on: [WORK-026]
+    status: proposed
+    note: "Candidates: the pre-release marker has no right boundary, so a suffix such as -devuan1 would read as -dev; two same-version interpreters with the same file name in different folders have identical labels and conflict text; the PHP probe version_pattern used by environment detection reports an RC build as 8.4.0; suffixed side-by-side ids depend on PATH order; LANGUAGE_INTELLIGENCE does not mention the -2 counter for a third same-name interpreter."
 
