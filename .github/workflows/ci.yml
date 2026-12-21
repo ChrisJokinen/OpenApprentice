@@ -51,20 +51,23 @@ jobs:
       - name: Install package, the PHP adapter plugin, and development tools
         # pytest collects plugins/php/tests before deselecting by marker.
         run: python -m pip install -e ".[dev]" -e plugins/php
-      - name: Pull the pinned Go sandbox image
+      - name: Pull the pinned Go and PHP sandbox images
         run: |
-          image=$(python -c "from open_apprentice.language_intelligence.go import GO_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")
+          go_image=$(python -c "from open_apprentice.language_intelligence.go import GO_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")
+          php_image=$(python -c "from open_apprentice_php.adapter import PHP_SANDBOX_IMAGES as i; print(i[0].pinned_reference)")
           # Retry: registry authentication occasionally fails transiently.
           pull() {
             for attempt in 1 2 3 4; do
-              "$1" pull "$image" && return 0
-              echo "$1 pull failed (attempt $attempt); retrying" >&2
+              "$1" pull "$2" && return 0
+              echo "$1 pull of $2 failed (attempt $attempt); retrying" >&2
               sleep $((attempt * 15))
             done
             return 1
           }
-          pull docker
-          pull podman
+          for image in "$go_image" "$php_image"; do
+            pull docker "$image"
+            pull podman "$image"
+          done
       - name: Run the sandbox guarantee tests
         env:
           OPEN_APPRENTICE_REQUIRE_SANDBOX: docker,podman
