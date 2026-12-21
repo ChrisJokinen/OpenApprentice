@@ -642,6 +642,43 @@ def test_go_and_gofmt_inside_the_project_are_never_run(
     assert not any("not installed" in q for q in inspection.unresolved_questions)
 
 
+def test_go_linked_from_a_project_reached_through_a_linked_folder_is_never_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With /alias -> /real, /alias/project/bin/go is still the project's."""
+    from open_apprentice.language_intelligence.go import GoLanguageAdapter
+
+    outside = tmp_path / "tools"
+    outside.mkdir()
+    for name in ("go", "gofmt"):
+        (outside / name).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        (outside / name).chmod(0o755)
+    real = tmp_path / "real"
+    real.mkdir()
+    (tmp_path / "alias").symlink_to(real, target_is_directory=True)
+    project = tmp_path / "alias" / "project"
+    project.mkdir()
+    (project / "go.mod").write_text("module example.com/x\n\ngo 1.22\n", "utf-8")
+    (project / "bin").mkdir()
+    planted = {}
+    for name in ("go", "gofmt"):
+        (project / "bin" / name).symlink_to(outside / name)
+        planted[name] = str(project / "bin" / name)
+    monkeypatch.setattr(
+        "open_apprentice.language_intelligence.go.shutil.which", planted.get
+    )
+    monkeypatch.setenv("PATH", "")
+    process = FakeProcessExecutor()
+
+    inspection = GoLanguageAdapter(process).discover(project)
+    tools = {tool.tool_id: tool for tool in inspection.toolchains}
+
+    assert process.requests == []
+    assert tools["go"].status == ToolStatus.NOT_EXECUTABLE
+    assert tools["gofmt"].status == ToolStatus.NOT_EXECUTABLE
+    assert tools["go"].executable_path == "<project>/bin/go"
+
+
 def test_go_linked_from_outside_into_the_project_is_never_run(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

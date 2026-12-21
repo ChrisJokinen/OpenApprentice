@@ -576,14 +576,20 @@ def _outside_project(
     """The path if it may run, else None and how it is shown: <project>/..."""
     if path is None:
         return None, None
-    project_root = project_path.resolve()
-    for candidate in (Path(path).absolute(), Path(path).resolve()):
-        if candidate.is_relative_to(project_root):
-            shown = candidate.relative_to(project_root).as_posix()
-            return None, f"<project>/{shown}"
+    given = Path(path).absolute()
+    # Both spellings of the project, and of the executable: as given, with
+    # its folders resolved (a project link keeps its name), and fully
+    # resolved. A linked folder above the project must not hide its files.
+    roots = (project_path.absolute(), project_path.resolve())
+    candidates = (given, given.parent.resolve() / given.name, given.resolve())
+    for candidate in candidates:
+        for root in roots:
+            if candidate.is_relative_to(root):
+                shown = candidate.relative_to(root).as_posix()
+                return None, f"<project>/{shown}"
     # which() may return a path relative to the current directory; commands
     # run elsewhere, so run exactly the file that was checked.
-    return str(Path(path).absolute()), None
+    return str(given), None
 
 
 def _search_path(project_path: Path) -> str:
@@ -635,8 +641,9 @@ def _versioned_executables(
                     continue
                 seen.add(resolved)
                 # Run and label it by the name PATH found, such as php8.2,
-                # even when it links to a file named php.
-                paths.append(str(directory.absolute() / candidate.name))
+                # even when it links to a file named php; run it from the
+                # folder that was checked, never through a project link.
+                paths.append(str(candidate))
         except OSError:
             continue
     return tuple(paths)

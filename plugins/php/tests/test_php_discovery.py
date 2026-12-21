@@ -545,3 +545,50 @@ def test_distribution_suffix_is_still_judged(
     assert inspection.installed_version == "8.1.2"
     assert _tools(inspection)["php"].status == ToolStatus.INCOMPATIBLE  # type: ignore[attr-defined]
     assert not any("not judged" in item for item in inspection.unresolved_questions)
+
+
+def test_versioned_php_through_a_linked_project_folder_runs_the_checked_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A project folder on PATH that links outside must not be run through."""
+    outside = _bin(tmp_path, monkeypatch, "php", "php8.2")
+    project = _project(tmp_path, _requires("^8.2"))
+    (project / "bin").symlink_to(outside, target_is_directory=True)
+    monkeypatch.setenv("PATH", os.pathsep.join([str(project / "bin"), str(outside)]))
+    monkeypatch.setattr(
+        "open_apprentice_php.adapter.shutil.which",
+        lambda name: str(outside / name) if name == "php" else None,
+    )
+    fake = FakePhp({"php": "8.3.6", "php8.2": "8.2.18"})
+
+    PhpLanguageAdapter(fake).discover(project)
+    run = [Path(item.executable) for item in fake.requests]
+
+    assert outside / "php8.2" in run
+    assert not any(path.is_relative_to(project) for path in run), run
+
+
+def test_php_linked_from_a_project_reached_through_a_linked_folder_is_never_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With /alias -> /real, /alias/project/bin/php is still the project's."""
+    outside = _bin(tmp_path, monkeypatch, "php")
+    real = tmp_path / "real"
+    real.mkdir()
+    (tmp_path / "alias").symlink_to(real, target_is_directory=True)
+    project = tmp_path / "alias" / "project"
+    project.mkdir()
+    (project / "composer.json").write_text(json.dumps(_requires("^8.2")), "utf-8")
+    (project / "bin").mkdir()
+    (project / "bin" / "php").symlink_to(outside / "php")
+    monkeypatch.setenv("PATH", str(project / "bin"))
+    fake = FakePhp({"php": "8.3.6"})
+
+    inspection = PhpLanguageAdapter(fake).discover(project)
+
+    assert fake.requests == []
+    assert _tools(inspection)["php"].status == ToolStatus.NOT_EXECUTABLE  # type: ignore[attr-defined]
+    assert any(
+        "inside the project (<project>/bin/php)" in item
+        for item in inspection.unresolved_questions
+    ), inspection.unresolved_questions
