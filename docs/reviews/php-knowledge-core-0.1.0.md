@@ -96,6 +96,16 @@ guides.
   properties and final properties in 8.4, and `self` and `parent` in
   intersection types in 8.5.
 
+- **Reference counting.** The manual's reference-counting pages document
+  the PHP 5.3 garbage collector. The final review pointed out that since
+  PHP 7 simple scalars are no longer reference counted; only strings, arrays,
+  and objects are. No fetched page says so, so the two entities cite the
+  manual and name its PHP 5.3 origin rather than state the modern detail.
+  Please confirm the wording.
+- **Unrecorded guide items.** Two language items from fetched guides have no
+  change record: dynamic class constant fetch, `C::{$name}`, in 8.3, and
+  `new` without parentheses in a member chain in 8.4. The scope notes say so.
+
 ## Entities
 
 ### Types and values
@@ -188,7 +198,9 @@ guides.
 Each change cites the migration guide page it comes from. Change records
 in 8.0 describe the PHP 7.4 behavior they replace. Technical impact,
 compatibility impact, and migration relevance are standard wording for each
-change type.
+change type. Two records have their own wording because the standard text
+would mislead: the 8.0 attributes addition (#[ no longer starts a comment)
+and the 8.4 removal of the E_STRICT level (the constant is only deprecated).
 
 ### PHP 8.0 (32)
 
@@ -240,9 +252,9 @@ change type.
 | `semantic-integer-float-limits` | deprecated | Implicitly converting a float with a fractional part to int, losing precision, is deprecated. | `php-migration-81-deprecated` |
 | `semantic-variable-scope` | behavior_changed | Writing to $GLOBALS as a whole, for example array_pop($GLOBALS), is an error; reading it and writing single elements still work. | `php-migration-81-incompatible` |
 | `feature-static-variables` | behavior_changed | An inherited, not overridden, method shares its static variables with the parent's method instead of having its own copy. | `php-migration-81-incompatible` |
-| `syntax-spread-unpacking` | modified | Arrays with string keys can be unpacked into arrays, which was a fatal error before, and a named argument may follow argument unpacking. | `php-migration-81-new` |
+| `syntax-spread-unpacking` | modified | Arrays with string keys can be unpacked into arrays; before 8.1 that was a fatal error. | `php-migration-81-new` |
 | `feature-named-arguments` | modified | A named argument may follow argument unpacking, as in f(...$args, flag: true). | `php-migration-81-new` |
-| `feature-default-variadic-parameters` | behavior_changed | An optional parameter declared before a required one is treated as required. | `php-migration-81-incompatible` |
+| `feature-default-variadic-parameters` | behavior_changed | An optional parameter declared before a required one is always treated as required, even when the function is called with named arguments: such a call now throws ArgumentCountError, where 8.0 used the default. | `php-migration-81-incompatible` |
 | `syntax-first-class-callable` | added | First-class callable syntax, such as strlen(...), is added; it is equivalent to Closure::fromCallable(). | `php-migration-81-new` |
 | `feature-readonly` | added | readonly properties are added, and readonly becomes a keyword. | `php-migration-81-new` |
 | `feature-abstract-final` | modified | Class constants can be declared final. | `php-migration-81-new` |
@@ -286,15 +298,15 @@ change type.
 | Entity | Type | Change | Evidence |
 | --- | --- | --- | --- |
 | `type-nullable` | deprecated | An implicitly nullable parameter, T $x = null, is deprecated; write ?T or T\|null. | `php-migration-84-deprecated` |
-| `feature-default-variadic-parameters` | deprecated | An optional parameter before a required one is deprecated. | `php-migration-84-deprecated` |
+| `feature-default-variadic-parameters` | deprecated | The exemption 8.0 left for T $x = null followed by a required parameter ends: it is deprecated with the other implicitly nullable parameters; write ?T $x without a default. | `php-migration-84-deprecated` |
 | `semantic-equality-identity` | behavior_changed | Recursion while comparing throws an Error exception instead of a fatal E_ERROR. | `php-migration-84-incompatible` |
 | `feature-asymmetric-visibility` | added | Asymmetric property visibility, such as public private(set), is added. | `php-migration-84-new` |
 | `feature-property-hooks` | added | Property hooks are added. | `php-migration-84-new` |
 | `feature-readonly` | behavior_changed | Indirect modification of a readonly property inside \_\_clone(), such as $ref = &$this->prop, is no longer allowed. | `php-migration-84-incompatible` |
-| `semantic-engine-errors-in-8-0` | removed | The E_STRICT error level is removed. | `php-migration-84-incompatible` |
+| `semantic-engine-errors-in-8-0` | removed | The E_STRICT error level is removed: no diagnostics are raised at that level any more. | `php-migration-84-incompatible` |
 | `semantic-engine-errors-in-8-0` | deprecated | The E_STRICT constant is deprecated. | `php-migration-84-deprecated` |
 | `feature-attributes` | modified | The #[\Deprecated] attribute is added for functions, methods, and class constants. | `php-migration-84-new` |
-| `feature-namespaces` | modified | The same symbol name may be declared in a later namespace block of the same file. | `php-migration-84-new` |
+| `feature-namespaces` | modified | Leaving a namespace block clears the symbols it has seen, so a later namespace block in the same file can use a symbol even if an earlier block defined a symbol with the same name. | `php-migration-84-new` |
 
 ### PHP 8.5 (21)
 

@@ -2822,7 +2822,7 @@
       "entity_id": "semantic-copy-on-write",
       "name": "Value semantics and shared containers",
       "kind": "semantic",
-      "description": "Assigning a scalar or an array copies it by value: changing the copy does not change the original. PHP does not copy the value container until it needs to; assignment shares it and increments its reference count. Object variables hold an object identifier, so assigning or passing an object shares the same object without being a reference.",
+      "description": "Assigning a scalar or an array copies it by value: changing the copy does not change the original. The manual's reference-counting page (from the PHP 5.3 garbage collector documentation) explains that PHP does not copy a value's container until it needs to: assignment shares it and increments its reference count. Object variables hold an object identifier, so assigning or passing an object shares the same object without being a reference.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -4050,7 +4050,7 @@
             "php-manual-function-arguments",
             "php-migration-81-incompatible"
           ],
-          "notes": "An optional parameter before a required one is treated as required."
+          "notes": "An optional parameter before a required one is always required, even when called with named arguments."
         },
         {
           "version_id": "8.2",
@@ -4075,7 +4075,7 @@
             "php-manual-function-arguments",
             "php-migration-84-deprecated"
           ],
-          "notes": "An implicitly nullable parameter (T $x = null) and an optional parameter before a required one are deprecated."
+          "notes": "An implicitly nullable parameter (T $x = null) is deprecated, including the case 8.0 exempted: T $x = null before a required parameter."
         },
         {
           "version_id": "8.5",
@@ -4711,7 +4711,7 @@
       "entity_id": "feature-readonly",
       "name": "Readonly properties and classes",
       "kind": "feature",
-      "description": "A readonly typed property can be initialized once, from the scope that declares it; any later write throws Error.",
+      "description": "A readonly typed property can be initialized once; any later write throws Error. Before 8.4 only the declaring class could initialize it; from 8.4 readonly implies protected(set), so child classes can too.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -5031,7 +5031,7 @@
       "entity_id": "feature-traits",
       "name": "Traits",
       "kind": "feature",
-      "description": "A trait is a group of methods, properties, and constants that classes include with use, for reuse across single inheritance. Class members override trait members, which override inherited ones; insteadof and as resolve conflicts between traits.",
+      "description": "A trait is a group of methods, properties, and constants that classes include with use, for reuse across single inheritance. Class methods override trait methods, which override inherited methods; a class may redeclare a trait property or constant only if it is compatible. insteadof and as resolve method conflicts between traits.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -6375,7 +6375,7 @@
       "entity_id": "concept-reference-counting-gc",
       "name": "Reference counting and cycle collection",
       "kind": "concept",
-      "description": "Each value lives in a container (a zval) with a reference count; when the count reaches zero, the value is freed at once. Circular references never reach zero, so a cycle collector runs when its root buffer passes a threshold; gc_collect_cycles() forces a run and zend.enable_gc turns it off.",
+      "description": "The manual's garbage-collection pages, which describe the cycle collector PHP has had since PHP 5.3, explain memory through reference counting: a value's container (a zval) counts the names that point to it, and the value is freed when the count reaches zero. Circular references never reach zero, so a cycle collector runs when its root buffer passes a threshold; gc_collect_cycles() forces a run and zend.enable_gc turns it off.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -6940,7 +6940,7 @@
       "change_type": "added",
       "description": "Attributes (#[...]) are added. In 7.4, #[ began a comment.",
       "technical_impact": "Adds new syntax or a new type to the language.",
-      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
+      "compatibility_impact": "Backward incompatible for code with comments that start with #[, which 8.0 parses as an attribute.",
       "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
       "evidence_refs": [
         "php-migration-80-new"
@@ -7114,7 +7114,7 @@
       "target_version": "8.1",
       "affected_entity": "syntax-spread-unpacking",
       "change_type": "modified",
-      "description": "Arrays with string keys can be unpacked into arrays, which was a fatal error before, and a named argument may follow argument unpacking.",
+      "description": "Arrays with string keys can be unpacked into arrays; before 8.1 that was a fatal error.",
       "technical_impact": "Extends an existing language feature.",
       "compatibility_impact": "Backward compatible for existing code.",
       "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
@@ -7146,7 +7146,7 @@
       "target_version": "8.1",
       "affected_entity": "feature-default-variadic-parameters",
       "change_type": "behavior_changed",
-      "description": "An optional parameter declared before a required one is treated as required.",
+      "description": "An optional parameter declared before a required one is always treated as required, even when the function is called with named arguments: such a call now throws ArgumentCountError, where 8.0 used the default.",
       "technical_impact": "Changes the behavior of code that already ran on the previous version.",
       "compatibility_impact": "Backward incompatible: listed among the PHP 8.1 migration guide's backward incompatible changes.",
       "migration_relevance": "When upgrading to PHP 8.1, check code that relied on the previous behavior.",
@@ -7610,7 +7610,7 @@
       "target_version": "8.4",
       "affected_entity": "feature-default-variadic-parameters",
       "change_type": "deprecated",
-      "description": "An optional parameter before a required one is deprecated.",
+      "description": "The exemption 8.0 left for T $x = null followed by a required parameter ends: it is deprecated with the other implicitly nullable parameters; write ?T $x without a default.",
       "technical_impact": "Marks existing usage as deprecated.",
       "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
       "migration_relevance": "Replace the deprecated usage before a later release removes it.",
@@ -7690,10 +7690,10 @@
       "target_version": "8.4",
       "affected_entity": "semantic-engine-errors-in-8-0",
       "change_type": "removed",
-      "description": "The E_STRICT error level is removed.",
-      "technical_impact": "Removes previously deprecated usage.",
-      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.4.",
-      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.4.",
+      "description": "The E_STRICT error level is removed: no diagnostics are raised at that level any more.",
+      "technical_impact": "Removes an error level that PHP no longer emitted for any condition.",
+      "compatibility_impact": "Code that only names E_STRICT keeps running in 8.4; the constant is deprecated, not removed (see the companion deprecation).",
+      "migration_relevance": "Drop E_STRICT from error_reporting masks and handlers.",
       "evidence_refs": [
         "php-migration-84-incompatible"
       ],
@@ -7738,7 +7738,7 @@
       "target_version": "8.4",
       "affected_entity": "feature-namespaces",
       "change_type": "modified",
-      "description": "The same symbol name may be declared in a later namespace block of the same file.",
+      "description": "Leaving a namespace block clears the symbols it has seen, so a later namespace block in the same file can use a symbol even if an earlier block defined a symbol with the same name.",
       "technical_impact": "Extends an existing language feature.",
       "compatibility_impact": "Backward compatible for existing code.",
       "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
@@ -8111,7 +8111,7 @@
       {
         "area_id": "version_history",
         "status": "partially_represented",
-        "notes": "Snapshots are PHP 8.0 to 8.5. Each language change from the 8.0 to 8.5 migration guides that touches a modeled entity is recorded; standard library, extension, and ini changes are not (layer 3). PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
+        "notes": "Snapshots are PHP 8.0 to 8.5. Change records cover the language changes from the 8.0 to 8.5 migration guides that the review record lists for modeled entities; some guide items are not recorded, such as dynamic class constant fetch (8.3) and new without parentheses in a member chain (8.4); standard library, extension, and ini changes are not (layer 3). PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
       },
       {
         "area_id": "fundamental_features",

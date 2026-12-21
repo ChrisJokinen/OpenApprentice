@@ -265,3 +265,89 @@ def test_ac4_introduced_states_match_added_changes() -> None:
     }
 
     assert added == introduced
+
+
+# Final review corrections (FEATURE-045)
+
+
+def _change(change_id: str) -> dict[str, object]:
+    for item in _document()["changes"]:  # type: ignore[union-attr]
+        if item["change_id"] == change_id:
+            return item  # type: ignore[no-any-return]
+    raise AssertionError(change_id)
+
+
+def _entity(entity_id: str) -> dict[str, object]:
+    for item in _document()["entities"]:  # type: ignore[union-attr]
+        if item["entity_id"] == entity_id:
+            return item  # type: ignore[no-any-return]
+    raise AssertionError(entity_id)
+
+
+def test_review_php84_deprecation_is_the_null_default_exemption() -> None:
+    change = _change("change-php84-default-variadic-parameters-deprecated")
+
+    assert "= null" in str(change["description"])
+    assert "8.0" in str(change["description"])
+
+
+def test_review_php81_required_even_with_named_arguments() -> None:
+    change = _change("change-php81-default-variadic-parameters-behavior-changed")
+
+    assert "named arguments" in str(change["description"])
+
+
+def test_review_php84_namespace_change_is_about_using_symbols() -> None:
+    change = _change("change-php84-namespaces-modified")
+
+    assert "use" in str(change["description"])
+    assert "declared" not in str(change["description"])
+
+
+def test_review_trait_precedence_is_for_methods() -> None:
+    description = str(_entity("feature-traits")["description"])
+
+    assert "Class methods override trait methods" in description
+    assert "compatible" in description
+
+
+def test_review_e_strict_removal_does_not_claim_code_fails() -> None:
+    change = _change("change-php84-engine-errors-in-8-0-removed")
+
+    assert "fails" not in str(change["compatibility_impact"])
+    assert "previously deprecated" not in str(change["technical_impact"])
+
+
+def test_review_attributes_name_the_comment_break() -> None:
+    change = _change("change-php80-attributes-added")
+
+    assert "#[" in str(change["compatibility_impact"])
+
+
+def test_review_refcounting_does_not_claim_every_value() -> None:
+    for entity_id in ("concept-reference-counting-gc", "semantic-copy-on-write"):
+        description = str(_entity(entity_id)["description"])
+        assert "Each value lives" not in description, entity_id
+        assert "PHP 5" in description, entity_id
+
+
+def test_review_readonly_initialization_reflects_8_4() -> None:
+    description = str(_entity("feature-readonly")["description"])
+
+    assert "8.4" in description
+
+
+def test_review_scope_does_not_claim_every_change() -> None:
+    areas = {area.area_id: area.notes for area in _model().scope.areas}
+
+    assert "Each language change" not in str(areas["version_history"])
+
+
+def test_review_named_argument_after_unpacking_recorded_once() -> None:
+    mentions = [
+        change.change_id
+        for change in _model().changes
+        if "named argument may follow" in change.description
+    ]
+
+    assert mentions == ["change-php81-named-arguments-modified"]
