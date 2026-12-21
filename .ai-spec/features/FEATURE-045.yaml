@@ -1,0 +1,136 @@
+id: FEATURE-045
+name: "PHP content package, layer 1: language core knowledge model"
+status: approved
+approval: approved
+created: "2026-12-21"
+work_item: WORK-025
+
+purpose: >
+  Start the PHP content package that takes real learners from beginner to
+  expert, as Go's content does, with the developer (decades of PHP
+  experience) reviewing each layer and using the result as a benchmark and
+  a personal challenge. Layer 1 is the foundation: a cited knowledge model
+  of PHP's language core and its 8.x history, shipped as an installable
+  content package that CI validates.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-015, Q-092]
+review: "Design approved by the developer on 2026-12-21. Decided by the developer on 2026-12-21: real learners, beginner to expert; built layer by layer as Go was (approach A); the shared software engineering and problem-solving track is WORK-030, after the first PHP layers."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-013]
+  security: [SECURITY-009]
+  architecture: [ARCH-005]
+
+approaches: >
+  A (chosen): layer by layer as Go was built: 1 language-core knowledge
+  model; 2 relationships and runnable examples; 3 standard library,
+  ecosystem, and tooling; 4 generated curriculum and competency taxonomy,
+  beginner to expert; 5 assessments. Each layer is one reviewed pull
+  request. B: one topic end to end per pull request; rejected because the
+  curriculum is generated from the whole model, so each topic would
+  regenerate and re-approve curricula and reshape competency
+  prerequisites.
+
+design: >
+  Package: content-packages/php/ in this repository, package_id
+  php-content, version 0.1.0, license CC-BY-4.0 for the authored content,
+  attribution to the PHP Documentation Group for the cited PHP Manual (CC
+  BY 3.0); only knowledge/php.json in this layer; manifest written with
+  apprentice content manifest. Language metadata: PHP, no maintained
+  formal specification (the PHP Manual's language reference is the primary
+  documentation), dynamically typed with optional type declarations and
+  strict_types, interpreted by the Zend Engine. Versions: 8.0 to 8.5 as
+  snapshots, 8.5 the selected current version (the sandbox's), each with
+  its support status from php.net's supported-versions page. Evidence: one
+  record per PHP Manual page or migration guide actually read, with its
+  URL, publisher, applicable version, and CC BY 3.0 license; facts are
+  paraphrased with a link, never copied in bulk. Entities, about 60, all
+  'documented': types and values (scalar types, null, arrays, objects,
+  mixed, never, void, nullable, union, intersection, and DNF types, type
+  juggling, strict_types, numeric strings and PHP 8 comparison, integer
+  and float limits, typed constants); variables (scope, references,
+  copy-on-write value semantics, static variables); expressions (equality
+  and identity, spaceship, null coalescing, nullsafe, match, pipe
+  operator, spread and unpacking, destructuring); control flow (foreach by
+  reference); arrays as ordered maps and key coercion; strings
+  (interpolation, heredoc and nowdoc, bytes versus multibyte text);
+  functions (named arguments, defaults and variadics, closures and use,
+  arrow functions, first-class callable syntax, static closures and
+  binding); classes and objects (constructor promotion, visibility,
+  asymmetric visibility, property hooks, readonly properties and classes,
+  static members and late static binding, abstract and final, interfaces,
+  traits and conflict resolution, enums and backed enums, magic methods,
+  cloning and comparison, new in initializers, the Override attribute,
+  anonymous classes); errors (Throwable, Error and Exception, engine
+  warnings that became errors in 8.0, finally); generators, yield from,
+  iterator interfaces, and fibers; attributes; namespaces and include or
+  require; the execution model (SAPIs, request lifecycle, reference
+  counting and cycle collection). Each entity has a version state for
+  every snapshot (introduced, available, changed, deprecated, removed, or
+  unknown with the reason) citing its evidence. Changes: one record per
+  language change from the 8.0 to 8.5 migration guides that touches a
+  modeled entity, with its compatibility impact and migration relevance,
+  so a developer returning from PHP 7 can check every assumption. Scope:
+  areas declared honestly (standard library, APIs, toolchains, examples,
+  and behavioral verification not_started). Checks: a test that the
+  package validates and installs alongside the bundled Go content and that
+  the PHP model loads through the knowledge store; CI runs content
+  validate on the package. Review: docs/reviews/php-knowledge-core-0.1.0.md
+  lists every entity and change for the developer to check.
+
+builder_calls: >
+  Settled by the assistant after the builder check, for the developer to
+  correct. Sources: every evidence record comes from a php.net page
+  fetched and read during this work; a fact that cannot be confirmed from
+  a fetched page is left out, never written from memory as documented.
+  Where the manual disagrees with this document's topic list or a version
+  claim, the manual wins and the difference is noted in the review record.
+  Evidence fields follow go.json: source_type official_documentation,
+  retrieved_at the fetch date, content_hash and publication_date null,
+  excerpt_reference naming the manual section, verification_method
+  'Official source retrieved and inspected', verification_result passed,
+  license CC-BY-3.0. Entities that predate 8.0 are 'available' in the 8.0
+  snapshot with a note that earlier versions are not modeled; 'introduced'
+  is used only for the 8.x version that added them. Changes cover language
+  changes from the migration guides that touch a modeled entity
+  (additions, behavior changes, deprecations, removals); standard library,
+  extension, and ini changes wait for layer 3. previous_version is null, as
+  in go.json, and an 8.0 change's description states the PHP 7.4 behavior.
+  Entity kind, category, and nullable fields follow go.json's style. The
+  check is a unit test that installs the package into a temporary
+  environment, plus a CI step running apprentice content validate. The
+  review record is written by hand, as Go's are.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php"
+    when: "apprentice content validate runs"
+    then: "it passes with no problems, and CI runs it"
+  - id: AC-2
+    given: "the package installed in a new environment"
+    when: "the knowledge store loads"
+    then: "the PHP model loads beside the bundled Go model and validates against the language-knowledge schema"
+  - id: AC-3
+    given: "the PHP model"
+    when: "it is inspected"
+    then: "every entity has a version state for each of 8.0 to 8.5 and cites at least one evidence record with a php.net URL"
+  - id: AC-4
+    given: "the PHP model"
+    when: "its changes are inspected"
+    then: "each change names a modeled entity, a target version from 8.0 to 8.5, and migration-guide evidence"
+  - id: AC-5
+    given: "the review record"
+    when: "the developer reviews the layer"
+    then: "it lists every entity and change with its evidence and states what was not reviewed"
+
+out_of_scope:
+  - "Relationships and examples (layer 2), standard library and ecosystem (layer 3), curriculum and taxonomy (layer 4), assessments (layer 5)."
+  - "PHP 7.x snapshots; 8.0 changes are described against 7.4 in prose only."
+  - "Software engineering competencies (WORK-030)."
+
+dependencies: [FEATURE-042, FEATURE-044]
+decisions: []
