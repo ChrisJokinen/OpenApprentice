@@ -200,11 +200,52 @@ def test_scope_declares_unstarted_areas() -> None:
         assert areas[area_id] == "not_started", area_id
 
 
-def test_layer_1_has_no_relationships_or_examples() -> None:
-    model = _model()
+# FEATURE-046 AC-2
 
-    assert model.relationships == ()
-    assert model.examples == ()
+
+def _known_snapshots(entity_id: str) -> list[str]:
+    return [
+        str(snapshot["version_id"])
+        for snapshot in _entity(entity_id)["versions"]  # type: ignore[attr-defined]
+        if snapshot["state"] not in ("unknown", "removed")
+    ]
+
+
+def test_ac2_relationships_are_documented_dependencies() -> None:
+    model = _model()
+    entity_ids = {entity.entity_id for entity in model.entities}
+    urls = _evidence_urls()
+
+    assert len(model.relationships) >= 30
+    for item in model.relationships:
+        name = (item.source_id, item.relationship_type, item.target_id)
+        assert item.basis == "technical_dependency", name
+        assert item.verification_status == "documented", name
+        assert item.confidence is None, name
+        assert item.explanation, name
+        assert item.source_id in entity_ids, name
+        assert item.target_id in entity_ids, name
+        assert item.source_id != item.target_id, name
+        assert item.evidence_refs, name
+        for ref in item.evidence_refs:
+            assert urls[ref].startswith("https://www.php.net/"), (name, ref)
+
+
+def test_ac2_relationship_versions_have_both_entities() -> None:
+    for item in _model().relationships:
+        source = _known_snapshots(item.source_id)
+        both = [v for v in _known_snapshots(item.target_id) if v in source]
+        assert both, item
+        assert list(item.versions) == both, (item.source_id, item.target_id)
+
+
+def test_ac2_relationships_are_unique() -> None:
+    keys = [
+        (item.source_id, item.relationship_type, item.target_id)
+        for item in _model().relationships
+    ]
+
+    assert len(keys) == len(set(keys))
 
 
 # AC-4

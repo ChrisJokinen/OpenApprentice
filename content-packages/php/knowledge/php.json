@@ -1254,6 +1254,38 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-enum-methods",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_enum_methods",
+      "source_url": "https://www.php.net/manual/en/language.enumerations.methods.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Enumeration methods: enums may contain methods and implement interfaces; a type check for the interface accepts the enum's cases.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-enum-traits",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_enum_traits",
+      "source_url": "https://www.php.net/manual/en/language.enumerations.traits.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Enumerations and traits: enums may use traits, which must not contain properties.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-migration-80-new",
       "source_type": "official_documentation",
       "source_identifier": "php_migration_80_new",
@@ -6526,7 +6558,857 @@
       "tool_role": null
     }
   ],
-  "relationships": [],
+  "relationships": [
+    {
+      "source_id": "type-nullable",
+      "target_id": "type-union",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "?T and T|null are identical: a nullable type is the short form of a union with null."
+    },
+    {
+      "source_id": "type-nullable",
+      "target_id": "type-null",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Marking a type nullable with ? lets it accept null as well as the base type."
+    },
+    {
+      "source_id": "type-dnf",
+      "target_id": "type-union",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "DNF types, added in PHP 8.2, are what make it possible to combine intersection types with union types."
+    },
+    {
+      "source_id": "type-dnf",
+      "target_id": "type-intersection",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "DNF types, added in PHP 8.2, are what make it possible to combine intersection types with union types."
+    },
+    {
+      "source_id": "feature-strict-types",
+      "target_id": "semantic-type-juggling",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "By default PHP coerces a value of the wrong type to a declared scalar type where it can; strict mode, enabled per file, accepts only an exact match and otherwise throws TypeError."
+    },
+    {
+      "source_id": "feature-arrow-functions",
+      "target_id": "feature-closures",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-arrow-functions"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Arrow functions are a more concise syntax for anonymous functions; both are implemented with the Closure class."
+    },
+    {
+      "source_id": "feature-arrow-functions",
+      "target_id": "semantic-variable-scope",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-arrow-functions",
+        "php-manual-variable-scope"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An arrow function captures each parent-scope variable it uses by value, automatically, roughly as if each were listed in use; it cannot change the outer variable."
+    },
+    {
+      "source_id": "feature-closures",
+      "target_id": "semantic-variable-scope",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-functions"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An anonymous function sees parent-scope variables only through use: by value, fixed when the function is defined, or by reference with &."
+    },
+    {
+      "source_id": "syntax-first-class-callable",
+      "target_id": "feature-closures",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-first-class-callable"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "f(...) creates a Closure object from a callable, with the same semantics as Closure::fromCallable(), so it respects the scope where it is created."
+    },
+    {
+      "source_id": "semantic-closure-binding",
+      "target_id": "feature-closures",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-functions",
+        "php-manual-closure-bind"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A closure declared in a class is bound to the current object automatically; a static anonymous function is not, and no object can be bound to it later."
+    },
+    {
+      "source_id": "syntax-pipe-operator",
+      "target_id": "syntax-first-class-callable",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-functional-operators"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The right side of |> is a callable taking one parameter, such as a Closure or a first-class callable like strlen(...)."
+    },
+    {
+      "source_id": "syntax-pipe-operator",
+      "target_id": "feature-arrow-functions",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-functional-operators"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An arrow function on the right side of |> must be wrapped in parentheses; otherwise it is a fatal error."
+    },
+    {
+      "source_id": "feature-enums",
+      "target_id": "feature-interfaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-enum-methods"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Enums may implement interfaces, and a type check for that interface then accepts the enum's cases."
+    },
+    {
+      "source_id": "feature-enums",
+      "target_id": "feature-traits",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-enum-traits"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Enums may use traits as classes do, but a trait used in an enum must not contain properties."
+    },
+    {
+      "source_id": "feature-generators",
+      "target_id": "type-iterator-interfaces",
+      "relationship_type": "implements",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-generators-overview"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Calling a generator function returns a Generator object, which implements the Iterator interface; a generator avoids writing an Iterator class by hand."
+    },
+    {
+      "source_id": "feature-exceptions",
+      "target_id": "type-throwable-hierarchy",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-throw"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "throw takes a Throwable; user classes cannot implement Throwable directly, so a thrown object is an Error or an Exception, or a subclass of one."
+    },
+    {
+      "source_id": "semantic-foreach-by-reference",
+      "target_id": "feature-references",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-foreach",
+        "php-manual-references-whatdo"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "foreach with &$value assigns each element by reference, and the reference to the last element remains after the loop until it is unset."
+    },
+    {
+      "source_id": "semantic-equality-identity",
+      "target_id": "semantic-numeric-strings",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-comparison"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "With == two numeric strings, or a number and a numeric string, are compared numerically; === and !== compare the type too, so no conversion happens."
+    },
+    {
+      "source_id": "feature-match",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-match"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "match compares its subject with each arm by identity (===), unlike switch, which compares loosely (==)."
+    },
+    {
+      "source_id": "type-array",
+      "target_id": "semantic-array-key-coercion",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-array"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Array keys are cast: a decimal-integer string such as \"8\" becomes 8, a float is truncated, and a bool becomes 0 or 1."
+    },
+    {
+      "source_id": "syntax-destructuring",
+      "target_id": "type-array",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-array"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "[] or list() destructures an array into variables, by position from index 0 or by key."
+    },
+    {
+      "source_id": "syntax-spread-unpacking",
+      "target_id": "type-array",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-array"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An array or Traversable prefixed by ... is expanded in place, with array_merge() semantics: later string keys overwrite earlier ones and integer keys are renumbered."
+    },
+    {
+      "source_id": "syntax-spread-unpacking",
+      "target_id": "feature-named-arguments",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-function-arguments"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "When an array is unpacked into a call, its string keys are passed as named arguments."
+    },
+    {
+      "source_id": "feature-default-variadic-parameters",
+      "target_id": "syntax-spread-unpacking",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-function-arguments"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The same ... token declares a variadic parameter, which collects arguments into an array, and unpacks an array or Traversable into a call's arguments."
+    },
+    {
+      "source_id": "feature-named-arguments",
+      "target_id": "feature-default-variadic-parameters",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-function-arguments"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "In a user-defined function, named arguments that match no other parameter are collected by the variadic parameter, with their names as string keys."
+    },
+    {
+      "source_id": "syntax-heredoc-nowdoc",
+      "target_id": "feature-string-interpolation",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-string"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A heredoc expands variables like a double-quoted string; a nowdoc does no interpolation, like a single-quoted string."
+    },
+    {
+      "source_id": "semantic-copy-on-write",
+      "target_id": "feature-references",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-array",
+        "php-manual-references-whatdo"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Assigning an array copies its value, while assigning by reference shares it; references to elements inside an array are kept in a by-value copy."
+    },
+    {
+      "source_id": "concept-reference-counting-gc",
+      "target_id": "semantic-copy-on-write",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-gc-refcounting"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Assigning a variable to another raises the value's reference count instead of copying the container; PHP copies only when it must."
+    },
+    {
+      "source_id": "concept-reference-counting-gc",
+      "target_id": "feature-references",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-gc-refcounting"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Each value container records whether it belongs to a reference set (is_ref) as well as its reference count."
+    },
+    {
+      "source_id": "feature-static-variables",
+      "target_id": "semantic-variable-scope",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-variable-scope"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A static variable exists only in a local function scope but keeps its value when execution leaves that scope."
+    },
+    {
+      "source_id": "semantic-variable-scope",
+      "target_id": "feature-references",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-variable-scope",
+        "php-manual-references-whatdo"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "global $var inside a function creates a reference to the global variable, like $var =& $GLOBALS['var']."
+    },
+    {
+      "source_id": "feature-interfaces",
+      "target_id": "feature-property-hooks",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-interfaces"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.4 interfaces may declare properties, stating with get and set whether each must be readable, writable, or both."
+    },
+    {
+      "source_id": "feature-abstract-final",
+      "target_id": "feature-interfaces",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-interfaces"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An abstract class may implement only part of an interface; the classes that extend it must implement the rest."
+    },
+    {
+      "source_id": "feature-constructor-promotion",
+      "target_id": "feature-readonly",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constructors"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A constructor parameter is promoted to a property by a visibility modifier or by any other single modifier, such as readonly."
+    },
+    {
+      "source_id": "feature-readonly",
+      "target_id": "feature-asymmetric-visibility",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-properties"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.4 readonly properties are implicitly protected(set), so a child class may initialize them."
+    },
+    {
+      "source_id": "feature-override-attribute",
+      "target_id": "feature-attributes",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-override"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "#[\\Override] is an attribute: it marks a method as intended to override a parent class method or implement an interface method."
+    },
+    {
+      "source_id": "feature-override-attribute",
+      "target_id": "feature-interfaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-override"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A method marked #[\\Override] must have a method of the same name in a parent class or an implemented interface; otherwise compilation fails."
+    },
+    {
+      "source_id": "feature-new-in-initializers",
+      "target_id": "feature-default-variadic-parameters",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constructors"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.1 an object created with new may be a parameter's default value."
+    },
+    {
+      "source_id": "feature-new-in-initializers",
+      "target_id": "feature-static-variables",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constructors"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.1 an object created with new may initialize a static variable."
+    },
+    {
+      "source_id": "feature-new-in-initializers",
+      "target_id": "feature-attributes",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constructors"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.1 an object created with new may be an attribute argument."
+    },
+    {
+      "source_id": "feature-fibers",
+      "target_id": "feature-generators",
+      "relationship_type": "commonly_confused_with",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fibers"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Unlike stackless generators, each fiber has its own call stack, so it can suspend inside deeply nested calls, and a function that suspends need not change its return type as a function using yield must."
+    },
+    {
+      "source_id": "feature-anonymous-classes",
+      "target_id": "feature-interfaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-classes"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An anonymous class can implement interfaces, as a named class can."
+    },
+    {
+      "source_id": "feature-anonymous-classes",
+      "target_id": "feature-traits",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-classes"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An anonymous class can use traits, as a named class can."
+    },
+    {
+      "source_id": "semantic-clone-and-compare",
+      "target_id": "feature-magic-methods",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-cloning"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "clone makes a shallow copy of the properties, then calls the copy's __clone() method if one is defined."
+    }
+  ],
   "changes": [
     {
       "change_id": "change-php80-null-removed",
