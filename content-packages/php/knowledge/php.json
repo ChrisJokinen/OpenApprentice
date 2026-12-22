@@ -9627,6 +9627,366 @@
         "php-examples-8514",
         "php-manual-string"
       ]
+    },
+    {
+      "example_id": "example-feature-named-arguments",
+      "version_id": "8.5",
+      "related_entity": "feature-named-arguments",
+      "purpose": "Show named arguments skipping optional parameters and following positional ones. Traps: an unknown name and a parameter given twice throw Error.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction connect(string $host, int $port = 80, bool $tls = false): string\n{\n    return ($tls ? 'tls' : 'tcp') . \"://$host:$port\";\n}\n\necho connect('example.test', tls: true), PHP_EOL;\necho connect(port: 8080, host: 'localhost'), PHP_EOL;\n\ntry {\n    connect('example.test', secure: true);\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\ntry {\n    connect('example.test', host: 'other.test');\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// tls://example.test:80\n// tcp://localhost:8080\n// Unknown named parameter $secure\n// Named parameter $host overwrites previous argument\n",
+      "expected_behavior": "tls: true skips the port and keeps its default; named arguments may come in any order; an unknown name and a second value for $host both throw Error.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-function-arguments"
+      ]
+    },
+    {
+      "example_id": "example-feature-default-variadic-parameters",
+      "version_id": "8.5",
+      "related_entity": "feature-default-variadic-parameters",
+      "purpose": "Show a default value and a variadic parameter collecting the remaining arguments. Trap: passing null does not use the default.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction tag(string $name, ?string $class = 'box', string ...$children): string\n{\n    $attribute = $class === null ? '' : \" class=\\\"$class\\\"\";\n    return \"<$name$attribute>\" . implode('', $children) . \"</$name>\";\n}\n\necho tag('div'), PHP_EOL;\necho tag('div', null), PHP_EOL;\necho tag('ul', 'list', '<li>a</li>', '<li>b</li>'), PHP_EOL;\n// Output:\n// <div class=\"box\"></div>\n// <div></div>\n// <ul class=\"list\"><li>a</li><li>b</li></ul>\n",
+      "expected_behavior": "The omitted $class uses the default box; an explicit null is passed as null, so no class is written; the extra arguments are collected into $children.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-function-arguments"
+      ]
+    },
+    {
+      "example_id": "example-feature-closures",
+      "version_id": "8.5",
+      "related_entity": "feature-closures",
+      "purpose": "Show a closure capturing an outer variable with use. Trap: use copies the value when the closure is created, so later changes are not seen unless it is captured by reference.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$rate = 2;\n$byValue = function (int $n) use ($rate): int {\n    return $n * $rate;\n};\n$byReference = function (int $n) use (&$rate): int {\n    return $n * $rate;\n};\n\n$rate = 10;\necho $byValue(3), PHP_EOL;\necho $byReference(3), PHP_EOL;\n\n$counter = 0;\n$increment = function () use (&$counter): void {\n    $counter++;\n};\n$increment();\n$increment();\necho $counter, PHP_EOL;\necho get_class($byValue), PHP_EOL;\n// Output:\n// 6\n// 30\n// 2\n// Closure\n",
+      "expected_behavior": "The by-value closure keeps the rate 2 it captured; the by-reference closure sees the later 10; a by-reference capture lets the closure change $counter; a closure is a Closure object.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-anonymous-functions"
+      ]
+    },
+    {
+      "example_id": "example-feature-arrow-functions",
+      "version_id": "8.5",
+      "related_entity": "feature-arrow-functions",
+      "purpose": "Show arrow functions capturing outer variables automatically. Trap: the capture is by value, so assigning inside the arrow function does not change the outer variable.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$factor = 3;\n$triple = fn(int $n): int => $n * $factor;\necho implode(',', array_map($triple, [1, 2, 3])), PHP_EOL;\n\n$total = 0;\n$add = fn(int $n): int => $total += $n;\necho $add(5), PHP_EOL;\necho $total, PHP_EOL;\n\n$adder = fn(int $x): Closure => fn(int $y): int => $x + $y;\necho $adder(2)(40), PHP_EOL;\n// Output:\n// 3,6,9\n// 5\n// 0\n// 42\n",
+      "expected_behavior": "$factor is captured without use; inside $add the assignment changes only the captured copy, so the outer $total stays 0; a nested arrow function captures $x from the outer one.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-arrow-functions"
+      ]
+    },
+    {
+      "example_id": "example-syntax-first-class-callable",
+      "version_id": "8.5",
+      "related_entity": "syntax-first-class-callable",
+      "purpose": "Show f(...) creating a Closure from a function and from a private method. Trap: the closure keeps the scope where it was created, so it can call a private method that a string or array callable could not.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Formatter\n{\n    public function exposed(): Closure\n    {\n        return $this->shout(...);\n    }\n\n    private function shout(string $text): string\n    {\n        return strtoupper($text) . '!';\n    }\n}\n\n$length = strlen(...);\necho get_class($length), ' ', $length('four'), PHP_EOL;\n\n$shout = (new Formatter())->exposed();\necho $shout('hi'), PHP_EOL;\n\nvar_dump(is_callable([new Formatter(), 'shout']));\n// Output:\n// Closure 4\n// HI!\n// bool(false)\n",
+      "expected_behavior": "strlen(...) is a Closure; the closure created inside the class can call the private shout() from outside; the array callable for the same method is not callable from outside the class.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-first-class-callable"
+      ]
+    },
+    {
+      "example_id": "example-semantic-closure-binding",
+      "version_id": "8.5",
+      "related_entity": "semantic-closure-binding",
+      "purpose": "Show Closure::bind() giving a closure a new $this and class scope to read a private property. Trap: binding an object to a static closure fails, with a warning that says it will be an error in PHP 9.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Account\n{\n    private int $balance = 100;\n}\n\n$peek = function (): int {\n    return $this->balance;\n};\n\n$bound = Closure::bind($peek, new Account(), Account::class);\necho $bound(), PHP_EOL;\n\n$static = static fn(): int => 1;\nvar_dump(Closure::bind($static, new Account()));\n// Output:\n// 100\n// Warning: Cannot bind an instance to a static closure, this will be an error in PHP 9\n// NULL\n",
+      "expected_behavior": "Bound to an Account in Account's scope, the closure reads the private balance; binding an object to a static closure warns that this will be an error in PHP 9 and returns null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-closure-bind",
+        "php-manual-anonymous-functions"
+      ]
+    },
+    {
+      "example_id": "example-feature-constructor-promotion",
+      "version_id": "8.5",
+      "related_entity": "feature-constructor-promotion",
+      "purpose": "Show constructor promotion declaring and assigning properties, including a readonly one and a default.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Money\n{\n    public function __construct(\n        public readonly int $amount,\n        private string $currency = 'EUR',\n    ) {\n    }\n\n    public function format(): string\n    {\n        return \"$this->amount $this->currency\";\n    }\n}\n\n$price = new Money(25);\necho $price->format(), PHP_EOL;\necho implode(',', array_keys(get_object_vars($price))), PHP_EOL;\n// Output:\n// 25 EUR\n// amount\n",
+      "expected_behavior": "Both promoted parameters become properties assigned from the arguments, with currency taking its default; from outside the class only the public amount is visible.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-constructors"
+      ]
+    },
+    {
+      "example_id": "example-semantic-visibility",
+      "version_id": "8.5",
+      "related_entity": "semantic-visibility",
+      "purpose": "Show public, protected, and private access. Trap: visibility is per class, not per object, so an object can read another instance's private property.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nclass Wallet\n{\n    public string $owner = 'Ada';\n    protected int $limit = 50;\n    private int $balance;\n\n    public function __construct(int $balance)\n    {\n        $this->balance = $balance;\n    }\n\n    public function richerThan(Wallet $other): bool\n    {\n        return $this->balance > $other->balance;\n    }\n}\n\nfinal class GoldWallet extends Wallet\n{\n    public function limit(): int\n    {\n        return $this->limit * 10;\n    }\n}\n\n$a = new Wallet(30);\necho $a->owner, PHP_EOL;\nvar_dump($a->richerThan(new Wallet(20)));\necho (new GoldWallet(5))->limit(), PHP_EOL;\n\ntry {\n    echo $a->balance;\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// Ada\n// bool(true)\n// 500\n// Cannot access private property Wallet::$balance\n",
+      "expected_behavior": "The public owner is readable anywhere; richerThan() reads the other Wallet's private balance; the child class uses the protected limit; reading the private balance from outside throws Error.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-visibility"
+      ]
+    },
+    {
+      "example_id": "example-feature-asymmetric-visibility",
+      "version_id": "8.5",
+      "related_entity": "feature-asymmetric-visibility",
+      "purpose": "Show a property that is public to read but private to write.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Article\n{\n    public function __construct(public private(set) string $title)\n    {\n    }\n\n    public function rename(string $title): void\n    {\n        $this->title = $title;\n    }\n}\n\n$article = new Article('Draft');\n$article->rename('Final');\necho $article->title, PHP_EOL;\n\ntry {\n    $article->title = 'Hacked';\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// Final\n// Cannot modify private(set) property Article::$title from global scope\n",
+      "expected_behavior": "Code outside the class can read the title, and the class's own method can change it, but writing it from outside throws Error.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-visibility"
+      ]
+    },
+    {
+      "example_id": "example-feature-property-hooks",
+      "version_id": "8.5",
+      "related_entity": "feature-property-hooks",
+      "purpose": "Show a set hook that validates and normalizes a value, and a virtual property computed by a get hook.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class User\n{\n    public string $email {\n        set(string $value) {\n            if (!str_contains($value, '@')) {\n                throw new InvalidArgumentException('invalid email');\n            }\n            $this->email = strtolower($value);\n        }\n    }\n\n    public string $domain {\n        get => substr($this->email, strpos($this->email, '@') + 1);\n    }\n}\n\n$user = new User();\n$user->email = 'Ada@Example.TEST';\necho $user->email, PHP_EOL;\necho $user->domain, PHP_EOL;\n\ntry {\n    $user->email = 'nobody';\n} catch (InvalidArgumentException $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// ada@example.test\n// example.test\n// invalid email\n",
+      "expected_behavior": "Assigning the email runs the set hook, which lower-cases it; the virtual domain property has no storage and is computed on read; an invalid address is rejected by the hook.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-property-hooks"
+      ]
+    },
+    {
+      "example_id": "example-feature-readonly",
+      "version_id": "8.5",
+      "related_entity": "feature-readonly",
+      "purpose": "Show a readonly property initialized once. Trap: any second write, even from inside the class, throws Error; an object inside a readonly property can still change.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Order\n{\n    public function __construct(\n        public readonly int $id,\n        public readonly ArrayObject $lines,\n    ) {\n    }\n\n    public function renumber(int $id): void\n    {\n        $this->id = $id;\n    }\n}\n\n$order = new Order(1, new ArrayObject());\n\ntry {\n    $order->renumber(2);\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\n$order->lines[] = 'book';\necho $order->id, ' ', count($order->lines), PHP_EOL;\n// Output:\n// Cannot modify readonly property Order::$id\n// 1 1\n",
+      "expected_behavior": "Changing the initialized id, even inside the class, throws Error; the ArrayObject held by the readonly lines property can still be modified.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-properties"
+      ]
+    },
+    {
+      "example_id": "example-semantic-late-static-binding",
+      "version_id": "8.5",
+      "related_entity": "semantic-late-static-binding",
+      "purpose": "Show self:: naming the class where code is written and static:: the class that was called, in a factory method.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nclass Model\n{\n    public static function createSelf(): static\n    {\n        return new self();\n    }\n\n    public static function create(): static\n    {\n        return new static();\n    }\n\n    public static function name(): string\n    {\n        return static::class . ' via ' . self::class;\n    }\n}\n\nfinal class Post extends Model\n{\n}\n\necho get_class(Post::create()), PHP_EOL;\necho Post::name(), PHP_EOL;\n\ntry {\n    Post::createSelf();\n} catch (TypeError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// Post\n// Post via Model\n// TypeError\n",
+      "expected_behavior": "new static() in the inherited create() builds a Post; static::class is Post while self::class is Model; new self() builds a Model, which violates the static return type when called on Post, so it throws TypeError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-late-static-binding"
+      ]
+    },
+    {
+      "example_id": "example-feature-abstract-final",
+      "version_id": "8.5",
+      "related_entity": "feature-abstract-final",
+      "purpose": "Show an abstract class with an abstract method implemented by a final class. Trap: an abstract class cannot be instantiated.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nabstract class Shape\n{\n    abstract public function area(): float;\n\n    final public function describe(): string\n    {\n        return static::class . ' ' . number_format($this->area(), 2);\n    }\n}\n\nfinal class Circle extends Shape\n{\n    public function __construct(private float $radius)\n    {\n    }\n\n    public function area(): float\n    {\n        return M_PI * $this->radius ** 2;\n    }\n}\n\necho (new Circle(1.0))->describe(), PHP_EOL;\n\ntry {\n    new Shape();\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// Circle 3.14\n// Cannot instantiate abstract class Shape\n",
+      "expected_behavior": "Circle implements the abstract area() and inherits the final describe(); new Shape() throws Error because the class is abstract.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-abstract"
+      ]
+    },
+    {
+      "example_id": "example-feature-interfaces",
+      "version_id": "8.5",
+      "related_entity": "feature-interfaces",
+      "purpose": "Show a class implementing two interfaces, an interface constant, and an instanceof check.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ninterface Identifiable\n{\n    const PREFIX = 'id-';\n\n    public function id(): string;\n}\n\ninterface Describable\n{\n    public function describe(): string;\n}\n\nfinal class Product implements Identifiable, Describable\n{\n    public function __construct(private int $number)\n    {\n    }\n\n    public function id(): string\n    {\n        return self::PREFIX . $this->number;\n    }\n\n    public function describe(): string\n    {\n        return 'Product ' . $this->id();\n    }\n}\n\n$product = new Product(9);\necho $product->describe(), PHP_EOL;\nvar_dump($product instanceof Identifiable, $product instanceof Describable);\necho Identifiable::PREFIX, PHP_EOL;\n// Output:\n// Product id-9\n// bool(true)\n// bool(true)\n// id-\n",
+      "expected_behavior": "Product implements both interfaces and uses the interface's constant through self::; instanceof is true for each interface.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-interfaces"
+      ]
+    },
+    {
+      "example_id": "example-feature-traits",
+      "version_id": "8.5",
+      "related_entity": "feature-traits",
+      "purpose": "Show traits adding methods to a class, insteadof and as resolving a conflict. Trap: a method defined in the class wins over the trait's.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ntrait Greets\n{\n    public function hello(): string\n    {\n        return 'Hello from Greets';\n    }\n\n    public function name(): string\n    {\n        return 'trait';\n    }\n}\n\ntrait Waves\n{\n    public function hello(): string\n    {\n        return 'Hello from Waves';\n    }\n}\n\nfinal class Robot\n{\n    use Greets, Waves {\n        Greets::hello insteadof Waves;\n        Waves::hello as wave;\n    }\n\n    public function name(): string\n    {\n        return 'class';\n    }\n}\n\n$robot = new Robot();\necho $robot->hello(), PHP_EOL;\necho $robot->wave(), PHP_EOL;\necho $robot->name(), PHP_EOL;\n// Output:\n// Hello from Greets\n// Hello from Waves\n// class\n",
+      "expected_behavior": "insteadof picks Greets::hello for hello() and as keeps Waves::hello as wave(); the class's own name() overrides the trait's.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-traits"
+      ]
+    },
+    {
+      "example_id": "example-feature-enums",
+      "version_id": "8.5",
+      "related_entity": "feature-enums",
+      "purpose": "Show a backed enum with a method, cases(), from(), and tryFrom(). Traps: cases are singletons compared with ===, and from() throws ValueError for an unknown value.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nenum Status: string\n{\n    case Active = 'active';\n    case Banned = 'banned';\n\n    public function label(): string\n    {\n        return ucfirst($this->value);\n    }\n}\n\necho Status::from('active')->label(), PHP_EOL;\nvar_dump(Status::tryFrom('gone'));\nvar_dump(Status::from('banned') === Status::Banned);\necho implode(',', array_map(fn(Status $s): string => $s->name, Status::cases())), PHP_EOL;\n\ntry {\n    Status::from('gone');\n} catch (ValueError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// Active\n// NULL\n// bool(true)\n// Active,Banned\n// ValueError\n",
+      "expected_behavior": "from() maps a value to its case; tryFrom() gives null for an unknown value while from() throws ValueError; from() returns the same case object, so === is true; cases() lists the cases in order.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-enum-basics",
+        "php-manual-enum-backed"
+      ]
+    },
+    {
+      "example_id": "example-feature-magic-methods",
+      "version_id": "8.5",
+      "related_entity": "feature-magic-methods",
+      "purpose": "Show magic methods PHP calls itself: __get and __set for inaccessible properties, __call for unknown methods, __toString, and __invoke.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Bag\n{\n    private array $data = [];\n\n    public function __get(string $name): mixed\n    {\n        return $this->data[$name] ?? null;\n    }\n\n    public function __set(string $name, mixed $value): void\n    {\n        $this->data[$name] = $value;\n    }\n\n    public function __call(string $method, array $arguments): string\n    {\n        return $method . '(' . implode(',', $arguments) . ')';\n    }\n\n    public function __toString(): string\n    {\n        return 'Bag with ' . count($this->data) . ' items';\n    }\n\n    public function __invoke(string $key): mixed\n    {\n        return $this->data[$key] ?? 'none';\n    }\n}\n\n$bag = new Bag();\n$bag->color = 'red';\necho $bag->color, PHP_EOL;\necho $bag->paint('wall', 'blue'), PHP_EOL;\necho $bag, PHP_EOL;\necho $bag('color'), PHP_EOL;\nvar_dump($bag instanceof Stringable);\n// Output:\n// red\n// paint(wall,blue)\n// Bag with 1 items\n// red\n// bool(true)\n",
+      "expected_behavior": "Writing and reading the undeclared color go through __set and __get; the unknown method goes to __call; echo uses __toString, which also makes the class Stringable; calling the object runs __invoke.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-magic-methods"
+      ]
+    },
+    {
+      "example_id": "example-semantic-clone-and-compare",
+      "version_id": "8.5",
+      "related_entity": "semantic-clone-and-compare",
+      "purpose": "Show == and === on objects and a deep copy with __clone. Trap: clone is shallow, so a nested object is shared unless __clone copies it.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Point\n{\n    public function __construct(public int $x)\n    {\n    }\n}\n\nfinal class Line\n{\n    public function __construct(public Point $start)\n    {\n    }\n}\n\nfinal class DeepLine\n{\n    public function __construct(public Point $start)\n    {\n    }\n\n    public function __clone()\n    {\n        $this->start = clone $this->start;\n    }\n}\n\nvar_dump(new Point(1) == new Point(1));\nvar_dump(new Point(1) === new Point(1));\n\n$line = new Line(new Point(1));\n$copy = clone $line;\n$copy->start->x = 5;\necho $line->start->x, PHP_EOL;\n\n$deep = new DeepLine(new Point(1));\n$deepCopy = clone $deep;\n$deepCopy->start->x = 5;\necho $deep->start->x, PHP_EOL;\n// Output:\n// bool(true)\n// bool(false)\n// 5\n// 1\n",
+      "expected_behavior": "Two Points with equal properties are == but not ===; the shallow clone of Line shares its Point, so changing the copy changes the original; DeepLine's __clone copies the Point, so the original stays 1.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-cloning",
+        "php-manual-object-comparison"
+      ]
+    },
+    {
+      "example_id": "example-feature-new-in-initializers",
+      "version_id": "8.5",
+      "related_entity": "feature-new-in-initializers",
+      "purpose": "Show new used in a parameter default and in a static variable initializer.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Clock\n{\n    public function __construct(public string $zone = 'UTC')\n    {\n    }\n}\n\nfunction stamp(string $event, Clock $clock = new Clock()): string\n{\n    return \"$event@{$clock->zone}\";\n}\n\nfunction sharedClock(): Clock\n{\n    static $clock = new Clock('Europe/Oslo');\n    return $clock;\n}\n\necho stamp('start'), PHP_EOL;\necho stamp('stop', new Clock('Asia/Tokyo')), PHP_EOL;\nvar_dump(sharedClock() === sharedClock());\n// Output:\n// start@UTC\n// stop@Asia/Tokyo\n// bool(true)\n",
+      "expected_behavior": "The default Clock is created only when the argument is omitted; the static variable is initialized once, so both calls return the same object.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-constructors"
+      ]
+    },
+    {
+      "example_id": "example-feature-override-attribute",
+      "version_id": "8.5",
+      "related_entity": "feature-override-attribute",
+      "purpose": "Show #[\\Override] on a method that overrides a parent method; PHP checks at compile time that the parent method exists.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nclass Base\n{\n    public function greet(): string\n    {\n        return 'base';\n    }\n}\n\nfinal class Child extends Base\n{\n    #[\\Override]\n    public function greet(): string\n    {\n        return 'child';\n    }\n}\n\necho (new Child())->greet(), PHP_EOL;\n$attributes = (new ReflectionMethod(Child::class, 'greet'))->getAttributes();\necho $attributes[0]->getName(), PHP_EOL;\n// Output:\n// child\n// Override\n",
+      "expected_behavior": "The marked method overrides Base::greet(), so the file compiles and runs; reflection shows the Override attribute. Misspelling the method name would be a compile-time error, which a runnable example cannot show.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-override"
+      ]
+    },
+    {
+      "example_id": "example-feature-anonymous-classes",
+      "version_id": "8.5",
+      "related_entity": "feature-anonymous-classes",
+      "purpose": "Show an anonymous class taking a constructor argument and implementing an interface.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ninterface Logger\n{\n    public function log(string $message): string;\n}\n\nfunction run(Logger $logger): string\n{\n    return $logger->log('started');\n}\n\n$logger = new class('[app]') implements Logger {\n    public function __construct(private string $prefix)\n    {\n    }\n\n    public function log(string $message): string\n    {\n        return \"$this->prefix $message\";\n    }\n};\n\necho run($logger), PHP_EOL;\nvar_dump($logger instanceof Logger);\nvar_dump((new ReflectionClass($logger))->isAnonymous());\n// Output:\n// [app] started\n// bool(true)\n// bool(true)\n",
+      "expected_behavior": "The one-off class receives its prefix through the constructor and satisfies the Logger type; reflection confirms the class is anonymous.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-anonymous-classes"
+      ]
     }
   ],
   "conflicts": [],
