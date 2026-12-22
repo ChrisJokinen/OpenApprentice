@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.1.0",
+    "metadata_version": "0.2.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -10248,32 +10248,32 @@
       },
       {
         "area_id": "concepts_and_relationships",
-        "status": "not_started",
-        "notes": "Relationships are layer 2 of the PHP content package."
+        "status": "partially_represented",
+        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net page states, each scoped to the snapshots in which both entities are known. No learning sequence is encoded."
       },
       {
         "area_id": "evidence",
         "status": "partially_represented",
-        "notes": "Every entity and change cites PHP Manual pages retrieved on 2026-12-21; facts are paraphrased with a link."
+        "notes": "Every entity, change, and relationship cites PHP Manual pages retrieved on 2026-12-21 or 2026-12-22; facts are paraphrased with a link. Examples also cite the behavioral-verification record php-examples-8514."
       },
       {
         "area_id": "behavioral_verification",
-        "status": "not_started",
-        "notes": "No behavior has been run against a PHP toolchain; layer 2 adds runnable examples."
+        "status": "partially_represented",
+        "notes": "Each entity's example runs on PHP 8.5.14 and prints exactly its stated output; examples verify what they show, not the entity's complete semantics, so no entity is marked behaviorally verified."
       },
       {
         "area_id": "examples",
-        "status": "not_started",
-        "notes": "Layer 2 of the PHP content package."
+        "status": "verified_for_selected_scope",
+        "notes": "One example per entity for PHP 8.5, written for OpenApprentice under CC-BY-4.0 and run in the pinned PHP 8.5.14 image; where the manual documents a trap, the example shows it. Examples verify what they show, not complete semantics. PHP 8.0 to 8.4 have no runnable examples."
       }
     ],
     "limitations": [
       "This model is an explicitly scoped subset of the PHP language core, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",
       "Content hashes and publication dates were not exposed by the retrieval interface.",
-      "No behavior has been run against a PHP toolchain; nothing here is behaviorally verified.",
+      "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model."
     ]
   }

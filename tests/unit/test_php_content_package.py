@@ -92,8 +92,6 @@ UNSTARTED_AREAS = (
     "standard_library",
     "apis",
     "toolchains",
-    "examples",
-    "behavioral_verification",
 )
 
 
@@ -117,7 +115,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.1.0"
+    assert package.label == "php-content@0.2.0"
     assert {item.kind for item in package.files} == {"knowledge"}
 
 
@@ -143,6 +141,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
+    assert model.language.metadata_version == "0.2.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -345,6 +344,37 @@ def test_ac3_purpose_and_behavior_present() -> None:
     for item in _model().examples:
         assert item.purpose.strip(), item.example_id
         assert item.expected_behavior.strip(), item.example_id
+
+
+def test_ac3_examples_evidence_record() -> None:
+    record = next(
+        item for item in _model().evidence if item.evidence_id == "php-examples-8514"
+    )
+
+    assert record.source_type == "behavioral_verification"
+    assert record.source_url is None
+    assert record.publisher == "OpenApprentice contributors"
+    assert record.applicable_version == "8.5"
+    assert record.toolchain_version == "PHP 8.5.14"
+    assert record.verification_result == "passed"
+    assert record.license == "CC-BY-4.0"
+    assert EXAMPLE_TEST in record.verification_method
+
+
+# FEATURE-046 AC-5
+
+
+def test_ac5_scope_reports_examples_and_relationships() -> None:
+    areas = {area.area_id: area for area in _model().scope.areas}
+
+    for area_id in (
+        "examples",
+        "behavioral_verification",
+        "concepts_and_relationships",
+    ):
+        assert areas[area_id].status != "not_started", area_id
+    assert "verify what they show" in areas["examples"].notes
+    assert "verify what they show" in areas["behavioral_verification"].notes
 
 
 # AC-4
