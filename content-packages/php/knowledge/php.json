@@ -9333,6 +9333,300 @@
         "php-examples-8514",
         "php-manual-class-constants"
       ]
+    },
+    {
+      "example_id": "example-semantic-variable-scope",
+      "version_id": "8.5",
+      "related_entity": "semantic-variable-scope",
+      "purpose": "Show that a function does not see global variables unless it imports them with global or reads $GLOBALS. Trap: an outer variable used inside a function is undefined there.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$count = 10;\n\nfunction withoutGlobal(): void\n{\n    var_dump(isset($count));\n}\n\nfunction withGlobal(): void\n{\n    global $count;\n    $count++;\n}\n\nfunction withGlobalsArray(): int\n{\n    return $GLOBALS['count'] * 2;\n}\n\nwithoutGlobal();\nwithGlobal();\necho $count, PHP_EOL;\necho withGlobalsArray(), PHP_EOL;\n// Output:\n// bool(false)\n// 11\n// 22\n",
+      "expected_behavior": "Inside withoutGlobal() $count is not set; global $count binds the global, so incrementing it changes it to 11; $GLOBALS reads it directly.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-variable-scope"
+      ]
+    },
+    {
+      "example_id": "example-feature-references",
+      "version_id": "8.5",
+      "related_entity": "feature-references",
+      "purpose": "Show assignment by reference, passing by reference, and that a reference is an alias, not a pointer: unset removes only the name. Trap: references inside an array survive a by-value copy.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$a = 1;\n$b = &$a;\n$b = 2;\necho $a, PHP_EOL;\n\nfunction addOne(int &$n): void\n{\n    $n++;\n}\n\naddOne($a);\necho $b, PHP_EOL;\n\nunset($b);\necho $a, PHP_EOL;\n\n$array = [1];\n$alias = &$array[0];\n$copy = $array;\n$copy[0] = 99;\necho $array[0], PHP_EOL;\n// Output:\n// 2\n// 3\n// 3\n// 99\n",
+      "expected_behavior": "Writing through $b changes $a; addOne() modifies the caller's variable; unset($b) removes the alias but keeps the value; because element 0 is a reference, writing to the copied array changes the original too.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-references-whatare",
+        "php-manual-references-whatdo"
+      ]
+    },
+    {
+      "example_id": "example-semantic-copy-on-write",
+      "version_id": "8.5",
+      "related_entity": "semantic-copy-on-write",
+      "purpose": "Show value semantics: assigning an array copies it, while assigning an object copies the identifier, so both variables use the same object until it is cloned.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$list = [1, 2];\n$other = $list;\n$other[] = 3;\necho count($list), ' ', count($other), PHP_EOL;\n\n$object = new ArrayObject([1, 2]);\n$same = $object;\n$same[] = 3;\necho count($object), PHP_EOL;\n\n$independent = clone $object;\n$independent[] = 4;\necho count($object), ' ', count($independent), PHP_EOL;\n// Output:\n// 2 3\n// 3\n// 3 4\n",
+      "expected_behavior": "Appending to the copied array leaves the original with 2 elements; appending through the second object variable changes the one shared object; a clone is independent.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array",
+        "php-manual-object-references"
+      ]
+    },
+    {
+      "example_id": "example-feature-static-variables",
+      "version_id": "8.5",
+      "related_entity": "feature-static-variables",
+      "purpose": "Show a static variable keeping its value between calls while staying local to the function.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction nextId(): int\n{\n    static $id = 0;\n    return ++$id;\n}\n\necho nextId(), nextId(), nextId(), PHP_EOL;\nvar_dump(isset($id));\n// Output:\n// 123\n// bool(false)\n",
+      "expected_behavior": "Each call increments the same static $id, giving 1, 2, 3; outside the function no $id exists.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-variable-scope"
+      ]
+    },
+    {
+      "example_id": "example-semantic-equality-identity",
+      "version_id": "8.5",
+      "related_entity": "semantic-equality-identity",
+      "purpose": "Compare == and ===. Traps: \"1e1\" == \"10\", null == false, and arrays with the same pairs in a different order are == but not ===.",
+      "code": "<?php\n// No strict_types: this example is about loose comparison.\n\nvar_dump(1 == '1');\nvar_dump(1 === '1');\nvar_dump('1e1' == '10');\nvar_dump(null == false);\nvar_dump(null === false);\nvar_dump(['a' => 1, 'b' => 2] == ['b' => 2, 'a' => 1]);\nvar_dump(['a' => 1, 'b' => 2] === ['b' => 2, 'a' => 1]);\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(false)\n",
+      "expected_behavior": "== converts types before comparing, so 1 equals '1', '1e1' equals '10', and null equals false; === also compares types, and for arrays the order of the pairs.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-comparison"
+      ]
+    },
+    {
+      "example_id": "example-syntax-spaceship",
+      "version_id": "8.5",
+      "related_entity": "syntax-spaceship",
+      "purpose": "Use <=> as a sort comparator, including comparing arrays element by element for a two-key sort.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(1 <=> 2, 2 <=> 2, 3 <=> 2);\n\n$people = [['Lee', 30], ['Ada', 36], ['Bo', 30]];\nusort($people, fn(array $a, array $b): int => [$a[1], $a[0]] <=> [$b[1], $b[0]]);\nforeach ($people as [$name, $age]) {\n    echo \"$name $age\", PHP_EOL;\n}\n// Output:\n// int(-1)\n// int(0)\n// int(1)\n// Bo 30\n// Lee 30\n// Ada 36\n",
+      "expected_behavior": "<=> returns -1, 0, or 1; comparing [age, name] arrays sorts by age, then by name.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-comparison"
+      ]
+    },
+    {
+      "example_id": "example-syntax-null-coalescing",
+      "version_id": "8.5",
+      "related_entity": "syntax-null-coalescing",
+      "purpose": "Show ?? giving a default for a missing key without a warning, and ??= assigning only when the value is null or unset. Trap: ?? keeps falsy values such as 0 and '', unlike ?:.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$query = ['page' => '0'];\n\necho $query['sort'] ?? 'name', PHP_EOL;\necho $query['page'] ?? '1', PHP_EOL;\necho $query['page'] ?: '1', PHP_EOL;\n\n$config = ['retries' => null];\n$config['retries'] ??= 3;\n$config['timeout'] ??= 30;\necho $config['retries'], ' ', $config['timeout'], PHP_EOL;\n// Output:\n// name\n// 0\n// 1\n// 3 30\n",
+      "expected_behavior": "The missing sort key falls back to name with no warning; ?? keeps the existing '0' while ?: replaces it because '0' is falsy; ??= fills the null and the missing keys.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-comparison",
+        "php-manual-assignment"
+      ]
+    },
+    {
+      "example_id": "example-syntax-nullsafe",
+      "version_id": "8.5",
+      "related_entity": "syntax-nullsafe",
+      "purpose": "Show ?-> returning null for a null object and skipping the rest of the chain. Trap: without it, reading a property of null only warns, while calling a method on null throws Error.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Address\n{\n    public function __construct(public string $city)\n    {\n    }\n\n    public function label(): string\n    {\n        return strtoupper($this->city);\n    }\n}\n\nfinal class Customer\n{\n    public function __construct(public ?Address $address)\n    {\n    }\n}\n\n$known = new Customer(new Address('Oslo'));\n$unknown = new Customer(null);\n\nvar_dump($known->address?->label());\nvar_dump($unknown->address?->label());\n\nvar_dump($unknown->address->city);\n\ntry {\n    $unknown->address->label();\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// string(4) \"OSLO\"\n// NULL\n// Warning: Attempt to read property \"city\" on null\n// NULL\n// Call to a member function label() on null\n",
+      "expected_behavior": "?-> calls label() when there is an address and gives null when there is none; with plain ->, reading a property of null warns and gives null, and calling a method on null throws Error.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-classes-basics"
+      ]
+    },
+    {
+      "example_id": "example-feature-match",
+      "version_id": "8.5",
+      "related_entity": "feature-match",
+      "purpose": "Show match returning a value, sharing an arm, and match (true) for ranges. Traps: comparison is ===, so the string '1' does not match 1, and an unmatched value throws.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction httpClass(int $status): string\n{\n    return match (true) {\n        $status >= 500 => 'server error',\n        $status >= 400 => 'client error',\n        $status >= 200 && $status < 300 => 'success',\n        default => 'other',\n    };\n}\n\necho httpClass(404), PHP_EOL;\necho httpClass(204), PHP_EOL;\n\n$day = 'sat';\necho match ($day) {\n    'sat', 'sun' => 'weekend',\n    default => 'weekday',\n}, PHP_EOL;\n\ntry {\n    echo match ('1') {\n        1 => 'one',\n    };\n} catch (UnhandledMatchError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// client error\n// success\n// weekend\n// Unhandled match case '1'\n",
+      "expected_behavior": "match (true) picks the first true condition; 'sat' and 'sun' share an arm; the string '1' is not identical to the int 1, and with no default the match throws UnhandledMatchError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-match"
+      ]
+    },
+    {
+      "example_id": "example-syntax-pipe-operator",
+      "version_id": "8.5",
+      "related_entity": "syntax-pipe-operator",
+      "purpose": "Chain calls left to right with |>, using first-class callables and a parenthesized arrow function.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$slug = '  Hello World  '\n    |> trim(...)\n    |> strtolower(...)\n    |> (fn(string $s): string => str_replace(' ', '-', $s));\n\necho $slug, PHP_EOL;\necho 'abc' |> strlen(...), PHP_EOL;\n// Output:\n// hello-world\n// 3\n",
+      "expected_behavior": "Each step receives the previous result: the string is trimmed, lower-cased, and its space replaced, giving hello-world; 'abc' |> strlen(...) is 3.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-functional-operators"
+      ]
+    },
+    {
+      "example_id": "example-syntax-spread-unpacking",
+      "version_id": "8.5",
+      "related_entity": "syntax-spread-unpacking",
+      "purpose": "Show ... spreading arrays into an array literal and into a call. Trap: with string keys, later keys overwrite earlier ones and the keys become named arguments.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$base = [1, 2];\n$more = [0, ...$base, 3];\necho implode(',', $more), PHP_EOL;\n\n$defaults = ['color' => 'red', 'size' => 'M'];\n$chosen = ['size' => 'L'];\n$merged = [...$defaults, ...$chosen];\necho $merged['color'], ' ', $merged['size'], PHP_EOL;\n\nfunction box(int $width, int $height): string\n{\n    return \"{$width}x{$height}\";\n}\n\necho box(...[3, 4]), PHP_EOL;\necho box(...['height' => 2, 'width' => 5]), PHP_EOL;\n// Output:\n// 0,1,2,3\n// red L\n// 3x4\n// 5x2\n",
+      "expected_behavior": "Integer-keyed arrays are expanded in place; the later 'size' key overwrites the default; a list unpacks into positional arguments and a string-keyed array into named arguments.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array",
+        "php-manual-function-arguments"
+      ]
+    },
+    {
+      "example_id": "example-syntax-destructuring",
+      "version_id": "8.5",
+      "related_entity": "syntax-destructuring",
+      "purpose": "Show destructuring by position, by key, with a skipped element, in foreach, and swapping two variables.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n[$first, , $third] = ['a', 'b', 'c'];\necho $first, $third, PHP_EOL;\n\n['id' => $id, 'name' => $name] = ['name' => 'Ada', 'id' => 7];\necho \"$id $name\", PHP_EOL;\n\nforeach ([[1, 'one'], [2, 'two']] as [$number, $word]) {\n    echo \"$number=$word\", PHP_EOL;\n}\n\n$x = 1;\n$y = 2;\n[$x, $y] = [$y, $x];\necho $x, $y, PHP_EOL;\n// Output:\n// ac\n// 7 Ada\n// 1=one\n// 2=two\n// 21\n",
+      "expected_behavior": "Positions 0 and 2 are taken and position 1 skipped; keys are matched by name, in any order; each pair is unpacked in foreach; the swap exchanges the values.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array",
+        "php-manual-foreach"
+      ]
+    },
+    {
+      "example_id": "example-semantic-foreach-by-reference",
+      "version_id": "8.5",
+      "related_entity": "semantic-foreach-by-reference",
+      "purpose": "Show modifying an array with foreach by reference. Trap: without unset(), the loop variable still references the last element, and a later by-value loop overwrites it.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$numbers = [1, 2, 3];\nforeach ($numbers as &$n) {\n    $n *= 10;\n}\necho implode(',', $numbers), PHP_EOL;\n\n// $n still references $numbers[2].\nforeach ($numbers as $n) {\n}\necho implode(',', $numbers), PHP_EOL;\n\n$fixed = [1, 2, 3];\nforeach ($fixed as &$m) {\n    $m *= 10;\n}\nunset($m);\nforeach ($fixed as $m) {\n}\necho implode(',', $fixed), PHP_EOL;\n// Output:\n// 10,20,30\n// 10,20,20\n// 10,20,30\n",
+      "expected_behavior": "The by-reference loop multiplies each element; the next by-value loop writes each element into $n, which is still the last element, so it ends as 20; after unset($m) the same loops leave the array intact.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-foreach"
+      ]
+    },
+    {
+      "example_id": "example-semantic-array-key-coercion",
+      "version_id": "8.5",
+      "related_entity": "semantic-array-key-coercion",
+      "purpose": "Show how keys are cast. Traps: \"8\" and 8 are the same key but \"08\" is not, true is key 1, a float key is truncated (deprecated when it has a fraction), and null as a key is deprecated in PHP 8.5.",
+      "code": "<?php\n// No strict_types: this example is about key conversion.\n\n$a = [];\n$a['8'] = 'string eight';\n$a[8] = 'int eight';\n$a['08'] = 'zero eight';\n$a[true] = 'true';\n$a[1.7] = 'float';\n$a[null] = 'null';\nvar_dump($a);\n// Output:\n// Deprecated: Implicit conversion from float 1.7 to int loses precision\n// Deprecated: Using null as an array offset is deprecated, use an empty string instead\n// array(4) {\n//   [8]=>\n//   string(9) \"int eight\"\n//   [\"08\"]=>\n//   string(10) \"zero eight\"\n//   [1]=>\n//   string(5) \"float\"\n//   [\"\"]=>\n//   string(4) \"null\"\n// }\n",
+      "expected_behavior": "\"8\" becomes the int key 8 and is overwritten by 8; \"08\" stays a string; true and 1.7 both become key 1, so the float's value replaces true's, with a deprecation for the lost fraction; null becomes \"\" with a PHP 8.5 deprecation.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array"
+      ]
+    },
+    {
+      "example_id": "example-feature-string-interpolation",
+      "version_id": "8.5",
+      "related_entity": "feature-string-interpolation",
+      "purpose": "Show simple and braced interpolation in double quotes, and that single quotes do not interpolate.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$name = 'Ada';\n$user = new stdClass();\n$user->role = 'admin';\n$order = ['id' => 42];\n\necho \"Hi $name, you are $user->role\", PHP_EOL;\necho \"Order {$order['id']} for {$name}s\", PHP_EOL;\necho 'Hi $name', PHP_EOL;\n// Output:\n// Hi Ada, you are admin\n// Order 42 for Adas\n// Hi $name\n",
+      "expected_behavior": "Double quotes expand $name and $user->role; braces delimit an array element and a name followed by letters; single quotes print the text as written.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-string"
+      ]
+    },
+    {
+      "example_id": "example-syntax-heredoc-nowdoc",
+      "version_id": "8.5",
+      "related_entity": "syntax-heredoc-nowdoc",
+      "purpose": "Show a heredoc that interpolates and removes the closing marker's indentation, and a nowdoc that does not interpolate.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$name = 'Ada';\n\necho <<<TEXT\n    Hello, $name.\n      Indented one level.\n    TEXT;\necho PHP_EOL;\n\necho <<<'RAW'\n    Hello, $name.\n    RAW;\necho PHP_EOL;\n// Output:\n// Hello, Ada.\n//   Indented one level.\n// Hello, $name.\n",
+      "expected_behavior": "The heredoc expands $name and drops the four spaces of the closing marker's indentation from each line, keeping the extra two; the nowdoc prints $name literally.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-string"
+      ]
+    },
+    {
+      "example_id": "example-concept-bytes-vs-multibyte",
+      "version_id": "8.5",
+      "related_entity": "concept-bytes-vs-multibyte",
+      "purpose": "Show that strlen() and substr() count bytes while mb_strlen() and mb_substr() count characters. Trap: substr() can cut a UTF-8 character in half.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$word = 'café';\necho strlen($word), PHP_EOL;\necho mb_strlen($word, 'UTF-8'), PHP_EOL;\necho bin2hex(substr($word, 0, 4)), PHP_EOL;\necho mb_substr($word, 0, 4, 'UTF-8'), PHP_EOL;\n\n$combined = \"e\\u{0301}\";\necho strlen($combined), ' ', mb_strlen($combined, 'UTF-8'), PHP_EOL;\n// Output:\n// 5\n// 4\n// 636166c3\n// café\n// 3 2\n",
+      "expected_behavior": "The é takes two bytes, so strlen() is 5 and mb_strlen() 4; substr() to 4 bytes keeps only the first byte of é (c3); mb_substr() keeps whole characters; e plus a combining accent is 3 bytes and 2 code points.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-string"
+      ]
     }
   ],
   "conflicts": [],
