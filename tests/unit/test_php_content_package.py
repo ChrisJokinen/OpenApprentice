@@ -180,8 +180,16 @@ def test_ac3_expected_entities_present() -> None:
 
 
 def test_evidence_fields() -> None:
-    for item in _document()["evidence"]:  # type: ignore[union-attr]
-        assert item["source_type"] == "official_documentation"
+    evidence = _document()["evidence"]
+    others = [
+        item["evidence_id"]
+        for item in evidence  # type: ignore[attr-defined]
+        if item["source_type"] != "official_documentation"
+    ]
+    assert others == ["php-examples-8514"]
+    for item in evidence:  # type: ignore[attr-defined]
+        if item["source_type"] != "official_documentation":
+            continue
         assert item["publisher"] == "The PHP Documentation Group"
         assert item["source_url"].startswith("https://www.php.net/")
         assert item["retrieved_at"]
@@ -246,6 +254,97 @@ def test_ac2_relationships_are_unique() -> None:
     ]
 
     assert len(keys) == len(set(keys))
+
+
+# FEATURE-046 AC-3
+
+EXAMPLE_TEST = "plugins/php/tests/test_php_example_runs.py"
+EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md)."
+)
+# Examples about coercion run without strict_types.
+COERCIVE_EXAMPLES = frozenset(
+    {
+        "semantic-type-juggling",
+        "semantic-numeric-strings",
+        "semantic-equality-identity",
+        "semantic-array-key-coercion",
+    }
+)
+NONDETERMINISTIC = (
+    "time(",
+    "date(",
+    "microtime(",
+    "hrtime(",
+    "rand(",
+    "mt_rand(",
+    "random_int(",
+    "random_bytes(",
+    "uniqid(",
+    "http://",
+    "https://",
+)
+
+
+def _output_block(code: str) -> list[str]:
+    lines = code.rstrip("\n").split("\n")
+    start = len(lines) - 1 - lines[::-1].index("// Output:")
+    return lines[start + 1 :]
+
+
+def test_ac3_every_entity_has_one_example() -> None:
+    model = _model()
+
+    assert sorted(item.example_id for item in model.examples) == sorted(
+        f"example-{entity.entity_id}" for entity in model.entities
+    )
+    for item in model.examples:
+        assert item.example_id == f"example-{item.related_entity}"
+
+
+def test_ac3_example_fields() -> None:
+    model = _model()
+    entity_refs = {entity.entity_id: entity.evidence_refs for entity in model.entities}
+    urls = _evidence_urls()
+
+    for item in model.examples:
+        assert item.version_id == "8.5", item.example_id
+        assert item.license == "CC-BY-4.0", item.example_id
+        assert item.ownership == "OpenApprentice contributors", item.example_id
+        assert item.source_attribution == EXAMPLE_ATTRIBUTION, item.example_id
+        assert item.verification_status == "passed", item.example_id
+        assert item.test_reference == EXAMPLE_TEST, item.example_id
+        assert "php-examples-8514" in item.evidence_refs, item.example_id
+        official = [
+            ref
+            for ref in item.evidence_refs
+            if (urls.get(ref) or "").startswith("https://www.php.net/")
+        ]
+        assert set(official) & set(entity_refs[item.related_entity]), item.example_id
+
+
+def test_ac3_example_code_shape() -> None:
+    for item in _model().examples:
+        assert item.code.startswith("<?php\n"), item.example_id
+        strict = "declare(strict_types=1);" in item.code
+        assert strict != (item.related_entity in COERCIVE_EXAMPLES), item.example_id
+        block = _output_block(item.code)
+        assert block, item.example_id
+        for line in block:
+            assert line == "//" or line.startswith("// "), (item.example_id, line)
+
+
+def test_ac3_examples_are_deterministic() -> None:
+    for item in _model().examples:
+        for token in NONDETERMINISTIC:
+            assert token not in item.code, (item.example_id, token)
+
+
+def test_ac3_purpose_and_behavior_present() -> None:
+    for item in _model().examples:
+        assert item.purpose.strip(), item.example_id
+        assert item.expected_behavior.strip(), item.example_id
 
 
 # AC-4

@@ -1556,6 +1556,22 @@
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-examples-8514",
+      "source_type": "behavioral_verification",
+      "source_identifier": "openapprentice_php_knowledge_examples",
+      "source_url": null,
+      "publisher": "OpenApprentice contributors",
+      "applicable_version": "8.5",
+      "toolchain_version": "PHP 8.5.14",
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The examples section of this model, one example per entity.",
+      "verification_method": "The php CLI runs every example in one sandbox run in the pinned PHP 8.5.14 image, and each printed output must equal the example's // Output: comment, with diagnostics compared without file path and line (plugins/php/tests/test_php_example_runs.py). Each example verifies only what it shows.",
+      "verification_result": "passed",
+      "license": "CC-BY-4.0"
     }
   ],
   "entities": [
@@ -9044,7 +9060,281 @@
       "verification_status": "documented"
     }
   ],
-  "examples": [],
+  "examples": [
+    {
+      "example_id": "example-type-scalar",
+      "version_id": "8.5",
+      "related_entity": "type-scalar",
+      "purpose": "Show the four scalar types and that a variable's type is the type of the value it currently holds.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nforeach ([true, 42, 3.5, 'text'] as $value) {\n    echo get_debug_type($value), PHP_EOL;\n}\n\n// The variable has no declared type: it takes the type of its value.\n$x = 1;\necho get_debug_type($x), PHP_EOL;\n$x = 'one';\necho get_debug_type($x), PHP_EOL;\n// Output:\n// bool\n// int\n// float\n// string\n// int\n// string\n",
+      "expected_behavior": "Prints bool, int, float, and string for the four values, then int and string for the same variable after each assignment.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-types-intro"
+      ]
+    },
+    {
+      "example_id": "example-type-null",
+      "version_id": "8.5",
+      "related_entity": "type-null",
+      "purpose": "Show null as the value of an assigned-null, unset, and undefined variable. Trap: reading an undefined variable gives null but warns.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$a = null;\nvar_dump($a === null);\n\n$b = 1;\nunset($b);\nvar_dump(isset($b));\n\n// Reading an undefined variable gives null, with a warning.\nvar_dump($undefined);\n// Output:\n// bool(true)\n// bool(false)\n// Warning: Undefined variable $undefined\n// NULL\n",
+      "expected_behavior": "Prints true for the null variable and false from isset() after unset(); reading the undefined variable emits the warning \"Undefined variable $undefined\" and dumps NULL.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-null"
+      ]
+    },
+    {
+      "example_id": "example-type-array",
+      "version_id": "8.5",
+      "related_entity": "type-array",
+      "purpose": "Show an array as an ordered map with int and string keys and value copying on assignment. Trap: order is insertion order, not key order, and the next integer key follows the largest one.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$map = [3 => 'c', 1 => 'a', 'key' => 'value'];\n$map[] = 'next';\nforeach ($map as $key => $value) {\n    echo $key, ' => ', $value, PHP_EOL;\n}\n\n// Assigning an array copies it.\n$copy = $map;\n$copy[1] = 'changed';\necho $map[1], PHP_EOL;\n// Output:\n// 3 => c\n// 1 => a\n// key => value\n// 4 => next\n// a\n",
+      "expected_behavior": "Iterates in insertion order (3, 1, key), the appended element gets key 4, and changing the copy leaves the original's element 1 as a.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array"
+      ]
+    },
+    {
+      "example_id": "example-type-object",
+      "version_id": "8.5",
+      "related_entity": "type-object",
+      "purpose": "Show an object created with new, and the stdClass objects produced by casting an array and a scalar to object.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Point\n{\n    public function __construct(public int $x, public int $y)\n    {\n    }\n}\n\n$p = new Point(1, 2);\necho get_class($p), ' ', $p->x, ',', $p->y, PHP_EOL;\n\n$o = (object) ['name' => 'Ada'];\necho get_class($o), ' ', $o->name, PHP_EOL;\n\n$s = (object) 'hello';\necho get_class($s), ' ', $s->scalar, PHP_EOL;\n// Output:\n// Point 1,2\n// stdClass Ada\n// stdClass hello\n",
+      "expected_behavior": "Prints the Point instance's class and coordinates; the cast array becomes a stdClass with a name property, and the cast string a stdClass whose scalar property holds it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-object"
+      ]
+    },
+    {
+      "example_id": "example-type-mixed",
+      "version_id": "8.5",
+      "related_entity": "type-mixed",
+      "purpose": "Show a mixed parameter accepting values of any type.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction describe(mixed $value): string\n{\n    return get_debug_type($value);\n}\n\necho describe(1), PHP_EOL;\necho describe(null), PHP_EOL;\necho describe([1, 2]), PHP_EOL;\necho describe(new ArrayObject()), PHP_EOL;\n// Output:\n// int\n// null\n// array\n// ArrayObject\n",
+      "expected_behavior": "The same mixed parameter accepts an int, null, an array, and an object, and prints each value's type.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-type-never",
+      "version_id": "8.5",
+      "related_entity": "type-never",
+      "purpose": "Show a never-returning helper used as a guard. Trap: a never function that returns normally throws TypeError.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction fail(string $message): never\n{\n    throw new RuntimeException($message);\n}\n\nfunction parsePort(string $value): int\n{\n    if (preg_match('/^\\d+$/', $value) !== 1) {\n        fail(\"not a port: $value\");\n    }\n    return (int) $value;\n}\n\necho parsePort('8080'), PHP_EOL;\ntry {\n    parsePort('web');\n} catch (RuntimeException $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\nfunction oops(): never\n{\n    echo 'returning anyway', PHP_EOL;\n}\n\ntry {\n    oops();\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// 8080\n// not a port: web\n// returning anyway\n// oops(): never-returning function must not implicitly return\n",
+      "expected_behavior": "parsePort accepts 8080 and rejects web through the never-returning fail(); oops(), which falls off its end, throws a TypeError instead of returning.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-type-void",
+      "version_id": "8.5",
+      "related_entity": "type-void",
+      "purpose": "Show a void function: it may use a bare return, and calling it yields null.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction logLine(string $line): void\n{\n    echo $line, PHP_EOL;\n    return; // a bare return is allowed; returning a value is not\n}\n\n$result = logLine('saved');\nvar_dump($result);\n// Output:\n// saved\n// NULL\n",
+      "expected_behavior": "Prints saved; the value of the call to the void function is null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-type-nullable",
+      "version_id": "8.5",
+      "related_entity": "type-nullable",
+      "purpose": "Show ?string accepting a string or null, reported as ?string. Trap: nullable does not make the parameter optional.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction greet(?string $name): string\n{\n    return 'Hello, ' . ($name ?? 'guest');\n}\n\necho greet('Ada'), PHP_EOL;\necho greet(null), PHP_EOL;\necho (new ReflectionFunction('greet'))->getParameters()[0]->getType(), PHP_EOL;\n\ntry {\n    greet();\n} catch (ArgumentCountError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// Hello, Ada\n// Hello, guest\n// ?string\n// ArgumentCountError\n",
+      "expected_behavior": "Greets Ada and, for null, a guest; reflection shows the type ?string; calling without the argument throws ArgumentCountError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-type-union",
+      "version_id": "8.5",
+      "related_entity": "type-union",
+      "purpose": "Show an int|string parameter branching on the type it received, and a float rejected under strict_types.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction formatId(int|string $id): string\n{\n    return is_int($id) ? sprintf('#%05d', $id) : strtoupper($id);\n}\n\necho formatId(42), PHP_EOL;\necho formatId('ab-1'), PHP_EOL;\n\ntry {\n    formatId(1.5);\n} catch (TypeError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// #00042\n// AB-1\n// TypeError\n",
+      "expected_behavior": "Formats the int 42 as #00042 and upper-cases the string; with strict_types a float matches neither member and throws TypeError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-type-intersection",
+      "version_id": "8.5",
+      "related_entity": "type-intersection",
+      "purpose": "Show a Countable&Traversable parameter that accepts an ArrayObject and rejects a generator, which is Traversable but not Countable.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction summarize(Countable&Traversable $items): string\n{\n    $parts = [];\n    foreach ($items as $item) {\n        $parts[] = $item;\n    }\n    return count($items) . ': ' . implode(',', $parts);\n}\n\nfunction numbers(): Generator\n{\n    yield 1;\n}\n\necho summarize(new ArrayObject([1, 2, 3])), PHP_EOL;\n\ntry {\n    summarize(numbers());\n} catch (TypeError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// 3: 1,2,3\n// TypeError\n",
+      "expected_behavior": "An ArrayObject satisfies both members and is counted and iterated; a Generator satisfies only Traversable, so the call throws TypeError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-type-dnf",
+      "version_id": "8.5",
+      "related_entity": "type-dnf",
+      "purpose": "Show a DNF type, (HasId&HasName)|string|null, accepting an object that implements both interfaces, a string, or null.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ninterface HasId\n{\n    public function id(): int;\n}\n\ninterface HasName\n{\n    public function name(): string;\n}\n\nfinal class User implements HasId, HasName\n{\n    public function id(): int\n    {\n        return 7;\n    }\n\n    public function name(): string\n    {\n        return 'ada';\n    }\n}\n\nfunction label((HasId&HasName)|string|null $subject): string\n{\n    if ($subject === null) {\n        return 'nobody';\n    }\n    if (is_string($subject)) {\n        return $subject;\n    }\n    return $subject->id() . ':' . $subject->name();\n}\n\necho label(new User()), PHP_EOL;\necho label('guest'), PHP_EOL;\necho label(null), PHP_EOL;\n// Output:\n// 7:ada\n// guest\n// nobody\n",
+      "expected_behavior": "Labels the User through both interfaces, returns the string as it is, and handles null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-semantic-type-juggling",
+      "version_id": "8.5",
+      "related_entity": "semantic-type-juggling",
+      "purpose": "Show coercion without strict_types: numeric strings in arithmetic and parameters, casts, and union coercion. Traps: the string \"0\" is false, an explicit cast never fails, and a float with a fraction passed to int is deprecated.",
+      "code": "<?php\n// No strict_types: scalar values are coerced where possible.\n\nfunction double(int $n): int\n{\n    return $n * 2;\n}\n\nvar_dump(double('21'));\nvar_dump('5' + 3);\nvar_dump('1.5' + 1);\nvar_dump((bool) '0');\nvar_dump((bool) '0.0');\nvar_dump((int) '12abc');\nvar_dump(double(1.5));\n\ntry {\n    double('abc');\n} catch (TypeError $e) {\n    echo get_class($e), PHP_EOL;\n}\n\nfunction kind(int|float $n): string\n{\n    return get_debug_type($n);\n}\n\necho kind('42'), ' ', kind('42.0'), PHP_EOL;\n// Output:\n// int(42)\n// int(8)\n// float(2.5)\n// bool(false)\n// bool(true)\n// int(12)\n// Deprecated: Implicit conversion from float 1.5 to int loses precision\n// int(2)\n// TypeError\n// int float\n",
+      "expected_behavior": "The numeric string \"21\" is accepted for int; \"0\" casts to false while \"0.0\" casts to true; the (int) cast takes the leading digits of \"12abc\" silently; passing 1.5 to an int parameter is deprecated and truncates to 1; a non-numeric string throws TypeError; for int|float, \"42\" becomes int and \"42.0\" float.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-juggling"
+      ]
+    },
+    {
+      "example_id": "example-feature-strict-types",
+      "version_id": "8.5",
+      "related_entity": "feature-strict-types",
+      "purpose": "Show strict_types: an int is still accepted for float, but a numeric string for int throws TypeError, and return values are checked too.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction half(float $n): float\n{\n    return $n / 2;\n}\n\nfunction double(int $n): int\n{\n    return $n * 2;\n}\n\nfunction badReturn(): int\n{\n    return '1';\n}\n\necho half(3), PHP_EOL;\n\ntry {\n    double('21');\n} catch (TypeError $e) {\n    echo 'TypeError: a string is not an int here', PHP_EOL;\n}\n\necho double((int) '21'), PHP_EOL;\n\ntry {\n    badReturn();\n} catch (TypeError $e) {\n    echo 'TypeError from the return value', PHP_EOL;\n}\n// Output:\n// 1.5\n// TypeError: a string is not an int here\n// 42\n// TypeError from the return value\n",
+      "expected_behavior": "half(3) accepts the int for a float; double('21') throws TypeError until the string is cast explicitly; returning '1' from an int function throws TypeError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-semantic-numeric-strings",
+      "version_id": "8.5",
+      "related_entity": "semantic-numeric-strings",
+      "purpose": "Show numeric-string comparison and arithmetic. Traps: \"10\" == \"1e1\" is true, 0 == \"a\" is false since PHP 8.0, a leading-numeric string warns, and a non-numeric string throws.",
+      "code": "<?php\n// No strict_types: this example is about string-to-number conversion.\n\nvar_dump('10' == '1e1');\nvar_dump(100 == '1e2');\nvar_dump('1' == '01');\nvar_dump(0 == 'a');\nvar_dump('42 ' == 42);\nvar_dump(is_numeric('42 '));\n\nvar_dump('10 apples' + 5);\n\ntry {\n    var_dump('apples' + 5);\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// bool(true)\n// bool(true)\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(true)\n// Warning: A non-numeric value encountered\n// int(15)\n// Unsupported operand types: string + int\n",
+      "expected_behavior": "Numeric strings compare numerically, so \"10\" equals \"1e1\" and \"1\" equals \"01\"; 0 and \"a\" compare as strings and differ; trailing whitespace is allowed; the leading-numeric \"10 apples\" is used as 10 with a warning; the non-numeric \"apples\" throws TypeError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-numeric-strings"
+      ]
+    },
+    {
+      "example_id": "example-semantic-integer-float-limits",
+      "version_id": "8.5",
+      "related_entity": "semantic-integer-float-limits",
+      "purpose": "Show integer overflow to float, inexact decimal fractions, division results, and truncating casts. Trap: 0.1 + 0.2 == 0.3 is false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(PHP_INT_MAX);\nvar_dump(PHP_INT_MAX + 1);\nvar_dump(0.1 + 0.2 == 0.3);\nvar_dump(abs((0.1 + 0.2) - 0.3) < PHP_FLOAT_EPSILON);\nvar_dump(7 / 2);\nvar_dump(intdiv(7, 2));\nvar_dump((int) -3.9);\n// Output:\n// int(9223372036854775807)\n// float(9.223372036854776E+18)\n// bool(false)\n// bool(true)\n// float(3.5)\n// int(3)\n// int(-3)\n",
+      "expected_behavior": "On a 64-bit build PHP_INT_MAX + 1 overflows to a float; 0.1 + 0.2 is not exactly 0.3 but is within PHP_FLOAT_EPSILON of it; / gives a float, intdiv() an int, and the (int) cast rounds toward zero.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-integer",
+        "php-manual-float"
+      ]
+    },
+    {
+      "example_id": "example-feature-typed-class-constants",
+      "version_id": "8.5",
+      "related_entity": "feature-typed-class-constants",
+      "purpose": "Show typed constants on an interface and a class, and reading a constant's declared type through reflection.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ninterface HasVersion\n{\n    const string VERSION = '1.0';\n}\n\nfinal class Api implements HasVersion\n{\n    const int TIMEOUT = 30;\n}\n\necho Api::VERSION, ' ', Api::TIMEOUT, PHP_EOL;\necho (new ReflectionClassConstant(Api::class, 'TIMEOUT'))->getType(), PHP_EOL;\necho (new ReflectionClassConstant(Api::class, 'VERSION'))->getType(), PHP_EOL;\n// Output:\n// 1.0 30\n// int\n// string\n",
+      "expected_behavior": "Reads the interface constant through the class and the class's own constant, and reflection reports their declared types int and string.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-constants"
+      ]
+    }
+  ],
   "conflicts": [],
   "scope": {
     "declared_scope": [
