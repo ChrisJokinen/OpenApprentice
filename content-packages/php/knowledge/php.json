@@ -9987,6 +9987,200 @@
         "php-examples-8514",
         "php-manual-anonymous-classes"
       ]
+    },
+    {
+      "example_id": "example-type-throwable-hierarchy",
+      "version_id": "8.5",
+      "related_entity": "type-throwable-hierarchy",
+      "purpose": "Show Exception and Error as the two branches under Throwable. Trap: catch (Exception) does not catch an Error such as TypeError or DivisionByZeroError.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class PaymentDeclined extends Exception\n{\n}\n\nfunction classify(callable $action): string\n{\n    try {\n        $action();\n        return 'nothing thrown';\n    } catch (Exception $e) {\n        return 'Exception branch: ' . get_class($e);\n    } catch (Error $e) {\n        return 'Error branch: ' . get_class($e);\n    }\n}\n\necho classify(fn() => throw new PaymentDeclined()), PHP_EOL;\necho classify(fn() => intdiv(1, 0)), PHP_EOL;\necho classify(fn() => str_repeat('x', -1)), PHP_EOL;\n\nvar_dump(new TypeError() instanceof Exception);\nvar_dump(new TypeError() instanceof Throwable);\nvar_dump(new PaymentDeclined() instanceof Throwable);\n// Output:\n// Exception branch: PaymentDeclined\n// Error branch: DivisionByZeroError\n// Error branch: ValueError\n// bool(false)\n// bool(true)\n// bool(true)\n",
+      "expected_behavior": "The user exception lands in catch (Exception); DivisionByZeroError and ValueError skip it and land in catch (Error); TypeError is a Throwable but not an Exception.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-throwable-errors"
+      ]
+    },
+    {
+      "example_id": "example-feature-exceptions",
+      "version_id": "8.5",
+      "related_entity": "feature-exceptions",
+      "purpose": "Show try, a multi-class catch, and finally running on both paths. Trap: a return in finally replaces the result and discards the exception in flight.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction attempt(int $divisor): string\n{\n    try {\n        return 'result ' . intdiv(10, $divisor);\n    } catch (DivisionByZeroError | InvalidArgumentException $e) {\n        return 'caught ' . get_class($e);\n    } finally {\n        echo \"finally for $divisor\", PHP_EOL;\n    }\n}\n\necho attempt(2), PHP_EOL;\necho attempt(0), PHP_EOL;\n\nfunction swallow(): string\n{\n    try {\n        throw new RuntimeException('lost');\n    } finally {\n        return 'finally wins';\n    }\n}\n\necho swallow(), PHP_EOL;\n// Output:\n// finally for 2\n// result 5\n// finally for 0\n// caught DivisionByZeroError\n// finally wins\n",
+      "expected_behavior": "finally runs before each return value is printed, on the normal and the exception path; the multi-class catch handles DivisionByZeroError; in swallow() the return in finally discards the RuntimeException.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-try-catch",
+        "php-manual-finally"
+      ]
+    },
+    {
+      "example_id": "example-semantic-engine-errors-in-8-0",
+      "version_id": "8.5",
+      "related_entity": "semantic-engine-errors-in-8-0",
+      "purpose": "Show engine diagnostics as PHP 8 reports them: an undefined array key warns, while an undefined constant and writing a property of null throw Error.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$values = [];\necho $values['missing'] ?? 'default', PHP_EOL;\nvar_dump($values['missing']);\n\ntry {\n    echo UNDEFINED_LIMIT;\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\n$nothing = null;\ntry {\n    $nothing->name = 'x';\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// default\n// Warning: Undefined array key \"missing\"\n// NULL\n// Undefined constant \"UNDEFINED_LIMIT\"\n// Attempt to assign property \"name\" on null\n",
+      "expected_behavior": "?? avoids the diagnostic; reading the missing key directly warns and gives null; the undefined constant and the property write on null throw Error, where PHP 7.4 used the name as a string or warned.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-diagnostic-errors"
+      ]
+    },
+    {
+      "example_id": "example-feature-generators",
+      "version_id": "8.5",
+      "related_entity": "feature-generators",
+      "purpose": "Show a generator producing values lazily, getReturn(), and yield from. Traps: a generator cannot be rewound after it has run, and yield from keeps the inner generator's keys.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction countTo(int $limit): Generator\n{\n    for ($i = 1; $i <= $limit; $i++) {\n        echo \"making $i\", PHP_EOL;\n        yield $i;\n    }\n    return 'done';\n}\n\n$numbers = countTo(2);\nforeach ($numbers as $n) {\n    echo \"got $n\", PHP_EOL;\n}\necho $numbers->getReturn(), PHP_EOL;\n\ntry {\n    foreach ($numbers as $n) {\n    }\n} catch (Exception $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\nfunction inner(): Generator\n{\n    yield 1;\n    yield 2;\n}\n\nfunction outer(): Generator\n{\n    yield 0;\n    yield from inner();\n    yield 3;\n}\n\necho implode(',', iterator_to_array(outer(), false)), PHP_EOL;\necho implode(',', iterator_to_array(outer())), PHP_EOL;\n// Output:\n// making 1\n// got 1\n// making 2\n// got 2\n// done\n// Cannot traverse an already closed generator\n// 0,1,2,3\n// 1,3\n",
+      "expected_behavior": "Each value is made only when the loop asks for it; getReturn() gives the returned value; iterating the finished generator again throws; yield from delegates to inner(), and because inner()'s keys 0 and 1 repeat outer()'s, keeping keys loses values.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-generators-overview",
+        "php-manual-generators-syntax"
+      ]
+    },
+    {
+      "example_id": "example-type-iterator-interfaces",
+      "version_id": "8.5",
+      "related_entity": "type-iterator-interfaces",
+      "purpose": "Show IteratorAggregate returning a generator so foreach can iterate an object. Trap: without these interfaces foreach iterates the object's visible properties.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Playlist implements IteratorAggregate\n{\n    public function __construct(private array $songs)\n    {\n    }\n\n    public function getIterator(): Generator\n    {\n        foreach ($this->songs as $index => $song) {\n            yield $index + 1 => $song;\n        }\n    }\n}\n\nforeach (new Playlist(['Intro', 'Outro']) as $number => $song) {\n    echo \"$number. $song\", PHP_EOL;\n}\nvar_dump(new Playlist([]) instanceof Traversable);\n\nfinal class Settings\n{\n    public string $theme = 'dark';\n    protected string $secret = 'hidden';\n    public int $size = 12;\n}\n\nforeach (new Settings() as $name => $value) {\n    echo \"$name=$value\", PHP_EOL;\n}\n// Output:\n// 1. Intro\n// 2. Outro\n// bool(true)\n// theme=dark\n// size=12\n",
+      "expected_behavior": "foreach uses the generator from getIterator(), so the playlist is numbered from 1; Playlist is Traversable; a plain object is iterated over its public properties, skipping the protected one.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-iteratoraggregate",
+        "php-manual-traversable"
+      ]
+    },
+    {
+      "example_id": "example-feature-fibers",
+      "version_id": "8.5",
+      "related_entity": "feature-fibers",
+      "purpose": "Show a fiber suspending from inside a nested function call and values passing both ways through start(), suspend(), and resume().",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction askHost(string $question): string\n{\n    return Fiber::suspend($question);\n}\n\n$fiber = new Fiber(function (string $greeting): string {\n    echo \"fiber received $greeting\", PHP_EOL;\n    $answer = askHost('name?');\n    echo \"fiber received $answer\", PHP_EOL;\n    return 'finished';\n});\n\n$question = $fiber->start('hello');\necho \"host received $question\", PHP_EOL;\n$fiber->resume('Ada');\necho $fiber->getReturn(), PHP_EOL;\nvar_dump($fiber->isTerminated());\n// Output:\n// fiber received hello\n// host received name?\n// fiber received Ada\n// finished\n// bool(true)\n",
+      "expected_behavior": "start() passes hello in; Fiber::suspend() inside askHost() pauses the whole fiber and hands name? to the host; resume() sends Ada back as suspend()'s return value; the fiber then returns and terminates.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fibers"
+      ]
+    },
+    {
+      "example_id": "example-feature-attributes",
+      "version_id": "8.5",
+      "related_entity": "feature-attributes",
+      "purpose": "Show a custom attribute read through Reflection. Trap: an attribute does nothing and is not validated until it is instantiated, so a wrong target fails only at newInstance().",
+      "code": "<?php\ndeclare(strict_types=1);\n\n#[Attribute(Attribute::TARGET_PROPERTY)]\nfinal class Column\n{\n    public function __construct(public string $name, public bool $nullable = false)\n    {\n    }\n}\n\n#[Column('misplaced')]\nfinal class User\n{\n    #[Column('user_name')]\n    public string $name = '';\n\n    #[Column('email', nullable: true)]\n    public ?string $email = null;\n}\n\nforeach ((new ReflectionClass(User::class))->getProperties() as $property) {\n    foreach ($property->getAttributes(Column::class) as $attribute) {\n        $column = $attribute->newInstance();\n        echo $property->getName(), ' -> ', $column->name, $column->nullable ? ' (nullable)' : '', PHP_EOL;\n    }\n}\n\n$onClass = (new ReflectionClass(User::class))->getAttributes()[0];\necho $onClass->getName(), PHP_EOL;\ntry {\n    $onClass->newInstance();\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// name -> user_name\n// email -> email (nullable)\n// Column\n// Attribute \"Column\" cannot target class (allowed targets: property)\n",
+      "expected_behavior": "Reflection reads each property's Column and newInstance() builds it with its arguments; the Column placed on the class is listed without complaint, and only instantiating it reports the invalid target.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-attributes-overview"
+      ]
+    },
+    {
+      "example_id": "example-feature-namespaces",
+      "version_id": "8.5",
+      "related_entity": "feature-namespaces",
+      "purpose": "Show namespaces in braced blocks, use with an alias, and name resolution. Traps: an unqualified function falls back to the global one, but an unqualified class does not.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nnamespace App\\Util {\n    function strlen(string $text): int\n    {\n        return -1;\n    }\n\n    final class Clock\n    {\n    }\n}\n\nnamespace App {\n    use App\\Util\\Clock;\n    use App\\Util\\Clock as Timer;\n\n    echo Util\\strlen('abc'), ' ', \\strlen('abc'), ' ', strlen('abcd'), PHP_EOL;\n    echo Clock::class, ' ', Timer::class, PHP_EOL;\n    echo \\ArrayObject::class, PHP_EOL;\n\n    try {\n        new ArrayObject();\n    } catch (\\Error $e) {\n        echo $e->getMessage(), PHP_EOL;\n    }\n}\n// Output:\n// -1 3 4\n// App\\Util\\Clock App\\Util\\Clock\n// ArrayObject\n// Class \"App\\ArrayObject\" not found\n",
+      "expected_behavior": "Util\\strlen is the namespaced function and \\strlen the global one; the unqualified strlen() finds no App\\strlen and falls back to the global function; both imported names resolve to App\\Util\\Clock; the unqualified ArrayObject class is looked up only as App\\ArrayObject and is not found.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-namespaces-rules",
+        "php-manual-namespaces-fallback",
+        "php-manual-namespaces-importing"
+      ]
+    },
+    {
+      "example_id": "example-feature-include-require",
+      "version_id": "8.5",
+      "related_entity": "feature-include-require",
+      "purpose": "Show require returning a value and sharing the caller's scope, require_once skipping a loaded file, and missing files. Trap: include of a missing file only warns and returns false, while require throws Error.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$file = sys_get_temp_dir() . '/oa-config.php';\nfile_put_contents($file, \"<?php\\n\\$loads = (\\$loads ?? 0) + 1;\\nreturn ['debug' => true];\\n\");\n\n$config = require $file;\nvar_dump($config['debug']);\necho $loads, PHP_EOL;\n\nrequire_once $file;\necho $loads, PHP_EOL;\n\n$missing = sys_get_temp_dir() . '/oa-missing.php';\nvar_dump(include $missing);\n\ntry {\n    require $missing;\n} catch (Error $e) {\n    echo get_class($e), PHP_EOL;\n}\nunlink($file);\n// Output:\n// bool(true)\n// 1\n// 1\n// Warning: include(/tmp/oa-missing.php): Failed to open stream: No such file or directory\n// Warning: include(): Failed opening '/tmp/oa-missing.php' for inclusion (include_path='.:/usr/local/lib/php')\n// bool(false)\n// Warning: require(/tmp/oa-missing.php): Failed to open stream: No such file or directory\n// Error\n",
+      "expected_behavior": "The required file returns the array and sets $loads in the including scope; require_once skips the already loaded file; including the missing file warns twice and returns false; requiring it warns and throws Error.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-include",
+        "php-manual-require"
+      ]
+    },
+    {
+      "example_id": "example-concept-sapi",
+      "version_id": "8.5",
+      "related_entity": "concept-sapi",
+      "purpose": "Show what the command-line SAPI reports about itself: its name, no execution time limit, and $argv.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho PHP_SAPI, PHP_EOL;\necho php_sapi_name(), PHP_EOL;\necho ini_get('max_execution_time'), PHP_EOL;\necho count($argv), PHP_EOL;\n// Output:\n// cli\n// cli\n// 0\n// 1\n",
+      "expected_behavior": "Run from the command line, PHP reports the cli SAPI, a max_execution_time of 0 (no limit), and $argv holding the script name.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-cli-differences"
+      ]
+    },
+    {
+      "example_id": "example-concept-reference-counting-gc",
+      "version_id": "8.5",
+      "related_entity": "concept-reference-counting-gc",
+      "purpose": "Show an object freed as soon as its last reference goes, and a reference cycle that survives unset() until the cycle collector runs.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Node\n{\n    public ?Node $other = null;\n\n    public function __construct(public string $name)\n    {\n    }\n\n    public function __destruct()\n    {\n        echo \"freed $this->name\", PHP_EOL;\n    }\n}\n\n$single = new Node('single');\nunset($single);\necho 'after unset of single', PHP_EOL;\n\n$a = new Node('a');\n$b = new Node('b');\n$a->other = $b;\n$b->other = $a;\nunset($a, $b);\necho 'after unset of the cycle', PHP_EOL;\n\necho gc_collect_cycles(), ' collected', PHP_EOL;\n// Output:\n// freed single\n// after unset of single\n// after unset of the cycle\n// freed a\n// freed b\n// 2 collected\n",
+      "expected_behavior": "The single node's count drops to zero at unset(), so it is freed at once; the two nodes still point at each other after unset(), so they are freed only when gc_collect_cycles() runs, which reports 2 collected.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-gc-refcounting",
+        "php-manual-gc-collecting-cycles"
+      ]
     }
   ],
   "conflicts": [],
