@@ -1,0 +1,416 @@
+"""The in-repository PHP content package, layer 1 (FEATURE-045, WORK-025)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from open_apprentice.cli import main
+from open_apprentice.content import install_package, validate_package
+from open_apprentice.environment import LocalEnvironment, initialize_environment
+from open_apprentice.knowledge.models import LanguageKnowledge
+from open_apprentice.knowledge.store import JsonKnowledgeStore
+
+PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
+SNAPSHOTS = ("8.0", "8.1", "8.2", "8.3", "8.4", "8.5")
+
+EXPECTED_ENTITIES = frozenset(
+    {
+        # Types and values
+        "type-scalar",
+        "type-null",
+        "type-array",
+        "type-object",
+        "type-mixed",
+        "type-never",
+        "type-void",
+        "type-nullable",
+        "type-union",
+        "type-intersection",
+        "type-dnf",
+        "semantic-type-juggling",
+        "feature-strict-types",
+        "semantic-numeric-strings",
+        "semantic-integer-float-limits",
+        "feature-typed-class-constants",
+        # Variables, expressions, control flow, arrays, strings
+        "semantic-variable-scope",
+        "feature-references",
+        "semantic-copy-on-write",
+        "feature-static-variables",
+        "semantic-equality-identity",
+        "syntax-spaceship",
+        "syntax-null-coalescing",
+        "syntax-nullsafe",
+        "feature-match",
+        "syntax-pipe-operator",
+        "syntax-spread-unpacking",
+        "syntax-destructuring",
+        "semantic-foreach-by-reference",
+        "semantic-array-key-coercion",
+        "feature-string-interpolation",
+        "syntax-heredoc-nowdoc",
+        "concept-bytes-vs-multibyte",
+        # Functions, classes and objects
+        "feature-named-arguments",
+        "feature-default-variadic-parameters",
+        "feature-closures",
+        "feature-arrow-functions",
+        "syntax-first-class-callable",
+        "semantic-closure-binding",
+        "feature-constructor-promotion",
+        "semantic-visibility",
+        "feature-asymmetric-visibility",
+        "feature-property-hooks",
+        "feature-readonly",
+        "semantic-late-static-binding",
+        "feature-abstract-final",
+        "feature-interfaces",
+        "feature-traits",
+        "feature-enums",
+        "feature-magic-methods",
+        "semantic-clone-and-compare",
+        "feature-new-in-initializers",
+        "feature-override-attribute",
+        "feature-anonymous-classes",
+        # Errors, generators, fibers, attributes, namespaces, execution model
+        "type-throwable-hierarchy",
+        "feature-exceptions",
+        "semantic-engine-errors-in-8-0",
+        "feature-generators",
+        "type-iterator-interfaces",
+        "feature-fibers",
+        "feature-attributes",
+        "feature-namespaces",
+        "feature-include-require",
+        "concept-sapi",
+        "concept-reference-counting-gc",
+    }
+)
+
+UNSTARTED_AREAS = (
+    "standard_library",
+    "apis",
+    "toolchains",
+    "examples",
+    "behavioral_verification",
+)
+
+
+def _document() -> dict[str, object]:
+    value = json.loads((PACKAGE / "knowledge" / "php.json").read_text("utf-8"))
+    assert isinstance(value, dict)
+    return value
+
+
+def _model() -> LanguageKnowledge:
+    return LanguageKnowledge.from_dict(_document())
+
+
+def _evidence_urls() -> dict[str, str]:
+    return {item.evidence_id: item.source_url for item in _model().evidence}
+
+
+# AC-1
+
+
+def test_ac1_package_validates() -> None:
+    package = validate_package(PACKAGE)
+
+    assert package.label == "php-content@0.1.0"
+    assert {item.kind for item in package.files} == {"knowledge"}
+
+
+def test_ac1_cli_validate_passes() -> None:
+    assert main(["content", "validate", str(PACKAGE)]) == 0
+
+
+# AC-2
+
+
+def test_ac2_php_loads_beside_go(tmp_path: Path) -> None:
+    initialize_environment(tmp_path / "env")
+    environment = LocalEnvironment(tmp_path / "env")
+    install_package(environment, PACKAGE)
+
+    store = JsonKnowledgeStore(environment)
+
+    assert {"go", "php"} <= set(store.list_languages())
+    assert store.get("php").language.name == "PHP"
+
+
+def test_metadata_and_versions() -> None:
+    model = _model()
+
+    assert model.language.language_id == "php"
+    assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
+    assert "8.5" in model.language.current_versions
+    assert model.version("8.5").support_status == "current"
+    for version in model.versions:
+        assert "php-supported-versions" in version.documentation_refs
+
+
+# AC-3
+
+
+def test_ac3_every_entity_has_each_snapshot_once() -> None:
+    for entity in _model().entities:
+        assert tuple(item.version_id for item in entity.versions) == SNAPSHOTS, (
+            entity.entity_id
+        )
+        for record in entity.versions:
+            assert record.evidence_refs, (entity.entity_id, record.version_id)
+
+
+def test_ac3_entities_cite_php_net() -> None:
+    urls = _evidence_urls()
+    for entity in _model().entities:
+        refs = set(entity.evidence_refs)
+        for record in entity.versions:
+            refs.update(record.evidence_refs)
+        assert refs, entity.entity_id
+        for ref in refs:
+            assert urls[ref].startswith("https://www.php.net/"), (entity.entity_id, ref)
+
+
+def test_ac3_expected_entities_present() -> None:
+    present = {entity.entity_id for entity in _model().entities}
+
+    assert sorted(EXPECTED_ENTITIES - present) == []
+
+
+def test_evidence_fields() -> None:
+    for item in _document()["evidence"]:  # type: ignore[union-attr]
+        assert item["source_type"] == "official_documentation"
+        assert item["publisher"] == "The PHP Documentation Group"
+        assert item["source_url"].startswith("https://www.php.net/")
+        assert item["retrieved_at"]
+        assert item["publication_date"] is None
+        assert item["content_hash"] is None
+        assert item["excerpt_reference"]
+        assert item["verification_method"] == "Official source retrieved and inspected"
+        assert item["verification_result"] == "passed"
+        assert item["license"] == "CC-BY-3.0"
+
+
+def test_scope_declares_unstarted_areas() -> None:
+    areas = {area.area_id: area.status for area in _model().scope.areas}
+
+    for area_id in UNSTARTED_AREAS:
+        assert areas[area_id] == "not_started", area_id
+
+
+def test_layer_1_has_no_relationships_or_examples() -> None:
+    model = _model()
+
+    assert model.relationships == ()
+    assert model.examples == ()
+
+
+# AC-4
+
+LANDMARK_CHANGES = {
+    ("feature-match", "8.0", "added"),
+    ("feature-enums", "8.1", "added"),
+    ("feature-fibers", "8.1", "added"),
+    ("feature-readonly", "8.2", "modified"),
+    ("feature-typed-class-constants", "8.3", "added"),
+    ("feature-property-hooks", "8.4", "added"),
+    ("syntax-pipe-operator", "8.5", "added"),
+}
+
+
+def test_ac4_changes_name_modeled_entities_and_versions() -> None:
+    model = _model()
+    entity_ids = {entity.entity_id for entity in model.entities}
+    urls = _evidence_urls()
+
+    assert model.changes
+    for change in model.changes:
+        assert change.affected_entity in entity_ids, change.change_id
+        assert change.target_version in SNAPSHOTS, change.change_id
+        assert change.previous_version is None, change.change_id
+        assert change.evidence_refs, change.change_id
+        for ref in change.evidence_refs:
+            assert "/migration" in urls[ref], (change.change_id, ref)
+
+
+def test_ac4_each_release_has_changes() -> None:
+    targets = {change.target_version for change in _model().changes}
+
+    assert targets == set(SNAPSHOTS)
+
+
+def test_ac4_landmark_changes() -> None:
+    triples = {
+        (change.affected_entity, change.target_version, change.change_type)
+        for change in _model().changes
+    }
+
+    assert sorted(LANDMARK_CHANGES - triples) == []
+
+
+def test_ac4_introduced_states_match_added_changes() -> None:
+    model = _model()
+    added = {
+        (change.affected_entity, change.target_version)
+        for change in model.changes
+        if change.change_type == "added"
+    }
+    introduced = {
+        (entity.entity_id, record.version_id)
+        for entity in model.entities
+        for record in entity.versions
+        if record.state == "introduced"
+    }
+
+    assert added == introduced
+
+
+# Final review corrections (FEATURE-045)
+
+
+def _change(change_id: str) -> dict[str, object]:
+    for item in _document()["changes"]:  # type: ignore[union-attr]
+        if item["change_id"] == change_id:
+            return item  # type: ignore[no-any-return]
+    raise AssertionError(change_id)
+
+
+def _entity(entity_id: str) -> dict[str, object]:
+    for item in _document()["entities"]:  # type: ignore[union-attr]
+        if item["entity_id"] == entity_id:
+            return item  # type: ignore[no-any-return]
+    raise AssertionError(entity_id)
+
+
+def test_review_php84_deprecation_is_the_null_default_exemption() -> None:
+    change = _change("change-php84-default-variadic-parameters-deprecated")
+
+    assert "= null" in str(change["description"])
+    assert "8.0" in str(change["description"])
+
+
+def test_review_php81_required_even_with_named_arguments() -> None:
+    change = _change("change-php81-default-variadic-parameters-behavior-changed")
+
+    assert "named arguments" in str(change["description"])
+
+
+def test_review_php84_namespace_change_is_about_using_symbols() -> None:
+    change = _change("change-php84-namespaces-modified")
+
+    assert "use" in str(change["description"])
+    assert "declared" not in str(change["description"])
+
+
+def test_review_trait_precedence_is_for_methods() -> None:
+    description = str(_entity("feature-traits")["description"])
+
+    assert "Class methods override trait methods" in description
+    assert "compatible" in description
+
+
+def test_review_e_strict_removal_does_not_claim_code_fails() -> None:
+    change = _change("change-php84-engine-errors-in-8-0-removed")
+
+    assert "fails" not in str(change["compatibility_impact"])
+    assert "previously deprecated" not in str(change["technical_impact"])
+
+
+def test_review_attributes_name_the_comment_break() -> None:
+    change = _change("change-php80-attributes-added")
+
+    assert "#[" in str(change["compatibility_impact"])
+
+
+def test_review_refcounting_does_not_claim_every_value() -> None:
+    for entity_id in ("concept-reference-counting-gc", "semantic-copy-on-write"):
+        description = str(_entity(entity_id)["description"])
+        assert "Each value lives" not in description, entity_id
+        assert "PHP 5" in description, entity_id
+
+
+def test_review_readonly_initialization_reflects_8_4() -> None:
+    description = str(_entity("feature-readonly")["description"])
+
+    assert "8.4" in description
+
+
+def test_review_scope_does_not_claim_every_change() -> None:
+    areas = {area.area_id: area.notes for area in _model().scope.areas}
+
+    assert "Each language change" not in str(areas["version_history"])
+
+
+def test_review_named_argument_after_unpacking_recorded_once() -> None:
+    mentions = [
+        change.change_id
+        for change in _model().changes
+        if "named argument may follow" in change.description
+    ]
+
+    assert mentions == ["change-php81-named-arguments-modified"]
+
+
+def _snapshot(entity_id: str, version_id: str) -> dict[str, object]:
+    for snapshot in _entity(entity_id)["versions"]:  # type: ignore[attr-defined]
+        if snapshot["version_id"] == version_id:
+            return snapshot  # type: ignore[no-any-return]
+    raise AssertionError((entity_id, version_id))
+
+
+def test_review_php80_operator_errors_keep_array_union_and_string_bitwise() -> None:
+    snapshot = _snapshot("semantic-type-juggling", "8.0")
+
+    assert "array + array" in str(snapshot["notes"])
+    assert "between two strings" in str(snapshot["notes"])
+    assert "php-manual-bitwise" in snapshot["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_union_coercion_names_the_numeric_string_exception() -> None:
+    semantics = str(_entity("semantic-type-juggling")["semantics"])
+
+    assert "member of the union" in semantics
+    assert '"42.0"' in semantics
+
+
+def test_review_namespace_names_resolve_through_imports_first() -> None:
+    entity = _entity("feature-namespaces")
+
+    assert "always refers" not in str(entity["description"])
+    assert "if no import applies" in str(entity["description"])
+    assert "use ArrayObject;" in str(entity["semantics"])
+    assert "php-manual-namespaces-rules" in entity["evidence_refs"]  # type: ignore[operator]
+    assert "php-manual-namespaces-importing" in entity["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_php84_namespace_snapshot_is_about_using_symbols() -> None:
+    notes = str(_snapshot("feature-namespaces", "8.4")["notes"])
+
+    assert "use" in notes
+    assert "declared" not in notes
+
+
+def test_review_failed_require_throws_error() -> None:
+    entity = _entity("feature-include-require")
+
+    assert "fatal error" not in str(entity["description"])
+    assert "Error exception" in str(entity["description"])
+    assert "php-manual-require" in entity["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_named_arguments_name_the_call_user_func_array_break() -> None:
+    change = _change("change-php80-named-arguments-added")
+
+    assert "call_user_func_array()" in str(change["compatibility_impact"])
+    assert "call_user_func_array()" in str(change["migration_relevance"])
+    assert "php-migration-80-incompatible" in change["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_php85_closure_binding_already_failed() -> None:
+    change = _change("change-php85-closure-binding-deprecated")
+
+    assert "Still works" not in str(change["compatibility_impact"])
+    assert "E_WARNING" in str(change["compatibility_impact"])
+    assert "internal class" in str(change["description"])

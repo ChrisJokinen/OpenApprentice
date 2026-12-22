@@ -36,6 +36,8 @@ jobs:
           # The runner image ships php; a missing one fails the real-PHP check.
           OPEN_APPRENTICE_REQUIRE_PHP: "1"
         run: pytest --cov=open_apprentice --cov=open_apprentice_php --cov-config=pyproject.toml --cov-report=term-missing
+      - name: Validate the PHP content package
+        run: apprentice content validate content-packages/php
 
   sandbox:
     # SECURITY-007: the sandbox guarantees are claimed only because these

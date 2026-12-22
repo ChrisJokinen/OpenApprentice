@@ -7,9 +7,9 @@
 #
 # status: proposed | ready | in_progress | done | dropped
 metadata:
-  updated_on: "2026-12-20"
+  updated_on: "2026-12-21"
   source: "Missing-feature review of 2026-12-07 (evidence/observed.yaml F-001..F-006)"
-  next_free_id: WORK-030
+  next_free_id: WORK-031
 
 items:
   - id: WORK-001
@@ -283,8 +283,8 @@ items:
     rules: [BUSINESS-005, BUSINESS-013, ARCH-005]
     blocked_by: []
     depends_on: [WORK-017]
-    status: proposed
-    note: "To decide first: which PHP versions and topics, and what counts as evidence when PHP has no maintained formal specification (the manual and migration guides are CC BY 3.0; RFCs are cited by link only)."
+    status: in_progress
+    note: "Built layer by layer, as Go was (FEATURE-045, approved 2026-12-21): 1 language-core knowledge model; 2 relationships and runnable examples; 3 standard library, ecosystem, and tooling; 4 curriculum and competency taxonomy, beginner to expert; 5 assessments. Layer 1 implemented 2026-12-21: content-packages/php (php-content 0.1.0), 65 entities and 102 change records for PHP 8.0 to 8.5, cited from 83 php.net pages; review record docs/reviews/php-knowledge-core-0.1.0.md pending maintainer review. Evidence is the PHP Manual and migration guides (CC BY 3.0). PHP 8.6 (released 2026-11-19) is not modeled."
 
   - id: WORK-026
     title: Language adapter discovery follow-ups
@@ -316,6 +316,15 @@ items:
     depends_on: [WORK-026]
     status: proposed
     note: "Candidates: the pre-release marker has no right boundary, so a suffix such as -devuan1 would read as -dev; two same-version interpreters with the same file name in different folders have identical labels and conflict text; the PHP probe version_pattern used by environment detection reports an RC build as 8.4.0; suffixed side-by-side ids depend on PATH order; LANGUAGE_INTELLIGENCE does not mention the -2 counter for a third same-name interpreter."
+  - id: WORK-030
+    title: Shared software engineering and problem-solving track
+    why: "The charter requires software engineering proficiency, professional readiness, and demonstrated mastery to be tracked separately from language proficiency, from beginner to expert, for every language. Only language competencies exist (FEATURE-017 deferred software_engineering competencies); the developer confirmed on 2026-12-21 that every language must teach engineering and problem solving."
+    success_criteria: [4, 5, 8]
+    rules: [BUSINESS-008]
+    blocked_by: []
+    depends_on: [WORK-025]
+    status: proposed
+    note: "To decide first: the shared competencies (design, testing, debugging, security, maintenance, problem decomposition) and their levels; how each language supplies assessments for them; how they appear in curricula. Brainstormed after the first PHP content layers."
   - id: WORK-029
     title: PHP test execution follow-ups
     why: "Findings from the FEATURE-044 final review, none giving a false pass. Deferred when WORK-024 closed."

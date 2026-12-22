@@ -21,6 +21,9 @@ my-package/
 └── assessments/<assessment_id>-<version>.json
 ```
 
+The repository's PHP content, [`content-packages/php`](../content-packages/php/content-package.json),
+is a package in this layout, and CI validates it.
+
 Every folder is optional, but a package must contain at least one file. Each
 file uses the same format as its bundled counterpart, and its name must match
 the identity it declares.

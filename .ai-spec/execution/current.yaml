@@ -755,3 +755,17 @@ work_024_php_sandbox_tests_session:
     - "Final review: no Critical; I-1 (host runs refused for unpinned versions) ruled as the approved design and recorded in WORK-029; the prepare-step safety sentence narrowed to what is tested (SECURITY-007); four minors in WORK-029."
     - "Docs: LANGUAGE_INTELLIGENCE, ASSESSMENT_SPECIFICATION, plugin README. FEATURE-044 implemented, WORK-024 done, traceability row added."
   verification: "pytest -q (plugin installed): 1023 passed, 17 skipped in 676.86s; PHP sandbox tests against real Docker (python:3.12 container on the host socket): 3 passed, and a wrapper mutation made the vendor test fail; ruff check and format --check clean; mypy core plus plugin clean (98 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors; lychee --offline OK."
+
+work_025_php_content_layer1_session:
+  id: work-025-php-content-layer1-2026-12-21
+  branch: feature/work-025-php-content-package
+  feature: FEATURE-045
+  status: done
+  decisions: "Developer 2026-12-21: real PHP learners, beginner to expert, reviewed by the developer as a benchmark; every language takes learners from beginner to expert and teaches software engineering and problem solving (shared track WORK-030, after the first PHP layers); built layer by layer as Go was (approach A). Layer 1 design approved."
+  done:
+    - "content-packages/php (php-content 0.1.0): 65 entities, 102 change records, and 83 evidence records for PHP 8.0 to 8.5, each fact paraphrased from a php.net page fetched on 2026-12-21; 8.5 is the selected current version; PHP 8.6 (released 2026-11-19) is not modeled."
+    - "tests/unit/test_php_content_package.py pins AC-1 to AC-4 and the final review's corrections; CI runs apprentice content validate on the package."
+    - "Final review (opus): no Critical; six Important factual or impact-field findings plus four regraded minors fixed test-first; five minors deferred."
+    - "docs/reviews/php-knowledge-core-0.1.0.md pending maintainer review; FEATURE-045 implemented; WORK-025 in progress; traceability row added."
+    - "PR #55 Copilot review (2026-12-22): seven factual findings, each confirmed against php.net and PHP 8.4 on the host, fixed test-first (operator TypeError exceptions, union coercion of numeric strings, namespace import resolution, the 8.4 namespace note, catchable require failure, call_user_func_array() under named arguments, closure bindings that already failed); four evidence records added (87 in all)."
+  verification: "pytest -q (plugin installed): 1052 passed, 17 skipped in 563.50s; tests/unit/test_php_content_package.py 24 passed; apprentice content validate content-packages/php valid; ruff check and format --check clean; mypy core plus plugin clean (98 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors; lychee --offline OK."
