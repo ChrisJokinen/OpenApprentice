@@ -351,3 +351,66 @@ def test_review_named_argument_after_unpacking_recorded_once() -> None:
     ]
 
     assert mentions == ["change-php81-named-arguments-modified"]
+
+
+def _snapshot(entity_id: str, version_id: str) -> dict[str, object]:
+    for snapshot in _entity(entity_id)["versions"]:  # type: ignore[attr-defined]
+        if snapshot["version_id"] == version_id:
+            return snapshot  # type: ignore[no-any-return]
+    raise AssertionError((entity_id, version_id))
+
+
+def test_review_php80_operator_errors_keep_array_union_and_string_bitwise() -> None:
+    snapshot = _snapshot("semantic-type-juggling", "8.0")
+
+    assert "array + array" in str(snapshot["notes"])
+    assert "between two strings" in str(snapshot["notes"])
+    assert "php-manual-bitwise" in snapshot["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_union_coercion_names_the_numeric_string_exception() -> None:
+    semantics = str(_entity("semantic-type-juggling")["semantics"])
+
+    assert "member of the union" in semantics
+    assert '"42.0"' in semantics
+
+
+def test_review_namespace_names_resolve_through_imports_first() -> None:
+    entity = _entity("feature-namespaces")
+
+    assert "always refers" not in str(entity["description"])
+    assert "if no import applies" in str(entity["description"])
+    assert "use ArrayObject;" in str(entity["semantics"])
+    assert "php-manual-namespaces-rules" in entity["evidence_refs"]  # type: ignore[operator]
+    assert "php-manual-namespaces-importing" in entity["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_php84_namespace_snapshot_is_about_using_symbols() -> None:
+    notes = str(_snapshot("feature-namespaces", "8.4")["notes"])
+
+    assert "use" in notes
+    assert "declared" not in notes
+
+
+def test_review_failed_require_throws_error() -> None:
+    entity = _entity("feature-include-require")
+
+    assert "fatal error" not in str(entity["description"])
+    assert "Error exception" in str(entity["description"])
+    assert "php-manual-require" in entity["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_named_arguments_name_the_call_user_func_array_break() -> None:
+    change = _change("change-php80-named-arguments-added")
+
+    assert "call_user_func_array()" in str(change["compatibility_impact"])
+    assert "call_user_func_array()" in str(change["migration_relevance"])
+    assert "php-migration-80-incompatible" in change["evidence_refs"]  # type: ignore[operator]
+
+
+def test_review_php85_closure_binding_already_failed() -> None:
+    change = _change("change-php85-closure-binding-deprecated")
+
+    assert "Still works" not in str(change["compatibility_impact"])
+    assert "E_WARNING" in str(change["compatibility_impact"])
+    assert "internal class" in str(change["description"])

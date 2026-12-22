@@ -1190,6 +1190,70 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-bitwise",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_bitwise",
+      "source_url": "https://www.php.net/manual/en/language.operators.bitwise.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Bitwise Operators: if both operands of &, |, and ^ are strings, the operation is performed on the characters and the result is a string.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-namespaces-rules",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_namespaces_rules",
+      "source_url": "https://www.php.net/manual/en/language.namespaces.rules.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Name resolution rules: unqualified names are translated through the import table; if no import rule applies, a class-like name gets the current namespace prepended.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-namespaces-importing",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_namespaces_importing",
+      "source_url": "https://www.php.net/manual/en/language.namespaces.importing.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Using namespaces: Aliasing/Importing, including importing a global class with use ArrayObject;.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-require",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_require",
+      "source_url": "https://www.php.net/manual/en/function.require.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "require: identical to include except that on failure it also produces an Error exception (an E_COMPILE_ERROR before PHP 8.0.0).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-migration-80-new",
       "source_type": "official_documentation",
       "source_identifier": "php_migration_80_new",
@@ -2297,9 +2361,10 @@
           "state": "changed",
           "evidence_refs": [
             "php-manual-type-juggling",
-            "php-migration-80-incompatible"
+            "php-migration-80-incompatible",
+            "php-manual-bitwise"
           ],
-          "notes": "Arithmetic or bitwise operations on arrays, resources, or plain objects, or on a non-numeric string, throw TypeError; the (real) and (unset) casts were removed. Predates PHP 8.0; earlier versions are not modeled."
+          "notes": "Arithmetic and bitwise operators throw TypeError on arrays, resources, or objects without operator overloading (array + array still merges), and arithmetic on a non-numeric string throws TypeError; &, |, and ^ between two strings still work on their characters. The (real) and (unset) casts were removed. Predates PHP 8.0; earlier versions are not modeled."
         },
         {
           "version_id": "8.1",
@@ -2350,12 +2415,13 @@
         "php-migration-80-incompatible",
         "php-migration-81-deprecated",
         "php-migration-85-deprecated",
-        "php-migration-85-incompatible"
+        "php-migration-85-incompatible",
+        "php-manual-bitwise"
       ],
       "category": "type_compatibility",
       "syntax": null,
       "grammar_reference": "https://www.php.net/manual/en/language.types.type-juggling.php",
-      "semantics": "Without strict_types, a value not in a union type is coerced to the first of int, float, string, bool that it can become.",
+      "semantics": "Without strict_types, a value whose type is not in a union is coerced to the first member of the union, in the order int, float, string, bool, that it can become; a string, when both int and float are in the union, follows numeric-string rules, so \"42\" becomes int and \"42.0\" becomes float.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -3958,9 +4024,10 @@
           "evidence_refs": [
             "php-manual-function-arguments",
             "php-manual-interfaces",
-            "php-migration-80-new"
+            "php-migration-80-new",
+            "php-migration-80-incompatible"
           ],
-          "notes": null
+          "notes": "call_user_func_array() reads string array keys as parameter names; in 7.4 they were ignored."
         },
         {
           "version_id": "8.1",
@@ -4013,7 +4080,8 @@
         "php-manual-function-arguments",
         "php-manual-interfaces",
         "php-migration-80-new",
-        "php-migration-81-new"
+        "php-migration-81-new",
+        "php-migration-80-incompatible"
       ],
       "category": "callable",
       "syntax": "htmlspecialchars($text, double_encode: false);",
@@ -4383,7 +4451,7 @@
             "php-manual-anonymous-functions",
             "php-migration-85-deprecated"
           ],
-          "notes": "Binding an instance to a static closure, and other invalid bindings that already warned, are deprecated."
+          "notes": "Invalid bindings that already emitted E_WARNING, such as binding an instance to a static closure, are also deprecated."
         }
       ],
       "evidence_refs": [
@@ -6145,7 +6213,7 @@
       "entity_id": "feature-namespaces",
       "name": "Namespaces and use",
       "kind": "feature",
-      "description": "Namespaces group classes, interfaces, functions, and constants under a prefix to avoid name collisions; use imports a name and can alias it with as. Inside a namespace, an unqualified class name always refers to that namespace, while an unqualified function or constant falls back to the global one.",
+      "description": "Namespaces group classes, interfaces, functions, and constants under a prefix to avoid name collisions; use imports a name and can alias it with as. Inside a namespace, an unqualified name is resolved through the imports first; if no import applies, a class name refers to the current namespace, while an unqualified function or constant falls back to the global one.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -6193,7 +6261,7 @@
             "php-manual-namespaces-fallback",
             "php-migration-84-new"
           ],
-          "notes": "The same symbol name may be declared in a later namespace block of the same file."
+          "notes": "Leaving a namespace block clears the symbols it has seen, so a later namespace block in the same file can use a symbol even if an earlier block defined a symbol with the same name."
         },
         {
           "version_id": "8.5",
@@ -6209,12 +6277,14 @@
         "php-manual-namespaces-rationale",
         "php-manual-namespaces-fallback",
         "php-migration-80-incompatible",
-        "php-migration-84-new"
+        "php-migration-84-new",
+        "php-manual-namespaces-rules",
+        "php-manual-namespaces-importing"
       ],
       "category": "program_organization",
       "syntax": "namespace App\\Billing; use App\\Users\\User as Customer;",
       "grammar_reference": "https://www.php.net/manual/en/language.namespaces.php",
-      "semantics": "A global class inside a namespace needs a leading backslash, as in \\Exception.",
+      "semantics": "A global class inside a namespace is reached with a leading backslash, as in \\Exception, or imported, as in use ArrayObject;.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -6226,14 +6296,15 @@
       "entity_id": "feature-include-require",
       "name": "include and require",
       "kind": "feature",
-      "description": "include, require, include_once, and require_once load and run another PHP file. A missing file is a warning for include and a fatal error for require; the _once forms skip a file already loaded. The included code shares the variable scope of the including line, and the file may return a value.",
+      "description": "include, require, include_once, and require_once load and run another PHP file. A missing file is a warning for include; for require it also throws an Error exception, which can be caught (before PHP 8.0 it was a fatal E_COMPILE_ERROR). The _once forms skip a file already loaded. The included code shares the variable scope of the including line, and the file may return a value.",
       "assertion_status": "documented",
       "versions": [
         {
           "version_id": "8.0",
           "state": "available",
           "evidence_refs": [
-            "php-manual-include"
+            "php-manual-include",
+            "php-manual-require"
           ],
           "notes": "Predates PHP 8.0; earlier versions are not modeled."
         },
@@ -6241,7 +6312,8 @@
           "version_id": "8.1",
           "state": "available",
           "evidence_refs": [
-            "php-manual-include"
+            "php-manual-include",
+            "php-manual-require"
           ],
           "notes": null
         },
@@ -6249,7 +6321,8 @@
           "version_id": "8.2",
           "state": "available",
           "evidence_refs": [
-            "php-manual-include"
+            "php-manual-include",
+            "php-manual-require"
           ],
           "notes": null
         },
@@ -6257,7 +6330,8 @@
           "version_id": "8.3",
           "state": "available",
           "evidence_refs": [
-            "php-manual-include"
+            "php-manual-include",
+            "php-manual-require"
           ],
           "notes": null
         },
@@ -6265,7 +6339,8 @@
           "version_id": "8.4",
           "state": "available",
           "evidence_refs": [
-            "php-manual-include"
+            "php-manual-include",
+            "php-manual-require"
           ],
           "notes": null
         },
@@ -6273,13 +6348,15 @@
           "version_id": "8.5",
           "state": "available",
           "evidence_refs": [
-            "php-manual-include"
+            "php-manual-include",
+            "php-manual-require"
           ],
           "notes": null
         }
       ],
       "evidence_refs": [
-        "php-manual-include"
+        "php-manual-include",
+        "php-manual-require"
       ],
       "category": "program_organization",
       "syntax": "$config = require __DIR__ . '/config.php';",
@@ -6684,10 +6761,11 @@
       "change_type": "added",
       "description": "Named arguments are added. In 7.4 arguments were positional only.",
       "technical_impact": "Adds new syntax or a new type to the language.",
-      "compatibility_impact": "Backward compatible for existing code, except where the guide reserves a new keyword.",
-      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "compatibility_impact": "Backward compatible for existing code, except call_user_func_array(): its array keys are now read as parameter names instead of being ignored.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later. When upgrading, check call_user_func_array() calls that pass arrays with string keys.",
       "evidence_refs": [
-        "php-migration-80-new"
+        "php-migration-80-new",
+        "php-migration-80-incompatible"
       ],
       "verification_status": "documented"
     },
@@ -7898,10 +7976,10 @@
       "target_version": "8.5",
       "affected_entity": "semantic-closure-binding",
       "change_type": "deprecated",
-      "description": "Binding an instance to a static closure, binding methods to non-instances, unbinding $this where it is used, and rebinding the scope of a closure created from a function or method are deprecated.",
+      "description": "Closure binding issues that already emit E_WARNING are deprecated: binding an instance to a static closure, binding a method to an object that is not an instance of its class, unbinding $this from a method or from a closure that uses $this, binding a closure to the scope of an internal class, and rebinding the scope of a closure created from a function or method.",
       "technical_impact": "Marks existing usage as deprecated.",
-      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
-      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "compatibility_impact": "These bindings already failed before PHP 8.5: they emit E_WARNING and Closure::bind() returns null. PHP 8.5 also emits a deprecation diagnostic.",
+      "migration_relevance": "Remove the invalid binding; it does not work in any modeled release.",
       "evidence_refs": [
         "php-migration-85-deprecated"
       ],

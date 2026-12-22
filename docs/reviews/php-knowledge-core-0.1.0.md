@@ -8,8 +8,9 @@
 - Outcome: **pending maintainer review**.
 
 The entity descriptions and change records were drafted with AI assistance.
-Every fact was paraphrased from a php.net page fetched and read on 2026-12-21.
-The model cites 83 evidence records, one per page. A fact that no fetched page
+Every fact was paraphrased from a php.net page fetched and read on 2026-12-21,
+or, for four pages added after the pull request review, on 2026-12-22.
+The model cites 87 evidence records, one per page. A fact that no fetched page
 confirmed was left out.
 
 ## Sources
@@ -123,7 +124,7 @@ guides.
 | `type-union` | Union types | introduced | available | changed | available | available | available | `php-manual-type-declarations`, `php-migration-80-new`, `php-migration-82-new` |
 | `type-intersection` | Intersection types | unknown | introduced | changed | available | available | changed | `php-manual-type-declarations`, `php-migration-81-new`, `php-migration-82-new` |
 | `type-dnf` | Disjunctive normal form (DNF) types | unknown | unknown | introduced | available | available | available | `php-manual-type-declarations`, `php-migration-82-new` |
-| `semantic-type-juggling` | Type juggling and casts | changed | changed | available | available | available | changed | `php-manual-type-juggling`, `php-migration-80-incompatible`, `php-migration-81-deprecated`, `php-migration-85-deprecated`, `php-migration-85-incompatible` |
+| `semantic-type-juggling` | Type juggling and casts | changed | changed | available | available | available | changed | `php-manual-type-juggling`, `php-migration-80-incompatible`, `php-migration-81-deprecated`, `php-migration-85-deprecated`, `php-migration-85-incompatible`, `php-manual-bitwise` |
 | `feature-strict-types` | Strict typing (declare(strict_types=1)) | available | available | available | available | available | available | `php-manual-type-declarations` |
 | `semantic-numeric-strings` | Numeric strings and string-to-number comparison | changed | available | available | available | available | available | `php-manual-numeric-strings`, `php-migration-80-incompatible` |
 | `semantic-integer-float-limits` | Integer and float limits | available | changed | available | available | available | changed | `php-manual-integer`, `php-manual-float`, `php-migration-81-new`, `php-migration-81-deprecated`, `php-migration-85-incompatible` |
@@ -155,7 +156,7 @@ guides.
 
 | Entity | Name | 8.0 | 8.1 | 8.2 | 8.3 | 8.4 | 8.5 | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `feature-named-arguments` | Named arguments | introduced | changed | available | available | available | available | `php-manual-function-arguments`, `php-manual-interfaces`, `php-migration-80-new`, `php-migration-81-new` |
+| `feature-named-arguments` | Named arguments | introduced | changed | available | available | available | available | `php-manual-function-arguments`, `php-manual-interfaces`, `php-migration-80-new`, `php-migration-81-new`, `php-migration-80-incompatible` |
 | `feature-default-variadic-parameters` | Default and variadic parameters | changed | changed | available | available | changed | available | `php-manual-function-arguments`, `php-migration-80-new`, `php-migration-80-deprecated`, `php-migration-81-incompatible`, `php-migration-84-deprecated` |
 | `feature-closures` | Anonymous functions (closures) | changed | available | available | changed | available | changed | `php-manual-anonymous-functions`, `php-migration-83-new`, `php-migration-85-new` |
 | `feature-arrow-functions` | Arrow functions (fn) | available | available | available | available | available | available | `php-manual-arrow-functions` |
@@ -188,8 +189,8 @@ guides.
 | `type-iterator-interfaces` | Traversable, Iterator, and IteratorAggregate | changed | available | available | available | available | available | `php-manual-traversable`, `php-manual-iteratoraggregate` |
 | `feature-fibers` | Fibers | unknown | introduced | available | available | changed | available | `php-manual-fibers`, `php-migration-81-new` |
 | `feature-attributes` | Attributes | introduced | available | changed | changed | changed | changed | `php-manual-attributes-overview`, `php-migration-80-new`, `php-migration-80-incompatible`, `php-migration-82-new`, `php-migration-82-deprecated`, `php-migration-83-new`, `php-migration-84-new`, `php-migration-85-new`, `php-migration-85-incompatible` |
-| `feature-namespaces` | Namespaces and use | changed | available | available | available | changed | available | `php-manual-namespaces-rationale`, `php-manual-namespaces-fallback`, `php-migration-80-incompatible`, `php-migration-84-new` |
-| `feature-include-require` | include and require | available | available | available | available | available | available | `php-manual-include` |
+| `feature-namespaces` | Namespaces and use | changed | available | available | available | changed | available | `php-manual-namespaces-rationale`, `php-manual-namespaces-fallback`, `php-migration-80-incompatible`, `php-migration-84-new`, `php-manual-namespaces-rules`, `php-manual-namespaces-importing` |
+| `feature-include-require` | include and require | available | available | available | available | available | available | `php-manual-include`, `php-manual-require` |
 | `concept-sapi` | SAPIs: how PHP runs | available | available | available | available | available | changed | `php-manual-install-general`, `php-manual-cli-differences`, `php-migration-85-deprecated` |
 | `concept-reference-counting-gc` | Reference counting and cycle collection | available | available | available | available | available | available | `php-manual-gc-refcounting`, `php-manual-gc-collecting-cycles` |
 
@@ -198,9 +199,12 @@ guides.
 Each change cites the migration guide page it comes from. Change records
 in 8.0 describe the PHP 7.4 behavior they replace. Technical impact,
 compatibility impact, and migration relevance are standard wording for each
-change type. Two records have their own wording because the standard text
-would mislead: the 8.0 attributes addition (#[ no longer starts a comment)
-and the 8.4 removal of the E_STRICT level (the constant is only deprecated).
+change type. Four records have their own wording because the standard text
+would mislead: the 8.0 attributes addition (#[ no longer starts a comment),
+the 8.0 named-arguments addition (`call_user_func_array()` now reads string
+keys as parameter names), the 8.4 removal of the E_STRICT level (the constant
+is only deprecated), and the 8.5 closure-binding deprecation (those bindings
+already failed with E_WARNING).
 
 ### PHP 8.0 (32)
 
@@ -321,7 +325,7 @@ and the 8.4 removal of the E_STRICT level (the constant is only deprecated).
 | `syntax-destructuring` | behavior_changed | Destructuring a value that is not an array, other than null, emits a warning. | `php-migration-85-incompatible` |
 | `feature-closures` | modified | Closures can be used in constant expressions: parameter and property defaults, attribute arguments, and constants. | `php-migration-85-new` |
 | `syntax-first-class-callable` | modified | First-class callables can be used in constant expressions. | `php-migration-85-new` |
-| `semantic-closure-binding` | deprecated | Binding an instance to a static closure, binding methods to non-instances, unbinding $this where it is used, and rebinding the scope of a closure created from a function or method are deprecated. | `php-migration-85-deprecated` |
+| `semantic-closure-binding` | deprecated | Closure binding issues that already emit E_WARNING are deprecated: binding an instance to a static closure, binding a method to an object that is not an instance of its class, unbinding $this from a method or from a closure that uses $this, binding a closure to the scope of an internal class, and rebinding the scope of a closure created from a function or method. | `php-migration-85-deprecated` |
 | `feature-constructor-promotion` | modified | Promoted properties can be final; final alone promotes a public property. | `php-migration-85-new` |
 | `feature-asymmetric-visibility` | modified | Static properties can have asymmetric visibility. | `php-migration-85-new` |
 | `feature-readonly` | modified | clone is a function that can set properties, readonly ones included, on the copy. | `php-migration-85-new` |
