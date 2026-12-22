@@ -92,8 +92,6 @@ UNSTARTED_AREAS = (
     "standard_library",
     "apis",
     "toolchains",
-    "examples",
-    "behavioral_verification",
 )
 
 
@@ -117,7 +115,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.1.0"
+    assert package.label == "php-content@0.2.0"
     assert {item.kind for item in package.files} == {"knowledge"}
 
 
@@ -143,6 +141,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
+    assert model.language.metadata_version == "0.2.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -180,8 +179,16 @@ def test_ac3_expected_entities_present() -> None:
 
 
 def test_evidence_fields() -> None:
-    for item in _document()["evidence"]:  # type: ignore[union-attr]
-        assert item["source_type"] == "official_documentation"
+    evidence = _document()["evidence"]
+    others = [
+        item["evidence_id"]
+        for item in evidence  # type: ignore[attr-defined]
+        if item["source_type"] != "official_documentation"
+    ]
+    assert others == ["php-examples-8514"]
+    for item in evidence:  # type: ignore[attr-defined]
+        if item["source_type"] != "official_documentation":
+            continue
         assert item["publisher"] == "The PHP Documentation Group"
         assert item["source_url"].startswith("https://www.php.net/")
         assert item["retrieved_at"]
@@ -200,11 +207,174 @@ def test_scope_declares_unstarted_areas() -> None:
         assert areas[area_id] == "not_started", area_id
 
 
-def test_layer_1_has_no_relationships_or_examples() -> None:
+# FEATURE-046 AC-2
+
+
+def _known_snapshots(entity_id: str) -> list[str]:
+    return [
+        str(snapshot["version_id"])
+        for snapshot in _entity(entity_id)["versions"]  # type: ignore[attr-defined]
+        if snapshot["state"] not in ("unknown", "removed")
+    ]
+
+
+def test_ac2_relationships_are_documented_dependencies() -> None:
+    model = _model()
+    entity_ids = {entity.entity_id for entity in model.entities}
+    urls = _evidence_urls()
+
+    assert len(model.relationships) >= 30
+    for item in model.relationships:
+        name = (item.source_id, item.relationship_type, item.target_id)
+        assert item.basis == "technical_dependency", name
+        assert item.verification_status == "documented", name
+        assert item.confidence is None, name
+        assert item.explanation, name
+        assert item.source_id in entity_ids, name
+        assert item.target_id in entity_ids, name
+        assert item.source_id != item.target_id, name
+        assert item.evidence_refs, name
+        for ref in item.evidence_refs:
+            assert urls[ref].startswith("https://www.php.net/"), (name, ref)
+
+
+def test_ac2_relationship_versions_have_both_entities() -> None:
+    for item in _model().relationships:
+        source = _known_snapshots(item.source_id)
+        both = [v for v in _known_snapshots(item.target_id) if v in source]
+        assert both, item
+        assert list(item.versions) == both, (item.source_id, item.target_id)
+
+
+def test_ac2_relationships_are_unique() -> None:
+    keys = [
+        (item.source_id, item.relationship_type, item.target_id)
+        for item in _model().relationships
+    ]
+
+    assert len(keys) == len(set(keys))
+
+
+# FEATURE-046 AC-3
+
+EXAMPLE_TEST = "plugins/php/tests/test_php_example_runs.py"
+EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md)."
+)
+# Examples about coercion run without strict_types.
+COERCIVE_EXAMPLES = frozenset(
+    {
+        "semantic-type-juggling",
+        "semantic-numeric-strings",
+        "semantic-equality-identity",
+        "semantic-array-key-coercion",
+    }
+)
+NONDETERMINISTIC = (
+    "time(",
+    "date(",
+    "microtime(",
+    "hrtime(",
+    "rand(",
+    "mt_rand(",
+    "random_int(",
+    "random_bytes(",
+    "uniqid(",
+    "http://",
+    "https://",
+)
+
+
+def _output_block(code: str) -> list[str]:
+    lines = code.rstrip("\n").split("\n")
+    start = len(lines) - 1 - lines[::-1].index("// Output:")
+    return lines[start + 1 :]
+
+
+def test_ac3_every_entity_has_one_example() -> None:
     model = _model()
 
-    assert model.relationships == ()
-    assert model.examples == ()
+    assert sorted(item.example_id for item in model.examples) == sorted(
+        f"example-{entity.entity_id}" for entity in model.entities
+    )
+    for item in model.examples:
+        assert item.example_id == f"example-{item.related_entity}"
+
+
+def test_ac3_example_fields() -> None:
+    model = _model()
+    entity_refs = {entity.entity_id: entity.evidence_refs for entity in model.entities}
+    urls = _evidence_urls()
+
+    for item in model.examples:
+        assert item.version_id == "8.5", item.example_id
+        assert item.license == "CC-BY-4.0", item.example_id
+        assert item.ownership == "OpenApprentice contributors", item.example_id
+        assert item.source_attribution == EXAMPLE_ATTRIBUTION, item.example_id
+        assert item.verification_status == "passed", item.example_id
+        assert item.test_reference == EXAMPLE_TEST, item.example_id
+        assert "php-examples-8514" in item.evidence_refs, item.example_id
+        official = [
+            ref
+            for ref in item.evidence_refs
+            if (urls.get(ref) or "").startswith("https://www.php.net/")
+        ]
+        assert set(official) & set(entity_refs[item.related_entity]), item.example_id
+
+
+def test_ac3_example_code_shape() -> None:
+    for item in _model().examples:
+        assert item.code.startswith("<?php\n"), item.example_id
+        strict = "declare(strict_types=1);" in item.code
+        assert strict != (item.related_entity in COERCIVE_EXAMPLES), item.example_id
+        block = _output_block(item.code)
+        assert block, item.example_id
+        for line in block:
+            assert line == "//" or line.startswith("// "), (item.example_id, line)
+
+
+def test_ac3_examples_are_deterministic() -> None:
+    for item in _model().examples:
+        for token in NONDETERMINISTIC:
+            assert token not in item.code, (item.example_id, token)
+
+
+def test_ac3_purpose_and_behavior_present() -> None:
+    for item in _model().examples:
+        assert item.purpose.strip(), item.example_id
+        assert item.expected_behavior.strip(), item.example_id
+
+
+def test_ac3_examples_evidence_record() -> None:
+    record = next(
+        item for item in _model().evidence if item.evidence_id == "php-examples-8514"
+    )
+
+    assert record.source_type == "behavioral_verification"
+    assert record.source_url is None
+    assert record.publisher == "OpenApprentice contributors"
+    assert record.applicable_version == "8.5"
+    assert record.toolchain_version == "PHP 8.5.14"
+    assert record.verification_result == "passed"
+    assert record.license == "CC-BY-4.0"
+    assert EXAMPLE_TEST in record.verification_method
+
+
+# FEATURE-046 AC-5
+
+
+def test_ac5_scope_reports_examples_and_relationships() -> None:
+    areas = {area.area_id: area for area in _model().scope.areas}
+
+    for area_id in (
+        "examples",
+        "behavioral_verification",
+        "concepts_and_relationships",
+    ):
+        assert areas[area_id].status != "not_started", area_id
+    assert "verify what they show" in areas["examples"].notes
+    assert "verify what they show" in areas["behavioral_verification"].notes
 
 
 # AC-4
@@ -414,3 +584,76 @@ def test_review_php85_closure_binding_already_failed() -> None:
     assert "Still works" not in str(change["compatibility_impact"])
     assert "E_WARNING" in str(change["compatibility_impact"])
     assert "internal class" in str(change["description"])
+
+
+def _relationship(source: str, kind: str, target: str) -> str:
+    for item in _model().relationships:
+        if (item.source_id, item.relationship_type, item.target_id) == (
+            source,
+            kind,
+            target,
+        ):
+            return str(item.explanation)
+    raise AssertionError((source, kind, target))
+
+
+def _example(entity_id: str) -> tuple[str, str]:
+    for item in _model().examples:
+        if item.related_entity == entity_id:
+            return item.purpose, item.expected_behavior
+    raise AssertionError(entity_id)
+
+
+def test_review_strict_types_relationship_names_int_for_float() -> None:
+    text = _relationship("feature-strict-types", "related_to", "semantic-type-juggling")
+
+    assert "int is accepted for float" in text
+
+
+def test_review_string_key_spread_is_scoped_to_8_1() -> None:
+    text = _relationship("syntax-spread-unpacking", "uses", "type-array")
+
+    assert "Since PHP 8.1" in text
+
+
+def test_review_float_key_truncation_names_the_deprecation() -> None:
+    text = _relationship("type-array", "uses", "semantic-array-key-coercion")
+
+    assert "deprecated" in text
+
+
+def test_review_refcounting_relationships_name_the_php_5_3_page() -> None:
+    for target in ("semantic-copy-on-write", "feature-references"):
+        text = _relationship("concept-reference-counting-gc", "related_to", target)
+        assert "PHP 5.3" in text, target
+
+
+def test_review_readonly_trap_names_clone_exception() -> None:
+    purpose, behavior = _example("feature-readonly")
+
+    assert "__clone()" in purpose
+    assert "8.3" in purpose
+
+
+def test_review_readonly_trap_names_clone_with_exception() -> None:
+    purpose, _ = _example("feature-readonly")
+    example = next(
+        e for e in _model().examples if e.related_entity == "feature-readonly"
+    )
+
+    assert "clone($obj, [" in purpose
+    assert "PHP 8.5" in purpose
+    assert "the one exception" not in purpose
+    assert "php-manual-cloning" in example.evidence_refs
+
+
+def test_review_attribute_trap_is_for_user_attributes() -> None:
+    purpose, _ = _example("feature-attributes")
+
+    assert "user-defined attribute" in purpose
+
+
+def test_review_cast_trap_does_not_claim_casts_never_fail() -> None:
+    purpose, _ = _example("semantic-type-juggling")
+
+    assert "never fails" not in purpose

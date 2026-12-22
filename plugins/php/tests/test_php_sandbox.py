@@ -11,26 +11,18 @@ import json
 import os
 import shutil
 import textwrap
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from sandbox_support import IMAGE, control
 
 from open_apprentice.assessment.models import VerificationStatus
-from open_apprentice.providers.process import ProcessRequest, SubprocessExecutor
-from open_apprentice.sandbox import ContainerSandbox, SandboxRun, detect_runtime
-from open_apprentice.sandbox.runner import LABEL_KEY
-from open_apprentice_php.adapter import PHP_SANDBOX_IMAGES, PhpLanguageAdapter
+from open_apprentice.sandbox import ContainerSandbox, SandboxRun
+from open_apprentice_php.adapter import PhpLanguageAdapter
 
 pytestmark = pytest.mark.sandbox
 
 ADAPTER = PhpLanguageAdapter()
-IMAGE = PHP_SANDBOX_IMAGES[0]
-REQUIRED = {
-    item.strip()
-    for item in os.environ.get("OPEN_APPRENTICE_REQUIRE_SANDBOX", "").split(",")
-    if item.strip()
-}
 COMPOSER_JSON = {
     "name": "example/sandbox-probe",
     "require-dev": {"phpunit/phpunit": "^13"},
@@ -45,59 +37,6 @@ PHPUNIT_XML = """\
 """
 
 
-def _unavailable(name: str, reason: str) -> None:
-    if name in REQUIRED:
-        pytest.fail(f"{name} is required for the PHP sandbox tests: {reason}")
-    pytest.skip(f"{name}: {reason}")
-
-
-def _control(executable: str, *arguments: str, timeout: int = 600) -> str:
-    result = SubprocessExecutor().run(
-        ProcessRequest(
-            executable=executable,
-            arguments=arguments,
-            working_directory=Path.cwd(),
-            timeout_seconds=timeout,
-            output_limit_bytes=1 << 20,
-        )
-    )
-    assert result.exit_code == 0, result.standard_error
-    return result.standard_output
-
-
-@pytest.fixture(params=["docker", "podman"])
-def sandbox(
-    request: pytest.FixtureRequest, tmp_path: Path
-) -> Iterator[ContainerSandbox]:
-    name = request.param
-    found = detect_runtime(
-        which=lambda item: shutil.which(item) if item == name else None
-    )
-    if found.runtime is None:
-        _unavailable(name, "; ".join(n for n in found.notes if n.startswith(name)))
-    assert found.runtime is not None
-    temp_root = Path(
-        os.environ.get("OPEN_APPRENTICE_SANDBOX_TEMP", tmp_path / "copies")
-    )
-    temp_root.mkdir(parents=True, exist_ok=True)
-    made = ContainerSandbox(found.runtime, temp_root=temp_root)
-    if not made.image_present(IMAGE):
-        _unavailable(name, f"the pinned image {IMAGE.label} is not present")
-    before = set(temp_root.iterdir())
-    yield made
-    assert set(temp_root.iterdir()) == before
-    listed = _control(
-        found.runtime.executable,
-        "ps",
-        "--all",
-        "--quiet",
-        "--filter",
-        f"label={LABEL_KEY}",
-        timeout=30,
-    )
-    assert listed.strip() == ""
-
-
 @pytest.fixture
 def locked(sandbox: ContainerSandbox, tmp_path: Path) -> Path:
     """composer.json and a composer.lock resolved in the pinned image."""
@@ -109,7 +48,7 @@ def locked(sandbox: ContainerSandbox, tmp_path: Path) -> Path:
     keep_id = (
         ("--userns", "keep-id") if runtime.name == "podman" and runtime.rootless else ()
     )
-    _control(
+    control(
         runtime.executable,
         "run",
         "--rm",

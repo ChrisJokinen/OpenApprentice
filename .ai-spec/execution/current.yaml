@@ -769,3 +769,17 @@ work_025_php_content_layer1_session:
     - "docs/reviews/php-knowledge-core-0.1.0.md pending maintainer review; FEATURE-045 implemented; WORK-025 in progress; traceability row added."
     - "PR #55 Copilot review (2026-12-22): seven factual findings, each confirmed against php.net and PHP 8.4 on the host, fixed test-first (operator TypeError exceptions, union coercion of numeric strings, namespace import resolution, the 8.4 namespace note, catchable require failure, call_user_func_array() under named arguments, closure bindings that already failed); four evidence records added (87 in all)."
   verification: "pytest -q (plugin installed): 1052 passed, 17 skipped in 563.50s; tests/unit/test_php_content_package.py 24 passed; apprentice content validate content-packages/php valid; ruff check and format --check clean; mypy core plus plugin clean (98 files); validate_repository.py and check_ai_spec.py pass; markdownlint-cli2 0 errors; lychee --offline OK."
+
+work_025_php_content_layer2_session:
+  id: work-025-php-content-layer2-2026-12-22
+  branch: feature/work-025-php-relationships-examples
+  feature: FEATURE-046
+  status: done
+  decisions: "Developer 2026-12-22: examples are both plain illustrations and demonstrations of surprising behavior; relationships and examples ship in one pull request; each example is a standalone script whose // Output: comment is checked in the sandbox. Design and plan approved."
+  done:
+    - "content-packages/php 0.2.0: 44 documented relationships, each paraphrasing a php.net page, with versions where both entities are known; 65 examples, one per entity, for PHP 8.5; evidence php-examples-8514 and two new php.net records; scope and limitations updated."
+    - "plugins/php/tests/php_examples.py parses // Output: blocks, normalizes diagnostics, and summarizes one sandbox run; test_php_example_runs.py runs every example in the pinned PHP 8.5.14 image (CI sandbox job); the shared sandbox fixture moved to plugins/php/tests/conftest.py."
+    - "docs/reviews/php-knowledge-relationships-examples-0.2.0.md pending maintainer review; FEATURE-046 implemented; traceability row added."
+    - "Final review (opus): no Critical; four Important factual findings (strict-mode int for float, string-key spread since 8.1, reference-counting wording, readonly __clone exception) and two regraded minors (user-defined attribute trap, cast wording) fixed test-first; four minors deferred."
+    - "PR #56 Copilot review (developer approved fixing): normalize() now trims only trailing newlines, so unstated leading blank lines fail; the readonly trap names both exceptions (__clone() since 8.3, clone-with since 8.5) and cites php-manual-cloning; both fixed test-first, all 65 examples re-passed in the pinned image."
+  verification: "pytest -q: 1087 passed, 19 skipped in 564.03s after the review fixes (1080 before) (the new sandbox test skips locally, no runtime here); tests/unit/test_php_content_package.py 40 passed; all 65 examples passed in the pinned PHP 8.5.14 image through host Docker; apprentice content validate valid (php-content@0.2.0); ruff check and format clean (237 files); mypy clean (98 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
