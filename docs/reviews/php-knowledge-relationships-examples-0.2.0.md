@@ -1637,7 +1637,7 @@ Evidence: `php-manual-property-hooks`.
 
 #### `feature-readonly`: Readonly properties and classes
 
-Show a readonly property initialized once. Trap: any later write, even from inside the class, throws Error (the one exception, since PHP 8.3, is reinitializing it in \_\_clone()); an object inside a readonly property can still change.
+Show a readonly property initialized once. Trap: any later write, even from inside the class, throws Error (the exceptions are writes to a fresh copy: reinitializing it in \_\_clone() since PHP 8.3, and clone($obj, ['id' => $id]) since PHP 8.5); an object inside a readonly property can still change.
 
 ```php
 <?php
@@ -1674,7 +1674,7 @@ echo $order->id, ' ', count($order->lines), PHP_EOL;
 
 Expected behavior: Changing the initialized id, even inside the class, throws Error; the ArrayObject held by the readonly lines property can still be modified.
 
-Evidence: `php-manual-properties`.
+Evidence: `php-manual-properties`, `php-manual-cloning`.
 
 #### `semantic-late-static-binding`: Static members and late static binding
 
@@ -2638,8 +2638,9 @@ Evidence: `php-manual-gc-refcounting`, `php-manual-gc-collecting-cycles`.
   fetched page states were dropped: mixed as a union, never versus void,
   `<=>` following the `==` rules, late static binding, and generators in
   `IteratorAggregate` (only user notes mention them). The readonly example
-  names the `__clone()` exception the properties page states for 8.3; no
-  relationship for it was added.
+  names the `__clone()` exception the properties page states for 8.3 and
+  the clone-with exception the cloning page states for 8.5; no relationship
+  for either was added.
 - **Facts that start later than both entities.** A relationship's versions
   are the snapshots where both entities are known, so a fact that starts
   later says so in its explanation (for example "Since PHP 8.1" for

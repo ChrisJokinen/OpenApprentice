@@ -635,6 +635,18 @@ def test_review_readonly_trap_names_clone_exception() -> None:
     assert "8.3" in purpose
 
 
+def test_review_readonly_trap_names_clone_with_exception() -> None:
+    purpose, _ = _example("feature-readonly")
+    example = next(
+        e for e in _model().examples if e.related_entity == "feature-readonly"
+    )
+
+    assert "clone($obj, [" in purpose
+    assert "PHP 8.5" in purpose
+    assert "the one exception" not in purpose
+    assert "php-manual-cloning" in example.evidence_refs
+
+
 def test_review_attribute_trap_is_for_user_attributes() -> None:
     purpose, _ = _example("feature-attributes")
 

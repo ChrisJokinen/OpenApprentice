@@ -55,6 +55,14 @@ def test_normalize_keeps_unstated_diagnostic() -> None:
     assert normalize("1\nDeprecated: d in /w/a.php on line 2\n") != normalize("1")
 
 
+def test_normalize_keeps_unstated_leading_blank_line() -> None:
+    assert normalize("\nhello\n") != normalize("hello")
+
+
+def test_normalize_trims_trailing_whitespace() -> None:
+    assert normalize("hello  \n\n") == "hello"
+
+
 def test_parse_runs_reads_each_example() -> None:
     runs = parse_runs(_stream(("a", 0, "one\ntwo"), ("b", 255, "")))
 

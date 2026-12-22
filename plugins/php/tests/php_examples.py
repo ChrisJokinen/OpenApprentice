@@ -68,7 +68,7 @@ def expected_output(code: str) -> str:
 
 
 def normalize(output: str) -> str:
-    """Output as compared: diagnostics without location, whitespace trimmed."""
+    """Output as compared: diagnostics without location, trailing whitespace trimmed."""
     lines = [line.rstrip() for line in output.split("\n")]
     kept: list[str] = []
     for line in lines:
@@ -79,7 +79,7 @@ def normalize(output: str) -> str:
             kept.append(match.group(1))
         else:
             kept.append(line)
-    return "\n".join(kept).strip("\n")
+    return "\n".join(kept).rstrip("\n")
 
 
 def parse_runs(output: str) -> dict[str, tuple[int, str]]:

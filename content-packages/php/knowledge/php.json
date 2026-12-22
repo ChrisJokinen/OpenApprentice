@@ -9803,7 +9803,7 @@
       "example_id": "example-feature-readonly",
       "version_id": "8.5",
       "related_entity": "feature-readonly",
-      "purpose": "Show a readonly property initialized once. Trap: any later write, even from inside the class, throws Error (the one exception, since PHP 8.3, is reinitializing it in __clone()); an object inside a readonly property can still change.",
+      "purpose": "Show a readonly property initialized once. Trap: any later write, even from inside the class, throws Error (the exceptions are writes to a fresh copy: reinitializing it in __clone() since PHP 8.3, and clone($obj, ['id' => $id]) since PHP 8.5); an object inside a readonly property can still change.",
       "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Order\n{\n    public function __construct(\n        public readonly int $id,\n        public readonly ArrayObject $lines,\n    ) {\n    }\n\n    public function renumber(int $id): void\n    {\n        $this->id = $id;\n    }\n}\n\n$order = new Order(1, new ArrayObject());\n\ntry {\n    $order->renumber(2);\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\n$order->lines[] = 'book';\necho $order->id, ' ', count($order->lines), PHP_EOL;\n// Output:\n// Cannot modify readonly property Order::$id\n// 1 1\n",
       "expected_behavior": "Changing the initialized id, even inside the class, throws Error; the ArrayObject held by the readonly lines property can still be modified.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
@@ -9813,7 +9813,8 @@
       "license": "CC-BY-4.0",
       "evidence_refs": [
         "php-examples-8514",
-        "php-manual-properties"
+        "php-manual-properties",
+        "php-manual-cloning"
       ]
     },
     {
