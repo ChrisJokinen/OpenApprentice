@@ -1,0 +1,127 @@
+id: FEATURE-046
+name: "PHP content package, layer 2: relationships and runnable examples"
+status: approved
+approval: approved
+created: "2026-12-22"
+work_item: WORK-025
+
+purpose: >
+  Connect the 65 PHP language-core entities from layer 1 with cited
+  relationships, and give every entity a runnable example checked on the
+  sandbox's PHP 8.5.14. Learners go from beginner to expert, and the
+  developer, who has decades of PHP experience, uses the content as a
+  benchmark. So an example shows how a construct works and, where PHP has
+  a trap, shows the trap and proves it with the output it prints.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-067, Q-068]
+review: "Decided by the developer on 2026-12-22: examples are both plain illustrations and demonstrations of surprising behavior; relationships and examples ship in one pull request (1b); each example is a standalone script whose expected output is written in it and checked in the sandbox (2a). Design approved by the developer on 2026-12-22."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-013]
+  security: [SECURITY-007, SECURITY-009]
+  architecture: [ARCH-005]
+
+approaches: >
+  Delivery: A, two pull requests (relationships as 0.2.0, then examples as
+  0.3.0), as Go was built; B (chosen), one pull request for both, which
+  makes one larger review in fewer cycles. Checking: A (chosen), each
+  example is a standalone PHP script ending in an // Output: comment, and
+  one sandbox run executes them all and compares the printed output, as
+  Go's Example functions are checked; B, one PHPUnit test per example,
+  rejected because it needs Composer in the sandbox and shows learners
+  test code instead of a plain program.
+
+design: >
+  Package php-content 0.2.0, still only knowledge/php.json; the manifest is
+  rewritten with apprentice content manifest. Relationships: about 30 to 40,
+  each a documented technical_dependency, added only where a fetched
+  php.net page states the dependency or contrast (for example readonly
+  properties must be typed, an enum may implement interfaces, Generator
+  implements Iterator, ?T is shorthand for T|null, arrow functions capture
+  by value where closures need use). Each cites that page, its explanation
+  paraphrases it, and its versions are the snapshots in which both
+  entities are known (not unknown or removed). commonly_confused_with is
+  used only where a page contrasts the two entities. No learning_sequence
+  relationship is added (Q-067). requires and depends_on edges are
+  cycle-checked by the model. Examples: exactly one per entity, version
+  8.5, licensed CC-BY-4.0, owned by OpenApprentice contributors, drafted
+  with AI assistance and reviewed by the developer (Q-006). Each code is a
+  complete PHP file beginning with <?php and declare(strict_types=1) unless
+  the example is about coercion, and ending in an // Output: comment that
+  states the exact output. Where the manual documents a trap for the
+  entity (for example foreach by reference leaving the last element
+  aliased, numeric-string comparison, array key coercion, float
+  precision), the example shows the ordinary use and then the trap in the
+  same program, and its purpose says which trap. An expected warning or
+  deprecation is part of the output, so a diagnostic the example does not
+  state fails the check. expected_behavior restates the output in prose.
+  Each example cites its entity's official source and one new evidence
+  record, php-examples-8514, of type behavioral_verification. Check: a
+  sandbox test (pytest -m sandbox, run by the CI sandbox job) writes every
+  example to its own file, runs each with the php CLI in the pinned PHP
+  8.5.14 image in one sandbox run, and compares each output with its
+  // Output: comment; verification_status passed and test_reference name
+  that test. Entity assertion statuses do not change: an example verifies
+  what it shows, not the entity's full semantics. Scope: examples and
+  behavioral verification are no longer not_started, and
+  concepts_and_relationships reflects the added relationships. Review:
+  docs/reviews/php-knowledge-relationships-examples-0.2.0.md lists every
+  relationship with its evidence and every example by entity, in batches
+  the developer approves in the pull request.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. One example per
+  entity: an entity with a trap gets one program that shows the ordinary
+  use and then the trap, rather than two examples. Diagnostics are
+  compared with the file path and line number removed, so an expected
+  output reads "Warning: Undefined variable $x" and does not depend on
+  where the runner put the file; everything else is compared exactly,
+  after trimming trailing whitespace. Examples that need a second file
+  (include and require) or a cycle to collect write it to the system
+  temporary directory at run time. An example that cannot show its entity
+  in printed output (the execution model) prints what the CLI SAPI
+  reports, such as PHP_SAPI. Examples never use the network or the
+  clock's current value, so their output is stable. Relationship
+  confidence is null for documented relationships, as in go.json. The
+  0.1.0 review record stays as it is; the new record covers only layer 2.
+  The sandbox test follows tests/sandbox/test_example_runs.py, with limits
+  sized for one run of about 65 scripts.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.2.0"
+    when: "apprentice content validate runs"
+    then: "it passes, the model validates against the language-knowledge schema, and CI runs it"
+  - id: AC-2
+    given: "each relationship"
+    when: "it is read"
+    then: "it is a documented technical dependency between two modeled entities, cites a php.net page, has an explanation, and lists only snapshots in which both entities are known"
+  - id: AC-3
+    given: "the PHP model"
+    when: "its examples are inspected"
+    then: "every entity has exactly one example for 8.5, licensed CC-BY-4.0 and owned by OpenApprentice contributors, ending in an // Output: comment, citing php-examples-8514 and an official php.net source, with verification status passed and a test reference to the sandbox test"
+  - id: AC-4
+    given: "the examples and the pinned PHP 8.5.14 image"
+    when: "the sandbox test runs them"
+    then: "every example prints exactly its // Output: comment, including any diagnostic it states and no other"
+  - id: AC-5
+    given: "the model's scope"
+    when: "completeness is reported"
+    then: "examples and behavioral verification are no longer not_started, and the notes state that examples verify what they show, not complete semantics"
+  - id: AC-6
+    given: "the review record"
+    when: "the developer reviews the layer"
+    then: "it lists every relationship with its evidence and every example by entity, in batches, and states what was not reviewed"
+
+out_of_scope:
+  - "Examples on PHP 8.0 to 8.4: only the 8.5.14 image is pinned; older behavior stays described in states and change records."
+  - "learning_sequence prerequisites and curricula (layer 4)."
+  - "Standard library and ecosystem entities (layer 3), assessments (layer 5), software engineering competencies (WORK-030)."
+  - "PHP 8.6."
+
+dependencies: [FEATURE-045, FEATURE-044]
+decisions: []
