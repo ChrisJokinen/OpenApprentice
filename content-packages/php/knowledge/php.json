@@ -6669,7 +6669,7 @@
       ],
       "verification_status": "documented",
       "confidence": null,
-      "explanation": "By default PHP coerces a value of the wrong type to a declared scalar type where it can; strict mode, enabled per file, accepts only an exact match and otherwise throws TypeError."
+      "explanation": "By default PHP coerces a value of the wrong type to a declared scalar type where it can; strict mode, enabled per file, accepts only an exact match, except that an int is accepted for float, and otherwise throws TypeError."
     },
     {
       "source_id": "feature-arrow-functions",
@@ -6959,7 +6959,7 @@
       ],
       "verification_status": "documented",
       "confidence": null,
-      "explanation": "Array keys are cast: a decimal-integer string such as \"8\" becomes 8, a float is truncated, and a bool becomes 0 or 1."
+      "explanation": "Array keys are cast: a decimal-integer string such as \"8\" becomes 8, a float is truncated (since PHP 8.1 a float with a fractional part is deprecated as a key), and a bool becomes 0 or 1."
     },
     {
       "source_id": "syntax-destructuring",
@@ -6999,7 +6999,7 @@
       ],
       "verification_status": "documented",
       "confidence": null,
-      "explanation": "An array or Traversable prefixed by ... is expanded in place, with array_merge() semantics: later string keys overwrite earlier ones and integer keys are renumbered."
+      "explanation": "An array or Traversable prefixed by ... is expanded in place, with array_merge() semantics: integer keys are renumbered. Since PHP 8.1 arrays with string keys can be unpacked too, and later string keys overwrite earlier ones."
     },
     {
       "source_id": "syntax-spread-unpacking",
@@ -7120,7 +7120,7 @@
       ],
       "verification_status": "documented",
       "confidence": null,
-      "explanation": "Assigning a variable to another raises the value's reference count instead of copying the container; PHP copies only when it must."
+      "explanation": "The manual's reference-counting page, written for the PHP 5.3 garbage collector, explains that assigning a variable to another raises the value's reference count instead of copying the container, so PHP copies only when it must."
     },
     {
       "source_id": "concept-reference-counting-gc",
@@ -7140,7 +7140,7 @@
       ],
       "verification_status": "documented",
       "confidence": null,
-      "explanation": "Each value container records whether it belongs to a reference set (is_ref) as well as its reference count."
+      "explanation": "The manual's reference-counting page, written for the PHP 5.3 garbage collector, describes each value container as recording whether it belongs to a reference set (is_ref) as well as its reference count."
     },
     {
       "source_id": "feature-static-variables",
@@ -9252,7 +9252,7 @@
       "example_id": "example-semantic-type-juggling",
       "version_id": "8.5",
       "related_entity": "semantic-type-juggling",
-      "purpose": "Show coercion without strict_types: numeric strings in arithmetic and parameters, casts, and union coercion. Traps: the string \"0\" is false, an explicit cast never fails, and a float with a fraction passed to int is deprecated.",
+      "purpose": "Show coercion without strict_types: numeric strings in arithmetic and parameters, casts, and union coercion. Traps: the string \"0\" is false, an (int) cast of a string never throws, and a float with a fraction passed to int is deprecated.",
       "code": "<?php\n// No strict_types: scalar values are coerced where possible.\n\nfunction double(int $n): int\n{\n    return $n * 2;\n}\n\nvar_dump(double('21'));\nvar_dump('5' + 3);\nvar_dump('1.5' + 1);\nvar_dump((bool) '0');\nvar_dump((bool) '0.0');\nvar_dump((int) '12abc');\nvar_dump(double(1.5));\n\ntry {\n    double('abc');\n} catch (TypeError $e) {\n    echo get_class($e), PHP_EOL;\n}\n\nfunction kind(int|float $n): string\n{\n    return get_debug_type($n);\n}\n\necho kind('42'), ' ', kind('42.0'), PHP_EOL;\n// Output:\n// int(42)\n// int(8)\n// float(2.5)\n// bool(false)\n// bool(true)\n// int(12)\n// Deprecated: Implicit conversion from float 1.5 to int loses precision\n// int(2)\n// TypeError\n// int float\n",
       "expected_behavior": "The numeric string \"21\" is accepted for int; \"0\" casts to false while \"0.0\" casts to true; the (int) cast takes the leading digits of \"12abc\" silently; passing 1.5 to an int parameter is deprecated and truncates to 1; a non-numeric string throws TypeError; for int|float, \"42\" becomes int and \"42.0\" float.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
@@ -9803,7 +9803,7 @@
       "example_id": "example-feature-readonly",
       "version_id": "8.5",
       "related_entity": "feature-readonly",
-      "purpose": "Show a readonly property initialized once. Trap: any second write, even from inside the class, throws Error; an object inside a readonly property can still change.",
+      "purpose": "Show a readonly property initialized once. Trap: any later write, even from inside the class, throws Error (the one exception, since PHP 8.3, is reinitializing it in __clone()); an object inside a readonly property can still change.",
       "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Order\n{\n    public function __construct(\n        public readonly int $id,\n        public readonly ArrayObject $lines,\n    ) {\n    }\n\n    public function renumber(int $id): void\n    {\n        $this->id = $id;\n    }\n}\n\n$order = new Order(1, new ArrayObject());\n\ntry {\n    $order->renumber(2);\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n\n$order->lines[] = 'book';\necho $order->id, ' ', count($order->lines), PHP_EOL;\n// Output:\n// Cannot modify readonly property Order::$id\n// 1 1\n",
       "expected_behavior": "Changing the initialized id, even inside the class, throws Error; the ArrayObject held by the readonly lines property can still be modified.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
@@ -10097,7 +10097,7 @@
       "example_id": "example-feature-attributes",
       "version_id": "8.5",
       "related_entity": "feature-attributes",
-      "purpose": "Show a custom attribute read through Reflection. Trap: an attribute does nothing and is not validated until it is instantiated, so a wrong target fails only at newInstance().",
+      "purpose": "Show a custom attribute read through Reflection. Trap: a user-defined attribute does nothing and is not validated until it is instantiated, so a wrong target fails only at newInstance().",
       "code": "<?php\ndeclare(strict_types=1);\n\n#[Attribute(Attribute::TARGET_PROPERTY)]\nfinal class Column\n{\n    public function __construct(public string $name, public bool $nullable = false)\n    {\n    }\n}\n\n#[Column('misplaced')]\nfinal class User\n{\n    #[Column('user_name')]\n    public string $name = '';\n\n    #[Column('email', nullable: true)]\n    public ?string $email = null;\n}\n\nforeach ((new ReflectionClass(User::class))->getProperties() as $property) {\n    foreach ($property->getAttributes(Column::class) as $attribute) {\n        $column = $attribute->newInstance();\n        echo $property->getName(), ' -> ', $column->name, $column->nullable ? ' (nullable)' : '', PHP_EOL;\n    }\n}\n\n$onClass = (new ReflectionClass(User::class))->getAttributes()[0];\necho $onClass->getName(), PHP_EOL;\ntry {\n    $onClass->newInstance();\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// name -> user_name\n// email -> email (nullable)\n// Column\n// Attribute \"Column\" cannot target class (allowed targets: property)\n",
       "expected_behavior": "Reflection reads each property's Column and newInstance() builds it with its arguments; the Column placed on the class is listed without complaint, and only instantiating it reports the invalid target.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",

@@ -65,7 +65,7 @@ layer 4.
 | `type-nullable` | uses | `type-null` | 8.0 to 8.5 | `php-manual-type-declarations` | Marking a type nullable with ? lets it accept null as well as the base type. |
 | `type-dnf` | uses | `type-union` | 8.2 to 8.5 | `php-manual-type-declarations` | DNF types, added in PHP 8.2, are what make it possible to combine intersection types with union types. |
 | `type-dnf` | uses | `type-intersection` | 8.2 to 8.5 | `php-manual-type-declarations` | DNF types, added in PHP 8.2, are what make it possible to combine intersection types with union types. |
-| `feature-strict-types` | related_to | `semantic-type-juggling` | 8.0 to 8.5 | `php-manual-type-declarations` | By default PHP coerces a value of the wrong type to a declared scalar type where it can; strict mode, enabled per file, accepts only an exact match and otherwise throws TypeError. |
+| `feature-strict-types` | related_to | `semantic-type-juggling` | 8.0 to 8.5 | `php-manual-type-declarations` | By default PHP coerces a value of the wrong type to a declared scalar type where it can; strict mode, enabled per file, accepts only an exact match, except that an int is accepted for float, and otherwise throws TypeError. |
 | `feature-arrow-functions` | uses | `feature-closures` | 8.0 to 8.5 | `php-manual-arrow-functions` | Arrow functions are a more concise syntax for anonymous functions; both are implemented with the Closure class. |
 | `feature-arrow-functions` | uses | `semantic-variable-scope` | 8.0 to 8.5 | `php-manual-arrow-functions`, `php-manual-variable-scope` | An arrow function captures each parent-scope variable it uses by value, automatically, roughly as if each were listed in use; it cannot change the outer variable. |
 | `feature-closures` | uses | `semantic-variable-scope` | 8.0 to 8.5 | `php-manual-anonymous-functions` | An anonymous function sees parent-scope variables only through use: by value, fixed when the function is defined, or by reference with &. |
@@ -80,16 +80,16 @@ layer 4.
 | `semantic-foreach-by-reference` | uses | `feature-references` | 8.0 to 8.5 | `php-manual-foreach`, `php-manual-references-whatdo` | foreach with &$value assigns each element by reference, and the reference to the last element remains after the loop until it is unset. |
 | `semantic-equality-identity` | uses | `semantic-numeric-strings` | 8.0 to 8.5 | `php-manual-comparison` | With == two numeric strings, or a number and a numeric string, are compared numerically; === and !== compare the type too, so no conversion happens. |
 | `feature-match` | uses | `semantic-equality-identity` | 8.0 to 8.5 | `php-manual-match` | match compares its subject with each arm by identity (===), unlike switch, which compares loosely (==). |
-| `type-array` | uses | `semantic-array-key-coercion` | 8.0 to 8.5 | `php-manual-array` | Array keys are cast: a decimal-integer string such as "8" becomes 8, a float is truncated, and a bool becomes 0 or 1. |
+| `type-array` | uses | `semantic-array-key-coercion` | 8.0 to 8.5 | `php-manual-array` | Array keys are cast: a decimal-integer string such as "8" becomes 8, a float is truncated (since PHP 8.1 a float with a fractional part is deprecated as a key), and a bool becomes 0 or 1. |
 | `syntax-destructuring` | uses | `type-array` | 8.0 to 8.5 | `php-manual-array` | [] or list() destructures an array into variables, by position from index 0 or by key. |
-| `syntax-spread-unpacking` | uses | `type-array` | 8.0 to 8.5 | `php-manual-array` | An array or Traversable prefixed by ... is expanded in place, with array_merge() semantics: later string keys overwrite earlier ones and integer keys are renumbered. |
+| `syntax-spread-unpacking` | uses | `type-array` | 8.0 to 8.5 | `php-manual-array` | An array or Traversable prefixed by ... is expanded in place, with array_merge() semantics: integer keys are renumbered. Since PHP 8.1 arrays with string keys can be unpacked too, and later string keys overwrite earlier ones. |
 | `syntax-spread-unpacking` | uses | `feature-named-arguments` | 8.0 to 8.5 | `php-manual-function-arguments` | When an array is unpacked into a call, its string keys are passed as named arguments. |
 | `feature-default-variadic-parameters` | related_to | `syntax-spread-unpacking` | 8.0 to 8.5 | `php-manual-function-arguments` | The same ... token declares a variadic parameter, which collects arguments into an array, and unpacks an array or Traversable into a call's arguments. |
 | `feature-named-arguments` | related_to | `feature-default-variadic-parameters` | 8.0 to 8.5 | `php-manual-function-arguments` | In a user-defined function, named arguments that match no other parameter are collected by the variadic parameter, with their names as string keys. |
 | `syntax-heredoc-nowdoc` | uses | `feature-string-interpolation` | 8.0 to 8.5 | `php-manual-string` | A heredoc expands variables like a double-quoted string; a nowdoc does no interpolation, like a single-quoted string. |
 | `semantic-copy-on-write` | related_to | `feature-references` | 8.0 to 8.5 | `php-manual-array`, `php-manual-references-whatdo` | Assigning an array copies its value, while assigning by reference shares it; references to elements inside an array are kept in a by-value copy. |
-| `concept-reference-counting-gc` | related_to | `semantic-copy-on-write` | 8.0 to 8.5 | `php-manual-gc-refcounting` | Assigning a variable to another raises the value's reference count instead of copying the container; PHP copies only when it must. |
-| `concept-reference-counting-gc` | related_to | `feature-references` | 8.0 to 8.5 | `php-manual-gc-refcounting` | Each value container records whether it belongs to a reference set (is_ref) as well as its reference count. |
+| `concept-reference-counting-gc` | related_to | `semantic-copy-on-write` | 8.0 to 8.5 | `php-manual-gc-refcounting` | The manual's reference-counting page, written for the PHP 5.3 garbage collector, explains that assigning a variable to another raises the value's reference count instead of copying the container, so PHP copies only when it must. |
+| `concept-reference-counting-gc` | related_to | `feature-references` | 8.0 to 8.5 | `php-manual-gc-refcounting` | The manual's reference-counting page, written for the PHP 5.3 garbage collector, describes each value container as recording whether it belongs to a reference set (is_ref) as well as its reference count. |
 | `feature-static-variables` | uses | `semantic-variable-scope` | 8.0 to 8.5 | `php-manual-variable-scope` | A static variable exists only in a local function scope but keeps its value when execution leaves that scope. |
 | `semantic-variable-scope` | uses | `feature-references` | 8.0 to 8.5 | `php-manual-variable-scope`, `php-manual-references-whatdo` | global $var inside a function creates a reference to the global variable, like $var =& $GLOBALS['var']. |
 | `feature-interfaces` | uses | `feature-property-hooks` | 8.4 to 8.5 | `php-manual-interfaces` | Since PHP 8.4 interfaces may declare properties, stating with get and set whether each must be readable, writable, or both. |
@@ -494,7 +494,7 @@ Evidence: `php-manual-type-declarations`.
 
 #### `semantic-type-juggling`: Type juggling and casts
 
-Show coercion without strict_types: numeric strings in arithmetic and parameters, casts, and union coercion. Traps: the string "0" is false, an explicit cast never fails, and a float with a fraction passed to int is deprecated.
+Show coercion without strict_types: numeric strings in arithmetic and parameters, casts, and union coercion. Traps: the string "0" is false, an (int) cast of a string never throws, and a float with a fraction passed to int is deprecated.
 
 ```php
 <?php
@@ -1637,7 +1637,7 @@ Evidence: `php-manual-property-hooks`.
 
 #### `feature-readonly`: Readonly properties and classes
 
-Show a readonly property initialized once. Trap: any second write, even from inside the class, throws Error; an object inside a readonly property can still change.
+Show a readonly property initialized once. Trap: any later write, even from inside the class, throws Error (the one exception, since PHP 8.3, is reinitializing it in \_\_clone()); an object inside a readonly property can still change.
 
 ```php
 <?php
@@ -2425,7 +2425,7 @@ Evidence: `php-manual-fibers`.
 
 #### `feature-attributes`: Attributes
 
-Show a custom attribute read through Reflection. Trap: an attribute does nothing and is not validated until it is instantiated, so a wrong target fails only at newInstance().
+Show a custom attribute read through Reflection. Trap: a user-defined attribute does nothing and is not validated until it is instantiated, so a wrong target fails only at newInstance().
 
 ```php
 <?php
@@ -2636,9 +2636,18 @@ Evidence: `php-manual-gc-refcounting`, `php-manual-gc-collecting-cycles`.
   shows the ordinary use and then the trap, not two examples.
 - **Relationships only where a page says so.** Candidate links that no
   fetched page states were dropped: mixed as a union, never versus void,
-  `<=>` following the `==` rules, readonly reinitialized in `__clone()`, late
-  static binding, and generators in `IteratorAggregate` (only user notes
-  mention them).
+  `<=>` following the `==` rules, late static binding, and generators in
+  `IteratorAggregate` (only user notes mention them). The readonly example
+  names the `__clone()` exception the properties page states for 8.3; no
+  relationship for it was added.
+- **Facts that start later than both entities.** A relationship's versions
+  are the snapshots where both entities are known, so a fact that starts
+  later says so in its explanation (for example "Since PHP 8.1" for
+  string-key unpacking).
+- **Reference counting.** As in layer 1, the two reference-counting
+  relationships name the manual page's PHP 5.3 origin instead of stating
+  how PHP 7 and later store values, because no fetched page describes that.
+  Please confirm the wording.
 - **`#[\Override]` on methods.** The current manual lists properties (8.5)
   and class constants (8.6) too, so the relationship explanations speak of
   methods, which holds for every modeled version from 8.3.

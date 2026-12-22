@@ -584,3 +584,64 @@ def test_review_php85_closure_binding_already_failed() -> None:
     assert "Still works" not in str(change["compatibility_impact"])
     assert "E_WARNING" in str(change["compatibility_impact"])
     assert "internal class" in str(change["description"])
+
+
+def _relationship(source: str, kind: str, target: str) -> str:
+    for item in _model().relationships:
+        if (item.source_id, item.relationship_type, item.target_id) == (
+            source,
+            kind,
+            target,
+        ):
+            return str(item.explanation)
+    raise AssertionError((source, kind, target))
+
+
+def _example(entity_id: str) -> tuple[str, str]:
+    for item in _model().examples:
+        if item.related_entity == entity_id:
+            return item.purpose, item.expected_behavior
+    raise AssertionError(entity_id)
+
+
+def test_review_strict_types_relationship_names_int_for_float() -> None:
+    text = _relationship("feature-strict-types", "related_to", "semantic-type-juggling")
+
+    assert "int is accepted for float" in text
+
+
+def test_review_string_key_spread_is_scoped_to_8_1() -> None:
+    text = _relationship("syntax-spread-unpacking", "uses", "type-array")
+
+    assert "Since PHP 8.1" in text
+
+
+def test_review_float_key_truncation_names_the_deprecation() -> None:
+    text = _relationship("type-array", "uses", "semantic-array-key-coercion")
+
+    assert "deprecated" in text
+
+
+def test_review_refcounting_relationships_name_the_php_5_3_page() -> None:
+    for target in ("semantic-copy-on-write", "feature-references"):
+        text = _relationship("concept-reference-counting-gc", "related_to", target)
+        assert "PHP 5.3" in text, target
+
+
+def test_review_readonly_trap_names_clone_exception() -> None:
+    purpose, behavior = _example("feature-readonly")
+
+    assert "__clone()" in purpose
+    assert "8.3" in purpose
+
+
+def test_review_attribute_trap_is_for_user_attributes() -> None:
+    purpose, _ = _example("feature-attributes")
+
+    assert "user-defined attribute" in purpose
+
+
+def test_review_cast_trap_does_not_claim_casts_never_fail() -> None:
+    purpose, _ = _example("semantic-type-juggling")
+
+    assert "never fails" not in purpose
