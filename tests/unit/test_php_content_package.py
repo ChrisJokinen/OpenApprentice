@@ -526,10 +526,26 @@ def test_deterministic_check_matches_whole_function_names() -> None:
     assert _uses("see https://example.org", "https://")
 
 
+# random_int's own example calls it, but prints only values that do not depend
+# on the random result (FEATURE-047 builder calls).
+DETERMINISTIC_USES = {("example-api-random-int", "random_int(")}
+
+
 def test_ac3_examples_are_deterministic() -> None:
     for item in _model().examples:
         for token in NONDETERMINISTIC:
+            if (item.example_id, token) in DETERMINISTIC_USES:
+                continue
             assert not _uses(item.code, token), (item.example_id, token)
+
+
+def test_random_int_example_prints_no_random_value() -> None:
+    example = next(
+        e for e in _model().examples if e.example_id == "example-api-random-int"
+    )
+
+    assert "var_dump($roll)" not in example.code
+    assert "echo $roll" not in example.code
 
 
 def test_ac3_purpose_and_behavior_present() -> None:
