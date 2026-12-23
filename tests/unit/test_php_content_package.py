@@ -1,4 +1,4 @@
-"""The in-repository PHP content package, layer 1 (FEATURE-045, WORK-025)."""
+"""The in-repository PHP content package, layers 1 to 3a (FEATURE-045 to 047)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,11 @@ from pathlib import Path
 from open_apprentice.cli import main
 from open_apprentice.content import install_package, validate_package
 from open_apprentice.environment import LocalEnvironment, initialize_environment
-from open_apprentice.knowledge.models import LanguageKnowledge
+from open_apprentice.knowledge.models import (
+    EntityKind,
+    KnowledgeEntity,
+    LanguageKnowledge,
+)
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
@@ -88,11 +92,91 @@ EXPECTED_ENTITIES = frozenset(
     }
 )
 
-UNSTARTED_AREAS = (
-    "standard_library",
-    "apis",
-    "toolchains",
+# FEATURE-047: extensions, tools, and members (name -> extension).
+EXPECTED_PACKAGES = frozenset(
+    f"stdlib-{name}"
+    for name in (
+        "standard",
+        "json",
+        "date",
+        "pcre",
+        "spl",
+        "pdo",
+        "random",
+        "mbstring",
+        "filter",
+        "hash",
+        "uri",
+    )
 )
+EXPECTED_TOOLS = frozenset({"tool-php-cli", "tool-php-ini", "tool-opcache"})
+EXPECTED_MEMBERS = {
+    **dict.fromkeys(
+        (
+            "str_contains",
+            "str_starts_with",
+            "str_ends_with",
+            "strpos",
+            "substr",
+            "str_replace",
+            "explode",
+            "implode",
+            "trim",
+            "sprintf",
+            "htmlspecialchars",
+            "array_map",
+            "array_filter",
+            "array_reduce",
+            "usort",
+            "array_search",
+            "in_array",
+            "array_key_exists",
+            "array_merge",
+            "array_column",
+            "array_is_list",
+            "array_find",
+            "array_first",
+            "array_last",
+            "count",
+            "intdiv",
+            "round",
+            "unserialize",
+            "password_hash",
+            "password_verify",
+            "file_get_contents",
+            "file_put_contents",
+        ),
+        "stdlib-standard",
+    ),
+    **dict.fromkeys(
+        ("json_encode", "json_decode", "json_validate", "JsonSerializable"),
+        "stdlib-json",
+    ),
+    **dict.fromkeys(("DateTimeImmutable", "DateTime", "DateInterval"), "stdlib-date"),
+    **dict.fromkeys(("preg_match", "preg_replace_callback"), "stdlib-pcre"),
+    **dict.fromkeys(
+        (
+            "SplObjectStorage",
+            "SplPriorityQueue",
+            "spl_autoload_register",
+            "LogicException",
+            "RuntimeException",
+        ),
+        "stdlib-spl",
+    ),
+    **dict.fromkeys(("PDO", "PDOStatement"), "stdlib-pdo"),
+    **dict.fromkeys(("Random\\Randomizer", "random_int"), "stdlib-random"),
+    **dict.fromkeys(("mb_strlen", "mb_str_pad"), "stdlib-mbstring"),
+    "filter_var": "stdlib-filter",
+    "hash": "stdlib-hash",
+    "hash_equals": "stdlib-hash",
+    "Uri\\Rfc3986\\Uri": "stdlib-uri",
+}
+LAYER_3A_AREAS = ("standard_library", "apis", "toolchains")
+
+
+def _api_id(name: str) -> str:
+    return "api-" + name.lower().replace("_", "-").replace("\\", "-")
 
 
 def _document() -> dict[str, object]:
@@ -115,7 +199,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.2.0"
+    assert package.label == "php-content@0.3.0"
     assert {item.kind for item in package.files} == {"knowledge"}
 
 
@@ -141,7 +225,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.2.0"
+    assert model.language.metadata_version == "0.3.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -200,11 +284,90 @@ def test_evidence_fields() -> None:
         assert item["license"] == "CC-BY-3.0"
 
 
-def test_scope_declares_unstarted_areas() -> None:
-    areas = {area.area_id: area.status for area in _model().scope.areas}
+def test_l3_scope_reports_standard_library_and_waits_for_3b() -> None:
+    areas = {area.area_id: area for area in _model().scope.areas}
 
-    for area_id in UNSTARTED_AREAS:
-        assert areas[area_id] == "not_started", area_id
+    for area_id in LAYER_3A_AREAS:
+        assert areas[area_id].status == "partially_represented", area_id
+        assert "3b" in areas[area_id].notes, area_id
+
+
+# FEATURE-047 AC-2
+
+
+def _new_entities() -> list[KnowledgeEntity]:
+    kinds = {EntityKind.LIBRARY_PACKAGE, EntityKind.API, EntityKind.TOOLCHAIN}
+    return [entity for entity in _model().entities if entity.kind in kinds]
+
+
+def test_l3_expected_entities_by_kind() -> None:
+    model = _model()
+    by_kind = {
+        kind: {e.entity_id for e in model.entities if e.kind == kind}
+        for kind in (EntityKind.LIBRARY_PACKAGE, EntityKind.API, EntityKind.TOOLCHAIN)
+    }
+
+    assert by_kind[EntityKind.LIBRARY_PACKAGE] == EXPECTED_PACKAGES
+    assert by_kind[EntityKind.TOOLCHAIN] == EXPECTED_TOOLS
+    assert by_kind[EntityKind.API] == {_api_id(name) for name in EXPECTED_MEMBERS}
+
+
+def test_l3_members_name_their_extension_and_signature() -> None:
+    entities = {entity.entity_id: entity for entity in _model().entities}
+
+    for name, package in EXPECTED_MEMBERS.items():
+        entity = entities[_api_id(name)]
+        assert entity.name == name
+        assert entity.package_id == package, name
+        assert entity.signature, name
+        assert entity.signature.startswith(name + "(") or (
+            " class " + name in " " + entity.signature
+            or entity.signature == "interface " + name
+            or entity.signature.startswith("interface " + name + " ")
+        ), name
+        assert entity.category == "standard_library", name
+        assert entity.standard_library is True, name
+
+
+def test_l3_packages_and_tools_fields() -> None:
+    for entity in _new_entities():
+        assert entity.assertion_status == "documented", entity.entity_id
+        if entity.kind == EntityKind.LIBRARY_PACKAGE:
+            assert entity.category == "standard_library", entity.entity_id
+            assert entity.standard_library is True, entity.entity_id
+        if entity.kind == EntityKind.TOOLCHAIN:
+            assert entity.category == "compiler_and_toolchain", entity.entity_id
+            assert entity.tool_role, entity.entity_id
+
+
+def test_l3_unknown_states_name_the_adding_release() -> None:
+    for entity in _new_entities():
+        states = [record.state for record in entity.versions]
+        for record in entity.versions:
+            if record.state == "unknown":
+                assert record.notes, (entity.entity_id, record.version_id)
+                assert record.notes.startswith("Not available before PHP 8."), (
+                    entity.entity_id,
+                    record.version_id,
+                )
+        if "unknown" in states:
+            first = states.index("introduced")
+            assert set(states[:first]) == {"unknown"}, entity.entity_id
+
+
+def test_l3_mbstring_note_says_not_enabled_by_default() -> None:
+    entity = next(e for e in _model().entities if e.entity_id == "stdlib-mbstring")
+
+    assert "not enabled by default" in entity.description
+
+
+# FEATURE-047 AC-4
+
+
+def test_l3_no_examples_for_packages_and_tools() -> None:
+    related = {item.related_entity for item in _model().examples}
+
+    assert not related & (EXPECTED_PACKAGES | EXPECTED_TOOLS)
 
 
 # FEATURE-046 AC-2
@@ -295,8 +458,11 @@ def _output_block(code: str) -> list[str]:
 def test_ac3_every_entity_has_one_example() -> None:
     model = _model()
 
+    without = {EntityKind.LIBRARY_PACKAGE, EntityKind.TOOLCHAIN}
     assert sorted(item.example_id for item in model.examples) == sorted(
-        f"example-{entity.entity_id}" for entity in model.entities
+        f"example-{entity.entity_id}"
+        for entity in model.entities
+        if entity.kind not in without
     )
     for item in model.examples:
         assert item.example_id == f"example-{item.related_entity}"
@@ -402,7 +568,10 @@ def test_ac4_changes_name_modeled_entities_and_versions() -> None:
         assert change.previous_version is None, change.change_id
         assert change.evidence_refs, change.change_id
         for ref in change.evidence_refs:
-            assert "/migration" in urls[ref], (change.change_id, ref)
+            assert urls[ref].startswith("https://www.php.net/"), (change.change_id, ref)
+        if change.affected_entity in EXPECTED_ENTITIES:
+            for ref in change.evidence_refs:
+                assert "/migration" in urls[ref], (change.change_id, ref)
 
 
 def test_ac4_each_release_has_changes() -> None:

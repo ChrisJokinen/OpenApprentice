@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.2.0",
+    "metadata_version": "0.3.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -1572,6 +1572,342 @@
       "verification_method": "The php CLI runs every example in one sandbox run in the pinned PHP 8.5.14 image, and each printed output must equal the example's // Output: comment, with diagnostics compared without file path and line (plugins/php/tests/test_php_example_runs.py). Each example verifies only what it shows.",
       "verification_result": "passed",
       "license": "CC-BY-4.0"
+    },
+    {
+      "evidence_id": "php-manual-book-strings",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_strings",
+      "source_url": "https://www.php.net/manual/en/book.strings.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Strings: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-array",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_array",
+      "source_url": "https://www.php.net/manual/en/book.array.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Arrays: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-json",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_json",
+      "source_url": "https://www.php.net/manual/en/book.json.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "JSON: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-json-installation",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_json_installation",
+      "source_url": "https://www.php.net/manual/en/json.installation.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "JSON installation: the extension is always enabled; before PHP 8.0 it could be disabled with --disable-json.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-80-other",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_80_other",
+      "source_url": "https://www.php.net/manual/en/migration80.other-changes.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.0 migration guide, Other Changes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-datetime",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_datetime",
+      "source_url": "https://www.php.net/manual/en/book.datetime.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Date/Time: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-pcre",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_pcre",
+      "source_url": "https://www.php.net/manual/en/book.pcre.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PCRE: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-spl",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_spl",
+      "source_url": "https://www.php.net/manual/en/book.spl.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "SPL: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-pdo",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_pdo",
+      "source_url": "https://www.php.net/manual/en/book.pdo.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PDO: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-pdo-error-handling",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_pdo_error_handling",
+      "source_url": "https://www.php.net/manual/en/pdo.error-handling.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PDO errors and error handling: the three error modes; PDO::ERRMODE_EXCEPTION is the default since PHP 8.0.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-random",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_random",
+      "source_url": "https://www.php.net/manual/en/book.random.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Random: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-mbstring",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_mbstring",
+      "source_url": "https://www.php.net/manual/en/book.mbstring.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Multibyte String: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-mbstring-installation",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_mbstring_installation",
+      "source_url": "https://www.php.net/manual/en/mbstring.installation.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "mbstring installation: a non-default extension, enabled with --enable-mbstring.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-filter",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_filter",
+      "source_url": "https://www.php.net/manual/en/book.filter.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Filter: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-hash",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_hash",
+      "source_url": "https://www.php.net/manual/en/book.hash.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Hash: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-uri",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_uri",
+      "source_url": "https://www.php.net/manual/en/book.uri.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "URI: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-85-new-classes",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_85_new_classes",
+      "source_url": "https://www.php.net/manual/en/migration85.new-classes.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.5 migration guide, New Classes and Interfaces.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-features-commandline",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_features_commandline",
+      "source_url": "https://www.php.net/manual/en/features.commandline.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Command line usage: the CLI SAPI, its options, I/O streams, interactive shell, and built-in web server.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-configuration-file",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_configuration_file",
+      "source_url": "https://www.php.net/manual/en/configuration.file.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The configuration file: when php.ini is read and where PHP looks for it.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-opcache",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_opcache",
+      "source_url": "https://www.php.net/manual/en/book.opcache.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "OPcache: the manual chapter's introduction and contents.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-opcache-installation",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_opcache_installation",
+      "source_url": "https://www.php.net/manual/en/opcache.installation.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "OPcache installation: always built in and loaded since PHP 8.5; opcache.enable and opcache.enable_cli still decide whether it is active.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
     }
   ],
   "entities": [
@@ -6572,6 +6908,1009 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-standard",
+      "name": "Standard functions",
+      "kind": "library_package",
+      "description": "The functions built into every PHP build for strings, arrays, math, variable handling, files, and password hashing; the manual documents them in its Strings, Arrays, and related chapters.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-strings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-strings"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-strings",
+        "php-manual-book-array"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-json",
+      "name": "JSON",
+      "kind": "library_package",
+      "description": "Encodes PHP values as JSON and decodes JSON text, using a parser written for PHP; it implements a superset of the original JSON specification.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-book-json",
+            "php-migration-80-other",
+            "php-manual-json-installation"
+          ],
+          "notes": "The JSON extension can no longer be disabled; it is part of every PHP build, like the date extension."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-json"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-json"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-json"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-json"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-json"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-json",
+        "php-manual-json-installation",
+        "php-migration-80-other"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-date",
+      "name": "Date and Time",
+      "kind": "library_package",
+      "description": "DateTimeImmutable and the related classes represent dates, times, time zones, and intervals, created from a date/time string or the current time, with methods to modify and format them.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-book-datetime",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "Date errors are reported with Date-specific exceptions and errors (the DateError and DateException hierarchies) instead of warnings and generic exceptions."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-datetime"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-datetime",
+        "php-migration-83-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-pcre",
+      "name": "Regular Expressions (Perl-Compatible)",
+      "kind": "library_package",
+      "description": "Regular expression pattern matching with Perl-compatible syntax and semantics, based on the PCRE2 library.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pcre"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pcre"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pcre"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pcre"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pcre"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pcre"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-pcre"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-spl",
+      "name": "Standard PHP Library (SPL)",
+      "kind": "library_package",
+      "description": "Interfaces and classes for common problems: data structures, generic exceptions, iterators, object-oriented file handling, and autoloading.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-spl"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-spl"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-spl"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-spl"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-spl"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-spl"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-spl"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-pdo",
+      "name": "PHP Data Objects (PDO)",
+      "kind": "library_package",
+      "description": "A consistent interface for accessing databases; each database needs its own PDO driver, such as pdo_sqlite, and PDO itself performs no database functions.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-book-pdo",
+            "php-migration-80-incompatible",
+            "php-manual-pdo-error-handling"
+          ],
+          "notes": "The default error mode changed from silent to exceptions: PDO::ERRMODE_EXCEPTION throws a PDOException on an error."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pdo"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-pdo"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-pdo",
+        "php-manual-pdo-error-handling",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-random",
+      "name": "Random",
+      "kind": "library_package",
+      "description": "Random number generators and functions related to randomness, organised in one extension, with engines and the Random\\Randomizer class.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-random"
+          ],
+          "notes": "Not available before PHP 8.2, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-random"
+          ],
+          "notes": "Not available before PHP 8.2, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-book-random",
+            "php-migration-82-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-random"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-random"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-random"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-random",
+        "php-migration-82-new"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-mbstring",
+      "name": "Multibyte String",
+      "kind": "library_package",
+      "description": "Functions for multibyte character encodings such as UTF-8, where one character may need several bytes. It is a non-default extension: bundled but not enabled by default, so a build enables it with --enable-mbstring.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-book-mbstring",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "The mbstring.func_overload directive, which replaced string functions with multibyte ones, is removed."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-mbstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-mbstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-mbstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-mbstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-mbstring"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-mbstring",
+        "php-manual-mbstring-installation",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-filter",
+      "name": "Data Filtering",
+      "kind": "library_package",
+      "description": "Filters that validate or sanitize data from unknown sources, such as user input from an HTML form.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-filter"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-filter"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-hash",
+      "name": "HASH Message Digest Framework",
+      "kind": "library_package",
+      "description": "Direct or incremental hashing of messages with many algorithms, including HMAC and key derivation with HKDF and PBKDF2.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-hash"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-hash"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "stdlib-uri",
+      "name": "URI",
+      "kind": "library_package",
+      "description": "Parsing and handling of URIs following RFC 3986 and the WHATWG URL Standard.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-uri"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-uri"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-uri"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-uri"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-book-uri"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.5",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-uri",
+        "php-migration-85-new-classes"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "tool-php-cli",
+      "name": "php (CLI SAPI)",
+      "kind": "toolchain",
+      "description": "The command-line server API for running PHP scripts and shell applications. Unlike the CGI SAPI it writes no headers, does not change to the script's directory, and prints plain-text errors; it also offers an interactive shell and a built-in web server.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-features-commandline"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-features-commandline"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-features-commandline"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-features-commandline"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-features-commandline"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-features-commandline"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-features-commandline",
+        "php-manual-cli-differences"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Runs PHP scripts from the command line."
+    },
+    {
+      "entity_id": "tool-php-ini",
+      "name": "php.ini",
+      "kind": "toolchain",
+      "description": "The primary configuration file, read when PHP starts: once for a server module, on every invocation for CGI and CLI. PHP searches the PHPRC environment variable, the working directory (not for CLI), the binary's directory, and the compiled-in path.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-configuration-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-configuration-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-configuration-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-configuration-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-configuration-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-configuration-file"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-configuration-file"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Configures PHP's runtime settings."
+    },
+    {
+      "entity_id": "tool-opcache",
+      "name": "OPcache",
+      "kind": "toolchain",
+      "description": "Stores precompiled script bytecode in shared memory so PHP does not load and parse scripts on each request; opcache.enable and opcache.enable_cli control whether it is active.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-opcache"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-opcache"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-opcache"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-opcache"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-opcache"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-book-opcache",
+            "php-migration-85-incompatible",
+            "php-manual-opcache-installation"
+          ],
+          "notes": "OPcache is always built into the PHP binary and always loaded; loading it with zend_extension emits a warning, and opcache.enable and opcache.enable_cli still decide whether it is active."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-opcache",
+        "php-manual-opcache-installation",
+        "php-migration-85-incompatible"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Caches compiled bytecode to speed up execution."
     }
   ],
   "relationships": [
@@ -9058,6 +10397,128 @@
         "php-migration-85-deprecated"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-stdlib-json-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "stdlib-json",
+      "change_type": "modified",
+      "description": "The JSON extension can no longer be disabled; it is part of every PHP build, like the date extension.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-book-json",
+        "php-migration-80-other",
+        "php-manual-json-installation"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-stdlib-date-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "stdlib-date",
+      "change_type": "behavior_changed",
+      "description": "Date errors are reported with Date-specific exceptions and errors (the DateError and DateException hierarchies) instead of warnings and generic exceptions.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-book-datetime",
+        "php-migration-83-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-stdlib-pdo-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "stdlib-pdo",
+      "change_type": "behavior_changed",
+      "description": "The default error mode changed from silent to exceptions: PDO::ERRMODE_EXCEPTION throws a PDOException on an error.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-book-pdo",
+        "php-migration-80-incompatible",
+        "php-manual-pdo-error-handling"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-stdlib-random-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "stdlib-random",
+      "change_type": "added",
+      "description": "Random is added.",
+      "technical_impact": "Adds a new bundled extension.",
+      "compatibility_impact": "Backward compatible, except for code that declares a class or function the extension adds.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-manual-book-random",
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-stdlib-mbstring-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "stdlib-mbstring",
+      "change_type": "behavior_changed",
+      "description": "The mbstring.func_overload directive, which replaced string functions with multibyte ones, is removed.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-book-mbstring",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-stdlib-uri-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "stdlib-uri",
+      "change_type": "added",
+      "description": "URI is added.",
+      "technical_impact": "Adds a new bundled extension.",
+      "compatibility_impact": "Backward compatible, except for code that declares a class or function the extension adds.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-book-uri",
+        "php-migration-85-new-classes"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-tool-opcache-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "tool-opcache",
+      "change_type": "behavior_changed",
+      "description": "OPcache is always built into the PHP binary and always loaded; loading it with zend_extension emits a warning, and opcache.enable and opcache.enable_cli still decide whether it is active.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-book-opcache",
+        "php-migration-85-incompatible",
+        "php-manual-opcache-installation"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -10210,7 +11671,7 @@
       {
         "area_id": "version_history",
         "status": "partially_represented",
-        "notes": "Snapshots are PHP 8.0 to 8.5. Change records cover the language changes from the 8.0 to 8.5 migration guides that the review record lists for modeled entities; some guide items are not recorded, such as dynamic class constant fetch (8.3) and new without parentheses in a member chain (8.4); standard library, extension, and ini changes are not (layer 3). PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
+        "notes": "Snapshots are PHP 8.0 to 8.5. Change records cover the language changes from the 8.0 to 8.5 migration guides that the review records list for modeled entities, and the standard-library changes that the modeled members' pages and the migration guides state; some guide items are not recorded, such as dynamic class constant fetch (8.3) and new without parentheses in a member chain (8.4), and changes to unmodeled functions and ini settings are not. PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
       },
       {
         "area_id": "fundamental_features",
@@ -10234,18 +11695,18 @@
       },
       {
         "area_id": "standard_library",
-        "status": "not_started",
-        "notes": "Layer 3 of the PHP content package."
+        "status": "partially_represented",
+        "notes": "Eleven bundled extensions (standard, json, date, pcre, spl, pdo, random, mbstring, filter, hash, uri) and the members a working developer calls most, chosen by judgment and reviewed by the maintainer; not an inventory of every function. intl and extensions absent from the pinned image are not modeled. Composer packages and the wider ecosystem are layer 3b."
       },
       {
         "area_id": "apis",
-        "status": "not_started",
-        "notes": "Layer 3 of the PHP content package."
+        "status": "partially_represented",
+        "notes": "Each member records its signature as Reflection renders it on PHP 8.5.14, checked by plugins/php/tests/test_php_signature_runs.py, and its states for PHP 8.0 to 8.5 from the manual's version information, changelogs, and migration guides. Methods of the modeled classes are not modeled separately. Composer, PSR interfaces, and tool APIs are layer 3b."
       },
       {
         "area_id": "toolchains",
-        "status": "not_started",
-        "notes": "Layer 3 (Composer, PHPUnit, and the CLI)."
+        "status": "partially_represented",
+        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm are layer 3b."
       },
       {
         "area_id": "concepts_and_relationships",
@@ -10260,16 +11721,16 @@
       {
         "area_id": "behavioral_verification",
         "status": "partially_represented",
-        "notes": "Each entity's example runs on PHP 8.5.14 and prints exactly its stated output; examples verify what they show, not the entity's complete semantics, so no entity is marked behaviorally verified."
+        "notes": "Each example runs on PHP 8.5.14 and prints exactly its stated output, and each member's signature matches Reflection on PHP 8.5.14; examples verify what they show, not the entity's complete semantics, so no entity is marked behaviorally verified."
       },
       {
         "area_id": "examples",
         "status": "verified_for_selected_scope",
-        "notes": "One example per entity for PHP 8.5, written for OpenApprentice under CC-BY-4.0 and run in the pinned PHP 8.5.14 image; where the manual documents a trap, the example shows it. Examples verify what they show, not complete semantics. PHP 8.0 to 8.4 have no runnable examples."
+        "notes": "One example per language-core entity and per standard-library member for PHP 8.5, written for OpenApprentice under CC-BY-4.0 and run in the pinned PHP 8.5.14 image; where the manual documents a trap, the example shows it. Extensions and tools have no example of their own. Examples verify what they show, not complete semantics. PHP 8.0 to 8.4 have no runnable examples."
       }
     ],
     "limitations": [
-      "This model is an explicitly scoped subset of the PHP language core, not a complete description of PHP.",
+      "This model is an explicitly scoped subset of the PHP language core, standard library, and php.net tooling, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",
