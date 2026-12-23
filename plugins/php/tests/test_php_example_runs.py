@@ -1,6 +1,6 @@
 """The PHP knowledge examples print their stated output on PHP 8.5.14.
 
-FEATURE-046 AC-4. Each example in content-packages/php is written to its own
+FEATURE-046 AC-4 and FEATURE-047 AC-4. Each example in content-packages/php is written to its own
 file, one sandbox run executes all of them with the php CLI in the pinned
 image, and each printed output must equal the example's // Output: comment,
 including any diagnostic it states and no other.
@@ -15,7 +15,7 @@ import pytest
 from php_examples import examples_plan, summarize_examples, write_examples
 
 from open_apprentice.assessment.models import VerificationStatus
-from open_apprentice.knowledge.models import LanguageKnowledge
+from open_apprentice.knowledge.models import EntityKind, LanguageKnowledge
 from open_apprentice.sandbox import ContainerSandbox, SandboxLimits
 
 pytestmark = pytest.mark.sandbox
@@ -27,8 +27,9 @@ MODEL = (
     / "knowledge"
     / "php.json"
 )
-EXAMPLE_COUNT = 65
-# About 65 short scripts run one after another in one container.
+# Library packages and tools are shown by their members' examples.
+WITHOUT_EXAMPLES = {EntityKind.LIBRARY_PACKAGE, EntityKind.TOOLCHAIN}
+# About 120 short scripts run one after another in one container.
 LIMITS = SandboxLimits(wall_seconds=300, runner_timeout_seconds=240)
 
 
@@ -36,7 +37,13 @@ def test_every_example_prints_its_output_in_the_pinned_image(
     sandbox: ContainerSandbox, tmp_path: Path
 ) -> None:
     knowledge = LanguageKnowledge.from_dict(json.loads(MODEL.read_text("utf-8")))
-    assert len(knowledge.examples) == EXAMPLE_COUNT
+    with_examples = {
+        entity.entity_id
+        for entity in knowledge.entities
+        if entity.kind not in WITHOUT_EXAMPLES
+    }
+    assert {example.related_entity for example in knowledge.examples} == with_examples
+    assert len(knowledge.examples) == len(with_examples)
     project = tmp_path / "project"
     expected = write_examples(project, knowledge.examples)
     runner = ContainerSandbox(
@@ -48,6 +55,4 @@ def test_every_example_prints_its_output_in_the_pinned_image(
     assert run.status == VerificationStatus.PASSED, run.diagnostics
     assert run.toolchain_version == "PHP 8.5.14"
     assert run.summary is not None
-    assert set(run.summary.packages) == {
-        example.related_entity for example in knowledge.examples
-    }
+    assert set(run.summary.packages) == with_examples
