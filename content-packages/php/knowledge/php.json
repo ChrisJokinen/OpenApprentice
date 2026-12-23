@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.3.0",
+    "metadata_version": "0.3.1",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -11443,11 +11443,11 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "available",
+          "state": "changed",
           "evidence_refs": [
             "php-manual-fn-json-decode"
           ],
-          "notes": null
+          "notes": "A depth outside the allowed range throws ValueError, where it raised an E_WARNING before."
         },
         {
           "version_id": "8.1",
@@ -12454,7 +12454,7 @@
       "entity_id": "api-pdostatement",
       "name": "PDOStatement",
       "kind": "api",
-      "description": "A prepared statement and, after execution, its result set; bound parameters are sent separately from the SQL, and the statement can be iterated row by row.",
+      "description": "A prepared statement and, after execution, its result set; with native prepared statements the bound parameters are sent separately from the SQL, while PDO emulates prepared statements for drivers that do not support them natively; the statement can be iterated row by row.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -14303,7 +14303,7 @@
       ],
       "verification_status": "documented",
       "confidence": null,
-      "explanation": "SplObjectStorage implements Countable and SeekableIterator."
+      "explanation": "SplObjectStorage implements Countable and Iterator, and SeekableIterator since PHP 8.4."
     },
     {
       "source_id": "api-pdostatement",
@@ -16773,6 +16773,22 @@
       "verification_status": "documented"
     },
     {
+      "change_id": "change-php80-api-json-decode-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-json-decode",
+      "change_type": "behavior_changed",
+      "description": "A depth outside the allowed range throws ValueError, where it raised an E_WARNING before.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-json-decode"
+      ],
+      "verification_status": "documented"
+    },
+    {
       "change_id": "change-php83-api-json-validate-added",
       "language_id": "php",
       "previous_version": null,
@@ -16825,16 +16841,16 @@
       "verification_status": "documented"
     },
     {
-      "change_id": "change-php85-api-datetimeimmutable-modified",
+      "change_id": "change-php85-api-datetimeimmutable-behavior-changed",
       "language_id": "php",
       "previous_version": null,
       "target_version": "8.5",
       "affected_entity": "api-datetimeimmutable",
-      "change_type": "modified",
+      "change_type": "behavior_changed",
       "description": "modify() is marked #[\\NoDiscard], so calling it without using the result emits a warning.",
-      "technical_impact": "Extends an existing standard-library function, class, or extension.",
-      "compatibility_impact": "Backward compatible for existing code.",
-      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
       "evidence_refs": [
         "php-manual-class-datetimeimmutable",
         "php-manual-datetimeimmutable-modify"
@@ -18563,7 +18579,7 @@
       "example_id": "example-api-usort",
       "version_id": "8.5",
       "related_entity": "api-usort",
-      "purpose": "Show usort ordering records with <=>, keeping ties in their original order since PHP 8.0. Trap: usort discards the keys and returns a list.",
+      "purpose": "Show usort ordering records with <=>, keeping ties in their original order since PHP 8.0. Trap: usort sorts the array in place and returns true, not the sorted array; the keys are discarded and renumbered from 0.",
       "code": "<?php\ndeclare(strict_types=1);\n\n$people = ['b' => ['Ann', 30], 'a' => ['Bob', 25], 'c' => ['Cy', 30]];\nusort($people, fn (array $x, array $y): int => $x[1] <=> $y[1]);\necho json_encode($people), PHP_EOL;\n// Output:\n// [[\"Bob\",25],[\"Ann\",30],[\"Cy\",30]]\n",
       "expected_behavior": "Sorts by age; Ann stays before Cy, who compare equal, and the string keys are gone.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
@@ -18750,7 +18766,7 @@
       "example_id": "example-api-intdiv",
       "version_id": "8.5",
       "related_entity": "api-intdiv",
-      "purpose": "Show intdiv truncating toward zero, unlike the / operator, which returns a float. Trap: dividing by zero throws DivisionByZeroError rather than returning a value.",
+      "purpose": "Show intdiv truncating toward zero, unlike the / operator, which gives the float 3.5 for 7 / 2 because the division is not exact (6 / 2 divides evenly and gives the int 3). Trap: dividing by zero throws DivisionByZeroError rather than returning a value.",
       "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(7 / 2);\nvar_dump(intdiv(7, 2));\nvar_dump(intdiv(-7, 2));\ntry {\n    intdiv(1, 0);\n} catch (DivisionByZeroError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// float(3.5)\n// int(3)\n// int(-3)\n// Division by zero\n",
       "expected_behavior": "7 / 2 is the float 3.5; intdiv gives 3 and -3, truncating toward zero, and throws for a zero divisor.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
