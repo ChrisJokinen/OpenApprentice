@@ -21,7 +21,7 @@ on PHP 8.5.14.
   calls most, chosen by judgment. The review is where members are added or
   dropped.
 - 68 change records for these entities, 24 relationships, one
-  example per member (56), and 94 php.net evidence records.
+  example per member (56), and 95 php.net evidence records.
 - Package and metadata version 0.3.0. Standard library, APIs, and toolchains
   are now `partially_represented`; Composer, PSRs, PHPUnit, and static
   analysis are layer 3b.
@@ -250,7 +250,7 @@ States:
 
 - 8.0 changed: Returns an empty string where it returned false, and a null length means to the end of the string.
 
-Example: Show substr with positive and negative offsets. Trap: offsets count bytes, so cutting a multibyte UTF-8 character leaves a partial byte sequence.
+Example: Show substr with positive and negative offsets. Note: offsets count bytes, so cutting a multibyte UTF-8 character leaves a partial byte sequence.
 
 ```php
 <?php
@@ -314,7 +314,7 @@ States:
 
 - 8.0 changed: An empty separator throws ValueError; before, explode() returned false.
 
-Example: Show explode splitting a list, keeping empty pieces. Trap: splitting an empty string gives one empty element, not an empty array; an empty separator throws.
+Example: Show explode splitting a list, keeping empty pieces. Note: splitting an empty string gives one empty element, not an empty array; an empty separator throws.
 
 ```php
 <?php
@@ -822,7 +822,7 @@ States:
 - 8.3 unknown: Not available before PHP 8.4, which introduced it.
 - 8.4 introduced
 
-Example: Show array_find returning the first match. Trap: it returns null both when nothing matches and when the matching value is null.
+Example: Show array_find returning the first match. Note: it returns null both when nothing matches and when the matching value is null.
 
 ```php
 <?php
@@ -1116,7 +1116,7 @@ States:
 
 - available in every snapshot, with no recorded change
 
-Example: Show password_verify accepting the right password and rejecting a wrong one. Trap: hashing the password again and comparing hashes fails, because every hash has a new random salt.
+Example: Show password_verify accepting the right password and rejecting a wrong one. Note: hashing the password again and comparing hashes fails, because every hash has a new random salt.
 
 ```php
 <?php
@@ -1545,7 +1545,7 @@ Evidence: `php-manual-fn-preg-replace-callback`.
 
 #### `api-splobjectstorage`: SplObjectStorage
 
-A map from objects to data, or a set of objects, keyed by object identity; since PHP 8.5 it is used through array access (offsetSet, offsetExists, offsetUnset).
+A map from objects to data, or a set of objects, keyed by object identity, used through array access (offsetSet, offsetExists, offsetUnset); PHP 8.5 deprecates the older attach(), detach(), and contains().
 
 ```text
 class SplObjectStorage implements Countable, SeekableIterator, Traversable, Iterator, Serializable, ArrayAccess
@@ -1671,7 +1671,7 @@ Evidence: `php-manual-fn-spl-autoload-register`, `php-manual-fn-class-exists`, `
 
 #### `api-logicexception`: LogicException
 
-The SPL exception for errors in program logic that the code should fix, such as an invalid argument; InvalidArgumentException, DomainException, LengthException, and OutOfRangeException extend it.
+The SPL exception for errors in program logic that the code should fix, such as an invalid argument; subclasses such as BadFunctionCallException, InvalidArgumentException, DomainException, LengthException, and OutOfRangeException extend it.
 
 ```text
 class LogicException extends Exception implements Throwable, Stringable
@@ -1708,7 +1708,7 @@ var_dump(new OutOfRangeException() instanceof LogicException);
 
 Expected behavior: The InvalidArgumentException is caught as a LogicException, and OutOfRangeException is one too.
 
-Evidence: `php-manual-class-logicexception`, `php-manual-class-invalidargumentexception`, `php-manual-class-outofrangeexception`.
+Evidence: `php-manual-class-logicexception`, `php-manual-class-invalidargumentexception`, `php-manual-class-outofrangeexception`, `php-manual-class-badfunctioncallexception`.
 
 #### `api-runtimeexception`: RuntimeException
 
@@ -1950,7 +1950,7 @@ States:
 - 8.2 unknown: Not available before PHP 8.3, which introduced it.
 - 8.3 introduced
 
-Example: Show mb_str_pad padding to a length in characters. Trap: str_pad() counts bytes, so it adds too little padding to a string with multibyte characters.
+Example: Show mb_str_pad padding to a length in characters. Note: str_pad() counts bytes, so it adds too little padding to a string with multibyte characters.
 
 ```php
 <?php
@@ -2175,9 +2175,12 @@ to the snapshots in which both entities are known.
 - **`random_int`** belongs to the random extension, although it existed in
   the standard functions before 8.2, when the extension was added; its 8.2
   state says so. The extension itself is `unknown` before 8.2.
-- **Traps the pages do not state** are shown as plain behavior, without
-  calling them traps: `SplPriorityQueue` iteration empties the queue, and
-  `class_exists()` runs the autoloader.
+- **Traps the pages do not state** are labelled "Note:" instead of "Trap:"
+  (the final review found five): `substr` and `mb_str_pad` counting bytes,
+  `explode` on an empty string, `array_find` returning null for a null value,
+  and re-hashing a password with `password_hash`. `SplPriorityQueue`
+  iteration emptying the queue and `class_exists()` running the autoloader
+  are shown as plain behavior.
 - **The `Uri` example** catches `\Uri\InvalidUriException` with a leading
   backslash: after `use Uri\Rfc3986\Uri;`, an unqualified
   `Uri\InvalidUriException` resolves through that import, a namespace trap the

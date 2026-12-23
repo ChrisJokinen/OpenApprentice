@@ -2790,6 +2790,22 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-class-badfunctioncallexception",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_badfunctioncallexception",
+      "source_url": "https://www.php.net/manual/en/class.badfunctioncallexception.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "BadFunctionCallException: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-manual-class-runtimeexception",
       "source_type": "official_documentation",
       "source_identifier": "php_manual_class_runtimeexception",
@@ -11995,7 +12011,7 @@
       "entity_id": "api-splobjectstorage",
       "name": "SplObjectStorage",
       "kind": "api",
-      "description": "A map from objects to data, or a set of objects, keyed by object identity; since PHP 8.5 it is used through array access (offsetSet, offsetExists, offsetUnset).",
+      "description": "A map from objects to data, or a set of objects, keyed by object identity, used through array access (offsetSet, offsetExists, offsetUnset); PHP 8.5 deprecates the older attach(), detach(), and contains().",
       "assertion_status": "documented",
       "versions": [
         {
@@ -12216,7 +12232,7 @@
       "entity_id": "api-logicexception",
       "name": "LogicException",
       "kind": "api",
-      "description": "The SPL exception for errors in program logic that the code should fix, such as an invalid argument; InvalidArgumentException, DomainException, LengthException, and OutOfRangeException extend it.",
+      "description": "The SPL exception for errors in program logic that the code should fix, such as an invalid argument; subclasses such as BadFunctionCallException, InvalidArgumentException, DomainException, LengthException, and OutOfRangeException extend it.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -12271,7 +12287,8 @@
       "evidence_refs": [
         "php-manual-class-logicexception",
         "php-manual-class-invalidargumentexception",
-        "php-manual-class-outofrangeexception"
+        "php-manual-class-outofrangeexception",
+        "php-manual-class-badfunctioncallexception"
       ],
       "category": "standard_library",
       "syntax": null,
@@ -18376,7 +18393,7 @@
       "example_id": "example-api-substr",
       "version_id": "8.5",
       "related_entity": "api-substr",
-      "purpose": "Show substr with positive and negative offsets. Trap: offsets count bytes, so cutting a multibyte UTF-8 character leaves a partial byte sequence.",
+      "purpose": "Show substr with positive and negative offsets. Note: offsets count bytes, so cutting a multibyte UTF-8 character leaves a partial byte sequence.",
       "code": "<?php\ndeclare(strict_types=1);\n\necho substr('apprentice', 0, 3), PHP_EOL;\necho substr('apprentice', -4), PHP_EOL;\nvar_dump(substr('abc', 5));\necho bin2hex(substr('é', 0, 1)), PHP_EOL;\n// Output:\n// app\n// tice\n// string(0) \"\"\n// c3\n",
       "expected_behavior": "Prints app and tice, an empty string for an offset past the end, and the single byte c3 of the two-byte é.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
@@ -18410,7 +18427,7 @@
       "example_id": "example-api-explode",
       "version_id": "8.5",
       "related_entity": "api-explode",
-      "purpose": "Show explode splitting a list, keeping empty pieces. Trap: splitting an empty string gives one empty element, not an empty array; an empty separator throws.",
+      "purpose": "Show explode splitting a list, keeping empty pieces. Note: splitting an empty string gives one empty element, not an empty array; an empty separator throws.",
       "code": "<?php\ndeclare(strict_types=1);\n\nprint_r(explode(',', 'a,b,,c'));\nvar_dump(count(explode(',', '')));\ntry {\n    explode('', 'abc');\n} catch (ValueError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// Array\n// (\n//     [0] => a\n//     [1] => b\n//     [2] =>\n//     [3] => c\n// )\n// int(1)\n// explode(): Argument #1 ($separator) must not be empty\n",
       "expected_behavior": "Keeps the empty piece between the two commas, returns one element for an empty string, and throws ValueError for an empty separator.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
@@ -18665,7 +18682,7 @@
       "example_id": "example-api-array-find",
       "version_id": "8.5",
       "related_entity": "api-array-find",
-      "purpose": "Show array_find returning the first match. Trap: it returns null both when nothing matches and when the matching value is null.",
+      "purpose": "Show array_find returning the first match. Note: it returns null both when nothing matches and when the matching value is null.",
       "code": "<?php\ndeclare(strict_types=1);\n\n$ages = ['ann' => 17, 'bob' => 21, 'cy' => 30];\nvar_dump(array_find($ages, fn (int $age): bool => $age >= 18));\nvar_dump(array_find($ages, fn (int $age): bool => $age > 99));\nvar_dump(array_find([null], fn (mixed $value): bool => true));\n// Output:\n// int(21)\n// NULL\n// NULL\n",
       "expected_behavior": "Finds bob's 21, returns null for no match, and also null for a match whose value is null.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
@@ -18801,7 +18818,7 @@
       "example_id": "example-api-password-verify",
       "version_id": "8.5",
       "related_entity": "api-password-verify",
-      "purpose": "Show password_verify accepting the right password and rejecting a wrong one. Trap: hashing the password again and comparing hashes fails, because every hash has a new random salt.",
+      "purpose": "Show password_verify accepting the right password and rejecting a wrong one. Note: hashing the password again and comparing hashes fails, because every hash has a new random salt.",
       "code": "<?php\ndeclare(strict_types=1);\n\n$stored = '$2y$04$o.9xlfQHTT8gLChlyy.PxOMhztKgT9GqP0X5R9x..59MvpQOnyfhW';\nvar_dump(password_verify('correct horse', $stored));\nvar_dump(password_verify('wrong horse', $stored));\nvar_dump(password_hash('correct horse', PASSWORD_BCRYPT) === $stored);\n// Output:\n// bool(true)\n// bool(false)\n// bool(false)\n",
       "expected_behavior": "Verifies the right password, rejects the wrong one, and shows that a fresh hash never equals the stored one.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
@@ -19175,7 +19192,7 @@
       "example_id": "example-api-mb-str-pad",
       "version_id": "8.5",
       "related_entity": "api-mb-str-pad",
-      "purpose": "Show mb_str_pad padding to a length in characters. Trap: str_pad() counts bytes, so it adds too little padding to a string with multibyte characters.",
+      "purpose": "Show mb_str_pad padding to a length in characters. Note: str_pad() counts bytes, so it adds too little padding to a string with multibyte characters.",
       "code": "<?php\ndeclare(strict_types=1);\n\necho '[', str_pad('é', 4, '*'), ']', PHP_EOL;\necho '[', mb_str_pad('é', 4, '*'), ']', PHP_EOL;\necho '[', mb_str_pad('ok', 6, '·', STR_PAD_BOTH), ']', PHP_EOL;\n// Output:\n// [é**]\n// [é***]\n// [··ok··]\n",
       "expected_behavior": "str_pad() treats the two-byte é as two and adds two stars; mb_str_pad() adds three; both-side padding uses a multibyte pad string.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",

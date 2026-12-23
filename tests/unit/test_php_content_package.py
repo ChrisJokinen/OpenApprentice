@@ -464,10 +464,21 @@ COERCIVE_EXAMPLES = frozenset(
 NONDETERMINISTIC = (
     "time(",
     "date(",
+    "gmdate(",
+    "idate(",
+    "getdate(",
+    "localtime(",
+    "mktime(",
+    "gmmktime(",
+    "strtotime(",
     "microtime(",
     "hrtime(",
     "rand(",
     "mt_rand(",
+    "array_rand(",
+    "srand(",
+    "mt_srand(",
+    "lcg_value(",
     "random_int(",
     "random_bytes(",
     "uniqid(",
@@ -551,6 +562,45 @@ def test_deterministic_check_matches_whole_function_names() -> None:
 # random_int's own example calls it, but prints only values that do not depend
 # on the random result (FEATURE-047 builder calls).
 DETERMINISTIC_USES = {("example-api-random-int", "random_int(")}
+
+
+def test_ban_list_still_catches_time_and_random_functions() -> None:
+    for call in ("gmdate('Y')", "array_rand($a)", "mktime(0)", "strtotime('now')"):
+        assert any(_uses(call, token) for token in NONDETERMINISTIC), call
+
+
+# Behavior shown in these examples is real but not stated by the cited page, so
+# their purposes describe it as a note, not as a documented trap.
+UNDOCUMENTED_TRAPS = frozenset(
+    {
+        "api-substr",
+        "api-mb-str-pad",
+        "api-explode",
+        "api-array-find",
+        "api-password-verify",
+    }
+)
+
+
+def test_review_undocumented_behavior_is_not_called_a_trap() -> None:
+    for entity_id in UNDOCUMENTED_TRAPS:
+        purpose, _ = _example(entity_id)
+        assert "Trap:" not in purpose, entity_id
+        assert "Note:" in purpose, entity_id
+
+
+def test_review_logic_exception_lists_subclasses_as_examples() -> None:
+    entity = next(e for e in _model().entities if e.entity_id == "api-logicexception")
+
+    assert "BadFunctionCallException" in entity.description
+    assert "such as" in entity.description
+
+
+def test_review_splobjectstorage_array_access_is_not_new_in_8_5() -> None:
+    entity = next(e for e in _model().entities if e.entity_id == "api-splobjectstorage")
+
+    assert "since PHP 8.5 it is used through array access" not in entity.description
+    assert "deprecat" in entity.description
 
 
 def test_ac3_examples_are_deterministic() -> None:
