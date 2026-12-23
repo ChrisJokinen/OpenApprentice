@@ -13515,7 +13515,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.1 for PHPUnit 8, 9 and 10; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.1 for PHPUnit 8, 9, and 10; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
         },
         {
           "version_id": "8.2",
@@ -13523,7 +13523,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.2 for PHPUnit 8, 9, 10 and 11; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.2 for PHPUnit 8, 9, 10, and 11; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
         },
         {
           "version_id": "8.3",
@@ -13531,7 +13531,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.3 for PHPUnit 8, 9, 10, 11 and 12; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.3 for PHPUnit 8, 9, 10, 11, and 12; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
         },
         {
           "version_id": "8.4",
@@ -13539,7 +13539,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.4 for PHPUnit 8, 9, 10, 11, 12 and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.4 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
         },
         {
           "version_id": "8.5",
@@ -13547,7 +13547,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.5 for PHPUnit 8, 9, 10, 11, 12 and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.5 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
         }
       ],
       "evidence_refs": [
