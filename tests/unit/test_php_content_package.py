@@ -362,6 +362,28 @@ def test_l3_mbstring_note_says_not_enabled_by_default() -> None:
     assert "not enabled by default" in entity.description
 
 
+# FEATURE-047 AC-5
+
+
+def test_l3_relationships_connect_new_entities() -> None:
+    new_ids = (
+        EXPECTED_PACKAGES
+        | EXPECTED_TOOLS
+        | {_api_id(name) for name in EXPECTED_MEMBERS}
+    )
+    touching = [
+        item
+        for item in _model().relationships
+        if item.source_id in new_ids or item.target_id in new_ids
+    ]
+
+    assert len(touching) >= 15
+    assert any(
+        item.source_id in new_ids and item.target_id in EXPECTED_ENTITIES
+        for item in touching
+    )
+
+
 # FEATURE-047 AC-4
 
 

@@ -2918,6 +2918,22 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-random-randomizer-construct",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_random_randomizer_construct",
+      "source_url": "https://www.php.net/manual/en/random-randomizer.construct.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Random\\Randomizer::__construct: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-manual-fn-random-int",
       "source_type": "official_documentation",
       "source_identifier": "php_manual_fn_random_int",
@@ -12550,6 +12566,7 @@
       ],
       "evidence_refs": [
         "php-manual-class-random-randomizer",
+        "php-manual-random-randomizer-construct",
         "php-migration-82-new",
         "php-migration-83-new-functions"
       ],
@@ -13918,6 +13935,478 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "clone makes a shallow copy of the properties, then calls the copy's __clone() method if one is defined."
+    },
+    {
+      "source_id": "api-json-encode",
+      "target_id": "api-jsonserializable",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-jsonserializable"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An object implementing JsonSerializable chooses its JSON representation when json_encode() encodes it."
+    },
+    {
+      "source_id": "api-datetimeimmutable",
+      "target_id": "api-datetime",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-datetime"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "DateTime behaves the same as DateTimeImmutable except that modification methods change the object itself."
+    },
+    {
+      "source_id": "api-strpos",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-strpos"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "strpos() may return 0, which is falsy, or false, so its result must be tested with ===."
+    },
+    {
+      "source_id": "api-array-search",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-search"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "array_search() may return a key such as 0 that is falsy, or false, so its result must be tested with ===."
+    },
+    {
+      "source_id": "api-preg-match",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-match"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "preg_match() returns 0 for no match and false on error, so its result must be tested with ===."
+    },
+    {
+      "source_id": "api-in-array",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-in-array"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "in_array() compares with loose comparison unless strict is true."
+    },
+    {
+      "source_id": "api-password-verify",
+      "target_id": "api-password-hash",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-password-verify"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "password_verify() reads the algorithm, cost, and salt that password_hash() stores in the hash."
+    },
+    {
+      "source_id": "api-json-validate",
+      "target_id": "api-json-decode",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-json-validate"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "If json_validate() returns true, json_decode() decodes the same string with the same depth and flags."
+    },
+    {
+      "source_id": "api-json-decode",
+      "target_id": "api-unserialize",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-unserialize"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The unserialize() page recommends JSON, through json_decode() and json_encode(), for data passed to or from users."
+    },
+    {
+      "source_id": "api-mb-strlen",
+      "target_id": "concept-bytes-vs-multibyte",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-mb-strlen"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "mb_strlen() counts a multibyte character as one."
+    },
+    {
+      "source_id": "api-mb-str-pad",
+      "target_id": "concept-bytes-vs-multibyte",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-mb-str-pad"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "mb_str_pad() pads a multibyte string to a length in characters."
+    },
+    {
+      "source_id": "api-usort",
+      "target_id": "syntax-spaceship",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-usort"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The usort() page shows the spaceship operator as the simplest comparison callback."
+    },
+    {
+      "source_id": "api-random-int",
+      "target_id": "api-random-randomizer",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-random-int"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The random_int() page points to Random\\Randomizer::getInt() for a uniformly selected integer."
+    },
+    {
+      "source_id": "api-logicexception",
+      "target_id": "type-throwable-hierarchy",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-logicexception"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "LogicException extends Exception."
+    },
+    {
+      "source_id": "api-runtimeexception",
+      "target_id": "type-throwable-hierarchy",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-runtimeexception"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "RuntimeException extends Exception."
+    },
+    {
+      "source_id": "api-pdostatement",
+      "target_id": "type-iterator-interfaces",
+      "relationship_type": "implements",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-pdostatement"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PDOStatement implements IteratorAggregate, so a result set can be iterated with foreach."
+    },
+    {
+      "source_id": "api-splpriorityqueue",
+      "target_id": "type-iterator-interfaces",
+      "relationship_type": "implements",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-splpriorityqueue"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "SplPriorityQueue implements Iterator and Countable."
+    },
+    {
+      "source_id": "api-splobjectstorage",
+      "target_id": "type-iterator-interfaces",
+      "relationship_type": "implements",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-splobjectstorage"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "SplObjectStorage implements Countable and SeekableIterator."
+    },
+    {
+      "source_id": "api-pdostatement",
+      "target_id": "api-pdo",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-pdo-prepare"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PDO::prepare() creates the PDOStatement that execute() runs."
+    },
+    {
+      "source_id": "api-pdo",
+      "target_id": "feature-exceptions",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-pdo-error-handling"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.0, PDO's default error mode throws a PDOException on an error."
+    },
+    {
+      "source_id": "api-jsonserializable",
+      "target_id": "feature-interfaces",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-jsonserializable"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "JsonSerializable is an interface with one method, jsonSerialize()."
+    },
+    {
+      "source_id": "tool-opcache",
+      "target_id": "tool-php-ini",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-installation"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "OPcache is configured with php.ini settings such as opcache.memory_consumption and opcache.enable_cli."
+    },
+    {
+      "source_id": "tool-php-cli",
+      "target_id": "concept-sapi",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-features-commandline"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The CLI is a server API (SAPI) for shell applications, with differences from the other SAPIs."
+    },
+    {
+      "source_id": "tool-php-cli",
+      "target_id": "tool-php-ini",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-configuration-file"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The CLI reads php.ini on every invocation, where a server module reads it once at startup."
     }
   ],
   "changes": [
