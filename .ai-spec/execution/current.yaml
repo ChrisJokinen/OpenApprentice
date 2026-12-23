@@ -808,3 +808,15 @@ work_025_php_content_layer3a_copilot_session:
     - "docs/reviews/php-knowledge-stdlib-0.3.0.md describes 0.3.1, with a Corrections in 0.3.1 section; still pending maintainer review."
   verification: "pytest -q: 1118 passed, 21 skipped in 1285.12s (1112 before; the two PHP sandbox tests skip locally, no runtime here); tests/unit/test_php_content_package.py 67 passed (six new tests and the two version tests failed first); from php.json through host Docker in the pinned PHP 8.5.14 image: 121 of 121 examples and 56 of 56 signatures passed; apprentice content validate valid (php-content@0.3.1); ruff check and format clean (241 files); mypy clean (94 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
 
+work_025_php_content_layer3b_session:
+  id: work-025-php-content-layer3b-2026-12-23
+  branch: feature/work-025-php-ecosystem
+  feature: FEATURE-048
+  status: in_progress
+  decisions: "Developer 2026-12-23: the PSRs are the core subset PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18; FEATURE-048 design and plan approved."
+  done:
+    - "content-packages/php 0.4.0: tool-composer, tool-phpunit, tool-phpstan, and tool-psalm (states from each tool's documentation; Psalm unknown on 8.0 and 8.1, which its page does not cover), four Composer concepts, nine PSR concepts, 14 relationships, 19 documentation evidence records retrieved 2026-12-23, and Composer 2.11.4 observed in the pinned image."
+    - "Rulings: phpstan alternative_to psalm and composer-autoload uses spl_autoload_register dropped (no page states them); PSR-12 requires PSR-1; PSR-15 and PSR-18 name their namespace; layer 2 and 3a checks scoped to the earlier layers."
+    - "docs/reviews/php-knowledge-ecosystem-0.4.0.md pending maintainer review; FEATURE-048 implemented; traceability row added."
+  verification: "pending"
+

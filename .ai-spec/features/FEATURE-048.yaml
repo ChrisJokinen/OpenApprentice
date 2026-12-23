@@ -1,6 +1,6 @@
 id: FEATURE-048
 name: "PHP content package, layer 3b: Composer, PSRs, PHPUnit, and static analysis"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-23"
 work_item: WORK-025
