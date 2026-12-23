@@ -783,3 +783,17 @@ work_025_php_content_layer2_session:
     - "Final review (opus): no Critical; four Important factual findings (strict-mode int for float, string-key spread since 8.1, reference-counting wording, readonly __clone exception) and two regraded minors (user-defined attribute trap, cast wording) fixed test-first; four minors deferred."
     - "PR #56 Copilot review (developer approved fixing): normalize() now trims only trailing newlines, so unstated leading blank lines fail; the readonly trap names both exceptions (__clone() since 8.3, clone-with since 8.5) and cites php-manual-cloning; both fixed test-first, all 65 examples re-passed in the pinned image."
   verification: "pytest -q: 1087 passed, 19 skipped in 564.03s after the review fixes (1080 before) (the new sandbox test skips locally, no runtime here); tests/unit/test_php_content_package.py 40 passed; all 65 examples passed in the pinned PHP 8.5.14 image through host Docker; apprentice content validate valid (php-content@0.2.0); ruff check and format clean (237 files); mypy clean (98 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
+
+work_025_php_content_layer3a_session:
+  id: work-025-php-content-layer3a-2026-12-22
+  branch: feature/work-025-php-stdlib
+  feature: FEATURE-047
+  status: done
+  decisions: "Developer 2026-12-22: layer 3 covers php.net plus the core ecosystem (B), the approved layer order stays, and it ships as two pull requests, 3a (php.net standard library and tooling, with runnable examples) then 3b (ecosystem, without runnable examples). Design and plan approved."
+  done:
+    - "content-packages/php 0.3.0: 11 library_package, 3 toolchain, and 56 api entities with PHP 8.0 to 8.5 states, change records, 24 relationships, and one example per member; scope areas standard_library, apis, and toolchains partially_represented."
+    - "plugins/php/tests/php_signatures.py renders signatures with Reflection; test_php_signature_runs.py compares every api entity's signature in the pinned PHP 8.5.14 image (CI sandbox job)."
+    - "docs/reviews/php-knowledge-stdlib-0.3.0.md pending maintainer review; FEATURE-047 implemented; traceability row added."
+    - "Final review (opus): no Critical; two Important (the whole-name ban matcher dropped time and random functions such as gmdate( and array_rand(; five examples called undocumented behavior a trap) and two regraded minors (LogicException subclass list presented as complete; SplObjectStorage array access implied new in 8.5) fixed test-first; minors deferred."
+  verification: "pytest -q: 1112 passed, 21 skipped in 574.71s after the review fixes (1108 before) (the two PHP sandbox tests skip locally, no runtime here); tests/unit/test_php_content_package.py 61 passed; from php.json through host Docker in the pinned PHP 8.5.14 image: 121 of 121 examples and 56 of 56 signatures passed; apprentice content validate valid (php-content@0.3.0); ruff check and format clean (241 files); mypy clean (94 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
+
