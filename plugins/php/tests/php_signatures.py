@@ -25,6 +25,22 @@ MISSING = "<missing>"
 # Rendered forms: see the Global Constraints of FEATURE-047's plan and the
 # review record. Followed by `$names = [...];` and the loop in write_names.
 RENDERER = r"""<?php
+// A string with control characters is written double-quoted with escapes,
+// as the manual writes trim()'s default, so the output stays on one line.
+function oa_escape(string $value): string
+{
+    $named = ["\n" => '\n', "\r" => '\r', "\t" => '\t', "\v" => '\v', "\f" => '\f',
+        '"' => '\"', '\\' => '\\\\', '$' => '\$'];
+    $out = '';
+    foreach (str_split($value) as $char) {
+        $code = ord($char);
+        $out .= $named[$char] ?? ($code < 0x20 || $code === 0x7f
+            ? sprintf('\x%02x', $code)
+            : $char);
+    }
+    return $out;
+}
+
 function oa_value(mixed $value): string
 {
     return match (true) {
@@ -32,6 +48,8 @@ function oa_value(mixed $value): string
         $value === true => 'true',
         $value === false => 'false',
         $value === [] => '[]',
+        is_string($value) && preg_match('/[\x00-\x1f\x7f]/', $value) === 1
+            => '"' . oa_escape($value) . '"',
         is_string($value) => "'" . addcslashes($value, "'\\") . "'",
         default => var_export($value, true),
     };

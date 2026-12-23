@@ -1908,6 +1908,182 @@
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-str-contains",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_str_contains",
+      "source_url": "https://www.php.net/manual/en/function.str-contains.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "str_contains: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-str-starts-with",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_str_starts_with",
+      "source_url": "https://www.php.net/manual/en/function.str-starts-with.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "str_starts_with: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-str-ends-with",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_str_ends_with",
+      "source_url": "https://www.php.net/manual/en/function.str-ends-with.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "str_ends_with: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-strpos",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_strpos",
+      "source_url": "https://www.php.net/manual/en/function.strpos.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "strpos: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-substr",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_substr",
+      "source_url": "https://www.php.net/manual/en/function.substr.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "substr: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-str-replace",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_str_replace",
+      "source_url": "https://www.php.net/manual/en/function.str-replace.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "str_replace: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-explode",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_explode",
+      "source_url": "https://www.php.net/manual/en/function.explode.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "explode: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-implode",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_implode",
+      "source_url": "https://www.php.net/manual/en/function.implode.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "implode: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-trim",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_trim",
+      "source_url": "https://www.php.net/manual/en/function.trim.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "trim: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-sprintf",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_sprintf",
+      "source_url": "https://www.php.net/manual/en/function.sprintf.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "sprintf: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-htmlspecialchars",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_htmlspecialchars",
+      "source_url": "https://www.php.net/manual/en/function.htmlspecialchars.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "htmlspecialchars: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
     }
   ],
   "entities": [
@@ -7911,6 +8087,786 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": "Caches compiled bytecode to speed up execution."
+    },
+    {
+      "entity_id": "api-str-contains",
+      "name": "str_contains",
+      "kind": "api",
+      "description": "Reports whether a string contains a substring, case-sensitively; checking for the empty string always returns true.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-str-contains",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-contains"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-contains"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-contains"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-contains"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-contains"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-str-contains",
+        "php-migration-80-new"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "str_contains(string $haystack, string $needle): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-str-starts-with",
+      "name": "str_starts_with",
+      "kind": "api",
+      "description": "Reports whether a string begins with a substring, case-sensitively; every string starts with the empty string.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-str-starts-with",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-starts-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-starts-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-starts-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-starts-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-starts-with"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-str-starts-with",
+        "php-migration-80-new"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "str_starts_with(string $haystack, string $needle): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-str-ends-with",
+      "name": "str_ends_with",
+      "kind": "api",
+      "description": "Reports whether a string ends with a substring, case-sensitively; every string ends with the empty string.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-str-ends-with",
+            "php-migration-80-new"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-ends-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-ends-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-ends-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-ends-with"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-ends-with"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-str-ends-with",
+        "php-migration-80-new"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "str_ends_with(string $haystack, string $needle): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-strpos",
+      "name": "strpos",
+      "kind": "api",
+      "description": "Returns the byte position of the first occurrence of a substring, counting from 0, or false when it is not found; because 0 is falsy, the result must be compared with ===.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-strpos"
+          ],
+          "notes": "The needle may be an empty string, and an int needle is no longer treated as a character code."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-strpos"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-strpos"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-strpos"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-strpos"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-strpos"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-strpos"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "strpos(string $haystack, string $needle, int $offset = 0): int|false",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-substr",
+      "name": "substr",
+      "kind": "api",
+      "description": "Returns part of a string by byte offset and length; negative values count from the end, and an offset past the end gives an empty string.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-substr"
+          ],
+          "notes": "Returns an empty string where it returned false, and a null length means to the end of the string."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-substr"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-substr"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-substr"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-substr"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-substr"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-substr"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "substr(string $string, int $offset, ?int $length = null): string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-str-replace",
+      "name": "str_replace",
+      "kind": "api",
+      "description": "Replaces every occurrence of a search string, or of each string in an array, with a replacement, and can report the number of replacements; it is case-sensitive.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-str-replace"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-str-replace"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "str_replace(array|string $search, array|string $replace, array|string $subject, &$count = null): array|string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-explode",
+      "name": "explode",
+      "kind": "api",
+      "description": "Splits a string on a separator string into an array; a limit caps the number of pieces, and an empty separator throws ValueError.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-explode"
+          ],
+          "notes": "An empty separator throws ValueError; before, explode() returned false."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-explode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-explode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-explode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-explode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-explode"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-explode"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "explode(string $separator, string $string, int $limit = PHP_INT_MAX): array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-implode",
+      "name": "implode",
+      "kind": "api",
+      "description": "Joins array elements into a string with a separator between them; the separator may be omitted, and since PHP 8.0 it must come first.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-implode",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Passing the separator after the array, deprecated in 7.4, is no longer supported."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-implode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-implode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-implode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-implode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-implode"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-implode",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "implode(array|string $separator, ?array $array = null): string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-trim",
+      "name": "trim",
+      "kind": "api",
+      "description": "Strips whitespace, or a given list of characters, from both ends of a string; the list is a set of single characters, and .. gives a range.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-trim"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-trim"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-trim"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-trim"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-trim"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-trim"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-trim"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "trim(string $string, string $characters = \" \\n\\r\\t\\v\\x00\"): string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-sprintf",
+      "name": "sprintf",
+      "kind": "api",
+      "description": "Returns a string formatted from a format with conversion specifications such as %s, %d, and %.2f, with optional argument numbers, flags, width, and precision.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-sprintf"
+          ],
+          "notes": "No longer returns false: too few arguments throw ArgumentCountError, and an invalid width or precision throws ValueError, where warnings were emitted."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-sprintf"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-sprintf"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-sprintf"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-sprintf"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-sprintf"
+          ],
+          "notes": "A conversion that gives no precision is treated as precision 0 instead of resetting the precision."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-sprintf"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "sprintf(string $format, mixed ...$values): string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-htmlspecialchars",
+      "name": "htmlspecialchars",
+      "kind": "api",
+      "description": "Converts &, <, >, and by default both quote characters to HTML entities so text can be placed in HTML; with double_encode false, existing entities are left alone.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-htmlspecialchars"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-htmlspecialchars",
+            "php-migration-81-incompatible"
+          ],
+          "notes": "The default flags changed from ENT_COMPAT to ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, so a single quote becomes &#039; and malformed UTF-8 is replaced rather than giving an empty string."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-htmlspecialchars"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-htmlspecialchars"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-htmlspecialchars"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-htmlspecialchars"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-htmlspecialchars",
+        "php-migration-81-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "htmlspecialchars(string $string, int $flags = 11, ?string $encoding = null, bool $double_encode = true): string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -10519,6 +11475,171 @@
         "php-manual-opcache-installation"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-str-contains-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-str-contains",
+      "change_type": "added",
+      "description": "str_contains is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-fn-str-contains",
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-str-starts-with-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-str-starts-with",
+      "change_type": "added",
+      "description": "str_starts_with is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-fn-str-starts-with",
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-str-ends-with-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-str-ends-with",
+      "change_type": "added",
+      "description": "str_ends_with is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-fn-str-ends-with",
+        "php-migration-80-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-strpos-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-strpos",
+      "change_type": "behavior_changed",
+      "description": "The needle may be an empty string, and an int needle is no longer treated as a character code.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-strpos"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-substr-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-substr",
+      "change_type": "behavior_changed",
+      "description": "Returns an empty string where it returned false, and a null length means to the end of the string.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-substr"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-explode-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-explode",
+      "change_type": "behavior_changed",
+      "description": "An empty separator throws ValueError; before, explode() returned false.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-explode"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-implode-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-implode",
+      "change_type": "behavior_changed",
+      "description": "Passing the separator after the array, deprecated in 7.4, is no longer supported.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-implode",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-sprintf-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-sprintf",
+      "change_type": "behavior_changed",
+      "description": "No longer returns false: too few arguments throw ArgumentCountError, and an invalid width or precision throws ValueError, where warnings were emitted.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-sprintf"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-api-sprintf-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "api-sprintf",
+      "change_type": "behavior_changed",
+      "description": "A conversion that gives no precision is treated as precision 0 instead of resetting the precision.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-sprintf"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-api-htmlspecialchars-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "api-htmlspecialchars",
+      "change_type": "behavior_changed",
+      "description": "The default flags changed from ENT_COMPAT to ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, so a single quote becomes &#039; and malformed UTF-8 is replaced rather than giving an empty string.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.1, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-htmlspecialchars",
+        "php-migration-81-incompatible"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -11642,6 +12763,193 @@
         "php-examples-8514",
         "php-manual-gc-refcounting",
         "php-manual-gc-collecting-cycles"
+      ]
+    },
+    {
+      "example_id": "example-api-str-contains",
+      "version_id": "8.5",
+      "related_entity": "api-str-contains",
+      "purpose": "Show str_contains finding a substring case-sensitively. Trap: every string contains the empty string, so an empty needle returns true.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(str_contains('apprentice', 'rent'));\nvar_dump(str_contains('apprentice', 'Rent'));\nvar_dump(str_contains('apprentice', ''));\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n",
+      "expected_behavior": "Finds rent, does not find Rent because the check is case-sensitive, and returns true for the empty needle.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-str-contains"
+      ]
+    },
+    {
+      "example_id": "example-api-str-starts-with",
+      "version_id": "8.5",
+      "related_entity": "api-str-starts-with",
+      "purpose": "Show str_starts_with checking a prefix case-sensitively. Trap: an empty prefix always matches.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(str_starts_with('index.php', 'index'));\nvar_dump(str_starts_with('Index.php', 'index'));\nvar_dump(str_starts_with('index.php', ''));\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n",
+      "expected_behavior": "Matches the index prefix, not Index with a capital I, and matches the empty prefix.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-str-starts-with"
+      ]
+    },
+    {
+      "example_id": "example-api-str-ends-with",
+      "version_id": "8.5",
+      "related_entity": "api-str-ends-with",
+      "purpose": "Show str_ends_with checking a file suffix. Trap: an empty suffix always matches, so a check with an empty configured suffix accepts every name.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$suffix = '';\nvar_dump(str_ends_with('report.csv', '.csv'));\nvar_dump(str_ends_with('report.CSV', '.csv'));\nvar_dump(str_ends_with('report.csv', $suffix));\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n",
+      "expected_behavior": "Matches .csv, not .CSV, and matches the empty suffix.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-str-ends-with"
+      ]
+    },
+    {
+      "example_id": "example-api-strpos",
+      "version_id": "8.5",
+      "related_entity": "api-strpos",
+      "purpose": "Show strpos returning a position. Trap: a match at position 0 is falsy, so a loose check reports it as not found; compare with !== false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$position = strpos('php.ini', 'php');\nvar_dump($position);\nif (!$position) {\n    echo 'loose check: not found', PHP_EOL;\n}\nif ($position !== false) {\n    echo 'strict check: found at ', $position, PHP_EOL;\n}\nvar_dump(strpos('php.ini', 'xml'));\n// Output:\n// int(0)\n// loose check: not found\n// strict check: found at 0\n// bool(false)\n",
+      "expected_behavior": "The match is at 0; the loose check wrongly says not found, the strict check finds it, and a missing needle returns false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-strpos"
+      ]
+    },
+    {
+      "example_id": "example-api-substr",
+      "version_id": "8.5",
+      "related_entity": "api-substr",
+      "purpose": "Show substr with positive and negative offsets. Trap: offsets count bytes, so cutting a multibyte UTF-8 character leaves a partial byte sequence.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho substr('apprentice', 0, 3), PHP_EOL;\necho substr('apprentice', -4), PHP_EOL;\nvar_dump(substr('abc', 5));\necho bin2hex(substr('é', 0, 1)), PHP_EOL;\n// Output:\n// app\n// tice\n// string(0) \"\"\n// c3\n",
+      "expected_behavior": "Prints app and tice, an empty string for an offset past the end, and the single byte c3 of the two-byte é.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-substr"
+      ]
+    },
+    {
+      "example_id": "example-api-str-replace",
+      "version_id": "8.5",
+      "related_entity": "api-str-replace",
+      "purpose": "Show str_replace with a count. Trap: with arrays, replacements run in order on the result, so a later search can replace text an earlier replacement produced.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho str_replace('ll', 'LL', 'good golly miss molly', $count), PHP_EOL;\necho $count, PHP_EOL;\necho str_replace(['a', 'b'], ['b', 'c'], 'ab'), PHP_EOL;\n// Output:\n// good goLLy miss moLLy\n// 2\n// cc\n",
+      "expected_behavior": "Replaces both ll and counts 2; then a becomes b and every b becomes c, so ab becomes cc.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-str-replace"
+      ]
+    },
+    {
+      "example_id": "example-api-explode",
+      "version_id": "8.5",
+      "related_entity": "api-explode",
+      "purpose": "Show explode splitting a list, keeping empty pieces. Trap: splitting an empty string gives one empty element, not an empty array; an empty separator throws.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nprint_r(explode(',', 'a,b,,c'));\nvar_dump(count(explode(',', '')));\ntry {\n    explode('', 'abc');\n} catch (ValueError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// Array\n// (\n//     [0] => a\n//     [1] => b\n//     [2] =>\n//     [3] => c\n// )\n// int(1)\n// explode(): Argument #1 ($separator) must not be empty\n",
+      "expected_behavior": "Keeps the empty piece between the two commas, returns one element for an empty string, and throws ValueError for an empty separator.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-explode"
+      ]
+    },
+    {
+      "example_id": "example-api-implode",
+      "version_id": "8.5",
+      "related_entity": "api-implode",
+      "purpose": "Show implode joining values with and without a separator. Trap: the legacy order with the array first throws TypeError since PHP 8.0.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho implode(', ', ['red', 'green', 'blue']), PHP_EOL;\necho implode(['a', 'b', 'c']), PHP_EOL;\ntry {\n    echo implode(['a', 'b'], ', ');\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// red, green, blue\n// abc\n// implode(): Argument #1 ($separator) must be of type string, array given\n",
+      "expected_behavior": "Joins with a comma and a space, joins with nothing when the separator is omitted, and throws TypeError for the array-first order.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-implode"
+      ]
+    },
+    {
+      "example_id": "example-api-trim",
+      "version_id": "8.5",
+      "related_entity": "api-trim",
+      "purpose": "Show trim removing whitespace and chosen characters. Trap: the second argument is a set of characters, not a substring, so trimming '.php' also strips p and h from the start.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(trim(\"  hello\\n\"));\necho trim('xxhixx', 'x'), PHP_EOL;\necho trim('photo.php', '.php'), PHP_EOL;\n// Output:\n// string(5) \"hello\"\n// hi\n// oto\n",
+      "expected_behavior": "Removes the spaces and newline, the x characters, and every p, h, and dot at both ends of photo.php, leaving oto.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-trim"
+      ]
+    },
+    {
+      "example_id": "example-api-sprintf",
+      "version_id": "8.5",
+      "related_entity": "api-sprintf",
+      "purpose": "Show sprintf padding, precision, and argument numbers. Trap: too few arguments throw ArgumentCountError since PHP 8.0.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho sprintf('[%06.2f] [%-5s] [%03d]', 3.14159, 'php', 7), PHP_EOL;\necho sprintf('%2$s %1$s', 'world', 'hello'), PHP_EOL;\ntry {\n    sprintf('%s and %s', 'one');\n} catch (ArgumentCountError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// [003.14] [php  ] [007]\n// hello world\n// 3 arguments are required, 2 given\n",
+      "expected_behavior": "Pads and rounds the float, left-justifies the string, zero-pads the integer, swaps the arguments by number, and throws ArgumentCountError for a missing argument.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-sprintf"
+      ]
+    },
+    {
+      "example_id": "example-api-htmlspecialchars",
+      "version_id": "8.5",
+      "related_entity": "api-htmlspecialchars",
+      "purpose": "Show htmlspecialchars escaping markup, including single quotes by default since PHP 8.1. Trap: escaping already-escaped text encodes the & again unless double_encode is false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho htmlspecialchars(\"<a href='x'>Tom & Jerry</a>\"), PHP_EOL;\necho htmlspecialchars('&amp;'), PHP_EOL;\necho htmlspecialchars('&amp;', double_encode: false), PHP_EOL;\n// Output:\n// &lt;a href=&#039;x&#039;&gt;Tom &amp; Jerry&lt;/a&gt;\n// &amp;amp;\n// &amp;\n",
+      "expected_behavior": "Escapes the tags, quotes, and ampersand; escapes &amp; a second time by default; and leaves it with double_encode false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-htmlspecialchars"
       ]
     }
   ],

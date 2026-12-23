@@ -1,9 +1,9 @@
 """The PHP knowledge examples print their stated output on PHP 8.5.14.
 
-FEATURE-046 AC-4 and FEATURE-047 AC-4. Each example in content-packages/php is written to its own
-file, one sandbox run executes all of them with the php CLI in the pinned
-image, and each printed output must equal the example's // Output: comment,
-including any diagnostic it states and no other.
+FEATURE-046 AC-4 and FEATURE-047 AC-4. Each example in content-packages/php is
+written to its own file, one sandbox run executes all of them with the php CLI
+in the pinned image, and each printed output must equal the example's
+// Output: comment, including any diagnostic it states and no other.
 """
 
 from __future__ import annotations

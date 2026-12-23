@@ -425,6 +425,10 @@ EXAMPLE_ATTRIBUTION = (
     "Written for OpenApprentice with AI assistance; pending review by "
     "ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md)."
 )
+STDLIB_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md)."
+)
 # Examples about coercion run without strict_types.
 COERCIVE_EXAMPLES = frozenset(
     {
@@ -477,7 +481,12 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        assert item.source_attribution == EXAMPLE_ATTRIBUTION, item.example_id
+        attribution = (
+            EXAMPLE_ATTRIBUTION
+            if item.related_entity in EXPECTED_ENTITIES
+            else STDLIB_EXAMPLE_ATTRIBUTION
+        )
+        assert item.source_attribution == attribution, item.example_id
         assert item.verification_status == "passed", item.example_id
         assert item.test_reference == EXAMPLE_TEST, item.example_id
         assert "php-examples-8514" in item.evidence_refs, item.example_id
