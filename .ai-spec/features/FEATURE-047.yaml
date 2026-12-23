@@ -1,6 +1,6 @@
 id: FEATURE-047
 name: "PHP content package, layer 3a: standard library and php.net tooling"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-22"
 work_item: WORK-025
