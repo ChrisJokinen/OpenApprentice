@@ -175,6 +175,35 @@ EXPECTED_MEMBERS = {
 }
 LAYER_3A_AREAS = ("standard_library", "apis", "toolchains")
 
+# FEATURE-048: layer 3b, the ecosystem.
+LAYER_3B_TOOLS = frozenset(
+    {"tool-composer", "tool-phpunit", "tool-phpstan", "tool-psalm"}
+)
+LAYER_3B_COMPOSER = frozenset(
+    {
+        "concept-composer-json",
+        "concept-composer-lock",
+        "concept-composer-version-constraints",
+        "concept-composer-autoload",
+    }
+)
+LAYER_3B_PSRS = frozenset(
+    f"concept-psr-{number}" for number in (1, 3, 4, 7, 11, 12, 15, 17, 18)
+)
+LAYER_3B_INTERFACE_PSRS = frozenset(
+    f"concept-psr-{number}" for number in (3, 7, 11, 15, 17, 18)
+)
+LAYER_3B = LAYER_3B_TOOLS | LAYER_3B_COMPOSER | LAYER_3B_PSRS
+ECOSYSTEM_PUBLISHERS = {
+    "https://getcomposer.org/": "Composer",
+    "https://www.php-fig.org/": "PHP-FIG",
+    "https://phpunit.de/": "PHPUnit",
+    "https://docs.phpunit.de/": "PHPUnit",
+    "https://phpstan.org/": "PHPStan",
+    "https://psalm.dev/": "Psalm",
+}
+COMPOSER_OBSERVATION = "php-image-composer-2114"
+
 
 def _api_id(name: str) -> str:
     return "api-" + name.lower().replace("_", "-").replace("\\", "-")
@@ -200,7 +229,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.3.1"
+    assert package.label == "php-content@0.4.0"
     assert {item.kind for item in package.files} == {"knowledge"}
 
 
@@ -226,7 +255,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.3.1"
+    assert model.language.metadata_version == "0.4.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -249,6 +278,8 @@ def test_ac3_every_entity_has_each_snapshot_once() -> None:
 def test_ac3_entities_cite_php_net() -> None:
     urls = _evidence_urls()
     for entity in _model().entities:
+        if entity.entity_id in LAYER_3B:
+            continue
         refs = set(entity.evidence_refs)
         for record in entity.versions:
             refs.update(record.evidence_refs)
@@ -270,9 +301,11 @@ def test_evidence_fields() -> None:
         for item in evidence  # type: ignore[attr-defined]
         if item["source_type"] != "official_documentation"
     ]
-    assert others == ["php-examples-8514"]
+    assert others == ["php-examples-8514", COMPOSER_OBSERVATION]
     for item in evidence:  # type: ignore[attr-defined]
         if item["source_type"] != "official_documentation":
+            continue
+        if not item["source_url"].startswith("https://www.php.net/"):
             continue
         assert item["publisher"] == "The PHP Documentation Group"
         assert item["source_url"].startswith("https://www.php.net/")
@@ -285,12 +318,11 @@ def test_evidence_fields() -> None:
         assert item["license"] == "CC-BY-3.0"
 
 
-def test_l3_scope_reports_standard_library_and_waits_for_3b() -> None:
+def test_l3_scope_reports_standard_library() -> None:
     areas = {area.area_id: area for area in _model().scope.areas}
 
     for area_id in LAYER_3A_AREAS:
         assert areas[area_id].status == "partially_represented", area_id
-        assert "3b" in areas[area_id].notes, area_id
 
 
 # FEATURE-047 AC-2
@@ -298,7 +330,11 @@ def test_l3_scope_reports_standard_library_and_waits_for_3b() -> None:
 
 def _new_entities() -> list[KnowledgeEntity]:
     kinds = {EntityKind.LIBRARY_PACKAGE, EntityKind.API, EntityKind.TOOLCHAIN}
-    return [entity for entity in _model().entities if entity.kind in kinds]
+    return [
+        entity
+        for entity in _model().entities
+        if entity.kind in kinds and entity.entity_id not in LAYER_3B
+    ]
 
 
 def test_l3_expected_entities_by_kind() -> None:
@@ -309,7 +345,7 @@ def test_l3_expected_entities_by_kind() -> None:
     }
 
     assert by_kind[EntityKind.LIBRARY_PACKAGE] == EXPECTED_PACKAGES
-    assert by_kind[EntityKind.TOOLCHAIN] == EXPECTED_TOOLS
+    assert by_kind[EntityKind.TOOLCHAIN] == EXPECTED_TOOLS | LAYER_3B_TOOLS
     assert by_kind[EntityKind.API] == {_api_id(name) for name in EXPECTED_MEMBERS}
 
 
@@ -420,8 +456,11 @@ def test_ac2_relationships_are_documented_dependencies() -> None:
         assert item.target_id in entity_ids, name
         assert item.source_id != item.target_id, name
         assert item.evidence_refs, name
+        hosts = ("https://www.php.net/",)
+        if item.source_id in LAYER_3B or item.target_id in LAYER_3B:
+            hosts = tuple(ECOSYSTEM_PUBLISHERS)
         for ref in item.evidence_refs:
-            assert urls[ref].startswith("https://www.php.net/"), (name, ref)
+            assert urls[ref].startswith(hosts), (name, ref)
 
 
 def test_ac2_relationship_versions_have_both_entities() -> None:
@@ -500,7 +539,7 @@ def test_ac3_every_entity_has_one_example() -> None:
     assert sorted(item.example_id for item in model.examples) == sorted(
         f"example-{entity.entity_id}"
         for entity in model.entities
-        if entity.kind not in without
+        if entity.kind not in without and entity.entity_id not in LAYER_3B
     )
     for item in model.examples:
         assert item.example_id == f"example-{item.related_entity}"
@@ -996,3 +1035,132 @@ def test_copilot_intdiv_does_not_claim_slash_always_floats() -> None:
 
     assert "which returns a float" not in purpose
     assert "6 / 2" in purpose or "evenly" in purpose
+
+
+# FEATURE-048: layer 3b, Composer, PSRs, PHPUnit, and static analysis
+
+
+def _layer_3b_entities() -> dict[str, KnowledgeEntity]:
+    return {e.entity_id: e for e in _model().entities if e.entity_id in LAYER_3B}
+
+
+def test_l3b_expected_entities_by_kind() -> None:
+    entities = _layer_3b_entities()
+
+    assert set(entities) == LAYER_3B
+    for entity_id, entity in entities.items():
+        assert entity.assertion_status == "documented", entity_id
+        if entity_id in LAYER_3B_TOOLS:
+            assert entity.kind == EntityKind.TOOLCHAIN, entity_id
+            assert entity.category == "compiler_and_toolchain", entity_id
+            assert entity.tool_role, entity_id
+        else:
+            assert entity.kind == EntityKind.CONCEPT, entity_id
+            expected = (
+                "abstraction"
+                if entity_id in LAYER_3B_INTERFACE_PSRS
+                else "program_organization"
+            )
+            assert entity.category == expected, entity_id
+
+
+def test_l3b_psr_set_is_the_core_subset() -> None:
+    psrs = {
+        e.entity_id for e in _model().entities if e.entity_id.startswith("concept-psr-")
+    }
+
+    assert psrs == LAYER_3B_PSRS
+
+
+def test_l3b_interface_psrs_name_package_and_interfaces() -> None:
+    entities = _layer_3b_entities()
+
+    for entity_id in LAYER_3B_INTERFACE_PSRS:
+        description = entities[entity_id].description
+        assert "psr/" in description or "Psr\\" in description, entity_id
+        assert "Interface" in description, entity_id
+
+
+def test_l3b_psr_12_names_per_coding_style() -> None:
+    assert "PER Coding Style" in _layer_3b_entities()["concept-psr-12"].description
+
+
+def test_l3b_states_and_notes() -> None:
+    changed = {
+        (change.affected_entity, change.target_version) for change in _model().changes
+    }
+    for entity_id, entity in _layer_3b_entities().items():
+        assert tuple(r.version_id for r in entity.versions) == SNAPSHOTS, entity_id
+        for record in entity.versions:
+            key = (entity_id, record.version_id)
+            assert record.state in {"available", "unknown", "changed"}, key
+            if record.state == "unknown":
+                assert record.notes, key
+                assert record.notes.startswith("Not stated in the"), key
+            if record.state == "changed":
+                assert key in changed, key
+            if entity_id in LAYER_3B_TOOLS and record.state == "available":
+                assert record.notes, key
+
+
+def test_l3b_evidence_hosts_and_publishers() -> None:
+    evidence = {item.evidence_id: item for item in _model().evidence}
+    refs: set[str] = set()
+    for entity in _layer_3b_entities().values():
+        refs.update(entity.evidence_refs)
+        for record in entity.versions:
+            refs.update(record.evidence_refs)
+
+    for ref in refs - {COMPOSER_OBSERVATION}:
+        item = evidence[ref]
+        assert item.source_type == "official_documentation", ref
+        assert item.retrieved_at, ref
+        hosts = [
+            h for h in ECOSYSTEM_PUBLISHERS if (item.source_url or "").startswith(h)
+        ]
+        assert hosts, (ref, item.source_url)
+        assert item.publisher == ECOSYSTEM_PUBLISHERS[hosts[0]], ref
+
+
+def test_l3b_composer_observed_in_image() -> None:
+    entity = _layer_3b_entities()["tool-composer"]
+    evidence = {item.evidence_id: item for item in _model().evidence}
+
+    assert COMPOSER_OBSERVATION in entity.evidence_refs
+    assert evidence[COMPOSER_OBSERVATION].source_type == "toolchain_observation"
+    assert evidence[COMPOSER_OBSERVATION].toolchain_version == "Composer 2.11.4"
+
+
+def test_l3b_no_examples() -> None:
+    related = {item.related_entity for item in _model().examples}
+
+    assert not related & LAYER_3B
+
+
+def test_l3b_relationships_connect_new_entities() -> None:
+    touching = [
+        item
+        for item in _model().relationships
+        if item.source_id in LAYER_3B or item.target_id in LAYER_3B
+    ]
+    edges = {(i.source_id, i.relationship_type, i.target_id) for i in touching}
+
+    assert len(touching) >= 8
+    assert any(
+        item.source_id in LAYER_3B and item.target_id not in LAYER_3B
+        for item in touching
+    )
+    assert ("concept-composer-autoload", "implements", "concept-psr-4") in edges
+    assert ("concept-psr-17", "depends_on", "concept-psr-7") in edges
+    assert ("concept-psr-12", "requires", "concept-psr-1") in edges
+
+
+def test_l3b_scope_notes() -> None:
+    areas = {area.area_id: area for area in _model().scope.areas}
+
+    for name in ("Composer", "PHPUnit", "PHPStan", "Psalm"):
+        assert name in areas["toolchains"].notes, name
+    assert "PSR" in areas["concepts_and_relationships"].notes
+    assert any("PSR-6" in area.notes for area in areas.values())
+    for area in areas.values():
+        assert "3b" not in area.notes, area.area_id
