@@ -2084,6 +2084,278 @@
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-map",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_map",
+      "source_url": "https://www.php.net/manual/en/function.array-map.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_map: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-filter",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_filter",
+      "source_url": "https://www.php.net/manual/en/function.array-filter.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_filter: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-reduce",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_reduce",
+      "source_url": "https://www.php.net/manual/en/function.array-reduce.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_reduce: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-usort",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_usort",
+      "source_url": "https://www.php.net/manual/en/function.usort.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "usort: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-search",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_search",
+      "source_url": "https://www.php.net/manual/en/function.array-search.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_search: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-in-array",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_in_array",
+      "source_url": "https://www.php.net/manual/en/function.in-array.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "in_array: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-key-exists",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_key_exists",
+      "source_url": "https://www.php.net/manual/en/function.array-key-exists.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_key_exists: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-merge",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_merge",
+      "source_url": "https://www.php.net/manual/en/function.array-merge.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_merge: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-column",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_column",
+      "source_url": "https://www.php.net/manual/en/function.array-column.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_column: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-is-list",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_is_list",
+      "source_url": "https://www.php.net/manual/en/function.array-is-list.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_is_list: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-81-new-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_81_new_functions",
+      "source_url": "https://www.php.net/manual/en/migration81.new-functions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.1 migration guide, New Functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-find",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_find",
+      "source_url": "https://www.php.net/manual/en/function.array-find.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_find: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-84-new-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_84_new_functions",
+      "source_url": "https://www.php.net/manual/en/migration84.new-functions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.4 migration guide, New Functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-first",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_first",
+      "source_url": "https://www.php.net/manual/en/function.array-first.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_first: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-85-new-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_85_new_functions",
+      "source_url": "https://www.php.net/manual/en/migration85.new-functions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.5 migration guide, New Functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-array-last",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_array_last",
+      "source_url": "https://www.php.net/manual/en/function.array-last.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "array_last: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-count",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_count",
+      "source_url": "https://www.php.net/manual/en/function.count.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "count: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
     }
   ],
   "entities": [
@@ -8867,6 +9139,998 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "api-array-map",
+      "name": "array_map",
+      "kind": "api",
+      "description": "Returns an array of the callback applied to each element; with one array the keys are kept, with several the result has sequential keys, and a null callback zips the arrays.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-map"
+          ],
+          "notes": "A callback that expects a parameter by reference now gets an E_WARNING."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-map"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-map"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-map"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-map"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-map"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-map"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_map(?callable $callback, array $array, array ...$arrays): array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-filter",
+      "name": "array_filter",
+      "kind": "api",
+      "description": "Returns the elements for which the callback returns true, keeping their keys; without a callback it removes every empty() element, and a mode passes the key or both key and value.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-filter"
+          ],
+          "notes": "The callback may be null. A callback that expects a parameter by reference now gets an E_WARNING."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-filter"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-filter"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-filter"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_filter(array $array, ?callable $callback = null, int $mode = 0): array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-reduce",
+      "name": "array_reduce",
+      "kind": "api",
+      "description": "Reduces an array to one value by calling the callback with the carry and each element; the carry starts as the initial value, which defaults to null.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-reduce"
+          ],
+          "notes": "A callback that expects a parameter by reference now gets an E_WARNING."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-reduce"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-reduce"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-reduce"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-reduce"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-reduce"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-reduce"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_reduce(array $array, callable $callback, mixed $initial = null): mixed",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-usort",
+      "name": "usort",
+      "kind": "api",
+      "description": "Sorts an array in place with a comparison callback that returns an integer less than, equal to, or greater than zero; equal elements keep their order, and the array gets new keys.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-usort"
+          ],
+          "notes": "Sorting is stable: elements that compare equal keep their original order, where the order was undefined before. A callback that expects a parameter by reference now gets an E_WARNING."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-usort"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-usort"
+          ],
+          "notes": "The return type is true; it was bool."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-usort"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-usort"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-usort"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-usort"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "usort(array &$array, callable $callback): true",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-search",
+      "name": "array_search",
+      "kind": "api",
+      "description": "Returns the key of the first element equal to a value, comparing loosely unless strict is true, or false when none matches; because a key can be 0 or '', the result must be compared with ===.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-search"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-search"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-search"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-search"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-search"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-search"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-search"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_search(mixed $needle, array $haystack, bool $strict = false): string|int|false",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-in-array",
+      "name": "in_array",
+      "kind": "api",
+      "description": "Reports whether an array contains a value, using loose comparison unless strict is true; string comparison is case-sensitive.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-in-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-in-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-in-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-in-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-in-array"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-in-array"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-in-array"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "in_array(mixed $needle, array $haystack, bool $strict = false): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-key-exists",
+      "name": "array_key_exists",
+      "kind": "api",
+      "description": "Reports whether an array has a key, even when its value is null, which isset() does not.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-key-exists"
+          ],
+          "notes": "The key may be a bool, float, int, null, resource, or string, and passing an object as the array is no longer supported."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-key-exists"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-key-exists"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-key-exists"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-key-exists"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-key-exists",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Using null as the key is deprecated; use an empty string."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-key-exists",
+        "php-migration-85-deprecated"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_key_exists($key, array $array): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-merge",
+      "name": "array_merge",
+      "kind": "api",
+      "description": "Merges arrays: a later value replaces an earlier one with the same string key, while values with numeric keys are appended and renumbered from zero.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-merge"
+          ],
+          "notes": "An argument that is not an array throws TypeError; before, an E_WARNING was raised and null returned."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-merge"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-merge"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-merge"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-merge"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-merge"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-merge"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_merge(array ...$arrays): array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-column",
+      "name": "array_column",
+      "kind": "api",
+      "description": "Returns the values of one column from an array of rows (arrays or objects), optionally indexed by another column; a null column returns the whole rows.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-array-column"
+          ],
+          "notes": "An object in the index_key column throws TypeError instead of being cast to a string."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-column"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-column"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-column"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-column"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-column"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-column"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_column(array $array, string|int|null $column_key, string|int|null $index_key = null): array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-is-list",
+      "name": "array_is_list",
+      "kind": "api",
+      "description": "Reports whether an array's keys are the consecutive integers 0 to count - 1 in order.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-is-list"
+          ],
+          "notes": "Not available before PHP 8.1, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-array-is-list",
+            "php-migration-81-new-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-is-list"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-is-list"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-is-list"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-is-list"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-is-list",
+        "php-migration-81-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_is_list(array $array): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-find",
+      "name": "array_find",
+      "kind": "api",
+      "description": "Returns the value of the first element for which the callback, given the value and key, returns true, or null when none does.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-find"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-find"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-find"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-find"
+          ],
+          "notes": "Not available before PHP 8.4, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-array-find",
+            "php-migration-84-new-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-array-find"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-find",
+        "php-migration-84-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_find(array $array, callable $callback): mixed",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-first",
+      "name": "array_first",
+      "kind": "api",
+      "description": "Returns the first value of an array in its order, or null for an empty array, without moving the internal pointer.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-first"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-first"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-first"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-first"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-first"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.5",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-first",
+        "php-migration-85-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_first(array $array): mixed",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-array-last",
+      "name": "array_last",
+      "kind": "api",
+      "description": "Returns the last value of an array in its order, or null for an empty array, without moving the internal pointer.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-last"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-last"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-last"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-last"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.4",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-array-last"
+          ],
+          "notes": "Not available before PHP 8.5, which introduced it."
+        },
+        {
+          "version_id": "8.5",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-array-last",
+        "php-migration-85-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "array_last(array $array): mixed",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-count",
+      "name": "count",
+      "kind": "api",
+      "description": "Counts the elements of an array or a Countable object; COUNT_RECURSIVE also counts nested elements.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-count",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "A value that is not an array or Countable throws TypeError, and an invalid mode throws ValueError."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-count"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-count"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-count"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-count"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-count"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-count",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "count(Countable|array $value, int $mode = COUNT_NORMAL): int",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -11640,6 +12904,268 @@
         "php-migration-81-incompatible"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-map-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-map",
+      "change_type": "behavior_changed",
+      "description": "A callback that expects a parameter by reference now gets an E_WARNING.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-array-map"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-filter-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-filter",
+      "change_type": "modified",
+      "description": "The callback may be null.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-fn-array-filter"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-filter-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-filter",
+      "change_type": "behavior_changed",
+      "description": "A callback that expects a parameter by reference now gets an E_WARNING.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-array-filter"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-reduce-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-reduce",
+      "change_type": "behavior_changed",
+      "description": "A callback that expects a parameter by reference now gets an E_WARNING.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-array-reduce"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-usort-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-usort",
+      "change_type": "behavior_changed",
+      "description": "Sorting is stable: elements that compare equal keep their original order, where the order was undefined before.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-usort"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-usort-behavior-changed-2",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-usort",
+      "change_type": "behavior_changed",
+      "description": "A callback that expects a parameter by reference now gets an E_WARNING.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-usort"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-api-usort-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "api-usort",
+      "change_type": "modified",
+      "description": "The return type is true; it was bool.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-manual-fn-usort"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-key-exists-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-key-exists",
+      "change_type": "behavior_changed",
+      "description": "The key may be a bool, float, int, null, resource, or string, and passing an object as the array is no longer supported.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-array-key-exists"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-api-array-key-exists-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "api-array-key-exists",
+      "change_type": "deprecated",
+      "description": "Using null as the key is deprecated; use an empty string.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-manual-fn-array-key-exists",
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-merge-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-merge",
+      "change_type": "behavior_changed",
+      "description": "An argument that is not an array throws TypeError; before, an E_WARNING was raised and null returned.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-array-merge"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-array-column-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-array-column",
+      "change_type": "behavior_changed",
+      "description": "An object in the index_key column throws TypeError instead of being cast to a string.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-array-column"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-api-array-is-list-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "api-array-is-list",
+      "change_type": "added",
+      "description": "array_is_list is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-manual-fn-array-is-list",
+        "php-migration-81-new-functions"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-array-find-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-array-find",
+      "change_type": "added",
+      "description": "array_find is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-manual-fn-array-find",
+        "php-migration-84-new-functions"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-api-array-first-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "api-array-first",
+      "change_type": "added",
+      "description": "array_first is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-fn-array-first",
+        "php-migration-85-new-functions"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-api-array-last-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "api-array-last",
+      "change_type": "added",
+      "description": "array_last is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-fn-array-last",
+        "php-migration-85-new-functions"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-count-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-count",
+      "change_type": "behavior_changed",
+      "description": "A value that is not an array or Countable throws TypeError, and an invalid mode throws ValueError.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-count",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -12950,6 +14476,244 @@
       "evidence_refs": [
         "php-examples-8514",
         "php-manual-fn-htmlspecialchars"
+      ]
+    },
+    {
+      "example_id": "example-api-array-map",
+      "version_id": "8.5",
+      "related_entity": "api-array-map",
+      "purpose": "Show array_map over one array and over two. Trap: keys are kept only when exactly one array is passed; a null callback zips arrays into pairs.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho json_encode(array_map(fn (int $n): int => $n * 2, ['a' => 1, 'b' => 2])), PHP_EOL;\necho json_encode(array_map(fn (int $a, int $b): int => $a + $b, ['x' => 1, 'y' => 2], [10, 20])), PHP_EOL;\necho json_encode(array_map(null, [1, 2], ['one', 'two'])), PHP_EOL;\n// Output:\n// {\"a\":2,\"b\":4}\n// [11,22]\n// [[1,\"one\"],[2,\"two\"]]\n",
+      "expected_behavior": "Keeps the keys a and b for one array, numbers the result for two arrays, and pairs the elements when the callback is null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-map"
+      ]
+    },
+    {
+      "example_id": "example-api-array-filter",
+      "version_id": "8.5",
+      "related_entity": "api-array-filter",
+      "purpose": "Show array_filter by value and by key. Trap: keys are preserved, so filtering a list leaves gaps; without a callback, '0' and '' are removed as empty.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$kept = array_filter([10, 0, 7, 0, 3]);\necho json_encode($kept), PHP_EOL;\nvar_dump(array_is_list($kept));\necho json_encode(array_values($kept)), PHP_EOL;\necho json_encode(array_filter(['0', '', 'x', null])), PHP_EOL;\n$byKey = array_filter(['a' => 1, 'b' => 2], fn (string $key): bool => $key !== 'b', ARRAY_FILTER_USE_KEY);\necho json_encode($byKey), PHP_EOL;\n// Output:\n// {\"0\":10,\"2\":7,\"4\":3}\n// bool(false)\n// [10,7,3]\n// {\"2\":\"x\"}\n// {\"a\":1}\n",
+      "expected_behavior": "Keeps keys 0, 2, and 4, so the result is no longer a list until array_values renumbers it; drops '0', '', and null; and filters by key.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-filter"
+      ]
+    },
+    {
+      "example_id": "example-api-array-reduce",
+      "version_id": "8.5",
+      "related_entity": "api-array-reduce",
+      "purpose": "Show array_reduce summing with an initial value. Trap: without an initial value the carry starts as null, so reducing an empty array returns null.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(array_reduce([1, 2, 3], fn (int $carry, int $n): int => $carry + $n, 0));\nvar_dump(array_reduce([], fn (?int $carry, int $n): int => ($carry ?? 0) + $n));\n// Output:\n// int(6)\n// NULL\n",
+      "expected_behavior": "Sums to 6 from 0, and returns null for an empty array with no initial value.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-reduce"
+      ]
+    },
+    {
+      "example_id": "example-api-usort",
+      "version_id": "8.5",
+      "related_entity": "api-usort",
+      "purpose": "Show usort ordering records with <=>, keeping ties in their original order since PHP 8.0. Trap: usort discards the keys and returns a list.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$people = ['b' => ['Ann', 30], 'a' => ['Bob', 25], 'c' => ['Cy', 30]];\nusort($people, fn (array $x, array $y): int => $x[1] <=> $y[1]);\necho json_encode($people), PHP_EOL;\n// Output:\n// [[\"Bob\",25],[\"Ann\",30],[\"Cy\",30]]\n",
+      "expected_behavior": "Sorts by age; Ann stays before Cy, who compare equal, and the string keys are gone.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-usort"
+      ]
+    },
+    {
+      "example_id": "example-api-array-search",
+      "version_id": "8.5",
+      "related_entity": "api-array-search",
+      "purpose": "Show array_search returning a key. Trap: a match at key 0 is falsy, so a loose check reports it as missing; compare with !== false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$queue = ['alice', 'bob'];\n$key = array_search('alice', $queue);\nvar_dump($key);\necho $key ? 'found' : 'loose check: not found', PHP_EOL;\necho $key !== false ? 'strict check: found' : 'not found', PHP_EOL;\nvar_dump(array_search('carol', $queue));\n// Output:\n// int(0)\n// loose check: not found\n// strict check: found\n// bool(false)\n",
+      "expected_behavior": "Finds alice at key 0, which the loose check treats as not found; a missing value gives false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-search"
+      ]
+    },
+    {
+      "example_id": "example-api-in-array",
+      "version_id": "8.5",
+      "related_entity": "api-in-array",
+      "purpose": "Show in_array with and without strict. Trap: the default loose comparison treats numeric strings as numbers and null as equal to ''.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(in_array('10', ['1e1']));\nvar_dump(in_array('10', ['1e1'], true));\nvar_dump(in_array(null, ['']));\nvar_dump(in_array(null, [''], true));\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(false)\n",
+      "expected_behavior": "Loosely, '10' equals '1e1' and null equals ''; with strict true, neither matches.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-in-array"
+      ]
+    },
+    {
+      "example_id": "example-api-array-key-exists",
+      "version_id": "8.5",
+      "related_entity": "api-array-key-exists",
+      "purpose": "Show array_key_exists against isset. Trap: isset() is false for a key whose value is null; and a null key is deprecated since PHP 8.5.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$row = ['email' => null];\nvar_dump(isset($row['email']));\nvar_dump(array_key_exists('email', $row));\nvar_dump(array_key_exists(null, ['' => 1]));\n// Output:\n// bool(false)\n// bool(true)\n// Deprecated: Using null as the key parameter for array_key_exists() is deprecated, use an empty string instead\n// bool(true)\n",
+      "expected_behavior": "isset() reports the null email as unset while array_key_exists finds it; a null key works but emits a deprecation.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-key-exists"
+      ]
+    },
+    {
+      "example_id": "example-api-array-merge",
+      "version_id": "8.5",
+      "related_entity": "api-array-merge",
+      "purpose": "Show array_merge with string and numeric keys. Trap: numeric keys are renumbered and appended, not overwritten; the + union operator keeps the left-hand element for a key instead.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho json_encode(array_merge(['k' => 'a'], ['k' => 'b'])), PHP_EOL;\necho json_encode(array_merge([5 => 'a'], [5 => 'b'])), PHP_EOL;\necho json_encode([5 => 'a'] + [5 => 'b', 6 => 'c']), PHP_EOL;\n// Output:\n// {\"k\":\"b\"}\n// [\"a\",\"b\"]\n// {\"5\":\"a\",\"6\":\"c\"}\n",
+      "expected_behavior": "The later k wins; both values with key 5 are kept and renumbered 0 and 1; the union keeps key 5 from the left and adds key 6.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-merge"
+      ]
+    },
+    {
+      "example_id": "example-api-array-column",
+      "version_id": "8.5",
+      "related_entity": "api-array-column",
+      "purpose": "Show array_column picking a column, indexing it by another, and returning whole rows by id.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$rows = [['id' => 3, 'name' => 'Ann'], ['id' => 7, 'name' => 'Bob']];\necho json_encode(array_column($rows, 'name')), PHP_EOL;\necho json_encode(array_column($rows, 'name', 'id')), PHP_EOL;\necho json_encode(array_column($rows, null, 'id')), PHP_EOL;\n// Output:\n// [\"Ann\",\"Bob\"]\n// {\"3\":\"Ann\",\"7\":\"Bob\"}\n// {\"3\":{\"id\":3,\"name\":\"Ann\"},\"7\":{\"id\":7,\"name\":\"Bob\"}}\n",
+      "expected_behavior": "Lists the names, maps each id to its name, and maps each id to its whole row.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-column"
+      ]
+    },
+    {
+      "example_id": "example-api-array-is-list",
+      "version_id": "8.5",
+      "related_entity": "api-array-is-list",
+      "purpose": "Show array_is_list on lists and non-lists. Trap: unset() leaves a gap, so the array stops being a list.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(array_is_list(['a', 'b']));\nvar_dump(array_is_list([1 => 'a', 0 => 'b']));\n$list = ['a', 'b', 'c'];\nunset($list[1]);\nvar_dump(array_is_list($list));\nvar_dump(array_is_list([]));\n// Output:\n// bool(true)\n// bool(false)\n// bool(false)\n// bool(true)\n",
+      "expected_behavior": "A plain list is a list; keys out of order are not; a list with a gap is not; an empty array is.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-is-list"
+      ]
+    },
+    {
+      "example_id": "example-api-array-find",
+      "version_id": "8.5",
+      "related_entity": "api-array-find",
+      "purpose": "Show array_find returning the first match. Trap: it returns null both when nothing matches and when the matching value is null.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$ages = ['ann' => 17, 'bob' => 21, 'cy' => 30];\nvar_dump(array_find($ages, fn (int $age): bool => $age >= 18));\nvar_dump(array_find($ages, fn (int $age): bool => $age > 99));\nvar_dump(array_find([null], fn (mixed $value): bool => true));\n// Output:\n// int(21)\n// NULL\n// NULL\n",
+      "expected_behavior": "Finds bob's 21, returns null for no match, and also null for a match whose value is null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-find"
+      ]
+    },
+    {
+      "example_id": "example-api-array-first",
+      "version_id": "8.5",
+      "related_entity": "api-array-first",
+      "purpose": "Show array_first. Trap: first means first in order, not the element with key 0.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$array = [1 => 'a', 0 => 'b'];\nvar_dump(array_first($array));\nvar_dump($array[0]);\nvar_dump(array_first([]));\n// Output:\n// string(1) \"a\"\n// string(1) \"b\"\n// NULL\n",
+      "expected_behavior": "Returns a, the first element in order, while key 0 holds b; an empty array gives null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-first"
+      ]
+    },
+    {
+      "example_id": "example-api-array-last",
+      "version_id": "8.5",
+      "related_entity": "api-array-last",
+      "purpose": "Show array_last reading the last value without moving the internal pointer, as end() would.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$stack = ['x', 'y', 'z'];\nvar_dump(array_last($stack));\nvar_dump(current($stack));\nvar_dump(array_last([]));\n// Output:\n// string(1) \"z\"\n// string(1) \"x\"\n// NULL\n",
+      "expected_behavior": "Returns z while the pointer stays on x; an empty array gives null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-array-last"
+      ]
+    },
+    {
+      "example_id": "example-api-count",
+      "version_id": "8.5",
+      "related_entity": "api-count",
+      "purpose": "Show count normally and recursively. Trap: COUNT_RECURSIVE counts the nested arrays themselves as well as their elements; a non-countable value throws TypeError.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$matrix = [[1, 2], [3]];\nvar_dump(count($matrix));\nvar_dump(count($matrix, COUNT_RECURSIVE));\ntry {\n    count('abc');\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// int(2)\n// int(5)\n// count(): Argument #1 ($value) must be of type Countable|array, string given\n",
+      "expected_behavior": "Counts 2 rows, 5 with both rows and their three values, and throws for a string.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-count"
       ]
     }
   ],
