@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.3.1",
+    "metadata_version": "0.4.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -3092,6 +3092,326 @@
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "composer-doc-basic-usage",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_basic_usage",
+      "source_url": "https://getcomposer.org/doc/01-basic-usage.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Composer basic usage: composer.json, require, composer.lock, install and update, and autoloading.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "composer-doc-intro",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_intro",
+      "source_url": "https://getcomposer.org/doc/00-intro.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Composer introduction: dependency management per project, and system requirements.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "composer-doc-schema",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_schema",
+      "source_url": "https://getcomposer.org/doc/04-schema.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The composer.json schema: require, require-dev, platform packages, and autoload.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "composer-doc-versions",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_versions",
+      "source_url": "https://getcomposer.org/doc/articles/versions.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Composer versions and constraints: exact, range, wildcard, tilde, caret, and stability.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "php-fig-per-cs",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_per_cs",
+      "source_url": "https://www.php-fig.org/per/coding-style/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PER Coding Style 3.1: overview and its relation to PSR-12.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-1",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_1",
+      "source_url": "https://www.php-fig.org/psr/psr-1/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-1: Basic Coding Standard, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-11",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_11",
+      "source_url": "https://www.php-fig.org/psr/psr-11/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-11: Container interface, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-12",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_12",
+      "source_url": "https://www.php-fig.org/psr/psr-12/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-12: Extended Coding Style Guide, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-15",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_15",
+      "source_url": "https://www.php-fig.org/psr/psr-15/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-15: HTTP Server Request Handlers, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-17",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_17",
+      "source_url": "https://www.php-fig.org/psr/psr-17/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-17: HTTP Factories, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-18",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_18",
+      "source_url": "https://www.php-fig.org/psr/psr-18/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-18: HTTP Client, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-3",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_3",
+      "source_url": "https://www.php-fig.org/psr/psr-3/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-3: Logger Interface, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-4",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_4",
+      "source_url": "https://www.php-fig.org/psr/psr-4/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-4: Autoloader, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-7",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_7",
+      "source_url": "https://www.php-fig.org/psr/psr-7/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-7: HTTP message interfaces, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-index",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_index",
+      "source_url": "https://www.php-fig.org/psr/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP Standard Recommendations: the index of PSRs by status.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "phpstan-doc-getting-started",
+      "source_type": "official_documentation",
+      "source_identifier": "phpstan_doc_getting_started",
+      "source_url": "https://phpstan.org/user-guide/getting-started",
+      "publisher": "PHPStan",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHPStan getting started: what it does, installation, requirements, and the phpVersion option.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "phpunit-doc-supported-versions",
+      "source_type": "official_documentation",
+      "source_identifier": "phpunit_doc_supported_versions",
+      "source_url": "https://phpunit.de/supported-versions.html",
+      "publisher": "PHPUnit",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Supported versions of PHPUnit: support status and PHP compatibility for each major version, the support policy, and requirements.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "psalm-doc-home",
+      "source_type": "official_documentation",
+      "source_identifier": "psalm_doc_home",
+      "source_url": "https://psalm.dev/docs/",
+      "publisher": "Psalm",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Psalm documentation: what Psalm is.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "psalm-doc-installation",
+      "source_type": "official_documentation",
+      "source_identifier": "psalm_doc_installation",
+      "source_url": "https://psalm.dev/docs/running_psalm/installation/",
+      "publisher": "Psalm",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Psalm installation: requirements and generating a configuration file.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-image-composer-2114",
+      "source_type": "toolchain_observation",
+      "source_identifier": "openapprentice_php_image_composer_version",
+      "source_url": null,
+      "publisher": "OpenApprentice contributors",
+      "applicable_version": "8.5",
+      "toolchain_version": "Composer 2.11.4",
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "composer --version in the pinned image.",
+      "verification_method": "composer --version in the pinned image docker.io/library/composer@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e printed Composer version 2.11.4 and PHP version 8.5.14, on 2026-12-23.",
+      "verification_result": "passed",
+      "license": "CC-BY-4.0"
     }
   ],
   "entities": [
@@ -13101,6 +13421,1216 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "tool-composer",
+      "name": "Composer",
+      "kind": "toolchain",
+      "description": "PHP's dependency manager: a project declares the libraries it needs, and Composer installs them and their own dependencies per project, in a directory such as vendor/, and by default installs nothing globally.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-intro"
+          ],
+          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-intro"
+          ],
+          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-intro"
+          ],
+          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-intro"
+          ],
+          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-intro"
+          ],
+          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-intro",
+            "php-image-composer-2114"
+          ],
+          "notes": "The latest Composer needs PHP 7.2.5 or newer. Composer 2.11.4 runs on PHP 8.5.14 in the pinned image."
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-intro",
+        "php-image-composer-2114"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Manages a project's dependencies and autoloading."
+    },
+    {
+      "entity_id": "tool-phpunit",
+      "name": "PHPUnit",
+      "kind": "toolchain",
+      "description": "The unit testing framework for PHP. Each major version gets bugfix support, then life support, which only keeps it compatible with new PHP versions, then reaches end of life. It needs a 64-bit build of PHP and is supported only when installed per project, as a PHAR or with Composer, not globally.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "phpunit-doc-supported-versions"
+          ],
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.0 for PHPUnit 8 and 9; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "phpunit-doc-supported-versions"
+          ],
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.1 for PHPUnit 8, 9 and 10; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "phpunit-doc-supported-versions"
+          ],
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.2 for PHPUnit 8, 9, 10 and 11; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "phpunit-doc-supported-versions"
+          ],
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.3 for PHPUnit 8, 9, 10, 11 and 12; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "phpunit-doc-supported-versions"
+          ],
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.4 for PHPUnit 8, 9, 10, 11, 12 and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "phpunit-doc-supported-versions"
+          ],
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.5 for PHPUnit 8, 9, 10, 11, 12 and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+        }
+      ],
+      "evidence_refs": [
+        "phpunit-doc-supported-versions"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Runs unit tests."
+    },
+    {
+      "entity_id": "tool-phpstan",
+      "name": "PHPStan",
+      "kind": "toolchain",
+      "description": "A static analyser: it finds bugs in PHP code without running it, by working out the type of every variable and expression and reporting code that cannot work, such as calls to methods that do not exist or values that might be null. It is usually installed with composer require --dev phpstan/phpstan.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "phpstan-doc-getting-started"
+          ],
+          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "phpstan-doc-getting-started"
+          ],
+          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "phpstan-doc-getting-started"
+          ],
+          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "phpstan-doc-getting-started"
+          ],
+          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "phpstan-doc-getting-started"
+          ],
+          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "phpstan-doc-getting-started"
+          ],
+          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+        }
+      ],
+      "evidence_refs": [
+        "phpstan-doc-getting-started"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Analyses code without running it to find type errors and other bugs."
+    },
+    {
+      "entity_id": "tool-psalm",
+      "name": "Psalm",
+      "kind": "toolchain",
+      "description": "A static analysis tool that tries to find as many type-related bugs in a program as possible. It is installed with composer require --dev vimeo/psalm, and psalm --init generates its configuration file.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "psalm-doc-installation"
+          ],
+          "notes": "Not stated in the Psalm installation page, which gives only the latest version's requirement, PHP 8.2 or newer."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "psalm-doc-installation"
+          ],
+          "notes": "Not stated in the Psalm installation page, which gives only the latest version's requirement, PHP 8.2 or newer."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "psalm-doc-installation"
+          ],
+          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "psalm-doc-installation"
+          ],
+          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "psalm-doc-installation"
+          ],
+          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "psalm-doc-installation"
+          ],
+          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+        }
+      ],
+      "evidence_refs": [
+        "psalm-doc-home",
+        "psalm-doc-installation"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Analyses code without running it to find type-related bugs."
+    },
+    {
+      "entity_id": "concept-composer-json",
+      "name": "composer.json",
+      "kind": "concept",
+      "description": "A project's Composer manifest. require lists the packages the project needs, each with a version constraint; require-dev lists those needed only for development, such as testing and static analysis; and autoload says how the project's own classes are loaded. require can also name the PHP version and the extensions the project needs, such as \"php\": \">=7.4\" and \"ext-mbstring\": \"*\".",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-basic-usage",
+        "composer-doc-schema"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-composer-lock",
+      "name": "composer.lock",
+      "kind": "concept",
+      "description": "Records the exact version of every installed package. composer install installs exactly those versions, so everyone on the project gets the same dependencies; composer update fetches the newest versions that composer.json allows and rewrites the lock file. Commit composer.lock to version control, in libraries as well as applications. Trap: install warns when composer.json has changed since the lock file was last updated, and still installs the locked versions.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-basic-usage"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-composer-version-constraints",
+      "name": "Composer version constraints",
+      "kind": "concept",
+      "description": "Say which releases of a package are acceptable. ~1.2 means >=1.2 <2.0.0, and ~1.2.3 means >=1.2.3 <1.3.0. ^1.2.3 means >=1.2.3 <2.0.0, allowing every non-breaking update under semantic versioning, and for versions before 1.0 it is stricter: ^0.3 means >=0.3.0 <0.4.0. The caret is the operator Composer recommends for library code. Beta and release-candidate versions are installed only when minimum-stability or a stability flag allows them.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-versions"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-versions"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-composer-autoload",
+      "name": "Composer autoloader",
+      "kind": "concept",
+      "description": "Composer generates vendor/autoload.php, and requiring it lets code use the classes of the installed packages. The autoload key in composer.json adds the project's own code, with PSR-4, PSR-0, classmap, or files rules. Trap: after changing the autoload key, run composer dump-autoload to regenerate the autoloader.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-basic-usage",
+            "composer-doc-schema"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-basic-usage",
+        "composer-doc-schema"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-1",
+      "name": "PSR-1: Basic Coding Standard",
+      "kind": "concept",
+      "description": "Files use only <?php and <?= tags and UTF-8 without a BOM, and should either declare symbols or cause side effects, not both. Namespaces and classes follow an autoloading PSR. Class names are StudlyCaps, class constants upper case with underscores, and method names camelCase.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-1"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-1"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-1"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-1"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-1"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-1"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-1"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-3",
+      "name": "PSR-3: Logger Interface",
+      "kind": "concept",
+      "description": "Psr\\Log\\LoggerInterface, in the psr/log package, has a method for each of the eight RFC 5424 levels, from debug to emergency, and log(). A message may contain {placeholders} named after keys of the context array, and an exception is passed under the context's 'exception' key. LoggerAwareInterface lets an object be given a logger.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-3"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-3"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-3"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-3"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-3"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-3"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-3"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-4",
+      "name": "PSR-4: Autoloader",
+      "kind": "concept",
+      "description": "Maps class names to files: a namespace prefix corresponds to a base directory, the sub-namespaces after it to subdirectories, and the class name to a file name ending in .php, matching case. Underscores have no special meaning. An autoloader must not throw exceptions or raise errors. PSR-0, the earlier autoloading standard, is deprecated.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-4"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-4"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-4"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-4"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-4"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-4"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-4",
+        "php-fig-psr-index"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-7",
+      "name": "PSR-7: HTTP message interfaces",
+      "kind": "concept",
+      "description": "Interfaces for HTTP messages in the psr/http-message package, namespace Psr\\Http\\Message: MessageInterface, RequestInterface, ServerRequestInterface, ResponseInterface, StreamInterface, UriInterface, and UploadedFileInterface. Messages are immutable: a method that would change one returns a new instance with the change, so code must use the returned object. Versions 1.1 and 2.0 of the package added argument and return type declarations.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-7"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-7"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-7"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-7"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-7"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-7"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-7"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-11",
+      "name": "PSR-11: Container interface",
+      "kind": "concept",
+      "description": "Psr\\Container\\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(); other container errors implement ContainerExceptionInterface. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Versions 1.1 and 2.0 of the package added argument and return type declarations.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-11"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-11"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-11"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-11"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-11"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-11"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-11"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-12",
+      "name": "PSR-12: Extended Coding Style Guide",
+      "kind": "concept",
+      "description": "Requires PSR-1 and extends, expands, and replaces PSR-2, which is deprecated, so that coding style covers newer PHP syntax. PHP-FIG has since published PER Coding Style, which extends, expands, and replaces PSR-12 for PHP features added after PSR-12 was accepted in 2019.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-12"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-12"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-12"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-12"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-12"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-12"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-12",
+        "php-fig-per-cs",
+        "php-fig-psr-index"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-15",
+      "name": "PSR-15: HTTP Server Request Handlers",
+      "kind": "concept",
+      "description": "Interfaces in namespace Psr\\Http\\Server: a RequestHandlerInterface turns a PSR-7 server request into a response, and a MiddlewareInterface takes part in processing a request, either returning a response itself or delegating to a request handler.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-15"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-15"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-15"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-15"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-15"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-15"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-15"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-17",
+      "name": "PSR-17: HTTP Factories",
+      "kind": "concept",
+      "description": "Factory interfaces in the psr/http-factory package, one per PSR-7 object: RequestFactoryInterface, ResponseFactoryInterface, ServerRequestFactoryInterface, StreamFactoryInterface, UploadedFileFactoryInterface, and UriFactoryInterface, so code can create PSR-7 objects without depending on one implementation.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-17"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-17"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-17"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-17"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-17"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-17"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-17"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-18",
+      "name": "PSR-18: HTTP Client",
+      "kind": "concept",
+      "description": "Psr\\Http\\Client\\ClientInterface::sendRequest() sends a PSR-7 request and returns a PSR-7 response. A response with a 4xx or 5xx status is returned, not thrown; ClientExceptionInterface, RequestExceptionInterface, and NetworkExceptionInterface report a request that could not be sent or a response that could not be parsed.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-18"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-18"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-18"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-18"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-18"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-18"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-18"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -14424,6 +15954,284 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "The CLI reads php.ini on every invocation, where a server module reads it once at startup."
+    },
+    {
+      "source_id": "concept-composer-autoload",
+      "target_id": "concept-psr-4",
+      "relationship_type": "implements",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-basic-usage"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A psr-4 entry in composer.json's autoload key makes Composer register a PSR-4 autoloader for that namespace."
+    },
+    {
+      "source_id": "concept-composer-lock",
+      "target_id": "concept-composer-json",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-basic-usage"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "composer update resolves the versions that composer.json allows and writes them to composer.lock."
+    },
+    {
+      "source_id": "concept-composer-version-constraints",
+      "target_id": "concept-composer-json",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-basic-usage"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Each package that composer.json requires is given with a version constraint."
+    },
+    {
+      "source_id": "concept-psr-4",
+      "target_id": "feature-namespaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-4"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-4 maps a namespace prefix to a base directory and sub-namespaces to subdirectories."
+    },
+    {
+      "source_id": "concept-psr-1",
+      "target_id": "concept-psr-4",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-1"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-1 requires namespaces and classes to follow an autoloading PSR, such as PSR-4."
+    },
+    {
+      "source_id": "concept-psr-12",
+      "target_id": "concept-psr-1",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-12"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-12 requires adherence to PSR-1."
+    },
+    {
+      "source_id": "concept-psr-15",
+      "target_id": "concept-psr-7",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-15"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-15 request handlers and middleware take PSR-7 server requests and return PSR-7 responses."
+    },
+    {
+      "source_id": "concept-psr-17",
+      "target_id": "concept-psr-7",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-17"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-17 factories create the HTTP objects that PSR-7 defines."
+    },
+    {
+      "source_id": "concept-psr-18",
+      "target_id": "concept-psr-7",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-18"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A PSR-18 client sends a PSR-7 request and returns a PSR-7 response."
+    },
+    {
+      "source_id": "concept-psr-3",
+      "target_id": "feature-interfaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-3"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-3 is a common interface, LoggerInterface, that logging libraries implement."
+    },
+    {
+      "source_id": "concept-psr-11",
+      "target_id": "feature-interfaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-11"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PSR-11 is a common interface, ContainerInterface, that dependency injection containers implement."
+    },
+    {
+      "source_id": "tool-psalm",
+      "target_id": "tool-composer",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "psalm-doc-installation"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The latest Psalm requires Composer, as well as PHP 8.2 or newer."
+    },
+    {
+      "source_id": "tool-phpstan",
+      "target_id": "tool-composer",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "phpstan-doc-getting-started"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PHPStan is installed with Composer; without Composer, its extensions cannot be installed."
+    },
+    {
+      "source_id": "tool-phpunit",
+      "target_id": "tool-composer",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "phpunit-doc-supported-versions"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PHPUnit is supported when installed per project, as a PHAR or with Composer."
     }
   ],
   "changes": [
@@ -19341,22 +21149,22 @@
       {
         "area_id": "standard_library",
         "status": "partially_represented",
-        "notes": "Eleven bundled extensions (standard, json, date, pcre, spl, pdo, random, mbstring, filter, hash, uri) and the members a working developer calls most, chosen by judgment and reviewed by the maintainer; not an inventory of every function. intl and extensions absent from the pinned image are not modeled. Composer packages and the wider ecosystem are layer 3b."
+        "notes": "Eleven bundled extensions (standard, json, date, pcre, spl, pdo, random, mbstring, filter, hash, uri) and the members a working developer calls most, chosen by judgment and reviewed by the maintainer; not an inventory of every function. intl and extensions absent from the pinned image are not modeled. Composer packages are not inventoried."
       },
       {
         "area_id": "apis",
         "status": "partially_represented",
-        "notes": "Each member records its signature as Reflection renders it on PHP 8.5.14, checked by plugins/php/tests/test_php_signature_runs.py, and its states for PHP 8.0 to 8.5 from the manual's version information, changelogs, and migration guides. Methods of the modeled classes are not modeled separately. Composer, PSR interfaces, and tool APIs are layer 3b."
+        "notes": "Each member records its signature as Reflection renders it on PHP 8.5.14, checked by plugins/php/tests/test_php_signature_runs.py, and its states for PHP 8.0 to 8.5 from the manual's version information, changelogs, and migration guides. Methods of the modeled classes are not modeled separately. PSR interfaces are described on their PSR concept entities, not modeled as API entities, and tool APIs are not modeled."
       },
       {
         "area_id": "toolchains",
         "status": "partially_represented",
-        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm are layer 3b."
+        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm as their own documentation describes them, with the releases that support each PHP version as stated on 2026-12-23. Other tools, such as PHP_CodeSniffer, PHP-CS-Fixer, Rector, Pest, Infection, Xdebug, and PCOV, are not modeled."
       },
       {
         "area_id": "concepts_and_relationships",
         "status": "partially_represented",
-        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net page states, each scoped to the snapshots in which both entities are known. No learning sequence is encoded."
+        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18 are concepts. The accepted PSR-6, PSR-13, PSR-14, PSR-16, and PSR-20, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded."
       },
       {
         "area_id": "evidence",
@@ -19375,8 +21183,9 @@
       }
     ],
     "limitations": [
-      "This model is an explicitly scoped subset of the PHP language core, standard library, and php.net tooling, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22.",
+      "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",
       "Content hashes and publication dates were not exposed by the retrieval interface.",
