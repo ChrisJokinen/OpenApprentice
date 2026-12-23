@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from open_apprentice.cli import main
@@ -509,10 +510,26 @@ def test_ac3_example_code_shape() -> None:
             assert line == "//" or line.startswith("// "), (item.example_id, line)
 
 
+def _uses(code: str, token: str) -> bool:
+    """A banned call by its whole name (date( but not json_validate(), or a URL."""
+    if not token.endswith("("):
+        return token in code
+    return re.search(r"(?<!\w)" + re.escape(token), code) is not None
+
+
+def test_deterministic_check_matches_whole_function_names() -> None:
+    assert _uses("echo date('Y');", "date(")
+    assert _uses("echo \\date('Y');", "date(")
+    assert not _uses("json_validate('[]');", "date(")
+    assert not _uses("$x = mt_rand(1, 2);", "rand(")
+    assert _uses("$x = mt_rand(1, 2);", "mt_rand(")
+    assert _uses("see https://example.org", "https://")
+
+
 def test_ac3_examples_are_deterministic() -> None:
     for item in _model().examples:
         for token in NONDETERMINISTIC:
-            assert token not in item.code, (item.example_id, token)
+            assert not _uses(item.code, token), (item.example_id, token)
 
 
 def test_ac3_purpose_and_behavior_present() -> None:

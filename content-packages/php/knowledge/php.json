@@ -2356,6 +2356,326 @@
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-intdiv",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_intdiv",
+      "source_url": "https://www.php.net/manual/en/function.intdiv.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "intdiv: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-round",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_round",
+      "source_url": "https://www.php.net/manual/en/function.round.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "round: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-unserialize",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_unserialize",
+      "source_url": "https://www.php.net/manual/en/function.unserialize.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "unserialize: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-83-other",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_83_other",
+      "source_url": "https://www.php.net/manual/en/migration83.other-changes.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.3 migration guide, Other Changes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-password-hash",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_password_hash",
+      "source_url": "https://www.php.net/manual/en/function.password-hash.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "password_hash: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-password-verify",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_password_verify",
+      "source_url": "https://www.php.net/manual/en/function.password-verify.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "password_verify: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-file-get-contents",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_file_get_contents",
+      "source_url": "https://www.php.net/manual/en/function.file-get-contents.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "file_get_contents: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-file-put-contents",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_file_put_contents",
+      "source_url": "https://www.php.net/manual/en/function.file-put-contents.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "file_put_contents: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-json-encode",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_json_encode",
+      "source_url": "https://www.php.net/manual/en/function.json-encode.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "json_encode: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-json-decode",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_json_decode",
+      "source_url": "https://www.php.net/manual/en/function.json-decode.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "json_decode: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-json-validate",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_json_validate",
+      "source_url": "https://www.php.net/manual/en/function.json-validate.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "json_validate: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-83-new-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_83_new_functions",
+      "source_url": "https://www.php.net/manual/en/migration83.new-functions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP 8.3 migration guide, New Functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-jsonserializable",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_jsonserializable",
+      "source_url": "https://www.php.net/manual/en/class.jsonserializable.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "JsonSerializable: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-datetimeimmutable",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_datetimeimmutable",
+      "source_url": "https://www.php.net/manual/en/class.datetimeimmutable.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateTimeImmutable: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-datetimeimmutable-modify",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_datetimeimmutable_modify",
+      "source_url": "https://www.php.net/manual/en/datetimeimmutable.modify.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateTimeImmutable::modify: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-datetime",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_datetime",
+      "source_url": "https://www.php.net/manual/en/class.datetime.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateTime: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-datetime-modify",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_datetime_modify",
+      "source_url": "https://www.php.net/manual/en/datetime.modify.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateTime::modify: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-dateinterval",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_dateinterval",
+      "source_url": "https://www.php.net/manual/en/class.dateinterval.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateInterval: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-match",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_match",
+      "source_url": "https://www.php.net/manual/en/function.preg-match.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_match: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-replace-callback",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_replace_callback",
+      "source_url": "https://www.php.net/manual/en/function.preg-replace-callback.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-22",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_replace_callback: description, signature, version information, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
     }
   ],
   "entities": [
@@ -10131,6 +10451,1147 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "api-intdiv",
+      "name": "intdiv",
+      "kind": "api",
+      "description": "Returns the integer quotient of two integers, truncated toward zero; dividing by 0 throws DivisionByZeroError, and PHP_INT_MIN divided by -1 throws ArithmeticError.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-intdiv"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-intdiv"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-intdiv"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-intdiv"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-intdiv"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-intdiv"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-intdiv"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "intdiv(int $num1, int $num2): int",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-round",
+      "name": "round",
+      "kind": "api",
+      "description": "Rounds a number to a precision, which may be negative, and always returns a float; halves round away from zero by default, and since PHP 8.4 the mode may be a RoundingMode case.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-round"
+          ],
+          "notes": "An internal object that supports numeric conversion is no longer accepted."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-round"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-round"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-round"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-round",
+            "php-migration-84-incompatible"
+          ],
+          "notes": "The mode may be a RoundingMode enum case, and four new rounding modes are added. The internal pre-rounding is removed and the maximum precision grows by one digit, so some results differ, and an invalid mode throws ValueError."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-round"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-round",
+        "php-migration-84-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "round(int|float $num, int $precision = 0, RoundingMode|int $mode = RoundingMode::HalfAwayFromZero): float",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-unserialize",
+      "name": "unserialize",
+      "kind": "api",
+      "description": "Creates a PHP value from serialize() output; the allowed_classes option limits which classes may be instantiated, but the manual warns never to pass untrusted input, whatever the options.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-unserialize"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-unserialize"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-unserialize"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-unserialize",
+            "php-migration-83-other"
+          ],
+          "notes": "Its notices are promoted to E_WARNING, and input with unconsumed trailing bytes emits a new E_WARNING."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-unserialize",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "An allowed_classes option that is neither an array of class names nor a bool throws TypeError or ValueError. Unserializing strings written with the uppercase S tag is deprecated."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-unserialize"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-unserialize",
+        "php-migration-83-other",
+        "php-migration-84-deprecated"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "unserialize(string $data, array $options = []): mixed",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-password-hash",
+      "name": "password_hash",
+      "kind": "api",
+      "description": "Creates a salted, one-way password hash with a strong algorithm (bcrypt by default); the hash includes the algorithm, cost, and salt. With bcrypt the password is truncated to 72 bytes.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-password-hash"
+          ],
+          "notes": "No longer returns false: an invalid algorithm throws ValueError, and a hashing failure throws Error; the algorithm may be null."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-hash"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-password-hash",
+            "php-migration-83-other"
+          ],
+          "notes": "A ValueError from a salt-generation failure carries the Random\\RandomException as its previous exception."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-password-hash"
+          ],
+          "notes": "The default bcrypt cost rises from 10 to 12."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-hash"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-password-hash",
+        "php-migration-83-other"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "password_hash(string $password, string|int|null $algo, array $options = []): string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-password-verify",
+      "name": "password_verify",
+      "kind": "api",
+      "description": "Checks a password against a hash from password_hash(), reading the algorithm, cost, and salt from the hash; the comparison is safe against timing attacks.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-verify"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-verify"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-verify"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-verify"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-verify"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-password-verify"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-password-verify"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "password_verify(string $password, string $hash): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-file-get-contents",
+      "name": "file_get_contents",
+      "kind": "api",
+      "description": "Reads a whole file, or part of it from an offset, into a string, and returns false with a warning when the file cannot be read.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-file-get-contents"
+          ],
+          "notes": "A negative length throws ValueError instead of a warning and false, and the length may be null."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-get-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-get-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-get-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-get-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-get-contents"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-file-get-contents"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "file_get_contents(string $filename, bool $use_include_path = false, $context = null, int $offset = 0, ?int $length = null): string|false",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-file-put-contents",
+      "name": "file_put_contents",
+      "kind": "api",
+      "description": "Writes a string, array, or stream to a file, creating it if needed, and returns the number of bytes written or false; it overwrites the file unless FILE_APPEND is set.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-put-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-put-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-put-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-put-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-put-contents"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-file-put-contents"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-file-put-contents"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "file_put_contents(string $filename, mixed $data, int $flags = 0, $context = null): int|false",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-json-encode",
+      "name": "json_encode",
+      "kind": "api",
+      "description": "Returns the JSON representation of a value, or false on failure unless JSON_THROW_ON_ERROR is set; flags control escaping and formatting.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-encode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-encode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-encode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-encode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-encode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-encode"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-json-encode"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "json_encode(mixed $value, int $flags = 0, int $depth = 512): string|false",
+      "package_id": "stdlib-json",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-json-decode",
+      "name": "json_decode",
+      "kind": "api",
+      "description": "Decodes a JSON string into PHP values, objects as stdClass unless associative is true; it returns null when the JSON cannot be decoded, the same as for the JSON null.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-decode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-decode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-decode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-decode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-decode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-decode"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-json-decode"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "json_decode(string $json, ?bool $associative = null, int $depth = 512, int $flags = 0): mixed",
+      "package_id": "stdlib-json",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-json-validate",
+      "name": "json_validate",
+      "kind": "api",
+      "description": "Reports whether a string is syntactically valid JSON within a depth, using less memory than json_decode() because it builds no value.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-json-validate"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-json-validate"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.2",
+          "state": "unknown",
+          "evidence_refs": [
+            "php-manual-fn-json-validate"
+          ],
+          "notes": "Not available before PHP 8.3, which introduced it."
+        },
+        {
+          "version_id": "8.3",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-fn-json-validate",
+            "php-migration-83-new-functions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-validate"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-json-validate"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-json-validate",
+        "php-migration-83-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "json_validate(string $json, int $depth = 512, int $flags = 0): bool",
+      "package_id": "stdlib-json",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-jsonserializable",
+      "name": "JsonSerializable",
+      "kind": "api",
+      "description": "An interface whose jsonSerialize() method returns the data json_encode() encodes for the object, letting a class choose its JSON representation.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-jsonserializable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-jsonserializable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-jsonserializable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-jsonserializable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-jsonserializable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-jsonserializable"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-jsonserializable"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "interface JsonSerializable",
+      "package_id": "stdlib-json",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-datetimeimmutable",
+      "name": "DateTimeImmutable",
+      "kind": "api",
+      "description": "An immutable date and time: modify(), add(), sub(), and setters return a new object and leave the original unchanged.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimeimmutable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimeimmutable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimeimmutable"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetimeimmutable",
+            "php-manual-datetimeimmutable-modify",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "modify() throws DateMalformedStringException for an invalid modifier, where it returned false with a warning."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetimeimmutable",
+            "php-manual-datetimeimmutable-modify"
+          ],
+          "notes": "The class constants are typed, and modify() has a tentative return type without false."
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetimeimmutable",
+            "php-manual-datetimeimmutable-modify"
+          ],
+          "notes": "modify() is marked #[\\NoDiscard], so calling it without using the result emits a warning."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-datetimeimmutable",
+        "php-manual-datetimeimmutable-modify",
+        "php-migration-83-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "class DateTimeImmutable implements DateTimeInterface",
+      "package_id": "stdlib-date",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-datetime",
+      "name": "DateTime",
+      "kind": "api",
+      "description": "A mutable date and time: modify(), add(), sub(), and setters change the object itself and return it; otherwise it behaves like DateTimeImmutable.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetime"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetime",
+            "php-manual-datetime-modify",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "modify() throws DateMalformedStringException for an invalid modifier, where it returned false with a warning."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetime",
+            "php-manual-datetime-modify"
+          ],
+          "notes": "The class constants are typed, and modify() has a tentative return type without false."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetime"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-datetime",
+        "php-manual-datetime-modify",
+        "php-migration-83-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "class DateTime implements DateTimeInterface",
+      "package_id": "stdlib-date",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-dateinterval",
+      "name": "DateInterval",
+      "kind": "api",
+      "description": "An amount of time in years, months, days, hours, minutes, seconds, and microseconds, as returned by diff() or built from an ISO 8601 duration; format() prints its parts.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-dateinterval"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-dateinterval"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-dateinterval"
+          ],
+          "notes": "Only the y to f, invert, and days properties are visible, and from_string and date_string are added for intervals made with createFromDateString()."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-dateinterval"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-dateinterval"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-dateinterval"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-dateinterval"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "class DateInterval",
+      "package_id": "stdlib-date",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-preg-match",
+      "name": "preg_match",
+      "kind": "api",
+      "description": "Searches a string for a regular expression and returns 1 for a match, 0 for none, or false on error, filling an array with the match and its groups.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-match"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "preg_match(string $pattern, string $subject, &$matches = null, int $flags = 0, int $offset = 0): int|false",
+      "package_id": "stdlib-pcre",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-preg-replace-callback",
+      "name": "preg_replace_callback",
+      "kind": "api",
+      "description": "Replaces regular expression matches with the string a callback returns for each match, and can report the number of replacements; it returns null on error.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace-callback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace-callback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace-callback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace-callback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace-callback"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace-callback"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-replace-callback"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "preg_replace_callback(array|string $pattern, callable $callback, array|string $subject, int $limit = -1, &$count = null, int $flags = 0): array|string|null",
+      "package_id": "stdlib-pcre",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -13166,6 +14627,290 @@
         "php-migration-80-incompatible"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-round-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-round",
+      "change_type": "behavior_changed",
+      "description": "An internal object that supports numeric conversion is no longer accepted.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-round"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-round-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-round",
+      "change_type": "modified",
+      "description": "The mode may be a RoundingMode enum case, and four new rounding modes are added.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-manual-fn-round"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-round-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-round",
+      "change_type": "behavior_changed",
+      "description": "The internal pre-rounding is removed and the maximum precision grows by one digit, so some results differ, and an invalid mode throws ValueError.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-round",
+        "php-migration-84-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-api-unserialize-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-unserialize",
+      "change_type": "behavior_changed",
+      "description": "Its notices are promoted to E_WARNING, and input with unconsumed trailing bytes emits a new E_WARNING.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-unserialize",
+        "php-migration-83-other"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-unserialize-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-unserialize",
+      "change_type": "behavior_changed",
+      "description": "An allowed_classes option that is neither an array of class names nor a bool throws TypeError or ValueError.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-unserialize"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-unserialize-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-unserialize",
+      "change_type": "deprecated",
+      "description": "Unserializing strings written with the uppercase S tag is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-manual-fn-unserialize",
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-password-hash-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-password-hash",
+      "change_type": "behavior_changed",
+      "description": "No longer returns false: an invalid algorithm throws ValueError, and a hashing failure throws Error; the algorithm may be null.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-password-hash"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-api-password-hash-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-password-hash",
+      "change_type": "modified",
+      "description": "A ValueError from a salt-generation failure carries the Random\\RandomException as its previous exception.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-manual-fn-password-hash",
+        "php-migration-83-other"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-password-hash-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-password-hash",
+      "change_type": "behavior_changed",
+      "description": "The default bcrypt cost rises from 10 to 12.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-password-hash"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-file-get-contents-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-file-get-contents",
+      "change_type": "behavior_changed",
+      "description": "A negative length throws ValueError instead of a warning and false, and the length may be null.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-file-get-contents"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-api-json-validate-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-json-validate",
+      "change_type": "added",
+      "description": "json_validate is added.",
+      "technical_impact": "Adds a new function or class to the standard library.",
+      "compatibility_impact": "Backward compatible, except for code that declares a function or class of the same name in the global namespace.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-manual-fn-json-validate",
+        "php-migration-83-new-functions"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-api-datetimeimmutable-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-datetimeimmutable",
+      "change_type": "behavior_changed",
+      "description": "modify() throws DateMalformedStringException for an invalid modifier, where it returned false with a warning.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-class-datetimeimmutable",
+        "php-manual-datetimeimmutable-modify",
+        "php-migration-83-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-datetimeimmutable-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-datetimeimmutable",
+      "change_type": "modified",
+      "description": "The class constants are typed, and modify() has a tentative return type without false.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-manual-class-datetimeimmutable",
+        "php-manual-datetimeimmutable-modify"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-api-datetimeimmutable-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "api-datetimeimmutable",
+      "change_type": "modified",
+      "description": "modify() is marked #[\\NoDiscard], so calling it without using the result emits a warning.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-class-datetimeimmutable",
+        "php-manual-datetimeimmutable-modify"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-api-datetime-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-datetime",
+      "change_type": "behavior_changed",
+      "description": "modify() throws DateMalformedStringException for an invalid modifier, where it returned false with a warning.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-class-datetime",
+        "php-manual-datetime-modify",
+        "php-migration-83-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-api-datetime-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-datetime",
+      "change_type": "modified",
+      "description": "The class constants are typed, and modify() has a tentative return type without false.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-manual-class-datetime",
+        "php-manual-datetime-modify"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-api-dateinterval-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "api-dateinterval",
+      "change_type": "behavior_changed",
+      "description": "Only the y to f, invert, and days properties are visible, and from_string and date_string are added for intervals made with createFromDateString().",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.2, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-class-dateinterval"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -14714,6 +16459,278 @@
       "evidence_refs": [
         "php-examples-8514",
         "php-manual-fn-count"
+      ]
+    },
+    {
+      "example_id": "example-api-intdiv",
+      "version_id": "8.5",
+      "related_entity": "api-intdiv",
+      "purpose": "Show intdiv truncating toward zero, unlike the / operator, which returns a float. Trap: dividing by zero throws DivisionByZeroError rather than returning a value.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(7 / 2);\nvar_dump(intdiv(7, 2));\nvar_dump(intdiv(-7, 2));\ntry {\n    intdiv(1, 0);\n} catch (DivisionByZeroError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// float(3.5)\n// int(3)\n// int(-3)\n// Division by zero\n",
+      "expected_behavior": "7 / 2 is the float 3.5; intdiv gives 3 and -3, truncating toward zero, and throws for a zero divisor.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-intdiv"
+      ]
+    },
+    {
+      "example_id": "example-api-round",
+      "version_id": "8.5",
+      "related_entity": "api-round",
+      "purpose": "Show round at different precisions and modes. Trap: the result is always a float, and halves round away from zero unless another mode, such as banker's rounding, is chosen.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(round(5));\nvar_dump(round(2.5), round(-2.5));\nvar_dump(round(1234.5678, -2));\nvar_dump(round(2.5, 0, RoundingMode::HalfEven));\n// Output:\n// float(5)\n// float(3)\n// float(-3)\n// float(1200)\n// float(2)\n",
+      "expected_behavior": "Returns floats throughout; 2.5 and -2.5 round away from zero, precision -2 rounds to hundreds, and HalfEven rounds 2.5 to 2.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-round"
+      ]
+    },
+    {
+      "example_id": "example-api-unserialize",
+      "version_id": "8.5",
+      "related_entity": "api-unserialize",
+      "purpose": "Show unserialize restoring a value and refusing a class with allowed_classes. Trap: invalid input returns false with a warning, and allowed_classes does not make untrusted input safe; use JSON for untrusted data.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Payload\n{\n    public string $command = 'report';\n}\n\nprint_r(unserialize(serialize(['a' => 1])));\n$restricted = unserialize(serialize(new Payload()), ['allowed_classes' => false]);\necho get_class($restricted), PHP_EOL;\nvar_dump(unserialize('not serialized'));\n// Output:\n// Array\n// (\n//     [a] => 1\n// )\n// __PHP_Incomplete_Class\n// Warning: unserialize(): Error at offset 0 of 14 bytes\n// bool(false)\n",
+      "expected_behavior": "Restores the array, turns the disallowed Payload into __PHP_Incomplete_Class, and returns false with a warning for invalid input.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-unserialize"
+      ]
+    },
+    {
+      "example_id": "example-api-password-hash",
+      "version_id": "8.5",
+      "related_entity": "api-password-hash",
+      "purpose": "Show password_hash producing a bcrypt hash with the default cost of 12 since PHP 8.4. Trap: bcrypt uses only the first 72 bytes, so two passwords that differ after byte 72 verify against the same hash.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$hash = password_hash('correct horse', PASSWORD_DEFAULT);\nvar_dump(str_starts_with($hash, '$2y$'));\nvar_dump(password_get_info($hash)['options']['cost']);\n$long = str_repeat('a', 72);\n$truncated = password_hash($long . 'first', PASSWORD_BCRYPT);\nvar_dump(password_verify($long . 'second', $truncated));\n// Output:\n// bool(true)\n// int(12)\n// bool(true)\n",
+      "expected_behavior": "Produces a $2y$ bcrypt hash with cost 12, and a password that differs only after byte 72 still verifies.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-password-hash"
+      ]
+    },
+    {
+      "example_id": "example-api-password-verify",
+      "version_id": "8.5",
+      "related_entity": "api-password-verify",
+      "purpose": "Show password_verify accepting the right password and rejecting a wrong one. Trap: hashing the password again and comparing hashes fails, because every hash has a new random salt.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$stored = '$2y$04$o.9xlfQHTT8gLChlyy.PxOMhztKgT9GqP0X5R9x..59MvpQOnyfhW';\nvar_dump(password_verify('correct horse', $stored));\nvar_dump(password_verify('wrong horse', $stored));\nvar_dump(password_hash('correct horse', PASSWORD_BCRYPT) === $stored);\n// Output:\n// bool(true)\n// bool(false)\n// bool(false)\n",
+      "expected_behavior": "Verifies the right password, rejects the wrong one, and shows that a fresh hash never equals the stored one.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-password-verify"
+      ]
+    },
+    {
+      "example_id": "example-api-file-get-contents",
+      "version_id": "8.5",
+      "related_entity": "api-file-get-contents",
+      "purpose": "Show file_get_contents reading a file, and part of it. Trap: a missing file is not an exception; the function warns and returns false, which must be checked.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$path = sys_get_temp_dir() . '/oa-read.txt';\nfile_put_contents($path, \"first line\\nsecond line\\n\");\necho file_get_contents($path);\nvar_dump(file_get_contents($path, offset: 6, length: 4));\nvar_dump(file_get_contents(sys_get_temp_dir() . '/oa-missing.txt'));\n// Output:\n// first line\n// second line\n// string(4) \"line\"\n// Warning: file_get_contents(/tmp/oa-missing.txt): Failed to open stream: No such file or directory\n// bool(false)\n",
+      "expected_behavior": "Reads both lines, then four bytes from offset 6, and warns and returns false for a missing file.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-file-get-contents"
+      ]
+    },
+    {
+      "example_id": "example-api-file-put-contents",
+      "version_id": "8.5",
+      "related_entity": "api-file-put-contents",
+      "purpose": "Show file_put_contents returning the bytes written. Trap: each call overwrites the file unless FILE_APPEND is passed.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$path = sys_get_temp_dir() . '/oa-write.txt';\nvar_dump(file_put_contents($path, \"one\\n\"));\nfile_put_contents($path, \"two\\n\");\necho file_get_contents($path);\nfile_put_contents($path, \"three\\n\", FILE_APPEND | LOCK_EX);\necho file_get_contents($path);\n// Output:\n// int(4)\n// two\n// two\n// three\n",
+      "expected_behavior": "Writes 4 bytes; the second write replaces one with two, and the appending write adds three.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-file-put-contents"
+      ]
+    },
+    {
+      "example_id": "example-api-json-encode",
+      "version_id": "8.5",
+      "related_entity": "api-json-encode",
+      "purpose": "Show json_encode with and without JSON_UNESCAPED_UNICODE. Trap: invalid UTF-8 makes it return false silently; JSON_THROW_ON_ERROR throws JsonException instead.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho json_encode(['name' => 'Zoë', 'tags' => []]), PHP_EOL;\necho json_encode(['name' => 'Zoë'], JSON_UNESCAPED_UNICODE), PHP_EOL;\necho json_encode([]), ' ', json_encode(new stdClass()), PHP_EOL;\nvar_dump(json_encode(\"\\xB1\\x31\"));\ntry {\n    json_encode(\"\\xB1\\x31\", JSON_THROW_ON_ERROR);\n} catch (JsonException $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// {\"name\":\"Zo\\u00eb\",\"tags\":[]}\n// {\"name\":\"Zoë\"}\n// [] {}\n// bool(false)\n// Malformed UTF-8 characters, possibly incorrectly encoded\n",
+      "expected_behavior": "Escapes ë by default, keeps it with JSON_UNESCAPED_UNICODE, encodes an empty array as [] and an empty object as {}, returns false for invalid UTF-8, and throws with JSON_THROW_ON_ERROR.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-json-encode"
+      ]
+    },
+    {
+      "example_id": "example-api-json-decode",
+      "version_id": "8.5",
+      "related_entity": "api-json-decode",
+      "purpose": "Show json_decode to an object and to an array. Trap: invalid JSON returns null, the same as the JSON text null; use JSON_THROW_ON_ERROR or json_last_error_msg().",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(json_decode('{\"a\":1}')->a);\nvar_dump(json_decode('{\"a\":1}', true)['a']);\nvar_dump(json_decode('{bad}'));\necho json_last_error_msg(), PHP_EOL;\nvar_dump(json_decode('null'));\ntry {\n    json_decode('{bad}', flags: JSON_THROW_ON_ERROR);\n} catch (JsonException $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// int(1)\n// int(1)\n// NULL\n// Syntax error\n// NULL\n// Syntax error\n",
+      "expected_behavior": "Reads a from an object and from an array; invalid JSON and the JSON null both give null, and JSON_THROW_ON_ERROR turns the error into an exception.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-json-decode"
+      ]
+    },
+    {
+      "example_id": "example-api-json-validate",
+      "version_id": "8.5",
+      "related_entity": "api-json-validate",
+      "purpose": "Show json_validate accepting and rejecting text. Trap: the depth limit applies, so valid but deeply nested JSON is rejected with a small depth.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(json_validate('{\"a\":[1,2]}'));\nvar_dump(json_validate('{a:1}'));\nvar_dump(json_validate('[[1]]', 1));\necho json_last_error_msg(), PHP_EOL;\n// Output:\n// bool(true)\n// bool(false)\n// bool(false)\n// Maximum stack depth exceeded\n",
+      "expected_behavior": "Accepts valid JSON, rejects unquoted keys, and rejects nesting deeper than the given depth.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-json-validate"
+      ]
+    },
+    {
+      "example_id": "example-api-jsonserializable",
+      "version_id": "8.5",
+      "related_entity": "api-jsonserializable",
+      "purpose": "Show JsonSerializable choosing an object's JSON. Without it, json_encode() writes only public properties.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Money implements JsonSerializable\n{\n    public function __construct(private int $cents, private string $currency)\n    {\n    }\n\n    public function jsonSerialize(): array\n    {\n        return ['amount' => $this->cents / 100, 'currency' => $this->currency];\n    }\n}\n\nfinal class Hidden\n{\n    public function __construct(private int $cents)\n    {\n    }\n}\n\necho json_encode(new Money(1250, 'EUR')), PHP_EOL;\necho json_encode(new Hidden(1250)), PHP_EOL;\n// Output:\n// {\"amount\":12.5,\"currency\":\"EUR\"}\n// {}\n",
+      "expected_behavior": "Money encodes the array its jsonSerialize() returns; Hidden, with only a private property, encodes as an empty object.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-jsonserializable"
+      ]
+    },
+    {
+      "example_id": "example-api-datetimeimmutable",
+      "version_id": "8.5",
+      "related_entity": "api-datetimeimmutable",
+      "purpose": "Show DateTimeImmutable returning new objects. Trap: modify() does not change the object, so a call whose result is dropped does nothing, and since PHP 8.5 it warns; an invalid modifier throws since PHP 8.3.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$start = new DateTimeImmutable('2026-01-31 09:00', new DateTimeZone('UTC'));\n$next = $start->modify('+1 day');\necho $start->format('Y-m-d'), ' ', $next->format('Y-m-d'), PHP_EOL;\necho $start->modify('+1 month')->format('Y-m-d'), PHP_EOL;\n$start->modify('+1 year');\necho $start->format('Y-m-d'), PHP_EOL;\ntry {\n    $invalid = $start->modify('next blursday');\n} catch (DateMalformedStringException $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// 2026-01-31 2026-02-01\n// 2026-03-03\n// Warning: The return value of method DateTimeImmutable::modify() should either be used or intentionally ignored by casting it as (void), as DateTimeImmutable::modify() does not modify the object itself\n// 2026-01-31\n// DateMalformedStringException\n",
+      "expected_behavior": "The start stays 31 January while the copy is 1 February; adding a month to 31 January overflows to 3 March; a dropped modify() result warns and leaves the date unchanged; an invalid modifier throws.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-datetimeimmutable"
+      ]
+    },
+    {
+      "example_id": "example-api-datetime",
+      "version_id": "8.5",
+      "related_entity": "api-datetime",
+      "purpose": "Show DateTime changing in place. Trap: modify() returns the same object, so a variable meant to keep the start date changes too.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$start = new DateTime('2026-01-31 09:00', new DateTimeZone('UTC'));\n$end = $start->modify('+1 day');\necho $start->format('Y-m-d'), ' ', $end->format('Y-m-d'), PHP_EOL;\nvar_dump($start === $end);\n// Output:\n// 2026-02-01 2026-02-01\n// bool(true)\n",
+      "expected_behavior": "Both variables show 1 February, because they are the same object.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-datetime"
+      ]
+    },
+    {
+      "example_id": "example-api-dateinterval",
+      "version_id": "8.5",
+      "related_entity": "api-dateinterval",
+      "purpose": "Show DateInterval from diff() and from an ISO 8601 duration. Trap: %d is the days part of the interval, not the total; %a gives the total number of days.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$utc = new DateTimeZone('UTC');\n$interval = (new DateTimeImmutable('2026-01-01', $utc))->diff(new DateTimeImmutable('2026-03-15', $utc));\necho $interval->format('%m months %d days, %a days in total'), PHP_EOL;\n$week = new DateInterval('P1W');\necho (new DateTimeImmutable('2026-01-01', $utc))->add($week)->format('Y-m-d'), PHP_EOL;\n// Output:\n// 2 months 14 days, 73 days in total\n// 2026-01-08\n",
+      "expected_behavior": "The interval is 2 months and 14 days, 73 days in total; adding P1W moves a week ahead.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-dateinterval"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-match",
+      "version_id": "8.5",
+      "related_entity": "api-preg-match",
+      "purpose": "Show preg_match capturing groups, including a named group. Trap: an error returns false, while no match returns 0; compare with ===.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(preg_match('/(?<from>\\d+)-(\\d+)/', 'pages 10-20', $matches));\necho $matches['from'], ' ', $matches[2], PHP_EOL;\nvar_dump(preg_match('/x/', 'abc'));\nvar_dump(preg_match('/(/', 'abc'));\n// Output:\n// int(1)\n// 10 20\n// int(0)\n// Warning: preg_match(): Compilation failed: missing closing parenthesis at offset 1\n// bool(false)\n",
+      "expected_behavior": "Matches and captures 10 and 20, returns 0 for no match, and warns and returns false for an invalid pattern.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-match"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-replace-callback",
+      "version_id": "8.5",
+      "related_entity": "api-preg-replace-callback",
+      "purpose": "Show preg_replace_callback computing each replacement from the match.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$text = 'Order 3 apples and 12 pears';\necho preg_replace_callback('/\\d+/', fn (array $m): string => (string) ($m[0] * 2), $text, -1, $count), PHP_EOL;\necho $count, PHP_EOL;\n// Output:\n// Order 6 apples and 24 pears\n// 2\n",
+      "expected_behavior": "Doubles each number and reports 2 replacements.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-replace-callback"
       ]
     }
   ],
