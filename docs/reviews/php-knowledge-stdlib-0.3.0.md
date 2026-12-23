@@ -1,4 +1,4 @@
-# Review: PHP standard library and tooling, php-content 0.3.0
+# Review: PHP standard library and tooling, php-content 0.3.1
 
 - Reviewer: ChrisJokinen (maintainer)
 - Date: pending
@@ -20,13 +20,31 @@ on PHP 8.5.14.
 - 56 `api` entities: the standard-library members a working developer
   calls most, chosen by judgment. The review is where members are added or
   dropped.
-- 68 change records for these entities, 24 relationships, one
+- 69 change records for these entities, 24 relationships, one
   example per member (56), and 95 php.net evidence records.
-- Package and metadata version 0.3.0. Standard library, APIs, and toolchains
+- Package and metadata version 0.3.1. Standard library, APIs, and toolchains
   are now `partially_represented`; Composer, PSRs, PHPUnit, and static
   analysis are layer 3b.
 
 Layer 1 and 2 content is unchanged.
+
+## Corrections in 0.3.1
+
+0.3.0 merged before its pull request review comments were answered. 0.3.1
+corrects the six facts they raised, each checked against the cited php.net
+page:
+
+- `json_decode`: PHP 8.0 is a changed state with a behavior change; a depth
+  outside the allowed range throws ValueError instead of raising a warning.
+- `PDOStatement`: parameters travel separately from the SQL only with native
+  prepared statements; PDO emulates them for drivers without native support.
+- `SplObjectStorage` implements Iterator, and SeekableIterator only since
+  PHP 8.4.
+- `DateTimeImmutable`: the PHP 8.5 `#[\NoDiscard]` warning on `modify()` is
+  recorded as a behavior change, not a modification.
+- `usort` example: it sorts in place and returns true, not the sorted array.
+- `intdiv` example: `/` gives a float only when the division is not exact;
+  `6 / 2` is the int 3.
 
 ## How it is checked
 
@@ -588,7 +606,7 @@ States:
 - 8.0 changed: Sorting is stable: elements that compare equal keep their original order, where the order was undefined before. A callback that expects a parameter by reference now gets an E_WARNING.
 - 8.2 changed: The return type is true; it was bool.
 
-Example: Show usort ordering records with <=>, keeping ties in their original order since PHP 8.0. Trap: usort discards the keys and returns a list.
+Example: Show usort ordering records with <=>, keeping ties in their original order since PHP 8.0. Trap: usort sorts the array in place and returns true, not the sorted array; the keys are discarded and renumbered from 0.
 
 ```php
 <?php
@@ -966,7 +984,7 @@ States:
 
 - available in every snapshot, with no recorded change
 
-Example: Show intdiv truncating toward zero, unlike the / operator, which returns a float. Trap: dividing by zero throws DivisionByZeroError rather than returning a value.
+Example: Show intdiv truncating toward zero, unlike the / operator, which gives the float 3.5 for 7 / 2 because the division is not exact (6 / 2 divides evenly and gives the int 3). Trap: dividing by zero throws DivisionByZeroError rather than returning a value.
 
 ```php
 <?php
@@ -1255,7 +1273,7 @@ json_decode(string $json, ?bool $associative = null, int $depth = 512, int $flag
 
 States:
 
-- available in every snapshot, with no recorded change
+- 8.0 changed: A depth outside the allowed range throws ValueError, where it raised an E_WARNING before.
 
 Example: Show json_decode to an object and to an array. Trap: invalid JSON returns null, the same as the JSON text null; use JSON_THROW_ON_ERROR or json_last_error_msg().
 
@@ -1791,7 +1809,7 @@ Evidence: `php-manual-class-pdo`, `php-manual-pdo-error-handling`, `php-migratio
 
 #### `api-pdostatement`: PDOStatement
 
-A prepared statement and, after execution, its result set; bound parameters are sent separately from the SQL, and the statement can be iterated row by row.
+A prepared statement and, after execution, its result set; with native prepared statements the bound parameters are sent separately from the SQL, while PDO emulates prepared statements for drivers that do not support them natively; the statement can be iterated row by row.
 
 ```text
 class PDOStatement implements IteratorAggregate, Traversable
@@ -2149,7 +2167,7 @@ to the snapshots in which both entities are known.
 | `api-runtimeexception` | related_to | `type-throwable-hierarchy` | 8.0 to 8.5 | `php-manual-class-runtimeexception` | RuntimeException extends Exception. |
 | `api-pdostatement` | implements | `type-iterator-interfaces` | 8.0 to 8.5 | `php-manual-class-pdostatement` | PDOStatement implements IteratorAggregate, so a result set can be iterated with foreach. |
 | `api-splpriorityqueue` | implements | `type-iterator-interfaces` | 8.0 to 8.5 | `php-manual-class-splpriorityqueue` | SplPriorityQueue implements Iterator and Countable. |
-| `api-splobjectstorage` | implements | `type-iterator-interfaces` | 8.0 to 8.5 | `php-manual-class-splobjectstorage` | SplObjectStorage implements Countable and SeekableIterator. |
+| `api-splobjectstorage` | implements | `type-iterator-interfaces` | 8.0 to 8.5 | `php-manual-class-splobjectstorage` | SplObjectStorage implements Countable and Iterator, and SeekableIterator since PHP 8.4. |
 | `api-pdostatement` | depends_on | `api-pdo` | 8.0 to 8.5 | `php-manual-pdo-prepare` | PDO::prepare() creates the PDOStatement that execute() runs. |
 | `api-pdo` | uses | `feature-exceptions` | 8.0 to 8.5 | `php-manual-pdo-error-handling` | Since PHP 8.0, PDO's default error mode throws a PDOException on an error. |
 | `api-jsonserializable` | related_to | `feature-interfaces` | 8.0 to 8.5 | `php-manual-class-jsonserializable` | JsonSerializable is an interface with one method, jsonSerialize(). |

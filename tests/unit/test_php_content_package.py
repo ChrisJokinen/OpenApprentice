@@ -200,7 +200,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.3.0"
+    assert package.label == "php-content@0.3.1"
     assert {item.kind for item in package.files} == {"knowledge"}
 
 
@@ -226,7 +226,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.3.0"
+    assert model.language.metadata_version == "0.3.1"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -940,3 +940,59 @@ def test_review_cast_trap_does_not_claim_casts_never_fail() -> None:
     purpose, _ = _example("semantic-type-juggling")
 
     assert "never fails" not in purpose
+
+
+# Copilot review of PR #57 (php-content 0.3.1)
+
+
+def _state(entity_id: str, version: str) -> tuple[str, str]:
+    entity = next(e for e in _model().entities if e.entity_id == entity_id)
+    record = next(r for r in entity.versions if r.version_id == version)
+    return record.state, record.notes or ""
+
+
+def test_copilot_json_decode_8_0_depth_throws_value_error() -> None:
+    state, note = _state("api-json-decode", "8.0")
+
+    assert state == "changed"
+    assert "ValueError" in note
+
+
+def test_copilot_pdostatement_names_emulated_prepares() -> None:
+    entity = next(e for e in _model().entities if e.entity_id == "api-pdostatement")
+
+    assert "emulat" in entity.description
+
+
+def test_copilot_splobjectstorage_seekable_since_8_4() -> None:
+    text = _relationship(
+        "api-splobjectstorage", "implements", "type-iterator-interfaces"
+    )
+
+    assert "8.4" in text
+
+
+def test_copilot_nodiscard_on_modify_is_a_behavior_change() -> None:
+    kinds = {
+        change.change_type
+        for change in _model().changes
+        if change.affected_entity == "api-datetimeimmutable"
+        and change.target_version == "8.5"
+    }
+
+    assert kinds == {"behavior_changed"}
+
+
+def test_copilot_usort_sorts_in_place_and_returns_true() -> None:
+    purpose, behavior = _example("api-usort")
+
+    assert "returns a list" not in purpose
+    assert "in place" in purpose
+    assert "true" in purpose
+
+
+def test_copilot_intdiv_does_not_claim_slash_always_floats() -> None:
+    purpose, _ = _example("api-intdiv")
+
+    assert "which returns a float" not in purpose
+    assert "6 / 2" in purpose or "evenly" in purpose
