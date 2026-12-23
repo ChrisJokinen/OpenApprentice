@@ -1,0 +1,139 @@
+id: FEATURE-047
+name: "PHP content package, layer 3a: standard library and php.net tooling"
+status: approved
+approval: approved
+created: "2026-12-22"
+work_item: WORK-025
+
+purpose: >
+  Model the parts of PHP's bundled standard library and php.net tooling
+  that a working PHP developer uses, from beginner to expert, so learners
+  meet the functions and classes they will actually call, with their
+  version history and their documented traps. The developer, who has
+  decades of PHP experience, uses the content as a benchmark. The Composer
+  and tool ecosystem follows as layer 3b in its own pull request.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-067, Q-068]
+review: "Decided by the developer on 2026-12-22: layer 3 covers php.net plus the core ecosystem (B), the approved layer order stays, and it ships as two pull requests, 3a (php.net standard library and tooling, with runnable examples) then 3b (Composer, PSRs, PHPUnit, static analysis, without runnable examples). Design approved by the developer on 2026-12-22."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-013]
+  security: [SECURITY-007, SECURITY-009]
+  architecture: [ARCH-005]
+
+approaches: >
+  A (chosen), two pull requests: 3a is the php.net standard library and
+  tooling with a runnable example per member, 3b the ecosystem cited from
+  its own documentation; each review record stays readable and each half
+  keeps one kind of evidence. B, one pull request for both, rejected as a
+  review record of over 4000 lines mixing two kinds of evidence. C, no
+  examples in this layer, rejected because the library is where many of
+  PHP's traps live and layer 2 set the checked-behavior standard. Swapping
+  layers 3 and 4 so the curriculum picks the members, as Go did, was
+  offered and not chosen.
+
+design: >
+  Package php-content 0.3.0, still only knowledge/php.json; the manifest
+  is rewritten with apprentice content manifest. About 70 new entities,
+  each documented and citing php.net pages, with version states for PHP
+  8.0 to 8.5 taken from the manual's changelogs and the migration guides;
+  a member added after 8.0 is unknown in earlier snapshots with a note
+  naming the release that adds it, as go.json does. Extensions are
+  library_package entities (stdlib-<extension>, standard_library true):
+  standard, json, date, pcre, spl, pdo, random, mbstring, filter, hash,
+  uri; the note for mbstring says it is bundled but not enabled by
+  default. Tooling is toolchain entities with a tool_role: tool-php-cli,
+  tool-php-ini, tool-opcache. Members are api entities (api-<name>) with
+  package_id and a signature in the manual's synopsis form, for example
+  str_contains(string $haystack, string $needle): bool, or a class
+  declaration line for a class. The members, by extension: standard
+  strings str_contains, str_starts_with, str_ends_with, strpos, substr,
+  str_replace, explode, implode, trim, sprintf, htmlspecialchars; standard
+  arrays array_map, array_filter, array_reduce, usort, array_search,
+  in_array, array_key_exists, array_merge, array_column, array_is_list,
+  array_find, array_first, array_last, count; standard other intdiv,
+  round, unserialize, password_hash, password_verify, file_get_contents,
+  file_put_contents; json json_encode, json_decode, json_validate,
+  JsonSerializable; date DateTimeImmutable, DateTime, DateInterval; pcre
+  preg_match, preg_replace_callback; spl SplObjectStorage,
+  SplPriorityQueue, spl_autoload_register, LogicException,
+  RuntimeException; pdo PDO, PDOStatement; random Random\Randomizer,
+  random_int; mbstring mb_strlen, mb_str_pad; filter filter_var; hash
+  hash, hash_equals; uri Uri\Rfc3986\Uri. Relationships: documented
+  technical dependencies under the layer 2 rules, added only where a
+  fetched page states them, between new entities and to layer 1 entities
+  (for example json_encode uses JsonSerializable, DateTimeImmutable
+  alternative_to DateTime, strpos and semantic-equality-identity).
+  Examples: one per api entity under the layer 2 rules (standalone script,
+  strict_types unless about coercion, // Output: comment, ordinary use then
+  the documented trap, such as strpos returning 0, in_array without strict,
+  array_filter keeping keys, DateTime mutating, json_decode returning null
+  without JSON_THROW_ON_ERROR, strlen against mb_strlen), checked on PHP
+  8.5.14 by the existing example runner and sandbox test. Library packages
+  and toolchain entities get no example; their members show them.
+  Signatures are checked too: a sandbox test renders each api entity's
+  signature from Reflection in the pinned image and compares it with the
+  entity's signature. Scope: standard_library, apis, and toolchains move
+  from not_started to partially_represented, with notes naming what is
+  modeled and what waits for 3b. Review:
+  docs/reviews/php-knowledge-stdlib-0.3.0.md lists every entity with its
+  signature, version states, and evidence, every relationship, and every
+  example, in batches the developer approves in the pull request.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. The member list
+  above is a judgment of what a working developer calls, not an
+  inventory, and the review is where members are added or dropped. intl
+  is left out because the pinned image does not have it. An extension
+  that cannot be disabled since 8.0 (json) says so in its note. A change
+  that only adds a parameter or a flag is recorded as changed in that
+  snapshot with a note; one only in a deprecated mode is not recorded.
+  Examples never use the network, the current time, or real randomness
+  (a seeded Random\Engine\Mt19937 or an output that does not depend on the
+  value), so their output is stable. A signature's default values are
+  written as Reflection renders them, using constant names where
+  Reflection reports one.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.3.0"
+    when: "apprentice content validate runs"
+    then: "it passes, the model validates against the language-knowledge schema, and CI runs it"
+  - id: AC-2
+    given: "each new library_package, api, and toolchain entity"
+    when: "it is read"
+    then: "it is documented, cites php.net pages, has a version state for each of PHP 8.0 to 8.5 with evidence for every known state, and an api entity names its package and has a signature"
+  - id: AC-3
+    given: "each api entity and the pinned PHP 8.5.14 image"
+    when: "the signature sandbox test runs"
+    then: "the signature Reflection renders equals the entity's signature"
+  - id: AC-4
+    given: "each api entity"
+    when: "its example is inspected and run"
+    then: "it has exactly one example for 8.5 under the layer 2 rules, citing php-examples-8514 and its php.net page, and the sandbox test finds it prints exactly its // Output: comment"
+  - id: AC-5
+    given: "each new relationship"
+    when: "it is read"
+    then: "it meets the layer 2 relationship rules"
+  - id: AC-6
+    given: "the model's scope"
+    when: "completeness is reported"
+    then: "standard_library, apis, and toolchains are partially_represented, and the notes say what is modeled and that the ecosystem is layer 3b"
+  - id: AC-7
+    given: "the review record"
+    when: "the developer reviews the layer"
+    then: "it lists every new entity with signature, states, and evidence, every relationship, and every example, in batches, and states what was not reviewed"
+
+out_of_scope:
+  - "Composer, PSRs, PHPUnit, PHPStan, and Psalm (layer 3b)."
+  - "Frameworks such as Laravel and Symfony."
+  - "intl and extensions the pinned image lacks; a full function inventory."
+  - "Examples on PHP 8.0 to 8.4; PHP 8.6."
+  - "Curricula (layer 4), assessments (layer 5), WORK-030."
+
+dependencies: [FEATURE-045, FEATURE-046]
+decisions: []
