@@ -305,7 +305,7 @@ def test_evidence_fields() -> None:
     for item in evidence:  # type: ignore[attr-defined]
         if item["source_type"] != "official_documentation":
             continue
-        if not item["source_url"].startswith("https://www.php.net/"):
+        if item["source_url"].startswith(tuple(ECOSYSTEM_PUBLISHERS)):
             continue
         assert item["publisher"] == "The PHP Documentation Group"
         assert item["source_url"].startswith("https://www.php.net/")
@@ -1164,3 +1164,27 @@ def test_l3b_scope_notes() -> None:
     assert any("PSR-6" in area.notes for area in areas.values())
     for area in areas.values():
         assert "3b" not in area.notes, area.area_id
+
+
+# FEATURE-048 final review
+
+
+def test_final_psr_11_return_type_only_on_has() -> None:
+    description = _layer_3b_entities()["concept-psr-11"].description
+
+    assert "argument and return type declarations" not in description
+    assert "has() only" in description
+
+
+def test_final_phpunit_description_cites_a_page_that_describes_it() -> None:
+    entity = _layer_3b_entities()["tool-phpunit"]
+
+    assert "phpunit-doc-home" in entity.evidence_refs
+    assert entity.description.startswith("The testing framework for PHP")
+    assert "unit" not in (entity.tool_role or "").lower()
+
+
+def test_final_psr_7_streams_are_not_immutable() -> None:
+    description = _layer_3b_entities()["concept-psr-7"].description
+
+    assert "StreamInterface does not model immutability" in description

@@ -3350,6 +3350,22 @@
       "license": null
     },
     {
+      "evidence_id": "phpunit-doc-home",
+      "source_type": "official_documentation",
+      "source_identifier": "phpunit_doc_home",
+      "source_url": "https://phpunit.de/",
+      "publisher": "PHPUnit",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHPUnit home page: what PHPUnit is and its current version.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
       "evidence_id": "phpunit-doc-supported-versions",
       "source_type": "official_documentation",
       "source_identifier": "phpunit_doc_supported_versions",
@@ -13498,7 +13514,7 @@
       "entity_id": "tool-phpunit",
       "name": "PHPUnit",
       "kind": "toolchain",
-      "description": "The unit testing framework for PHP. Each major version gets bugfix support, then life support, which only keeps it compatible with new PHP versions, then reaches end of life. It needs a 64-bit build of PHP and is supported only when installed per project, as a PHAR or with Composer, not globally.",
+      "description": "The testing framework for PHP. Each major version gets bugfix support, then life support, which only keeps it compatible with new PHP versions, then reaches end of life. It needs a 64-bit build of PHP and is supported only when installed per project, as a PHAR or with Composer, not globally.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -13551,6 +13567,7 @@
         }
       ],
       "evidence_refs": [
+        "phpunit-doc-home",
         "phpunit-doc-supported-versions"
       ],
       "category": "compiler_and_toolchain",
@@ -13562,7 +13579,7 @@
       "standard_library": null,
       "type_refs": [],
       "replacement_ids": [],
-      "tool_role": "Runs unit tests."
+      "tool_role": "Runs a project's tests."
     },
     {
       "entity_id": "tool-phpstan",
@@ -14214,7 +14231,7 @@
       "entity_id": "concept-psr-7",
       "name": "PSR-7: HTTP message interfaces",
       "kind": "concept",
-      "description": "Interfaces for HTTP messages in the psr/http-message package, namespace Psr\\Http\\Message: MessageInterface, RequestInterface, ServerRequestInterface, ResponseInterface, StreamInterface, UriInterface, and UploadedFileInterface. Messages are immutable: a method that would change one returns a new instance with the change, so code must use the returned object. Versions 1.1 and 2.0 of the package added argument and return type declarations.",
+      "description": "Interfaces for HTTP messages in the psr/http-message package, namespace Psr\\Http\\Message: MessageInterface, RequestInterface, ServerRequestInterface, ResponseInterface, StreamInterface, UriInterface, and UploadedFileInterface. Messages are immutable: a method that would change one returns a new instance with the change, so code must use the returned object. Streams are the exception: StreamInterface does not model immutability, so code that writes to a body changes it. Versions 1.1 and 2.0 of the package added argument and return type declarations.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -14284,7 +14301,7 @@
       "entity_id": "concept-psr-11",
       "name": "PSR-11: Container interface",
       "kind": "concept",
-      "description": "Psr\\Container\\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(); other container errors implement ContainerExceptionInterface. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Versions 1.1 and 2.0 of the package added argument and return type declarations.",
+      "description": "Psr\\Container\\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(); other container errors implement ContainerExceptionInterface. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Version 1.1 of the package added argument type declarations, and 2.0 a return type declaration on has() only.",
       "assertion_status": "documented",
       "versions": [
         {

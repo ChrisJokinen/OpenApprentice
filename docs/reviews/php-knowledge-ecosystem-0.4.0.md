@@ -18,16 +18,16 @@ entity cites. There are no runnable examples in this layer.
   constraints, and the autoloader.
 - 9 PSR concepts: PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18, the core
   subset the developer chose on 2026-12-23.
-- 14 relationships and 20 evidence records: 19 documentation pages and one
+- 14 relationships and 21 evidence records: 20 documentation pages and one
   observation of Composer 2.11.4 in the pinned PHP 8.5.14 image.
-- Package and metadata version 0.4.0. Layers 1 to 3a are unchanged; their
-  scope notes now point at this layer instead of saying it is pending.
+- Package and metadata version 0.4.0. Layers 1 to 3a are unchanged, except
+  that their scope notes no longer say this layer is pending.
 
 ## How it is checked
 
 - `tests/unit/test_php_content_package.py` checks the entity set, kinds,
   categories, and fields, the exact PSR set, that the interface PSRs name a
-  package or namespace and interfaces, every state and note, the evidence
+  package or namespace and interfaces, the shape of every state and note, the evidence
   hosts and publishers, the Composer observation, the key relationships, and
   the scope notes.
 - Nothing in this layer runs. The layer 2 example check and the layer 3a
@@ -60,9 +60,9 @@ Evidence: [`composer-doc-intro`](https://getcomposer.org/doc/00-intro.md), `php-
 
 ### `tool-phpunit`: PHPUnit
 
-The unit testing framework for PHP. Each major version gets bugfix support, then life support, which only keeps it compatible with new PHP versions, then reaches end of life. It needs a 64-bit build of PHP and is supported only when installed per project, as a PHAR or with Composer, not globally.
+The testing framework for PHP. Each major version gets bugfix support, then life support, which only keeps it compatible with new PHP versions, then reaches end of life. It needs a 64-bit build of PHP and is supported only when installed per project, as a PHAR or with Composer, not globally.
 
-Role: Runs unit tests.
+Role: Runs a project's tests.
 
 - 8.0 available: The supported-versions page lists a minimum PHP version at or below 8.0 for PHPUnit 8 and 9; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions.
 - 8.1 available: The supported-versions page lists a minimum PHP version at or below 8.1 for PHPUnit 8, 9, and 10; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions.
@@ -71,7 +71,7 @@ Role: Runs unit tests.
 - 8.4 available: The supported-versions page lists a minimum PHP version at or below 8.4 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions.
 - 8.5 available: The supported-versions page lists a minimum PHP version at or below 8.5 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions.
 
-Evidence: [`phpunit-doc-supported-versions`](https://phpunit.de/supported-versions.html)
+Evidence: [`phpunit-doc-home`](https://phpunit.de/), [`phpunit-doc-supported-versions`](https://phpunit.de/supported-versions.html)
 
 ### `tool-phpstan`: PHPStan
 
@@ -161,7 +161,7 @@ Evidence: [`php-fig-psr-4`](https://www.php-fig.org/psr/psr-4/), [`php-fig-psr-i
 
 ### `concept-psr-7`: PSR-7: HTTP message interfaces
 
-Interfaces for HTTP messages in the psr/http-message package, namespace Psr\Http\Message: MessageInterface, RequestInterface, ServerRequestInterface, ResponseInterface, StreamInterface, UriInterface, and UploadedFileInterface. Messages are immutable: a method that would change one returns a new instance with the change, so code must use the returned object. Versions 1.1 and 2.0 of the package added argument and return type declarations.
+Interfaces for HTTP messages in the psr/http-message package, namespace Psr\Http\Message: MessageInterface, RequestInterface, ServerRequestInterface, ResponseInterface, StreamInterface, UriInterface, and UploadedFileInterface. Messages are immutable: a method that would change one returns a new instance with the change, so code must use the returned object. Streams are the exception: StreamInterface does not model immutability, so code that writes to a body changes it. Versions 1.1 and 2.0 of the package added argument and return type declarations.
 
 - 8.0 to 8.5 available
 
@@ -169,7 +169,7 @@ Evidence: [`php-fig-psr-7`](https://www.php-fig.org/psr/psr-7/)
 
 ### `concept-psr-11`: PSR-11: Container interface
 
-Psr\Container\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(); other container errors implement ContainerExceptionInterface. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Versions 1.1 and 2.0 of the package added argument and return type declarations.
+Psr\Container\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(); other container errors implement ContainerExceptionInterface. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Version 1.1 of the package added argument type declarations, and 2.0 a return type declaration on has() only.
 
 - 8.0 to 8.5 available
 
