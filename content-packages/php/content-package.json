@@ -25,6 +25,10 @@
     {
       "path": "knowledge/php.json",
       "sha256": "a4329c2dd18a8e92c68742fe54a061ae2ec9fe2f902933dccda5d1a887363ad6"
+    },
+    {
+      "path": "taxonomies/php-8-5-competencies-1.0.0.json",
+      "sha256": "6378fc98ec2413a869bd7163b9ebaea6856b86e203484aa197201c8731a0b40a"
     }
   ]
 }

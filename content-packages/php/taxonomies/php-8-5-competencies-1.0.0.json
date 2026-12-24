@@ -1,0 +1,1106 @@
+{
+  "schema_version": 1,
+  "taxonomy_id": "php-8-5-competencies",
+  "taxonomy_version": "1.0.0",
+  "name": "PHP 8.5 competencies",
+  "description": "What demonstrated PHP 8.5 proficiency means, from first script to production, mapped to every objective of php-8-5-curriculum 0.1.0.",
+  "language_id": "php",
+  "language_version": "8.5",
+  "curriculum": {
+    "curriculum_id": "php-8-5-curriculum",
+    "curriculum_version": "0.1.0"
+  },
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+  ],
+  "provenance": "AI-drafted (Claude Code) on 2026-12-23 from knowledge metadata 0.4.0 and curriculum php-8-5-curriculum@0.1.0. Groupings, prerequisites, dimensions, and criticality are authored teaching judgments (confidence: inferred), not language facts, and are pending maintainer review (Q-006, Q-016).",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "reviewed_on": null,
+    "method": "maintainer pull request review (Q-006), pending; docs/reviews/php-curricula-0.1.0.md"
+  },
+  "competencies": [
+    {
+      "competency_id": "php-first-scripts",
+      "name": "First PHP scripts",
+      "description": "Run PHP from the command line, include other files, read and write files, and build strings with interpolation, heredoc, and nowdoc.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "tool-php-cli",
+        "feature-include-require",
+        "feature-string-interpolation",
+        "syntax-heredoc-nowdoc",
+        "api-file-get-contents",
+        "api-file-put-contents"
+      ],
+      "curriculum_objective_ids": [
+        "objective-tool-php-cli",
+        "objective-feature-include-require",
+        "objective-feature-string-interpolation",
+        "objective-syntax-heredoc-nowdoc",
+        "objective-api-file-get-contents",
+        "objective-api-file-put-contents"
+      ],
+      "prerequisite_ids": [],
+      "tags": [
+        "fundamentals"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-scalars-and-juggling",
+      "name": "Scalar values and type juggling",
+      "description": "Use bool, int, float, string, and null, and predict how PHP converts between them, including numeric strings and integer and float limits.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "type-scalar",
+        "type-null",
+        "semantic-type-juggling",
+        "semantic-numeric-strings",
+        "semantic-integer-float-limits",
+        "api-intdiv",
+        "api-round"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-scalar",
+        "objective-type-null",
+        "objective-semantic-type-juggling",
+        "objective-semantic-numeric-strings",
+        "objective-semantic-integer-float-limits",
+        "objective-api-intdiv",
+        "objective-api-round"
+      ],
+      "prerequisite_ids": [],
+      "tags": [
+        "fundamentals",
+        "types"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-comparison",
+      "name": "Comparison and null handling",
+      "description": "Choose between == and ===, compare with <=> and match, and handle null with ?? and ?->.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "semantic-equality-identity",
+        "syntax-spaceship",
+        "feature-match",
+        "syntax-null-coalescing",
+        "syntax-nullsafe"
+      ],
+      "curriculum_objective_ids": [
+        "objective-semantic-equality-identity",
+        "objective-syntax-spaceship",
+        "objective-feature-match",
+        "objective-syntax-null-coalescing",
+        "objective-syntax-nullsafe"
+      ],
+      "prerequisite_ids": [
+        "php-scalars-and-juggling"
+      ],
+      "tags": [
+        "fundamentals",
+        "types"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-strings",
+      "name": "Working with strings",
+      "description": "Search, slice, split, join, trim, and format strings, and handle multibyte text knowing that PHP strings are bytes.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "concept-bytes-vs-multibyte",
+        "stdlib-standard",
+        "api-str-contains",
+        "api-str-starts-with",
+        "api-str-ends-with",
+        "api-strpos",
+        "api-substr",
+        "api-str-replace",
+        "api-explode",
+        "api-implode",
+        "api-trim",
+        "api-sprintf",
+        "stdlib-mbstring",
+        "api-mb-strlen",
+        "api-mb-str-pad"
+      ],
+      "curriculum_objective_ids": [
+        "objective-concept-bytes-vs-multibyte",
+        "objective-stdlib-standard",
+        "objective-api-str-contains",
+        "objective-api-str-starts-with",
+        "objective-api-str-ends-with",
+        "objective-api-strpos",
+        "objective-api-substr",
+        "objective-api-str-replace",
+        "objective-api-explode",
+        "objective-api-implode",
+        "objective-api-trim",
+        "objective-api-sprintf",
+        "objective-stdlib-mbstring",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad"
+      ],
+      "prerequisite_ids": [
+        "php-scalars-and-juggling"
+      ],
+      "tags": [
+        "fundamentals",
+        "standard-library"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-arrays",
+      "name": "Working with arrays",
+      "description": "Build, read, search, merge, and destructure arrays, and predict key coercion and foreach by reference.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "type-array",
+        "semantic-array-key-coercion",
+        "syntax-destructuring",
+        "syntax-spread-unpacking",
+        "semantic-foreach-by-reference",
+        "api-count",
+        "api-in-array",
+        "api-array-key-exists",
+        "api-array-merge",
+        "api-array-search",
+        "api-array-column",
+        "api-array-is-list",
+        "api-array-first",
+        "api-array-last"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-array",
+        "objective-semantic-array-key-coercion",
+        "objective-syntax-destructuring",
+        "objective-syntax-spread-unpacking",
+        "objective-semantic-foreach-by-reference",
+        "objective-api-count",
+        "objective-api-in-array",
+        "objective-api-array-key-exists",
+        "objective-api-array-merge",
+        "objective-api-array-search",
+        "objective-api-array-column",
+        "objective-api-array-is-list",
+        "objective-api-array-first",
+        "objective-api-array-last"
+      ],
+      "prerequisite_ids": [
+        "php-scalars-and-juggling"
+      ],
+      "tags": [
+        "fundamentals",
+        "standard-library"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-functions-and-closures",
+      "name": "Functions and closures",
+      "description": "Declare functions with default, variadic, and named arguments, understand variable scope, and write closures, arrow functions, callables, and pipelines.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "feature-default-variadic-parameters",
+        "feature-named-arguments",
+        "feature-static-variables",
+        "semantic-variable-scope",
+        "feature-closures",
+        "feature-arrow-functions",
+        "syntax-first-class-callable",
+        "semantic-closure-binding",
+        "syntax-pipe-operator",
+        "api-array-map",
+        "api-array-filter",
+        "api-array-reduce",
+        "api-usort",
+        "api-array-find"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-default-variadic-parameters",
+        "objective-feature-named-arguments",
+        "objective-feature-static-variables",
+        "objective-semantic-variable-scope",
+        "objective-feature-closures",
+        "objective-feature-arrow-functions",
+        "objective-syntax-first-class-callable",
+        "objective-semantic-closure-binding",
+        "objective-syntax-pipe-operator",
+        "objective-api-array-map",
+        "objective-api-array-filter",
+        "objective-api-array-reduce",
+        "objective-api-usort",
+        "objective-api-array-find"
+      ],
+      "prerequisite_ids": [
+        "php-arrays"
+      ],
+      "tags": [
+        "functions"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-type-declarations",
+      "name": "Type declarations",
+      "description": "Declare parameter, return, and property types, including nullable, union, intersection, and DNF types, mixed, void, and never, under strict typing.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "type-mixed",
+        "type-void",
+        "type-never",
+        "type-nullable",
+        "type-union",
+        "type-intersection",
+        "type-dnf",
+        "feature-strict-types"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-mixed",
+        "objective-type-void",
+        "objective-type-never",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-type-intersection",
+        "objective-type-dnf",
+        "objective-feature-strict-types"
+      ],
+      "prerequisite_ids": [
+        "php-scalars-and-juggling"
+      ],
+      "tags": [
+        "types"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-classes-and-objects",
+      "name": "Classes and objects",
+      "description": "Declare classes with visible, promoted, readonly, hooked, and asymmetrically visible properties, typed constants, and magic methods, and clone and compare objects.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "type-object",
+        "semantic-visibility",
+        "feature-constructor-promotion",
+        "feature-readonly",
+        "feature-asymmetric-visibility",
+        "feature-property-hooks",
+        "feature-magic-methods",
+        "semantic-clone-and-compare",
+        "feature-typed-class-constants",
+        "feature-new-in-initializers"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-object",
+        "objective-semantic-visibility",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-feature-typed-class-constants",
+        "objective-feature-new-in-initializers"
+      ],
+      "prerequisite_ids": [
+        "php-type-declarations"
+      ],
+      "tags": [
+        "object-oriented"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-inheritance-and-contracts",
+      "name": "Inheritance, contracts, enums, and attributes",
+      "description": "Design with abstract and final classes, interfaces, traits, late static binding, anonymous classes, enums, and attributes such as #[\\Override].",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "feature-abstract-final",
+        "feature-interfaces",
+        "feature-traits",
+        "semantic-late-static-binding",
+        "feature-anonymous-classes",
+        "feature-enums",
+        "feature-attributes",
+        "feature-override-attribute"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-abstract-final",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-semantic-late-static-binding",
+        "objective-feature-anonymous-classes",
+        "objective-feature-enums",
+        "objective-feature-attributes",
+        "objective-feature-override-attribute"
+      ],
+      "prerequisite_ids": [
+        "php-classes-and-objects"
+      ],
+      "tags": [
+        "object-oriented"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-errors-and-exceptions",
+      "name": "Errors and exceptions",
+      "description": "Throw, catch, and finally, choose exception classes from the Throwable hierarchy, and recognize the errors PHP 8.0 turned into exceptions.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "type-throwable-hierarchy",
+        "feature-exceptions",
+        "semantic-engine-errors-in-8-0",
+        "api-logicexception",
+        "api-runtimeexception"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-throwable-hierarchy",
+        "objective-feature-exceptions",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-api-logicexception",
+        "objective-api-runtimeexception"
+      ],
+      "prerequisite_ids": [
+        "php-inheritance-and-contracts"
+      ],
+      "tags": [
+        "error-handling"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-iteration-and-fibers",
+      "name": "Iterators, generators, and fibers",
+      "description": "Implement the iterator interfaces, write generators with yield and yield from, and tell generators and fibers apart.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "type-iterator-interfaces",
+        "feature-generators",
+        "feature-fibers"
+      ],
+      "curriculum_objective_ids": [
+        "objective-type-iterator-interfaces",
+        "objective-feature-generators",
+        "objective-feature-fibers"
+      ],
+      "prerequisite_ids": [
+        "php-inheritance-and-contracts"
+      ],
+      "tags": [
+        "iteration",
+        "concurrency"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-references-and-memory",
+      "name": "References and memory",
+      "description": "Use references deliberately, explain value semantics and copy-on-write, and reason about reference counting and cycle collection.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "feature-references",
+        "semantic-copy-on-write",
+        "concept-reference-counting-gc"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-references",
+        "objective-semantic-copy-on-write",
+        "objective-concept-reference-counting-gc"
+      ],
+      "prerequisite_ids": [
+        "php-arrays"
+      ],
+      "tags": [
+        "memory"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-namespaces-and-autoloading",
+      "name": "Namespaces and autoloading",
+      "description": "Organize code into namespaces and import it with use, and register an autoloader.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "feature-namespaces",
+        "api-spl-autoload-register"
+      ],
+      "curriculum_objective_ids": [
+        "objective-feature-namespaces",
+        "objective-api-spl-autoload-register"
+      ],
+      "prerequisite_ids": [
+        "php-first-scripts"
+      ],
+      "tags": [
+        "program-organization"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-coding-standards",
+      "name": "PHP-FIG coding and autoloading standards",
+      "description": "Follow PSR-1 and PSR-12, knowing PER Coding Style succeeds PSR-12, and lay out classes for PSR-4 autoloading.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "concept-psr-1",
+        "concept-psr-4",
+        "concept-psr-12"
+      ],
+      "curriculum_objective_ids": [
+        "objective-concept-psr-1",
+        "objective-concept-psr-4",
+        "objective-concept-psr-12"
+      ],
+      "prerequisite_ids": [
+        "php-namespaces-and-autoloading"
+      ],
+      "tags": [
+        "standards"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-interoperability-interfaces",
+      "name": "PHP-FIG interoperability interfaces",
+      "description": "Code against the PSR logger, container, HTTP message, handler, factory, and client interfaces instead of one implementation.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "concept-psr-3",
+        "concept-psr-7",
+        "concept-psr-11",
+        "concept-psr-15",
+        "concept-psr-17",
+        "concept-psr-18"
+      ],
+      "curriculum_objective_ids": [
+        "objective-concept-psr-3",
+        "objective-concept-psr-7",
+        "objective-concept-psr-11",
+        "objective-concept-psr-15",
+        "objective-concept-psr-17",
+        "objective-concept-psr-18"
+      ],
+      "prerequisite_ids": [
+        "php-inheritance-and-contracts"
+      ],
+      "tags": [
+        "standards",
+        "http"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-json-and-serialization",
+      "name": "JSON and serialization",
+      "description": "Encode, decode, and validate JSON, control encoding with JsonSerializable, and know why unserialize must not see untrusted input.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-json",
+        "api-json-encode",
+        "api-json-decode",
+        "api-json-validate",
+        "api-jsonserializable",
+        "api-unserialize"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-json",
+        "objective-api-json-encode",
+        "objective-api-json-decode",
+        "objective-api-json-validate",
+        "objective-api-jsonserializable",
+        "objective-api-unserialize"
+      ],
+      "prerequisite_ids": [
+        "php-arrays"
+      ],
+      "tags": [
+        "standard-library",
+        "security"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-dates-and-times",
+      "name": "Dates and times",
+      "description": "Work with DateTimeImmutable, DateTime, and DateInterval, preferring the immutable class.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-date",
+        "api-datetimeimmutable",
+        "api-datetime",
+        "api-dateinterval"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-date",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-dateinterval"
+      ],
+      "prerequisite_ids": [
+        "php-classes-and-objects"
+      ],
+      "tags": [
+        "standard-library"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-regular-expressions",
+      "name": "Regular expressions",
+      "description": "Match and replace with PCRE, checking preg_match's result with ===.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-pcre",
+        "api-preg-match",
+        "api-preg-replace-callback"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-pcre",
+        "objective-api-preg-match",
+        "objective-api-preg-replace-callback"
+      ],
+      "prerequisite_ids": [
+        "php-strings"
+      ],
+      "tags": [
+        "standard-library"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-databases-with-pdo",
+      "name": "Databases with PDO",
+      "description": "Connect with PDO, run prepared statements, and handle PDO's exceptions.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-pdo",
+        "api-pdo",
+        "api-pdostatement"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-pdo",
+        "objective-api-pdo",
+        "objective-api-pdostatement"
+      ],
+      "prerequisite_ids": [
+        "php-errors-and-exceptions"
+      ],
+      "tags": [
+        "standard-library",
+        "security"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-security-primitives",
+      "name": "Security primitives",
+      "description": "Escape output, hash and verify passwords, compare secrets in constant time, generate secure random values, and validate input with filters.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "api-htmlspecialchars",
+        "api-password-hash",
+        "api-password-verify",
+        "stdlib-hash",
+        "api-hash",
+        "api-hash-equals",
+        "stdlib-random",
+        "api-random-int",
+        "api-random-randomizer",
+        "stdlib-filter",
+        "api-filter-var"
+      ],
+      "curriculum_objective_ids": [
+        "objective-api-htmlspecialchars",
+        "objective-api-password-hash",
+        "objective-api-password-verify",
+        "objective-stdlib-hash",
+        "objective-api-hash",
+        "objective-api-hash-equals",
+        "objective-stdlib-random",
+        "objective-api-random-int",
+        "objective-api-random-randomizer",
+        "objective-stdlib-filter",
+        "objective-api-filter-var"
+      ],
+      "prerequisite_ids": [
+        "php-strings"
+      ],
+      "tags": [
+        "security",
+        "standard-library"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-spl-and-uris",
+      "name": "SPL data structures and URIs",
+      "description": "Use SPL data structures such as SplObjectStorage and SplPriorityQueue, and parse URIs with the URI extension.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "stdlib-spl",
+        "api-splobjectstorage",
+        "api-splpriorityqueue",
+        "stdlib-uri",
+        "api-uri-rfc3986-uri"
+      ],
+      "curriculum_objective_ids": [
+        "objective-stdlib-spl",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-stdlib-uri",
+        "objective-api-uri-rfc3986-uri"
+      ],
+      "prerequisite_ids": [
+        "php-iteration-and-fibers"
+      ],
+      "tags": [
+        "standard-library"
+      ],
+      "criticality": "low",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-runtime-and-configuration",
+      "name": "Runtime and configuration",
+      "description": "Explain how PHP runs under different SAPIs, configure it with php.ini, and enable and tune OPcache.",
+      "category": "programming_language",
+      "scope": "language_specific",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "concept-sapi",
+        "tool-php-ini",
+        "tool-opcache"
+      ],
+      "curriculum_objective_ids": [
+        "objective-concept-sapi",
+        "objective-tool-php-ini",
+        "objective-tool-opcache"
+      ],
+      "prerequisite_ids": [
+        "php-first-scripts"
+      ],
+      "tags": [
+        "runtime"
+      ],
+      "criticality": "medium",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-composer",
+      "name": "Dependency management with Composer",
+      "description": "Declare dependencies and version constraints in composer.json, commit and use composer.lock, and configure Composer's autoloader.",
+      "category": "software_engineering",
+      "scope": "engineering",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "tool-composer",
+        "concept-composer-json",
+        "concept-composer-lock",
+        "concept-composer-version-constraints",
+        "concept-composer-autoload"
+      ],
+      "curriculum_objective_ids": [
+        "objective-tool-composer",
+        "objective-concept-composer-json",
+        "objective-concept-composer-lock",
+        "objective-concept-composer-version-constraints",
+        "objective-concept-composer-autoload"
+      ],
+      "prerequisite_ids": [
+        "php-namespaces-and-autoloading"
+      ],
+      "tags": [
+        "ecosystem",
+        "dependencies"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    },
+    {
+      "competency_id": "php-testing-and-static-analysis",
+      "name": "Testing and static analysis",
+      "description": "Test a project with PHPUnit and analyse it with PHPStan or Psalm, choosing releases that support the project's PHP version.",
+      "category": "software_engineering",
+      "scope": "engineering",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "tool-phpunit",
+        "tool-phpstan",
+        "tool-psalm"
+      ],
+      "curriculum_objective_ids": [
+        "objective-tool-phpunit",
+        "objective-tool-phpstan",
+        "objective-tool-psalm"
+      ],
+      "prerequisite_ids": [
+        "php-composer"
+      ],
+      "tags": [
+        "ecosystem",
+        "quality"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "taxonomy_version": "php-8-5-competencies@1.0.0"
+    }
+  ],
+  "relationships": []
+}
