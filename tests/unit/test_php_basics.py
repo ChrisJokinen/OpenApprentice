@@ -255,3 +255,20 @@ def test_final_new_chaining_wording() -> None:
     semantics = str(_entities()["feature-class-declarations"]["semantics"])
 
     assert "even an empty ()" in semantics
+
+
+def test_copilot_61_ternary_change_record_is_exact() -> None:
+    record = next(
+        item
+        for item in _knowledge()["changes"]
+        if item["affected_entity"] == "syntax-ternary"
+        and item["target_version"] == "8.0"
+    )
+    description = str(record["description"])
+    semantics = str(_entities()["syntax-ternary"]["semantics"])
+
+    assert "A nested ternary without explicit parentheses" not in description
+    assert "middle operand" in description
+    assert "$a ?: $b ? $c : $d" in description
+    assert "$a ?: $b ? $c : $d" in semantics
+    assert "middle operand" in semantics

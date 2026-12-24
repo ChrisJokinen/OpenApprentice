@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.6.0",
-    "fingerprint": "sha256:143b6c84db8cf8f4a79e82e797ee4be1ed082aa2889b919bdd3fcfe85dce7534",
-    "snapshot_ref": "sha256:143b6c84db8cf8f4a79e82e797ee4be1ed082aa2889b919bdd3fcfe85dce7534"
+    "fingerprint": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b",
+    "snapshot_ref": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-23",

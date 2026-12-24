@@ -482,7 +482,7 @@ links:
       - content-packages/php/content-package.json
       - content-packages/php/curricula/php-8-5-curriculum-0.2.0.json
       - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.2.0.json
-      - content-packages/php/curricula/snapshots/143b6c84db8cf8f4a79e82e797ee4be1ed082aa2889b919bdd3fcfe85dce7534.json
+      - content-packages/php/curricula/snapshots/f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b.json
       - content-packages/php/taxonomies/php-8-5-competencies-1.1.0.json
     tests:
       - tests/unit/test_php_curricula.py
@@ -494,7 +494,7 @@ links:
       - content-packages/php/knowledge/php.json
       - content-packages/php/curricula/php-8-5-curriculum-0.2.0.json
       - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.2.0.json
-      - content-packages/php/curricula/snapshots/143b6c84db8cf8f4a79e82e797ee4be1ed082aa2889b919bdd3fcfe85dce7534.json
+      - content-packages/php/curricula/snapshots/f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b.json
       - content-packages/php/taxonomies/php-8-5-competencies-1.1.0.json
     tests:
       - tests/unit/test_php_basics.py
