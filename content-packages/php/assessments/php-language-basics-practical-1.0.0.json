@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-language-basics-practical",
+  "version": "1.0.0",
+  "name": "Language basics: a receipt line",
+  "description": "Compute and print a receipt line with variables, a constant, and arithmetic, string, comparison, logical, and ternary operators, explain their precedence, and fix an average that adds before it divides.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/receipt.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "In `src/receipt.php`, declare `const TAX_PERCENT = 8;` in the namespace.",
+    "Write `function lineTotal(int $quantity, int $unitCents): int`.",
+    "Write `function receiptLine(string $item, int $quantity, int $unitCents): string`. Build the string in a variable with `.=`: receiptLine('Tea', 3, 250) is 'Tea x3 = 750'.",
+    "Write `function discountPercent(int $quantity, bool $member): int` with the ternary operator: 10 when the quantity is at least 10 and the buyer is a member, 5 when only one of those is true, otherwise 0. Put parentheses around a nested ternary.",
+    "Write `function printLine(string $line): void`, which echoes the line followed by PHP_EOL.",
+    "Write `function withTax(int $cents): int`, the cents plus `intdiv($cents * TAX_PERCENT, 100)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-language-basics",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-syntax-basic",
+      "objective-feature-variables",
+      "objective-feature-constants",
+      "objective-feature-output",
+      "objective-syntax-arithmetic-operators",
+      "objective-syntax-assignment-operators",
+      "objective-syntax-string-operators",
+      "objective-syntax-comparison-logical-operators",
+      "objective-syntax-ternary"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the constant and the five functions with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `average(2, 4)` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction average(int $a, int $b): float\n{\n    return $a + $b / 2;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Which of `+`, `/`, `.`, `&&`, `||`, and `?:` bind tighter than which, and how did that shape discountPercent and average? What is the difference between `=`, `==`, and `===`? Why does PHP use `.` rather than `+` to join strings? Why is `$a ? $b : $c ? $d : $e` a fatal error since PHP 8.0? How do echo and print differ? How does `const` differ from define?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct operators and output",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Combining variables, a constant, and operators with the intended precedence, and producing output.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-language-basics",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "TAX_PERCENT is a namespaced constant and withTax(1000) is 1080.",
+          "receiptLine builds its result with `.=`.",
+          "discountPercent uses a ternary with parentheses and is right for all four combinations.",
+          "printLine is tested with expectOutputString.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-language-basics",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the precedence bug",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-language-basics",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: 4.0.",
+          "Explains the cause: `/` binds tighter than `+`, so the expression is `$a + ($b / 2)`.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-language-basics",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that `*` and `/` bind tighter than `+` and `-`, that since PHP 8.0 `+` and `-` bind tighter than `.` (so `'Total: ' . 1 + 2` is 'Total: 3'), and that `&&` binds tighter than `||`.",
+          "Distinguishes assignment, loose comparison, and strict comparison.",
+          "States that `.` concatenates strings, while `+` adds numbers (and, for two arrays, forms their union) and never concatenates.",
+          "States that an unparenthesized nested ternary such as `$a ? $b : $c ? $d : $e` was deprecated in PHP 7.4 and is a fatal error since PHP 8.0, while nesting in the middle operand and chaining only `?:` remain allowed.",
+          "States that echo takes several arguments and returns nothing, while print takes one and returns 1.",
+          "States that `const` is declared at compile time in the current namespace, while define is a function call that can run conditionally."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise references (`=&`), the `@` and backtick operators, or bitwise operators."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 45,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
