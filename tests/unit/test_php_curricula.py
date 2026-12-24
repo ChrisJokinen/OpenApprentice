@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import UTC, datetime
 from graphlib import TopologicalSorter
 from pathlib import Path
@@ -320,3 +321,104 @@ def test_l4_type_scalar_outcome_reads_correctly() -> None:
     outcome = _objectives(_curriculum(SCRATCH))["objective-type-scalar"].outcome
 
     assert "strings" not in outcome
+
+
+# FEATURE-049 final review
+
+
+def _competency_of() -> dict[str, str]:
+    return {
+        objective_id: item.competency_id
+        for item in _taxonomy().competencies
+        for objective_id in item.curriculum_objective_ids
+    }
+
+
+def test_final_importance_matches_required_lists() -> None:
+    for curriculum_id in (SCRATCH, UPGRADE):
+        curriculum = _curriculum(curriculum_id)
+        required = {
+            item.objective_id
+            for item in curriculum.objectives
+            if item.importance == "required"
+        }
+        assert required == set(_objectives(curriculum)), curriculum_id
+        for group in (*curriculum.modules, *curriculum.learning_paths):
+            assert set(group.required_objective_ids) <= required, curriculum_id
+
+
+def test_final_outcomes_read_correctly() -> None:
+    bad = re.compile(
+        r"\)s\b|\b(nulls|mixeds|nevers|voids)\b|on a PHP module"
+        r"|general programming idea|\b(throwable|traversable),|^Write [a-z]+ operator"
+        r"|uses match expression"
+    )
+    for curriculum_id in (SCRATCH, UPGRADE):
+        for item in _curriculum(curriculum_id).objectives:
+            assert not bad.search(item.outcome), (item.objective_id, item.outcome)
+
+
+def test_final_path_levels_never_decrease() -> None:
+    for curriculum_id in (SCRATCH, UPGRADE):
+        curriculum = _curriculum(curriculum_id)
+        objectives = _objectives(curriculum)
+        for path in curriculum.learning_paths:
+            ranks = [
+                LEVELS.index(objectives[key].proficiency_level.value)
+                for key in path.objective_ids
+            ]
+            assert ranks == sorted(ranks), (curriculum_id, path.path_id)
+
+
+def test_final_competency_prerequisites_cover_objective_prerequisites() -> None:
+    competencies = {item.competency_id: item for item in _taxonomy().competencies}
+    owner = _competency_of()
+
+    def ancestors(key: str) -> set[str]:
+        out: set[str] = set()
+        stack = list(competencies[key].prerequisite_ids)
+        while stack:
+            current = stack.pop()
+            if current not in out:
+                out.add(current)
+                stack.extend(competencies[current].prerequisite_ids)
+        return out
+
+    for objective in _curriculum(SCRATCH).objectives:
+        mine = owner[objective.objective_id]
+        for prerequisite in objective.prerequisites:
+            theirs = owner[prerequisite]
+            assert theirs == mine or theirs in ancestors(mine), (
+                objective.objective_id,
+                prerequisite,
+            )
+
+
+def test_final_justifications_are_accurate() -> None:
+    texts = {
+        item.relationship_id: item.justification
+        for item in _curriculum(SCRATCH).relationships
+    }
+
+    constants = texts["requires-feature-typed-class-constants--type-union"]
+    assert "any type declaration" not in constants
+    assert all(name in constants for name in ("void", "never", "callable"))
+    assert (
+        "1, 0, or false" in texts["requires-api-preg-match--semantic-equality-identity"]
+    )
+    assert texts["requires-stdlib-date--type-object"] != "Dates and times are objects."
+    assert (
+        "decides when"
+        in texts["requires-concept-reference-counting-gc--semantic-copy-on-write"]
+    )
+
+
+def test_final_scope_gap_is_disclosed() -> None:
+    description = _curriculum(SCRATCH).description
+    record = (
+        PACKAGE.parents[1] / "docs" / "reviews" / "php-curricula-0.1.0.md"
+    ).read_text("utf-8")
+
+    for text in (description, record):
+        assert "control structures" in text
+        assert "operators" in text

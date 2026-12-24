@@ -40,7 +40,7 @@
     {
       "objective_id": "objective-type-null",
       "title": "null",
-      "outcome": "Declare and use nulls in PHP code and explain their documented behavior.",
+      "outcome": "Use null for a variable with no value, test for it, and explain where PHP produces it.",
       "proficiency_level": "beginner",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -65,7 +65,7 @@
     {
       "objective_id": "objective-type-array",
       "title": "Arrays (ordered maps)",
-      "outcome": "Declare and use arrays (ordered maps)s in PHP code and explain their documented behavior.",
+      "outcome": "Build and read PHP arrays as ordered maps of keys to values, and explain how one array type serves as both list and dictionary.",
       "proficiency_level": "beginner",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -92,7 +92,7 @@
     {
       "objective_id": "objective-type-object",
       "title": "Objects",
-      "outcome": "Declare and use objects in PHP code and explain their documented behavior.",
+      "outcome": "Create and use objects, and explain that assigning an object copies a handle to the same object, not the object.",
       "proficiency_level": "intermediate",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -116,7 +116,7 @@
     {
       "objective_id": "objective-type-never",
       "title": "never",
-      "outcome": "Declare and use nevers in PHP code and explain their documented behavior.",
+      "outcome": "Declare a never return type for a function that always throws or exits, and explain what it guarantees.",
       "proficiency_level": "advanced",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -141,7 +141,7 @@
     {
       "objective_id": "objective-type-void",
       "title": "void",
-      "outcome": "Declare and use voids in PHP code and explain their documented behavior.",
+      "outcome": "Declare a void return type for a function that returns no value, and explain what its caller receives.",
       "proficiency_level": "intermediate",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -166,7 +166,7 @@
     {
       "objective_id": "objective-type-nullable",
       "title": "Nullable types (?T)",
-      "outcome": "Declare and use nullable types (?T)s in PHP code and explain their documented behavior.",
+      "outcome": "Declare nullable types with ?T, and explain that ?T accepts T or null.",
       "proficiency_level": "intermediate",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -192,7 +192,7 @@
     {
       "objective_id": "objective-type-union",
       "title": "Union types",
-      "outcome": "Declare and use union types in PHP code and explain their documented behavior.",
+      "outcome": "Declare union types such as int|string, and explain how PHP checks a value against them.",
       "proficiency_level": "intermediate",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -218,7 +218,7 @@
     {
       "objective_id": "objective-type-intersection",
       "title": "Intersection types",
-      "outcome": "Declare and use intersection types in PHP code and explain their documented behavior.",
+      "outcome": "Declare intersection types such as A&B, and explain that a value must satisfy every listed class or interface type.",
       "proficiency_level": "advanced",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -237,15 +237,15 @@
         }
       ],
       "prerequisites": [
-        "objective-feature-interfaces",
-        "objective-type-union"
+        "objective-type-union",
+        "objective-feature-interfaces"
       ],
       "estimated_minutes": null
     },
     {
       "objective_id": "objective-type-dnf",
       "title": "Disjunctive normal form (DNF) types",
-      "outcome": "Declare and use disjunctive normal form (DNF) types in PHP code and explain their documented behavior.",
+      "outcome": "Declare disjunctive normal form types such as (A&B)|null, and explain how they combine union and intersection types.",
       "proficiency_level": "advanced",
       "dimension": "conceptual_understanding",
       "scope": "language_specific",
@@ -426,7 +426,7 @@
     {
       "objective_id": "objective-syntax-pipe-operator",
       "title": "Pipe operator (|>)",
-      "outcome": "Write pipe operator (|>) in PHP source and explain the role of each part.",
+      "outcome": "Write pipelines with the pipe operator (|>) and explain how each stage receives the previous result.",
       "proficiency_level": "advanced",
       "dimension": "syntax_and_language_mechanics",
       "scope": "language_specific",
@@ -451,7 +451,7 @@
     {
       "objective_id": "objective-syntax-spread-unpacking",
       "title": "Spread and argument unpacking (...)",
-      "outcome": "Write spread and argument unpacking (...) in PHP source and explain the role of each part.",
+      "outcome": "Write spread and argument unpacking (...) for arrays and calls, and explain how keys are handled.",
       "proficiency_level": "intermediate",
       "dimension": "syntax_and_language_mechanics",
       "scope": "language_specific",
@@ -478,7 +478,7 @@
     {
       "objective_id": "objective-syntax-destructuring",
       "title": "Array destructuring ([] and list())",
-      "outcome": "Write array destructuring ([] and list()) in PHP source and explain the role of each part.",
+      "outcome": "Write array destructuring with [] and list(), including keyed destructuring, and explain what happens to a missing element.",
       "proficiency_level": "beginner",
       "dimension": "syntax_and_language_mechanics",
       "scope": "language_specific",
@@ -634,7 +634,7 @@
     {
       "objective_id": "objective-syntax-first-class-callable",
       "title": "First-class callable syntax (f(...))",
-      "outcome": "Write first-class callable syntax (f(...)) in PHP source and explain the role of each part.",
+      "outcome": "Write first-class callable syntax (f(...)) to create a Closure from a function or method, and explain what it returns.",
       "proficiency_level": "intermediate",
       "dimension": "syntax_and_language_mechanics",
       "scope": "language_specific",
@@ -1144,7 +1144,7 @@
     {
       "objective_id": "objective-concept-sapi",
       "title": "SAPIs: how PHP runs",
-      "outcome": "Explain SAPIs: how PHP runs as a general programming idea and show how PHP code expresses it.",
+      "outcome": "Explain how PHP runs under a SAPI, such as the CLI or a web server SAPI, and identify behavior that depends on the SAPI.",
       "proficiency_level": "professional",
       "dimension": "conceptual_understanding",
       "scope": "shared_programming_concept",
@@ -1172,7 +1172,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "stdlib-date",
@@ -1197,7 +1197,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "stdlib-pdo",
@@ -1220,7 +1220,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "stdlib-random",
@@ -1243,7 +1243,7 @@
       "proficiency_level": "advanced",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "stdlib-uri",
@@ -1264,7 +1264,7 @@
     {
       "objective_id": "objective-tool-opcache",
       "title": "OPcache",
-      "outcome": "Use OPcache on a PHP module and explain what the tool does, as documented.",
+      "outcome": "Enable and configure OPcache in php.ini and explain what it caches, as documented.",
       "proficiency_level": "professional",
       "dimension": "toolchain_and_development_workflow",
       "scope": "tooling",
@@ -1292,7 +1292,7 @@
       "proficiency_level": "beginner",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-sprintf",
@@ -1314,7 +1314,7 @@
       "proficiency_level": "beginner",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-htmlspecialchars",
@@ -1337,7 +1337,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-usort",
@@ -1361,7 +1361,7 @@
       "proficiency_level": "beginner",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-array-key-exists",
@@ -1386,7 +1386,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-array-is-list",
@@ -1411,7 +1411,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-array-find",
@@ -1436,7 +1436,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-array-first",
@@ -1461,7 +1461,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-array-last",
@@ -1486,7 +1486,7 @@
       "proficiency_level": "beginner",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-round",
@@ -1509,7 +1509,7 @@
       "proficiency_level": "professional",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-unserialize",
@@ -1535,7 +1535,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-password-hash",
@@ -1558,7 +1558,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-json-validate",
@@ -1581,7 +1581,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-datetimeimmutable",
@@ -1607,7 +1607,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-datetime",
@@ -1633,7 +1633,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-dateinterval",
@@ -1657,7 +1657,7 @@
       "proficiency_level": "advanced",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-splobjectstorage",
@@ -1682,7 +1682,7 @@
       "proficiency_level": "advanced",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-splpriorityqueue",
@@ -1705,7 +1705,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-pdo",
@@ -1732,7 +1732,7 @@
       "proficiency_level": "advanced",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-random-randomizer",
@@ -1759,7 +1759,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-random-int",
@@ -1784,7 +1784,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-mb-strlen",
@@ -1807,7 +1807,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-mb-str-pad",
@@ -1830,7 +1830,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-filter-var",
@@ -1853,7 +1853,7 @@
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-hash",
@@ -1876,7 +1876,7 @@
       "proficiency_level": "advanced",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
-      "importance": "optional",
+      "importance": "required",
       "knowledge_refs": [
         {
           "entity_id": "api-uri-rfc3986-uri",
@@ -2423,150 +2423,150 @@
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-syntax-destructuring",
         "objective-feature-string-interpolation",
         "objective-feature-default-variadic-parameters",
         "objective-api-sprintf",
         "objective-api-htmlspecialchars",
+        "objective-api-array-key-exists",
         "objective-api-round",
         "objective-type-object",
-        "objective-semantic-integer-float-limits",
-        "objective-feature-constructor-promotion",
-        "objective-feature-readonly",
-        "objective-feature-namespaces",
-        "objective-stdlib-pdo",
-        "objective-stdlib-random",
-        "objective-api-password-hash",
-        "objective-api-json-validate",
-        "objective-api-mb-strlen",
-        "objective-api-mb-str-pad",
-        "objective-api-filter-var",
-        "objective-api-hash",
-        "objective-feature-property-hooks",
-        "objective-semantic-engine-errors-in-8-0",
-        "objective-feature-fibers",
-        "objective-api-splobjectstorage",
-        "objective-api-splpriorityqueue",
-        "objective-concept-sapi",
-        "objective-tool-opcache",
-        "objective-semantic-equality-identity",
-        "objective-syntax-destructuring",
-        "objective-api-array-key-exists",
         "objective-type-void",
         "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
         "objective-feature-static-variables",
         "objective-syntax-spread-unpacking",
         "objective-semantic-array-key-coercion",
         "objective-feature-named-arguments",
         "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
         "objective-feature-abstract-final",
         "objective-feature-interfaces",
         "objective-feature-traits",
+        "objective-feature-enums",
         "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-feature-namespaces",
         "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-api-usort",
         "objective-api-array-is-list",
+        "objective-api-array-find",
         "objective-api-array-first",
         "objective-api-array-last",
-        "objective-api-pdo",
-        "objective-api-random-int",
-        "objective-feature-asymmetric-visibility",
-        "objective-feature-attributes",
-        "objective-stdlib-uri",
-        "objective-api-random-randomizer",
-        "objective-api-unserialize",
-        "objective-type-union",
-        "objective-syntax-first-class-callable",
-        "objective-feature-enums",
-        "objective-semantic-clone-and-compare",
-        "objective-api-usort",
-        "objective-api-array-find",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
-        "objective-type-never",
-        "objective-semantic-closure-binding",
-        "objective-feature-new-in-initializers",
-        "objective-feature-override-attribute",
-        "objective-feature-anonymous-classes",
-        "objective-api-uri-rfc3986-uri",
         "objective-api-dateinterval",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-type-never",
         "objective-type-intersection",
+        "objective-type-dnf",
         "objective-feature-typed-class-constants",
         "objective-syntax-pipe-operator",
-        "objective-type-dnf"
+        "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-feature-anonymous-classes",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-random-randomizer",
+        "objective-api-uri-rfc3986-uri",
+        "objective-concept-sapi",
+        "objective-tool-opcache",
+        "objective-api-unserialize"
       ],
       "required_objective_ids": [
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-syntax-destructuring",
         "objective-feature-string-interpolation",
         "objective-feature-default-variadic-parameters",
         "objective-api-sprintf",
         "objective-api-htmlspecialchars",
+        "objective-api-array-key-exists",
         "objective-api-round",
         "objective-type-object",
-        "objective-semantic-integer-float-limits",
-        "objective-feature-constructor-promotion",
-        "objective-feature-readonly",
-        "objective-feature-namespaces",
-        "objective-stdlib-pdo",
-        "objective-stdlib-random",
-        "objective-api-password-hash",
-        "objective-api-json-validate",
-        "objective-api-mb-strlen",
-        "objective-api-mb-str-pad",
-        "objective-api-filter-var",
-        "objective-api-hash",
-        "objective-feature-property-hooks",
-        "objective-semantic-engine-errors-in-8-0",
-        "objective-feature-fibers",
-        "objective-api-splobjectstorage",
-        "objective-api-splpriorityqueue",
-        "objective-concept-sapi",
-        "objective-tool-opcache",
-        "objective-semantic-equality-identity",
-        "objective-syntax-destructuring",
-        "objective-api-array-key-exists",
         "objective-type-void",
         "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
         "objective-feature-static-variables",
         "objective-syntax-spread-unpacking",
         "objective-semantic-array-key-coercion",
         "objective-feature-named-arguments",
         "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
         "objective-feature-abstract-final",
         "objective-feature-interfaces",
         "objective-feature-traits",
+        "objective-feature-enums",
         "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-feature-namespaces",
         "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-api-usort",
         "objective-api-array-is-list",
+        "objective-api-array-find",
         "objective-api-array-first",
         "objective-api-array-last",
-        "objective-api-pdo",
-        "objective-api-random-int",
-        "objective-feature-asymmetric-visibility",
-        "objective-feature-attributes",
-        "objective-stdlib-uri",
-        "objective-api-random-randomizer",
-        "objective-api-unserialize",
-        "objective-type-union",
-        "objective-syntax-first-class-callable",
-        "objective-feature-enums",
-        "objective-semantic-clone-and-compare",
-        "objective-api-usort",
-        "objective-api-array-find",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
-        "objective-type-never",
-        "objective-semantic-closure-binding",
-        "objective-feature-new-in-initializers",
-        "objective-feature-override-attribute",
-        "objective-feature-anonymous-classes",
-        "objective-api-uri-rfc3986-uri",
         "objective-api-dateinterval",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-type-never",
         "objective-type-intersection",
+        "objective-type-dnf",
         "objective-feature-typed-class-constants",
         "objective-syntax-pipe-operator",
-        "objective-type-dnf"
+        "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-feature-anonymous-classes",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-random-randomizer",
+        "objective-api-uri-rfc3986-uri",
+        "objective-concept-sapi",
+        "objective-tool-opcache",
+        "objective-api-unserialize"
       ],
       "optional_objective_ids": []
     },
@@ -2590,27 +2590,27 @@
         "objective-feature-default-variadic-parameters",
         "objective-api-htmlspecialchars",
         "objective-type-object",
-        "objective-semantic-integer-float-limits",
-        "objective-feature-readonly",
-        "objective-api-hash",
-        "objective-feature-fibers",
         "objective-type-void",
         "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
         "objective-feature-static-variables",
         "objective-syntax-spread-unpacking",
         "objective-feature-named-arguments",
         "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-readonly",
         "objective-feature-abstract-final",
         "objective-feature-interfaces",
         "objective-feature-traits",
-        "objective-api-array-is-list",
-        "objective-feature-attributes",
-        "objective-type-union",
-        "objective-syntax-first-class-callable",
         "objective-feature-enums",
+        "objective-api-array-is-list",
+        "objective-api-hash",
         "objective-type-never",
-        "objective-feature-new-in-initializers",
-        "objective-type-intersection"
+        "objective-type-intersection",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers"
       ],
       "required_objective_ids": [
         "objective-type-null",
@@ -2620,27 +2620,27 @@
         "objective-feature-default-variadic-parameters",
         "objective-api-htmlspecialchars",
         "objective-type-object",
-        "objective-semantic-integer-float-limits",
-        "objective-feature-readonly",
-        "objective-api-hash",
-        "objective-feature-fibers",
         "objective-type-void",
         "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
         "objective-feature-static-variables",
         "objective-syntax-spread-unpacking",
         "objective-feature-named-arguments",
         "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-readonly",
         "objective-feature-abstract-final",
         "objective-feature-interfaces",
         "objective-feature-traits",
-        "objective-api-array-is-list",
-        "objective-feature-attributes",
-        "objective-type-union",
-        "objective-syntax-first-class-callable",
         "objective-feature-enums",
+        "objective-api-array-is-list",
+        "objective-api-hash",
         "objective-type-never",
-        "objective-feature-new-in-initializers",
-        "objective-type-intersection"
+        "objective-type-intersection",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers"
       ],
       "optional_objective_ids": []
     },
@@ -2661,46 +2661,46 @@
         "objective-semantic-variable-scope",
         "objective-feature-string-interpolation",
         "objective-type-object",
-        "objective-feature-readonly",
-        "objective-stdlib-random",
         "objective-type-nullable",
+        "objective-type-union",
         "objective-feature-closures",
+        "objective-feature-readonly",
         "objective-feature-interfaces",
         "objective-feature-traits",
-        "objective-stdlib-date",
-        "objective-api-random-int",
-        "objective-feature-attributes",
-        "objective-api-random-randomizer",
-        "objective-type-union",
         "objective-feature-enums",
+        "objective-stdlib-date",
+        "objective-stdlib-random",
         "objective-api-usort",
         "objective-api-datetimeimmutable",
         "objective-api-dateinterval",
+        "objective-api-random-int",
         "objective-type-intersection",
-        "objective-type-dnf"
+        "objective-type-dnf",
+        "objective-feature-attributes",
+        "objective-api-random-randomizer"
       ],
       "required_objective_ids": [
         "objective-type-null",
         "objective-semantic-variable-scope",
         "objective-feature-string-interpolation",
         "objective-type-object",
-        "objective-feature-readonly",
-        "objective-stdlib-random",
         "objective-type-nullable",
+        "objective-type-union",
         "objective-feature-closures",
+        "objective-feature-readonly",
         "objective-feature-interfaces",
         "objective-feature-traits",
-        "objective-stdlib-date",
-        "objective-api-random-int",
-        "objective-feature-attributes",
-        "objective-api-random-randomizer",
-        "objective-type-union",
         "objective-feature-enums",
+        "objective-stdlib-date",
+        "objective-stdlib-random",
         "objective-api-usort",
         "objective-api-datetimeimmutable",
         "objective-api-dateinterval",
+        "objective-api-random-int",
         "objective-type-intersection",
-        "objective-type-dnf"
+        "objective-type-dnf",
+        "objective-feature-attributes",
+        "objective-api-random-randomizer"
       ],
       "optional_objective_ids": []
     },
@@ -2721,56 +2721,56 @@
         "objective-type-array",
         "objective-semantic-variable-scope",
         "objective-type-object",
-        "objective-feature-readonly",
-        "objective-stdlib-random",
-        "objective-api-password-hash",
-        "objective-api-json-validate",
-        "objective-api-mb-strlen",
-        "objective-api-mb-str-pad",
         "objective-type-nullable",
+        "objective-type-union",
         "objective-feature-static-variables",
         "objective-semantic-array-key-coercion",
         "objective-feature-closures",
+        "objective-feature-readonly",
         "objective-feature-interfaces",
         "objective-feature-traits",
         "objective-stdlib-date",
-        "objective-feature-attributes",
-        "objective-api-random-randomizer",
-        "objective-api-unserialize",
-        "objective-type-union",
+        "objective-stdlib-random",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
-        "objective-feature-override-attribute",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
-        "objective-feature-typed-class-constants"
+        "objective-feature-attributes",
+        "objective-feature-override-attribute",
+        "objective-api-random-randomizer",
+        "objective-api-unserialize"
       ],
       "required_objective_ids": [
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-variable-scope",
         "objective-type-object",
-        "objective-feature-readonly",
-        "objective-stdlib-random",
-        "objective-api-password-hash",
-        "objective-api-json-validate",
-        "objective-api-mb-strlen",
-        "objective-api-mb-str-pad",
         "objective-type-nullable",
+        "objective-type-union",
         "objective-feature-static-variables",
         "objective-semantic-array-key-coercion",
         "objective-feature-closures",
+        "objective-feature-readonly",
         "objective-feature-interfaces",
         "objective-feature-traits",
         "objective-stdlib-date",
-        "objective-feature-attributes",
-        "objective-api-random-randomizer",
-        "objective-api-unserialize",
-        "objective-type-union",
+        "objective-stdlib-random",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
-        "objective-feature-override-attribute",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
-        "objective-feature-typed-class-constants"
+        "objective-feature-attributes",
+        "objective-feature-override-attribute",
+        "objective-api-random-randomizer",
+        "objective-api-unserialize"
       ],
       "optional_objective_ids": []
     },
@@ -2790,55 +2790,55 @@
         "objective-type-null",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
         "objective-feature-default-variadic-parameters",
         "objective-api-round",
         "objective-type-object",
-        "objective-feature-readonly",
-        "objective-feature-namespaces",
-        "objective-stdlib-pdo",
-        "objective-api-password-hash",
-        "objective-feature-property-hooks",
-        "objective-semantic-engine-errors-in-8-0",
-        "objective-api-splobjectstorage",
-        "objective-api-splpriorityqueue",
-        "objective-semantic-equality-identity",
         "objective-type-nullable",
         "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-namespaces",
         "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-api-array-find",
+        "objective-api-password-hash",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
         "objective-api-pdo",
         "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-semantic-engine-errors-in-8-0",
         "objective-feature-attributes",
-        "objective-api-unserialize",
-        "objective-api-array-find",
-        "objective-api-datetimeimmutable",
-        "objective-api-datetime"
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-unserialize"
       ],
       "required_objective_ids": [
         "objective-type-null",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
         "objective-feature-default-variadic-parameters",
         "objective-api-round",
         "objective-type-object",
-        "objective-feature-readonly",
-        "objective-feature-namespaces",
-        "objective-stdlib-pdo",
-        "objective-api-password-hash",
-        "objective-feature-property-hooks",
-        "objective-semantic-engine-errors-in-8-0",
-        "objective-api-splobjectstorage",
-        "objective-api-splpriorityqueue",
-        "objective-semantic-equality-identity",
         "objective-type-nullable",
         "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-namespaces",
         "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-api-array-find",
+        "objective-api-password-hash",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
         "objective-api-pdo",
         "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-semantic-engine-errors-in-8-0",
         "objective-feature-attributes",
-        "objective-api-unserialize",
-        "objective-api-array-find",
-        "objective-api-datetimeimmutable",
-        "objective-api-datetime"
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-unserialize"
       ],
       "optional_objective_ids": []
     },
@@ -2860,77 +2860,77 @@
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
-        "objective-api-sprintf",
-        "objective-type-object",
-        "objective-semantic-integer-float-limits",
-        "objective-feature-constructor-promotion",
-        "objective-feature-readonly",
-        "objective-stdlib-pdo",
-        "objective-api-filter-var",
-        "objective-semantic-engine-errors-in-8-0",
-        "objective-api-splobjectstorage",
-        "objective-concept-sapi",
-        "objective-tool-opcache",
         "objective-semantic-equality-identity",
         "objective-syntax-destructuring",
+        "objective-api-sprintf",
         "objective-api-array-key-exists",
+        "objective-type-object",
+        "objective-semantic-integer-float-limits",
         "objective-semantic-array-key-coercion",
         "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
         "objective-feature-interfaces",
         "objective-feature-traits",
         "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
         "objective-stdlib-date",
+        "objective-stdlib-pdo",
         "objective-api-array-first",
         "objective-api-array-last",
-        "objective-api-pdo",
-        "objective-feature-asymmetric-visibility",
-        "objective-feature-attributes",
-        "objective-stdlib-uri",
-        "objective-syntax-first-class-callable",
-        "objective-semantic-clone-and-compare",
         "objective-api-datetimeimmutable",
+        "objective-api-pdo",
+        "objective-api-filter-var",
+        "objective-syntax-pipe-operator",
         "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-attributes",
         "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
         "objective-api-uri-rfc3986-uri",
-        "objective-syntax-pipe-operator"
+        "objective-concept-sapi",
+        "objective-tool-opcache"
       ],
       "required_objective_ids": [
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
-        "objective-api-sprintf",
-        "objective-type-object",
-        "objective-semantic-integer-float-limits",
-        "objective-feature-constructor-promotion",
-        "objective-feature-readonly",
-        "objective-stdlib-pdo",
-        "objective-api-filter-var",
-        "objective-semantic-engine-errors-in-8-0",
-        "objective-api-splobjectstorage",
-        "objective-concept-sapi",
-        "objective-tool-opcache",
         "objective-semantic-equality-identity",
         "objective-syntax-destructuring",
+        "objective-api-sprintf",
         "objective-api-array-key-exists",
+        "objective-type-object",
+        "objective-semantic-integer-float-limits",
         "objective-semantic-array-key-coercion",
         "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
         "objective-feature-interfaces",
         "objective-feature-traits",
         "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
         "objective-stdlib-date",
+        "objective-stdlib-pdo",
         "objective-api-array-first",
         "objective-api-array-last",
-        "objective-api-pdo",
-        "objective-feature-asymmetric-visibility",
-        "objective-feature-attributes",
-        "objective-stdlib-uri",
-        "objective-syntax-first-class-callable",
-        "objective-semantic-clone-and-compare",
         "objective-api-datetimeimmutable",
+        "objective-api-pdo",
+        "objective-api-filter-var",
+        "objective-syntax-pipe-operator",
         "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-attributes",
         "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
         "objective-api-uri-rfc3986-uri",
-        "objective-syntax-pipe-operator"
+        "objective-concept-sapi",
+        "objective-tool-opcache"
       ],
       "optional_objective_ids": []
     }
@@ -2997,6 +2997,18 @@
       "basis": "authored_learning_sequence",
       "justification": "?T allows null in addition to T, so null comes first.",
       "knowledge_relationship_ref": "c7b274706e00e6cd",
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-union--type-nullable",
+      "source_objective_id": "objective-type-union",
+      "target_objective_id": "objective-type-nullable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "?T is a short form of the union T|null, the simplest union to start from.",
+      "knowledge_relationship_ref": "68d409a42beca768",
       "evidence_ids": [
         "php-manual-type-declarations"
       ]
@@ -3074,6 +3086,18 @@
       ]
     },
     {
+      "relationship_id": "requires-syntax-first-class-callable--feature-closures",
+      "source_objective_id": "objective-syntax-first-class-callable",
+      "target_objective_id": "objective-feature-closures",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "f(...) creates a Closure from a callable.",
+      "knowledge_relationship_ref": "b7499ac63e3b6854",
+      "evidence_ids": [
+        "php-manual-first-class-callable"
+      ]
+    },
+    {
       "relationship_id": "requires-feature-abstract-final--type-object",
       "source_objective_id": "objective-feature-abstract-final",
       "target_objective_id": "objective-type-object",
@@ -3122,199 +3146,6 @@
       ]
     },
     {
-      "relationship_id": "requires-feature-magic-methods--type-object",
-      "source_objective_id": "objective-feature-magic-methods",
-      "target_objective_id": "objective-type-object",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Magic methods are methods the engine calls on objects.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-magic-methods",
-        "php-migration-80-incompatible",
-        "php-migration-80-new",
-        "php-migration-85-deprecated"
-      ]
-    },
-    {
-      "relationship_id": "requires-stdlib-date--type-object",
-      "source_objective_id": "objective-stdlib-date",
-      "target_objective_id": "objective-type-object",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Dates and times are objects.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-book-datetime",
-        "php-migration-83-incompatible"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-array-is-list--type-array",
-      "source_objective_id": "objective-api-array-is-list",
-      "target_objective_id": "objective-type-array",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "array_is_list tests whether an array's keys are 0 to n-1 in order.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-fn-array-is-list",
-        "php-migration-81-new-functions"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-array-first--type-array",
-      "source_objective_id": "objective-api-array-first",
-      "target_objective_id": "objective-type-array",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "array_first reads the first value of an array.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-fn-array-first",
-        "php-migration-85-new-functions"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-array-last--type-array",
-      "source_objective_id": "objective-api-array-last",
-      "target_objective_id": "objective-type-array",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "array_last reads the last value of an array.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-fn-array-last",
-        "php-migration-85-new-functions"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-pdo--stdlib-pdo",
-      "source_objective_id": "objective-api-pdo",
-      "target_objective_id": "objective-stdlib-pdo",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "The PDO class is the PDO extension's connection.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-class-pdo",
-        "php-manual-pdo-error-handling",
-        "php-migration-80-incompatible",
-        "php-migration-85-deprecated"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-random-int--stdlib-random",
-      "source_objective_id": "objective-api-random-int",
-      "target_objective_id": "objective-stdlib-random",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "random_int is part of the Random extension.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-fn-random-int",
-        "php-migration-82-other"
-      ]
-    },
-    {
-      "relationship_id": "requires-feature-asymmetric-visibility--feature-readonly",
-      "source_objective_id": "objective-feature-asymmetric-visibility",
-      "target_objective_id": "objective-feature-readonly",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "A readonly property is implicitly protected(set), the case asymmetric visibility generalizes.",
-      "knowledge_relationship_ref": "4a95923e95c31891",
-      "evidence_ids": [
-        "php-manual-properties"
-      ]
-    },
-    {
-      "relationship_id": "requires-feature-attributes--type-object",
-      "source_objective_id": "objective-feature-attributes",
-      "target_objective_id": "objective-type-object",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "An attribute is declared as a class and read through Reflection.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-attributes-overview",
-        "php-migration-80-incompatible",
-        "php-migration-80-new",
-        "php-migration-82-deprecated",
-        "php-migration-82-new",
-        "php-migration-83-new",
-        "php-migration-84-new",
-        "php-migration-85-incompatible",
-        "php-migration-85-new"
-      ]
-    },
-    {
-      "relationship_id": "requires-stdlib-uri--type-object",
-      "source_objective_id": "objective-stdlib-uri",
-      "target_objective_id": "objective-type-object",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "URIs are parsed into immutable objects.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-book-uri",
-        "php-migration-85-new-classes"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-random-randomizer--stdlib-random",
-      "source_objective_id": "objective-api-random-randomizer",
-      "target_objective_id": "objective-stdlib-random",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Random\\Randomizer is part of the Random extension.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-class-random-randomizer",
-        "php-manual-random-randomizer-construct",
-        "php-migration-82-new",
-        "php-migration-83-new-functions"
-      ]
-    },
-    {
-      "relationship_id": "requires-api-unserialize--type-object",
-      "source_objective_id": "objective-api-unserialize",
-      "target_objective_id": "objective-type-object",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "unserialize can create objects, the source of its risk.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-fn-unserialize",
-        "php-migration-83-other",
-        "php-migration-84-deprecated"
-      ]
-    },
-    {
-      "relationship_id": "requires-type-union--type-nullable",
-      "source_objective_id": "objective-type-union",
-      "target_objective_id": "objective-type-nullable",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "?T is a short form of the union T|null, the simplest union to start from.",
-      "knowledge_relationship_ref": "68d409a42beca768",
-      "evidence_ids": [
-        "php-manual-type-declarations"
-      ]
-    },
-    {
-      "relationship_id": "requires-syntax-first-class-callable--feature-closures",
-      "source_objective_id": "objective-syntax-first-class-callable",
-      "target_objective_id": "objective-feature-closures",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "f(...) creates a Closure from a callable.",
-      "knowledge_relationship_ref": "b7499ac63e3b6854",
-      "evidence_ids": [
-        "php-manual-first-class-callable"
-      ]
-    },
-    {
       "relationship_id": "requires-feature-enums--feature-interfaces",
       "source_objective_id": "objective-feature-enums",
       "target_objective_id": "objective-feature-interfaces",
@@ -3328,6 +3159,21 @@
         "php-manual-enum-listing",
         "php-migration-81-new",
         "php-migration-82-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-magic-methods--type-object",
+      "source_objective_id": "objective-feature-magic-methods",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Magic methods are methods the engine calls on objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-magic-methods",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-85-deprecated"
       ]
     },
     {
@@ -3357,6 +3203,19 @@
       ]
     },
     {
+      "relationship_id": "requires-stdlib-date--type-object",
+      "source_objective_id": "objective-stdlib-date",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The date extension's main API is its DateTime classes, which are objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-book-datetime",
+        "php-migration-83-incompatible"
+      ]
+    },
+    {
       "relationship_id": "requires-api-usort--feature-closures",
       "source_objective_id": "objective-api-usort",
       "target_objective_id": "objective-feature-closures",
@@ -3366,6 +3225,19 @@
       "knowledge_relationship_ref": null,
       "evidence_ids": [
         "php-manual-fn-usort"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-is-list--type-array",
+      "source_objective_id": "objective-api-array-is-list",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_is_list tests whether an array's keys are 0 to n-1 in order.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-is-list",
+        "php-migration-81-new-functions"
       ]
     },
     {
@@ -3379,6 +3251,32 @@
       "evidence_ids": [
         "php-manual-fn-array-find",
         "php-migration-84-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-first--type-array",
+      "source_objective_id": "objective-api-array-first",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_first reads the first value of an array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-first",
+        "php-migration-85-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-last--type-array",
+      "source_objective_id": "objective-api-array-last",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_last reads the last value of an array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-last",
+        "php-migration-85-new-functions"
       ]
     },
     {
@@ -3410,6 +3308,46 @@
       ]
     },
     {
+      "relationship_id": "requires-api-dateinterval--api-datetimeimmutable",
+      "source_objective_id": "objective-api-dateinterval",
+      "target_objective_id": "objective-api-datetimeimmutable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A DateInterval is the difference between, or added to, date objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-dateinterval"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-pdo--stdlib-pdo",
+      "source_objective_id": "objective-api-pdo",
+      "target_objective_id": "objective-stdlib-pdo",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The PDO class is the PDO extension's connection.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-pdo",
+        "php-manual-pdo-error-handling",
+        "php-migration-80-incompatible",
+        "php-migration-85-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-random-int--stdlib-random",
+      "source_objective_id": "objective-api-random-int",
+      "target_objective_id": "objective-stdlib-random",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "random_int is part of the Random extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-random-int",
+        "php-migration-82-other"
+      ]
+    },
+    {
       "relationship_id": "requires-type-never--type-void",
       "source_objective_id": "objective-type-never",
       "target_objective_id": "objective-type-void",
@@ -3423,6 +3361,72 @@
       ]
     },
     {
+      "relationship_id": "requires-type-intersection--type-union",
+      "source_objective_id": "objective-type-intersection",
+      "target_objective_id": "objective-type-union",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Intersection types are read alongside union types, as the other compound type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-intersection--feature-interfaces",
+      "source_objective_id": "objective-type-intersection",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An intersection type combines class and interface types.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-dnf--type-intersection",
+      "source_objective_id": "objective-type-dnf",
+      "target_objective_id": "objective-type-intersection",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A DNF type is a union of intersection types.",
+      "knowledge_relationship_ref": "ebc5e94f1e59d860",
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-typed-class-constants--type-union",
+      "source_objective_id": "objective-feature-typed-class-constants",
+      "target_objective_id": "objective-type-union",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A class constant can declare a type, unions included; every type is allowed except void, never, and callable.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-constants",
+        "php-manual-type-declarations",
+        "php-migration-83-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-pipe-operator--syntax-first-class-callable",
+      "source_objective_id": "objective-syntax-pipe-operator",
+      "target_objective_id": "objective-syntax-first-class-callable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The pipe operator passes a value to a callable, often written with f(...).",
+      "knowledge_relationship_ref": "062d47f0b7727c09",
+      "evidence_ids": [
+        "php-manual-functional-operators"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-closure-binding--feature-closures",
       "source_objective_id": "objective-semantic-closure-binding",
       "target_objective_id": "objective-feature-closures",
@@ -3433,6 +3437,50 @@
       "evidence_ids": [
         "php-manual-anonymous-functions",
         "php-manual-closure-bind"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-asymmetric-visibility--feature-readonly",
+      "source_objective_id": "objective-feature-asymmetric-visibility",
+      "target_objective_id": "objective-feature-readonly",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A readonly property is implicitly protected(set), the case asymmetric visibility generalizes.",
+      "knowledge_relationship_ref": "4a95923e95c31891",
+      "evidence_ids": [
+        "php-manual-properties"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-anonymous-classes--feature-interfaces",
+      "source_objective_id": "objective-feature-anonymous-classes",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An anonymous class is usually written to implement an interface.",
+      "knowledge_relationship_ref": "d3b95afe5e7f820f",
+      "evidence_ids": [
+        "php-manual-anonymous-classes"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-attributes--type-object",
+      "source_objective_id": "objective-feature-attributes",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An attribute is declared as a class and read through Reflection.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-attributes-overview",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-82-deprecated",
+        "php-migration-82-new",
+        "php-migration-83-new",
+        "php-migration-84-new",
+        "php-migration-85-incompatible",
+        "php-migration-85-new"
       ]
     },
     {
@@ -3484,15 +3532,31 @@
       ]
     },
     {
-      "relationship_id": "requires-feature-anonymous-classes--feature-interfaces",
-      "source_objective_id": "objective-feature-anonymous-classes",
-      "target_objective_id": "objective-feature-interfaces",
+      "relationship_id": "requires-stdlib-uri--type-object",
+      "source_objective_id": "objective-stdlib-uri",
+      "target_objective_id": "objective-type-object",
       "relationship_type": "requires",
       "basis": "authored_learning_sequence",
-      "justification": "An anonymous class is usually written to implement an interface.",
-      "knowledge_relationship_ref": "d3b95afe5e7f820f",
+      "justification": "URIs are parsed into immutable objects.",
+      "knowledge_relationship_ref": null,
       "evidence_ids": [
-        "php-manual-anonymous-classes"
+        "php-manual-book-uri",
+        "php-migration-85-new-classes"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-random-randomizer--stdlib-random",
+      "source_objective_id": "objective-api-random-randomizer",
+      "target_objective_id": "objective-stdlib-random",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Random\\Randomizer is part of the Random extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-random-randomizer",
+        "php-manual-random-randomizer-construct",
+        "php-migration-82-new",
+        "php-migration-83-new-functions"
       ]
     },
     {
@@ -3510,81 +3574,17 @@
       ]
     },
     {
-      "relationship_id": "requires-api-dateinterval--api-datetimeimmutable",
-      "source_objective_id": "objective-api-dateinterval",
-      "target_objective_id": "objective-api-datetimeimmutable",
+      "relationship_id": "requires-api-unserialize--type-object",
+      "source_objective_id": "objective-api-unserialize",
+      "target_objective_id": "objective-type-object",
       "relationship_type": "requires",
       "basis": "authored_learning_sequence",
-      "justification": "A DateInterval is the difference between, or added to, date objects.",
+      "justification": "unserialize can create objects, the source of its risk.",
       "knowledge_relationship_ref": null,
       "evidence_ids": [
-        "php-manual-class-dateinterval"
-      ]
-    },
-    {
-      "relationship_id": "requires-type-intersection--feature-interfaces",
-      "source_objective_id": "objective-type-intersection",
-      "target_objective_id": "objective-feature-interfaces",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "An intersection type combines class and interface types.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-type-declarations",
-        "php-migration-81-new",
-        "php-migration-82-new"
-      ]
-    },
-    {
-      "relationship_id": "requires-type-intersection--type-union",
-      "source_objective_id": "objective-type-intersection",
-      "target_objective_id": "objective-type-union",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Intersection types are read alongside union types, as the other compound type.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-type-declarations",
-        "php-migration-81-new",
-        "php-migration-82-new"
-      ]
-    },
-    {
-      "relationship_id": "requires-feature-typed-class-constants--type-union",
-      "source_objective_id": "objective-feature-typed-class-constants",
-      "target_objective_id": "objective-type-union",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "A class constant can be given any type declaration, unions included.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-class-constants",
-        "php-manual-type-declarations",
-        "php-migration-83-new"
-      ]
-    },
-    {
-      "relationship_id": "requires-syntax-pipe-operator--syntax-first-class-callable",
-      "source_objective_id": "objective-syntax-pipe-operator",
-      "target_objective_id": "objective-syntax-first-class-callable",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "The pipe operator passes a value to a callable, often written with f(...).",
-      "knowledge_relationship_ref": "062d47f0b7727c09",
-      "evidence_ids": [
-        "php-manual-functional-operators"
-      ]
-    },
-    {
-      "relationship_id": "requires-type-dnf--type-intersection",
-      "source_objective_id": "objective-type-dnf",
-      "target_objective_id": "objective-type-intersection",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "A DNF type is a union of intersection types.",
-      "knowledge_relationship_ref": "ebc5e94f1e59d860",
-      "evidence_ids": [
-        "php-manual-type-declarations"
+        "php-manual-fn-unserialize",
+        "php-migration-83-other",
+        "php-migration-84-deprecated"
       ]
     }
   ],

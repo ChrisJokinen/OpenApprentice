@@ -12,11 +12,11 @@
   "files": [
     {
       "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.1.0.json",
-      "sha256": "b4098ddbef899b51699275513483dd502e137c4b4e14902f44876777637dc9a6"
+      "sha256": "82f01ebcd464974128fa58fa087373e4f59db4556d718f641da4c0e544b2942b"
     },
     {
       "path": "curricula/php-8-5-curriculum-0.1.0.json",
-      "sha256": "180c79130f2b56fe112abb0860fd28f5674eeb0f368c2527a3e78a2bd12ff46c"
+      "sha256": "134c938ef6a8fd53ff750526e6ba5bd884565582c42fa8c652035f6cf0e7ca06"
     },
     {
       "path": "curricula/snapshots/12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70.json",
@@ -28,7 +28,7 @@
     },
     {
       "path": "taxonomies/php-8-5-competencies-1.0.0.json",
-      "sha256": "6378fc98ec2413a869bd7163b9ebaea6856b86e203484aa197201c8731a0b40a"
+      "sha256": "4489f02def3d08cc2d1ba5d904b389860547a56a1e6969a03b6b861f52cdf92f"
     }
   ]
 }
