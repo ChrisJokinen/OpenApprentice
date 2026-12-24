@@ -1,0 +1,105 @@
+id: FEATURE-051
+name: "PHP content package, layer 5a: assessments for the core competencies"
+status: approved
+approval: approved
+created: "2026-12-24"
+work_item: WORK-025
+
+purpose: >
+  Let a PHP learner demonstrate the core PHP 8.5 competencies, from the
+  language basics to errors and exceptions, with practical assessments in
+  the format the maintainer approved for Go: implementation checked by the
+  learner's own PHPUnit tests in the PHP 8.5.14 sandbox, plus a written
+  explanation, and a debugging task where the competency declares
+  troubleshooting. Layer 5 ships in two pull requests; this is the first.
+
+charter_success_criteria: [8, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-006, Q-018, Q-023, Q-073]
+review: "Decided by the developer on 2026-12-24: layer 5 ships in two pull requests, the 12 core competencies first, so the PHP format can be corrected before the remaining 14. Design approved by the developer on 2026-12-24."
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-002, BUSINESS-004, BUSINESS-005, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: []
+
+approaches: >
+  Batching. A (chosen), two pull requests: the 12 core competencies, then
+  the other 14. B, a pilot of three then 23, not chosen: the Go format is
+  already approved, and a second batch of 23 is a heavy review. C, all 26
+  at once, not chosen: a format mistake would repeat 26 times. Format: the
+  Go definitions' structure, unchanged schema, with PHPUnit in place of go
+  test.
+
+design: >
+  Twelve assessment definitions in content-packages/php/assessments/, one
+  per competency of php-8-5-competencies 1.1.0: php-language-basics,
+  php-control-flow, php-first-scripts, php-scalars-and-juggling,
+  php-comparison, php-strings, php-arrays, php-functions-and-closures,
+  php-type-declarations, php-classes-and-objects,
+  php-inheritance-and-contracts, and php-errors-and-exceptions. Each is
+  <competency>-practical 1.0.0, lifecycle review_required (Q-023),
+  language php, version 8.5, CC-BY-4.0 with attribution to OpenApprentice
+  contributors, and its curriculum objective ids are exactly the ones its
+  competency maps to in php-curricula 0.2.0. Tasks: implement, with the
+  learner's own PHPUnit tests; explain, in the learner's own words; and
+  debug, a supplied faulty function, for competencies that declare the
+  troubleshooting dimension. Verification: a required phpunit run in the
+  sandbox (PHP_TEST_METHOD), passing; the explanation is separate
+  learner_explanation evidence. Pass criteria require the required
+  criteria, the required verification, and independent assistance (A0 or
+  A1). Each definition's limitations say what it does not exercise. Tasks
+  do not repeat one another across definitions. The package becomes
+  php-content 0.7.0. A reference solution written to each definition's
+  instructions passes its tests under PHPUnit in the pinned PHP 8.5.14
+  image, and each supplied faulty function fails as its task describes;
+  the runs are recorded in the pull request and the solutions are not
+  shipped. Review record docs/reviews/php-assessments-core-1.0.0.md lists
+  every definition's tasks, rubric, and pass criteria for the maintainer.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. PHPUnit 12 is
+  named as the version learners install with Composer, because it
+  supports PHP 8.5 and is not in life support. Every example and solution
+  starts with declare(strict_types=1). Expected durations follow the Go
+  definitions (45 to 90 minutes). The two software-engineering
+  competencies, php-composer and php-testing-and-static-analysis, are in
+  the second batch.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.7.0"
+    when: "apprentice content validate runs"
+    then: "it passes with the 12 definitions, and each targets one of the 12 core competencies"
+  - id: AC-2
+    given: "a PHP profile created from php-8-5-competencies 1.1.0"
+    when: "each definition is imported and validated"
+    then: "it validates with no issues, and its objective ids are exactly the ones its competency maps to"
+  - id: AC-3
+    given: "each definition"
+    when: "it is checked"
+    then: "it is review_required, CC-BY-4.0 with attribution to OpenApprentice contributors, requires independent assistance and a passing required phpunit verification to pass, and keeps the explanation as separate evidence"
+  - id: AC-4
+    given: "each definition"
+    when: "it is checked"
+    then: "every required evidence requirement is cited by a rubric criterion and accepts a kind a learner can record, and every rubric dimension is one its competency declares"
+  - id: AC-5
+    given: "a reference solution written to each definition's instructions"
+    when: "it runs under PHPUnit on PHP 8.5.14"
+    then: "its tests pass, and each supplied faulty function fails as its debugging task describes (recorded in the pull request, solutions not shipped)"
+  - id: AC-6
+    given: "the review record"
+    when: "the developer reviews the batch"
+    then: "it lists every definition's tasks, rubric, and pass criteria, and what was not reviewed"
+
+out_of_scope:
+  - "Approving the definitions (the maintainer's review, Q-023)."
+  - "The other 14 competencies (layer 5b)."
+  - "Hidden or course-provided test suites."
+  - "Running PHPStan or Psalm in the sandbox."
+  - "Proficiency levels or mastery claims."
+
+dependencies: [FEATURE-044, FEATURE-049, FEATURE-050]
+decisions: []
