@@ -1,0 +1,3707 @@
+{
+  "schema_version": 1,
+  "curriculum_id": "php-8-0-to-8-5-upgrade-curriculum",
+  "name": "PHP 8.0 to 8.5 upgrade curriculum",
+  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.1.0",
+  "status": "draft",
+  "language": {
+    "language_id": "php",
+    "version": "8.5",
+    "source_version": "8.0"
+  },
+  "audience": "Learners studying the declared language scope",
+  "proficiency_target": "professional",
+  "learning_mode": "version_upgrade",
+  "scope_declaration": "Knowledge-model entities with an exact non-unknown, non-removed version state, a supported assertion status, and traceable evidence.",
+  "generation_scope": {
+    "included_categories": [],
+    "excluded_categories": [],
+    "study_time_minutes": null
+  },
+  "knowledge_model": {
+    "schema_version": 1,
+    "metadata_version": "0.4.0",
+    "fingerprint": "sha256:12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70",
+    "snapshot_ref": "sha256:12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70"
+  },
+  "provenance": {
+    "generator_version": "0.1.0+authored-2026-12-23",
+    "created_at": "2026-12-23T00:00:00+00:00",
+    "updated_at": "2026-12-23T00:00:00+00:00",
+    "previous_version": null,
+    "ai_assisted": true
+  },
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+  ],
+  "objectives": [
+    {
+      "objective_id": "objective-type-null",
+      "title": "null",
+      "outcome": "Use null for a variable with no value, test for it, and explain where PHP produces it.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-null",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-null",
+            "php-manual-type-declarations",
+            "php-migration-80-incompatible",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-array",
+      "title": "Arrays (ordered maps)",
+      "outcome": "Build and read PHP arrays as ordered maps of keys to values, and explain how one array type serves as both list and dictionary.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-array",
+          "entity_kind": "type",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-array",
+            "php-migration-80-incompatible",
+            "php-migration-81-deprecated",
+            "php-migration-81-new",
+            "php-migration-83-incompatible",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-object",
+      "title": "Objects",
+      "outcome": "Create and use objects, and explain that assigning an object copies a handle to the same object, not the object.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-object",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-object",
+            "php-migration-80-new",
+            "php-migration-82-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-never",
+      "title": "never",
+      "outcome": "Declare a never return type for a function that always throws or exits, and explain what it guarantees.",
+      "proficiency_level": "advanced",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-never",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-type-declarations",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-void"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-void",
+      "title": "void",
+      "outcome": "Declare a void return type for a function that returns no value, and explain what its caller receives.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-void",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-type-declarations",
+            "php-migration-81-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-null"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-nullable",
+      "title": "Nullable types (?T)",
+      "outcome": "Declare nullable types with ?T, and explain that ?T accepts T or null.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-nullable",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-type-declarations",
+            "php-migration-80-incompatible",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-null"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-union",
+      "title": "Union types",
+      "outcome": "Declare union types such as int|string, and explain how PHP checks a value against them.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-union",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-type-declarations",
+            "php-migration-80-new",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-nullable"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-intersection",
+      "title": "Intersection types",
+      "outcome": "Declare intersection types such as A&B, and explain that a value must satisfy every listed class or interface type.",
+      "proficiency_level": "advanced",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-intersection",
+          "entity_kind": "type",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-type-declarations",
+            "php-migration-81-new",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-union",
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-type-dnf",
+      "title": "Disjunctive normal form (DNF) types",
+      "outcome": "Declare disjunctive normal form types such as (A&B)|null, and explain how they combine union and intersection types.",
+      "proficiency_level": "advanced",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "type-dnf",
+          "entity_kind": "type",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-type-declarations",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-intersection"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-type-juggling",
+      "title": "Type juggling and casts",
+      "outcome": "Explain the documented PHP rule for type juggling and casts using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-type-juggling",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-bitwise",
+            "php-manual-type-juggling",
+            "php-migration-80-incompatible",
+            "php-migration-81-deprecated",
+            "php-migration-85-deprecated",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-integer-float-limits",
+      "title": "Integer and float limits",
+      "outcome": "Explain the documented PHP rule for integer and float limits using an example.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-integer-float-limits",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-float",
+            "php-manual-integer",
+            "php-migration-81-deprecated",
+            "php-migration-81-new",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-typed-class-constants",
+      "title": "Typed class constants",
+      "outcome": "Write PHP code that uses typed class constants and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-typed-class-constants",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-constants",
+            "php-manual-type-declarations",
+            "php-migration-83-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-union"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-variable-scope",
+      "title": "Variable scope, global, and $GLOBALS",
+      "outcome": "Explain the documented PHP rule for variable scope, global, and $GLOBALS using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-variable-scope",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-variable-scope",
+            "php-migration-80-incompatible",
+            "php-migration-81-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-static-variables",
+      "title": "Static variables",
+      "outcome": "Write PHP code that uses static variables and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-static-variables",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-variable-scope",
+            "php-migration-81-incompatible",
+            "php-migration-83-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-variable-scope"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-equality-identity",
+      "title": "Equality (==) and identity (===)",
+      "outcome": "Explain the documented PHP rule for equality (==) and identity (===) using an example.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-equality-identity",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-comparison",
+            "php-migration-80-incompatible",
+            "php-migration-84-incompatible",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-type-juggling"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-pipe-operator",
+      "title": "Pipe operator (|>)",
+      "outcome": "Write pipelines with the pipe operator (|>) and explain how each stage receives the previous result.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-pipe-operator",
+          "entity_kind": "syntax",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-functional-operators",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-first-class-callable"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-spread-unpacking",
+      "title": "Spread and argument unpacking (...)",
+      "outcome": "Write spread and argument unpacking (...) for arrays and calls, and explain how keys are handled.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-spread-unpacking",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-array",
+            "php-manual-function-arguments",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array",
+        "objective-feature-default-variadic-parameters"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-destructuring",
+      "title": "Array destructuring ([] and list())",
+      "outcome": "Write array destructuring with [] and list(), including keyed destructuring, and explain what happens to a missing element.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-destructuring",
+          "entity_kind": "syntax",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-array",
+            "php-manual-foreach",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-array-key-coercion",
+      "title": "Array key coercion",
+      "outcome": "Explain the documented PHP rule for array key coercion using an example.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-array-key-coercion",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-array",
+            "php-migration-80-incompatible",
+            "php-migration-83-incompatible",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-string-interpolation",
+      "title": "String interpolation",
+      "outcome": "Write PHP code that uses string interpolation and explain the documented behavior it relies on.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-string-interpolation",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-string",
+            "php-migration-82-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-named-arguments",
+      "title": "Named arguments",
+      "outcome": "Write PHP code that uses named arguments and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-named-arguments",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-function-arguments",
+            "php-manual-interfaces",
+            "php-migration-80-incompatible",
+            "php-migration-80-new",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-default-variadic-parameters"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-default-variadic-parameters",
+      "title": "Default and variadic parameters",
+      "outcome": "Write PHP code that uses default and variadic parameters and explain the documented behavior it relies on.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-default-variadic-parameters",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-function-arguments",
+            "php-migration-80-deprecated",
+            "php-migration-80-new",
+            "php-migration-81-incompatible",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-closures",
+      "title": "Anonymous functions (closures)",
+      "outcome": "Write PHP code that uses anonymous functions (closures) and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-closures",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-anonymous-functions",
+            "php-migration-83-new",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-variable-scope"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-first-class-callable",
+      "title": "First-class callable syntax (f(...))",
+      "outcome": "Write first-class callable syntax (f(...)) to create a Closure from a function or method, and explain what it returns.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-first-class-callable",
+          "entity_kind": "syntax",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-first-class-callable",
+            "php-migration-81-new",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-closures"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-closure-binding",
+      "title": "Closure binding and static closures",
+      "outcome": "Explain the documented PHP rule for closure binding and static closures using an example.",
+      "proficiency_level": "advanced",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-closure-binding",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-anonymous-functions",
+            "php-manual-closure-bind",
+            "php-migration-80-incompatible",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-closures"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-constructor-promotion",
+      "title": "Constructor property promotion",
+      "outcome": "Write PHP code that uses constructor property promotion and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-constructor-promotion",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-constructors",
+            "php-migration-80-new",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-asymmetric-visibility",
+      "title": "Asymmetric property visibility",
+      "outcome": "Write PHP code that uses asymmetric property visibility and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-asymmetric-visibility",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-visibility",
+            "php-migration-84-new",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-readonly"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-property-hooks",
+      "title": "Property hooks",
+      "outcome": "Write PHP code that uses property hooks and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-property-hooks",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-abstract",
+            "php-manual-interfaces",
+            "php-manual-property-hooks",
+            "php-migration-84-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-readonly",
+      "title": "Readonly properties and classes",
+      "outcome": "Write PHP code that uses readonly properties and classes and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-readonly",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-cloning",
+            "php-manual-properties",
+            "php-migration-81-new",
+            "php-migration-82-new",
+            "php-migration-83-new",
+            "php-migration-84-incompatible",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-abstract-final",
+      "title": "Abstract and final",
+      "outcome": "Write PHP code that uses abstract and final and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-abstract-final",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-abstract",
+            "php-manual-final",
+            "php-migration-80-incompatible",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-interfaces",
+      "title": "Interfaces",
+      "outcome": "Write PHP code that uses interfaces and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-interfaces",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-interfaces",
+            "php-migration-80-new",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-traits",
+      "title": "Traits",
+      "outcome": "Write PHP code that uses traits and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-traits",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-traits",
+            "php-migration-80-incompatible",
+            "php-migration-80-new",
+            "php-migration-81-deprecated",
+            "php-migration-82-new",
+            "php-migration-83-incompatible",
+            "php-migration-83-new",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-enums",
+      "title": "Enumerations (enum)",
+      "outcome": "Write PHP code that uses enumerations (enum) and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-enums",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-enum-backed",
+            "php-manual-enum-basics",
+            "php-manual-enum-listing",
+            "php-migration-81-new",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-magic-methods",
+      "title": "Magic methods",
+      "outcome": "Write PHP code that uses magic methods and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-magic-methods",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-magic-methods",
+            "php-migration-80-incompatible",
+            "php-migration-80-new",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-clone-and-compare",
+      "title": "Cloning and comparing objects",
+      "outcome": "Explain the documented PHP rule for cloning and comparing objects using an example.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-clone-and-compare",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-cloning",
+            "php-manual-object-comparison",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-equality-identity",
+        "objective-feature-magic-methods"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-new-in-initializers",
+      "title": "new in initializers",
+      "outcome": "Write PHP code that uses new in initializers and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-new-in-initializers",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-constructors",
+            "php-manual-function-arguments",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-default-variadic-parameters",
+        "objective-feature-attributes"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-override-attribute",
+      "title": "#[\\Override]",
+      "outcome": "Write PHP code that uses #[\\Override] and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-override-attribute",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-override",
+            "php-migration-83-new",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces",
+        "objective-feature-attributes"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-anonymous-classes",
+      "title": "Anonymous classes",
+      "outcome": "Write PHP code that uses anonymous classes and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-anonymous-classes",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-anonymous-classes",
+            "php-migration-80-incompatible",
+            "php-migration-83-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-engine-errors-in-8-0",
+      "title": "PHP 8.0 engine error reclassification",
+      "outcome": "Explain the documented PHP rule for PHP 8.0 engine error reclassification using an example.",
+      "proficiency_level": "advanced",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-engine-errors-in-8-0",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-diagnostic-errors",
+            "php-migration-80-incompatible",
+            "php-migration-84-deprecated",
+            "php-migration-84-incompatible",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-fibers",
+      "title": "Fibers",
+      "outcome": "Write PHP code that uses fibers and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "practical_implementation",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-fibers",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fibers",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-attributes",
+      "title": "Attributes",
+      "outcome": "Write PHP code that uses attributes and explain the documented behavior it relies on.",
+      "proficiency_level": "advanced",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-attributes",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-attributes-overview",
+            "php-migration-80-incompatible",
+            "php-migration-80-new",
+            "php-migration-82-deprecated",
+            "php-migration-82-new",
+            "php-migration-83-new",
+            "php-migration-84-new",
+            "php-migration-85-incompatible",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-namespaces",
+      "title": "Namespaces and use",
+      "outcome": "Write PHP code that uses namespaces and use and explain the documented behavior it relies on.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-namespaces",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-namespaces-fallback",
+            "php-manual-namespaces-importing",
+            "php-manual-namespaces-rationale",
+            "php-manual-namespaces-rules",
+            "php-migration-80-incompatible",
+            "php-migration-84-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-sapi",
+      "title": "SAPIs: how PHP runs",
+      "outcome": "Explain how PHP runs under a SAPI, such as the CLI or a web server SAPI, and identify behavior that depends on the SAPI.",
+      "proficiency_level": "professional",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-sapi",
+          "entity_kind": "concept",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-cli-differences",
+            "php-manual-install-general",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-date",
+      "title": "Date and Time",
+      "outcome": "Describe the documented role of Date and Time and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-date",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-book-datetime",
+            "php-migration-83-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-pdo",
+      "title": "PHP Data Objects (PDO)",
+      "outcome": "Describe the documented role of PHP Data Objects (PDO) and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-pdo",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-book-pdo",
+            "php-migration-84-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-random",
+      "title": "Random",
+      "outcome": "Describe the documented role of Random and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-random",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-book-random",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-stdlib-uri",
+      "title": "URI",
+      "outcome": "Describe the documented role of URI and identify a situation where that role is relevant.",
+      "proficiency_level": "advanced",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-uri",
+          "entity_kind": "library_package",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-opcache",
+      "title": "OPcache",
+      "outcome": "Enable and configure OPcache in php.ini and explain what it caches, as documented.",
+      "proficiency_level": "professional",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-opcache",
+          "entity_kind": "toolchain",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-book-opcache",
+            "php-manual-opcache-installation",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-sprintf",
+      "title": "sprintf",
+      "outcome": "Describe the documented role of sprintf and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-sprintf",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-sprintf"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-htmlspecialchars",
+      "title": "htmlspecialchars",
+      "outcome": "Describe the documented role of htmlspecialchars and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-htmlspecialchars",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-htmlspecialchars",
+            "php-migration-81-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-usort",
+      "title": "usort",
+      "outcome": "Describe the documented role of usort and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-usort",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-usort"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-closures"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-array-key-exists",
+      "title": "array_key_exists",
+      "outcome": "Describe the documented role of array_key_exists and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-array-key-exists",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-array-key-exists",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-array-is-list",
+      "title": "array_is_list",
+      "outcome": "Describe the documented role of array_is_list and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-array-is-list",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-array-is-list",
+            "php-migration-81-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-array-find",
+      "title": "array_find",
+      "outcome": "Describe the documented role of array_find and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-array-find",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-array-find",
+            "php-migration-84-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-closures"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-array-first",
+      "title": "array_first",
+      "outcome": "Describe the documented role of array_first and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-array-first",
+          "entity_kind": "api",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-array-last",
+      "title": "array_last",
+      "outcome": "Describe the documented role of array_last and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-array-last",
+          "entity_kind": "api",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-round",
+      "title": "round",
+      "outcome": "Describe the documented role of round and identify a situation where that role is relevant.",
+      "proficiency_level": "beginner",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-round",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-round",
+            "php-migration-84-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-unserialize",
+      "title": "unserialize",
+      "outcome": "Describe the documented role of unserialize and identify a situation where that role is relevant.",
+      "proficiency_level": "professional",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-unserialize",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-unserialize",
+            "php-migration-83-other",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-object"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-password-hash",
+      "title": "password_hash",
+      "outcome": "Describe the documented role of password_hash and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-password-hash",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-password-hash",
+            "php-migration-83-other"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-json-validate",
+      "title": "json_validate",
+      "outcome": "Describe the documented role of json_validate and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-json-validate",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-json-validate",
+            "php-migration-83-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-datetimeimmutable",
+      "title": "DateTimeImmutable",
+      "outcome": "Describe the documented role of DateTimeImmutable and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-datetimeimmutable",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-datetimeimmutable",
+            "php-manual-datetimeimmutable-modify",
+            "php-migration-83-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-stdlib-date"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-datetime",
+      "title": "DateTime",
+      "outcome": "Describe the documented role of DateTime and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-datetime",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-datetime",
+            "php-manual-datetime-modify",
+            "php-migration-83-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-stdlib-date"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-dateinterval",
+      "title": "DateInterval",
+      "outcome": "Describe the documented role of DateInterval and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-dateinterval",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-dateinterval"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-datetimeimmutable"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-splobjectstorage",
+      "title": "SplObjectStorage",
+      "outcome": "Describe the documented role of SplObjectStorage and identify a situation where that role is relevant.",
+      "proficiency_level": "advanced",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-splobjectstorage",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-splobjectstorage",
+            "php-migration-84-new-functions",
+            "php-migration-84-other",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-splpriorityqueue",
+      "title": "SplPriorityQueue",
+      "outcome": "Describe the documented role of SplPriorityQueue and identify a situation where that role is relevant.",
+      "proficiency_level": "advanced",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-splpriorityqueue",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-splpriorityqueue",
+            "php-migration-84-other"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-pdo",
+      "title": "PDO",
+      "outcome": "Describe the documented role of PDO and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-pdo",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-pdo",
+            "php-manual-pdo-error-handling",
+            "php-migration-80-incompatible",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-stdlib-pdo"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-random-randomizer",
+      "title": "Random\\Randomizer",
+      "outcome": "Describe the documented role of Random\\Randomizer and identify a situation where that role is relevant.",
+      "proficiency_level": "advanced",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-random-randomizer",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-random-randomizer",
+            "php-manual-random-randomizer-construct",
+            "php-migration-82-new",
+            "php-migration-83-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-stdlib-random"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-random-int",
+      "title": "random_int",
+      "outcome": "Describe the documented role of random_int and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-random-int",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-random-int",
+            "php-migration-82-other"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-stdlib-random"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-mb-strlen",
+      "title": "mb_strlen",
+      "outcome": "Describe the documented role of mb_strlen and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-mb-strlen",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-mb-strlen",
+            "php-migration-83-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-mb-str-pad",
+      "title": "mb_str_pad",
+      "outcome": "Describe the documented role of mb_str_pad and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-mb-str-pad",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-mb-str-pad",
+            "php-migration-83-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-filter-var",
+      "title": "filter_var",
+      "outcome": "Describe the documented role of filter_var and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-filter-var",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-filter-var",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-hash",
+      "title": "hash",
+      "outcome": "Describe the documented role of hash and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-hash",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-hash",
+            "php-migration-81-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-uri-rfc3986-uri",
+      "title": "Uri\\Rfc3986\\Uri",
+      "outcome": "Describe the documented role of Uri\\Rfc3986\\Uri and identify a situation where that role is relevant.",
+      "proficiency_level": "advanced",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-uri-rfc3986-uri",
+          "entity_kind": "api",
+          "version_state": "introduced",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-uri-rfc3986-uri",
+            "php-manual-uri-rfc3986-uri-parse",
+            "php-migration-85-new-classes"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-stdlib-uri"
+      ],
+      "estimated_minutes": null
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "topic-shared-concepts",
+      "title": "Shared programming concepts",
+      "description": "Knowledge-model entities classified in the Shared programming concepts area.",
+      "objective_ids": [
+        "objective-concept-sapi"
+      ]
+    },
+    {
+      "topic_id": "topic-language-mechanics",
+      "title": "Language mechanics and semantics",
+      "description": "Knowledge-model entities classified in the Language mechanics and semantics area.",
+      "objective_ids": [
+        "objective-semantic-array-key-coercion",
+        "objective-semantic-clone-and-compare",
+        "objective-semantic-closure-binding",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-semantic-equality-identity",
+        "objective-semantic-integer-float-limits",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-syntax-destructuring",
+        "objective-syntax-first-class-callable",
+        "objective-syntax-pipe-operator",
+        "objective-syntax-spread-unpacking"
+      ]
+    },
+    {
+      "topic_id": "topic-types",
+      "title": "Types",
+      "description": "Knowledge-model entities classified in the Types area.",
+      "objective_ids": [
+        "objective-type-array",
+        "objective-type-dnf",
+        "objective-type-intersection",
+        "objective-type-never",
+        "objective-type-null",
+        "objective-type-nullable",
+        "objective-type-object",
+        "objective-type-union",
+        "objective-type-void"
+      ]
+    },
+    {
+      "topic_id": "topic-language-features",
+      "title": "Language features",
+      "description": "Knowledge-model entities classified in the Language features area.",
+      "objective_ids": [
+        "objective-feature-abstract-final",
+        "objective-feature-anonymous-classes",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-attributes",
+        "objective-feature-closures",
+        "objective-feature-constructor-promotion",
+        "objective-feature-default-variadic-parameters",
+        "objective-feature-enums",
+        "objective-feature-fibers",
+        "objective-feature-interfaces",
+        "objective-feature-magic-methods",
+        "objective-feature-named-arguments",
+        "objective-feature-namespaces",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-feature-property-hooks",
+        "objective-feature-readonly",
+        "objective-feature-static-variables",
+        "objective-feature-string-interpolation",
+        "objective-feature-traits",
+        "objective-feature-typed-class-constants"
+      ]
+    },
+    {
+      "topic_id": "topic-standard-library",
+      "title": "Standard library",
+      "description": "Knowledge-model entities classified in the Standard library area.",
+      "objective_ids": [
+        "objective-api-array-find",
+        "objective-api-array-first",
+        "objective-api-array-is-list",
+        "objective-api-array-key-exists",
+        "objective-api-array-last",
+        "objective-api-dateinterval",
+        "objective-api-datetime",
+        "objective-api-datetimeimmutable",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-api-htmlspecialchars",
+        "objective-api-json-validate",
+        "objective-api-mb-str-pad",
+        "objective-api-mb-strlen",
+        "objective-api-password-hash",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-random-randomizer",
+        "objective-api-round",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-sprintf",
+        "objective-api-unserialize",
+        "objective-api-uri-rfc3986-uri",
+        "objective-api-usort",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-stdlib-uri"
+      ]
+    },
+    {
+      "topic_id": "topic-toolchain",
+      "title": "Toolchain",
+      "description": "Knowledge-model entities classified in the Toolchain area.",
+      "objective_ids": [
+        "objective-tool-opcache"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "module-shared-concepts",
+      "title": "Shared programming concepts",
+      "description": "Objectives traceable to the Shared programming concepts portion of the canonical knowledge model.",
+      "topic_ids": [
+        "topic-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-concept-sapi"
+      ],
+      "required_objective_ids": [
+        "objective-concept-sapi"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 0,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://www.php.net/manual/en/features.commandline.differences.php",
+        "https://www.php.net/manual/en/install.general.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php"
+      ]
+    },
+    {
+      "module_id": "module-language-mechanics",
+      "title": "Language mechanics and semantics",
+      "description": "Objectives traceable to the Language mechanics and semantics portion of the canonical knowledge model.",
+      "topic_ids": [
+        "topic-language-mechanics"
+      ],
+      "objective_ids": [
+        "objective-semantic-array-key-coercion",
+        "objective-semantic-clone-and-compare",
+        "objective-semantic-closure-binding",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-semantic-equality-identity",
+        "objective-semantic-integer-float-limits",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-syntax-destructuring",
+        "objective-syntax-first-class-callable",
+        "objective-syntax-pipe-operator",
+        "objective-syntax-spread-unpacking"
+      ],
+      "required_objective_ids": [
+        "objective-semantic-array-key-coercion",
+        "objective-semantic-clone-and-compare",
+        "objective-semantic-closure-binding",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-semantic-equality-identity",
+        "objective-semantic-integer-float-limits",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-syntax-destructuring",
+        "objective-syntax-first-class-callable",
+        "objective-syntax-pipe-operator",
+        "objective-syntax-spread-unpacking"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 1,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://www.php.net/manual/en/closure.bind.php",
+        "https://www.php.net/manual/en/control-structures.foreach.php",
+        "https://www.php.net/manual/en/functions.anonymous.php",
+        "https://www.php.net/manual/en/functions.arguments.php",
+        "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
+        "https://www.php.net/manual/en/language.error-handling.diagnostic.php",
+        "https://www.php.net/manual/en/language.oop5.cloning.php",
+        "https://www.php.net/manual/en/language.oop5.object-comparison.php",
+        "https://www.php.net/manual/en/language.operators.bitwise.php",
+        "https://www.php.net/manual/en/language.operators.comparison.php",
+        "https://www.php.net/manual/en/language.operators.functional.php",
+        "https://www.php.net/manual/en/language.types.array.php",
+        "https://www.php.net/manual/en/language.types.float.php",
+        "https://www.php.net/manual/en/language.types.integer.php",
+        "https://www.php.net/manual/en/language.types.type-juggling.php",
+        "https://www.php.net/manual/en/language.variables.scope.php",
+        "https://www.php.net/manual/en/migration80.incompatible.php",
+        "https://www.php.net/manual/en/migration81.deprecated.php",
+        "https://www.php.net/manual/en/migration81.incompatible.php",
+        "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration83.incompatible.php",
+        "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration84.incompatible.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php",
+        "https://www.php.net/manual/en/migration85.incompatible.php",
+        "https://www.php.net/manual/en/migration85.new-features.php"
+      ]
+    },
+    {
+      "module_id": "module-types",
+      "title": "Types",
+      "description": "Objectives traceable to the Types portion of the canonical knowledge model.",
+      "topic_ids": [
+        "topic-types"
+      ],
+      "objective_ids": [
+        "objective-type-array",
+        "objective-type-dnf",
+        "objective-type-intersection",
+        "objective-type-never",
+        "objective-type-null",
+        "objective-type-nullable",
+        "objective-type-object",
+        "objective-type-union",
+        "objective-type-void"
+      ],
+      "required_objective_ids": [
+        "objective-type-array",
+        "objective-type-dnf",
+        "objective-type-intersection",
+        "objective-type-never",
+        "objective-type-null",
+        "objective-type-nullable",
+        "objective-type-object",
+        "objective-type-union",
+        "objective-type-void"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 2,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://www.php.net/manual/en/language.types.array.php",
+        "https://www.php.net/manual/en/language.types.declarations.php",
+        "https://www.php.net/manual/en/language.types.null.php",
+        "https://www.php.net/manual/en/language.types.object.php",
+        "https://www.php.net/manual/en/migration80.incompatible.php",
+        "https://www.php.net/manual/en/migration80.new-features.php",
+        "https://www.php.net/manual/en/migration81.deprecated.php",
+        "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration82.deprecated.php",
+        "https://www.php.net/manual/en/migration82.new-features.php",
+        "https://www.php.net/manual/en/migration83.incompatible.php",
+        "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php"
+      ]
+    },
+    {
+      "module_id": "module-language-features",
+      "title": "Language features",
+      "description": "Objectives traceable to the Language features portion of the canonical knowledge model.",
+      "topic_ids": [
+        "topic-language-features"
+      ],
+      "objective_ids": [
+        "objective-feature-abstract-final",
+        "objective-feature-anonymous-classes",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-attributes",
+        "objective-feature-closures",
+        "objective-feature-constructor-promotion",
+        "objective-feature-default-variadic-parameters",
+        "objective-feature-enums",
+        "objective-feature-fibers",
+        "objective-feature-interfaces",
+        "objective-feature-magic-methods",
+        "objective-feature-named-arguments",
+        "objective-feature-namespaces",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-feature-property-hooks",
+        "objective-feature-readonly",
+        "objective-feature-static-variables",
+        "objective-feature-string-interpolation",
+        "objective-feature-traits",
+        "objective-feature-typed-class-constants"
+      ],
+      "required_objective_ids": [
+        "objective-feature-abstract-final",
+        "objective-feature-anonymous-classes",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-attributes",
+        "objective-feature-closures",
+        "objective-feature-constructor-promotion",
+        "objective-feature-default-variadic-parameters",
+        "objective-feature-enums",
+        "objective-feature-fibers",
+        "objective-feature-interfaces",
+        "objective-feature-magic-methods",
+        "objective-feature-named-arguments",
+        "objective-feature-namespaces",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-feature-property-hooks",
+        "objective-feature-readonly",
+        "objective-feature-static-variables",
+        "objective-feature-string-interpolation",
+        "objective-feature-traits",
+        "objective-feature-typed-class-constants"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 3,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://www.php.net/manual/en/class.override.php",
+        "https://www.php.net/manual/en/functions.anonymous.php",
+        "https://www.php.net/manual/en/functions.arguments.php",
+        "https://www.php.net/manual/en/language.attributes.overview.php",
+        "https://www.php.net/manual/en/language.enumerations.backed.php",
+        "https://www.php.net/manual/en/language.enumerations.basics.php",
+        "https://www.php.net/manual/en/language.enumerations.listing.php",
+        "https://www.php.net/manual/en/language.fibers.php",
+        "https://www.php.net/manual/en/language.namespaces.fallback.php",
+        "https://www.php.net/manual/en/language.namespaces.importing.php",
+        "https://www.php.net/manual/en/language.namespaces.rationale.php",
+        "https://www.php.net/manual/en/language.namespaces.rules.php",
+        "https://www.php.net/manual/en/language.oop5.abstract.php",
+        "https://www.php.net/manual/en/language.oop5.anonymous.php",
+        "https://www.php.net/manual/en/language.oop5.cloning.php",
+        "https://www.php.net/manual/en/language.oop5.constants.php",
+        "https://www.php.net/manual/en/language.oop5.decon.php",
+        "https://www.php.net/manual/en/language.oop5.final.php",
+        "https://www.php.net/manual/en/language.oop5.interfaces.php",
+        "https://www.php.net/manual/en/language.oop5.magic.php",
+        "https://www.php.net/manual/en/language.oop5.properties.php",
+        "https://www.php.net/manual/en/language.oop5.property-hooks.php",
+        "https://www.php.net/manual/en/language.oop5.traits.php",
+        "https://www.php.net/manual/en/language.oop5.visibility.php",
+        "https://www.php.net/manual/en/language.types.declarations.php",
+        "https://www.php.net/manual/en/language.types.string.php",
+        "https://www.php.net/manual/en/language.variables.scope.php",
+        "https://www.php.net/manual/en/migration80.deprecated.php",
+        "https://www.php.net/manual/en/migration80.incompatible.php",
+        "https://www.php.net/manual/en/migration80.new-features.php",
+        "https://www.php.net/manual/en/migration81.deprecated.php",
+        "https://www.php.net/manual/en/migration81.incompatible.php",
+        "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration82.deprecated.php",
+        "https://www.php.net/manual/en/migration82.new-features.php",
+        "https://www.php.net/manual/en/migration83.incompatible.php",
+        "https://www.php.net/manual/en/migration83.new-features.php",
+        "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration84.incompatible.php",
+        "https://www.php.net/manual/en/migration84.new-features.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php",
+        "https://www.php.net/manual/en/migration85.incompatible.php",
+        "https://www.php.net/manual/en/migration85.new-features.php"
+      ]
+    },
+    {
+      "module_id": "module-standard-library",
+      "title": "Standard library",
+      "description": "Objectives traceable to the Standard library portion of the canonical knowledge model.",
+      "topic_ids": [
+        "topic-standard-library"
+      ],
+      "objective_ids": [
+        "objective-api-array-find",
+        "objective-api-array-first",
+        "objective-api-array-is-list",
+        "objective-api-array-key-exists",
+        "objective-api-array-last",
+        "objective-api-dateinterval",
+        "objective-api-datetime",
+        "objective-api-datetimeimmutable",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-api-htmlspecialchars",
+        "objective-api-json-validate",
+        "objective-api-mb-str-pad",
+        "objective-api-mb-strlen",
+        "objective-api-password-hash",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-random-randomizer",
+        "objective-api-round",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-sprintf",
+        "objective-api-unserialize",
+        "objective-api-uri-rfc3986-uri",
+        "objective-api-usort",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-stdlib-uri"
+      ],
+      "required_objective_ids": [
+        "objective-api-array-find",
+        "objective-api-array-first",
+        "objective-api-array-is-list",
+        "objective-api-array-key-exists",
+        "objective-api-array-last",
+        "objective-api-dateinterval",
+        "objective-api-datetime",
+        "objective-api-datetimeimmutable",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-api-htmlspecialchars",
+        "objective-api-json-validate",
+        "objective-api-mb-str-pad",
+        "objective-api-mb-strlen",
+        "objective-api-password-hash",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-random-randomizer",
+        "objective-api-round",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-sprintf",
+        "objective-api-unserialize",
+        "objective-api-uri-rfc3986-uri",
+        "objective-api-usort",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-stdlib-uri"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 4,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://www.php.net/manual/en/book.datetime.php",
+        "https://www.php.net/manual/en/book.pdo.php",
+        "https://www.php.net/manual/en/book.random.php",
+        "https://www.php.net/manual/en/book.uri.php",
+        "https://www.php.net/manual/en/class.dateinterval.php",
+        "https://www.php.net/manual/en/class.datetime.php",
+        "https://www.php.net/manual/en/class.datetimeimmutable.php",
+        "https://www.php.net/manual/en/class.pdo.php",
+        "https://www.php.net/manual/en/class.random-randomizer.php",
+        "https://www.php.net/manual/en/class.splobjectstorage.php",
+        "https://www.php.net/manual/en/class.splpriorityqueue.php",
+        "https://www.php.net/manual/en/class.uri-rfc3986-uri.php",
+        "https://www.php.net/manual/en/datetime.modify.php",
+        "https://www.php.net/manual/en/datetimeimmutable.modify.php",
+        "https://www.php.net/manual/en/function.array-find.php",
+        "https://www.php.net/manual/en/function.array-first.php",
+        "https://www.php.net/manual/en/function.array-is-list.php",
+        "https://www.php.net/manual/en/function.array-key-exists.php",
+        "https://www.php.net/manual/en/function.array-last.php",
+        "https://www.php.net/manual/en/function.filter-var.php",
+        "https://www.php.net/manual/en/function.hash.php",
+        "https://www.php.net/manual/en/function.htmlspecialchars.php",
+        "https://www.php.net/manual/en/function.json-validate.php",
+        "https://www.php.net/manual/en/function.mb-str-pad.php",
+        "https://www.php.net/manual/en/function.mb-strlen.php",
+        "https://www.php.net/manual/en/function.password-hash.php",
+        "https://www.php.net/manual/en/function.random-int.php",
+        "https://www.php.net/manual/en/function.round.php",
+        "https://www.php.net/manual/en/function.sprintf.php",
+        "https://www.php.net/manual/en/function.unserialize.php",
+        "https://www.php.net/manual/en/function.usort.php",
+        "https://www.php.net/manual/en/migration80.incompatible.php",
+        "https://www.php.net/manual/en/migration81.incompatible.php",
+        "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration81.new-functions.php",
+        "https://www.php.net/manual/en/migration82.new-features.php",
+        "https://www.php.net/manual/en/migration82.other-changes.php",
+        "https://www.php.net/manual/en/migration83.incompatible.php",
+        "https://www.php.net/manual/en/migration83.new-functions.php",
+        "https://www.php.net/manual/en/migration83.other-changes.php",
+        "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration84.incompatible.php",
+        "https://www.php.net/manual/en/migration84.new-features.php",
+        "https://www.php.net/manual/en/migration84.new-functions.php",
+        "https://www.php.net/manual/en/migration84.other-changes.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php",
+        "https://www.php.net/manual/en/migration85.new-classes.php",
+        "https://www.php.net/manual/en/migration85.new-features.php",
+        "https://www.php.net/manual/en/migration85.new-functions.php",
+        "https://www.php.net/manual/en/pdo.error-handling.php",
+        "https://www.php.net/manual/en/random-randomizer.construct.php",
+        "https://www.php.net/manual/en/uri-rfc3986-uri.parse.php"
+      ]
+    },
+    {
+      "module_id": "module-toolchain",
+      "title": "Toolchain",
+      "description": "Objectives traceable to the Toolchain portion of the canonical knowledge model.",
+      "topic_ids": [
+        "topic-toolchain"
+      ],
+      "objective_ids": [
+        "objective-tool-opcache"
+      ],
+      "required_objective_ids": [
+        "objective-tool-opcache"
+      ],
+      "optional_objective_ids": [],
+      "order_hint": 5,
+      "estimated_minutes": null,
+      "supporting_materials": [
+        "https://www.php.net/manual/en/book.opcache.php",
+        "https://www.php.net/manual/en/migration85.incompatible.php",
+        "https://www.php.net/manual/en/opcache.installation.php"
+      ]
+    }
+  ],
+  "learning_paths": [
+    {
+      "path_id": "path-php-8-0-to-8-5-all",
+      "title": "PHP 8.0 to 8.5",
+      "description": "Everything added or changed from PHP 8.1 to 8.5.",
+      "learning_mode": "version_upgrade",
+      "proficiency_target": "professional",
+      "module_ids": [
+        "module-shared-concepts",
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library",
+        "module-toolchain"
+      ],
+      "objective_ids": [
+        "objective-type-null",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-syntax-destructuring",
+        "objective-feature-string-interpolation",
+        "objective-feature-default-variadic-parameters",
+        "objective-api-sprintf",
+        "objective-api-htmlspecialchars",
+        "objective-api-array-key-exists",
+        "objective-api-round",
+        "objective-type-object",
+        "objective-type-void",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
+        "objective-feature-static-variables",
+        "objective-syntax-spread-unpacking",
+        "objective-semantic-array-key-coercion",
+        "objective-feature-named-arguments",
+        "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
+        "objective-feature-abstract-final",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-enums",
+        "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-feature-namespaces",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-api-usort",
+        "objective-api-array-is-list",
+        "objective-api-array-find",
+        "objective-api-array-first",
+        "objective-api-array-last",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-dateinterval",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-type-never",
+        "objective-type-intersection",
+        "objective-type-dnf",
+        "objective-feature-typed-class-constants",
+        "objective-syntax-pipe-operator",
+        "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-feature-anonymous-classes",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-random-randomizer",
+        "objective-api-uri-rfc3986-uri",
+        "objective-concept-sapi",
+        "objective-tool-opcache",
+        "objective-api-unserialize"
+      ],
+      "required_objective_ids": [
+        "objective-type-null",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-syntax-destructuring",
+        "objective-feature-string-interpolation",
+        "objective-feature-default-variadic-parameters",
+        "objective-api-sprintf",
+        "objective-api-htmlspecialchars",
+        "objective-api-array-key-exists",
+        "objective-api-round",
+        "objective-type-object",
+        "objective-type-void",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
+        "objective-feature-static-variables",
+        "objective-syntax-spread-unpacking",
+        "objective-semantic-array-key-coercion",
+        "objective-feature-named-arguments",
+        "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
+        "objective-feature-abstract-final",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-enums",
+        "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-feature-namespaces",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-stdlib-random",
+        "objective-api-usort",
+        "objective-api-array-is-list",
+        "objective-api-array-find",
+        "objective-api-array-first",
+        "objective-api-array-last",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-dateinterval",
+        "objective-api-pdo",
+        "objective-api-random-int",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-api-filter-var",
+        "objective-api-hash",
+        "objective-type-never",
+        "objective-type-intersection",
+        "objective-type-dnf",
+        "objective-feature-typed-class-constants",
+        "objective-syntax-pipe-operator",
+        "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-feature-anonymous-classes",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers",
+        "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-random-randomizer",
+        "objective-api-uri-rfc3986-uri",
+        "objective-concept-sapi",
+        "objective-tool-opcache",
+        "objective-api-unserialize"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-0-to-8-1",
+      "title": "What changed in PHP 8.1",
+      "description": "The objectives for what PHP 8.1 added or changed, with the objectives they require.",
+      "learning_mode": "version_upgrade",
+      "proficiency_target": "advanced",
+      "module_ids": [
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library"
+      ],
+      "objective_ids": [
+        "objective-type-null",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-feature-default-variadic-parameters",
+        "objective-api-htmlspecialchars",
+        "objective-type-object",
+        "objective-type-void",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
+        "objective-feature-static-variables",
+        "objective-syntax-spread-unpacking",
+        "objective-feature-named-arguments",
+        "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-readonly",
+        "objective-feature-abstract-final",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-enums",
+        "objective-api-array-is-list",
+        "objective-api-hash",
+        "objective-type-never",
+        "objective-type-intersection",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers"
+      ],
+      "required_objective_ids": [
+        "objective-type-null",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-feature-default-variadic-parameters",
+        "objective-api-htmlspecialchars",
+        "objective-type-object",
+        "objective-type-void",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-semantic-integer-float-limits",
+        "objective-feature-static-variables",
+        "objective-syntax-spread-unpacking",
+        "objective-feature-named-arguments",
+        "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-readonly",
+        "objective-feature-abstract-final",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-enums",
+        "objective-api-array-is-list",
+        "objective-api-hash",
+        "objective-type-never",
+        "objective-type-intersection",
+        "objective-feature-fibers",
+        "objective-feature-attributes",
+        "objective-feature-new-in-initializers"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-0-to-8-2",
+      "title": "What changed in PHP 8.2",
+      "description": "The objectives for what PHP 8.2 added or changed, with the objectives they require.",
+      "learning_mode": "version_upgrade",
+      "proficiency_target": "advanced",
+      "module_ids": [
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library"
+      ],
+      "objective_ids": [
+        "objective-type-null",
+        "objective-semantic-variable-scope",
+        "objective-feature-string-interpolation",
+        "objective-type-object",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-enums",
+        "objective-stdlib-date",
+        "objective-stdlib-random",
+        "objective-api-usort",
+        "objective-api-datetimeimmutable",
+        "objective-api-dateinterval",
+        "objective-api-random-int",
+        "objective-type-intersection",
+        "objective-type-dnf",
+        "objective-feature-attributes",
+        "objective-api-random-randomizer"
+      ],
+      "required_objective_ids": [
+        "objective-type-null",
+        "objective-semantic-variable-scope",
+        "objective-feature-string-interpolation",
+        "objective-type-object",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-enums",
+        "objective-stdlib-date",
+        "objective-stdlib-random",
+        "objective-api-usort",
+        "objective-api-datetimeimmutable",
+        "objective-api-dateinterval",
+        "objective-api-random-int",
+        "objective-type-intersection",
+        "objective-type-dnf",
+        "objective-feature-attributes",
+        "objective-api-random-randomizer"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-0-to-8-3",
+      "title": "What changed in PHP 8.3",
+      "description": "The objectives for what PHP 8.3 added or changed, with the objectives they require.",
+      "learning_mode": "version_upgrade",
+      "proficiency_target": "professional",
+      "module_ids": [
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library"
+      ],
+      "objective_ids": [
+        "objective-type-null",
+        "objective-type-array",
+        "objective-semantic-variable-scope",
+        "objective-type-object",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-feature-static-variables",
+        "objective-semantic-array-key-coercion",
+        "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-stdlib-date",
+        "objective-stdlib-random",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-feature-typed-class-constants",
+        "objective-feature-anonymous-classes",
+        "objective-feature-attributes",
+        "objective-feature-override-attribute",
+        "objective-api-random-randomizer",
+        "objective-api-unserialize"
+      ],
+      "required_objective_ids": [
+        "objective-type-null",
+        "objective-type-array",
+        "objective-semantic-variable-scope",
+        "objective-type-object",
+        "objective-type-nullable",
+        "objective-type-union",
+        "objective-feature-static-variables",
+        "objective-semantic-array-key-coercion",
+        "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-stdlib-date",
+        "objective-stdlib-random",
+        "objective-api-password-hash",
+        "objective-api-json-validate",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-mb-strlen",
+        "objective-api-mb-str-pad",
+        "objective-feature-typed-class-constants",
+        "objective-feature-anonymous-classes",
+        "objective-feature-attributes",
+        "objective-feature-override-attribute",
+        "objective-api-random-randomizer",
+        "objective-api-unserialize"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-0-to-8-4",
+      "title": "What changed in PHP 8.4",
+      "description": "The objectives for what PHP 8.4 added or changed, with the objectives they require.",
+      "learning_mode": "version_upgrade",
+      "proficiency_target": "professional",
+      "module_ids": [
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library"
+      ],
+      "objective_ids": [
+        "objective-type-null",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-feature-default-variadic-parameters",
+        "objective-api-round",
+        "objective-type-object",
+        "objective-type-nullable",
+        "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-namespaces",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-api-array-find",
+        "objective-api-password-hash",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-pdo",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-attributes",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-unserialize"
+      ],
+      "required_objective_ids": [
+        "objective-type-null",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-feature-default-variadic-parameters",
+        "objective-api-round",
+        "objective-type-object",
+        "objective-type-nullable",
+        "objective-feature-closures",
+        "objective-feature-readonly",
+        "objective-feature-namespaces",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-api-array-find",
+        "objective-api-password-hash",
+        "objective-api-datetimeimmutable",
+        "objective-api-datetime",
+        "objective-api-pdo",
+        "objective-feature-asymmetric-visibility",
+        "objective-feature-property-hooks",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-attributes",
+        "objective-api-splobjectstorage",
+        "objective-api-splpriorityqueue",
+        "objective-api-unserialize"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-0-to-8-5",
+      "title": "What changed in PHP 8.5",
+      "description": "The objectives for what PHP 8.5 added or changed, with the objectives they require.",
+      "learning_mode": "version_upgrade",
+      "proficiency_target": "professional",
+      "module_ids": [
+        "module-shared-concepts",
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library",
+        "module-toolchain"
+      ],
+      "objective_ids": [
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-syntax-destructuring",
+        "objective-api-sprintf",
+        "objective-api-array-key-exists",
+        "objective-type-object",
+        "objective-semantic-integer-float-limits",
+        "objective-semantic-array-key-coercion",
+        "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-api-array-first",
+        "objective-api-array-last",
+        "objective-api-datetimeimmutable",
+        "objective-api-pdo",
+        "objective-api-filter-var",
+        "objective-syntax-pipe-operator",
+        "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-attributes",
+        "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
+        "objective-api-uri-rfc3986-uri",
+        "objective-concept-sapi",
+        "objective-tool-opcache"
+      ],
+      "required_objective_ids": [
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-semantic-variable-scope",
+        "objective-semantic-equality-identity",
+        "objective-syntax-destructuring",
+        "objective-api-sprintf",
+        "objective-api-array-key-exists",
+        "objective-type-object",
+        "objective-semantic-integer-float-limits",
+        "objective-semantic-array-key-coercion",
+        "objective-feature-closures",
+        "objective-syntax-first-class-callable",
+        "objective-feature-constructor-promotion",
+        "objective-feature-readonly",
+        "objective-feature-interfaces",
+        "objective-feature-traits",
+        "objective-feature-magic-methods",
+        "objective-semantic-clone-and-compare",
+        "objective-stdlib-date",
+        "objective-stdlib-pdo",
+        "objective-api-array-first",
+        "objective-api-array-last",
+        "objective-api-datetimeimmutable",
+        "objective-api-pdo",
+        "objective-api-filter-var",
+        "objective-syntax-pipe-operator",
+        "objective-semantic-closure-binding",
+        "objective-feature-asymmetric-visibility",
+        "objective-semantic-engine-errors-in-8-0",
+        "objective-feature-attributes",
+        "objective-feature-override-attribute",
+        "objective-stdlib-uri",
+        "objective-api-splobjectstorage",
+        "objective-api-uri-rfc3986-uri",
+        "objective-concept-sapi",
+        "objective-tool-opcache"
+      ],
+      "optional_objective_ids": []
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "requires-semantic-equality-identity--semantic-type-juggling",
+      "source_objective_id": "objective-semantic-equality-identity",
+      "target_objective_id": "objective-semantic-type-juggling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Loose comparison juggles its operands, so juggling comes before == and ===.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-comparison",
+        "php-migration-80-incompatible",
+        "php-migration-84-incompatible",
+        "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-destructuring--type-array",
+      "source_objective_id": "objective-syntax-destructuring",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Destructuring takes values out of an array.",
+      "knowledge_relationship_ref": "6fd7f1924c2d3540",
+      "evidence_ids": [
+        "php-manual-array"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-key-exists--type-array",
+      "source_objective_id": "objective-api-array-key-exists",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_key_exists tests for a key in an array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-key-exists",
+        "php-migration-85-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-void--type-null",
+      "source_objective_id": "objective-type-void",
+      "target_objective_id": "objective-type-null",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Calling a void function gives null, so null comes first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-migration-81-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-nullable--type-null",
+      "source_objective_id": "objective-type-nullable",
+      "target_objective_id": "objective-type-null",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "?T allows null in addition to T, so null comes first.",
+      "knowledge_relationship_ref": "c7b274706e00e6cd",
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-union--type-nullable",
+      "source_objective_id": "objective-type-union",
+      "target_objective_id": "objective-type-nullable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "?T is a short form of the union T|null, the simplest union to start from.",
+      "knowledge_relationship_ref": "68d409a42beca768",
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-static-variables--semantic-variable-scope",
+      "source_objective_id": "objective-feature-static-variables",
+      "target_objective_id": "objective-semantic-variable-scope",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A static variable is a local variable that keeps its value, a scope rule.",
+      "knowledge_relationship_ref": "8a9e1f537365af32",
+      "evidence_ids": [
+        "php-manual-variable-scope"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-spread-unpacking--type-array",
+      "source_objective_id": "objective-syntax-spread-unpacking",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Spread unpacks an array or Traversable into elements or arguments.",
+      "knowledge_relationship_ref": "7ce013f06d109b45",
+      "evidence_ids": [
+        "php-manual-array"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-spread-unpacking--feature-default-variadic-parameters",
+      "source_objective_id": "objective-syntax-spread-unpacking",
+      "target_objective_id": "objective-feature-default-variadic-parameters",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Unpacking arguments pairs with variadic parameters, which collect them.",
+      "knowledge_relationship_ref": "2e34134dcb97b810",
+      "evidence_ids": [
+        "php-manual-function-arguments"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-array-key-coercion--type-array",
+      "source_objective_id": "objective-semantic-array-key-coercion",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Key coercion is how arrays convert the keys they are given.",
+      "knowledge_relationship_ref": "395bc698479066a2",
+      "evidence_ids": [
+        "php-manual-array"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-named-arguments--feature-default-variadic-parameters",
+      "source_objective_id": "objective-feature-named-arguments",
+      "target_objective_id": "objective-feature-default-variadic-parameters",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Named arguments are most useful for skipping parameters that have defaults.",
+      "knowledge_relationship_ref": "6ef68e1486a3b27a",
+      "evidence_ids": [
+        "php-manual-function-arguments"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-closures--semantic-variable-scope",
+      "source_objective_id": "objective-feature-closures",
+      "target_objective_id": "objective-semantic-variable-scope",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A closure imports variables from the parent scope with use.",
+      "knowledge_relationship_ref": "46424e19b98b9fa4",
+      "evidence_ids": [
+        "php-manual-anonymous-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-first-class-callable--feature-closures",
+      "source_objective_id": "objective-syntax-first-class-callable",
+      "target_objective_id": "objective-feature-closures",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "f(...) creates a Closure from a callable.",
+      "knowledge_relationship_ref": "b7499ac63e3b6854",
+      "evidence_ids": [
+        "php-manual-first-class-callable"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-abstract-final--type-object",
+      "source_objective_id": "objective-feature-abstract-final",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "abstract and final constrain how classes are extended.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-abstract",
+        "php-manual-final",
+        "php-migration-80-incompatible",
+        "php-migration-81-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-interfaces--type-object",
+      "source_objective_id": "objective-feature-interfaces",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An interface is a contract that classes implement.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-interfaces",
+        "php-migration-80-new",
+        "php-migration-81-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-traits--type-object",
+      "source_objective_id": "objective-feature-traits",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A trait adds methods and properties to classes.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-traits",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-81-deprecated",
+        "php-migration-82-new",
+        "php-migration-83-incompatible",
+        "php-migration-83-new",
+        "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-enums--feature-interfaces",
+      "source_objective_id": "objective-feature-enums",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An enum can implement interfaces, and cases are objects of the enum type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-enum-backed",
+        "php-manual-enum-basics",
+        "php-manual-enum-listing",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-magic-methods--type-object",
+      "source_objective_id": "objective-feature-magic-methods",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Magic methods are methods the engine calls on objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-magic-methods",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-85-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-clone-and-compare--semantic-equality-identity",
+      "source_objective_id": "objective-semantic-clone-and-compare",
+      "target_objective_id": "objective-semantic-equality-identity",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Objects are compared with == and ===, with object-specific rules.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-cloning",
+        "php-manual-object-comparison",
+        "php-migration-85-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-clone-and-compare--feature-magic-methods",
+      "source_objective_id": "objective-semantic-clone-and-compare",
+      "target_objective_id": "objective-feature-magic-methods",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Cloning runs __clone, a magic method.",
+      "knowledge_relationship_ref": "8f62ff448ca596dd",
+      "evidence_ids": [
+        "php-manual-cloning"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-date--type-object",
+      "source_objective_id": "objective-stdlib-date",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The date extension's main API is its DateTime classes, which are objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-book-datetime",
+        "php-migration-83-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-usort--feature-closures",
+      "source_objective_id": "objective-api-usort",
+      "target_objective_id": "objective-feature-closures",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "usort takes a comparison callback.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-usort"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-is-list--type-array",
+      "source_objective_id": "objective-api-array-is-list",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_is_list tests whether an array's keys are 0 to n-1 in order.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-is-list",
+        "php-migration-81-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-find--feature-closures",
+      "source_objective_id": "objective-api-array-find",
+      "target_objective_id": "objective-feature-closures",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_find takes a callback, usually a closure.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-find",
+        "php-migration-84-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-first--type-array",
+      "source_objective_id": "objective-api-array-first",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_first reads the first value of an array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-first",
+        "php-migration-85-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-array-last--type-array",
+      "source_objective_id": "objective-api-array-last",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "array_last reads the last value of an array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-array-last",
+        "php-migration-85-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-datetimeimmutable--stdlib-date",
+      "source_objective_id": "objective-api-datetimeimmutable",
+      "target_objective_id": "objective-stdlib-date",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "DateTimeImmutable is part of the date extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-datetimeimmutable",
+        "php-manual-datetimeimmutable-modify",
+        "php-migration-83-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-datetime--stdlib-date",
+      "source_objective_id": "objective-api-datetime",
+      "target_objective_id": "objective-stdlib-date",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "DateTime is part of the date extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-datetime",
+        "php-manual-datetime-modify",
+        "php-migration-83-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-dateinterval--api-datetimeimmutable",
+      "source_objective_id": "objective-api-dateinterval",
+      "target_objective_id": "objective-api-datetimeimmutable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A DateInterval is the difference between, or added to, date objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-dateinterval"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-pdo--stdlib-pdo",
+      "source_objective_id": "objective-api-pdo",
+      "target_objective_id": "objective-stdlib-pdo",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The PDO class is the PDO extension's connection.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-pdo",
+        "php-manual-pdo-error-handling",
+        "php-migration-80-incompatible",
+        "php-migration-85-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-random-int--stdlib-random",
+      "source_objective_id": "objective-api-random-int",
+      "target_objective_id": "objective-stdlib-random",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "random_int is part of the Random extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-random-int",
+        "php-migration-82-other"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-never--type-void",
+      "source_objective_id": "objective-type-never",
+      "target_objective_id": "objective-type-void",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "never is stricter than void: the function does not return at all.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-migration-81-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-intersection--type-union",
+      "source_objective_id": "objective-type-intersection",
+      "target_objective_id": "objective-type-union",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Intersection types are read alongside union types, as the other compound type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-intersection--feature-interfaces",
+      "source_objective_id": "objective-type-intersection",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An intersection type combines class and interface types.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-migration-81-new",
+        "php-migration-82-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-dnf--type-intersection",
+      "source_objective_id": "objective-type-dnf",
+      "target_objective_id": "objective-type-intersection",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A DNF type is a union of intersection types.",
+      "knowledge_relationship_ref": "ebc5e94f1e59d860",
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-typed-class-constants--type-union",
+      "source_objective_id": "objective-feature-typed-class-constants",
+      "target_objective_id": "objective-type-union",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A class constant can declare a type, unions included; every type is allowed except void, never, and callable.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-constants",
+        "php-manual-type-declarations",
+        "php-migration-83-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-pipe-operator--syntax-first-class-callable",
+      "source_objective_id": "objective-syntax-pipe-operator",
+      "target_objective_id": "objective-syntax-first-class-callable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The pipe operator passes a value to a callable, often written with f(...).",
+      "knowledge_relationship_ref": "062d47f0b7727c09",
+      "evidence_ids": [
+        "php-manual-functional-operators"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-closure-binding--feature-closures",
+      "source_objective_id": "objective-semantic-closure-binding",
+      "target_objective_id": "objective-feature-closures",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Binding changes a closure's $this and class scope.",
+      "knowledge_relationship_ref": "c758d60ba1fedfc6",
+      "evidence_ids": [
+        "php-manual-anonymous-functions",
+        "php-manual-closure-bind"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-asymmetric-visibility--feature-readonly",
+      "source_objective_id": "objective-feature-asymmetric-visibility",
+      "target_objective_id": "objective-feature-readonly",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A readonly property is implicitly protected(set), the case asymmetric visibility generalizes.",
+      "knowledge_relationship_ref": "4a95923e95c31891",
+      "evidence_ids": [
+        "php-manual-properties"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-anonymous-classes--feature-interfaces",
+      "source_objective_id": "objective-feature-anonymous-classes",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An anonymous class is usually written to implement an interface.",
+      "knowledge_relationship_ref": "d3b95afe5e7f820f",
+      "evidence_ids": [
+        "php-manual-anonymous-classes"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-attributes--type-object",
+      "source_objective_id": "objective-feature-attributes",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An attribute is declared as a class and read through Reflection.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-attributes-overview",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-82-deprecated",
+        "php-migration-82-new",
+        "php-migration-83-new",
+        "php-migration-84-new",
+        "php-migration-85-incompatible",
+        "php-migration-85-new"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-new-in-initializers--feature-default-variadic-parameters",
+      "source_objective_id": "objective-feature-new-in-initializers",
+      "target_objective_id": "objective-feature-default-variadic-parameters",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "new in initializers is mostly used in parameter defaults.",
+      "knowledge_relationship_ref": "11af4f1b737023f0",
+      "evidence_ids": [
+        "php-manual-constructors"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-new-in-initializers--feature-attributes",
+      "source_objective_id": "objective-feature-new-in-initializers",
+      "target_objective_id": "objective-feature-attributes",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "new expressions are also allowed in attribute arguments.",
+      "knowledge_relationship_ref": "6c0bda172ca885c8",
+      "evidence_ids": [
+        "php-manual-constructors"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-override-attribute--feature-interfaces",
+      "source_objective_id": "objective-feature-override-attribute",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "#[\\Override] checks that a method overrides a parent or interface method.",
+      "knowledge_relationship_ref": "4e71556d8396f695",
+      "evidence_ids": [
+        "php-manual-override"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-override-attribute--feature-attributes",
+      "source_objective_id": "objective-feature-override-attribute",
+      "target_objective_id": "objective-feature-attributes",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "#[\\Override] is an attribute.",
+      "knowledge_relationship_ref": "8787184eead17765",
+      "evidence_ids": [
+        "php-manual-override"
+      ]
+    },
+    {
+      "relationship_id": "requires-stdlib-uri--type-object",
+      "source_objective_id": "objective-stdlib-uri",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "URIs are parsed into immutable objects.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-book-uri",
+        "php-migration-85-new-classes"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-random-randomizer--stdlib-random",
+      "source_objective_id": "objective-api-random-randomizer",
+      "target_objective_id": "objective-stdlib-random",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Random\\Randomizer is part of the Random extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-random-randomizer",
+        "php-manual-random-randomizer-construct",
+        "php-migration-82-new",
+        "php-migration-83-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-uri-rfc3986-uri--stdlib-uri",
+      "source_objective_id": "objective-api-uri-rfc3986-uri",
+      "target_objective_id": "objective-stdlib-uri",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Uri\\Rfc3986\\Uri is part of the URI extension.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-uri-rfc3986-uri",
+        "php-manual-uri-rfc3986-uri-parse",
+        "php-migration-85-new-classes"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-unserialize--type-object",
+      "source_objective_id": "objective-api-unserialize",
+      "target_objective_id": "objective-type-object",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "unserialize can create objects, the source of its risk.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-unserialize",
+        "php-migration-83-other",
+        "php-migration-84-deprecated"
+      ]
+    }
+  ],
+  "coverage": {
+    "covered_entity_ids": [
+      "api-array-find",
+      "api-array-first",
+      "api-array-is-list",
+      "api-array-key-exists",
+      "api-array-last",
+      "api-dateinterval",
+      "api-datetime",
+      "api-datetimeimmutable",
+      "api-filter-var",
+      "api-hash",
+      "api-htmlspecialchars",
+      "api-json-validate",
+      "api-mb-str-pad",
+      "api-mb-strlen",
+      "api-password-hash",
+      "api-pdo",
+      "api-random-int",
+      "api-random-randomizer",
+      "api-round",
+      "api-splobjectstorage",
+      "api-splpriorityqueue",
+      "api-sprintf",
+      "api-unserialize",
+      "api-uri-rfc3986-uri",
+      "api-usort",
+      "concept-sapi",
+      "feature-abstract-final",
+      "feature-anonymous-classes",
+      "feature-asymmetric-visibility",
+      "feature-attributes",
+      "feature-closures",
+      "feature-constructor-promotion",
+      "feature-default-variadic-parameters",
+      "feature-enums",
+      "feature-fibers",
+      "feature-interfaces",
+      "feature-magic-methods",
+      "feature-named-arguments",
+      "feature-namespaces",
+      "feature-new-in-initializers",
+      "feature-override-attribute",
+      "feature-property-hooks",
+      "feature-readonly",
+      "feature-static-variables",
+      "feature-string-interpolation",
+      "feature-traits",
+      "feature-typed-class-constants",
+      "semantic-array-key-coercion",
+      "semantic-clone-and-compare",
+      "semantic-closure-binding",
+      "semantic-engine-errors-in-8-0",
+      "semantic-equality-identity",
+      "semantic-integer-float-limits",
+      "semantic-type-juggling",
+      "semantic-variable-scope",
+      "stdlib-date",
+      "stdlib-pdo",
+      "stdlib-random",
+      "stdlib-uri",
+      "syntax-destructuring",
+      "syntax-first-class-callable",
+      "syntax-pipe-operator",
+      "syntax-spread-unpacking",
+      "tool-opcache",
+      "type-array",
+      "type-dnf",
+      "type-intersection",
+      "type-never",
+      "type-null",
+      "type-nullable",
+      "type-object",
+      "type-union",
+      "type-void"
+    ],
+    "excluded_unknown_entity_ids": [],
+    "unresolved_knowledge_relationships": [
+      "0397cae39236ea15",
+      "16ce41715d1764c2",
+      "18200dd0f4a4d898",
+      "1fbd60e0a344047c",
+      "24be6be912d1b69b",
+      "3ce46c13ade5e8bc",
+      "4dba3388e528f32d",
+      "5174f13648ee5c29",
+      "581d43c3593dd78e",
+      "596af0983c7cd7c1",
+      "63328aa11c0e4ab5",
+      "639c232dba177357",
+      "6ac1441041a67ded",
+      "8a24c7a1f4b2b6d2",
+      "8d47f34e0d4c4579",
+      "93875cee1725fe7d",
+      "bc3e30ca2f146338",
+      "cbd60cbde8967906",
+      "dd4a9f9c47c78aa1",
+      "df7ee34ac9713b4a",
+      "e172ba71717755a9",
+      "fe0c0ecdd4a40c25",
+      "ff2eedbdefc7d50a"
+    ],
+    "denominator": 73,
+    "gaps": [
+      "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
+      "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
+      "PHP 7.x and PHP 8.6 are not modeled.",
+      "Content hashes and publication dates were not exposed by the retrieval interface.",
+      "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
+      "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
+      "Objective wording and proficiency classifications are provisional and require educational review; modes do not personalize the content."
+    ]
+  },
+  "extensions": {}
+}

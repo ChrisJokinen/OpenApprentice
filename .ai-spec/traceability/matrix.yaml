@@ -477,3 +477,14 @@ links:
       - tests/unit/test_php_content_package.py
       - plugins/php/tests/test_php_example_runs.py
     status: implemented
+  - feature: FEATURE-049
+    code:
+      - content-packages/php/content-package.json
+      - content-packages/php/curricula/php-8-5-curriculum-0.1.0.json
+      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.1.0.json
+      - content-packages/php/curricula/snapshots/12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.0.0.json
+    tests:
+      - tests/unit/test_php_curricula.py
+      - tests/unit/test_php_content_package.py
+    status: implemented

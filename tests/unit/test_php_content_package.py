@@ -229,8 +229,8 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.4.0"
-    assert {item.kind for item in package.files} == {"knowledge"}
+    assert package.label == "php-content@0.5.0"
+    assert "knowledge" in {item.kind for item in package.files}
 
 
 def test_ac1_cli_validate_passes() -> None:

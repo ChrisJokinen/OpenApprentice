@@ -1,0 +1,131 @@
+id: FEATURE-049
+name: "PHP content package, layer 4: curricula and competency taxonomy"
+status: implemented
+approval: approved
+created: "2026-12-23"
+work_item: WORK-025
+
+purpose: >
+  Turn the cited PHP knowledge model (layers 1 to 3, php-content 0.4.0)
+  into something a learner can study, from beginner to expert: a
+  learn-from-scratch curriculum for PHP 8.5, a version-upgrade curriculum
+  for a developer moving from PHP 8.0 to 8.5, and a competency taxonomy
+  that says what demonstrated PHP proficiency means. The generator's raw
+  draft gives every objective one level, no prerequisites, and one path
+  per isolated concept, so the levels, prerequisites, and paths are
+  authored, as Go's curriculum 0.2.0 was. The developer, who has decades
+  of PHP experience, uses the content as a benchmark.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-016]
+review: "Decided by the developer on 2026-12-23: layer 4 ships a PHP 8.5 learn-from-scratch curriculum and a PHP 8.0 to 8.5 version-upgrade curriculum, with the competency taxonomy, in one pull request. Design approved by the developer on 2026-12-23."
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-005, BUSINESS-008, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  Versions. A (chosen), PHP 8.5 from scratch plus an 8.0 to 8.5 upgrade
+  built from the change records. B, PHP 8.5 only, not chosen: it leaves
+  out the experienced developer catching up. C, one curriculum per
+  version, not chosen: six near-identical curricula to review. Delivery:
+  one pull request, as the developer chose, not split by curriculum.
+  Authoring: generate each draft with generate_curriculum from the
+  package's knowledge model, then author levels, prerequisites, and paths
+  in a scratch script that rewrites the generated JSON reproducibly, as
+  for the knowledge layers; the generator is not changed.
+
+design: >
+  Package php-content 0.5.0 adds, beside knowledge/php.json:
+  curricula/php-8-5-curriculum-0.1.0.json, learn_from_scratch for PHP
+  8.5, status draft, one objective per modeled entity (152);
+  curricula/php-8-0-to-8-5-upgrade-curriculum-0.1.0.json, version_upgrade
+  from 8.0 to 8.5, status draft, the objectives for entities introduced
+  or changed after 8.0 (73 in the draft); curricula/snapshots/<fingerprint>.json,
+  the knowledge snapshot both curricula cite; and
+  taxonomies/php-8-5-competencies-1.0.0.json, mapped to the
+  learn-from-scratch curriculum. No approval record: approval follows the
+  developer's review (ADR 0024). Levels: each objective gets one of
+  beginner, intermediate, advanced, or professional, so the curriculum
+  runs from first script to expert; the from-scratch curriculum's
+  proficiency_target is professional. Prerequisites: authored
+  relationships with basis authored_learning_sequence, each with a
+  one-line justification and the evidence ids of the knowledge it rests
+  on, acyclic, and a prerequisite never at a higher level than the
+  objective that needs it. Paths: the generator's single-concept paths
+  are replaced by a handful a learner would choose, for example all,
+  one cumulative path per level, and specializations such as object
+  orientation, types, functions and closures, errors, and the ecosystem
+  and tooling; the upgrade curriculum's paths follow the releases, one
+  per PHP version from 8.1 to 8.5. Taxonomy: about 20 to 25
+  competencies, each naming its knowledge entities and from-scratch
+  objectives, dimensions, criticality, minimum independence, and
+  prerequisites; PHP language competencies are programming_language,
+  and Composer, testing, and static analysis are software_engineering,
+  so the two are tracked apart (BUSINESS-008). Provenance on both
+  curricula and the taxonomy says levels, prerequisites, paths,
+  groupings, and outcome wording are AI-drafted teaching judgments, not
+  language facts, pending maintainer review (BUSINESS-005, BUSINESS-010).
+  Review: docs/reviews/php-curricula-0.1.0.md lists every objective with
+  its level and prerequisites, every path, and every competency, for the
+  developer to approve in the pull request.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. Curriculum ids
+  php-8-5-curriculum and php-8-0-to-8-5-upgrade-curriculum, because the
+  generator gives both drafts the same id. Generated outcome wording is
+  kept where it reads correctly and rewritten where it does not (the
+  draft's "bool, int, float, strings" for type-scalar). The layer 3b
+  entities, which have no examples, still get objectives. Estimated
+  minutes stay unset. The taxonomy maps only the from-scratch
+  curriculum, because a taxonomy names one curriculum; the upgrade
+  curriculum's objectives reference the same entities.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.5.0"
+    when: "apprentice content validate runs"
+    then: "it passes, including the curriculum snapshot, fingerprint, and taxonomy cross-reference checks, and CI runs it"
+  - id: AC-2
+    given: "each curriculum"
+    when: "validate_curriculum runs against the package's knowledge model"
+    then: "it reports no errors, its status is draft, and its knowledge model fingerprint matches its snapshot"
+  - id: AC-3
+    given: "the learn-from-scratch curriculum"
+    when: "its objectives are listed"
+    then: "every modeled entity available in PHP 8.5 has an objective, and the objectives span beginner, intermediate, advanced, and professional"
+  - id: AC-4
+    given: "the upgrade curriculum"
+    when: "its objectives are listed"
+    then: "they are exactly the entities the generator selects for 8.0 to 8.5, and each path covers one PHP release"
+  - id: AC-5
+    given: "each authored prerequisite"
+    when: "it is read"
+    then: "it has basis authored_learning_sequence, a justification, and evidence ids from the objectives it joins; the prerequisite graph is acyclic; and no prerequisite is at a higher level than the objective that requires it"
+  - id: AC-6
+    given: "each learning path"
+    when: "it is read"
+    then: "it references only objectives in its curriculum, includes every prerequisite of each objective it lists, and no path covers only one objective"
+  - id: AC-7
+    given: "the competency taxonomy"
+    when: "it is validated against the curriculum and knowledge model"
+    then: "every from-scratch objective is mapped to a competency, the categories separate language from software-engineering competencies, and the provenance marks the groupings as AI-drafted judgments pending review"
+  - id: AC-8
+    given: "the review record"
+    when: "the developer reviews the layer"
+    then: "it lists every objective with level and prerequisites, every path, and every competency, and states what was not reviewed"
+
+out_of_scope:
+  - "Approval records; approval follows the developer's review."
+  - "Assessments (layer 5) and WORK-030."
+  - "Changes to the curriculum generator or its outcome templates."
+  - "The CLI's curriculum generate --language choices, which ignore installed content packages (a follow-up)."
+  - "Curricula for PHP 8.0 to 8.4 from scratch, refresher or other modes, and PHP 8.6."
+  - "Knowledge-model changes; php.json stays as in 0.4.0."
+
+dependencies: [FEATURE-045, FEATURE-046, FEATURE-047, FEATURE-048]
+decisions: []

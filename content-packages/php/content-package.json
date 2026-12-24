@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation.",
+  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
@@ -11,8 +11,24 @@
   "requires_open_apprentice": "0.1.0",
   "files": [
     {
+      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.1.0.json",
+      "sha256": "82f01ebcd464974128fa58fa087373e4f59db4556d718f641da4c0e544b2942b"
+    },
+    {
+      "path": "curricula/php-8-5-curriculum-0.1.0.json",
+      "sha256": "134c938ef6a8fd53ff750526e6ba5bd884565582c42fa8c652035f6cf0e7ca06"
+    },
+    {
+      "path": "curricula/snapshots/12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70.json",
+      "sha256": "a4329c2dd18a8e92c68742fe54a061ae2ec9fe2f902933dccda5d1a887363ad6"
+    },
+    {
       "path": "knowledge/php.json",
       "sha256": "a4329c2dd18a8e92c68742fe54a061ae2ec9fe2f902933dccda5d1a887363ad6"
+    },
+    {
+      "path": "taxonomies/php-8-5-competencies-1.0.0.json",
+      "sha256": "4489f02def3d08cc2d1ba5d904b389860547a56a1e6969a03b6b861f52cdf92f"
     }
   ]
 }
