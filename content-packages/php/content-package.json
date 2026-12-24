@@ -13,51 +13,51 @@
   "files": [
     {
       "path": "assessments/php-arrays-practical-1.0.0.json",
-      "sha256": "0563d66ec1c3a007e828567102040c271406df229683897bc240025c378d32ee"
+      "sha256": "565ecf17517f71d1c08c3629fc0df790c0d6118de037335b97d41e7c55547cf1"
     },
     {
       "path": "assessments/php-classes-and-objects-practical-1.0.0.json",
-      "sha256": "567add16a438bcfc83b60526e5d9a9de99e0538c5b7d19dccc5d89146d676019"
+      "sha256": "5885648a4066d86042332c05f75ee8311940251e545a0136b4af38f033107317"
     },
     {
       "path": "assessments/php-comparison-practical-1.0.0.json",
-      "sha256": "47043d2661b4f89687afb5e795c7a7439f83f4ac4c676e64065613e9a4cc4dc2"
+      "sha256": "4fcaa22fcac066918810f04abad49e930a6ee16e7e4f92d5f20415b2ec196841"
     },
     {
       "path": "assessments/php-control-flow-practical-1.0.0.json",
-      "sha256": "cc931b0a77a1bd35e01e573cd9e5419f381335b2e8fd7d8e23f94cc00f7c17ba"
+      "sha256": "2d0d6d8deb30c2886aded1a67cc1985e8448fdc45ea4e6826c225bfdead9c28e"
     },
     {
       "path": "assessments/php-errors-and-exceptions-practical-1.0.0.json",
-      "sha256": "04885ff090e9d77ca9a8873666d825fbd6241cf10648b8827fd5661a8733676e"
+      "sha256": "a15dc88ab3f81f4f8891af39662ecc25c79312981f1a753f0f8d6ca6db35a145"
     },
     {
       "path": "assessments/php-first-scripts-practical-1.0.0.json",
-      "sha256": "2f93084d12cea20fd710cef28a85e0b82570ad2597569876924489079c0eaab8"
+      "sha256": "a4af76d7b0c60f5d86f2e8c58b61518ddf2ead0d5c930c513565a7cb70e1d922"
     },
     {
       "path": "assessments/php-functions-and-closures-practical-1.0.0.json",
-      "sha256": "f3855d10b05f9c75ca7cfe8678e6b10ec74dd35955f05106a1f7fe00898ae18b"
+      "sha256": "8a849d046c7527fc647378a7bd506a4b49fa250ded87d82268bd59006c31a794"
     },
     {
       "path": "assessments/php-inheritance-and-contracts-practical-1.0.0.json",
-      "sha256": "809243d5b39dbaed6a1a13165fa0a16e0bfb9898ac1593138bc40d6a6c121ec4"
+      "sha256": "04b5f8e5906d9fbcf462bdf303444c0e1d8586a5ee93866ef328bde113bc0bae"
     },
     {
       "path": "assessments/php-language-basics-practical-1.0.0.json",
-      "sha256": "f0db2f6b0147cfe59bd355331cb31d8548488decab287af1a4e015f6e5cd985b"
+      "sha256": "2a4cfb2ef85d8344611fc7af689256f91ac5ddf20da1722486ba50f457a0e127"
     },
     {
       "path": "assessments/php-scalars-and-juggling-practical-1.0.0.json",
-      "sha256": "06e474c530daa419cdc6493fb59a91a4676b4d77f4f95829627dc755398e295d"
+      "sha256": "c070df5f1bd2ac1e15b6392ba396e691fd0b67de0c1741de5793ab8c0c5ba318"
     },
     {
       "path": "assessments/php-strings-practical-1.0.0.json",
-      "sha256": "e0c19e4595f1779a6542c0484780dd9a72d8a817b613240fa1961e253e431fe0"
+      "sha256": "b0ee015cf8c833352bf62a80a1214d897bd352f62b97945b19d174682c8f458f"
     },
     {
       "path": "assessments/php-type-declarations-practical-1.0.0.json",
-      "sha256": "e24cbbac4b2b5a019898ab3bc21af431577bfde478004a34d9e2d74fb8700d79"
+      "sha256": "65542f2bfa89c7547d158ecbfe54801857de25820803c8c1b716bed2a936b064"
     },
     {
       "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.2.0.json",

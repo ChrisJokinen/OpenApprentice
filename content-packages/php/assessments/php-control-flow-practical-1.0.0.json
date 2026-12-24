@@ -18,12 +18,12 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/flow.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/flow.php`, write `function zone(string $country): string` with match: 'US' is 'domestic', 'CA' and 'MX' are 'north-america', anything else 'international'.",
     "Write `function dayKind(int $day): string` with switch, grouping cases: 1 to 5 are 'weekday', 6 and 7 'weekend', anything else 'invalid'.",
     "Write `function countUntilBlank(array $lines): int` with foreach. It counts the lines before the first empty string, skipping lines that start with '#': use continue to skip and break to stop.",
     "Write `function steps(int $n): int` with while: the number of Collatz steps from n to 1 (halve an even n, otherwise take 3n + 1), and -1 when n is less than 1.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: zone of 'US', 'CA', 'MX', and another country; dayKind of 0, 1, 5, 6, 7, and 8; countUntilBlank of [], of ['a', '# note', 'b', '', 'c'] (2), and of a list whose first line is ''; steps(1) is 0, steps(6) is 8, and steps(0) is -1. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: zone of 'US', 'CA', 'MX', and another country; dayKind of 0, 1, 5, 6, 7, and 8; countUntilBlank of [], of ['a', '# note', 'b', '', 'c'] (2), and of a list whose first line is ''; steps(1) is 0, steps(6) is 8, and steps(0) is -1. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -205,7 +205,7 @@
           "States that switch runs from the matching case until a break, comparing loosely with `==`.",
           "States that match compares strictly with `===`, is an expression that returns a value, has no fall-through, and throws UnhandledMatchError when no arm matches and there is no default.",
           "States that break leaves the loop and continue moves to the next iteration, and that continue inside a switch acts like break (PHP warns about it since 7.3).",
-          "States that do-while runs its body at least once and foreach walks an array.",
+          "States that while repeats while its condition holds, do-while runs its body at least once, for suits a counter, and foreach walks an array.",
           "States that `elseif` and `else if` behave the same in brace syntax, but only `elseif` works with the colon syntax."
         ],
         "evidence_requirement_ids": [
@@ -229,7 +229,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise `break 2` and other numeric arguments, the alternative colon syntax, or goto."
     ],
     "human_review_reason": null

@@ -18,12 +18,12 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/money.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/money.php`, write `function shareCents(int $totalCents, int $people): int`, each person's whole share, using intdiv.",
     "Write `function leftoverCents(int $totalCents, int $people): int`, the cents left over after the shares, using the `%` operator.",
     "Write `function overflows(int $a, int $b): bool`. It returns true when `$a + $b` does not fit in an int, which PHP shows by making the sum a float.",
     "Write `function roundHalfEven(float $value): int`. It rounds to the nearest integer, and a value exactly halfway goes to the even neighbour: use round with PHP_ROUND_HALF_EVEN, then cast to int.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: shareCents(1000, 3) is 333; leftoverCents(1000, 3) is 1; overflows(PHP_INT_MAX, 1) is true and overflows(1, 2) is false; roundHalfEven of 2.5, 3.5, and -2.5 is 2, 4, and -2. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: shareCents(1000, 3) is 333; leftoverCents(1000, 3) is 1; overflows(PHP_INT_MAX, 1) is true and overflows(1, 2) is false; roundHalfEven of 2.5, 3.5, and -2.5 is 2, 4, and -2. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -230,7 +230,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise conversion of leading-numeric strings such as '12abc', settype, or the bcmath and gmp extensions."
     ],
     "human_review_reason": null

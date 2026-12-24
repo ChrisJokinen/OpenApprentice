@@ -18,13 +18,13 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "Put one class per file in `src/`, named after the class.",
-    "Write `final class Money implements \\Stringable` with promoted `public readonly int $cents` and `public readonly string $currency`; `add(Money $other): Money`, which returns a new Money and throws `\\InvalidArgumentException` when the currencies differ; `equals(Money $other): bool`; and `__toString()`, giving 'USD 12.34' for 1234 cents.",
+    "Write `final class Money` with the typed class constant `public const string DEFAULT_CURRENCY = 'USD';` and promoted `public readonly int $cents` and `public readonly string $currency = self::DEFAULT_CURRENCY`; `add(Money $other): Money`, which returns a new Money and throws `\\InvalidArgumentException` when the currencies differ; `equals(Money $other): bool`; and `__toString()`, giving 'USD 12.34' for 1234 cents.",
     "Write `final class Temperature` with a constructor taking the Celsius value, a `public float $celsius` whose set hook throws `\\InvalidArgumentException` below -273.15, and a virtual `public float $fahrenheit` with only a get hook.",
     "Write `final class Counter` with `public private(set) int $count = 0` and `increment(): void`.",
     "Write `final class Customer` with a promoted `public ?string $email = null`, and `final class Order` with a promoted `public ?Customer $customer = null` and `public static function emailOf(?Order $order): ?string`, using `?->`.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: adding 150 and 250 USD gives 400; adding USD to EUR throws; two Money objects with the same values are equal by equals and `==` but not `===`; (string) of 1234 USD; setting celsius to -300.0 throws; fahrenheit of 100.0 is 212.0; writing `$counter->count` from a test throws Error; emailOf(null), emailOf of an Order with no customer, and of one with an email. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: new Money(5) has the currency 'USD'; adding 150 and 250 USD gives 400; adding USD to EUR throws; two Money objects with the same values are equal by equals and `==` but not `===`; (string) of 1234 USD; setting celsius to -300.0 throws; fahrenheit of 100.0 is 212.0; writing `$counter->count` from a test throws Error; emailOf(null), emailOf of an Order with no customer, and of one with an email. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -92,7 +92,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 150 to 300 words: When can a readonly property be written, and what does clone copy? How do `==` and `===` compare objects? What do property hooks replace, and what makes a property virtual? How does `public private(set)` differ from readonly? How does `?->` differ from `??`, and what does it skip?",
+        "description": "In 150 to 300 words: When can a readonly property be written, what does clone copy, and how can a copy get a different value? How do `==` and `===` compare objects? What do property hooks replace, and what makes a property virtual? How does `public private(set)` differ from readonly? How does `?->` differ from `??`, and what does it skip?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -193,7 +193,7 @@
         "dimension": "troubleshooting",
         "observable_indicators": [
           "Records a prediction, then the actual result: throws Error: \"Cannot modify readonly property Practice\\Money::$cents\".",
-          "Explains the cause: a readonly property can be initialized only once, from inside the class scope; a clone keeps it initialized, and since PHP 8.3 it can be reinitialized only inside __clone.",
+          "Explains the cause: a readonly property can be initialized only once, and a clone copies it already initialized, so assigning it again throws; the copy needs a new object, PHP 8.5's clone with (`clone($this, ['cents' => $cents])`), or reinitialization inside __clone (PHP 8.3).",
           "Fixes the code and adds a regression test that fails on the original."
         ],
         "evidence_requirement_ids": [
@@ -211,7 +211,7 @@
         "competency_id": "php-classes-and-objects",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that a readonly property is written once from inside the class, and that clone is shallow and copies the initialized property.",
+          "States that a readonly property is initialized once, from the class's scope (since PHP 8.4 readonly implies protected(set), so a subclass may initialize it too), that clone is shallow and copies it initialized, and that a copy with another value needs a new object, clone with (PHP 8.5), or reinitialization in __clone (PHP 8.3).",
           "States that `==` compares class and property values, while `===` is true only for the same instance.",
           "States that hooks (PHP 8.4) run code on get or set without separate getter and setter methods, and that a property whose hooks never use the backing value is virtual and has no storage.",
           "States that asymmetric visibility (PHP 8.4) lets a property be read publicly and written only privately, and can be written more than once, unlike readonly.",
@@ -238,7 +238,9 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "The tasks do not exercise magic methods other than __toString, __clone, static properties, or closures bound to objects."
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "Throwing and catching exceptions are taught in php-errors-and-exceptions, after this competency, so the instructions name the exception to throw and the tests only expect it.",
+      "The tasks do not exercise magic methods other than __toString, static properties, or closures bound to objects."
     ],
     "human_review_reason": null
   },

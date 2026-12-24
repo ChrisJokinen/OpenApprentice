@@ -18,13 +18,13 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/template.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/template.php`, write `function renderGreeting(string $name, int $count): string` with a heredoc. renderGreeting('Ada', 3) is \"Hello, Ada!\\nYou have 3 new messages.\" with no final newline.",
     "Write `function rawTemplate(): string` with a nowdoc. It returns the text `Hello, {$name}!` unchanged.",
     "Write `function saveReport(string $path, string $text): int` with file_put_contents. It returns the number of bytes written, or -1 if writing fails.",
     "Write `function readReport(string $path): string` with file_get_contents. It returns '' if reading fails.",
-    "Write `bin/greet.php`. It requires `__DIR__ . '/../vendor/autoload.php'`. Given exactly two arguments, a name and a count, it prints renderGreeting of them and PHP_EOL, and exits with status 0. Otherwise it writes 'usage: greet.php NAME COUNT' to STDERR and exits with status 1.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: renderGreeting('Ada', 3); rawTemplate(); a saveReport then readReport round trip on a file in sys_get_temp_dir(); bin/greet.php run with `exec(PHP_BINARY . ' ' . escapeshellarg($script) . ' Ada 3', $output, $status)`, checking the two output lines and status 0, and run with no arguments, checking status 1 and no standard output. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write `bin/greet.php`. It requires `__DIR__ . '/../vendor/autoload.php'`. Given exactly two arguments, a name and a count, it prints renderGreeting of the name and the count cast to int, then PHP_EOL, and exits with status 0. Otherwise it writes 'usage: greet.php NAME COUNT' to STDERR and exits with status 1.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: renderGreeting('Ada', 3); rawTemplate(); a saveReport then readReport round trip on a file in sys_get_temp_dir(); bin/greet.php run with `exec(PHP_BINARY . ' ' . escapeshellarg($script) . ' Ada 3', $output, $status)`, checking the two output lines and status 0, and run with no arguments and `2>/dev/null`, checking status 1 and no standard output. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -186,7 +186,7 @@
         "competency_id": "php-first-scripts",
         "dimension": "troubleshooting",
         "observable_indicators": [
-          "Records a prediction, then the actual result: a warning that `require(../src/template.php)` failed to open the stream, then the fatal error \"Failed opening required '../src/template.php'\"; run from bin/, it prints the greeting.",
+          "Records a prediction, then the actual result: a warning that `require(../src/template.php)` failed to open the stream, then the fatal error \"Uncaught Error: Failed opening required '../src/template.php'\"; run from bin/, it prints the greeting.",
           "Explains the cause: a path that starts with `../` is resolved against the current working directory, not the directory of the script, and include_path is not searched.",
           "Fixes the code and adds a regression test that fails on the original."
         ],
@@ -207,8 +207,8 @@
         "observable_indicators": [
           "States that a path starting with `./` or `../` is resolved against the current working directory and skips include_path, while a bare name is searched in include_path, then in the calling script's directory and the current working directory.",
           "States that `__DIR__` is the directory of the file it appears in.",
-          "States that a failed require is a fatal error, while a failed include is a warning and the script continues.",
-          "States that double-quoted strings and heredocs interpolate variables and escapes, while single-quoted strings and nowdocs do not.",
+          "States that a failed require throws an Error, which ends the script as a fatal error when nothing catches it, while a failed include only emits a warning and the script continues.",
+          "States that double-quoted strings and heredocs interpolate variables and escape sequences, while single-quoted strings and nowdocs interpolate no variables, single quotes recognise only `\\'` and `\\\\`, and nowdocs no escapes at all.",
           "States that `$argv[0]` is the script name and `$argc` counts it, and that exit with an int sets the status."
         ],
         "evidence_requirement_ids": [
@@ -232,7 +232,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise include_path, the built-in web server (`php -S`), getopt, or stream wrappers."
     ],
     "human_review_reason": null

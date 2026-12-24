@@ -18,14 +18,14 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/receipt.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/receipt.php`, declare `const TAX_PERCENT = 8;` in the namespace.",
     "Write `function lineTotal(int $quantity, int $unitCents): int`.",
     "Write `function receiptLine(string $item, int $quantity, int $unitCents): string`. Build the string in a variable with `.=`: receiptLine('Tea', 3, 250) is 'Tea x3 = 750'.",
     "Write `function discountPercent(int $quantity, bool $member): int` with the ternary operator: 10 when the quantity is at least 10 and the buyer is a member, 5 when only one of those is true, otherwise 0. Put parentheses around a nested ternary.",
     "Write `function printLine(string $line): void`, which echoes the line followed by PHP_EOL.",
     "Write `function withTax(int $cents): int`, the cents plus `intdiv($cents * TAX_PERCENT, 100)`.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -209,10 +209,10 @@
         "competency_id": "php-language-basics",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that `*` and `/` bind tighter than `+` and `-`, and that `&&` binds tighter than `||`.",
+          "States that `*` and `/` bind tighter than `+` and `-`, that since PHP 8.0 `+` and `-` bind tighter than `.` (so `'Total: ' . 1 + 2` is 'Total: 3'), and that `&&` binds tighter than `||`.",
           "Distinguishes assignment, loose comparison, and strict comparison.",
           "States that `.` concatenates and `+` is numeric addition only.",
-          "States that nesting a ternary in the third operand without parentheses was deprecated in PHP 7.4 and is a fatal error since PHP 8.0.",
+          "States that an unparenthesized nested ternary such as `$a ? $b : $c ? $d : $e` was deprecated in PHP 7.4 and is a fatal error since PHP 8.0, while nesting in the middle operand and chaining only `?:` remain allowed.",
           "States that echo takes several arguments and returns nothing, while print takes one and returns 1.",
           "States that `const` is declared at compile time in the current namespace, while define is a function call that can run conditionally."
         ],
@@ -237,7 +237,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise references (`=&`), the `@` and backtick operators, or bitwise operators."
     ],
     "human_review_reason": null

@@ -25,12 +25,12 @@ from open_apprentice.competency.taxonomy import (
 )
 from open_apprentice.content import install_package, validate_package
 from open_apprentice.environment import LocalEnvironment, initialize_environment
+from open_apprentice_php.adapter import PHP_TEST_METHOD
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 TAXONOMY_ID = "php-8-5-competencies"
 TAXONOMY = PACKAGE / "taxonomies" / "php-8-5-competencies-1.1.0.json"
 CURRICULUM = PACKAGE / "curricula" / "php-8-5-curriculum-0.2.0.json"
-PHP_TEST_METHOD = "phpunit"
 CORE = (
     "php-scalars-and-juggling",
     "php-language-basics",
@@ -247,3 +247,103 @@ def test_tasks_do_not_repeat() -> None:
 def test_each_names_what_it_does_not_exercise(competency_id: str) -> None:
     limitations = _assessment(competency_id).plan.limitations
     assert limitations[-1].startswith("The tasks do not exercise")
+
+
+# Final review (FEATURE-051): facts, objectives, prerequisites, debug answers.
+
+
+def _text(competency_id: str) -> str:
+    return json.dumps(_documents()[f"{competency_id}-practical-1.0.0.json"])
+
+
+def _task(competency_id: str, task_id: str) -> str:
+    return next(
+        task.description
+        for task in _assessment(competency_id).plan.tasks
+        if task.task_id == task_id
+    )
+
+
+def _instructions(competency_id: str) -> str:
+    return " ".join(_assessment(competency_id).instructions)
+
+
+def _indicators(competency_id: str, criterion_id: str) -> str:
+    return " ".join(
+        indicator
+        for criterion in _assessment(competency_id).plan.rubric
+        if criterion.criterion_id == criterion_id
+        for indicator in criterion.observable_indicators
+    )
+
+
+def test_final_readonly_copies_name_clone_with() -> None:
+    text = _text("php-classes-and-objects")
+    assert "only inside __clone" not in text
+    for criterion in ("diagnosis", "explanation"):
+        assert "clone with" in _indicators("php-classes-and-objects", criterion)
+    assert "protected(set)" in _indicators("php-classes-and-objects", "explanation")
+
+
+def test_final_a_failed_require_throws_an_error() -> None:
+    explanation = _indicators("php-first-scripts", "explanation")
+    assert "a failed require is a fatal error" not in explanation
+    assert "throws an Error" in explanation
+    assert "Uncaught Error" in _indicators("php-first-scripts", "diagnosis")
+
+
+@pytest.mark.parametrize(
+    ("competency_id", "names"),
+    [
+        ("php-arrays", ("count(", "in_array(")),
+        ("php-classes-and-objects", ("const string",)),
+        ("php-strings", ("with strpos",)),
+    ],
+)
+def test_final_mapped_objectives_are_exercised(
+    competency_id: str, names: tuple[str, ...]
+) -> None:
+    for name in names:
+        assert name in _instructions(competency_id), name
+
+
+@pytest.mark.parametrize("competency_id", CORE)
+def test_final_scaffolding_is_stated_for_every_definition(competency_id: str) -> None:
+    limitations = " ".join(_assessment(competency_id).plan.limitations)
+    assert "php-composer" in limitations
+    assert "php-namespaces-and-autoloading" in limitations
+    assert "expectException" in _instructions(competency_id)
+    assert "&$" not in _instructions(competency_id)
+
+
+def test_final_classes_need_no_stringable_or_unstated_exceptions() -> None:
+    assert "Stringable" not in _instructions("php-classes-and-objects")
+    for competency_id in ("php-classes-and-objects", "php-type-declarations"):
+        limitations = " ".join(_assessment(competency_id).plan.limitations)
+        assert "php-errors-and-exceptions" in limitations
+
+
+def test_final_implement_tasks_do_not_give_away_the_debug_answer() -> None:
+    assert "'1e1'" not in _instructions("php-comparison")
+    assert "use (&$count)" not in _instructions("php-functions-and-closures")
+
+
+def test_final_explanation_indicators_are_precise() -> None:
+    assert "\\\\" in _indicators("php-first-scripts", "explanation")
+    basics = _indicators("php-language-basics", "explanation")
+    assert "bind tighter than `.`" in basics
+    assert "middle operand" in basics
+    assert "properties" in _indicators("php-inheritance-and-contracts", "explanation")
+    types = _indicators("php-type-declarations", "explanation")
+    assert "mixed accepts any value" in types
+    assert "__clone" not in _assessment("php-classes-and-objects").plan.limitations[-1]
+
+
+def test_final_listed_cases_state_their_results() -> None:
+    assert "price(1234) is '12.34'" in _instructions("php-strings")
+    assert "['debug' => true, 'level' => 2]" in _instructions("php-arrays")
+    assert "sortByLength(['apple', 'fig', 'kiwi'])" in _instructions(
+        "php-functions-and-closures"
+    )
+    assert "cast to int" in _instructions("php-first-scripts")
+    assert "one class per file" in _task("php-inheritance-and-contracts", "debug")

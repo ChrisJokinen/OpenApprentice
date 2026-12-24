@@ -18,12 +18,12 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/compare.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/compare.php`, write `function sameCode(string $a, string $b): bool`, true only when the two codes are the same string.",
     "Write `function byLengthThenAlpha(string $a, string $b): int`. It compares by length with `<=>`, then alphabetically when the lengths are equal, combining the two with `?:`.",
     "Write `function settingOr(?string $value, string $default): string` with `??`.",
     "Write `function isNumberText(string $text): bool` with is_numeric.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: sameCode('1e1', '10') is false; byLengthThenAlpha('b', 'a') is 1 and byLengthThenAlpha('a', 'bb') is -1; settingOr(null, 'x') is 'x' and settingOr('', 'x') is ''; isNumberText is true for ' 12', '12 ', and '1e3' and false for '0x1A', '', and '12abc'. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: sameCode('abc', 'abc') is true and sameCode('10', '010') is false; byLengthThenAlpha('b', 'a') is 1 and byLengthThenAlpha('a', 'bb') is -1; settingOr(null, 'x') is 'x' and settingOr('', 'x') is ''; isNumberText is true for ' 12', '12 ', and '1e3' and false for '0x1A', '', and '12abc'. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -145,7 +145,7 @@
         "competency_id": "php-comparison",
         "dimension": "implementation",
         "observable_indicators": [
-          "sameCode uses `===`.",
+          "sameCode uses `===`, so numeric-looking strings are not compared as numbers.",
           "byLengthThenAlpha combines two `<=>` results with `?:`.",
           "settingOr uses `??` and keeps ''.",
           "isNumberText is right for all six listed strings.",
@@ -229,7 +229,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise comparing arrays and objects, strcmp, or locale-aware collation."
     ],
     "human_review_reason": null

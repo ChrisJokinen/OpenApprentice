@@ -17,11 +17,11 @@ reviewer in `provenance`. The other 14 competencies follow in layer 5b.
 - Dimensions implementation, troubleshooting, understanding, and independence, all declared by the competency; no proficiency level.
 - Three tasks, each A0 or A1: implement (source and the PHPUnit result), debug (a debugging observation), and explain (a learner explanation, kept as separate evidence).
 - One required verification, `phpunit`, which the PHP adapter runs in the sandbox. Pass criteria: the four rubric criteria (implementation, test-cases, diagnosis, explanation), the passing verification, and independent assistance; no human review.
-- The first instructions, the same in every definition:
+- The first instructions, the same in every definition except for the autoload section, shown here as it is for the first definition:
 
   - Set up a Composer project: a `composer.json` with `"require-dev": {"phpunit/phpunit": "^13"}` and the autoload section `"autoload": {"files": ["src/money.php"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.
   - Add a `phpunit.xml` with `bootstrap="vendor/autoload.php"` and one test suite for the `tests` directory.
-  - Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.
+  - Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.
 
 - The constraints:
 
@@ -34,10 +34,11 @@ reviewer in `provenance`. The other 14 competencies follow in layer 5b.
   - No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.
   - `apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.
   - One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.
+  - Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.
 
-The seven beginner definitions add one more limitation:
+Classes and objects and type declarations add one more limitation:
 
-- Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.
+- Throwing and catching exceptions are taught in php-errors-and-exceptions, after this competency, so the instructions name the exception to throw and the tests only expect it.
 
 ## Summary
 
@@ -68,7 +69,7 @@ Instructions after the shared setup:
 - Write `function leftoverCents(int $totalCents, int $people): int`, the cents left over after the shares, using the `%` operator.
 - Write `function overflows(int $a, int $b): bool`. It returns true when `$a + $b` does not fit in an int, which PHP shows by making the sum a float.
 - Write `function roundHalfEven(float $value): int`. It rounds to the nearest integer, and a value exactly halfway goes to the even neighbour: use round with PHP_ROUND_HALF_EVEN, then cast to int.
-- Write PHPUnit tests in `tests/` that include at least these cases: shareCents(1000, 3) is 333; leftoverCents(1000, 3) is 1; overflows(PHP_INT_MAX, 1) is true and overflows(1, 2) is false; roundHalfEven of 2.5, 3.5, and -2.5 is 2, 4, and -2. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: shareCents(1000, 3) is 333; leftoverCents(1000, 3) is 1; overflows(PHP_INT_MAX, 1) is true and overflows(1, 2) is false; roundHalfEven of 2.5, 3.5, and -2.5 is 2, 4, and -2. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -131,7 +132,7 @@ Instructions after the shared setup:
 - Write `function discountPercent(int $quantity, bool $member): int` with the ternary operator: 10 when the quantity is at least 10 and the buyer is a member, 5 when only one of those is true, otherwise 0. Put parentheses around a nested ternary.
 - Write `function printLine(string $line): void`, which echoes the line followed by PHP_EOL.
 - Write `function withTax(int $cents): int`, the cents plus `intdiv($cents * TAX_PERCENT, 100)`.
-- Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -171,10 +172,10 @@ Rubric, every criterion required:
   - Explains the cause: `/` binds tighter than `+`, so the expression is `$a + ($b / 2)`.
   - Fixes the code and adds a regression test that fails on the original.
 - **explanation** (understanding): Explains the concepts.
-  - States that `*` and `/` bind tighter than `+` and `-`, and that `&&` binds tighter than `||`.
+  - States that `*` and `/` bind tighter than `+` and `-`, that since PHP 8.0 `+` and `-` bind tighter than `.` (so `'Total: ' . 1 + 2` is 'Total: 3'), and that `&&` binds tighter than `||`.
   - Distinguishes assignment, loose comparison, and strict comparison.
   - States that `.` concatenates and `+` is numeric addition only.
-  - States that nesting a ternary in the third operand without parentheses was deprecated in PHP 7.4 and is a fatal error since PHP 8.0.
+  - States that an unparenthesized nested ternary such as `$a ? $b : $c ? $d : $e` was deprecated in PHP 7.4 and is a fatal error since PHP 8.0, while nesting in the middle operand and chaining only `?:` remain allowed.
   - States that echo takes several arguments and returns nothing, while print takes one and returns 1.
   - States that `const` is declared at compile time in the current namespace, while define is a function call that can run conditionally.
 
@@ -194,7 +195,7 @@ Instructions after the shared setup:
 - Write `function byLengthThenAlpha(string $a, string $b): int`. It compares by length with `<=>`, then alphabetically when the lengths are equal, combining the two with `?:`.
 - Write `function settingOr(?string $value, string $default): string` with `??`.
 - Write `function isNumberText(string $text): bool` with is_numeric.
-- Write PHPUnit tests in `tests/` that include at least these cases: sameCode('1e1', '10') is false; byLengthThenAlpha('b', 'a') is 1 and byLengthThenAlpha('a', 'bb') is -1; settingOr(null, 'x') is 'x' and settingOr('', 'x') is ''; isNumberText is true for ' 12', '12 ', and '1e3' and false for '0x1A', '', and '12abc'. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: sameCode('abc', 'abc') is true and sameCode('10', '010') is false; byLengthThenAlpha('b', 'a') is 1 and byLengthThenAlpha('a', 'bb') is -1; settingOr(null, 'x') is 'x' and settingOr('', 'x') is ''; isNumberText is true for ' 12', '12 ', and '1e3' and false for '0x1A', '', and '12abc'. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -221,7 +222,7 @@ Explanation task:
 Rubric, every criterion required:
 
 - **implementation** (implementation): Correct comparisons.
-  - sameCode uses `===`.
+  - sameCode uses `===`, so numeric-looking strings are not compared as numbers.
   - byLengthThenAlpha combines two `<=>` results with `?:`.
   - settingOr uses `??` and keeps ''.
   - isNumberText is right for all six listed strings.
@@ -256,8 +257,8 @@ Instructions after the shared setup:
 - Write `function rawTemplate(): string` with a nowdoc. It returns the text `Hello, {$name}!` unchanged.
 - Write `function saveReport(string $path, string $text): int` with file_put_contents. It returns the number of bytes written, or -1 if writing fails.
 - Write `function readReport(string $path): string` with file_get_contents. It returns '' if reading fails.
-- Write `bin/greet.php`. It requires `__DIR__ . '/../vendor/autoload.php'`. Given exactly two arguments, a name and a count, it prints renderGreeting of them and PHP_EOL, and exits with status 0. Otherwise it writes 'usage: greet.php NAME COUNT' to STDERR and exits with status 1.
-- Write PHPUnit tests in `tests/` that include at least these cases: renderGreeting('Ada', 3); rawTemplate(); a saveReport then readReport round trip on a file in sys_get_temp_dir(); bin/greet.php run with `exec(PHP_BINARY . ' ' . escapeshellarg($script) . ' Ada 3', $output, $status)`, checking the two output lines and status 0, and run with no arguments, checking status 1 and no standard output. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write `bin/greet.php`. It requires `__DIR__ . '/../vendor/autoload.php'`. Given exactly two arguments, a name and a count, it prints renderGreeting of the name and the count cast to int, then PHP_EOL, and exits with status 0. Otherwise it writes 'usage: greet.php NAME COUNT' to STDERR and exits with status 1.
+- Write PHPUnit tests in `tests/` that include at least these cases: renderGreeting('Ada', 3); rawTemplate(); a saveReport then readReport round trip on a file in sys_get_temp_dir(); bin/greet.php run with `exec(PHP_BINARY . ' ' . escapeshellarg($script) . ' Ada 3', $output, $status)`, checking the two output lines and status 0, and run with no arguments and `2>/dev/null`, checking status 1 and no standard output. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -292,14 +293,14 @@ Rubric, every criterion required:
   - Every listed case appears in a test.
   - Each case checks the exact expected value with assertSame, or the expected exception.
 - **diagnosis** (troubleshooting): Diagnoses the relative include path.
-  - Records a prediction, then the actual result: a warning that `require(../src/template.php)` failed to open the stream, then the fatal error "Failed opening required '../src/template.php'"; run from bin/, it prints the greeting.
+  - Records a prediction, then the actual result: a warning that `require(../src/template.php)` failed to open the stream, then the fatal error "Uncaught Error: Failed opening required '../src/template.php'"; run from bin/, it prints the greeting.
   - Explains the cause: a path that starts with `../` is resolved against the current working directory, not the directory of the script, and include_path is not searched.
   - Fixes the code and adds a regression test that fails on the original.
 - **explanation** (understanding): Explains the concepts.
   - States that a path starting with `./` or `../` is resolved against the current working directory and skips include_path, while a bare name is searched in include_path, then in the calling script's directory and the current working directory.
   - States that `__DIR__` is the directory of the file it appears in.
-  - States that a failed require is a fatal error, while a failed include is a warning and the script continues.
-  - States that double-quoted strings and heredocs interpolate variables and escapes, while single-quoted strings and nowdocs do not.
+  - States that a failed require throws an Error, which ends the script as a fatal error when nothing catches it, while a failed include only emits a warning and the script continues.
+  - States that double-quoted strings and heredocs interpolate variables and escape sequences, while single-quoted strings and nowdocs interpolate no variables, single quotes recognise only `\'` and `\\`, and nowdocs no escapes at all.
   - States that `$argv[0]` is the script name and `$argc` counts it, and that exit with an int sets the status.
 
 Limitation for this definition:
@@ -319,7 +320,8 @@ Instructions after the shared setup:
 - Write `function withDefaults(array $defaults, array $options): array` with array_merge, so an option overrides the default with the same string key.
 - Write `function hasSetting(array $settings, string $key): bool` with array_key_exists.
 - Write `function isSequence(array $items): bool` with array_is_list.
-- Write PHPUnit tests in `tests/` that include at least these cases: indexById of two rows whose ids are '1' and '2' has the int keys 1 and 2; firstAndLast([]) is null, and `[$first, $last] = firstAndLast(['a', 'b', 'c'])` gives 'a' and 'c'; withDefaults(['debug' => false, 'level' => 2], ['debug' => true]); hasSetting(['debug' => null], 'debug') is true while isset of that key is false; isSequence([1 => 'a']) is false. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write `function stats(array $items, string $needle): array`, returning `['count' => count($items), 'has' => in_array($needle, $items, true)]`.
+- Write PHPUnit tests in `tests/` that include at least these cases: indexById of two rows whose ids are '1' and '2' has the int keys 1 and 2; firstAndLast([]) is null, and `[$first, $last] = firstAndLast(['a', 'b', 'c'])` gives 'a' and 'c'; withDefaults(['debug' => false, 'level' => 2], ['debug' => true]) is ['debug' => true, 'level' => 2]; hasSetting(['debug' => null], 'debug') is true while isset of that key is false; isSequence([1 => 'a']) is false; stats(['1', '2'], '2') is ['count' => 2, 'has' => true] and stats(['1'], '01') has 'has' false. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -383,7 +385,7 @@ Instructions after the shared setup:
 - Write `function dayKind(int $day): string` with switch, grouping cases: 1 to 5 are 'weekday', 6 and 7 'weekend', anything else 'invalid'.
 - Write `function countUntilBlank(array $lines): int` with foreach. It counts the lines before the first empty string, skipping lines that start with '#': use continue to skip and break to stop.
 - Write `function steps(int $n): int` with while: the number of Collatz steps from n to 1 (halve an even n, otherwise take 3n + 1), and -1 when n is less than 1.
-- Write PHPUnit tests in `tests/` that include at least these cases: zone of 'US', 'CA', 'MX', and another country; dayKind of 0, 1, 5, 6, 7, and 8; countUntilBlank of [], of ['a', '# note', 'b', '', 'c'] (2), and of a list whose first line is ''; steps(1) is 0, steps(6) is 8, and steps(0) is -1. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: zone of 'US', 'CA', 'MX', and another country; dayKind of 0, 1, 5, 6, 7, and 8; countUntilBlank of [], of ['a', '# note', 'b', '', 'c'] (2), and of a list whose first line is ''; steps(1) is 0, steps(6) is 8, and steps(0) is -1. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -435,7 +437,7 @@ Rubric, every criterion required:
   - States that switch runs from the matching case until a break, comparing loosely with `==`.
   - States that match compares strictly with `===`, is an expression that returns a value, has no fall-through, and throws UnhandledMatchError when no arm matches and there is no default.
   - States that break leaves the loop and continue moves to the next iteration, and that continue inside a switch acts like break (PHP warns about it since 7.3).
-  - States that do-while runs its body at least once and foreach walks an array.
+  - States that while repeats while its condition holds, do-while runs its body at least once, for suits a counter, and foreach walks an array.
   - States that `elseif` and `else if` behave the same in brace syntax, but only `elseif` works with the colon syntax.
 
 Limitation for this definition:
@@ -453,10 +455,11 @@ Instructions after the shared setup:
 - In `src/text.php`, write `function normalizeTag(string $tag): string`: trim it, lowercase it with strtolower, and replace spaces with '-' using str_replace.
 - Write `function fileKind(string $name): string`: 'hidden' when the name starts with '.', otherwise 'php' when it ends with '.php', otherwise 'other' when it contains a '.', otherwise 'none'. Use str_starts_with, str_ends_with, and str_contains.
 - Write `function extensionOf(string $name): string` with strrpos and substr: the text after the last '.', or '' when there is none.
+- Write `function firstWord(string $text): string` with strpos and substr: the text before the first space, or the whole text when it has none.
 - Write `function joinWords(string $csv): string`: explode on ',', trim each part, and implode with ' '.
 - Write `function price(int $cents): string` with sprintf, for cents of 0 or more: price(5) is '0.05'.
 - Write `function padLabel(string $label, int $width): string` with mb_str_pad, and `function letters(string $text): int` with mb_strlen.
-- Write PHPUnit tests in `tests/` that include at least these cases: normalizeTag('  Hello World ') is 'hello-world'; fileKind of '.env', 'a.php', 'a.txt', and 'README'; extensionOf('archive.tar.gz') is 'gz'; joinWords(' a, b ,c') is 'a b c'; price(5) and price(1234); padLabel('café', 6) is 'café' followed by two spaces; letters('café') is 4 while strlen('café') is 5. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: normalizeTag('  Hello World ') is 'hello-world'; fileKind of '.env', 'a.php', 'a.txt', and 'README'; extensionOf('archive.tar.gz') is 'gz'; firstWord('hello world') is 'hello' and firstWord('hi') is 'hi'; joinWords(' a, b ,c') is 'a b c'; price(5) is '0.05' and price(1234) is '12.34'; padLabel('café', 6) is 'café' followed by two spaces; letters('café') is 4 while strlen('café') is 5. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -515,11 +518,11 @@ Objectives: `objective-feature-function-declarations`, `objective-feature-defaul
 Instructions after the shared setup:
 
 - In `src/pipeline.php`, write `function total(int ...$amounts): int` and `function numbers(int $start = 0, int $end = 10, int $step = 1): array` with range.
-- Write `function counter(): \Closure`. Each call returns a new closure that counts up from 1 each time it is called, using `use (&$count)`.
+- Write `function counter(): \Closure`. Each call returns a new closure that counts up from 1 each time it is called, independently of other counters.
 - Write `function shout(string $text): string` with the pipe operator `|>`: trim(...), then strtoupper(...), then an arrow function, in parentheses, that appends '!'.
 - Write `function longWords(array $words, int $min): array` with array_filter and array_values, `function lengths(array $words): array` with array_map and an arrow function, `function sumOf(array $numbers): int` with array_reduce, and `function sortByLength(array $words): array` with usort and `<=>`.
 - Write `function firstLong(array $words, int $min): ?string` with array_find, and `function nextTicket(): int`, which returns 1, 2, 3, … on successive calls using a static variable.
-- Write PHPUnit tests in `tests/` that include at least these cases: total() is 0 and total(...[1, 2, 3]) is 6; numbers(end: 3) is [0, 1, 2, 3]; one counter returns 1 then 2 while a second counter starts at 1; shout('  hi ') is 'HI!'; longWords(['apple', 'fig', 'cherry'], 4) is ['apple', 'cherry'] with keys 0 and 1; firstLong(['fig'], 4) is null; two calls to nextTicket return consecutive numbers. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: total() is 0 and total(...[1, 2, 3]) is 6; numbers(end: 3) is [0, 1, 2, 3]; one counter returns 1 then 2 while a second counter starts at 1; shout('  hi ') is 'HI!'; lengths(['apple', 'fig']) is [5, 3], sumOf([1, 2, 3]) is 6, and sortByLength(['apple', 'fig', 'kiwi']) is ['fig', 'kiwi', 'apple']; longWords(['apple', 'fig', 'cherry'], 4) is ['apple', 'cherry'] with keys 0 and 1; firstLong(['fig'], 4) is null; two calls to nextTicket return consecutive numbers. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -551,7 +554,7 @@ Rubric, every criterion required:
 
 - **implementation** (implementation): Correct functions and callbacks.
   - total is variadic and accepts unpacked arguments.
-  - counter captures by reference and two counters are independent.
+  - counter keeps its count between calls by capturing by reference, and two counters are independent.
   - shout uses `|>` with first-class callables and a parenthesized arrow function.
   - longWords reindexes, and firstLong uses array_find.
   - PHPUnit passes.
@@ -584,8 +587,8 @@ Instructions after the shared setup:
 - In `src/types.php`, write `function invalid(string $message): never`, which throws `\InvalidArgumentException`.
 - Write `function parsePort(int|string $value): int`. It accepts an int, or a string of decimal digits, from 1 to 65535, and calls invalid for anything else.
 - Write `function findName(array $names, int $id): ?string`, the name with that key or null.
-- Write `function describe(mixed $value): string` with get_debug_type, and `function record(string $message, array &$log): void`, which appends the message to the log.
-- Write PHPUnit tests in `tests/` that include at least these cases: parsePort(80) and parsePort('443'); parsePort('0') and parsePort('8o') throw InvalidArgumentException; findName with a missing id is null; calling findName with the string '3' as the id throws TypeError, because the test file declares strict_types; describe(1.0) is 'float'; two calls to record leave both messages in the log. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write `function describe(mixed $value): string` with get_debug_type, and `function logLine(string $message): void`, which echoes the message and PHP_EOL and returns nothing.
+- Write PHPUnit tests in `tests/` that include at least these cases: parsePort(80) and parsePort('443'); parsePort('0') and parsePort('8o') throw InvalidArgumentException; findName with a missing id is null; calling findName with the string '3' as the id throws TypeError, because the test file declares strict_types; describe(1.0) is 'float'; logLine('ok') prints 'ok' and PHP_EOL, checked with `$this->expectOutputString`. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -618,7 +621,7 @@ Rubric, every criterion required:
 - **implementation** (implementation): Correct type declarations.
   - parsePort declares int|string and rejects '0' and '8o'.
   - invalid is declared never and throws.
-  - record takes the log by reference and returns void.
+  - logLine is declared void and returns nothing.
   - A test shows strict_types rejecting a string for an int parameter.
   - PHPUnit passes.
 - **test-cases** (implementation): Tests cover the required cases.
@@ -634,6 +637,7 @@ Rubric, every criterion required:
   - States that `?string` is shorthand for `string|null`.
   - States that void returns no value, while never never returns: it throws or exits.
   - States that strict mode still allows an int where a float is expected.
+  - States that mixed accepts any value, including null, and suits a parameter such as describe's whose type truly varies.
 
 Limitation for this definition:
 
@@ -648,11 +652,11 @@ Objectives: `objective-feature-class-declarations`, `objective-type-object`, `ob
 Instructions after the shared setup:
 
 - Put one class per file in `src/`, named after the class.
-- Write `final class Money implements \Stringable` with promoted `public readonly int $cents` and `public readonly string $currency`; `add(Money $other): Money`, which returns a new Money and throws `\InvalidArgumentException` when the currencies differ; `equals(Money $other): bool`; and `__toString()`, giving 'USD 12.34' for 1234 cents.
+- Write `final class Money` with the typed class constant `public const string DEFAULT_CURRENCY = 'USD';` and promoted `public readonly int $cents` and `public readonly string $currency = self::DEFAULT_CURRENCY`; `add(Money $other): Money`, which returns a new Money and throws `\InvalidArgumentException` when the currencies differ; `equals(Money $other): bool`; and `__toString()`, giving 'USD 12.34' for 1234 cents.
 - Write `final class Temperature` with a constructor taking the Celsius value, a `public float $celsius` whose set hook throws `\InvalidArgumentException` below -273.15, and a virtual `public float $fahrenheit` with only a get hook.
 - Write `final class Counter` with `public private(set) int $count = 0` and `increment(): void`.
 - Write `final class Customer` with a promoted `public ?string $email = null`, and `final class Order` with a promoted `public ?Customer $customer = null` and `public static function emailOf(?Order $order): ?string`, using `?->`.
-- Write PHPUnit tests in `tests/` that include at least these cases: adding 150 and 250 USD gives 400; adding USD to EUR throws; two Money objects with the same values are equal by equals and `==` but not `===`; (string) of 1234 USD; setting celsius to -300.0 throws; fahrenheit of 100.0 is 212.0; writing `$counter->count` from a test throws Error; emailOf(null), emailOf of an Order with no customer, and of one with an email. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: new Money(5) has the currency 'USD'; adding 150 and 250 USD gives 400; adding USD to EUR throws; two Money objects with the same values are equal by equals and `==` but not `===`; (string) of 1234 USD; setting celsius to -300.0 throws; fahrenheit of 100.0 is 212.0; writing `$counter->count` from a test throws Error; emailOf(null), emailOf of an Order with no customer, and of one with an email. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -686,7 +690,7 @@ final class Money
 
 Explanation task:
 
-- In 150 to 300 words: When can a readonly property be written, and what does clone copy? How do `==` and `===` compare objects? What do property hooks replace, and what makes a property virtual? How does `public private(set)` differ from readonly? How does `?->` differ from `??`, and what does it skip?
+- In 150 to 300 words: When can a readonly property be written, what does clone copy, and how can a copy get a different value? How do `==` and `===` compare objects? What do property hooks replace, and what makes a property virtual? How does `public private(set)` differ from readonly? How does `?->` differ from `??`, and what does it skip?
 
 Rubric, every criterion required:
 
@@ -701,10 +705,10 @@ Rubric, every criterion required:
   - Each case checks the exact expected value with assertSame, or the expected exception.
 - **diagnosis** (troubleshooting): Diagnoses the readonly write.
   - Records a prediction, then the actual result: throws Error: "Cannot modify readonly property Practice\Money::$cents".
-  - Explains the cause: a readonly property can be initialized only once, from inside the class scope; a clone keeps it initialized, and since PHP 8.3 it can be reinitialized only inside `__clone`.
+  - Explains the cause: a readonly property can be initialized only once, and a clone copies it already initialized, so assigning it again throws; the copy needs a new object, PHP 8.5's clone with (`clone($this, ['cents' => $cents])`), or reinitialization inside `__clone` (PHP 8.3).
   - Fixes the code and adds a regression test that fails on the original.
 - **explanation** (understanding): Explains the concepts.
-  - States that a readonly property is written once from inside the class, and that clone is shallow and copies the initialized property.
+  - States that a readonly property is initialized once, from the class's scope (since PHP 8.4 readonly implies protected(set), so a subclass may initialize it too), that clone is shallow and copies it initialized, and that a copy with another value needs a new object, clone with (PHP 8.5), or reinitialization in `__clone` (PHP 8.3).
   - States that `==` compares class and property values, while `===` is true only for the same instance.
   - States that hooks (PHP 8.4) run code on get or set without separate getter and setter methods, and that a property whose hooks never use the backing value is virtual and has no storage.
   - States that asymmetric visibility (PHP 8.4) lets a property be read publicly and written only privately, and can be written more than once, unlike readonly.
@@ -712,7 +716,7 @@ Rubric, every criterion required:
 
 Limitation for this definition:
 
-- The tasks do not exercise magic methods other than `__toString`, `__clone`, static properties, or closures bound to objects.
+- The tasks do not exercise magic methods other than `__toString`, static properties, or closures bound to objects.
 
 ## Inheritance and contracts: shapes and units
 
@@ -727,7 +731,7 @@ Instructions after the shared setup:
 - Write `abstract class BaseShape implements Shape, \Stringable` that uses Labels, with `__toString()` giving sprintf('%s %.2f', name(), area()), and `public static function create(float ...$sides): static` returning `new static(...$sides)`.
 - Write `final class Circle` (radius) and `final class Rectangle` (width, height) extending BaseShape, with names 'circle' and 'rectangle'. Mark every method that overrides or implements one with `#[\Override]`.
 - Write `enum Unit: string` with `case Cm = 'cm'` and `case M = 'm'`, and `toMetres(float $value): float`. In `src/functions.php`, write `function totalArea(Shape ...$shapes): float`.
-- Write PHPUnit tests in `tests/` that include at least these cases: Circle::create(1.0) is a Circle; (string) Rectangle::create(2, 3) is 'rectangle 6.00'; the label of a circle is 'CIRCLE'; Unit::from('m') is Unit::M and Unit::tryFrom('km') is null; Unit::Cm->toMetres(150) is 1.5; totalArea of two rectangles, and of none. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- Write PHPUnit tests in `tests/` that include at least these cases: Circle::create(1.0) is a Circle; (string) Rectangle::create(2, 3) is 'rectangle 6.00'; the label of a circle is 'CIRCLE'; Unit::from('m') is Unit::M and Unit::tryFrom('km') is null; Unit::Cm->toMetres(150) is 1.5; totalArea of two rectangles, and of none. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -754,6 +758,8 @@ class User extends Model
 }
 ```
 
+With PSR-4 autoloading, put it in your project one class per file.
+
 Explanation task:
 
 - In 150 to 300 words: When would you choose an interface, an abstract class, or a trait? How do `self` and `static` differ inside a method, and what is late static binding? What does `#[\Override]` check, and when? How do backed and pure enums differ, and from and tryFrom? What does final prevent?
@@ -774,7 +780,7 @@ Rubric, every criterion required:
   - Explains the cause: `new self()` always creates the class where the method is written, while the static return type means the class it was called on.
   - Fixes the code and adds a regression test that fails on the original.
 - **explanation** (understanding): Explains the concepts.
-  - States that an interface declares methods without state, an abstract class may hold state and partial implementation for one parent chain, and a trait copies methods into a class.
+  - States that an interface declares public methods and constants (and, since PHP 8.4, properties with hooks) without implementation, an abstract class may hold state and partial implementation for a single parent chain, and a trait copies its methods, properties, and constants into each class that uses it.
   - States that `self` names the class where the code is written, while `static` names the class used at run time (late static binding).
   - States that `#[\Override]` (PHP 8.3) makes PHP report an error when the class is declared if no parent class or interface has that method.
   - States that a backed enum's cases have int or string values, and from throws ValueError for an unknown value while tryFrom returns null.
@@ -795,8 +801,8 @@ Instructions after the shared setup:
 - Put one class per file in `src/`, and functions in `src/functions.php`.
 - Write `final class InsufficientFunds extends \RuntimeException`.
 - Write `final class Account` constructed with a balance in cents, with `balance(): int`; `deposit(int $cents): void` and `withdraw(int $cents): void`, which throw `\InvalidArgumentException` for 0 or less; withdraw throws InsufficientFunds with the message 'balance 500, requested 700' when the balance is too low; and `transfer(Account $to, int $cents): void`, which leaves both balances unchanged when it fails.
-- In `src/functions.php`, write `function attempt(callable $work, array &$log): bool`. It calls work and returns true; if work throws any Throwable, it appends the class name to the log and returns false; in both cases a finally block appends 'done'.
-- Write PHPUnit tests in `tests/` that include at least these cases: withdraw(0) throws InvalidArgumentException; withdrawing 700 from 500 throws InsufficientFunds, which is a RuntimeException, with that message; a failed transfer leaves both balances unchanged; attempt with `fn () => intdiv(1, 0)` returns false and logs ['DivisionByZeroError', 'done']; attempt with work that succeeds logs ['done']. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.
+- In `src/functions.php`, write `function attempt(callable $work): array`. It starts an empty log and calls work in a try block, then appends 'ok'; if work throws any Throwable, it appends the class name instead; in both cases a finally block appends 'done'. It returns the log.
+- Write PHPUnit tests in `tests/` that include at least these cases: withdraw(0) throws InvalidArgumentException; withdrawing 700 from 500 throws InsufficientFunds, which is a RuntimeException, with that message; a failed transfer leaves both balances unchanged; attempt(fn () => intdiv(1, 0)) is ['DivisionByZeroError', 'done']; attempt(fn () => 1) is ['ok', 'done']. Each test class extends `PHPUnit\Framework\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
 
@@ -853,8 +859,8 @@ Limitation for this definition:
 ## How it was checked
 
 - A reference solution for each definition, written to its instructions, was run by the PHP adapter's PHPUnit plan in the container sandbox, as `apprentice assessment verification run` does: composer.lock installed with network and no scripts or plugins, then PHPUnit 13.5.5 on PHP 8.5.14 with no network. All 12 passed. A deliberately wrong solution failed, so the run can fail. The solutions are not in the repository.
-- Each debugging snippet was run on PHP 8.5.14 and gave exactly the result its diagnosis criterion states. The first-scripts snippet was run from the project root, where it fails, and from `bin/`, where it works.
-- `tests/unit/test_php_assessments.py` checks that the package validates with the twelve; that each definition validates against a profile built from the taxonomy, maps exactly its competency's objectives, publishes once approved, and starts on PHP 8.5; the license, lifecycle, independence, and verification rules; that every required evidence requirement is cited and recordable; the shared setup; that no task repeats; and that each names what it does not exercise.
+- Each debugging snippet was run on PHP 8.5.14 and gave the result its diagnosis criterion states: the printed value or exception matched exactly, and for first scripts the output contained the stated fatal error line. The first-scripts snippet was run from the project root, where it fails, and from `bin/`, where it works.
+- `tests/unit/test_php_assessments.py` checks that the package validates with the twelve; that each definition validates against a profile built from the taxonomy, maps exactly its competency's objectives, publishes once approved, and starts on PHP 8.5; the license, lifecycle, independence, and verification rules; that every required evidence requirement is cited and recordable; the shared setup; that no task description repeats; the corrections from the final review; and that each names what it does not exercise.
 
 ## Not reviewed
 

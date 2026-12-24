@@ -18,14 +18,15 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/text.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/text.php`, write `function normalizeTag(string $tag): string`: trim it, lowercase it with strtolower, and replace spaces with '-' using str_replace.",
     "Write `function fileKind(string $name): string`: 'hidden' when the name starts with '.', otherwise 'php' when it ends with '.php', otherwise 'other' when it contains a '.', otherwise 'none'. Use str_starts_with, str_ends_with, and str_contains.",
     "Write `function extensionOf(string $name): string` with strrpos and substr: the text after the last '.', or '' when there is none.",
+    "Write `function firstWord(string $text): string` with strpos and substr: the text before the first space, or the whole text when it has none.",
     "Write `function joinWords(string $csv): string`: explode on ',', trim each part, and implode with ' '.",
     "Write `function price(int $cents): string` with sprintf, for cents of 0 or more: price(5) is '0.05'.",
     "Write `function padLabel(string $label, int $width): string` with mb_str_pad, and `function letters(string $text): int` with mb_strlen.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: normalizeTag('  Hello World ') is 'hello-world'; fileKind of '.env', 'a.php', 'a.txt', and 'README'; extensionOf('archive.tar.gz') is 'gz'; joinWords(' a, b ,c') is 'a b c'; price(5) and price(1234); padLabel('café', 6) is 'café' followed by two spaces; letters('café') is 4 while strlen('café') is 5. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: normalizeTag('  Hello World ') is 'hello-world'; fileKind of '.env', 'a.php', 'a.txt', and 'README'; extensionOf('archive.tar.gz') is 'gz'; firstWord('hello world') is 'hello' and firstWord('hi') is 'hi'; joinWords(' a, b ,c') is 'a b c'; price(5) is '0.05' and price(1234) is '12.34'; padLabel('café', 6) is 'café' followed by two spaces; letters('café') is 4 while strlen('café') is 5. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -73,7 +74,7 @@
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement the seven functions with their tests, as the instructions describe.",
+        "description": "Implement the eight functions with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -242,7 +243,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise regular expressions, iconv, the intl extension, or printf with argument positions."
     ],
     "human_review_reason": null

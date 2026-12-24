@@ -18,12 +18,12 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/types.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/types.php`, write `function invalid(string $message): never`, which throws `\\InvalidArgumentException`.",
     "Write `function parsePort(int|string $value): int`. It accepts an int, or a string of decimal digits, from 1 to 65535, and calls invalid for anything else.",
     "Write `function findName(array $names, int $id): ?string`, the name with that key or null.",
-    "Write `function describe(mixed $value): string` with get_debug_type, and `function record(string $message, array &$log): void`, which appends the message to the log.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: parsePort(80) and parsePort('443'); parsePort('0') and parsePort('8o') throw InvalidArgumentException; findName with a missing id is null; calling findName with the string '3' as the id throws TypeError, because the test file declares strict_types; describe(1.0) is 'float'; two calls to record leave both messages in the log. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write `function describe(mixed $value): string` with get_debug_type, and `function logLine(string $message): void`, which echoes the message and PHP_EOL and returns nothing.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: parsePort(80) and parsePort('443'); parsePort('0') and parsePort('8o') throw InvalidArgumentException; findName with a missing id is null; calling findName with the string '3' as the id throws TypeError, because the test file declares strict_types; describe(1.0) is 'float'; logLine('ok') prints 'ok' and PHP_EOL, checked with `$this->expectOutputString`. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -62,7 +62,7 @@
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement invalid, parsePort, findName, describe, and record with their tests, as the instructions describe.",
+        "description": "Implement invalid, parsePort, findName, describe, and logLine with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -149,7 +149,7 @@
         "observable_indicators": [
           "parsePort declares int|string and rejects '0' and '8o'.",
           "invalid is declared never and throws.",
-          "record takes the log by reference and returns void.",
+          "logLine is declared void and returns nothing.",
           "A test shows strict_types rejecting a string for an int parameter.",
           "PHPUnit passes."
         ],
@@ -208,7 +208,8 @@
           "States that coercive mode converts the numeric string '3' to 3 and rejects '3 apples' with a TypeError.",
           "States that `?string` is shorthand for `string|null`.",
           "States that void returns no value, while never never returns: it throws or exits.",
-          "States that strict mode still allows an int where a float is expected."
+          "States that strict mode still allows an int where a float is expected.",
+          "States that mixed accepts any value, including null, and suits a parameter such as describe's whose type truly varies."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -231,6 +232,8 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "Throwing and catching exceptions are taught in php-errors-and-exceptions, after this competency, so the instructions name the exception to throw and the tests only expect it.",
       "The tasks do not exercise intersection and DNF types (in php-inheritance-and-contracts), iterable, or self and static return types."
     ],
     "human_review_reason": null

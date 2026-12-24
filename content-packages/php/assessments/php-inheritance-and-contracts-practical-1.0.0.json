@@ -18,13 +18,13 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "Put one class, interface, trait, or enum per file in `src/`, named after it, and functions in `src/functions.php`.",
     "Write `interface Shape` with `area(): float` and `name(): string`, and `trait Labels` with `label(): string`, the uppercase name().",
     "Write `abstract class BaseShape implements Shape, \\Stringable` that uses Labels, with `__toString()` giving sprintf('%s %.2f', name(), area()), and `public static function create(float ...$sides): static` returning `new static(...$sides)`.",
     "Write `final class Circle` (radius) and `final class Rectangle` (width, height) extending BaseShape, with names 'circle' and 'rectangle'. Mark every method that overrides or implements one with `#[\\Override]`.",
     "Write `enum Unit: string` with `case Cm = 'cm'` and `case M = 'm'`, and `toMetres(float $value): float`. In `src/functions.php`, write `function totalArea(Shape ...$shapes): float`.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: Circle::create(1.0) is a Circle; (string) Rectangle::create(2, 3) is 'rectangle 6.00'; the label of a circle is 'CIRCLE'; Unit::from('m') is Unit::M and Unit::tryFrom('km') is null; Unit::Cm->toMetres(150) is 1.5; totalArea of two rectangles, and of none. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: Circle::create(1.0) is a Circle; (string) Rectangle::create(2, 3) is 'rectangle 6.00'; the label of a circle is 'CIRCLE'; Unit::from('m') is Unit::M and Unit::tryFrom('km') is null; Unit::Cm->toMetres(150) is 1.5; totalArea of two rectangles, and of none. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -80,7 +80,7 @@
       },
       {
         "task_id": "debug",
-        "description": "Before running it, predict what `User::create()` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nclass Model\n{\n    public static function create(): static\n    {\n        return new self();\n    }\n}\n\nclass User extends Model\n{\n}\n```",
+        "description": "Before running it, predict what `User::create()` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nclass Model\n{\n    public static function create(): static\n    {\n        return new self();\n    }\n}\n\nclass User extends Model\n{\n}\n```\n\nWith PSR-4 autoloading, put it in your project one class per file.",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -210,7 +210,7 @@
         "competency_id": "php-inheritance-and-contracts",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that an interface declares methods without state, an abstract class may hold state and partial implementation for one parent chain, and a trait copies methods into a class.",
+          "States that an interface declares public methods and constants (and, since PHP 8.4, properties with hooks) without implementation, an abstract class may hold state and partial implementation for a single parent chain, and a trait copies its methods, properties, and constants into each class that uses it.",
           "States that `self` names the class where the code is written, while `static` names the class used at run time (late static binding).",
           "States that `#[\\Override]` (PHP 8.3) makes PHP report an error when the class is declared if no parent class or interface has that method.",
           "States that a backed enum's cases have int or string values, and from throws ValueError for an unknown value while tryFrom returns null.",
@@ -237,6 +237,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise anonymous classes, attributes other than Override, intersection and DNF types, or `new` in initializers."
     ],
     "human_review_reason": null

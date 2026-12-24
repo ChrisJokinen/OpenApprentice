@@ -18,13 +18,13 @@
   "instructions": [
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/pipeline.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
-    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/pipeline.php`, write `function total(int ...$amounts): int` and `function numbers(int $start = 0, int $end = 10, int $step = 1): array` with range.",
-    "Write `function counter(): \\Closure`. Each call returns a new closure that counts up from 1 each time it is called, using `use (&$count)`.",
+    "Write `function counter(): \\Closure`. Each call returns a new closure that counts up from 1 each time it is called, independently of other counters.",
     "Write `function shout(string $text): string` with the pipe operator `|>`: trim(...), then strtoupper(...), then an arrow function, in parentheses, that appends '!'.",
     "Write `function longWords(array $words, int $min): array` with array_filter and array_values, `function lengths(array $words): array` with array_map and an arrow function, `function sumOf(array $numbers): int` with array_reduce, and `function sortByLength(array $words): array` with usort and `<=>`.",
     "Write `function firstLong(array $words, int $min): ?string` with array_find, and `function nextTicket(): int`, which returns 1, 2, 3, … on successive calls using a static variable.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: total() is 0 and total(...[1, 2, 3]) is 6; numbers(end: 3) is [0, 1, 2, 3]; one counter returns 1 then 2 while a second counter starts at 1; shout('  hi ') is 'HI!'; longWords(['apple', 'fig', 'cherry'], 4) is ['apple', 'cherry'] with keys 0 and 1; firstLong(['fig'], 4) is null; two calls to nextTicket return consecutive numbers. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: total() is 0 and total(...[1, 2, 3]) is 6; numbers(end: 3) is [0, 1, 2, 3]; one counter returns 1 then 2 while a second counter starts at 1; shout('  hi ') is 'HI!'; lengths(['apple', 'fig']) is [5, 3], sumOf([1, 2, 3]) is 6, and sortByLength(['apple', 'fig', 'kiwi']) is ['fig', 'kiwi', 'apple']; longWords(['apple', 'fig', 'cherry'], 4) is ['apple', 'cherry'] with keys 0 and 1; firstLong(['fig'], 4) is null; two calls to nextTicket return consecutive numbers. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -158,7 +158,7 @@
         "dimension": "implementation",
         "observable_indicators": [
           "total is variadic and accepts unpacked arguments.",
-          "counter captures by reference and two counters are independent.",
+          "counter keeps its count between calls by capturing by reference, and two counters are independent.",
           "shout uses `|>` with first-class callables and a parenthesized arrow function.",
           "longWords reindexes, and firstLong uses array_find.",
           "PHPUnit passes."
@@ -241,6 +241,7 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
       "The tasks do not exercise recursion, generators, callable strings and arrays, or func_get_args."
     ],
     "human_review_reason": null
