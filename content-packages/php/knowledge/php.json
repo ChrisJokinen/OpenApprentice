@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.4.0",
+    "metadata_version": "0.6.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -3094,6 +3094,438 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-manual-php-tags",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_php_tags",
+      "source_url": "https://www.php.net/manual/en/language.basic-syntax.phptags.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Basic syntax, PHP tags.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-instruction-separation",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_instruction_separation",
+      "source_url": "https://www.php.net/manual/en/language.basic-syntax.instruction-separation.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Basic syntax, Instruction separation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-comments",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_comments",
+      "source_url": "https://www.php.net/manual/en/language.basic-syntax.comments.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Basic syntax, Comments.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-variables-basics",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_variables_basics",
+      "source_url": "https://www.php.net/manual/en/language.variables.basics.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Variables, Basics.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-constants",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_constants",
+      "source_url": "https://www.php.net/manual/en/language.constants.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Constants.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-constants-syntax",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_constants_syntax",
+      "source_url": "https://www.php.net/manual/en/language.constants.syntax.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Constants, Syntax.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-magic-constants",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_magic_constants",
+      "source_url": "https://www.php.net/manual/en/language.constants.magic.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Constants, Magic constants.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-echo",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_echo",
+      "source_url": "https://www.php.net/manual/en/function.echo.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "echo.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-print",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_print",
+      "source_url": "https://www.php.net/manual/en/function.print.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "print.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-arithmetic",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_arithmetic",
+      "source_url": "https://www.php.net/manual/en/language.operators.arithmetic.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Operators, Arithmetic Operators.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-division-by-zero-error",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_division_by_zero_error",
+      "source_url": "https://www.php.net/manual/en/class.divisionbyzeroerror.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DivisionByZeroError.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-increment",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_increment",
+      "source_url": "https://www.php.net/manual/en/language.operators.increment.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Operators, Incrementing/Decrementing Operators.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-string-operators",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_string_operators",
+      "source_url": "https://www.php.net/manual/en/language.operators.string.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Operators, String Operators.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-logical",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_logical",
+      "source_url": "https://www.php.net/manual/en/language.operators.logical.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Operators, Logical Operators.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-precedence",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_precedence",
+      "source_url": "https://www.php.net/manual/en/language.operators.precedence.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Operators, Operator Precedence.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-if",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_if",
+      "source_url": "https://www.php.net/manual/en/control-structures.if.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, if.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-elseif",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_elseif",
+      "source_url": "https://www.php.net/manual/en/control-structures.elseif.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, elseif/else if.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-else",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_else",
+      "source_url": "https://www.php.net/manual/en/control-structures.else.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, else.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-alternative-syntax",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_alternative_syntax",
+      "source_url": "https://www.php.net/manual/en/control-structures.alternative-syntax.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, Alternative syntax for control structures.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-switch",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_switch",
+      "source_url": "https://www.php.net/manual/en/control-structures.switch.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, switch.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-while",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_while",
+      "source_url": "https://www.php.net/manual/en/control-structures.while.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, while.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-do-while",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_do_while",
+      "source_url": "https://www.php.net/manual/en/control-structures.do.while.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, do-while.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-for",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_for",
+      "source_url": "https://www.php.net/manual/en/control-structures.for.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, for.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-break",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_break",
+      "source_url": "https://www.php.net/manual/en/control-structures.break.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, break.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-continue",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_continue",
+      "source_url": "https://www.php.net/manual/en/control-structures.continue.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Control Structures, continue.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-user-defined-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_user_defined_functions",
+      "source_url": "https://www.php.net/manual/en/functions.user-defined.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Functions, User-defined functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-returning-values",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_returning_values",
+      "source_url": "https://www.php.net/manual/en/functions.returning-values.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-24",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Functions, Returning values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "composer-doc-basic-usage",
       "source_type": "official_documentation",
       "source_identifier": "composer_doc_basic_usage",
@@ -3511,6 +3943,1182 @@
     }
   ],
   "entities": [
+    {
+      "entity_id": "syntax-basic",
+      "name": "PHP tags, statements, and comments",
+      "kind": "syntax",
+      "description": "PHP runs the code between the <?php opening tag and the ?> closing tag and passes everything outside the tags through as output; <?= is short for <?php echo. Each statement ends with a semicolon. Comments are // and # to the end of the line, and /* */ for a block.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-php-tags",
+            "php-manual-instruction-separation",
+            "php-manual-comments",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "#[ no longer starts a comment, because attributes use it. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-php-tags",
+            "php-manual-instruction-separation",
+            "php-manual-comments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-php-tags",
+            "php-manual-instruction-separation",
+            "php-manual-comments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-php-tags",
+            "php-manual-instruction-separation",
+            "php-manual-comments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-php-tags",
+            "php-manual-instruction-separation",
+            "php-manual-comments"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-php-tags",
+            "php-manual-instruction-separation",
+            "php-manual-comments"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-php-tags",
+        "php-manual-instruction-separation",
+        "php-manual-comments",
+        "php-migration-80-incompatible"
+      ],
+      "category": "program_organization",
+      "syntax": "<?php\necho 'Hello', PHP_EOL; // a comment",
+      "grammar_reference": "https://www.php.net/manual/en/language.basic-syntax.phptags.php",
+      "semantics": "A closing tag implies a semicolon and includes the newline right after it. In a file that is only PHP, omit the closing tag so that whitespace after it is not sent as output. A one-line comment ends at ?>, and /* */ comments do not nest.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-variables",
+      "name": "Variables",
+      "kind": "feature",
+      "description": "A variable is a dollar sign followed by a case-sensitive name that starts with a letter or underscore. Variables need no declaration. Assignment copies the value; =& assigns by reference instead.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-variables-basics",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Reading an undefined variable raises E_WARNING (7.4: E_NOTICE). Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variables-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variables-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variables-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variables-basics"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-variables-basics"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-variables-basics",
+        "php-migration-80-incompatible"
+      ],
+      "category": "declaration",
+      "syntax": "$name = 'Ada';",
+      "grammar_reference": "https://www.php.net/manual/en/language.variables.basics.php",
+      "semantics": "Reading an undefined variable gives null and raises E_WARNING; isset() detects whether a variable is set, and unset() destroys it. Appending to an undefined variable, $list[] = 'x', creates an array without a warning.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-constants",
+      "name": "Constants: const, define(), and magic constants",
+      "kind": "feature",
+      "description": "A constant names a value that cannot be changed or undefined once it is defined. const defines one at compile time, so it must be at the top-level scope, not inside a function, loop, or if; define() defines one at run time and accepts any expression. Constant names are case-sensitive and have no $.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Case-insensitive constants are removed, and an undefined unqualified constant throws Error instead of being read as a string. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Redeclaring a constant is deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-constants",
+        "php-manual-constants-syntax",
+        "php-manual-magic-constants",
+        "php-migration-80-incompatible",
+        "php-migration-85-deprecated"
+      ],
+      "category": "declaration",
+      "syntax": "const MAX_ITEMS = 10;\ndefine('START', microtime(true));",
+      "grammar_reference": "https://www.php.net/manual/en/language.constants.syntax.php",
+      "semantics": "Using an undefined constant throws Error. Magic constants such as __LINE__, __FILE__, __DIR__, __FUNCTION__, __CLASS__, and __METHOD__ are replaced by information about where they are written; they are case-insensitive and are not real constants.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-output",
+      "name": "Output: echo and print",
+      "kind": "feature",
+      "description": "echo outputs one or more comma-separated expressions and has no return value; print outputs one expression and always returns 1, so it can be used inside an expression. Both are language constructs, not functions, and neither adds a newline or a space.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-echo",
+            "php-manual-print"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-echo",
+            "php-manual-print"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-echo",
+            "php-manual-print"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-echo",
+            "php-manual-print"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-echo",
+            "php-manual-print"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-echo",
+            "php-manual-print"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-echo",
+        "php-manual-print"
+      ],
+      "category": "program_organization",
+      "syntax": "echo 'Total: ', $total, PHP_EOL;",
+      "grammar_reference": "https://www.php.net/manual/en/function.echo.php",
+      "semantics": "Both convert non-string values to strings, even under strict_types. Parentheses around print's argument belong to the expression, not to a call, so print(1 + 2) * 3 prints 9.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-arithmetic-operators",
+      "name": "Arithmetic operators",
+      "kind": "syntax",
+      "description": "+, -, *, /, %, and ** add, subtract, multiply, divide, take the remainder, and raise to a power; unary - negates.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Arithmetic on an array, resource, or object without overloading throws TypeError; array + array still works. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "Raising 0 to a negative power is deprecated."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-arithmetic",
+        "php-manual-division-by-zero-error",
+        "php-migration-80-incompatible",
+        "php-migration-84-deprecated"
+      ],
+      "category": "expression",
+      "syntax": "$average = $total / $count;",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.arithmetic.php",
+      "semantics": "/ returns a float unless both operands are int (or numeric strings that juggle to int) and the numerator is a multiple of the divisor; intdiv() divides integers. % converts its operands to int, and its result has the sign of the dividend, so -5 % 3 is -2. Dividing by zero throws DivisionByZeroError.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-assignment-operators",
+      "name": "Assignment, combined assignment, and ++/--",
+      "kind": "syntax",
+      "description": "= sets the left operand to the value of the right one, and the assignment's own value is the value assigned. Combined operators such as +=, -=, .=, and ??= apply an operator and assign the result. ++ and -- add or subtract one: the prefix form returns the new value, the postfix form the old one.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-increment"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-increment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-increment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-increment",
+            "php-migration-83-deprecated"
+          ],
+          "notes": "++ and -- on empty or non-numeric strings are deprecated in part, and str_increment() is the replacement."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-increment"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-assignment",
+            "php-manual-increment",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Incrementing any non-numeric string is deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-assignment",
+        "php-manual-increment",
+        "php-migration-83-deprecated",
+        "php-migration-85-deprecated"
+      ],
+      "category": "expression",
+      "syntax": "$count += 2;\n$i++;",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.assignment.php",
+      "semantics": "++ and -- have no effect on bool, and -- has none on null. ++ on a non-numeric alphanumeric string increments it Perl-style, so 'Az' becomes 'Ba'; str_increment() is the replacement.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-string-operators",
+      "name": "String operators (. and .=)",
+      "kind": "syntax",
+      "description": ". joins its left and right operands into one string; .= appends the right operand to the variable on the left.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-string-operators",
+            "php-manual-precedence",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Concatenation binds more loosely than +, -, <<, and >>. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string-operators",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string-operators",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string-operators",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string-operators",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-string-operators",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-string-operators",
+        "php-manual-precedence",
+        "php-migration-80-incompatible"
+      ],
+      "category": "expression",
+      "syntax": "$greeting = 'Hello, ' . $name;",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.string.php",
+      "semantics": "Since PHP 8.0, . binds more loosely than + and -, so 'Sum: ' . $a + $b means 'Sum: ' . ($a + $b).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-comparison-logical-operators",
+      "name": "Comparison and logical operators",
+      "kind": "syntax",
+      "description": "<, >, <=, >=, ==, and != (or <>) compare values after type juggling; === and !== also compare types. &&, ||, and, or, xor, and ! combine conditions, and &&, ||, and, and or stop as soon as the result is known.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "A number compared loosely with a non-numeric string is compared as strings. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-comparison",
+        "php-manual-logical",
+        "php-manual-precedence",
+        "php-migration-80-incompatible"
+      ],
+      "category": "expression",
+      "syntax": "if ($age >= 18 && $hasTicket) { /* ... */ }",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.logical.php",
+      "semantics": "and and or bind more loosely than =, so $f = false or true assigns false; && and || bind more tightly. Comparison operators are non-associative: 1 < 2 > 1 is a syntax error.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-ternary",
+      "name": "Ternary operator (? : and ?:)",
+      "kind": "syntax",
+      "description": "expr1 ? expr2 : expr3 is expr2 when expr1 is true and expr3 otherwise. The short form expr1 ?: expr3 is expr1 when it is truthy and expr3 otherwise, evaluating expr1 once.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-precedence",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "A nested ternary without parentheses is no longer accepted. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-comparison",
+            "php-manual-precedence"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-comparison",
+        "php-manual-precedence",
+        "php-migration-80-incompatible"
+      ],
+      "category": "expression",
+      "syntax": "$label = $count === 1 ? 'item' : 'items';",
+      "grammar_reference": "https://www.php.net/manual/en/language.operators.comparison.php",
+      "semantics": "Since PHP 8.0 a nested ternary needs parentheses, such as a ? b : (c ? d : e). Chained short ternaries need none: 0 ?: 0 ?: 3 gives the first truthy operand, 3.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-if-else",
+      "name": "if, elseif, and else",
+      "kind": "feature",
+      "description": "if runs its statement when its expression converts to true; elseif and else give alternatives, and only the first branch whose condition is true runs. Braces group several statements into one.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-if",
+            "php-manual-elseif",
+            "php-manual-else",
+            "php-manual-alternative-syntax"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-if",
+            "php-manual-elseif",
+            "php-manual-else",
+            "php-manual-alternative-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-if",
+            "php-manual-elseif",
+            "php-manual-else",
+            "php-manual-alternative-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-if",
+            "php-manual-elseif",
+            "php-manual-else",
+            "php-manual-alternative-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-if",
+            "php-manual-elseif",
+            "php-manual-else",
+            "php-manual-alternative-syntax"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-if",
+            "php-manual-elseif",
+            "php-manual-else",
+            "php-manual-alternative-syntax"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-if",
+        "php-manual-elseif",
+        "php-manual-else",
+        "php-manual-alternative-syntax"
+      ],
+      "category": "control_flow",
+      "syntax": "if ($n > 0) {\n    echo 'positive';\n} elseif ($n < 0) {\n    echo 'negative';\n} else {\n    echo 'zero';\n}",
+      "grammar_reference": "https://www.php.net/manual/en/control-structures.if.php",
+      "semantics": "In the alternative syntax, if (...): ... elseif (...): ... else: ... endif;, elseif must be one word: else if is a parse error there. An else belongs to the nearest if.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-switch",
+      "name": "switch",
+      "kind": "feature",
+      "description": "switch evaluates its expression once, compares it loosely (==) with each case in turn, and runs the statements from the first matching case until a break or the end of the switch; default runs when no case matches.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-switch"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-switch"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-switch"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-switch"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-switch"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-switch",
+            "php-migration-85-deprecated"
+          ],
+          "notes": "Ending a case with a semicolon instead of a colon is deprecated."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-switch",
+        "php-migration-85-deprecated"
+      ],
+      "category": "control_flow",
+      "syntax": "switch ($command) {\n    case 'start':\n        start();\n        break;\n    default:\n        usage();\n}",
+      "grammar_reference": "https://www.php.net/manual/en/control-structures.switch.php",
+      "semantics": "A case without break falls through into the next one. Inside a switch, continue acts like break and raises a warning; in a switch inside a loop, continue 2 goes to the loop's next iteration.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-loops",
+      "name": "Loops: while, do-while, for, foreach, break, and continue",
+      "kind": "feature",
+      "description": "while checks its condition before each iteration and do-while after it, so a do-while body runs at least once. for (init; condition; step) runs init once, checks condition before each iteration, and runs step after it. foreach iterates over an array or object, assigning each value, and optionally its key, to a variable.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-while",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-break",
+            "php-manual-continue"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-while",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-break",
+            "php-manual-continue"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-while",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-break",
+            "php-manual-continue"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-while",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-break",
+            "php-manual-continue"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-while",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-break",
+            "php-manual-continue"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-while",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-break",
+            "php-manual-continue"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-while",
+        "php-manual-do-while",
+        "php-manual-for",
+        "php-manual-foreach",
+        "php-manual-break",
+        "php-manual-continue"
+      ],
+      "category": "iteration",
+      "syntax": "foreach ($prices as $item => $price) {\n    echo \"$item: $price\", PHP_EOL;\n}",
+      "grammar_reference": "https://www.php.net/manual/en/control-structures.foreach.php",
+      "semantics": "break n leaves n enclosing loops or switch statements, and continue n goes to the next iteration of the nth enclosing loop; n defaults to 1. foreach issues an error for a value that is not an array or object.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-function-declarations",
+      "name": "Function declarations and return",
+      "kind": "feature",
+      "description": "function name(parameters) { body } declares a function. return ends it and passes a value back; a function that does not return a value returns null. Arguments are passed by value unless the parameter is declared by reference with &.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-user-defined-functions",
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-user-defined-functions",
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-user-defined-functions",
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-user-defined-functions",
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-user-defined-functions",
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-user-defined-functions",
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-user-defined-functions",
+        "php-manual-function-arguments",
+        "php-manual-returning-values",
+        "php-manual-type-declarations"
+      ],
+      "category": "callable",
+      "syntax": "function area(float $width, float $height): float\n{\n    return $width * $height;\n}",
+      "grammar_reference": "https://www.php.net/manual/en/functions.user-defined.php",
+      "semantics": "Functions have global scope, their names are case-insensitive for A to Z, and they need not be declared before they are called unless they are declared conditionally. PHP has no function overloading, and a declared function cannot be redeclared.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-class-declarations",
+      "name": "Class declarations: properties, methods, and new",
+      "kind": "feature",
+      "description": "class Name { ... } declares a class with properties, constants, and methods. new creates an object and calls its __construct() method. Inside a method, $this is the object the method was called on, and -> reads a property or calls a method.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-manual-properties",
+            "php-manual-constructors"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-manual-properties",
+            "php-manual-constructors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-manual-properties",
+            "php-manual-constructors",
+            "php-migration-82-deprecated"
+          ],
+          "notes": "Creating a dynamic property is deprecated."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-manual-properties",
+            "php-manual-constructors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-manual-properties",
+            "php-manual-constructors",
+            "php-migration-84-new"
+          ],
+          "notes": "A new expression with constructor arguments can be chained without enclosing parentheses."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-classes-basics",
+            "php-manual-properties",
+            "php-manual-constructors"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-classes-basics",
+        "php-manual-properties",
+        "php-manual-constructors",
+        "php-migration-82-deprecated",
+        "php-migration-84-new"
+      ],
+      "category": "abstraction",
+      "syntax": "class Counter\n{\n    private int $count = 0;\n\n    public function add(int $n): static\n    {\n        $this->count += $n;\n        return $this;\n    }\n}",
+      "grammar_reference": "https://www.php.net/manual/en/language.oop5.basic.php",
+      "semantics": "Creating an undeclared (dynamic) property is deprecated unless the class has #[\\AllowDynamicProperties]. Since PHP 8.4, new with constructor arguments can be chained without parentheses: new Counter()->add(2).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
     {
       "entity_id": "type-scalar",
       "name": "Scalar types: bool, int, float, string",
@@ -16342,6 +17950,507 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "PHPUnit is supported when installed per project, as a PHAR or with Composer."
+    },
+    {
+      "source_id": "feature-output",
+      "target_id": "syntax-basic",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-php-tags",
+        "php-manual-echo"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "<?= is a shorthand opening tag for <?php echo, available even when short_open_tag is disabled."
+    },
+    {
+      "source_id": "feature-variables",
+      "target_id": "feature-include-require",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-variables-basics"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Relying on the default value of an uninitialized variable is a problem when one file includes another that uses the same variable name."
+    },
+    {
+      "source_id": "feature-variables",
+      "target_id": "feature-references",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-variables-basics"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Variables are assigned by value by default; assigning by reference with & makes the new variable an alias for the original."
+    },
+    {
+      "source_id": "feature-constants",
+      "target_id": "feature-variables",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constants-syntax"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Unlike a variable, a constant has no $, ignores variable scope, and cannot be redefined or undefined."
+    },
+    {
+      "source_id": "feature-typed-class-constants",
+      "target_id": "feature-constants",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constants-syntax"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The constants page points to class constants, declared with const inside a class."
+    },
+    {
+      "source_id": "syntax-arithmetic-operators",
+      "target_id": "semantic-numeric-strings",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-arithmetic"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "/ returns an int only when both operands are int, or numeric strings juggled to int, and the division is exact."
+    },
+    {
+      "source_id": "syntax-assignment-operators",
+      "target_id": "syntax-arithmetic-operators",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-assignment"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "There are combined assignment operators for all the binary arithmetic operators, such as += and **=."
+    },
+    {
+      "source_id": "syntax-assignment-operators",
+      "target_id": "syntax-string-operators",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-assignment",
+        "php-manual-string-operators"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": ".= is the concatenating assignment operator: $b .= 'x' is the same as $b = $b . 'x'."
+    },
+    {
+      "source_id": "syntax-null-coalescing",
+      "target_id": "syntax-assignment-operators",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-assignment"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "??= assigns the right operand only when the left one is unset or null."
+    },
+    {
+      "source_id": "syntax-string-operators",
+      "target_id": "syntax-arithmetic-operators",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-precedence"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Since PHP 8.0, . has lower precedence than binary + and -."
+    },
+    {
+      "source_id": "syntax-comparison-logical-operators",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-comparison"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "== and != compare after type juggling; === and !== also compare types."
+    },
+    {
+      "source_id": "syntax-ternary",
+      "target_id": "syntax-null-coalescing",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-comparison"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "?: falls back when its first operand is falsy; ?? falls back only when it is unset or null."
+    },
+    {
+      "source_id": "feature-if-else",
+      "target_id": "syntax-ternary",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-comparison"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The manual shows an if/else that assigns a default and the ternary expression that does the same."
+    },
+    {
+      "source_id": "feature-if-else",
+      "target_id": "semantic-type-juggling",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-if"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "if converts its expression to bool, using the rules for converting to boolean."
+    },
+    {
+      "source_id": "feature-switch",
+      "target_id": "feature-if-else",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-switch"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A switch is equivalent to a series of if and elseif statements comparing the same value loosely."
+    },
+    {
+      "source_id": "feature-match",
+      "target_id": "feature-switch",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-match"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "match compares strictly, returns a value, does not fall through, and throws when no arm matches; switch compares loosely and falls through."
+    },
+    {
+      "source_id": "feature-switch",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-switch",
+        "php-manual-comparison"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "switch compares each case with ==, so the loose-comparison rules apply."
+    },
+    {
+      "source_id": "semantic-foreach-by-reference",
+      "target_id": "feature-loops",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-foreach"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "foreach assigns each element's value to the loop variable; prefixing it with & assigns by reference."
+    },
+    {
+      "source_id": "feature-loops",
+      "target_id": "type-iterator-interfaces",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-foreach"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "foreach iterates over arrays and objects, and an object can customize its iteration."
+    },
+    {
+      "source_id": "feature-function-declarations",
+      "target_id": "feature-default-variadic-parameters",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-user-defined-functions"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Functions support default arguments and a variable number of arguments."
+    },
+    {
+      "source_id": "feature-closures",
+      "target_id": "feature-function-declarations",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-anonymous-functions"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Anonymous functions are functions with no name, written as expressions."
+    },
+    {
+      "source_id": "feature-function-declarations",
+      "target_id": "type-void",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-returning-values",
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A function without return returns null; a void return type declares that it returns nothing."
+    },
+    {
+      "source_id": "feature-class-declarations",
+      "target_id": "feature-function-declarations",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-classes-basics"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A class contains its own constants, variables (properties), and functions (methods)."
+    },
+    {
+      "source_id": "feature-constructor-promotion",
+      "target_id": "feature-class-declarations",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-constructors"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Constructor promotion declares and assigns properties from the parameters of a class's __construct()."
+    },
+    {
+      "source_id": "semantic-visibility",
+      "target_id": "feature-class-declarations",
+      "relationship_type": "depends_on",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-visibility"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Visibility applies to the properties, methods, and constants a class declares."
     }
   ],
   "changes": [
@@ -19130,9 +21239,507 @@
         "php-migration-85-new-classes"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-basic-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-basic",
+      "change_type": "behavior_changed",
+      "description": "#[ is no longer read as the start of a comment, because attributes use that syntax; in 7.4, #[ began a shell-style comment.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-variables-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-variables",
+      "change_type": "behavior_changed",
+      "description": "Reading an undefined variable raises E_WARNING; PHP 7.4 raised E_NOTICE.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-constants-removed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-constants",
+      "change_type": "removed",
+      "description": "Case-insensitive constants are removed: the third argument of define() may no longer be true.",
+      "technical_impact": "Removes previously deprecated usage.",
+      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.0.",
+      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.0.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-constants-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "feature-constants",
+      "change_type": "behavior_changed",
+      "description": "Using an undefined unqualified constant throws Error; PHP 7.4 raised a warning and read the name as a string.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-constants-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-constants",
+      "change_type": "deprecated",
+      "description": "Redeclaring a constant is deprecated. It already raised a warning, and still does.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-arithmetic-operators-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-arithmetic-operators",
+      "change_type": "behavior_changed",
+      "description": "+, -, *, /, **, and % (and the bitwise operators, ++, and --) throw TypeError when an operand is an array, a resource, or an object without operator overloading; array + array still works.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-arithmetic-operators-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "syntax-arithmetic-operators",
+      "change_type": "deprecated",
+      "description": "Raising 0 to a negative power with ** or pow() is deprecated, because it divides by zero; fpow() gives the IEEE 754 result.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-assignment-operators-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "syntax-assignment-operators",
+      "change_type": "deprecated",
+      "description": "++ on an empty or non-alphanumeric string and -- on an empty or non-numeric string are deprecated; incrementing other non-numeric strings is soft-deprecated, and str_increment() is the replacement.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.3, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-83-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-assignment-operators-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "syntax-assignment-operators",
+      "change_type": "deprecated",
+      "description": "Incrementing any non-numeric string is deprecated; use str_increment().",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-string-operators-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-string-operators",
+      "change_type": "behavior_changed",
+      "description": "Concatenation binds more loosely than +, -, <<, and >>: \"Sum: \" . $a + $b now means \"Sum: \" . ($a + $b); PHP 7.4 read it as (\"Sum: \" . $a) + $b.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-comparison-logical-operators-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-comparison-logical-operators",
+      "change_type": "behavior_changed",
+      "description": "A non-strict comparison of a number with a non-numeric string casts the number to a string and compares strings, so 0 == \"not-a-number\" is false; comparisons with numeric strings are unchanged.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-ternary-removed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-ternary",
+      "change_type": "removed",
+      "description": "A nested ternary without explicit parentheses, such as $a ? $b : $c ? $d : $e, is no longer accepted; PHP 7.4 deprecated it and evaluated it left to right.",
+      "technical_impact": "Removes previously deprecated usage.",
+      "compatibility_impact": "Backward incompatible: code using it fails from PHP 8.0.",
+      "migration_relevance": "Replace the removed usage before upgrading to PHP 8.0.",
+      "evidence_refs": [
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-switch-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "feature-switch",
+      "change_type": "deprecated",
+      "description": "Ending a case with a semicolon instead of a colon is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.5, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-85-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-class-declarations-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "feature-class-declarations",
+      "change_type": "deprecated",
+      "description": "Creating a dynamic property is deprecated unless the class has #[\\AllowDynamicProperties]; stdClass and __get()/__set() are unaffected.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.2, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-82-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-class-declarations-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "feature-class-declarations",
+      "change_type": "modified",
+      "description": "A new expression with constructor arguments can be dereferenced without enclosing parentheses, as in new Counter()->add(2).",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-new"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
+    {
+      "example_id": "example-syntax-basic",
+      "version_id": "8.5",
+      "related_entity": "syntax-basic",
+      "purpose": "Show the three comment styles, statements ending in semicolons, and a file with no closing tag. Trap: a one-line comment ends at ?>, so the code after it runs.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n// A one-line comment.\n# A shell-style comment.\n/* A block\n   comment. */\necho 'first', PHP_EOL;\necho 'second' /* inline */, PHP_EOL;\n// Comment ends here ?><?php echo 'after the tag', PHP_EOL;\n// The file ends without a closing tag, so nothing after the code is output.\n// Output:\n// first\n// second\n// after the tag\n",
+      "expected_behavior": "The comments produce no output; the // comment stops at ?>, so the echo after the next <?php runs.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-comments",
+        "php-manual-instruction-separation",
+        "php-manual-php-tags"
+      ]
+    },
+    {
+      "example_id": "example-feature-variables",
+      "version_id": "8.5",
+      "related_entity": "feature-variables",
+      "purpose": "Show case-sensitive names, assignment by value, isset() and unset(), and appending to an undefined variable. Trap: $name and $Name are different variables.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$name = 'Ada';\n$Name = 'Grace';\necho \"$name, $Name\", PHP_EOL;\n\n$copy = $name;\n$copy = 'Linus';\necho $name, PHP_EOL;\n\nvar_dump(isset($missing));\nunset($Name);\nvar_dump(isset($Name));\n\n$list[] = 'first';\nvar_dump($list);\n// Output:\n// Ada, Grace\n// Ada\n// bool(false)\n// bool(false)\n// array(1) {\n//   [0]=>\n//   string(5) \"first\"\n// }\n",
+      "expected_behavior": "Names differ by case; changing the copy leaves $name alone; isset() is false for a missing or unset variable; appending to the undefined $list creates an array without a warning.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-variables-basics"
+      ]
+    },
+    {
+      "example_id": "example-feature-constants",
+      "version_id": "8.5",
+      "related_entity": "feature-constants",
+      "purpose": "Show const and define(), a constant expression, a constant array, and a magic constant. Trap: const is compile-time, so a conditional definition needs define().",
+      "code": "<?php\ndeclare(strict_types=1);\n\nconst GREETING = 'Hello';\nconst FULL = GREETING . ', world';\nconst SIZES = ['S', 'M', 'L'];\n\nif (!defined('DEBUG')) {\n    define('DEBUG', false);\n}\n\necho FULL, PHP_EOL;\necho SIZES[1], PHP_EOL;\nvar_dump(DEBUG);\necho __LINE__, PHP_EOL;\n\ntry {\n    echo UNDEFINED_THING;\n} catch (Error $e) {\n    echo get_class($e), ': ', $e->getMessage(), PHP_EOL;\n}\n// Output:\n// Hello, world\n// M\n// bool(false)\n// 15\n// Error: Undefined constant \"UNDEFINED_THING\"\n",
+      "expected_behavior": "const accepts a constant expression and an array; define() works inside an if; __LINE__ is the line it is written on; an undefined constant throws Error.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-constants-syntax",
+        "php-manual-magic-constants"
+      ]
+    },
+    {
+      "example_id": "example-feature-output",
+      "version_id": "8.5",
+      "related_entity": "feature-output",
+      "purpose": "Show echo with several arguments, print returning 1, and that neither adds a newline. Trap: print's parentheses belong to the expression, so print(1 + 2) * 3 prints 9.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho 'a', 'b', 'c', PHP_EOL;\necho 'no newline';\necho ' between', PHP_EOL;\n\n$result = print \"printed\\n\";\nvar_dump($result);\n\nprint(1 + 2) * 3;\necho PHP_EOL;\necho 6 * 7, PHP_EOL;\n// Output:\n// abc\n// no newline between\n// printed\n// int(1)\n// 9\n// 42\n",
+      "expected_behavior": "echo joins its arguments with nothing between them; print returns 1; print(1 + 2) * 3 prints 9; echo converts the int 42 to a string even under strict_types.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-echo",
+        "php-manual-print"
+      ]
+    },
+    {
+      "example_id": "example-syntax-arithmetic-operators",
+      "version_id": "8.5",
+      "related_entity": "syntax-arithmetic-operators",
+      "purpose": "Show / returning int or float, intdiv(), the sign of %, and **. Trap: dividing by zero throws DivisionByZeroError.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(10 / 2);\nvar_dump(7 / 2);\nvar_dump(intdiv(7, 2));\nvar_dump(-5 % 3);\nvar_dump(5 % -3);\nvar_dump(2 ** 10);\n\ntry {\n    echo 1 / 0;\n} catch (DivisionByZeroError $e) {\n    echo get_class($e), ': ', $e->getMessage(), PHP_EOL;\n}\n// Output:\n// int(5)\n// float(3.5)\n// int(3)\n// int(-2)\n// int(2)\n// int(1024)\n// DivisionByZeroError: Division by zero\n",
+      "expected_behavior": "An exact int division gives an int and an inexact one a float; % takes the sign of the dividend; dividing by zero throws DivisionByZeroError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-arithmetic",
+        "php-manual-division-by-zero-error"
+      ]
+    },
+    {
+      "example_id": "example-syntax-assignment-operators",
+      "version_id": "8.5",
+      "related_entity": "syntax-assignment-operators",
+      "purpose": "Show the value of an assignment, combined assignment, ??=, and prefix versus postfix ++. Trap: $i++ returns the old value.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$a = ($b = 4) + 5;\necho \"$a $b\", PHP_EOL;\n\n$total = 10;\n$total += 5;\n$total *= 2;\necho $total, PHP_EOL;\n\n$text = 'Hello';\n$text .= ', world';\necho $text, PHP_EOL;\n\n$config = [];\n$config['mode'] ??= 'dev';\n$config['mode'] ??= 'prod';\necho $config['mode'], PHP_EOL;\n\n$i = 5;\necho $i++, ' ', $i, PHP_EOL;\necho ++$i, ' ', $i, PHP_EOL;\necho str_increment('Az'), PHP_EOL;\n// Output:\n// 9 4\n// 30\n// Hello, world\n// dev\n// 5 6\n// 7 7\n// Ba\n",
+      "expected_behavior": "An assignment's value is the value assigned; ??= assigns only when the key is unset or null; postfix ++ returns the old value and prefix ++ the new one; str_increment('Az') is 'Ba'.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-assignment",
+        "php-manual-increment"
+      ]
+    },
+    {
+      "example_id": "example-syntax-string-operators",
+      "version_id": "8.5",
+      "related_entity": "syntax-string-operators",
+      "purpose": "Show . and .=, and that . binds more loosely than + and -. Trap: 'Sum: ' . $a + $b adds first.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$a = 2;\n$b = 3;\necho 'Sum: ' . $a + $b, PHP_EOL;\necho 'Joined: ' . $a . $b, PHP_EOL;\n\n$line = 'x';\n$line .= 'y';\n$line .= 'z';\necho $line, PHP_EOL;\n// Output:\n// Sum: 5\n// Joined: 23\n// xyz\n",
+      "expected_behavior": "'Sum: ' . $a + $b is 'Sum: ' . ($a + $b); joining two ints with . gives '23'; .= appends.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-string-operators",
+        "php-manual-precedence"
+      ]
+    },
+    {
+      "example_id": "example-syntax-comparison-logical-operators",
+      "version_id": "8.5",
+      "related_entity": "syntax-comparison-logical-operators",
+      "purpose": "Show == against ===, short-circuiting, and the precedence of or below =. Trap: $f = false or true assigns false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(1 == '1', 1 === '1', 0 == 'a');\n\nfunction loud(): bool\n{\n    echo 'called', PHP_EOL;\n    return true;\n}\n\n$x = false && loud();\n$y = true || loud();\nvar_dump($x, $y);\n\n$e = false || true;\n$f = false or true;\nvar_dump($e, $f);\n// Output:\n// bool(true)\n// bool(false)\n// bool(false)\n// bool(false)\n// bool(true)\n// bool(true)\n// bool(false)\n",
+      "expected_behavior": "== juggles types and === does not; 0 == 'a' is false since PHP 8.0; && and || skip loud(); or binds below =, so $f is false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-comparison",
+        "php-manual-logical"
+      ]
+    },
+    {
+      "example_id": "example-syntax-ternary",
+      "version_id": "8.5",
+      "related_entity": "syntax-ternary",
+      "purpose": "Show the ternary, the short ternary, and a parenthesized nested ternary. Trap: ?: tests truthiness, so 0 and '' fall through.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$count = 1;\necho $count === 1 ? 'item' : 'items', PHP_EOL;\n\necho 0 ?: 'zero is falsy', PHP_EOL;\necho '' ?: 'empty is falsy', PHP_EOL;\necho 0 ?: 0 ?: 3, PHP_EOL;\n\n$n = -4;\necho $n > 0 ? 'positive' : ($n < 0 ? 'negative' : 'zero'), PHP_EOL;\n// Output:\n// item\n// zero is falsy\n// empty is falsy\n// 3\n// negative\n",
+      "expected_behavior": "The ternary picks a branch; ?: falls back on any falsy value; chained short ternaries give the first truthy operand; a nested ternary is written with parentheses.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-comparison",
+        "php-manual-precedence"
+      ]
+    },
+    {
+      "example_id": "example-feature-if-else",
+      "version_id": "8.5",
+      "related_entity": "feature-if-else",
+      "purpose": "Show if, elseif, and else, and the alternative syntax. Trap: in the alternative syntax elseif must be one word.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction sign(int $n): string\n{\n    if ($n > 0) {\n        return 'positive';\n    } elseif ($n < 0) {\n        return 'negative';\n    } else {\n        return 'zero';\n    }\n}\n\necho sign(5), ' ', sign(-2), ' ', sign(0), PHP_EOL;\n\n$hour = 14;\nif ($hour < 12):\n    echo 'morning', PHP_EOL;\nelseif ($hour < 18):\n    echo 'afternoon', PHP_EOL;\nelse:\n    echo 'evening', PHP_EOL;\nendif;\n\nif ('0') {\n    echo 'never', PHP_EOL;\n} else {\n    echo \"'0' is false\", PHP_EOL;\n}\n// Output:\n// positive negative zero\n// afternoon\n// '0' is false\n",
+      "expected_behavior": "Only the first true branch runs; the alternative syntax uses colons, elseif, and endif; the string '0' converts to false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-if",
+        "php-manual-elseif",
+        "php-manual-alternative-syntax"
+      ]
+    },
+    {
+      "example_id": "example-feature-switch",
+      "version_id": "8.5",
+      "related_entity": "feature-switch",
+      "purpose": "Show switch with break, a shared case, default, and fall-through. Traps: cases compare loosely, so '1e1' matches '10', and a missing break falls into the next case.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction size(string $code): string\n{\n    switch ($code) {\n        case 's':\n        case 'S':\n            return 'small';\n        case 'm':\n            return 'medium';\n        default:\n            return 'unknown';\n    }\n}\n\necho size('S'), ' ', size('m'), ' ', size('x'), PHP_EOL;\n\nswitch ('1e1') {\n    case '10':\n        echo 'matched 10 loosely', PHP_EOL;\n        break;\n    default:\n        echo 'no match', PHP_EOL;\n}\n\n$level = 1;\nswitch ($level) {\n    case 1:\n        echo 'one ';\n    case 2:\n        echo 'two', PHP_EOL;\n        break;\n    case 3:\n        echo 'three', PHP_EOL;\n}\n// Output:\n// small medium unknown\n// matched 10 loosely\n// one two\n",
+      "expected_behavior": "Two cases share one body; '1e1' == '10' because both are numeric strings; case 1 has no break, so case 2's body runs too.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-switch"
+      ]
+    },
+    {
+      "example_id": "example-feature-loops",
+      "version_id": "8.5",
+      "related_entity": "feature-loops",
+      "purpose": "Show while, do-while, for, foreach with keys, and break 2 and continue. Trap: a do-while body runs once even when the condition starts false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$i = 0;\nwhile ($i < 3) {\n    echo $i++;\n}\necho PHP_EOL;\n\n$j = 10;\ndo {\n    echo \"ran once with $j\", PHP_EOL;\n} while ($j < 5);\n\nfor ($k = 0; $k < 10; $k++) {\n    if ($k % 2 === 1) {\n        continue;\n    }\n    echo $k;\n}\necho PHP_EOL;\n\nforeach (['apple' => 3, 'pear' => 5] as $fruit => $count) {\n    echo \"$fruit: $count\", PHP_EOL;\n}\n\nforeach ([[1, 2], [3, 4]] as $row) {\n    foreach ($row as $cell) {\n        if ($cell === 3) {\n            break 2;\n        }\n        echo $cell;\n    }\n}\necho PHP_EOL;\n// Output:\n// 012\n// ran once with 10\n// 02468\n// apple: 3\n// pear: 5\n// 12\n",
+      "expected_behavior": "while checks first; do-while runs its body once before checking; continue skips odd numbers; foreach gives keys and values; break 2 leaves both loops at 3.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-while",
+        "php-manual-do-while",
+        "php-manual-for",
+        "php-manual-foreach",
+        "php-manual-break",
+        "php-manual-continue"
+      ]
+    },
+    {
+      "example_id": "example-feature-function-declarations",
+      "version_id": "8.5",
+      "related_entity": "feature-function-declarations",
+      "purpose": "Show a function with typed parameters and a return type, a void function, passing by value, and calling before the declaration. Trap: changing a parameter does not change the caller's variable.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho area(3.0, 4.0), PHP_EOL;\n\nfunction area(float $width, float $height): float\n{\n    return $width * $height;\n}\n\nfunction double(int $n): int\n{\n    $n *= 2;\n    return $n;\n}\n\nfunction greet(string $name): void\n{\n    echo \"Hello, $name\", PHP_EOL;\n}\n\n$value = 5;\necho double($value), ' ', $value, PHP_EOL;\nvar_dump(greet('Ada'));\n// Output:\n// 12\n// 10 5\n// Hello, Ada\n// NULL\n",
+      "expected_behavior": "area() can be called before its declaration; double() changes only its own copy of $n; a void function returns null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-user-defined-functions",
+        "php-manual-function-arguments",
+        "php-manual-returning-values"
+      ]
+    },
+    {
+      "example_id": "example-feature-class-declarations",
+      "version_id": "8.5",
+      "related_entity": "feature-class-declarations",
+      "purpose": "Show a class with a property, a constructor, and methods that use $this, and chaining a new expression. Trap: creating an undeclared property is deprecated, so declare every property.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nclass Counter\n{\n    private int $count;\n\n    public function __construct(int $start = 0)\n    {\n        $this->count = $start;\n    }\n\n    public function add(int $n): static\n    {\n        $this->count += $n;\n        return $this;\n    }\n\n    public function value(): int\n    {\n        return $this->count;\n    }\n}\n\n$counter = new Counter(5);\n$counter->add(2)->add(3);\necho $counter->value(), PHP_EOL;\necho new Counter()->add(4)->value(), PHP_EOL;\necho Counter::class, PHP_EOL;\n// Output:\n// 10\n// 4\n// Counter\n",
+      "expected_behavior": "new calls __construct(); add() changes the object through $this and returns it for chaining; since PHP 8.4 new Counter()->add(4) needs no extra parentheses.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-classes-basics",
+        "php-manual-properties",
+        "php-manual-constructors"
+      ]
+    },
     {
       "example_id": "example-type-scalar",
       "version_id": "8.5",
@@ -21234,7 +23841,7 @@
       {
         "area_id": "version_history",
         "status": "partially_represented",
-        "notes": "Snapshots are PHP 8.0 to 8.5. Change records cover the language changes from the 8.0 to 8.5 migration guides that the review records list for modeled entities, and the standard-library changes that the modeled members' pages and the migration guides state; some guide items are not recorded, such as dynamic class constant fetch (8.3) and new without parentheses in a member chain (8.4), and changes to unmodeled functions and ini settings are not. PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
+        "notes": "Snapshots are PHP 8.0 to 8.5. Change records cover the language changes from the 8.0 to 8.5 migration guides that the review records list for modeled entities, and the standard-library changes that the modeled members' pages and the migration guides state; some guide items are not recorded, such as dynamic class constant fetch (8.3), and changes to unmodeled functions and ini settings are not. PHP 7.x is not modeled: 8.0 changes describe the 7.4 behavior in prose. PHP 8.6, released 19 Nov 2026, is not modeled."
       },
       {
         "area_id": "fundamental_features",
@@ -21244,7 +23851,7 @@
       {
         "area_id": "syntax",
         "status": "partially_represented",
-        "notes": "Illustrative syntax for selected constructs; PHP has no maintained formal grammar, and none is ingested."
+        "notes": "Illustrative syntax for selected constructs, including the basics: PHP tags, statements, comments, variables, constants, output, operators, control structures, and function and class declarations; PHP has no maintained formal grammar, and none is ingested."
       },
       {
         "area_id": "semantics",
@@ -21279,7 +23886,7 @@
       {
         "area_id": "evidence",
         "status": "partially_represented",
-        "notes": "Every entity, change, and relationship cites PHP Manual pages retrieved on 2026-12-21 or 2026-12-22; facts are paraphrased with a link. Examples also cite the behavioral-verification record php-examples-8514."
+        "notes": "Every entity, change, and relationship cites PHP Manual pages retrieved on 2026-12-21, 2026-12-22, or 2026-12-24; facts are paraphrased with a link. Examples also cite the behavioral-verification record php-examples-8514."
       },
       {
         "area_id": "behavioral_verification",
@@ -21294,7 +23901,7 @@
     ],
     "limitations": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",

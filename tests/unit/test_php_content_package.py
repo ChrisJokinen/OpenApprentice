@@ -255,7 +255,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.4.0"
+    assert model.language.metadata_version == "0.6.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -491,6 +491,10 @@ STDLIB_EXAMPLE_ATTRIBUTION = (
     "Written for OpenApprentice with AI assistance; pending review by "
     "ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md)."
 )
+BASICS_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md)."
+)
 # Examples about coercion run without strict_types.
 COERCIVE_EXAMPLES = frozenset(
     {
@@ -554,11 +558,12 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        attribution = (
-            EXAMPLE_ATTRIBUTION
-            if item.related_entity in EXPECTED_ENTITIES
-            else STDLIB_EXAMPLE_ATTRIBUTION
-        )
+        if item.related_entity in EXPECTED_ENTITIES:
+            attribution = EXAMPLE_ATTRIBUTION
+        elif item.related_entity.startswith("api-"):
+            attribution = STDLIB_EXAMPLE_ATTRIBUTION
+        else:
+            attribution = BASICS_EXAMPLE_ATTRIBUTION
         assert item.source_attribution == attribution, item.example_id
         assert item.verification_status == "passed", item.example_id
         assert item.test_reference == EXAMPLE_TEST, item.example_id
