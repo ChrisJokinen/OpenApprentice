@@ -206,3 +206,52 @@ def test_l4b_direct_prerequisites() -> None:
         not in objectives[f"objective-{dependent}"]["prerequisites"]  # type: ignore[operator]
     ]
     assert missing == []
+
+
+def test_final_increment_semantics_name_diagnostics() -> None:
+    semantics = str(_entities()["syntax-assignment-operators"]["semantics"])
+
+    assert "E_WARNING" in semantics
+    assert "PHP 8.5" in semantics
+    assert "E_DEPRECATED" in semantics
+
+
+def test_final_float_to_int_deprecation_on_operators() -> None:
+    recorded = {
+        (str(item["affected_entity"]), str(item["target_version"]))
+        for item in _knowledge()["changes"]
+    }
+    semantics = str(_entities()["syntax-arithmetic-operators"]["semantics"])
+
+    assert ("syntax-arithmetic-operators", "8.1") in recorded
+    assert "deprecated" in semantics
+
+
+def test_final_more_direct_prerequisites() -> None:
+    objectives = _objectives()
+    pairs = {
+        "feature-string-interpolation": "feature-variables",
+        "feature-references": "feature-variables",
+        "feature-strict-types": "feature-function-declarations",
+    }
+
+    missing = [
+        (dependent, prerequisite)
+        for dependent, prerequisite in pairs.items()
+        if f"objective-{prerequisite}"
+        not in objectives[f"objective-{dependent}"]["prerequisites"]  # type: ignore[operator]
+    ]
+    assert missing == []
+
+
+def test_final_ternary_rule_is_exact() -> None:
+    semantics = str(_entities()["syntax-ternary"]["semantics"])
+
+    assert "a nested ternary needs parentheses" not in semantics
+    assert "$a ? $b : $c ? $d : $e" in semantics
+
+
+def test_final_new_chaining_wording() -> None:
+    semantics = str(_entities()["feature-class-declarations"]["semantics"])
+
+    assert "even an empty ()" in semantics

@@ -4285,12 +4285,13 @@
         },
         {
           "version_id": "8.1",
-          "state": "available",
+          "state": "changed",
           "evidence_refs": [
             "php-manual-arithmetic",
-            "php-manual-division-by-zero-error"
+            "php-manual-division-by-zero-error",
+            "php-migration-81-deprecated"
           ],
-          "notes": null
+          "notes": "An implicit float-to-int conversion that loses precision, as in 5.7 % 3, is deprecated."
         },
         {
           "version_id": "8.2",
@@ -4334,12 +4335,13 @@
         "php-manual-arithmetic",
         "php-manual-division-by-zero-error",
         "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
         "php-migration-84-deprecated"
       ],
       "category": "expression",
       "syntax": "$average = $total / $count;",
       "grammar_reference": "https://www.php.net/manual/en/language.operators.arithmetic.php",
-      "semantics": "/ returns a float unless both operands are int (or numeric strings that juggle to int) and the numerator is a multiple of the divisor; intdiv() divides integers. % converts its operands to int, and its result has the sign of the dividend, so -5 % 3 is -2. Dividing by zero throws DivisionByZeroError.",
+      "semantics": "/ returns a float unless both operands are int (or numeric strings that juggle to int) and the numerator is a multiple of the divisor; intdiv() divides integers. % converts its operands to int, and its result has the sign of the dividend, so -5 % 3 is -2; since PHP 8.1 a float operand that loses precision in that conversion, such as 5.7, is deprecated. Dividing by zero throws DivisionByZeroError.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -4389,7 +4391,7 @@
             "php-manual-increment",
             "php-migration-83-deprecated"
           ],
-          "notes": "++ and -- on empty or non-numeric strings are deprecated in part, and str_increment() is the replacement."
+          "notes": "++ on an empty or non-alphanumeric string and -- on an empty or non-numeric string are deprecated; str_increment() is the replacement."
         },
         {
           "version_id": "8.4",
@@ -4420,7 +4422,7 @@
       "category": "expression",
       "syntax": "$count += 2;\n$i++;",
       "grammar_reference": "https://www.php.net/manual/en/language.operators.assignment.php",
-      "semantics": "++ and -- have no effect on bool, and -- has none on null. ++ on a non-numeric alphanumeric string increments it Perl-style, so 'Az' becomes 'Ba'; str_increment() is the replacement.",
+      "semantics": "++ and -- have no effect on bool, and -- has none on null; each raises E_WARNING as of PHP 8.3. -- on an empty or non-numeric string raises E_DEPRECATED as of PHP 8.3. ++ on an alphanumeric string increments it Perl-style, so 'Az' becomes 'Ba', but as of PHP 8.5 incrementing any non-numeric string raises E_DEPRECATED; str_increment() is the replacement.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -4608,7 +4610,7 @@
             "php-manual-precedence",
             "php-migration-80-incompatible"
           ],
-          "notes": "A nested ternary without parentheses is no longer accepted. Predates PHP 8.0; earlier versions are not modeled."
+          "notes": "Chained ternaries without parentheses are no longer accepted. Predates PHP 8.0; earlier versions are not modeled."
         },
         {
           "version_id": "8.1",
@@ -4664,7 +4666,7 @@
       "category": "expression",
       "syntax": "$label = $count === 1 ? 'item' : 'items';",
       "grammar_reference": "https://www.php.net/manual/en/language.operators.comparison.php",
-      "semantics": "Since PHP 8.0 a nested ternary needs parentheses, such as a ? b : (c ? d : e). Chained short ternaries need none: 0 ?: 0 ?: 3 gives the first truthy operand, 3.",
+      "semantics": "Since PHP 8.0, chaining ternaries without parentheses, as in $a ? $b : $c ? $d : $e, is an error; write $a ? $b : ($c ? $d : $e). Chained short ternaries need none: 0 ?: 0 ?: 3 gives the first truthy operand, 3.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -5111,7 +5113,7 @@
       "category": "abstraction",
       "syntax": "class Counter\n{\n    private int $count = 0;\n\n    public function add(int $n): static\n    {\n        $this->count += $n;\n        return $this;\n    }\n}",
       "grammar_reference": "https://www.php.net/manual/en/language.oop5.basic.php",
-      "semantics": "Creating an undeclared (dynamic) property is deprecated unless the class has #[\\AllowDynamicProperties]. Since PHP 8.4, new with constructor arguments can be chained without parentheses: new Counter()->add(2).",
+      "semantics": "Creating an undeclared (dynamic) property is deprecated unless the class has #[\\AllowDynamicProperties]. Since PHP 8.4, a new expression with an argument list, even an empty (), can be chained without enclosing parentheses: new Counter()->add(2).",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -21333,6 +21335,22 @@
       "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
       "evidence_refs": [
         "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-arithmetic-operators-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "syntax-arithmetic-operators",
+      "change_type": "deprecated",
+      "description": "An implicit conversion of a float to int that loses precision is deprecated, including in operators that work on ints such as %: 5.7 % 3 emits a deprecation, while 6.0 % 3 does not.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
       ],
       "verification_status": "documented"
     },

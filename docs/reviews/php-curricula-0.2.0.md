@@ -17,7 +17,7 @@ file says so.
 - **Objectives.** All 152 objective ids of 0.1.0 are kept, at the same
   levels. 14 beginner objectives are added, one per new entity:
   `syntax-basic`, `feature-variables`, `feature-constants`, `feature-output`, `syntax-arithmetic-operators`, `syntax-assignment-operators`, `syntax-string-operators`, `syntax-comparison-logical-operators`, `syntax-ternary`, `feature-if-else`, `feature-switch`, `feature-loops`, `feature-function-declarations`, `feature-class-declarations`.
-- **Prerequisites.** 33 are added, listed here; none of 0.1.0 is dropped.
+- **Prerequisites.** 36 are added, listed here; none of 0.1.0 is dropped.
   The full list is under Prerequisites below.
 
 | Objective | Requires | Justification |
@@ -45,11 +45,14 @@ file says so.
 | `feature-switch` | `semantic-equality-identity` | switch compares each case loosely, with ==. |
 | `syntax-null-coalescing` | `syntax-ternary` | ?? is read against ?:, which falls back on any falsy value, not only on null. |
 | `feature-match` | `feature-switch` | match is the strict alternative to switch: it compares with ===, returns a value, and does not fall through. |
+| `feature-string-interpolation` | `feature-variables` | Double-quoted strings interpolate variables, so variables come first. |
 | `feature-default-variadic-parameters` | `feature-function-declarations` | Default and variadic parameters extend a function's parameter list. |
 | `feature-include-require` | `syntax-basic` | An included file is parsed from its own PHP tags, and omitting its closing tag keeps whitespace out of the output. |
 | `tool-php-cli` | `syntax-basic` | The CLI runs a PHP file, so the tags and statements of a file come first. |
 | `type-object` | `feature-class-declarations` | An object is an instance of a class, created with new. |
 | `type-void` | `feature-function-declarations` | void is a return type declared on a function. |
+| `feature-strict-types` | `feature-function-declarations` | strict_types changes how scalar arguments and return values are checked against a function's declared types. |
+| `feature-references` | `feature-variables` | A reference makes a second variable name an alias for the same value, so variables come first. |
 | `semantic-foreach-by-reference` | `feature-loops` | foreach by reference changes how the foreach loop variable is bound. |
 | `feature-named-arguments` | `feature-function-declarations` | Named arguments pass values by parameter name, so declaring parameters comes first. |
 | `feature-closures` | `feature-function-declarations` | A closure is a function without a name, written as an expression. |
@@ -84,7 +87,7 @@ file says so.
 ## What the package holds
 
 - `php-8-5-curriculum` 0.2.0, learn from scratch, PHP 8.5: 166 objectives
-  (53 beginner, 75 intermediate, 33 advanced, 5 professional), 174 prerequisites, and
+  (53 beginner, 75 intermediate, 33 advanced, 5 professional), 177 prerequisites, and
   10 paths.
 - `php-8-0-to-8-5-upgrade-curriculum` 0.2.0, version upgrade from PHP 8.0:
   78 objectives (17 beginner, 39 intermediate, 19 advanced, 3 professional), 53 prerequisites,
@@ -240,10 +243,10 @@ Prerequisites are listed by objective id without the `objective-` prefix.
 | `feature-override-attribute`: #[\Override] | advanced | `feature-interfaces`, `feature-attributes` |
 | `feature-property-hooks`: Property hooks | advanced | `semantic-visibility` |
 | `feature-readonly`: Readonly properties and classes | intermediate | `semantic-visibility` |
-| `feature-references`: References (&) | intermediate | none |
+| `feature-references`: References (&) | intermediate | `feature-variables` |
 | `feature-static-variables`: Static variables | intermediate | `semantic-variable-scope` |
-| `feature-strict-types`: Strict typing (declare(strict_types=1)) | intermediate | `semantic-type-juggling` |
-| `feature-string-interpolation`: String interpolation | beginner | none |
+| `feature-strict-types`: Strict typing (declare(strict_types=1)) | intermediate | `semantic-type-juggling`, `feature-function-declarations` |
+| `feature-string-interpolation`: String interpolation | beginner | `feature-variables` |
 | `feature-switch`: switch | beginner | `feature-if-else`, `semantic-equality-identity` |
 | `feature-traits`: Traits | intermediate | `type-object` |
 | `feature-typed-class-constants`: Typed class constants | advanced | `type-union` |
@@ -344,7 +347,7 @@ otherwise the dependent objective's.
 | `feature-variables` | `syntax-basic` | Variables are used in statements written inside PHP tags. | `php-manual-variables-basics`, `php-migration-80-incompatible` |
 | `feature-constants` | `feature-variables` | Constants are explained against variables: no $, no variable scope, and no reassignment. | `php-manual-constants-syntax` |
 | `feature-output` | `syntax-basic` | echo and print are statements inside PHP tags, and `<?=` is a short tag for echo. | `php-manual-php-tags`, `php-manual-echo` |
-| `syntax-arithmetic-operators` | `type-scalar` | Arithmetic operates on int and float values. | `php-manual-arithmetic`, `php-manual-division-by-zero-error`, `php-migration-80-incompatible`, `php-migration-84-deprecated` |
+| `syntax-arithmetic-operators` | `type-scalar` | Arithmetic operates on int and float values. | `php-manual-arithmetic`, `php-manual-division-by-zero-error`, `php-migration-80-incompatible`, `php-migration-81-deprecated`, `php-migration-84-deprecated` |
 | `syntax-string-operators` | `type-scalar` | Concatenation joins string values. | `php-manual-precedence`, `php-manual-string-operators`, `php-migration-80-incompatible` |
 | `syntax-assignment-operators` | `syntax-arithmetic-operators` | Combined assignment such as += and *= applies an arithmetic operator. | `php-manual-assignment` |
 | `syntax-assignment-operators` | `syntax-string-operators` | .= is the concatenating assignment operator. | `php-manual-assignment`, `php-manual-string-operators` |
@@ -370,6 +373,7 @@ otherwise the dependent objective's.
 | `feature-match` | `semantic-equality-identity` | match compares with ===, so identity comes first. | `php-manual-match` |
 | `feature-match` | `feature-switch` | match is the strict alternative to switch: it compares with ===, returns a value, and does not fall through. | `php-manual-match` |
 | `syntax-destructuring` | `type-array` | Destructuring takes values out of an array. | `php-manual-array` |
+| `feature-string-interpolation` | `feature-variables` | Double-quoted strings interpolate variables, so variables come first. | `php-manual-string`, `php-migration-82-deprecated` |
 | `syntax-heredoc-nowdoc` | `feature-string-interpolation` | Heredoc interpolates like a double-quoted string; nowdoc does not. | `php-manual-string` |
 | `concept-bytes-vs-multibyte` | `type-scalar` | A PHP string is a scalar type, a sequence of bytes. | `php-manual-string` |
 | `feature-default-variadic-parameters` | `feature-function-declarations` | Default and variadic parameters extend a function's parameter list. | `php-manual-user-defined-functions` |
@@ -393,8 +397,10 @@ otherwise the dependent objective's.
 | `type-union` | `type-nullable` | ?T is a short form of the union T\|null, the simplest union to start from. | `php-manual-type-declarations` |
 | `type-mixed` | `type-union` | mixed accepts every value, the widest type declaration, read after unions. | `php-manual-type-declarations`, `php-migration-80-new` |
 | `feature-strict-types` | `semantic-type-juggling` | Strict typing turns off the coercion that type juggling performs on scalar arguments. | `php-manual-type-declarations` |
+| `feature-strict-types` | `feature-function-declarations` | strict_types changes how scalar arguments and return values are checked against a function's declared types. | `php-manual-type-declarations` |
 | `semantic-numeric-strings` | `semantic-equality-identity` | Numeric strings change how == compares a string and a number, which builds on == and ===. | `php-manual-comparison` |
 | `semantic-integer-float-limits` | `type-scalar` | The limits are those of the int and float scalar types. | `php-manual-float`, `php-manual-integer`, `php-migration-81-deprecated`, `php-migration-81-new`, `php-migration-85-incompatible` |
+| `feature-references` | `feature-variables` | A reference makes a second variable name an alias for the same value, so variables come first. | `php-manual-variables-basics` |
 | `feature-static-variables` | `semantic-variable-scope` | A static variable is a local variable that keeps its value, a scope rule. | `php-manual-variable-scope` |
 | `syntax-spaceship` | `semantic-equality-identity` | <=> compares with the same rules as ==, <, and >. | `php-manual-comparison` |
 | `syntax-nullsafe` | `type-null` | ?-> stops at null. | `php-manual-classes-basics`, `php-migration-80-new` |
@@ -540,7 +546,7 @@ curriculum's, kept where both objectives are in the upgrade curriculum.
 | Path | Target | Objectives |
 | --- | --- | --- |
 | `path-php-8-0-to-8-5-all`: PHP 8.0 to 8.5 | professional | 78 |
-| `path-php-8-0-to-8-1`: What changed in PHP 8.1 | advanced | 29 |
+| `path-php-8-0-to-8-1`: What changed in PHP 8.1 | advanced | 30 |
 | `path-php-8-0-to-8-2`: What changed in PHP 8.2 | advanced | 22 |
 | `path-php-8-0-to-8-3`: What changed in PHP 8.3 | professional | 29 |
 | `path-php-8-0-to-8-4`: What changed in PHP 8.4 | professional | 27 |
@@ -549,7 +555,7 @@ curriculum's, kept where both objectives are in the upgrade curriculum.
 | Objective | Level | Release paths |
 | --- | --- | --- |
 | `feature-constants` | beginner | 8.5 |
-| `syntax-arithmetic-operators` | beginner | 8.3, 8.4, 8.5 |
+| `syntax-arithmetic-operators` | beginner | 8.1, 8.3, 8.4, 8.5 |
 | `syntax-assignment-operators` | beginner | 8.3, 8.5 |
 | `feature-switch` | beginner | 8.5 |
 | `feature-class-declarations` | beginner | 8.1, 8.2, 8.3, 8.4, 8.5 |
@@ -693,7 +699,7 @@ curriculum's, kept where both objectives are in the upgrade curriculum.
 | Batch | Items | Decision |
 | --- | --- | --- |
 | Levels | 166 objectives | pending |
-| Prerequisites | 174 relationships | pending |
+| Prerequisites | 177 relationships | pending |
 | Learn-from-scratch paths | 10 paths | pending |
 | Upgrade curriculum | 78 objectives, 6 paths | pending |
 | Competencies | 26 competencies | pending |

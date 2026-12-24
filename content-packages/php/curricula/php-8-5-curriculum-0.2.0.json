@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.6.0",
-    "fingerprint": "sha256:497f5bbb8ff641686ed0cd5418356cd79b33a728b27004dd6105530945e10d9d",
-    "snapshot_ref": "sha256:497f5bbb8ff641686ed0cd5418356cd79b33a728b27004dd6105530945e10d9d"
+    "fingerprint": "sha256:143b6c84db8cf8f4a79e82e797ee4be1ed082aa2889b919bdd3fcfe85dce7534",
+    "snapshot_ref": "sha256:143b6c84db8cf8f4a79e82e797ee4be1ed082aa2889b919bdd3fcfe85dce7534"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-23",
@@ -158,6 +158,7 @@
             "php-manual-arithmetic",
             "php-manual-division-by-zero-error",
             "php-migration-80-incompatible",
+            "php-migration-81-deprecated",
             "php-migration-84-deprecated"
           ]
         }
@@ -747,7 +748,8 @@
         }
       ],
       "prerequisites": [
-        "objective-semantic-type-juggling"
+        "objective-semantic-type-juggling",
+        "objective-feature-function-declarations"
       ],
       "estimated_minutes": null
     },
@@ -876,7 +878,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-variables"
+      ],
       "estimated_minutes": null
     },
     {
@@ -1214,7 +1218,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-variables"
+      ],
       "estimated_minutes": null
     },
     {
@@ -7035,6 +7041,7 @@
         "php-manual-arithmetic",
         "php-manual-division-by-zero-error",
         "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
         "php-migration-84-deprecated"
       ]
     },
@@ -7386,6 +7393,19 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-string-interpolation--feature-variables",
+      "source_objective_id": "objective-feature-string-interpolation",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Double-quoted strings interpolate variables, so variables come first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-string",
+        "php-migration-82-deprecated"
+      ]
+    },
+    {
       "relationship_id": "requires-syntax-heredoc-nowdoc--feature-string-interpolation",
       "source_objective_id": "objective-syntax-heredoc-nowdoc",
       "target_objective_id": "objective-feature-string-interpolation",
@@ -7674,6 +7694,18 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-strict-types--feature-function-declarations",
+      "source_objective_id": "objective-feature-strict-types",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "strict_types changes how scalar arguments and return values are checked against a function's declared types.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-numeric-strings--semantic-equality-identity",
       "source_objective_id": "objective-semantic-numeric-strings",
       "target_objective_id": "objective-semantic-equality-identity",
@@ -7699,6 +7731,18 @@
         "php-migration-81-deprecated",
         "php-migration-81-new",
         "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-references--feature-variables",
+      "source_objective_id": "objective-feature-references",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A reference makes a second variable name an alias for the same value, so variables come first.",
+      "knowledge_relationship_ref": "ee08a685abe96350",
+      "evidence_ids": [
+        "php-manual-variables-basics"
       ]
     },
     {
@@ -9462,7 +9506,6 @@
       "dd4a9f9c47c78aa1",
       "df7ee34ac9713b4a",
       "e172ba71717755a9",
-      "ee08a685abe96350",
       "f65dd32fb903bdfd",
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
