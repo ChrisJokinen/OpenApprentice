@@ -1075,9 +1075,13 @@ def test_l3b_psr_set_is_the_core_subset() -> None:
 def test_l3b_interface_psrs_name_package_and_interfaces() -> None:
     entities = _layer_3b_entities()
 
+    # No PHP-FIG page names PSR-15's packages, so it names its namespace.
     for entity_id in LAYER_3B_INTERFACE_PSRS:
         description = entities[entity_id].description
-        assert "psr/" in description or "Psr\\" in description, entity_id
+        if entity_id == "concept-psr-15":
+            assert "Psr\\Http\\Server" in description, entity_id
+        else:
+            assert "psr/" in description, entity_id
         assert "Interface" in description, entity_id
 
 
@@ -1188,3 +1192,81 @@ def test_final_psr_7_streams_are_not_immutable() -> None:
     description = _layer_3b_entities()["concept-psr-7"].description
 
     assert "StreamInterface does not model immutability" in description
+
+
+# PR #59 Copilot review
+
+
+def _notes(entity_id: str) -> dict[str, str]:
+    return {
+        r.version_id: r.notes or "" for r in _layer_3b_entities()[entity_id].versions
+    }
+
+
+def _version_refs(entity_id: str, version: str) -> list[str]:
+    entity = _layer_3b_entities()[entity_id]
+    return next(r.evidence_refs for r in entity.versions if r.version_id == version)
+
+
+def test_copilot_59_psalm_states_are_exact() -> None:
+    entity = _layer_3b_entities()["tool-psalm"]
+    states = {r.version_id: r.state for r in entity.versions}
+
+    assert states == {
+        "8.0": "unknown",
+        "8.1": "unknown",
+        "8.2": "available",
+        "8.3": "available",
+        "8.4": "available",
+        "8.5": "available",
+    }
+    for version in ("8.2", "8.3", "8.4", "8.5"):
+        assert "Psalm 7 runs on 64-bit PHP 8.2 to 8.6" in _notes("tool-psalm")[version]
+        assert "psalm-doc-psalm-7" in _version_refs("tool-psalm", version)
+    assert "Docker image" in entity.description
+
+
+def test_copilot_59_tool_notes_name_a_release() -> None:
+    for version, note in _notes("tool-composer").items():
+        assert "as documented on 2026-12-23" in note, version
+        assert "2.2 long-term-support release" in note, version
+    for version, note in _notes("tool-phpstan").items():
+        assert "as documented on 2026-12-23" in note, version
+
+
+def test_copilot_59_phpunit_notes_warn_about_newer_language_features() -> None:
+    for version, note in _notes("tool-phpunit").items():
+        assert "does not support language features" in note, version
+
+
+def test_copilot_59_phpstan_turbo_names_platforms_and_debug_builds() -> None:
+    for version, note in _notes("tool-phpstan").items():
+        if version >= "8.2":
+            assert "macOS" in note, version
+            assert "debug builds" in note, version
+            assert "phpstan-doc-turbo" in _version_refs("tool-phpstan", version)
+        else:
+            assert "Turbo" not in note, version
+
+
+def test_copilot_59_composer_lock_missing_package_is_an_error() -> None:
+    entity = _layer_3b_entities()["concept-composer-lock"]
+
+    assert "Since Composer 2.5" in entity.description
+    assert "makes install fail with an error" in entity.description
+    assert "composer-doc-merge-conflicts" in entity.evidence_refs
+
+
+def test_copilot_59_psr_11_container_need_not_wrap_other_exceptions() -> None:
+    entity = _layer_3b_entities()["concept-psr-11"]
+
+    assert "need not be wrapped" in entity.description
+    assert "other container errors implement" not in entity.description
+    assert "php-fig-psr-11-meta" in entity.evidence_refs
+
+
+def test_copilot_59_psr_18_names_its_package() -> None:
+    entity = _layer_3b_entities()["concept-psr-18"]
+
+    assert "psr/http-client" in entity.description
+    assert "php-fig-psr-18-meta" in entity.evidence_refs

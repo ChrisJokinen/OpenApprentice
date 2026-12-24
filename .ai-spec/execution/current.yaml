@@ -821,3 +821,15 @@ work_025_php_content_layer3b_session:
     - "Final review (opus): no Critical; three Important (PSR-11 return types on has() only; PHPUnit description unsupported by its cited page, now citing phpunit.de; test_evidence_fields host check restored) and two regraded minors (PSR-7 streams not immutable; review record overstated scope notes and checks) fixed test-first; nine minors deferred."
   verification: "pytest -q: 1131 passed, 21 skipped in 588.50s after the review fixes (the two PHP sandbox tests skip locally, no runtime here); tests/unit/test_php_content_package.py 80 passed; from php.json through host Docker in the pinned PHP 8.5.14 image: 121 of 121 examples and 56 of 56 signatures passed; apprentice content validate valid (php-content@0.4.0); ruff check and format clean (242 files); mypy clean (94 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
 
+
+work_025_php_content_layer3b_copilot_session:
+  id: work-025-php-content-layer3b-copilot-2026-12-23
+  branch: feature/work-025-php-ecosystem
+  feature: FEATURE-048
+  status: done
+  decisions: "Developer 2026-12-23, from the PR #59 Copilot review: PSR-15 names its namespace because no PHP-FIG page names its packages (AC-3); a tool note gives the current release as documented on 2026-12-23 where its documentation names none (AC-2); fix the comments, then reply in the threads and resolve them."
+  done:
+    - "content-packages/php 0.4.0 (unreleased, so no version bump): PSR-18 names psr/http-client; Psalm notes name Psalm 7 (64-bit PHP 8.2 to 8.6) and its description the Docker image; Composer notes name the 2.2 LTS; PHPStan Turbo qualified by platform and build; PHPUnit notes carry the newer-language-features caveat; composer.lock install error since Composer 2.5; PSR-11 need not wrap exceptions from outside the container; five new documentation evidence records."
+    - "Kept tool-psalm requires tool-composer: the installation page states the latest Psalm requires PHP >= 8.2 and Composer and offers no PHAR."
+    - "FEATURE-048 AC-2 and AC-3 reworded; docs/reviews/php-knowledge-ecosystem-0.4.0.md regenerated, still pending maintainer review."
+  verification: "pytest -q: 1138 passed, 21 skipped in 1230.28s (the two PHP sandbox tests skip locally, no runtime here); tests/unit/test_php_content_package.py 87 passed (seven new tests and the stricter package test failed first); from php.json through host Docker in the pinned PHP 8.5.14 image: 121 of 121 examples and 56 of 56 signatures passed; apprentice content validate valid (php-content@0.4.0); ruff check and format clean (242 files); mypy clean (94 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."

@@ -20,7 +20,7 @@ charter_success_criteria: [4, 5, 8]
 blocking_questions: []
 non_blocking_defaults: []
 decided_by_questions: [Q-006, Q-015, Q-067, Q-068]
-review: "Decided by the developer on 2026-12-22: layer 3b covers Composer, PSRs, PHPUnit, and static analysis, cited from their own documentation, without runnable examples. Decided by the developer on 2026-12-23: the PSRs are a core subset, PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18. Design approved by the developer on 2026-12-23."
+review: "Decided by the developer on 2026-12-22: layer 3b covers Composer, PSRs, PHPUnit, and static analysis, cited from their own documentation, without runnable examples. Decided by the developer on 2026-12-23: the PSRs are a core subset, PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18. Design approved by the developer on 2026-12-23. Decided by the developer on 2026-12-23, from the PR #59 review: PSR-15 names its namespace, and a tool note gives the current release where its documentation names none (AC-2, AC-3)."
 
 applicable_rules:
   business: [BUSINESS-005, BUSINESS-008, BUSINESS-013]
@@ -93,11 +93,11 @@ acceptance_criteria:
   - id: AC-2
     given: "each new toolchain and concept entity"
     when: "it is read"
-    then: "it is documented, cites its tool's or PHP-FIG's own pages, and has a version state for each of PHP 8.0 to 8.5 with evidence for every known state; a tool's note names the releases that support that PHP version"
+    then: "it is documented, cites its tool's or PHP-FIG's own pages, and has a version state for each of PHP 8.0 to 8.5 with evidence for every known state; a tool's note names the releases that support that PHP version, or, where its documentation names none, the current release as documented on 2026-12-23"
   - id: AC-3
     given: "the PSR concept entities"
     when: "they are listed"
-    then: "they are exactly PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18, and an interface PSR names its package and interfaces"
+    then: "they are exactly PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18, and an interface PSR names its package and interfaces, except PSR-15, which names its namespace because no PHP-FIG page names its packages"
   - id: AC-4
     given: "each new relationship"
     when: "it is read"

@@ -3126,6 +3126,22 @@
       "license": "MIT"
     },
     {
+      "evidence_id": "composer-doc-merge-conflicts",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_merge_conflicts",
+      "source_url": "https://getcomposer.org/doc/articles/resolving-merge-conflicts.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Resolving merge conflicts: a composer.lock out of sync with composer.json, and the install error since Composer 2.5.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
       "evidence_id": "composer-doc-schema",
       "source_type": "official_documentation",
       "source_identifier": "composer_doc_schema",
@@ -3206,6 +3222,22 @@
       "license": null
     },
     {
+      "evidence_id": "php-fig-psr-11-meta",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_11_meta",
+      "source_url": "https://www.php-fig.org/psr/psr-11/meta/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-11 meta document: the exceptions a container should and need not wrap.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
       "evidence_id": "php-fig-psr-12",
       "source_type": "official_documentation",
       "source_identifier": "php_fig_psr_12",
@@ -3265,6 +3297,22 @@
       "publication_date": null,
       "content_hash": null,
       "excerpt_reference": "PSR-18: HTTP Client, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-18-meta",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_18_meta",
+      "source_url": "https://www.php-fig.org/psr/psr-18/meta/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-18 meta document: implementations of the psr/http-client package.",
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": null
@@ -3350,6 +3398,22 @@
       "license": null
     },
     {
+      "evidence_id": "phpstan-doc-turbo",
+      "source_type": "official_documentation",
+      "source_identifier": "phpstan_doc_turbo",
+      "source_url": "https://phpstan.org/user-guide/turbo",
+      "publisher": "PHPStan",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHPStan Turbo: the platforms and PHP builds its prebuilt binaries support.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
       "evidence_id": "phpunit-doc-home",
       "source_type": "official_documentation",
       "source_identifier": "phpunit_doc_home",
@@ -3408,7 +3472,23 @@
       "retrieved_at": "2026-12-23",
       "publication_date": null,
       "content_hash": null,
-      "excerpt_reference": "Psalm installation: requirements and generating a configuration file.",
+      "excerpt_reference": "Psalm installation: requirements, the official Docker image, and generating a configuration file.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "psalm-doc-psalm-7",
+      "source_type": "official_documentation",
+      "source_identifier": "psalm_doc_psalm_7",
+      "source_url": "https://psalm.dev/articles/psalm-7",
+      "publisher": "Psalm",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-23",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Announcing Psalm 7, November 2, 2026: the PHP versions Psalm 7 runs on.",
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": null
@@ -13451,7 +13531,7 @@
           "evidence_refs": [
             "composer-doc-intro"
           ],
-          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+          "notes": "The latest Composer, as documented on 2026-12-23, needs PHP 7.2.5 or newer; the 2.2 long-term-support release still supports PHP 5.3.2 and newer."
         },
         {
           "version_id": "8.1",
@@ -13459,7 +13539,7 @@
           "evidence_refs": [
             "composer-doc-intro"
           ],
-          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+          "notes": "The latest Composer, as documented on 2026-12-23, needs PHP 7.2.5 or newer; the 2.2 long-term-support release still supports PHP 5.3.2 and newer."
         },
         {
           "version_id": "8.2",
@@ -13467,7 +13547,7 @@
           "evidence_refs": [
             "composer-doc-intro"
           ],
-          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+          "notes": "The latest Composer, as documented on 2026-12-23, needs PHP 7.2.5 or newer; the 2.2 long-term-support release still supports PHP 5.3.2 and newer."
         },
         {
           "version_id": "8.3",
@@ -13475,7 +13555,7 @@
           "evidence_refs": [
             "composer-doc-intro"
           ],
-          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+          "notes": "The latest Composer, as documented on 2026-12-23, needs PHP 7.2.5 or newer; the 2.2 long-term-support release still supports PHP 5.3.2 and newer."
         },
         {
           "version_id": "8.4",
@@ -13483,7 +13563,7 @@
           "evidence_refs": [
             "composer-doc-intro"
           ],
-          "notes": "The latest Composer needs PHP 7.2.5 or newer."
+          "notes": "The latest Composer, as documented on 2026-12-23, needs PHP 7.2.5 or newer; the 2.2 long-term-support release still supports PHP 5.3.2 and newer."
         },
         {
           "version_id": "8.5",
@@ -13492,7 +13572,7 @@
             "composer-doc-intro",
             "php-image-composer-2114"
           ],
-          "notes": "The latest Composer needs PHP 7.2.5 or newer. Composer 2.11.4 runs on PHP 8.5.14 in the pinned image."
+          "notes": "The latest Composer, as documented on 2026-12-23, needs PHP 7.2.5 or newer; the 2.2 long-term-support release still supports PHP 5.3.2 and newer. Composer 2.11.4 runs on PHP 8.5.14 in the pinned image."
         }
       ],
       "evidence_refs": [
@@ -13523,7 +13603,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.0 for PHPUnit 8 and 9; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.0 for PHPUnit 8 and 9; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions. A PHPUnit that runs on a newer PHP does not support language features added after the PHP version it requires: PHPUnit 8.5, which requires PHP 7.2, cannot create test doubles for union types."
         },
         {
           "version_id": "8.1",
@@ -13531,7 +13611,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.1 for PHPUnit 8, 9, and 10; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.1 for PHPUnit 8, 9, and 10; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions. A PHPUnit that runs on a newer PHP does not support language features added after the PHP version it requires: PHPUnit 8.5, which requires PHP 7.2, cannot create test doubles for union types."
         },
         {
           "version_id": "8.2",
@@ -13539,7 +13619,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.2 for PHPUnit 8, 9, 10, and 11; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.2 for PHPUnit 8, 9, 10, and 11; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions. A PHPUnit that runs on a newer PHP does not support language features added after the PHP version it requires: PHPUnit 8.5, which requires PHP 7.2, cannot create test doubles for union types."
         },
         {
           "version_id": "8.3",
@@ -13547,7 +13627,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.3 for PHPUnit 8, 9, 10, 11, and 12; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.3 for PHPUnit 8, 9, 10, 11, and 12; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions. A PHPUnit that runs on a newer PHP does not support language features added after the PHP version it requires: PHPUnit 8.5, which requires PHP 7.2, cannot create test doubles for union types."
         },
         {
           "version_id": "8.4",
@@ -13555,7 +13635,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.4 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.4 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions. A PHPUnit that runs on a newer PHP does not support language features added after the PHP version it requires: PHPUnit 8.5, which requires PHP 7.2, cannot create test doubles for union types."
         },
         {
           "version_id": "8.5",
@@ -13563,7 +13643,7 @@
           "evidence_refs": [
             "phpunit-doc-supported-versions"
           ],
-          "notes": "The supported-versions page lists a minimum PHP version at or below 8.5 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions."
+          "notes": "The supported-versions page lists a minimum PHP version at or below 8.5 for PHPUnit 8, 9, 10, 11, 12, and 13; it gives minimums, not upper bounds. PHPUnit 8 to 11 are in life support, which only keeps them compatible with new PHP versions. A PHPUnit that runs on a newer PHP does not support language features added after the PHP version it requires: PHPUnit 8.5, which requires PHP 7.2, cannot create test doubles for union types."
         }
       ],
       "evidence_refs": [
@@ -13594,7 +13674,7 @@
           "evidence_refs": [
             "phpstan-doc-getting-started"
           ],
-          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs."
+          "notes": "PHPStan, as documented on 2026-12-23, needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs."
         },
         {
           "version_id": "8.1",
@@ -13602,39 +13682,43 @@
           "evidence_refs": [
             "phpstan-doc-getting-started"
           ],
-          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs."
+          "notes": "PHPStan, as documented on 2026-12-23, needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs."
         },
         {
           "version_id": "8.2",
           "state": "available",
           "evidence_refs": [
-            "phpstan-doc-getting-started"
+            "phpstan-doc-getting-started",
+            "phpstan-doc-turbo"
           ],
-          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+          "notes": "PHPStan, as documented on 2026-12-23, needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. PHPStan installed with Composer loads its PHPStan Turbo native extension, which speeds up analysis, on PHP 8.2 and newer on Linux x86_64 and arm64, macOS arm64, and Windows x86_64; on macOS only for non-thread-safe PHP, and not for debug builds of PHP."
         },
         {
           "version_id": "8.3",
           "state": "available",
           "evidence_refs": [
-            "phpstan-doc-getting-started"
+            "phpstan-doc-getting-started",
+            "phpstan-doc-turbo"
           ],
-          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+          "notes": "PHPStan, as documented on 2026-12-23, needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. PHPStan installed with Composer loads its PHPStan Turbo native extension, which speeds up analysis, on PHP 8.2 and newer on Linux x86_64 and arm64, macOS arm64, and Windows x86_64; on macOS only for non-thread-safe PHP, and not for debug builds of PHP."
         },
         {
           "version_id": "8.4",
           "state": "available",
           "evidence_refs": [
-            "phpstan-doc-getting-started"
+            "phpstan-doc-getting-started",
+            "phpstan-doc-turbo"
           ],
-          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+          "notes": "PHPStan, as documented on 2026-12-23, needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. PHPStan installed with Composer loads its PHPStan Turbo native extension, which speeds up analysis, on PHP 8.2 and newer on Linux x86_64 and arm64, macOS arm64, and Windows x86_64; on macOS only for non-thread-safe PHP, and not for debug builds of PHP."
         },
         {
           "version_id": "8.5",
           "state": "available",
           "evidence_refs": [
-            "phpstan-doc-getting-started"
+            "phpstan-doc-getting-started",
+            "phpstan-doc-turbo"
           ],
-          "notes": "PHPStan needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. The Composer package's PHPStan Turbo native extension, which speeds up analysis, is enabled automatically on PHP 8.2 and newer."
+          "notes": "PHPStan, as documented on 2026-12-23, needs PHP 7.4 or newer; the phpVersion option names the PHP version of the analysed code when it differs. PHPStan installed with Composer loads its PHPStan Turbo native extension, which speeds up analysis, on PHP 8.2 and newer on Linux x86_64 and arm64, macOS arm64, and Windows x86_64; on macOS only for non-thread-safe PHP, and not for debug builds of PHP."
         }
       ],
       "evidence_refs": [
@@ -13655,56 +13739,62 @@
       "entity_id": "tool-psalm",
       "name": "Psalm",
       "kind": "toolchain",
-      "description": "A static analysis tool that tries to find as many type-related bugs in a program as possible. It is installed with composer require --dev vimeo/psalm, and psalm --init generates its configuration file.",
+      "description": "A static analysis tool that tries to find as many type-related bugs in a program as possible. It is installed with composer require --dev vimeo/psalm or run in the official Docker image, which the installation page recommends; psalm --init generates its configuration file.",
       "assertion_status": "documented",
       "versions": [
         {
           "version_id": "8.0",
           "state": "unknown",
           "evidence_refs": [
+            "psalm-doc-psalm-7",
             "psalm-doc-installation"
           ],
-          "notes": "Not stated in the Psalm installation page, which gives only the latest version's requirement, PHP 8.2 or newer."
+          "notes": "Not stated in the Psalm documentation, which says only that Psalm 7 runs on 64-bit PHP 8.2 to 8.6 and that the latest version requires PHP 8.2 or newer."
         },
         {
           "version_id": "8.1",
           "state": "unknown",
           "evidence_refs": [
+            "psalm-doc-psalm-7",
             "psalm-doc-installation"
           ],
-          "notes": "Not stated in the Psalm installation page, which gives only the latest version's requirement, PHP 8.2 or newer."
+          "notes": "Not stated in the Psalm documentation, which says only that Psalm 7 runs on 64-bit PHP 8.2 to 8.6 and that the latest version requires PHP 8.2 or newer."
         },
         {
           "version_id": "8.2",
           "state": "available",
           "evidence_refs": [
+            "psalm-doc-psalm-7",
             "psalm-doc-installation"
           ],
-          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+          "notes": "Psalm 7 runs on 64-bit PHP 8.2 to 8.6. The latest Psalm, as documented on 2026-12-23, requires PHP 8.2 or newer and Composer."
         },
         {
           "version_id": "8.3",
           "state": "available",
           "evidence_refs": [
+            "psalm-doc-psalm-7",
             "psalm-doc-installation"
           ],
-          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+          "notes": "Psalm 7 runs on 64-bit PHP 8.2 to 8.6. The latest Psalm, as documented on 2026-12-23, requires PHP 8.2 or newer and Composer."
         },
         {
           "version_id": "8.4",
           "state": "available",
           "evidence_refs": [
+            "psalm-doc-psalm-7",
             "psalm-doc-installation"
           ],
-          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+          "notes": "Psalm 7 runs on 64-bit PHP 8.2 to 8.6. The latest Psalm, as documented on 2026-12-23, requires PHP 8.2 or newer and Composer."
         },
         {
           "version_id": "8.5",
           "state": "available",
           "evidence_refs": [
+            "psalm-doc-psalm-7",
             "psalm-doc-installation"
           ],
-          "notes": "The latest Psalm needs PHP 8.2 or newer and Composer."
+          "notes": "Psalm 7 runs on 64-bit PHP 8.2 to 8.6. The latest Psalm, as documented on 2026-12-23, requires PHP 8.2 or newer and Composer."
         }
       ],
       "evidence_refs": [
@@ -13803,7 +13893,7 @@
       "entity_id": "concept-composer-lock",
       "name": "composer.lock",
       "kind": "concept",
-      "description": "Records the exact version of every installed package. composer install installs exactly those versions, so everyone on the project gets the same dependencies; composer update fetches the newest versions that composer.json allows and rewrites the lock file. Commit composer.lock to version control, in libraries as well as applications. Trap: install warns when composer.json has changed since the lock file was last updated, and still installs the locked versions.",
+      "description": "Records the exact version of every installed package. composer install installs exactly those versions, so everyone on the project gets the same dependencies; composer update fetches the newest versions that composer.json allows and rewrites the lock file. Commit composer.lock to version control, in libraries as well as applications. Trap: install warns when composer.json has changed since the lock file was last updated, and still installs the locked versions. Since Composer 2.5, a package that composer.json requires but composer.lock lacks makes install fail with an error.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -13856,7 +13946,8 @@
         }
       ],
       "evidence_refs": [
-        "composer-doc-basic-usage"
+        "composer-doc-basic-usage",
+        "composer-doc-merge-conflicts"
       ],
       "category": "program_organization",
       "syntax": null,
@@ -14301,7 +14392,7 @@
       "entity_id": "concept-psr-11",
       "name": "PSR-11: Container interface",
       "kind": "concept",
-      "description": "Psr\\Container\\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(); other container errors implement ContainerExceptionInterface. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Version 1.1 of the package added argument type declarations, and 2.0 a return type declaration on has() only.",
+      "description": "Psr\\Container\\ContainerInterface, in the psr/container package, has get(), which returns the entry for an identifier or throws NotFoundExceptionInterface, and has(). Exceptions the container itself throws should implement ContainerExceptionInterface, but an exception from code outside the container's scope, such as one thrown while creating an entry, need not be wrapped. The recommendation advises against passing the container into an object so that it fetches its own dependencies. Version 1.1 of the package added argument type declarations, and 2.0 a return type declaration on has() only.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -14354,7 +14445,8 @@
         }
       ],
       "evidence_refs": [
-        "php-fig-psr-11"
+        "php-fig-psr-11",
+        "php-fig-psr-11-meta"
       ],
       "category": "abstraction",
       "syntax": null,
@@ -14583,7 +14675,7 @@
       "entity_id": "concept-psr-18",
       "name": "PSR-18: HTTP Client",
       "kind": "concept",
-      "description": "Psr\\Http\\Client\\ClientInterface::sendRequest() sends a PSR-7 request and returns a PSR-7 response. A response with a 4xx or 5xx status is returned, not thrown; ClientExceptionInterface, RequestExceptionInterface, and NetworkExceptionInterface report a request that could not be sent or a response that could not be parsed.",
+      "description": "Psr\\Http\\Client\\ClientInterface::sendRequest(), in the psr/http-client package, sends a PSR-7 request and returns a PSR-7 response. A response with a 4xx or 5xx status is returned, not thrown; ClientExceptionInterface, RequestExceptionInterface, and NetworkExceptionInterface report a request that could not be sent or a response that could not be parsed.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -14636,7 +14728,8 @@
         }
       ],
       "evidence_refs": [
-        "php-fig-psr-18"
+        "php-fig-psr-18",
+        "php-fig-psr-18-meta"
       ],
       "category": "abstraction",
       "syntax": null,
