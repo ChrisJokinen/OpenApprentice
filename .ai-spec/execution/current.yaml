@@ -876,11 +876,12 @@ work_025_php_content_layer5b_session:
   id: work-025-php-content-layer5b-2026-12-24
   branch: feature/work-025-php-assessments-rest
   feature: FEATURE-052
-  status: in_progress
+  status: implemented
   decisions: "Developer 2026-12-24: layer 5b follows layer 5a (PR #62) with no format changes; FEATURE-052 design and plan approved."
   done:
     - "content-packages/php 0.8.0: 14 assessment definitions <competency>-practical 1.0.0, review_required, CC-BY-4.0, so all 26 competencies have one; the 12 layer 5a files are unchanged."
     - "AC-4: 14 of 14 reference solutions passed in ContainerSandbox with the PHP adapter's plan (PHPUnit 13.5.5, PHP 8.5.14); a deliberately wrong solution failed; 14 of 14 debugging snippets give the stated result, five of them as Composer projects; phpcs PSR-12, PHPStan level 8, composer validate, and composer test clean on the solutions. Solutions are not committed."
     - "Rulings recorded in FEATURE-052 builder_calls: no optional tool verifications (none can be recorded), limitations computed from the prerequisite closure, the runtime snippet changed to a memory_limit shorthand misread, SplObjectStorage through ArrayAccess."
     - "docs/reviews/php-assessments-rest-1.0.0.md pending maintainer review; traceability row added."
-  verification: "Pending the gate."
+    - "Final review (opus): no Critical; five Important fixed test-first (classes before php-classes-and-objects now stated in a limitation, with conflict C-013 proposing the taxonomy prerequisite; Composer names the description and license composer validate requires; the PHPStan level 8 versus 10 claim; PSR-1 has no property-name rule; Psalm named as not required) and six minors fixed (data-provider wording, the dates hint, the Linux-only namespaces run, the OPcache php.ini dependence, the php.ini-production indicator, the evidence file list); four minors deferred (a PDO::quote solution, the shared namespace wording, hash_equals named in security, test phrases that pin presence)."
+  verification: "pytest -q: 1440 passed, 21 skipped in 729.81s on the final tree; after the fixes 14 of 14 reference solutions passed in ContainerSandbox (PHPUnit 13.5.5, PHP 8.5.14), a deliberately wrong solution failed, and 14 of 14 debugging snippets gave their stated results; phpcs, PHPStan level 8, Psalm 7.51.0, composer validate, and composer test clean on the solutions; apprentice content validate valid (php-content@0.8.0, 26 assessments); ruff, ruff format, and mypy clean; check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
