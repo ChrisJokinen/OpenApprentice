@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-interoperability-interfaces-practical",
+  "version": "1.0.0",
+  "name": "Interoperability: a PSR toolkit",
+  "description": "Implement a PSR-3 logger, a PSR-11 container, a PSR-15 handler and middleware, and a PSR-18 client stub against the PSR interfaces, with PSR-7 messages from PSR-17 factories, explain what each PSR standardizes, and fix a function that loses a header.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Add these packages to `require` in composer.json before running `composer install`: `psr/log` at `^3`, `psr/container` at `^2`, `psr/http-message` at `^2`, `psr/http-factory` at `^1.1`, `psr/http-server-handler` at `^1`, `psr/http-server-middleware` at `^1`, `psr/http-client` at `^1`, and `nyholm/psr7` at `^1.8`. The psr packages hold only interfaces; nyholm/psr7 implements PSR-7 and PSR-17, and the tests create requests and responses with its `\\Nyholm\\Psr7\\Factory\\Psr17Factory`.",
+    "Put each class in its own file under `src/`, named after the class, such as `src/MemoryLogger.php`. Put fetchStatus in `src/functions.php`.",
+    "Write `final class MemoryLogger extends \\Psr\\Log\\AbstractLogger`. Its log method stores 'level: message', replacing each `{key}` in the message with the context value for that key, and `lines(): array` returns the stored lines.",
+    "Write `final class Container implements \\Psr\\Container\\ContainerInterface` with `set(string $id, \\Closure $factory): void`. get calls the factory with the container the first time and returns the same object every later time; has tells whether an id is set. For an unknown id, get throws your `NotFoundException`, which extends `\\RuntimeException` and implements `\\Psr\\Container\\NotFoundExceptionInterface`.",
+    "Write `final class HelloHandler implements \\Psr\\Http\\Server\\RequestHandlerInterface`. Its constructor takes a `\\Psr\\Http\\Message\\ResponseFactoryInterface` and a `\\Psr\\Http\\Message\\StreamFactoryInterface`; it answers 200 with the header `Content-Type: text/plain` and the body 'Hello, <name>', from the query parameter `name`, or 'Hello, world' without one.",
+    "Write `final class TagMiddleware implements \\Psr\\Http\\Server\\MiddlewareInterface`. Its constructor takes a `\\Psr\\Log\\LoggerInterface`; it passes the request to the handler, logs at info 'handled {path}' with the request's path as context, and adds the header `X-Handled-By: practice` to the response.",
+    "Write `final class StubClient implements \\Psr\\Http\\Client\\ClientInterface`, which returns the response given to its constructor, and `function fetchStatus(\\Psr\\Http\\Client\\ClientInterface $client, \\Psr\\Http\\Message\\RequestFactoryInterface $factory, string $url): int`, the status of a GET to the URL.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: warning('User {name} signed in', ['name' => 'Ada']) stores 'warning: User Ada signed in'; two gets of one id return the same object, and get of an unknown id throws an exception implementing NotFoundExceptionInterface; HelloHandler answers 'Hello, world' without a name and 'Hello, Ada' with name=Ada, with status 200 and Content-Type text/plain; through TagMiddleware the response has X-Handled-By 'practice' and the logger holds 'info: handled /hello'; fetchStatus with a StubClient holding a 204 response is 204. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, PHPUnit, and the packages the instructions name.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-interoperability-interfaces",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-concept-psr-3",
+      "objective-concept-psr-7",
+      "objective-concept-psr-11",
+      "objective-concept-psr-15",
+      "objective-concept-psr-17",
+      "objective-concept-psr-18"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement MemoryLogger, Container, NotFoundException, HelloHandler, TagMiddleware, StubClient, and fetchStatus with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `withJson($response)->getHeaderLine('Content-Type')` returns for a response without that header. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nuse Psr\\Http\\Message\\ResponseInterface;\n\nfunction withJson(ResponseInterface $response): ResponseInterface\n{\n    $response->withHeader('Content-Type', 'application/json');\n\n    return $response;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: What problem do the PSR interfaces solve, and why are they separate packages from implementations such as nyholm/psr7? Why are PSR-7 messages immutable, and what does that mean for a body stream? What do PSR-17 factories add? How do a PSR-15 handler and a middleware differ? Why does PSR-11 define only get and has? When does a PSR-18 client throw, and what does it do with a 404? How does PSR-3 expect placeholders to be handled?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct use of the PSR interfaces",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Implementing and combining the PSR interfaces through their contracts.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-interoperability-interfaces",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Each class implements or extends the named PSR type.",
+          "Container returns one shared instance per id and throws a NotFoundExceptionInterface.",
+          "TagMiddleware uses the response the handler returned and the result of withHeader.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-interoperability-interfaces",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the discarded immutable copy",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-interoperability-interfaces",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: '' (an empty string).",
+          "Explains the cause: PSR-7 messages are immutable: withHeader returns a new response with the header and leaves the original unchanged, and the function discards the new one.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-interoperability-interfaces",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Explains that code typed against the shared interfaces works with any implementation, so a library need not depend on one framework's classes.",
+          "States that a PSR-7 message never changes after creation and each with-method returns a new instance, while the body stream itself can still be read and written.",
+          "States that PSR-17 factories let code create requests, responses, and streams without naming an implementation.",
+          "States that a PSR-15 handler turns a request into a response, while a middleware receives the request and the next handler, and can act before and after calling it.",
+          "States that PSR-11 standardizes only fetching entries, get and has, leaving registration to each container, and that get throws a NotFoundExceptionInterface for an unknown id.",
+          "States that a PSR-18 client throws a ClientExceptionInterface only when it cannot send the request or read a response, so a 404 or 500 is returned as a normal response.",
+          "States that PSR-3 placeholders are `{key}` names replaced from the context array by the implementor, and that the context key `exception` is reserved for a Throwable."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.",
+      "The tasks do not exercise PSR-6 and PSR-16 caching, PSR-14 events, or a real HTTP transport."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

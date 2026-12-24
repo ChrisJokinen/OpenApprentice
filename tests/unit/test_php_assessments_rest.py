@@ -65,6 +65,7 @@ SCAFFOLDED = (
 EXCEPTIONS = "php-errors-and-exceptions"
 REFERENCES = "php-references-and-memory"
 NAMES_EXCEPTION = re.compile(r"\\\w*(Exception|Error)\b")
+EXAMPLE_CLASS = "such as `\\InvalidArgumentException`"
 # Objectives that are not an API member: the phrase that shows each is exercised.
 OBJECTIVE_PHRASES = {
     "objective-feature-references": "&$",
@@ -100,7 +101,7 @@ OBJECTIVE_PHRASES = {
 GIVEAWAYS = {
     "php-references-and-memory": ("' c '", "unset("),
     "php-namespaces-and-autoloading": ("client.php", "case-sensitive"),
-    "php-runtime-and-configuration": ("upload_max_filesize", "PHP_INI_PERDIR"),
+    "php-runtime-and-configuration": ("ini_parse_quantity", "memory_limit"),
     "php-regular-expressions": ("\\z", "D modifier", '"hello\\n"'),
     "php-security-primitives": ("240610708", "md5"),
     "php-iteration-and-fibers": ("already closed", "iterator_count"),
@@ -197,7 +198,7 @@ def test_rest_ac3_license_lifecycle_verification(competency_id: str) -> None:
     assert "docs/reviews/php-assessments-rest-1.0.0.md" in assessment.provenance
     assert 60 <= (assessment.expected_duration_minutes or 0) <= 90
     expected = "advanced" if competency_id in ADVANCED else "intermediate"
-    assert assessment.difficulty.value == expected
+    assert assessment.difficulty == expected
 
     plan = assessment.plan
     assert [item.competency_id for item in plan.target_competencies] == [competency_id]
@@ -265,7 +266,9 @@ def test_rest_scaffolding_follows_the_prerequisites(competency_id: str) -> None:
 def test_rest_exceptions_limitation_follows_the_prerequisites(
     competency_id: str,
 ) -> None:
-    named = bool(NAMES_EXCEPTION.search(_instructions(competency_id)))
+    # The shared tests item names one only as an example of a global class.
+    text = _instructions(competency_id).replace(EXAMPLE_CLASS, "")
+    named = bool(NAMES_EXCEPTION.search(text))
     expected = named and EXCEPTIONS not in _closure(competency_id)
     assert (EXCEPTIONS in _limitations(competency_id)) == expected
 

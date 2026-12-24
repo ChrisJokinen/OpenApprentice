@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-security-primitives-practical",
+  "version": "1.0.0",
+  "name": "Security primitives: passwords, tokens, and input",
+  "description": "Escape output, hash and verify passwords, sign and verify messages, make tokens and random numbers, validate input, explain each primitive's purpose, and fix a digest comparison that two different inputs pass.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/security.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "In `src/security.php`, write `function escape(string $text): string` with htmlspecialchars and its default flags.",
+    "Write `function hashPassword(string $password): string` with password_hash and PASSWORD_DEFAULT, and `function checkPassword(string $password, string $hash): bool` with password_verify.",
+    "Write `function digest(string $text): string`, the SHA-256 digest in hexadecimal, with hash.",
+    "Write `function sign(string $message, string $key): string` with hash_hmac and sha256, and `function verify(string $message, string $key, string $signature): bool`, which compares with hash_equals.",
+    "Write `function token(int $bytes): string`, bin2hex of random_bytes, and `function rollDie(): int` with random_int.",
+    "Write `function shuffled(int $seed): array`, which shuffles [1, 2, 3, 4, 5] with `(new \\Random\\Randomizer(new \\Random\\Engine\\Mt19937($seed)))->shuffleArray(...)`.",
+    "Write `function validAge(string $input): ?int` with filter_var, FILTER_VALIDATE_INT, the range 0 to 150, and FILTER_NULL_ON_FAILURE.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: escape(\"<a href='x'>&\") is '&lt;a href=&#039;x&#039;&gt;&amp;'; checkPassword is true for the hashed password and false for another, and two hashes of one password differ; digest('abc') is 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'; verify is true for the signed message and false for a changed one; token(16) has 32 characters; rollDie() is between 1 and 6; shuffled(7) is [3, 4, 2, 5, 1] every time; validAge of '42', ' 42 ', '12abc', and '200' is 42, 42, null, and null. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-security-primitives",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-api-htmlspecialchars",
+      "objective-api-password-hash",
+      "objective-api-password-verify",
+      "objective-stdlib-hash",
+      "objective-api-hash",
+      "objective-api-hash-equals",
+      "objective-stdlib-random",
+      "objective-api-random-int",
+      "objective-api-random-randomizer",
+      "objective-stdlib-filter",
+      "objective-api-filter-var"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement escape, hashPassword, checkPassword, digest, sign, verify, token, rollDie, shuffled, and validAge with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `sameDigest('240610708', 'QNKCDZO')` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction sameDigest(string $a, string $b): bool\n{\n    return md5($a) == md5($b);\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Why do you escape at output, and why does the context (HTML text, an attribute, a URL, JavaScript) matter? Why do two password_hash calls give different results, and why should the column hold 255 characters? How do a plain hash, an HMAC, and a password hash differ in purpose? Why compare signatures with hash_equals? When is a seeded Mt19937 right and when must you use random_int or the default Randomizer? What does filter_var return on failure with and without FILTER_NULL_ON_FAILURE?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct use of the security functions",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Choosing the right primitive for escaping, passwords, signatures, randomness, and validation.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-security-primitives",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "checkPassword uses password_verify, not a comparison of hashes.",
+          "verify compares with hash_equals.",
+          "token and rollDie use the secure random functions, and only shuffled is seeded.",
+          "validAge rejects '12abc' and '200'.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-security-primitives",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the magic-hash comparison",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-security-primitives",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: true.",
+          "Explains the cause: both MD5 digests are '0e' followed only by digits, so they are numeric strings, and `==` compares them as the number 0; compare digests with hash_equals, which is strict and takes the same time wherever the strings differ.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-security-primitives",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that escaping belongs at output for the context the text goes into, and that htmlspecialchars covers HTML text and quoted attributes but not URLs or JavaScript.",
+          "Explains that password_hash adds a random salt stored in the hash, that PASSWORD_DEFAULT is bcrypt today but can change, so the column should hold 255 characters, and that bcrypt uses only the first 72 bytes.",
+          "Distinguishes a fast hash for integrity, an HMAC that needs a secret key to produce, and a deliberately slow password hash.",
+          "States that hash_equals compares in time that does not depend on where the strings differ, so it leaks no timing information, and that `==` on digests can treat '0e…' strings as numbers.",
+          "States that Mt19937 with a seed is reproducible and not secure, so it suits tests and simulations, while random_int, random_bytes, and the Randomizer's default Secure engine are for tokens and secrets.",
+          "States that filter_var returns false on failure, or null with FILTER_NULL_ON_FAILURE, and that FILTER_VALIDATE_INT trims surrounding whitespace."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise sodium, encryption with openssl, CSRF protection, or password_needs_rehash."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

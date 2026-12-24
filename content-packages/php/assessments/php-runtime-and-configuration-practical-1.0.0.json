@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-runtime-and-configuration-practical",
+  "version": "1.0.0",
+  "name": "Runtime and configuration: reading the PHP setup",
+  "description": "Read the SAPI and INI settings, change and restore a setting, detect OPcache from a script, explain how PHP is configured and run, and fix a memory-limit reader that misreads shorthand.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/runtime.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Do not assume php.ini defaults: read the values your code depends on with ini_get.",
+    "In `src/runtime.php`, write `function runningUnder(): string`, which returns PHP_SAPI.",
+    "Write `function piWithPrecision(int $digits): string`. It saves the current `precision` setting with ini_get, sets it to `$digits` with ini_set, converts M_PI to a string, restores the saved setting, and returns the string.",
+    "Write `bin/opcache.php`, a script that prints `var_export(opcache_get_status(false) !== false)` followed by PHP_EOL, so it prints true only when OPcache is caching this script. In a test, run it with exec, PHP_BINARY, and the option `-d opcache.enable_cli=1`, then with `-d opcache.enable_cli=0`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: runningUnder() is 'cli'; piWithPrecision(5) is '3.1416', and ini_get('precision') afterwards equals its value before the call; bin/opcache.php prints true with opcache.enable_cli=1 and false with opcache.enable_cli=0. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-runtime-and-configuration",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-concept-sapi",
+      "objective-tool-php-ini",
+      "objective-tool-opcache"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement runningUnder, piWithPrecision, and bin/opcache.php with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `memoryLimitBytes()` returns when the memory limit is 1G (for example under `php -d memory_limit=1G`). Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction memoryLimitBytes(): int\n{\n    return (int) ini_get('memory_limit') * 1024 * 1024;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: What is a SAPI, and which one runs your tests, PHP-FPM, and a web server module? How do you find which php.ini PHP loaded? Why does `ini_set('upload_max_filesize', '20M')` return false, and where can that setting be changed? What does OPcache cache, and why is it off in the CLI by default? What do php.ini-development and php.ini-production change?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct use of the runtime settings",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Reading, changing, and restoring settings, and detecting the runtime.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-runtime-and-configuration",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "runningUnder returns PHP_SAPI.",
+          "piWithPrecision restores the saved setting.",
+          "The OPcache test runs bin/opcache.php with both values of opcache.enable_cli.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-runtime-and-configuration",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the shorthand misread",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-runtime-and-configuration",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: 1048576.",
+          "Explains the cause: ini_get returns the setting as the string '1G', the `(int)` cast reads only its leading digits, 1, and the shorthand suffix is lost; the fix is ini_parse_quantity, which also returns -1 for an unlimited setting.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-runtime-and-configuration",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Explains that a SAPI is the interface between PHP and what runs it, naming cli for the command line and tests, fpm-fcgi for PHP-FPM, and apache2handler for the Apache module.",
+          "Names `php --ini` or php_ini_loaded_file as ways to find the loaded php.ini, and that each SAPI can load a different one.",
+          "States that upload_max_filesize is PHP_INI_PERDIR, so ini_set at run time fails and returns false, and it can be set only in php.ini, .user.ini, server configuration such as .htaccess, or with `-d`.",
+          "States that OPcache keeps compiled scripts in shared memory so later requests skip compilation, and that opcache.enable_cli is 0 by default because a CLI process compiles once and exits.",
+          "States that the production file turns display_errors off and logs errors instead, while the development file shows them."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise PHP-FPM pools, OPcache preloading, the JIT, or opcache_reset."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
