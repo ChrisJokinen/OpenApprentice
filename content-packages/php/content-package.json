@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review.",
+  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "knowledge/php.json",
-      "sha256": "c56a5f0c90a51a2b8b1c08c0f6f57af21653166cd850cb497ff451a96fe205e8"
+      "sha256": "a4329c2dd18a8e92c68742fe54a061ae2ec9fe2f902933dccda5d1a887363ad6"
     }
   ]
 }

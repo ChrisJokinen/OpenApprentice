@@ -1,0 +1,126 @@
+id: FEATURE-048
+name: "PHP content package, layer 3b: Composer, PSRs, PHPUnit, and static analysis"
+status: implemented
+approval: approved
+created: "2026-12-23"
+work_item: WORK-025
+
+purpose: >
+  Model the core PHP ecosystem that a working PHP developer meets beyond
+  php.net, from beginner to expert: Composer and its central ideas, the
+  PHP-FIG recommendations a learner meets in everyday code, PHPUnit, and
+  the static analyzers PHPStan and Psalm. These tools ship on their own
+  schedules, not with PHP, so the content says which of their releases
+  support each PHP snapshot. The developer, who has decades of PHP
+  experience, uses the content as a benchmark. This completes layer 3,
+  after layer 3a (FEATURE-047).
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-067, Q-068]
+review: "Decided by the developer on 2026-12-22: layer 3b covers Composer, PSRs, PHPUnit, and static analysis, cited from their own documentation, without runnable examples. Decided by the developer on 2026-12-23: the PSRs are a core subset, PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18. Design approved by the developer on 2026-12-23. Decided by the developer on 2026-12-23, from the PR #59 review: PSR-15 names its namespace, and a tool note gives the current release where its documentation names none (AC-2, AC-3)."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-013]
+  security: [SECURITY-007, SECURITY-009]
+  architecture: [ARCH-005]
+
+approaches: >
+  PSRs. A (chosen), the core subset a learner meets in everyday code:
+  PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18; the scope notes name the
+  accepted PSRs that are not modeled. B, every accepted PSR with the
+  deprecated and abandoned ones marked, not chosen. Entity kinds: PSRs
+  and Composer's ideas are concept entities, because a PSR is a
+  recommendation (a coding rule, an autoloading rule, or a set of
+  interfaces), not a tool or a standard-library package; the four tools
+  are toolchain entities, as the php CLI is in 3a. Runnable examples were
+  left out of 3b by the 2026-12-22 decision.
+
+design: >
+  Package php-content 0.4.0, still only knowledge/php.json; the manifest
+  is rewritten with apprentice content manifest. 17 new entities, each
+  documented and citing the tool's or PHP-FIG's own documentation,
+  retrieved and paraphrased, never copied. Toolchain entities with a
+  tool_role and category compiler_and_toolchain: tool-composer,
+  tool-phpunit, tool-phpstan, tool-psalm. Composer concepts:
+  concept-composer-json (the project manifest), concept-composer-lock
+  (the lock file and when to commit it), concept-composer-version-constraints
+  (caret, tilde, and range constraints), concept-composer-autoload
+  (the generated autoloader and its PSR-4 and classmap rules). PSR
+  concepts: concept-psr-1, concept-psr-3, concept-psr-4, concept-psr-7,
+  concept-psr-11, concept-psr-12, concept-psr-15, concept-psr-17,
+  concept-psr-18, each naming what it standardizes and, for an interface
+  PSR, its psr/* package and main interfaces; PSR-12's note says PHP-FIG
+  now maintains PER Coding Style as its successor, as php-fig.org states
+  it. Version states for PHP 8.0 to 8.5: a tool is available in a
+  snapshot when its documentation states a supported release for that PHP
+  version, and the note names those major releases (for example which
+  PHPUnit majors run on PHP 8.3); a PHP version the documentation does not
+  cover is unknown, with a note saying so, never guessed. A PSR or Composer
+  concept is available in every snapshot, citing the PSR's acceptance or
+  the Composer documentation, unless a source states otherwise. Change
+  records only where a source ties a change to a PHP version. Relationships
+  under the layer 2 rules, added only where a source states them, between
+  new entities and to earlier ones: for example concept-composer-autoload
+  implements concept-psr-4 and uses api-spl-autoload-register, PSR-15 and
+  PSR-17 and PSR-18 depend on PSR-7, PSR-12 extends PSR-1, PHPStan
+  alternative_to Psalm. Scope: toolchains and concepts_and_relationships
+  notes name what 3b models; the standard_library notes stop saying the
+  ecosystem is pending. Review: docs/reviews/php-knowledge-ecosystem-0.4.0.md
+  lists every entity with its states, notes, and evidence, and every
+  relationship, for the developer to approve in the pull request.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. Tool support
+  ranges come from each tool's own pages (supported-versions tables,
+  release announcements, or composer.json requirements on the project's
+  repository), retrieved on the drafting date; a range that changes after
+  that date is a later content update, not a defect. Composer 2.11.4 in
+  the pinned image is recorded as an observed toolchain_version on the
+  Composer entity's evidence; no new sandbox test. Composer's ideas are
+  four concepts, not one, because each carries its own traps (committing
+  the lock file, caret versus tilde, autoload regeneration). The
+  relationships above are examples; each is kept only if a fetched page
+  states it. PHP-FIG text is paraphrased.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.4.0"
+    when: "apprentice content validate runs"
+    then: "it passes, the model validates against the language-knowledge schema, and CI runs it"
+  - id: AC-2
+    given: "each new toolchain and concept entity"
+    when: "it is read"
+    then: "it is documented, cites its tool's or PHP-FIG's own pages, and has a version state for each of PHP 8.0 to 8.5 with evidence for every known state; a tool's note names the releases that support that PHP version, or, where its documentation names none, the current release as documented on 2026-12-23"
+  - id: AC-3
+    given: "the PSR concept entities"
+    when: "they are listed"
+    then: "they are exactly PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18, and an interface PSR names its package and interfaces, except PSR-15, which names its namespace because no PHP-FIG page names its packages"
+  - id: AC-4
+    given: "each new relationship"
+    when: "it is read"
+    then: "it meets the layer 2 relationship rules"
+  - id: AC-5
+    given: "the new entities"
+    when: "examples are listed"
+    then: "none has an example, and the existing example and signature checks still pass"
+  - id: AC-6
+    given: "the model's scope"
+    when: "completeness is reported"
+    then: "the notes say what 3b models and name the accepted PSRs and ecosystem tools that are not modeled"
+  - id: AC-7
+    given: "the review record"
+    when: "the developer reviews the layer"
+    then: "it lists every new entity with states, notes, and evidence, and every relationship, and states what was not reviewed"
+
+out_of_scope:
+  - "PSRs other than 1, 3, 4, 7, 11, 12, 15, 17, and 18; PER Coding Style beyond naming it."
+  - "Other tools: PHP_CodeSniffer, PHP-CS-Fixer, Rector, Pest, Infection, Xdebug, PCOV."
+  - "Frameworks such as Laravel and Symfony; a Packagist inventory."
+  - "Runnable examples and sandbox checks for the ecosystem; PHP 8.6."
+  - "Curricula (layer 4), assessments (layer 5), WORK-030."
+
+dependencies: [FEATURE-045, FEATURE-046, FEATURE-047]
+decisions: []

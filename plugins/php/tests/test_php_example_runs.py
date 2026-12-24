@@ -29,6 +29,8 @@ MODEL = (
 )
 # Library packages and tools are shown by their members' examples.
 WITHOUT_EXAMPLES = {EntityKind.LIBRARY_PACKAGE, EntityKind.TOOLCHAIN}
+# Ecosystem concepts (FEATURE-048) are cited from their documentation, not run.
+ECOSYSTEM_CONCEPTS = ("concept-composer-", "concept-psr-")
 # About 120 short scripts run one after another in one container.
 LIMITS = SandboxLimits(wall_seconds=300, runner_timeout_seconds=240)
 
@@ -41,6 +43,7 @@ def test_every_example_prints_its_output_in_the_pinned_image(
         entity.entity_id
         for entity in knowledge.entities
         if entity.kind not in WITHOUT_EXAMPLES
+        and not entity.entity_id.startswith(ECOSYSTEM_CONCEPTS)
     }
     assert {example.related_entity for example in knowledge.examples} == with_examples
     assert len(knowledge.examples) == len(with_examples)
