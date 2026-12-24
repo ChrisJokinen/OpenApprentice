@@ -1,0 +1,117 @@
+id: FEATURE-050
+name: "PHP content package, layer 4b: language basics for beginners"
+status: implemented
+approval: approved
+created: "2026-12-24"
+work_item: WORK-025
+
+purpose: >
+  Close the coverage gap the FEATURE-049 final review found: the PHP
+  knowledge model has no entity for basic syntax, variables, constants,
+  output, operators, control structures, or function and class
+  declarations, so the PHP 8.5 learn-from-scratch curriculum cannot take
+  a beginner to a first script. Add those as cited, example-checked
+  entities and regenerate the curricula and taxonomy on the new model,
+  before layer 5 writes assessments against exact objective ids.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-006, Q-015, Q-016]
+review: "Decided by the developer on 2026-12-24: fill the beginner gap before layer 5 (assessments), with the 14 entities listed in design. Design approved by the developer on 2026-12-24."
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-005, BUSINESS-008, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  Order. A (chosen), fill the gap now, so layer 5 maps to final objective
+  ids. B, assessments on curriculum 0.1.0 first, not chosen: beginner
+  assessments would test constructs no objective teaches, and every
+  affected definition would need a revision afterwards. Versions:
+  php-content 0.6.0 replaces the 0.1.0 curricula and the 1.0.0 taxonomy
+  rather than shipping beside them, because they are unapproved drafts
+  and two from-scratch curricula installed together would confuse a
+  learner. Authoring: the same reproducible scratch scripts as layers 1,
+  2, and 4; the generator is not changed.
+
+design: >
+  Knowledge: 14 entities, each with a PHP 8.0 to 8.5 state cited from
+  the PHP Manual language reference, a runnable example checked on PHP
+  8.5.14 by plugins/php/tests/test_php_example_runs.py (showing the trap
+  the manual documents, where it documents one), and change records for
+  the changes the 8.0 to 8.5 migration guides state for them:
+  basic syntax (PHP tags, statements, comments); variables; constants
+  (const, define, magic constants); output (echo, print); arithmetic
+  operators; assignment and increment/decrement operators; string
+  operators; comparison and logical operators; the ternary and short
+  ternary operators; if, elseif, and else; switch; loops (while,
+  do-while, for, foreach by value, break and continue); function
+  declarations; and class declarations (properties, methods, new,
+  $this, constructors). Cited relationships join them to the existing
+  entities where a fetched page states the link (for example switch
+  and match, foreach and foreach by reference). The scope notes and
+  limitations are updated. New fingerprint and snapshot.
+  Curricula: php-8-5-curriculum 0.2.0 and
+  php-8-0-to-8-5-upgrade-curriculum 0.2.0, regenerated on the new
+  model with authored levels, prerequisites, and paths under the
+  FEATURE-049 rules; the new objectives are beginner level and become
+  prerequisites of the existing objectives that need them; the coverage
+  gap disclosure is removed. Taxonomy: php-8-5-competencies 1.1.0,
+  mapped to curriculum 0.2.0, every objective mapped once. Package:
+  php-content 0.6.0; the 0.1.0 curricula, the 1.0.0 taxonomy, and the
+  old snapshot are removed. Review: docs/reviews/php-knowledge-basics-0.6.0.md
+  for the entities, examples, and changes, and docs/reviews/php-curricula-0.2.0.md
+  for the curricula and taxonomy, both pending maintainer review.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. Objective ids
+  for the existing 152 entities are kept, so the 0.2.0 curricula differ
+  from 0.1.0 only by the new objectives and the prerequisites and paths
+  they change. Existing competency ids are kept; the new objectives join
+  existing competencies or one or two new beginner competencies, as the
+  taxonomy validator and the boundary rules allow. The deferred
+  FEATURE-049 minors (M-3 to M-12) are not taken up here.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.6.0"
+    when: "apprentice content validate runs"
+    then: "it passes, and the package holds one from-scratch curriculum, one upgrade curriculum, one snapshot, and one taxonomy"
+  - id: AC-2
+    given: "the 14 new entities"
+    when: "the knowledge model is validated"
+    then: "each is cited from the PHP Manual for every snapshot 8.0 to 8.5, and each has one example that runs on PHP 8.5.14 and prints exactly its stated output"
+  - id: AC-3
+    given: "the 8.0 to 8.5 migration guides"
+    when: "the new entities' change records are listed"
+    then: "each records a change a guide states, cited from that guide"
+  - id: AC-4
+    given: "the 0.2.0 curricula"
+    when: "validate_curriculum runs"
+    then: "they report no errors, keep every 0.1.0 objective id, add a beginner objective for each new entity, and still meet FEATURE-049 AC-3 to AC-6"
+  - id: AC-5
+    given: "the from-scratch curriculum's beginner path"
+    when: "it is read"
+    then: "its first objectives are the new basics, and every existing objective that uses a basic construct has the basic objective as a prerequisite where the dependency is direct"
+  - id: AC-6
+    given: "taxonomy 1.1.0"
+    when: "it is validated against curriculum 0.2.0"
+    then: "every objective is mapped once and FEATURE-049 AC-7 still holds"
+  - id: AC-7
+    given: "the review records"
+    when: "the developer reviews the layer"
+    then: "they list every new entity with its citations, example, and changes, and every curriculum and taxonomy change from 0.1.0 and 1.0.0"
+
+out_of_scope:
+  - "Approval records; approval follows the developer's review."
+  - "Assessments (layer 5) and WORK-030."
+  - "Changes to the curriculum generator."
+  - "The CLI's curriculum generate --language gap."
+  - "The deferred FEATURE-049 minors."
+  - "Other missing basics not in the 14, such as include_once semantics beyond feature-include-require, goto, and declare beyond strict_types."
+
+dependencies: [FEATURE-045, FEATURE-046, FEATURE-047, FEATURE-048, FEATURE-049]
+decisions: []

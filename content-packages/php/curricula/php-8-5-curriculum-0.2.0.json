@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-5-curriculum",
   "name": "PHP 8.5 curriculum",
-  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. The knowledge model does not yet cover control structures, operators, output, variables, or function and class declarations, so a beginner needs another source for these. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.1.0",
+  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.2.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,15 +21,15 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.4.0",
-    "fingerprint": "sha256:12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70",
-    "snapshot_ref": "sha256:12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70"
+    "metadata_version": "0.6.0",
+    "fingerprint": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b",
+    "snapshot_ref": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-23",
     "created_at": "2026-12-23T00:00:00+00:00",
-    "updated_at": "2026-12-23T00:00:00+00:00",
-    "previous_version": null,
+    "updated_at": "2026-12-24T00:00:00Z",
+    "previous_version": "0.1.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
@@ -37,6 +37,385 @@
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
   ],
   "objectives": [
+    {
+      "objective_id": "objective-syntax-basic",
+      "title": "PHP tags, statements, and comments",
+      "outcome": "Write PHP code inside <?php tags with statements ended by semicolons and with comments, and explain why a file that is only PHP omits the closing tag.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-basic",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-comments",
+            "php-manual-instruction-separation",
+            "php-manual-php-tags",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-variables",
+      "title": "Variables",
+      "outcome": "Assign and read variables, test them with isset() and remove them with unset(), and explain what reading an undefined variable gives.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-variables",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-variables-basics",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-basic"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-constants",
+      "title": "Constants: const, define(), and magic constants",
+      "outcome": "Define constants with const and define(), choose between the two, and use magic constants such as __DIR__ and __LINE__.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-constants",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants",
+            "php-migration-80-incompatible",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-output",
+      "title": "Output: echo and print",
+      "outcome": "Produce output with echo and print, and explain how they differ in arguments and return value.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-output",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-echo",
+            "php-manual-print"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-basic"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-arithmetic-operators",
+      "title": "Arithmetic operators",
+      "outcome": "Compute with +, -, *, /, %, and **, and predict when / gives a float, the sign of %, and what dividing by zero does.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-arithmetic-operators",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error",
+            "php-migration-80-incompatible",
+            "php-migration-81-deprecated",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-scalar"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-assignment-operators",
+      "title": "Assignment, combined assignment, and ++/--",
+      "outcome": "Write assignments, combined assignments such as += and ??=, and ++ and --, and explain the difference between $i++ and ++$i.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-assignment-operators",
+          "entity_kind": "syntax",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-assignment",
+            "php-manual-increment",
+            "php-migration-83-deprecated",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-string-operators",
+      "title": "String operators (. and .=)",
+      "outcome": "Join strings with . and .=, and predict how . groups with + and -.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-string-operators",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-precedence",
+            "php-manual-string-operators",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-scalar"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-comparison-logical-operators",
+      "title": "Comparison and logical operators",
+      "outcome": "Write conditions with comparison and logical operators, and explain short-circuiting and why and and or bind more loosely than =.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-comparison-logical-operators",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-comparison",
+            "php-manual-logical",
+            "php-manual-precedence",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-scalar"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-ternary",
+      "title": "Ternary operator (? : and ?:)",
+      "outcome": "Choose between values with ? : and ?:, and parenthesize a nested ternary.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-ternary",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-comparison",
+            "php-manual-precedence",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-comparison-logical-operators"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-if-else",
+      "title": "if, elseif, and else",
+      "outcome": "Branch with if, elseif, and else, in brace and alternative syntax, and predict which values count as false.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-if-else",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-alternative-syntax",
+            "php-manual-else",
+            "php-manual-elseif",
+            "php-manual-if"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-comparison-logical-operators",
+        "objective-semantic-type-juggling"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-switch",
+      "title": "switch",
+      "outcome": "Write switch statements with break and default, and explain loose comparison and fall-through.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-switch",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-switch",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-if-else",
+        "objective-semantic-equality-identity"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-loops",
+      "title": "Loops: while, do-while, for, foreach, break, and continue",
+      "outcome": "Repeat code with while, do-while, for, and foreach, and control loops with break and continue, including their numeric argument.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-loops",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-break",
+            "php-manual-continue",
+            "php-manual-do-while",
+            "php-manual-for",
+            "php-manual-foreach",
+            "php-manual-while"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array",
+        "objective-feature-if-else"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-function-declarations",
+      "title": "Function declarations and return",
+      "outcome": "Declare functions with typed parameters and return types, return values from them, and explain that arguments are passed by value by default.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-function-declarations",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-function-arguments",
+            "php-manual-returning-values",
+            "php-manual-type-declarations",
+            "php-manual-user-defined-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-variables",
+        "objective-feature-if-else",
+        "objective-feature-loops"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-class-declarations",
+      "title": "Class declarations: properties, methods, and new",
+      "outcome": "Declare a class with properties, a constructor, and methods, create objects with new, and use $this inside methods.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-class-declarations",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-classes-basics",
+            "php-manual-constructors",
+            "php-manual-properties",
+            "php-migration-82-deprecated",
+            "php-migration-84-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-function-declarations"
+      ],
+      "estimated_minutes": null
+    },
     {
       "objective_id": "objective-type-scalar",
       "title": "Scalar types: bool, int, float, string",
@@ -135,7 +514,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-class-declarations"
+      ],
       "estimated_minutes": null
     },
     {
@@ -209,7 +590,8 @@
         }
       ],
       "prerequisites": [
-        "objective-type-null"
+        "objective-type-null",
+        "objective-feature-function-declarations"
       ],
       "estimated_minutes": null
     },
@@ -366,7 +748,8 @@
         }
       ],
       "prerequisites": [
-        "objective-semantic-type-juggling"
+        "objective-semantic-type-juggling",
+        "objective-feature-function-declarations"
       ],
       "estimated_minutes": null
     },
@@ -470,7 +853,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-function-declarations"
+      ],
       "estimated_minutes": null
     },
     {
@@ -493,7 +878,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-variables"
+      ],
       "estimated_minutes": null
     },
     {
@@ -572,6 +959,7 @@
         }
       ],
       "prerequisites": [
+        "objective-syntax-comparison-logical-operators",
         "objective-semantic-type-juggling"
       ],
       "estimated_minutes": null
@@ -621,6 +1009,7 @@
         }
       ],
       "prerequisites": [
+        "objective-syntax-ternary",
         "objective-type-null"
       ],
       "estimated_minutes": null
@@ -672,7 +1061,8 @@
         }
       ],
       "prerequisites": [
-        "objective-semantic-equality-identity"
+        "objective-semantic-equality-identity",
+        "objective-feature-switch"
       ],
       "estimated_minutes": null
     },
@@ -776,6 +1166,7 @@
         }
       ],
       "prerequisites": [
+        "objective-feature-loops",
         "objective-feature-references"
       ],
       "estimated_minutes": null
@@ -827,7 +1218,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-variables"
+      ],
       "estimated_minutes": null
     },
     {
@@ -902,6 +1295,7 @@
         }
       ],
       "prerequisites": [
+        "objective-feature-function-declarations",
         "objective-feature-default-variadic-parameters"
       ],
       "estimated_minutes": null
@@ -929,7 +1323,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-function-declarations"
+      ],
       "estimated_minutes": null
     },
     {
@@ -954,6 +1350,7 @@
         }
       ],
       "prerequisites": [
+        "objective-feature-function-declarations",
         "objective-semantic-variable-scope"
       ],
       "estimated_minutes": null
@@ -1058,6 +1455,7 @@
         }
       ],
       "prerequisites": [
+        "objective-feature-class-declarations",
         "objective-semantic-visibility"
       ],
       "estimated_minutes": null
@@ -1082,6 +1480,7 @@
         }
       ],
       "prerequisites": [
+        "objective-feature-class-declarations",
         "objective-type-object"
       ],
       "estimated_minutes": null
@@ -1681,7 +2080,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-syntax-basic"
+      ],
       "estimated_minutes": null
     },
     {
@@ -2018,7 +2419,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-syntax-basic"
+      ],
       "estimated_minutes": null
     },
     {
@@ -3908,6 +4311,10 @@
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-visibility",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-basic",
+        "objective-syntax-comparison-logical-operators",
         "objective-syntax-destructuring",
         "objective-syntax-first-class-callable",
         "objective-syntax-heredoc-nowdoc",
@@ -3915,7 +4322,9 @@
         "objective-syntax-nullsafe",
         "objective-syntax-pipe-operator",
         "objective-syntax-spaceship",
-        "objective-syntax-spread-unpacking"
+        "objective-syntax-spread-unpacking",
+        "objective-syntax-string-operators",
+        "objective-syntax-ternary"
       ]
     },
     {
@@ -3948,20 +4357,26 @@
         "objective-feature-arrow-functions",
         "objective-feature-asymmetric-visibility",
         "objective-feature-attributes",
+        "objective-feature-class-declarations",
         "objective-feature-closures",
+        "objective-feature-constants",
         "objective-feature-constructor-promotion",
         "objective-feature-default-variadic-parameters",
         "objective-feature-enums",
         "objective-feature-exceptions",
         "objective-feature-fibers",
+        "objective-feature-function-declarations",
         "objective-feature-generators",
+        "objective-feature-if-else",
         "objective-feature-include-require",
         "objective-feature-interfaces",
+        "objective-feature-loops",
         "objective-feature-magic-methods",
         "objective-feature-match",
         "objective-feature-named-arguments",
         "objective-feature-namespaces",
         "objective-feature-new-in-initializers",
+        "objective-feature-output",
         "objective-feature-override-attribute",
         "objective-feature-property-hooks",
         "objective-feature-readonly",
@@ -3969,8 +4384,10 @@
         "objective-feature-static-variables",
         "objective-feature-strict-types",
         "objective-feature-string-interpolation",
+        "objective-feature-switch",
         "objective-feature-traits",
-        "objective-feature-typed-class-constants"
+        "objective-feature-typed-class-constants",
+        "objective-feature-variables"
       ]
     },
     {
@@ -4156,6 +4573,10 @@
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-visibility",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-basic",
+        "objective-syntax-comparison-logical-operators",
         "objective-syntax-destructuring",
         "objective-syntax-first-class-callable",
         "objective-syntax-heredoc-nowdoc",
@@ -4163,7 +4584,9 @@
         "objective-syntax-nullsafe",
         "objective-syntax-pipe-operator",
         "objective-syntax-spaceship",
-        "objective-syntax-spread-unpacking"
+        "objective-syntax-spread-unpacking",
+        "objective-syntax-string-operators",
+        "objective-syntax-ternary"
       ],
       "required_objective_ids": [
         "objective-semantic-array-key-coercion",
@@ -4179,6 +4602,10 @@
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-visibility",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-basic",
+        "objective-syntax-comparison-logical-operators",
         "objective-syntax-destructuring",
         "objective-syntax-first-class-callable",
         "objective-syntax-heredoc-nowdoc",
@@ -4186,18 +4613,24 @@
         "objective-syntax-nullsafe",
         "objective-syntax-pipe-operator",
         "objective-syntax-spaceship",
-        "objective-syntax-spread-unpacking"
+        "objective-syntax-spread-unpacking",
+        "objective-syntax-string-operators",
+        "objective-syntax-ternary"
       ],
       "optional_objective_ids": [],
       "order_hint": 1,
       "estimated_minutes": null,
       "supporting_materials": [
+        "https://www.php.net/manual/en/class.divisionbyzeroerror.php",
         "https://www.php.net/manual/en/closure.bind.php",
         "https://www.php.net/manual/en/control-structures.foreach.php",
         "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
+        "https://www.php.net/manual/en/language.basic-syntax.comments.php",
+        "https://www.php.net/manual/en/language.basic-syntax.instruction-separation.php",
+        "https://www.php.net/manual/en/language.basic-syntax.phptags.php",
         "https://www.php.net/manual/en/language.error-handling.diagnostic.php",
         "https://www.php.net/manual/en/language.oop5.basic.php",
         "https://www.php.net/manual/en/language.oop5.cloning.php",
@@ -4206,10 +4639,15 @@
         "https://www.php.net/manual/en/language.oop5.references.php",
         "https://www.php.net/manual/en/language.oop5.static.php",
         "https://www.php.net/manual/en/language.oop5.visibility.php",
+        "https://www.php.net/manual/en/language.operators.arithmetic.php",
         "https://www.php.net/manual/en/language.operators.assignment.php",
         "https://www.php.net/manual/en/language.operators.bitwise.php",
         "https://www.php.net/manual/en/language.operators.comparison.php",
         "https://www.php.net/manual/en/language.operators.functional.php",
+        "https://www.php.net/manual/en/language.operators.increment.php",
+        "https://www.php.net/manual/en/language.operators.logical.php",
+        "https://www.php.net/manual/en/language.operators.precedence.php",
+        "https://www.php.net/manual/en/language.operators.string.php",
         "https://www.php.net/manual/en/language.references.whatdo.php",
         "https://www.php.net/manual/en/language.types.array.php",
         "https://www.php.net/manual/en/language.types.float.php",
@@ -4223,6 +4661,7 @@
         "https://www.php.net/manual/en/migration81.deprecated.php",
         "https://www.php.net/manual/en/migration81.incompatible.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration83.deprecated.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration84.deprecated.php",
         "https://www.php.net/manual/en/migration84.incompatible.php",
@@ -4305,20 +4744,26 @@
         "objective-feature-arrow-functions",
         "objective-feature-asymmetric-visibility",
         "objective-feature-attributes",
+        "objective-feature-class-declarations",
         "objective-feature-closures",
+        "objective-feature-constants",
         "objective-feature-constructor-promotion",
         "objective-feature-default-variadic-parameters",
         "objective-feature-enums",
         "objective-feature-exceptions",
         "objective-feature-fibers",
+        "objective-feature-function-declarations",
         "objective-feature-generators",
+        "objective-feature-if-else",
         "objective-feature-include-require",
         "objective-feature-interfaces",
+        "objective-feature-loops",
         "objective-feature-magic-methods",
         "objective-feature-match",
         "objective-feature-named-arguments",
         "objective-feature-namespaces",
         "objective-feature-new-in-initializers",
+        "objective-feature-output",
         "objective-feature-override-attribute",
         "objective-feature-property-hooks",
         "objective-feature-readonly",
@@ -4326,8 +4771,10 @@
         "objective-feature-static-variables",
         "objective-feature-strict-types",
         "objective-feature-string-interpolation",
+        "objective-feature-switch",
         "objective-feature-traits",
-        "objective-feature-typed-class-constants"
+        "objective-feature-typed-class-constants",
+        "objective-feature-variables"
       ],
       "required_objective_ids": [
         "objective-feature-abstract-final",
@@ -4335,20 +4782,26 @@
         "objective-feature-arrow-functions",
         "objective-feature-asymmetric-visibility",
         "objective-feature-attributes",
+        "objective-feature-class-declarations",
         "objective-feature-closures",
+        "objective-feature-constants",
         "objective-feature-constructor-promotion",
         "objective-feature-default-variadic-parameters",
         "objective-feature-enums",
         "objective-feature-exceptions",
         "objective-feature-fibers",
+        "objective-feature-function-declarations",
         "objective-feature-generators",
+        "objective-feature-if-else",
         "objective-feature-include-require",
         "objective-feature-interfaces",
+        "objective-feature-loops",
         "objective-feature-magic-methods",
         "objective-feature-match",
         "objective-feature-named-arguments",
         "objective-feature-namespaces",
         "objective-feature-new-in-initializers",
+        "objective-feature-output",
         "objective-feature-override-attribute",
         "objective-feature-property-hooks",
         "objective-feature-readonly",
@@ -4356,24 +4809,44 @@
         "objective-feature-static-variables",
         "objective-feature-strict-types",
         "objective-feature-string-interpolation",
+        "objective-feature-switch",
         "objective-feature-traits",
-        "objective-feature-typed-class-constants"
+        "objective-feature-typed-class-constants",
+        "objective-feature-variables"
       ],
       "optional_objective_ids": [],
       "order_hint": 3,
       "estimated_minutes": null,
       "supporting_materials": [
         "https://www.php.net/manual/en/class.override.php",
+        "https://www.php.net/manual/en/control-structures.alternative-syntax.php",
+        "https://www.php.net/manual/en/control-structures.break.php",
+        "https://www.php.net/manual/en/control-structures.continue.php",
+        "https://www.php.net/manual/en/control-structures.do.while.php",
+        "https://www.php.net/manual/en/control-structures.else.php",
+        "https://www.php.net/manual/en/control-structures.elseif.php",
         "https://www.php.net/manual/en/control-structures.finally.php",
+        "https://www.php.net/manual/en/control-structures.for.php",
+        "https://www.php.net/manual/en/control-structures.foreach.php",
+        "https://www.php.net/manual/en/control-structures.if.php",
         "https://www.php.net/manual/en/control-structures.match.php",
+        "https://www.php.net/manual/en/control-structures.switch.php",
         "https://www.php.net/manual/en/control-structures.throw.php",
         "https://www.php.net/manual/en/control-structures.try-catch.php",
+        "https://www.php.net/manual/en/control-structures.while.php",
+        "https://www.php.net/manual/en/function.echo.php",
         "https://www.php.net/manual/en/function.include.php",
+        "https://www.php.net/manual/en/function.print.php",
         "https://www.php.net/manual/en/function.require.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.arrow.php",
+        "https://www.php.net/manual/en/functions.returning-values.php",
+        "https://www.php.net/manual/en/functions.user-defined.php",
         "https://www.php.net/manual/en/language.attributes.overview.php",
+        "https://www.php.net/manual/en/language.constants.magic.php",
+        "https://www.php.net/manual/en/language.constants.php",
+        "https://www.php.net/manual/en/language.constants.syntax.php",
         "https://www.php.net/manual/en/language.enumerations.backed.php",
         "https://www.php.net/manual/en/language.enumerations.basics.php",
         "https://www.php.net/manual/en/language.enumerations.listing.php",
@@ -4386,6 +4859,7 @@
         "https://www.php.net/manual/en/language.namespaces.rules.php",
         "https://www.php.net/manual/en/language.oop5.abstract.php",
         "https://www.php.net/manual/en/language.oop5.anonymous.php",
+        "https://www.php.net/manual/en/language.oop5.basic.php",
         "https://www.php.net/manual/en/language.oop5.cloning.php",
         "https://www.php.net/manual/en/language.oop5.constants.php",
         "https://www.php.net/manual/en/language.oop5.decon.php",
@@ -4400,6 +4874,7 @@
         "https://www.php.net/manual/en/language.references.whatdo.php",
         "https://www.php.net/manual/en/language.types.declarations.php",
         "https://www.php.net/manual/en/language.types.string.php",
+        "https://www.php.net/manual/en/language.variables.basics.php",
         "https://www.php.net/manual/en/language.variables.scope.php",
         "https://www.php.net/manual/en/migration80.deprecated.php",
         "https://www.php.net/manual/en/migration80.incompatible.php",
@@ -4735,12 +5210,26 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -4889,12 +5378,26 @@
         "objective-concept-psr-15"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5059,12 +5562,26 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5100,12 +5617,26 @@
         "objective-api-json-decode"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5157,12 +5688,26 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5273,12 +5818,26 @@
         "objective-concept-psr-12"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5405,12 +5964,26 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5554,12 +6127,26 @@
         "objective-concept-psr-18"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5719,12 +6306,26 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -5873,12 +6474,26 @@
         "objective-concept-psr-15"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-feature-constants",
+        "objective-feature-output",
         "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-string-operators",
+        "objective-syntax-assignment-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-syntax-ternary",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-null-coalescing",
         "objective-feature-match",
         "objective-syntax-destructuring",
@@ -6040,9 +6655,17 @@
         "module-language-features"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
         "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-null",
+        "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-equality-identity",
         "objective-feature-default-variadic-parameters",
         "objective-type-object",
@@ -6067,9 +6690,17 @@
         "objective-feature-override-attribute"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
         "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-null",
+        "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-equality-identity",
         "objective-feature-default-variadic-parameters",
         "objective-type-object",
@@ -6107,10 +6738,17 @@
         "module-language-features"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
         "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-equality-identity",
         "objective-type-object",
         "objective-type-void",
@@ -6127,10 +6765,17 @@
         "objective-type-dnf"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
         "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-equality-identity",
         "objective-type-object",
         "objective-type-void",
@@ -6160,8 +6805,16 @@
         "module-language-features"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
         "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-feature-default-variadic-parameters",
         "objective-type-object",
@@ -6176,8 +6829,16 @@
         "objective-semantic-closure-binding"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
         "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-semantic-variable-scope",
         "objective-feature-default-variadic-parameters",
         "objective-type-object",
@@ -6206,6 +6867,16 @@
         "module-standard-library"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-type-object",
         "objective-feature-interfaces",
         "objective-type-throwable-hierarchy",
@@ -6215,6 +6886,16 @@
         "objective-semantic-engine-errors-in-8-0"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-type-object",
         "objective-feature-interfaces",
         "objective-type-throwable-hierarchy",
@@ -6233,11 +6914,22 @@
       "proficiency_target": "professional",
       "module_ids": [
         "module-shared-concepts",
+        "module-language-mechanics",
         "module-types",
         "module-language-features",
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-feature-include-require",
         "objective-tool-php-cli",
         "objective-type-object",
@@ -6262,6 +6954,16 @@
         "objective-concept-psr-15"
       ],
       "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-type-scalar",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
         "objective-feature-include-require",
         "objective-tool-php-cli",
         "objective-type-object",
@@ -6289,6 +6991,128 @@
     }
   ],
   "relationships": [
+    {
+      "relationship_id": "requires-feature-variables--syntax-basic",
+      "source_objective_id": "objective-feature-variables",
+      "target_objective_id": "objective-syntax-basic",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Variables are used in statements written inside PHP tags.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-variables-basics",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-constants--feature-variables",
+      "source_objective_id": "objective-feature-constants",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Constants are explained against variables: no $, no variable scope, and no reassignment.",
+      "knowledge_relationship_ref": "66b4d9a6463395e9",
+      "evidence_ids": [
+        "php-manual-constants-syntax"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-output--syntax-basic",
+      "source_objective_id": "objective-feature-output",
+      "target_objective_id": "objective-syntax-basic",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "echo and print are statements inside PHP tags, and <?= is a short tag for echo.",
+      "knowledge_relationship_ref": "b7244028c59f0a29",
+      "evidence_ids": [
+        "php-manual-php-tags",
+        "php-manual-echo"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-arithmetic-operators--type-scalar",
+      "source_objective_id": "objective-syntax-arithmetic-operators",
+      "target_objective_id": "objective-type-scalar",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Arithmetic operates on int and float values.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-arithmetic",
+        "php-manual-division-by-zero-error",
+        "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
+        "php-migration-84-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-string-operators--type-scalar",
+      "source_objective_id": "objective-syntax-string-operators",
+      "target_objective_id": "objective-type-scalar",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Concatenation joins string values.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-precedence",
+        "php-manual-string-operators",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-assignment-operators--syntax-arithmetic-operators",
+      "source_objective_id": "objective-syntax-assignment-operators",
+      "target_objective_id": "objective-syntax-arithmetic-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Combined assignment such as += and *= applies an arithmetic operator.",
+      "knowledge_relationship_ref": "5068c4deef761fc7",
+      "evidence_ids": [
+        "php-manual-assignment"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-assignment-operators--syntax-string-operators",
+      "source_objective_id": "objective-syntax-assignment-operators",
+      "target_objective_id": "objective-syntax-string-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": ".= is the concatenating assignment operator.",
+      "knowledge_relationship_ref": "03e0e050b89f485b",
+      "evidence_ids": [
+        "php-manual-assignment",
+        "php-manual-string-operators"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-comparison-logical-operators--type-scalar",
+      "source_objective_id": "objective-syntax-comparison-logical-operators",
+      "target_objective_id": "objective-type-scalar",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Comparison and logical operators produce and combine bool values.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-comparison",
+        "php-manual-logical",
+        "php-manual-precedence",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-ternary--syntax-comparison-logical-operators",
+      "source_objective_id": "objective-syntax-ternary",
+      "target_objective_id": "objective-syntax-comparison-logical-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A ternary chooses between two values on a condition, usually a comparison.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-comparison",
+        "php-manual-precedence",
+        "php-migration-80-incompatible"
+      ]
+    },
     {
       "relationship_id": "requires-type-array--type-scalar",
       "source_objective_id": "objective-type-array",
@@ -6324,6 +7148,150 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-if-else--syntax-comparison-logical-operators",
+      "source_objective_id": "objective-feature-if-else",
+      "target_objective_id": "objective-syntax-comparison-logical-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An if condition is usually a comparison or a logical expression.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-alternative-syntax",
+        "php-manual-else",
+        "php-manual-elseif",
+        "php-manual-if"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-if-else--semantic-type-juggling",
+      "source_objective_id": "objective-feature-if-else",
+      "target_objective_id": "objective-semantic-type-juggling",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "if converts its condition to bool with the rules for converting to boolean.",
+      "knowledge_relationship_ref": "ba28d2cfd6eb8d2f",
+      "evidence_ids": [
+        "php-manual-if"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-loops--type-array",
+      "source_objective_id": "objective-feature-loops",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "foreach iterates over the keys and values of an array.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-break",
+        "php-manual-continue",
+        "php-manual-do-while",
+        "php-manual-for",
+        "php-manual-foreach",
+        "php-manual-while"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-loops--feature-if-else",
+      "source_objective_id": "objective-feature-loops",
+      "target_objective_id": "objective-feature-if-else",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A loop repeats while a condition holds, and break and continue usually sit inside an if.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-break",
+        "php-manual-continue",
+        "php-manual-do-while",
+        "php-manual-for",
+        "php-manual-foreach",
+        "php-manual-while"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-function-declarations--feature-variables",
+      "source_objective_id": "objective-feature-function-declarations",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Parameters are local variables that receive the arguments, by value unless declared with &.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-function-arguments",
+        "php-manual-returning-values",
+        "php-manual-type-declarations",
+        "php-manual-user-defined-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-function-declarations--feature-if-else",
+      "source_objective_id": "objective-feature-function-declarations",
+      "target_objective_id": "objective-feature-if-else",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A function body is built from the statements and control structures that come before it, and return often sits inside an if.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-function-arguments",
+        "php-manual-returning-values",
+        "php-manual-type-declarations",
+        "php-manual-user-defined-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-function-declarations--feature-loops",
+      "source_objective_id": "objective-feature-function-declarations",
+      "target_objective_id": "objective-feature-loops",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A function body often loops over its input, so loops come before declaring functions.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-function-arguments",
+        "php-manual-returning-values",
+        "php-manual-type-declarations",
+        "php-manual-user-defined-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-class-declarations--feature-function-declarations",
+      "source_objective_id": "objective-feature-class-declarations",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Methods are functions declared inside a class.",
+      "knowledge_relationship_ref": "d9e3b759843ed9d6",
+      "evidence_ids": [
+        "php-manual-classes-basics"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-variable-scope--feature-function-declarations",
+      "source_objective_id": "objective-semantic-variable-scope",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Variable scope is mostly about what a function body can see.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-variable-scope",
+        "php-migration-80-incompatible",
+        "php-migration-81-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-equality-identity--syntax-comparison-logical-operators",
+      "source_objective_id": "objective-semantic-equality-identity",
+      "target_objective_id": "objective-syntax-comparison-logical-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "== and === are read with the other comparison operators.",
+      "knowledge_relationship_ref": "4f10c028a050999f",
+      "evidence_ids": [
+        "php-manual-comparison"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-equality-identity--semantic-type-juggling",
       "source_objective_id": "objective-semantic-equality-identity",
       "target_objective_id": "objective-semantic-type-juggling",
@@ -6336,6 +7304,43 @@
         "php-migration-80-incompatible",
         "php-migration-84-incompatible",
         "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-switch--feature-if-else",
+      "source_objective_id": "objective-feature-switch",
+      "target_objective_id": "objective-feature-if-else",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A switch is equivalent to a series of if and elseif statements on one value.",
+      "knowledge_relationship_ref": "48a64077f319892a",
+      "evidence_ids": [
+        "php-manual-switch"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-switch--semantic-equality-identity",
+      "source_objective_id": "objective-feature-switch",
+      "target_objective_id": "objective-semantic-equality-identity",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "switch compares each case loosely, with ==.",
+      "knowledge_relationship_ref": "6401781d6a532978",
+      "evidence_ids": [
+        "php-manual-switch",
+        "php-manual-comparison"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-null-coalescing--syntax-ternary",
+      "source_objective_id": "objective-syntax-null-coalescing",
+      "target_objective_id": "objective-syntax-ternary",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "?? is read against ?:, which falls back on any falsy value, not only on null.",
+      "knowledge_relationship_ref": "b4741b75e4f37dad",
+      "evidence_ids": [
+        "php-manual-comparison"
       ]
     },
     {
@@ -6364,6 +7369,18 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-match--feature-switch",
+      "source_objective_id": "objective-feature-match",
+      "target_objective_id": "objective-feature-switch",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "match is the strict alternative to switch: it compares with ===, returns a value, and does not fall through.",
+      "knowledge_relationship_ref": "4ec48a97578efacb",
+      "evidence_ids": [
+        "php-manual-match"
+      ]
+    },
+    {
       "relationship_id": "requires-syntax-destructuring--type-array",
       "source_objective_id": "objective-syntax-destructuring",
       "target_objective_id": "objective-type-array",
@@ -6373,6 +7390,19 @@
       "knowledge_relationship_ref": "6fd7f1924c2d3540",
       "evidence_ids": [
         "php-manual-array"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-string-interpolation--feature-variables",
+      "source_objective_id": "objective-feature-string-interpolation",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Double-quoted strings interpolate variables, so variables come first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-string",
+        "php-migration-82-deprecated"
       ]
     },
     {
@@ -6400,6 +7430,31 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-default-variadic-parameters--feature-function-declarations",
+      "source_objective_id": "objective-feature-default-variadic-parameters",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Default and variadic parameters extend a function's parameter list.",
+      "knowledge_relationship_ref": "c946f6f5118ffdaa",
+      "evidence_ids": [
+        "php-manual-user-defined-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-include-require--syntax-basic",
+      "source_objective_id": "objective-feature-include-require",
+      "target_objective_id": "objective-syntax-basic",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An included file is parsed from its own PHP tags, and omitting its closing tag keeps whitespace out of the output.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-include",
+        "php-manual-require"
+      ]
+    },
+    {
       "relationship_id": "requires-stdlib-json--type-array",
       "source_objective_id": "objective-stdlib-json",
       "target_objective_id": "objective-type-array",
@@ -6411,6 +7466,19 @@
         "php-manual-book-json",
         "php-manual-json-installation",
         "php-migration-80-other"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-php-cli--syntax-basic",
+      "source_objective_id": "objective-tool-php-cli",
+      "target_objective_id": "objective-syntax-basic",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The CLI runs a PHP file, so the tags and statements of a file come first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-cli-differences",
+        "php-manual-features-commandline"
       ]
     },
     {
@@ -6537,6 +7605,20 @@
       ]
     },
     {
+      "relationship_id": "requires-type-object--feature-class-declarations",
+      "source_objective_id": "objective-type-object",
+      "target_objective_id": "objective-feature-class-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An object is an instance of a class, created with new.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-object",
+        "php-migration-80-new",
+        "php-migration-82-deprecated"
+      ]
+    },
+    {
       "relationship_id": "requires-type-void--type-null",
       "source_objective_id": "objective-type-void",
       "target_objective_id": "objective-type-null",
@@ -6547,6 +7629,19 @@
       "evidence_ids": [
         "php-manual-type-declarations",
         "php-migration-81-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-void--feature-function-declarations",
+      "source_objective_id": "objective-type-void",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "void is a return type declared on a function.",
+      "knowledge_relationship_ref": "e9c9482e34128ecd",
+      "evidence_ids": [
+        "php-manual-returning-values",
+        "php-manual-type-declarations"
       ]
     },
     {
@@ -6599,6 +7694,18 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-strict-types--feature-function-declarations",
+      "source_objective_id": "objective-feature-strict-types",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "strict_types changes how scalar arguments and return values are checked against a function's declared types.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-numeric-strings--semantic-equality-identity",
       "source_objective_id": "objective-semantic-numeric-strings",
       "target_objective_id": "objective-semantic-equality-identity",
@@ -6624,6 +7731,18 @@
         "php-migration-81-deprecated",
         "php-migration-81-new",
         "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-references--feature-variables",
+      "source_objective_id": "objective-feature-references",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A reference makes a second variable name an alias for the same value, so variables come first.",
+      "knowledge_relationship_ref": "ee08a685abe96350",
+      "evidence_ids": [
+        "php-manual-variables-basics"
       ]
     },
     {
@@ -6701,6 +7820,18 @@
       ]
     },
     {
+      "relationship_id": "requires-semantic-foreach-by-reference--feature-loops",
+      "source_objective_id": "objective-semantic-foreach-by-reference",
+      "target_objective_id": "objective-feature-loops",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "foreach by reference changes how the foreach loop variable is bound.",
+      "knowledge_relationship_ref": "de06253f9d2ba662",
+      "evidence_ids": [
+        "php-manual-foreach"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-foreach-by-reference--feature-references",
       "source_objective_id": "objective-semantic-foreach-by-reference",
       "target_objective_id": "objective-feature-references",
@@ -6726,6 +7857,22 @@
       ]
     },
     {
+      "relationship_id": "requires-feature-named-arguments--feature-function-declarations",
+      "source_objective_id": "objective-feature-named-arguments",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Named arguments pass values by parameter name, so declaring parameters comes first.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-function-arguments",
+        "php-manual-interfaces",
+        "php-migration-80-incompatible",
+        "php-migration-80-new",
+        "php-migration-81-new"
+      ]
+    },
+    {
       "relationship_id": "requires-feature-named-arguments--feature-default-variadic-parameters",
       "source_objective_id": "objective-feature-named-arguments",
       "target_objective_id": "objective-feature-default-variadic-parameters",
@@ -6735,6 +7882,18 @@
       "knowledge_relationship_ref": "6ef68e1486a3b27a",
       "evidence_ids": [
         "php-manual-function-arguments"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-closures--feature-function-declarations",
+      "source_objective_id": "objective-feature-closures",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A closure is a function without a name, written as an expression.",
+      "knowledge_relationship_ref": "44e2ae9d34d7ce3a",
+      "evidence_ids": [
+        "php-manual-anonymous-functions"
       ]
     },
     {
@@ -6774,6 +7933,18 @@
       ]
     },
     {
+      "relationship_id": "requires-semantic-visibility--feature-class-declarations",
+      "source_objective_id": "objective-semantic-visibility",
+      "target_objective_id": "objective-feature-class-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Visibility applies to the properties, methods, and constants a class declares.",
+      "knowledge_relationship_ref": "e82813e6176a2590",
+      "evidence_ids": [
+        "php-manual-visibility"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-visibility--type-object",
       "source_objective_id": "objective-semantic-visibility",
       "target_objective_id": "objective-type-object",
@@ -6783,6 +7954,18 @@
       "knowledge_relationship_ref": null,
       "evidence_ids": [
         "php-manual-visibility"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-constructor-promotion--feature-class-declarations",
+      "source_objective_id": "objective-feature-constructor-promotion",
+      "target_objective_id": "objective-feature-class-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Promotion declares properties from the parameters of a class's __construct().",
+      "knowledge_relationship_ref": "df17418c58b5428a",
+      "evidence_ids": [
+        "php-manual-constructors"
       ]
     },
     {
@@ -8205,20 +9388,26 @@
       "feature-arrow-functions",
       "feature-asymmetric-visibility",
       "feature-attributes",
+      "feature-class-declarations",
       "feature-closures",
+      "feature-constants",
       "feature-constructor-promotion",
       "feature-default-variadic-parameters",
       "feature-enums",
       "feature-exceptions",
       "feature-fibers",
+      "feature-function-declarations",
       "feature-generators",
+      "feature-if-else",
       "feature-include-require",
       "feature-interfaces",
+      "feature-loops",
       "feature-magic-methods",
       "feature-match",
       "feature-named-arguments",
       "feature-namespaces",
       "feature-new-in-initializers",
+      "feature-output",
       "feature-override-attribute",
       "feature-property-hooks",
       "feature-readonly",
@@ -8226,8 +9415,10 @@
       "feature-static-variables",
       "feature-strict-types",
       "feature-string-interpolation",
+      "feature-switch",
       "feature-traits",
       "feature-typed-class-constants",
+      "feature-variables",
       "semantic-array-key-coercion",
       "semantic-clone-and-compare",
       "semantic-closure-binding",
@@ -8252,6 +9443,10 @@
       "stdlib-spl",
       "stdlib-standard",
       "stdlib-uri",
+      "syntax-arithmetic-operators",
+      "syntax-assignment-operators",
+      "syntax-basic",
+      "syntax-comparison-logical-operators",
       "syntax-destructuring",
       "syntax-first-class-callable",
       "syntax-heredoc-nowdoc",
@@ -8260,6 +9455,8 @@
       "syntax-pipe-operator",
       "syntax-spaceship",
       "syntax-spread-unpacking",
+      "syntax-string-operators",
+      "syntax-ternary",
       "tool-composer",
       "tool-opcache",
       "tool-php-cli",
@@ -8284,11 +9481,13 @@
     "excluded_unknown_entity_ids": [],
     "unresolved_knowledge_relationships": [
       "0397cae39236ea15",
+      "03b8b766925770b5",
       "0a910a73c94559f7",
       "1224b5ba66eac537",
       "16ce41715d1764c2",
       "18200dd0f4a4d898",
       "24be6be912d1b69b",
+      "2f0e2ac8235ef61d",
       "3ce46c13ade5e8bc",
       "4eff0a2a989c4df1",
       "581d43c3593dd78e",
@@ -8298,18 +9497,23 @@
       "8d47f34e0d4c4579",
       "93875cee1725fe7d",
       "9d7d0cc21e29e5ac",
+      "9dd4f39809612191",
+      "ae4988282f2f9498",
+      "afd68905a762b969",
+      "b0b8cf715f3b5ede",
       "cbd60cbde8967906",
       "d71d12036c9bd6f3",
       "dd4a9f9c47c78aa1",
       "df7ee34ac9713b4a",
       "e172ba71717755a9",
+      "f65dd32fb903bdfd",
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 152,
+    "denominator": 166,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",
