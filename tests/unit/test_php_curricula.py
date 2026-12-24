@@ -1,4 +1,4 @@
-"""PHP content package layer 4: curricula and competency taxonomy (FEATURE-049)."""
+"""PHP content package layer 4: curricula and competency taxonomy (FEATURE-049, FEATURE-050)."""
 
 from __future__ import annotations
 
@@ -36,8 +36,8 @@ from open_apprentice.knowledge.models import LanguageKnowledge
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 SCRATCH = "php-8-5-curriculum"
 UPGRADE = "php-8-0-to-8-5-upgrade-curriculum"
-VERSION = "0.1.0"
-TAXONOMY = "php-8-5-competencies-1.0.0"
+VERSION = "0.2.0"
+TAXONOMY = "php-8-5-competencies-1.1.0"
 LEVELS = ("beginner", "intermediate", "advanced", "professional")
 RELEASES = ("8.1", "8.2", "8.3", "8.4", "8.5")
 ENGINEERING_ENTITIES = frozenset(
@@ -87,7 +87,7 @@ def _closure(curriculum: Curriculum, seeds: set[str]) -> set[str]:
 def test_l4_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.5.0"
+    assert package.label == "php-content@0.6.0"
     kinds = sorted(item.kind for item in package.files)
     assert kinds == ["curriculum", "curriculum", "knowledge", "snapshot", "taxonomy"]
 
@@ -413,12 +413,8 @@ def test_final_justifications_are_accurate() -> None:
     )
 
 
-def test_final_scope_gap_is_disclosed() -> None:
+def test_l4b_scope_gap_is_closed() -> None:
     description = _curriculum(SCRATCH).description
-    record = (
-        PACKAGE.parents[1] / "docs" / "reviews" / "php-curricula-0.1.0.md"
-    ).read_text("utf-8")
 
-    for text in (description, record):
-        assert "control structures" in text
-        assert "operators" in text
+    assert "does not yet cover" not in description
+    assert "control structures" not in description
