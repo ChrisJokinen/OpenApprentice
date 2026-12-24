@@ -502,3 +502,23 @@ links:
       - tests/unit/test_php_content_package.py
       - plugins/php/tests/test_php_example_runs.py
     status: implemented
+  - feature: FEATURE-051
+    code:
+      - content-packages/php/content-package.json
+      - content-packages/php/assessments/php-scalars-and-juggling-practical-1.0.0.json
+      - content-packages/php/assessments/php-language-basics-practical-1.0.0.json
+      - content-packages/php/assessments/php-comparison-practical-1.0.0.json
+      - content-packages/php/assessments/php-first-scripts-practical-1.0.0.json
+      - content-packages/php/assessments/php-arrays-practical-1.0.0.json
+      - content-packages/php/assessments/php-control-flow-practical-1.0.0.json
+      - content-packages/php/assessments/php-strings-practical-1.0.0.json
+      - content-packages/php/assessments/php-functions-and-closures-practical-1.0.0.json
+      - content-packages/php/assessments/php-type-declarations-practical-1.0.0.json
+      - content-packages/php/assessments/php-classes-and-objects-practical-1.0.0.json
+      - content-packages/php/assessments/php-inheritance-and-contracts-practical-1.0.0.json
+      - content-packages/php/assessments/php-errors-and-exceptions-practical-1.0.0.json
+    tests:
+      - tests/unit/test_php_assessments.py
+      - tests/unit/test_php_content_package.py
+      - tests/unit/test_php_curricula.py
+    status: implemented
