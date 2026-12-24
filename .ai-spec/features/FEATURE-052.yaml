@@ -1,6 +1,6 @@
 id: FEATURE-052
 name: "PHP content package, layer 5b: assessments for the remaining competencies"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-24"
 work_item: WORK-025
@@ -75,7 +75,21 @@ builder_calls: >
   implementation for php-interoperability-interfaces are chosen in the
   plan, each checked to install in the pinned image. Expected durations
   45 to 90 minutes. Taxonomy 1.1.0 remains pending review, so the tests
-  build the profile its approval would yield, as in FEATURE-051.
+  build the profile its approval would yield, as in FEATURE-051. Rulings
+  in implementation: the interoperability packages are psr/log ^3,
+  psr/container ^2, psr/http-message ^2, psr/http-factory ^1.1,
+  psr/http-server-handler ^1, psr/http-server-middleware ^1,
+  psr/http-client ^1, and nyholm/psr7 ^1.8. The optional style-checker,
+  PHPStan, and Psalm verifications are not added, because no command can
+  record such a result (verification run runs only PHPUnit and
+  verification add reads only go test output); the instructions ask for
+  the tool's output in the submitted project, judged by reading. The
+  setup and exceptions limitations are computed from each competency's
+  prerequisite closure. The runtime debugging snippet misreads a
+  memory_limit shorthand, because a failing ini_set of a PHP_INI_PERDIR
+  setting has no code fix; that setting moved to the explanation.
+  SplObjectStorage is used through ArrayAccess, since PHP 8.5 deprecates
+  attach and contains. Durations are 60 to 90 minutes.
 
 acceptance_criteria:
   - id: AC-1
