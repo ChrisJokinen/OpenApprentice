@@ -260,7 +260,7 @@ def test_l4_taxonomy_maps_every_objective() -> None:
 
     validate_taxonomy_document(taxonomy, curriculum, _knowledge())
     assert uncovered_objectives(taxonomy, curriculum) == ()
-    assert 20 <= len(taxonomy.competencies) <= 25
+    assert 20 <= len(taxonomy.competencies) <= 26
     assert taxonomy.review.status == "draft"
     assert (taxonomy.curriculum_id, taxonomy.curriculum_version) == (SCRATCH, VERSION)
     mapped = [

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-0-to-8-5-upgrade-curriculum",
   "name": "PHP 8.0 to 8.5 upgrade curriculum",
-  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.1.0",
+  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.2.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,15 +21,15 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.4.0",
-    "fingerprint": "sha256:12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70",
-    "snapshot_ref": "sha256:12dc3782121c72d3e12b91fb24ff151e28e86d4850c39c3a764f23db45649b70"
+    "metadata_version": "0.6.0",
+    "fingerprint": "sha256:497f5bbb8ff641686ed0cd5418356cd79b33a728b27004dd6105530945e10d9d",
+    "snapshot_ref": "sha256:497f5bbb8ff641686ed0cd5418356cd79b33a728b27004dd6105530945e10d9d"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-23",
     "created_at": "2026-12-23T00:00:00+00:00",
-    "updated_at": "2026-12-23T00:00:00+00:00",
-    "previous_version": null,
+    "updated_at": "2026-12-24T00:00:00Z",
+    "previous_version": "0.1.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
@@ -37,6 +37,135 @@
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
   ],
   "objectives": [
+    {
+      "objective_id": "objective-feature-constants",
+      "title": "Constants: const, define(), and magic constants",
+      "outcome": "Define constants with const and define(), choose between the two, and use magic constants such as __DIR__ and __LINE__.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-constants",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-constants",
+            "php-manual-constants-syntax",
+            "php-manual-magic-constants",
+            "php-migration-80-incompatible",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-arithmetic-operators",
+      "title": "Arithmetic operators",
+      "outcome": "Compute with +, -, *, /, %, and **, and predict when / gives a float, the sign of %, and what dividing by zero does.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-arithmetic-operators",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-arithmetic",
+            "php-manual-division-by-zero-error",
+            "php-migration-80-incompatible",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-assignment-operators",
+      "title": "Assignment, combined assignment, and ++/--",
+      "outcome": "Write assignments, combined assignments such as += and ??=, and ++ and --, and explain the difference between $i++ and ++$i.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-assignment-operators",
+          "entity_kind": "syntax",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-assignment",
+            "php-manual-increment",
+            "php-migration-83-deprecated",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-arithmetic-operators"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-switch",
+      "title": "switch",
+      "outcome": "Write switch statements with break and default, and explain loose comparison and fall-through.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-switch",
+          "entity_kind": "feature",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-switch",
+            "php-migration-85-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-equality-identity"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-class-declarations",
+      "title": "Class declarations: properties, methods, and new",
+      "outcome": "Declare a class with properties, a constructor, and methods, create objects with new, and use $this inside methods.",
+      "proficiency_level": "beginner",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-class-declarations",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-classes-basics",
+            "php-manual-constructors",
+            "php-manual-properties",
+            "php-migration-82-deprecated",
+            "php-migration-84-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
     {
       "objective_id": "objective-type-null",
       "title": "null",
@@ -110,7 +239,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-class-declarations"
+      ],
       "estimated_minutes": null
     },
     {
@@ -705,7 +836,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-class-declarations"
+      ],
       "estimated_minutes": null
     },
     {
@@ -1918,6 +2051,8 @@
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
         "objective-syntax-destructuring",
         "objective-syntax-first-class-callable",
         "objective-syntax-pipe-operator",
@@ -1949,7 +2084,9 @@
         "objective-feature-anonymous-classes",
         "objective-feature-asymmetric-visibility",
         "objective-feature-attributes",
+        "objective-feature-class-declarations",
         "objective-feature-closures",
+        "objective-feature-constants",
         "objective-feature-constructor-promotion",
         "objective-feature-default-variadic-parameters",
         "objective-feature-enums",
@@ -1964,6 +2101,7 @@
         "objective-feature-readonly",
         "objective-feature-static-variables",
         "objective-feature-string-interpolation",
+        "objective-feature-switch",
         "objective-feature-traits",
         "objective-feature-typed-class-constants"
       ]
@@ -2052,6 +2190,8 @@
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
         "objective-syntax-destructuring",
         "objective-syntax-first-class-callable",
         "objective-syntax-pipe-operator",
@@ -2066,6 +2206,8 @@
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
         "objective-syntax-destructuring",
         "objective-syntax-first-class-callable",
         "objective-syntax-pipe-operator",
@@ -2075,6 +2217,7 @@
       "order_hint": 1,
       "estimated_minutes": null,
       "supporting_materials": [
+        "https://www.php.net/manual/en/class.divisionbyzeroerror.php",
         "https://www.php.net/manual/en/closure.bind.php",
         "https://www.php.net/manual/en/control-structures.foreach.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
@@ -2083,9 +2226,12 @@
         "https://www.php.net/manual/en/language.error-handling.diagnostic.php",
         "https://www.php.net/manual/en/language.oop5.cloning.php",
         "https://www.php.net/manual/en/language.oop5.object-comparison.php",
+        "https://www.php.net/manual/en/language.operators.arithmetic.php",
+        "https://www.php.net/manual/en/language.operators.assignment.php",
         "https://www.php.net/manual/en/language.operators.bitwise.php",
         "https://www.php.net/manual/en/language.operators.comparison.php",
         "https://www.php.net/manual/en/language.operators.functional.php",
+        "https://www.php.net/manual/en/language.operators.increment.php",
         "https://www.php.net/manual/en/language.types.array.php",
         "https://www.php.net/manual/en/language.types.float.php",
         "https://www.php.net/manual/en/language.types.integer.php",
@@ -2095,6 +2241,7 @@
         "https://www.php.net/manual/en/migration81.deprecated.php",
         "https://www.php.net/manual/en/migration81.incompatible.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration83.deprecated.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration84.deprecated.php",
         "https://www.php.net/manual/en/migration84.incompatible.php",
@@ -2163,7 +2310,9 @@
         "objective-feature-anonymous-classes",
         "objective-feature-asymmetric-visibility",
         "objective-feature-attributes",
+        "objective-feature-class-declarations",
         "objective-feature-closures",
+        "objective-feature-constants",
         "objective-feature-constructor-promotion",
         "objective-feature-default-variadic-parameters",
         "objective-feature-enums",
@@ -2178,6 +2327,7 @@
         "objective-feature-readonly",
         "objective-feature-static-variables",
         "objective-feature-string-interpolation",
+        "objective-feature-switch",
         "objective-feature-traits",
         "objective-feature-typed-class-constants"
       ],
@@ -2186,7 +2336,9 @@
         "objective-feature-anonymous-classes",
         "objective-feature-asymmetric-visibility",
         "objective-feature-attributes",
+        "objective-feature-class-declarations",
         "objective-feature-closures",
+        "objective-feature-constants",
         "objective-feature-constructor-promotion",
         "objective-feature-default-variadic-parameters",
         "objective-feature-enums",
@@ -2201,6 +2353,7 @@
         "objective-feature-readonly",
         "objective-feature-static-variables",
         "objective-feature-string-interpolation",
+        "objective-feature-switch",
         "objective-feature-traits",
         "objective-feature-typed-class-constants"
       ],
@@ -2209,9 +2362,13 @@
       "estimated_minutes": null,
       "supporting_materials": [
         "https://www.php.net/manual/en/class.override.php",
+        "https://www.php.net/manual/en/control-structures.switch.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/language.attributes.overview.php",
+        "https://www.php.net/manual/en/language.constants.magic.php",
+        "https://www.php.net/manual/en/language.constants.php",
+        "https://www.php.net/manual/en/language.constants.syntax.php",
         "https://www.php.net/manual/en/language.enumerations.backed.php",
         "https://www.php.net/manual/en/language.enumerations.basics.php",
         "https://www.php.net/manual/en/language.enumerations.listing.php",
@@ -2222,6 +2379,7 @@
         "https://www.php.net/manual/en/language.namespaces.rules.php",
         "https://www.php.net/manual/en/language.oop5.abstract.php",
         "https://www.php.net/manual/en/language.oop5.anonymous.php",
+        "https://www.php.net/manual/en/language.oop5.basic.php",
         "https://www.php.net/manual/en/language.oop5.cloning.php",
         "https://www.php.net/manual/en/language.oop5.constants.php",
         "https://www.php.net/manual/en/language.oop5.decon.php",
@@ -2419,11 +2577,16 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-feature-constants",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-destructuring",
         "objective-feature-string-interpolation",
         "objective-feature-default-variadic-parameters",
@@ -2494,11 +2657,16 @@
         "objective-api-unserialize"
       ],
       "required_objective_ids": [
+        "objective-feature-constants",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-destructuring",
         "objective-feature-string-interpolation",
         "objective-feature-default-variadic-parameters",
@@ -2583,6 +2751,7 @@
         "module-standard-library"
       ],
       "objective_ids": [
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -2613,6 +2782,7 @@
         "objective-feature-new-in-initializers"
       ],
       "required_objective_ids": [
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -2657,6 +2827,7 @@
         "module-standard-library"
       ],
       "objective_ids": [
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-semantic-variable-scope",
         "objective-feature-string-interpolation",
@@ -2680,6 +2851,7 @@
         "objective-api-random-randomizer"
       ],
       "required_objective_ids": [
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-semantic-variable-scope",
         "objective-feature-string-interpolation",
@@ -2717,6 +2889,9 @@
         "module-standard-library"
       ],
       "objective_ids": [
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-variable-scope",
@@ -2745,6 +2920,9 @@
         "objective-api-unserialize"
       ],
       "required_objective_ids": [
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-variable-scope",
@@ -2787,6 +2965,8 @@
         "module-standard-library"
       ],
       "objective_ids": [
+        "objective-syntax-arithmetic-operators",
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2814,6 +2994,8 @@
         "objective-api-unserialize"
       ],
       "required_objective_ids": [
+        "objective-syntax-arithmetic-operators",
+        "objective-feature-class-declarations",
         "objective-type-null",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2857,10 +3039,15 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-feature-constants",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-feature-class-declarations",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-destructuring",
         "objective-api-sprintf",
         "objective-api-array-key-exists",
@@ -2895,10 +3082,15 @@
         "objective-tool-opcache"
       ],
       "required_objective_ids": [
+        "objective-feature-constants",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-assignment-operators",
+        "objective-feature-class-declarations",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-semantic-equality-identity",
+        "objective-feature-switch",
         "objective-syntax-destructuring",
         "objective-api-sprintf",
         "objective-api-array-key-exists",
@@ -2937,6 +3129,18 @@
   ],
   "relationships": [
     {
+      "relationship_id": "requires-syntax-assignment-operators--syntax-arithmetic-operators",
+      "source_objective_id": "objective-syntax-assignment-operators",
+      "target_objective_id": "objective-syntax-arithmetic-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Combined assignment such as += and *= applies an arithmetic operator.",
+      "knowledge_relationship_ref": "5068c4deef761fc7",
+      "evidence_ids": [
+        "php-manual-assignment"
+      ]
+    },
+    {
       "relationship_id": "requires-semantic-equality-identity--semantic-type-juggling",
       "source_objective_id": "objective-semantic-equality-identity",
       "target_objective_id": "objective-semantic-type-juggling",
@@ -2949,6 +3153,19 @@
         "php-migration-80-incompatible",
         "php-migration-84-incompatible",
         "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-switch--semantic-equality-identity",
+      "source_objective_id": "objective-feature-switch",
+      "target_objective_id": "objective-semantic-equality-identity",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "switch compares each case loosely, with ==.",
+      "knowledge_relationship_ref": "6401781d6a532978",
+      "evidence_ids": [
+        "php-manual-switch",
+        "php-manual-comparison"
       ]
     },
     {
@@ -2974,6 +3191,20 @@
       "evidence_ids": [
         "php-manual-fn-array-key-exists",
         "php-migration-85-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-object--feature-class-declarations",
+      "source_objective_id": "objective-type-object",
+      "target_objective_id": "objective-feature-class-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An object is an instance of a class, created with new.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-object",
+        "php-migration-80-new",
+        "php-migration-82-deprecated"
       ]
     },
     {
@@ -3095,6 +3326,18 @@
       "knowledge_relationship_ref": "b7499ac63e3b6854",
       "evidence_ids": [
         "php-manual-first-class-callable"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-constructor-promotion--feature-class-declarations",
+      "source_objective_id": "objective-feature-constructor-promotion",
+      "target_objective_id": "objective-feature-class-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Promotion declares properties from the parameters of a class's __construct().",
+      "knowledge_relationship_ref": "df17418c58b5428a",
+      "evidence_ids": [
+        "php-manual-constructors"
       ]
     },
     {
@@ -3620,7 +3863,9 @@
       "feature-anonymous-classes",
       "feature-asymmetric-visibility",
       "feature-attributes",
+      "feature-class-declarations",
       "feature-closures",
+      "feature-constants",
       "feature-constructor-promotion",
       "feature-default-variadic-parameters",
       "feature-enums",
@@ -3635,6 +3880,7 @@
       "feature-readonly",
       "feature-static-variables",
       "feature-string-interpolation",
+      "feature-switch",
       "feature-traits",
       "feature-typed-class-constants",
       "semantic-array-key-coercion",
@@ -3649,6 +3895,8 @@
       "stdlib-pdo",
       "stdlib-random",
       "stdlib-uri",
+      "syntax-arithmetic-operators",
+      "syntax-assignment-operators",
       "syntax-destructuring",
       "syntax-first-class-callable",
       "syntax-pipe-operator",
@@ -3667,33 +3915,40 @@
     "excluded_unknown_entity_ids": [],
     "unresolved_knowledge_relationships": [
       "0397cae39236ea15",
+      "03b8b766925770b5",
+      "03e0e050b89f485b",
       "16ce41715d1764c2",
       "18200dd0f4a4d898",
       "1fbd60e0a344047c",
       "24be6be912d1b69b",
       "3ce46c13ade5e8bc",
+      "44e2ae9d34d7ce3a",
+      "48a64077f319892a",
       "4dba3388e528f32d",
       "5174f13648ee5c29",
       "581d43c3593dd78e",
       "596af0983c7cd7c1",
       "63328aa11c0e4ab5",
       "639c232dba177357",
+      "66b4d9a6463395e9",
       "6ac1441041a67ded",
       "8a24c7a1f4b2b6d2",
       "8d47f34e0d4c4579",
       "93875cee1725fe7d",
+      "b0b8cf715f3b5ede",
       "bc3e30ca2f146338",
       "cbd60cbde8967906",
+      "d9e3b759843ed9d6",
       "dd4a9f9c47c78aa1",
       "df7ee34ac9713b4a",
       "e172ba71717755a9",
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 73,
+    "denominator": 78,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21 and 2026-12-22; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",
