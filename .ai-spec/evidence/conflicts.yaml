@@ -241,3 +241,23 @@ conflicts:
     question: Q-081
     resolution: "The developer kept Q-080: the scan leaves out competency/profile.json and assessments/definitions/, and Q-081 is narrowed to say so."
     resolved_on: "2026-12-17"
+
+  - id: C-013
+    topic: PHP competencies that assume classes without the prerequisite
+    documented: "php-8-5-competencies 1.1.0 (pending maintainer review) lists php-first-scripts and php-functions-and-closures as the prerequisites of php-namespaces-and-autoloading, so neither it nor php-coding-standards, php-composer, or php-testing-and-static-analysis has php-classes-and-objects in its prerequisite closure."
+    observed: >-
+      Autoloading loads classes, PSR-1 and PSR-12 govern class layout, a
+      Composer package and a PHPUnit test are built from classes, and their
+      FEATURE-052 assessments ask the learner to write classes. Found by the
+      FEATURE-052 final review. The assessments state it in a limitation
+      ("Classes are taught in php-classes-and-objects, which is not a
+      prerequisite of this one in taxonomy 1.1.0 ..."); the taxonomy is not
+      changed.
+    evidence:
+      - content-packages/php/taxonomies/php-8-5-competencies-1.1.0.json
+      - content-packages/php/assessments/php-namespaces-and-autoloading-practical-1.0.0.json
+      - tests/unit/test_php_assessments_rest.py
+    confidence: confirmed
+    severity: low
+    proposed_outcome: update-spec
+    status: open

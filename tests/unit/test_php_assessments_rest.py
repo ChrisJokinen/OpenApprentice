@@ -354,3 +354,79 @@ def test_rest_debug_inputs_not_in_implement_cases(competency_id: str) -> None:
     for phrase in GIVEAWAYS[competency_id]:
         assert phrase not in text, phrase
     assert "&$" not in _task(competency_id, "debug") or competency_id == REFERENCES
+
+
+# Final review (FEATURE-052).
+
+CLASSES = "php-classes-and-objects"
+WRITES_CLASS = re.compile(r"\bclass (?!extends\b|that\b|with\b)[A-Za-z_]")
+
+
+def _rubric(competency_id: str, criterion_id: str) -> str:
+    return " ".join(
+        indicator
+        for criterion in _assessment(competency_id).plan.rubric
+        if criterion.criterion_id == criterion_id
+        for indicator in criterion.observable_indicators
+    )
+
+
+@pytest.mark.parametrize("competency_id", REST)
+def test_final_classes_limitation_follows_the_prerequisites(competency_id: str) -> None:
+    writes = bool(WRITES_CLASS.search(_instructions(competency_id)))
+    expected = writes and CLASSES not in _closure(competency_id)
+    assert (CLASSES in _limitations(competency_id)) == expected
+
+
+def test_final_classes_limitation_covers_the_four() -> None:
+    for competency_id in (
+        "php-namespaces-and-autoloading",
+        "php-coding-standards",
+        "php-composer",
+        "php-testing-and-static-analysis",
+    ):
+        assert CLASSES in _limitations(competency_id), competency_id
+
+
+def test_final_composer_validate_needs_description_and_license() -> None:
+    first = _assessment("php-composer").instructions[0]
+    assert "`description`" in first
+    assert "`license`" in first
+
+
+def test_final_phpstan_levels_are_exact() -> None:
+    indicators = _rubric("php-testing-and-static-analysis", "explanation")
+    assert "at level 8 reports the missing value type and the unknown offsets" not in (
+        indicators
+    )
+    assert "level 10" in indicators
+    assert "since PHPUnit 10 they must" not in indicators
+
+
+def test_final_psr1_names_no_property_rule() -> None:
+    assert "properties follow the PSR-1" not in _rubric(
+        "php-coding-standards", "implementation"
+    )
+
+
+def test_final_psalm_is_named_as_not_required() -> None:
+    last = _assessment("php-testing-and-static-analysis").plan.limitations[-1]
+    assert "running Psalm" in last
+
+
+def test_final_learner_facing_fixes() -> None:
+    assert not re.search(r"\bmutable\b", _instructions("php-dates-and-times"))
+    assert "Linux container" in _task("php-namespaces-and-autoloading", "debug")
+    assert "-d opcache.enable=1" in _instructions("php-runtime-and-configuration")
+    runtime = _rubric("php-runtime-and-configuration", "explanation")
+    assert "logs errors instead" not in runtime
+    for competency_id, name in (
+        ("php-coding-standards", "phpcs.txt"),
+        ("php-testing-and-static-analysis", "phpstan.txt"),
+    ):
+        source = next(
+            item.description
+            for item in _assessment(competency_id).plan.evidence_requirements
+            if item.requirement_id == "source"
+        )
+        assert name in source, competency_id

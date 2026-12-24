@@ -89,7 +89,14 @@ builder_calls: >
   memory_limit shorthand, because a failing ini_set of a PHP_INI_PERDIR
   setting has no code fix; that setting moved to the explanation.
   SplObjectStorage is used through ArrayAccess, since PHP 8.5 deprecates
-  attach and contains. Durations are 60 to 90 minutes.
+  attach and contains. Durations are 60 to 90 minutes. The final review
+  added a classes limitation where a definition has the learner write or
+  use a class and php-classes-and-objects is not in the prerequisite
+  closure (namespaces, coding standards, Composer, testing; conflict
+  C-013 proposes the taxonomy change for the maintainer). For Composer,
+  whose prerequisites do not include testing, the learner writes
+  composer.json, and the phpunit.xml and test-class shape are given, as
+  the closure rule requires; testing gives no setup at all.
 
 acceptance_criteria:
   - id: AC-1

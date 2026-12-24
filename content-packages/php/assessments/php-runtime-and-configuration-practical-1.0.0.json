@@ -22,7 +22,7 @@
     "Do not assume php.ini defaults: read the values your code depends on with ini_get.",
     "In `src/runtime.php`, write `function runningUnder(): string`, which returns PHP_SAPI.",
     "Write `function piWithPrecision(int $digits): string`. It saves the current `precision` setting with ini_get, sets it to `$digits` with ini_set, converts M_PI to a string, restores the saved setting, and returns the string.",
-    "Write `bin/opcache.php`, a script that prints `var_export(opcache_get_status(false) !== false)` followed by PHP_EOL, so it prints true only when OPcache is caching this script. In a test, run it with exec, PHP_BINARY, and the option `-d opcache.enable_cli=1`, then with `-d opcache.enable_cli=0`.",
+    "Write `bin/opcache.php`, a script that prints `var_export(opcache_get_status(false) !== false)` followed by PHP_EOL, so it prints true only when OPcache is caching this script. In a test, run it with exec, PHP_BINARY, and the options `-d opcache.enable=1 -d opcache.enable_cli=1`, then with `-d opcache.enable=1 -d opcache.enable_cli=0`, so the result does not depend on your php.ini.",
     "Write PHPUnit tests in `tests/` that include at least these cases: runningUnder() is 'cli'; piWithPrecision(5) is '3.1416', and ini_get('precision') afterwards equals its value before the call; bin/opcache.php prints true with opcache.enable_cli=1 and false with opcache.enable_cli=0. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
@@ -204,7 +204,7 @@
           "Names `php --ini` or php_ini_loaded_file as ways to find the loaded php.ini, and that each SAPI can load a different one.",
           "States that upload_max_filesize is PHP_INI_PERDIR, so ini_set at run time fails and returns false, and it can be set only in php.ini, .user.ini, server configuration such as .htaccess, or with `-d`.",
           "States that OPcache keeps compiled scripts in shared memory so later requests skip compilation, and that opcache.enable_cli is 0 by default because a CLI process compiles once and exits.",
-          "States that the production file turns display_errors off and logs errors instead, while the development file shows them."
+          "States that php.ini-production turns display_errors off, so errors reach only the log, while php.ini-development displays them, and that the files differ in other settings such as zend.assertions."
         ],
         "evidence_requirement_ids": [
           "explanation"

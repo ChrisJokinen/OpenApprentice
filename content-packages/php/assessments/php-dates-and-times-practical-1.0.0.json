@@ -3,7 +3,7 @@
   "assessment_id": "php-dates-and-times-practical",
   "version": "1.0.0",
   "name": "Dates and times: due dates and meetings",
-  "description": "Add intervals, find month ends and ages, convert between time zones, format durations, change a mutable clock on purpose, explain dates and times in PHP, and fix a week range that changes its own start.",
+  "description": "Add intervals, find month ends and ages, convert between time zones, format durations, move a clock forward on purpose, explain dates and times in PHP, and fix a week range that changes its own start.",
   "assessment_types": [
     "practical_implementation",
     "debugging",
@@ -25,7 +25,7 @@
     "Write `function age(string $birth, string $today): int`, the whole years between the dates.",
     "Write `function meetingIn(string $local, string $fromZone, string $toZone): string`. It reads the local time in the first zone and returns it in the second zone as 'Y-m-d H:i'.",
     "Write `function duration(string $start, string $end): string`, formatted with `'%a days, %h hours'`.",
-    "Write `function advance(\\DateTime $clock, string $interval): void`, which moves the given mutable `\\DateTime` forward by the interval, such as 'PT90M'.",
+    "Write `function advance(\\DateTime $clock, string $interval): void`, which moves the given `\\DateTime` forward by the interval, such as 'PT90M'.",
     "Write PHPUnit tests in `tests/` that include at least these cases: dueDate('2026-12-24', 10) is '2027-01-03'; monthEnd('2028-02-10') is '2028-02-29'; age('2000-02-29', '2026-02-28') is 25; meetingIn('2026-07-01 09:00', 'America/New_York', 'Europe/London') is '2026-07-01 14:00'; duration('2026-03-07 12:00', '2026-03-09 18:30') is '2 days, 6 hours'; advance by 'PT90M' moves 2026-01-01 00:00 to 01:30. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."

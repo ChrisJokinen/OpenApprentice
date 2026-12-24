@@ -70,7 +70,7 @@
       },
       {
         "task_id": "debug",
-        "description": "Before running it, predict what `new \\Practice\\Http\\Client()` does on Linux. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\nWith PSR-4 autoloading of `Practice\\` from `src/`, this class is saved as `src/Http/client.php`:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice\\Http;\n\nfinal class Client\n{\n    public function get(string $url): string\n    {\n        return \"GET {$url}\";\n    }\n}\n```\n\nand a test calls `(new \\Practice\\Http\\Client())->get('/')`.",
+        "description": "Before running it, predict what `new \\Practice\\Http\\Client()` does on Linux. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\nWith PSR-4 autoloading of `Practice\\` from `src/`, this class is saved as `src/Http/client.php`:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice\\Http;\n\nfinal class Client\n{\n    public function get(string $url): string\n    {\n        return \"GET {$url}\";\n    }\n}\n```\n\nand a test calls `(new \\Practice\\Http\\Client())->get('/')`. On macOS or Windows, whose default file systems ignore case, run it in a Linux container; `apprentice assessment verification run` runs your tests in one.",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -227,6 +227,7 @@
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
       "Composer and PHPUnit are taught in other competencies (php-composer, php-testing-and-static-analysis), neither of them a prerequisite of this one, so the setup, the test-class shape, and expectException are given in the instructions.",
+      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
       "The tasks do not exercise several namespaces in one file, the `namespace\\` operator, or the order in which several autoloaders run."
     ],
     "human_review_reason": null

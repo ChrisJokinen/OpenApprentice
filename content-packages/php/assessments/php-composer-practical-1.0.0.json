@@ -16,7 +16,7 @@
   ],
   "difficulty": "intermediate",
   "instructions": [
-    "Write `composer.json` for a library named `practice/units`. In `require`, put `\"php\": \"^8.5\"` and `composer/semver` at `^3.4`; in `require-dev`, `phpunit/phpunit` at `^13`. Autoload the namespace `Practice\\Units` from `src/` with PSR-4 and the file `src/helpers.php` with files autoloading, and autoload the namespace `Practice\\Units\\Tests` from `tests/` in `autoload-dev`. Add a script named `test` that runs `phpunit`.",
+    "Write `composer.json` for a library named `practice/units`, with a `description` and a `license`, such as \"MIT\", which `composer validate` requires of a package. In `require`, put `\"php\": \"^8.5\"` and `composer/semver` at `^3.4`; in `require-dev`, `phpunit/phpunit` at `^13`. Autoload the namespace `Practice\\Units` from `src/` with PSR-4 and the file `src/helpers.php` with files autoloading, and autoload the namespace `Practice\\Units\\Tests` from `tests/` in `autoload-dev`. Add a script named `test` that runs `phpunit`.",
     "Run `composer install`, which writes composer.lock and vendor/. Keep composer.lock: the sandbox installs exactly what it lists. `composer validate` should report no errors.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`. Put the class and functions in the namespace `Practice\\Units` and the tests in `Practice\\Units\\Tests`.",
@@ -231,6 +231,7 @@
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
       "PHPUnit is taught in php-testing-and-static-analysis, which is not a prerequisite of this one, so the phpunit.xml, the test-class shape, and expectException are given in the instructions.",
+      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
       "The tasks do not exercise publishing on Packagist, custom repositories, plugins, or script events."
     ],
     "human_review_reason": null

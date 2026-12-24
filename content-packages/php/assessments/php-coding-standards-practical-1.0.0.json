@@ -94,7 +94,7 @@
     "evidence_requirements": [
       {
         "requirement_id": "source",
-        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, composer.lock, and phpcs.txt.",
         "accepted_kinds": [
           "source_reference"
         ],
@@ -144,7 +144,7 @@
         "dimension": "implementation",
         "observable_indicators": [
           "StockItem is in `src/Inventory/StockItem.php` with the namespace `Practice\\Inventory`.",
-          "The constant, methods, and properties follow the PSR-1 names and have declared visibility and types.",
+          "The class name, the constant, and the methods follow PSR-1's naming rules, and every property and method has declared visibility and a type.",
           "phpcs.txt shows no problems for src and tests.",
           "PHPUnit passes, and the behaviour matches the original class."
         ],
@@ -227,6 +227,7 @@
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
       "Composer and PHPUnit are taught in other competencies (php-composer, php-testing-and-static-analysis), neither of them a prerequisite of this one, so the setup, the test-class shape, and expectException are given in the instructions.",
+      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
       "phpcs.txt is judged by reading: the sandbox does not run PHP_CodeSniffer, and no command records its result as a verification.",
       "The tasks do not exercise the newer rules of PER Coding Style, automatic fixing, or PSR-12's rules for traits and closures in detail."
     ],

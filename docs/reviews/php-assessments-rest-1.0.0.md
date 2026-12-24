@@ -37,7 +37,7 @@ final review and pull request review. They ship as `review_required`
   - `apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.
   - One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.
 
-Each definition then states which setup it gives because its prerequisites do not teach it, computed from the taxonomy: the full layer 5a note when none of Composer, PHPUnit, and namespaces is a prerequisite, a shorter one when some are, and none for testing and static analysis. Definitions whose instructions name an exception that no prerequisite teaches say so. Coding standards and testing add that phpcs.txt and phpstan.txt are judged by reading.
+Each definition then states which setup it gives because its prerequisites do not teach it, computed from the taxonomy: the full layer 5a note when none of Composer, PHPUnit, and namespaces is a prerequisite, a shorter one when some are, and none for testing and static analysis. Definitions whose instructions name an exception that no prerequisite teaches say so. Definitions that have the learner write or use classes without php-classes-and-objects among their prerequisites (namespaces, coding standards, Composer, and testing) say so too; conflict C-013 asks whether the taxonomy should add that prerequisite. Coding standards and testing add that phpcs.txt and phpstan.txt are judged by reading.
 
 Optional verifications for PHP_CodeSniffer, PHPStan, and Psalm were left out: FEATURE-052 allows them, but no command can record such a result (`assessment verification run` runs only PHPUnit, and `verification add` reads only `go test` output), so the instructions ask for the tool's output in the project instead.
 
@@ -169,7 +169,7 @@ final class Client
 }
 ```
 
-and a test calls `(new \Practice\Http\Client())->get('/')`.
+and a test calls `(new \Practice\Http\Client())->get('/')`. On macOS or Windows, whose default file systems ignore case, run it in a Linux container; `apprentice assessment verification run` runs your tests in one.
 
 Explanation task:
 
@@ -199,6 +199,7 @@ Rubric, every criterion required:
 Limitations for this definition:
 
 - Composer and PHPUnit are taught in other competencies (php-composer, php-testing-and-static-analysis), neither of them a prerequisite of this one, so the setup, the test-class shape, and expectException are given in the instructions.
+- Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.
 - The tasks do not exercise several namespaces in one file, the `namespace\` operator, or the order in which several autoloaders run.
 
 ## Runtime and configuration: reading the PHP setup
@@ -212,7 +213,7 @@ Instructions after the shared setup:
 - Do not assume php.ini defaults: read the values your code depends on with ini_get.
 - In `src/runtime.php`, write `function runningUnder(): string`, which returns PHP_SAPI.
 - Write `function piWithPrecision(int $digits): string`. It saves the current `precision` setting with ini_get, sets it to `$digits` with ini_set, converts M_PI to a string, restores the saved setting, and returns the string.
-- Write `bin/opcache.php`, a script that prints `var_export(opcache_get_status(false) !== false)` followed by PHP_EOL, so it prints true only when OPcache is caching this script. In a test, run it with exec, PHP_BINARY, and the option `-d opcache.enable_cli=1`, then with `-d opcache.enable_cli=0`.
+- Write `bin/opcache.php`, a script that prints `var_export(opcache_get_status(false) !== false)` followed by PHP_EOL, so it prints true only when OPcache is caching this script. In a test, run it with exec, PHP_BINARY, and the options `-d opcache.enable=1 -d opcache.enable_cli=1`, then with `-d opcache.enable=1 -d opcache.enable_cli=0`, so the result does not depend on your php.ini.
 - Write PHPUnit tests in `tests/` that include at least these cases: runningUnder() is 'cli'; piWithPrecision(5) is '3.1416', and ini_get('precision') afterwards equals its value before the call; bin/opcache.php prints true with opcache.enable_cli=1 and false with opcache.enable_cli=0. Each test file starts with `use PHPUnit\Framework\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
@@ -256,7 +257,7 @@ Rubric, every criterion required:
   - Names `php --ini` or php_ini_loaded_file as ways to find the loaded php.ini, and that each SAPI can load a different one.
   - States that upload_max_filesize is PHP_INI_PERDIR, so ini_set at run time fails and returns false, and it can be set only in php.ini, .user.ini, server configuration such as .htaccess, or with `-d`.
   - States that OPcache keeps compiled scripts in shared memory so later requests skip compilation, and that opcache.enable_cli is 0 by default because a CLI process compiles once and exits.
-  - States that the production file turns display_errors off and logs errors instead, while the development file shows them.
+  - States that php.ini-production turns display_errors off, so errors reach only the log, while php.ini-development displays them, and that the files differ in other settings such as zend.assertions.
 
 Limitations for this definition:
 
@@ -536,7 +537,7 @@ Limitations for this definition:
 
 ## Dates and times: due dates and meetings
 
-`php-dates-and-times-practical` for `php-dates-and-times`. Add intervals, find month ends and ages, convert between time zones, format durations, change a mutable clock on purpose, explain dates and times in PHP, and fix a week range that changes its own start.
+`php-dates-and-times-practical` for `php-dates-and-times`. Add intervals, find month ends and ages, convert between time zones, format durations, move a clock forward on purpose, explain dates and times in PHP, and fix a week range that changes its own start.
 
 Objectives: `objective-stdlib-date`, `objective-api-datetimeimmutable`, `objective-api-datetime`, `objective-api-dateinterval`.
 
@@ -548,7 +549,7 @@ Instructions after the shared setup:
 - Write `function age(string $birth, string $today): int`, the whole years between the dates.
 - Write `function meetingIn(string $local, string $fromZone, string $toZone): string`. It reads the local time in the first zone and returns it in the second zone as 'Y-m-d H:i'.
 - Write `function duration(string $start, string $end): string`, formatted with `'%a days, %h hours'`.
-- Write `function advance(\DateTime $clock, string $interval): void`, which moves the given mutable `\DateTime` forward by the interval, such as 'PT90M'.
+- Write `function advance(\DateTime $clock, string $interval): void`, which moves the given `\DateTime` forward by the interval, such as 'PT90M'.
 - Write PHPUnit tests in `tests/` that include at least these cases: dueDate('2026-12-24', 10) is '2027-01-03'; monthEnd('2028-02-10') is '2028-02-29'; age('2000-02-29', '2026-02-28') is 25; meetingIn('2026-07-01 09:00', 'America/New_York', 'Europe/London') is '2026-07-01 14:00'; duration('2026-03-07 12:00', '2026-03-09 18:30') is '2 days, 6 hours'; advance by 'PT90M' moves 2026-01-01 00:00 to 01:30. Each test file starts with `use PHPUnit\Framework\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.
 - Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.
 - Complete the debugging and explanation tasks.
@@ -856,7 +857,7 @@ Rubric, every criterion required:
 
 - **implementation** (implementation): Code that follows the standards.
   - StockItem is in `src/Inventory/StockItem.php` with the namespace `Practice\Inventory`.
-  - The constant, methods, and properties follow the PSR-1 names and have declared visibility and types.
+  - The class name, the constant, and the methods follow PSR-1's naming rules, and every property and method has declared visibility and a type.
   - phpcs.txt shows no problems for src and tests.
   - PHPUnit passes, and the behaviour matches the original class.
 - **test-cases** (implementation): Tests cover the required cases.
@@ -876,6 +877,7 @@ Rubric, every criterion required:
 Limitations for this definition:
 
 - Composer and PHPUnit are taught in other competencies (php-composer, php-testing-and-static-analysis), neither of them a prerequisite of this one, so the setup, the test-class shape, and expectException are given in the instructions.
+- Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.
 - phpcs.txt is judged by reading: the sandbox does not run PHP_CodeSniffer, and no command records its result as a verification.
 - The tasks do not exercise the newer rules of PER Coding Style, automatic fixing, or PSR-12's rules for traits and closures in detail.
 
@@ -887,7 +889,7 @@ Objectives: `objective-tool-composer`, `objective-concept-composer-json`, `objec
 
 Instructions, including its own setup:
 
-- Write `composer.json` for a library named `practice/units`. In `require`, put `"php": "^8.5"` and `composer/semver` at `^3.4`; in `require-dev`, `phpunit/phpunit` at `^13`. Autoload the namespace `Practice\Units` from `src/` with PSR-4 and the file `src/helpers.php` with files autoloading, and autoload the namespace `Practice\Units\Tests` from `tests/` in `autoload-dev`. Add a script named `test` that runs `phpunit`.
+- Write `composer.json` for a library named `practice/units`, with a `description` and a `license`, such as "MIT", which `composer validate` requires of a package. In `require`, put `"php": "^8.5"` and `composer/semver` at `^3.4`; in `require-dev`, `phpunit/phpunit` at `^13`. Autoload the namespace `Practice\Units` from `src/` with PSR-4 and the file `src/helpers.php` with files autoloading, and autoload the namespace `Practice\Units\Tests` from `tests/` in `autoload-dev`. Add a script named `test` that runs `phpunit`.
 - Run `composer install`, which writes composer.lock and vendor/. Keep composer.lock: the sandbox installs exactly what it lists. `composer validate` should report no errors.
 - Add a `phpunit.xml` with `bootstrap="vendor/autoload.php"` and one test suite for the `tests` directory.
 - Start every PHP file with `<?php` and `declare(strict_types=1);`. Put the class and functions in the namespace `Practice\Units` and the tests in `Practice\Units\Tests`.
@@ -944,6 +946,7 @@ Rubric, every criterion required:
 Limitations for this definition:
 
 - PHPUnit is taught in php-testing-and-static-analysis, which is not a prerequisite of this one, so the phpunit.xml, the test-class shape, and expectException are given in the instructions.
+- Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.
 - The tasks do not exercise publishing on Packagist, custom repositories, plugins, or script events.
 
 ## Testing and static analysis: a coupon
@@ -1054,22 +1057,23 @@ Rubric, every criterion required:
 - **explanation** (understanding): Explains the concepts.
   - Explains that tests check behaviour for the inputs they run, while static analysis checks types and calls on every path without running the code, so each finds errors the other misses.
   - States that a stub only returns configured values, while a mock also verifies how it was called, so a stub suits Clock, which only supplies a value.
-  - States that PHPUnit calls data providers before creating the test object, so since PHPUnit 10 they must be public static methods.
+  - States that PHPUnit calls data providers before it creates the test objects, which is why current PHPUnit versions require them to be public static methods.
   - States that failOnWarning makes the run fail when PHPUnit reports a warning and failOnRisky when a test is risky, such as one with no assertions.
   - States that PHPStan's levels run from 0, the least strict, to 10 in PHPStan 2, and that a baseline records existing errors so only new ones are reported.
   - States that PHPStan and Psalm are both static analysers that read docblock types, and names a difference, such as Psalm's taint analysis or Psalm's levels running from 1, the strictest, to 8.
-  - Explains that without the array shape PHPStan knows only `array` and at level 8 reports the missing value type and the unknown offsets.
+  - Explains that without the array shape PHPStan knows only `array`, so from level 6 up, level 8 included, it reports the missing iterable value type, while the reads of 'percent' and 'expires' from values of unknown type are reported only at level 10.
 
 Limitations for this definition:
 
+- Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.
 - Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.
 - phpstan.txt is judged by reading: the sandbox does not run PHPStan or Psalm, and no command records their results as a verification.
-- The tasks do not exercise code coverage (the sandbox image has no coverage driver), mutation testing, or Psalm's taint analysis.
+- The tasks do not exercise running Psalm (it is optional, so the Psalm objective rests on the explanation), code coverage (the sandbox image has no coverage driver), mutation testing, or Psalm's taint analysis.
 
 ## How it was checked
 
 - A reference solution for each definition, written to its instructions, was run by the PHP adapter's PHPUnit plan in the container sandbox, as `apprentice assessment verification run` does: composer.lock installed with network and no scripts or plugins, then PHPUnit 13.5.5 on PHP 8.5.14 with no network. All 14 passed. A deliberately wrong solution failed, so the run can fail. The solutions are not in the repository.
-- The same solutions were also run directly in the image: phpcs 3.13.6 with PSR-12 reported no problems for coding standards, PHPStan 2.4.1 at level 8 reported no errors for testing, and `composer validate` and `composer test` succeeded for Composer. Composer resolved psr/log 3.0.2, psr/container 2.0.2, psr/http-message 2.0, psr/http-factory 1.1.0, psr/http-server-handler 1.0.2, psr/http-server-middleware 1.0.2, psr/http-client 1.0.3, nyholm/psr7 1.8.3, and composer/semver 3.6.2.
+- The same solutions were also run directly in the image: phpcs 3.13.6 with PSR-12 reported no problems for coding standards, PHPStan 2.4.1 at level 8 reported no errors for testing, and `composer validate` and `composer test` succeeded for Composer. Composer resolved psr/log 3.0.2, psr/container 2.0.2, psr/http-message 2.0, psr/http-factory 1.1.0, psr/http-server-handler 1.0.2, psr/http-server-middleware 1.0.2, psr/http-client 1.0.3, nyholm/psr7 1.8.3, and composer/semver 3.6.2. The optional Psalm (vimeo/psalm 7.51.0) installed next to PHPUnit 13 and analysed the testing solution without errors. Without Coupon's array shape, PHPStan reports only the missing iterable value type at levels 6 to 9, and the offset errors at level 10, as the indicator says.
 - Each debugging snippet was run on PHP 8.5.14 and gave the result its diagnosis criterion states. Nine ran as plain scripts and matched exactly; namespaces, coding standards, interoperability, Composer, and testing ran as Composer projects in the image, and their output contained the stated error or value.
 - `tests/unit/test_php_assessments_rest.py` checks that the package validates with 26 definitions, one per competency; that each of the 14 validates against a profile built from the taxonomy, maps exactly its competency's objectives, publishes once approved, and starts on PHP 8.5; the license, lifecycle, difficulty, independence, and verification rules; that every required evidence requirement is cited and recordable; that the setup and exceptions limitations follow the prerequisites; that no reference appears before its competency; that namespaced tests name classes that resolve; that every objective is exercised or named; that no task repeats across the 26; the Composer and testing setup; and that no implement instruction gives a debugging answer away.
 

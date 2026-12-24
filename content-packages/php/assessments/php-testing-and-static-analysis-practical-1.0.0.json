@@ -93,7 +93,7 @@
     "evidence_requirements": [
       {
         "requirement_id": "source",
-        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, composer.lock, phpunit.xml, and phpstan.txt.",
         "accepted_kinds": [
           "source_reference"
         ],
@@ -201,11 +201,11 @@
         "observable_indicators": [
           "Explains that tests check behaviour for the inputs they run, while static analysis checks types and calls on every path without running the code, so each finds errors the other misses.",
           "States that a stub only returns configured values, while a mock also verifies how it was called, so a stub suits Clock, which only supplies a value.",
-          "States that PHPUnit calls data providers before creating the test object, so since PHPUnit 10 they must be public static methods.",
+          "States that PHPUnit calls data providers before it creates the test objects, which is why current PHPUnit versions require them to be public static methods.",
           "States that failOnWarning makes the run fail when PHPUnit reports a warning and failOnRisky when a test is risky, such as one with no assertions.",
           "States that PHPStan's levels run from 0, the least strict, to 10 in PHPStan 2, and that a baseline records existing errors so only new ones are reported.",
           "States that PHPStan and Psalm are both static analysers that read docblock types, and names a difference, such as Psalm's taint analysis or Psalm's levels running from 1, the strictest, to 8.",
-          "Explains that without the array shape PHPStan knows only `array` and at level 8 reports the missing value type and the unknown offsets."
+          "Explains that without the array shape PHPStan knows only `array`, so from level 6 up, level 8 included, it reports the missing iterable value type, while the reads of 'percent' and 'expires' from values of unknown type are reported only at level 10."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -228,9 +228,10 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
       "Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.",
       "phpstan.txt is judged by reading: the sandbox does not run PHPStan or Psalm, and no command records their results as a verification.",
-      "The tasks do not exercise code coverage (the sandbox image has no coverage driver), mutation testing, or Psalm's taint analysis."
+      "The tasks do not exercise running Psalm (it is optional, so the Psalm objective rests on the explanation), code coverage (the sandbox image has no coverage driver), mutation testing, or Psalm's taint analysis."
     ],
     "human_review_reason": null
   },

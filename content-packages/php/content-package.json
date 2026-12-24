@@ -21,7 +21,7 @@
     },
     {
       "path": "assessments/php-coding-standards-practical-1.0.0.json",
-      "sha256": "cc2b688c9696848818602650863ad40f82559ac612fd5aac2f44888a7469d4e2"
+      "sha256": "f37122aac0f5f93aef7a66f858014abd37b43cfab26316a71ffdfb76cf2e28b4"
     },
     {
       "path": "assessments/php-comparison-practical-1.0.0.json",
@@ -29,7 +29,7 @@
     },
     {
       "path": "assessments/php-composer-practical-1.0.0.json",
-      "sha256": "7e87510fb707286fa8b8599cb1483799bc5f447134efd906fd7b934c8fbf828f"
+      "sha256": "947eb63fb898504ab5c89c09758575c29458267718979287b8f29e7aad170daa"
     },
     {
       "path": "assessments/php-control-flow-practical-1.0.0.json",
@@ -41,7 +41,7 @@
     },
     {
       "path": "assessments/php-dates-and-times-practical-1.0.0.json",
-      "sha256": "be72e546fbbebcf1e1bda1e074592161bf58dd73dd12f3c53b5498ce487f3ae8"
+      "sha256": "e95c5c6b09e43f486c2a61eb8e1a3253a0bb2eb5c3423e100d71af55235b1742"
     },
     {
       "path": "assessments/php-errors-and-exceptions-practical-1.0.0.json",
@@ -77,7 +77,7 @@
     },
     {
       "path": "assessments/php-namespaces-and-autoloading-practical-1.0.0.json",
-      "sha256": "50473e8397d35465f0c5c8373de93de646fb43b61745306ec09772959156bc05"
+      "sha256": "b62e271e0c719bb4d7ef524f6f9cf37d90224012f15fe7b16cd618caefebb54e"
     },
     {
       "path": "assessments/php-references-and-memory-practical-1.0.0.json",
@@ -89,7 +89,7 @@
     },
     {
       "path": "assessments/php-runtime-and-configuration-practical-1.0.0.json",
-      "sha256": "2a42a49ad9e92f70e8b11eaef95ca331208341edf12fece091b9983c9a2c2a2e"
+      "sha256": "ae9e03d5ec7276d9d2cdb31f7fffa0e6e5507fc4f112743ede994166f62c8a10"
     },
     {
       "path": "assessments/php-scalars-and-juggling-practical-1.0.0.json",
@@ -109,7 +109,7 @@
     },
     {
       "path": "assessments/php-testing-and-static-analysis-practical-1.0.0.json",
-      "sha256": "b0af6856ff08d472220c2fb7efedfa875fa886d87563811d4299a1d3ecea981d"
+      "sha256": "bfdd81cdb368549652831b40bc2c4834ba8c176b9454b311d74fa45d06b11fa3"
     },
     {
       "path": "assessments/php-type-declarations-practical-1.0.0.json",
