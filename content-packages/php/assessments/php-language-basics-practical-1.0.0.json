@@ -25,7 +25,7 @@
     "Write `function discountPercent(int $quantity, bool $member): int` with the ternary operator: 10 when the quantity is at least 10 and the buyer is a member, 5 when only one of those is true, otherwise 0. Put parentheses around a nested ternary.",
     "Write `function printLine(string $line): void`, which echoes the line followed by PHP_EOL.",
     "Write `function withTax(int $cents): int`, the cents plus `intdiv($cents * TAX_PERCENT, 100)`.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: lineTotal(3, 250) is 750; receiptLine('Tea', 3, 250); discountPercent for quantities 9 and 10, each with member true and false; printLine('ok') checked with `$this->expectOutputString`; withTax(1000) is 1080. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -211,7 +211,7 @@
         "observable_indicators": [
           "States that `*` and `/` bind tighter than `+` and `-`, that since PHP 8.0 `+` and `-` bind tighter than `.` (so `'Total: ' . 1 + 2` is 'Total: 3'), and that `&&` binds tighter than `||`.",
           "Distinguishes assignment, loose comparison, and strict comparison.",
-          "States that `.` concatenates and `+` is numeric addition only.",
+          "States that `.` concatenates strings, while `+` adds numbers (and, for two arrays, forms their union) and never concatenates.",
           "States that an unparenthesized nested ternary such as `$a ? $b : $c ? $d : $e` was deprecated in PHP 7.4 and is a fatal error since PHP 8.0, while nesting in the middle operand and chaining only `?:` remain allowed.",
           "States that echo takes several arguments and returns nothing, while print takes one and returns 1.",
           "States that `const` is declared at compile time in the current namespace, while define is a function call that can run conditionally."

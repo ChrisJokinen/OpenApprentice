@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import replace
 from functools import cache
 from pathlib import Path
@@ -54,6 +55,7 @@ ATTRIBUTION = (
     "OpenApprentice contributors. Written for OpenApprentice; "
     "no third-party material is copied."
 )
+SHARED_COUNT = 3
 SHARED_SETUP = (
     "Set up a Composer project: a `composer.json` with "
     '`"require-dev": {"phpunit/phpunit": "^13"}`',
@@ -347,3 +349,39 @@ def test_final_listed_cases_state_their_results() -> None:
     )
     assert "cast to int" in _instructions("php-first-scripts")
     assert "one class per file" in _task("php-inheritance-and-contracts", "debug")
+
+
+# Copilot review of PR #62.
+
+GLOBAL_CLASS = re.compile(
+    r"(?<![\\\w'])(InvalidArgumentException|RuntimeException|TypeError|Error)\b"
+)
+
+
+@pytest.mark.parametrize("competency_id", CORE)
+def test_copilot_62_namespaced_tests_name_classes_that_resolve(
+    competency_id: str,
+) -> None:
+    instructions = _instructions(competency_id)
+    assert "use PHPUnit\\Framework\\TestCase;" in instructions
+    assert "leading backslash" in instructions
+    for item in _assessment(competency_id).instructions[SHARED_COUNT:]:
+        assert not GLOBAL_CLASS.search(item), item
+
+
+def test_copilot_62_tie_break_inputs_are_letters() -> None:
+    assert "only letters" in _instructions("php-comparison")
+    assert "'1e1' <=> '010'" in _task("php-comparison", "explain")
+
+
+def test_copilot_62_comparison_indicator_is_exact() -> None:
+    indicators = _indicators("php-comparison", "explanation")
+    assert "otherwise as strings" not in indicators
+    assert "converted to bool" in indicators
+    assert "two numbers" in indicators
+
+
+def test_copilot_62_plus_includes_array_union() -> None:
+    indicators = _indicators("php-language-basics", "explanation")
+    assert "numeric addition only" not in indicators
+    assert "union" in indicators

@@ -20,10 +20,10 @@
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
     "In `src/compare.php`, write `function sameCode(string $a, string $b): bool`, true only when the two codes are the same string.",
-    "Write `function byLengthThenAlpha(string $a, string $b): int`. It compares by length with `<=>`, then alphabetically when the lengths are equal, combining the two with `?:`.",
+    "Write `function byLengthThenAlpha(string $a, string $b): int` for words made of only letters. It compares by length with `<=>`, then alphabetically when the lengths are equal, combining the two with `?:`.",
     "Write `function settingOr(?string $value, string $default): string` with `??`.",
     "Write `function isNumberText(string $text): bool` with is_numeric.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: sameCode('abc', 'abc') is true and sameCode('10', '010') is false; byLengthThenAlpha('b', 'a') is 1 and byLengthThenAlpha('a', 'bb') is -1; settingOr(null, 'x') is 'x' and settingOr('', 'x') is ''; isNumberText is true for ' 12', '12 ', and '1e3' and false for '0x1A', '', and '12abc'. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: sameCode('abc', 'abc') is true and sameCode('10', '010') is false; byLengthThenAlpha('b', 'a') is 1 and byLengthThenAlpha('a', 'bb') is -1; settingOr(null, 'x') is 'x' and settingOr('', 'x') is ''; isNumberText is true for ' 12', '12 ', and '1e3' and false for '0x1A', '', and '12abc'. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -83,7 +83,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: When does `==` compare as numbers, and when as strings? What changed in PHP 8.0 when a number is compared with a non-numeric string, such as `0 == 'abc'`? Which strings are numeric, and what changed for trailing whitespace in PHP 8.0? What can `<=>` return? Why does settingOr keep an empty string, and what would `?:` do instead?",
+        "description": "In 100 to 250 words: When does `==` compare as numbers, and when as strings? What changed in PHP 8.0 when a number is compared with a non-numeric string, such as `0 == 'abc'`? Which strings are numeric, and what changed for trailing whitespace in PHP 8.0? What can `<=>` return, and why must byLengthThenAlpha's words be letters only (what is `'1e1' <=> '010'`)? Why does settingOr keep an empty string, and what would `?:` do instead?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -202,10 +202,10 @@
         "competency_id": "php-comparison",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that `==` compares two numeric strings, or a number and a numeric string, as numbers, and otherwise as strings.",
+          "States that `==` compares two numbers, two numeric strings, or a number and a numeric string as numbers, and two non-numeric strings as strings, while if either operand is a bool, both sides are converted to bool (so `false == '0'` is true).",
           "States that since PHP 8.0 a number compared with a non-numeric string is compared as strings, so `0 == 'abc'` is false.",
           "States that leading and, since PHP 8.0, trailing whitespace is allowed in a numeric string.",
-          "States that `<=>` returns -1, 0, or 1.",
+          "States that `<=>` returns -1, 0, or 1, follows the same rules as `==`, and so gives 0 for `'1e1' <=> '010'`, which are both 10 as numbers.",
           "States that `??` falls back only on null or an unset value, while `?:` falls back on any falsy value such as ''."
         ],
         "evidence_requirement_ids": [
