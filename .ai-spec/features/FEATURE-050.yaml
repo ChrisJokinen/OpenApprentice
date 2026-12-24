@@ -1,6 +1,6 @@
 id: FEATURE-050
 name: "PHP content package, layer 4b: language basics for beginners"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-24"
 work_item: WORK-025

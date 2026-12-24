@@ -1,4 +1,4 @@
-"""PHP content package layer 4: curricula and competency taxonomy (FEATURE-049, FEATURE-050)."""
+"""PHP content package layer 4: curricula and taxonomy (FEATURE-049, FEATURE-050)."""
 
 from __future__ import annotations
 

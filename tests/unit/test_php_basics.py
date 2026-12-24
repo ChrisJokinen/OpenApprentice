@@ -11,6 +11,7 @@ import pytest
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 SCRATCH = "curricula/php-8-5-curriculum-0.2.0.json"
+OLD_SCRATCH = "content-packages/php/curricula/php-8-5-curriculum-0.1.0.json"
 SNAPSHOTS = ("8.0", "8.1", "8.2", "8.3", "8.4", "8.5")
 BASICS = (
     "syntax-basic",
@@ -112,13 +113,16 @@ def test_l4b_basics_have_one_example() -> None:
 
 def test_l4b_basics_changes_cite_migration_guides() -> None:
     urls = _evidence_urls()
-    changes = [item for item in _knowledge()["changes"] if item["affected_entity"] in BASICS]
+    changes = [
+        item for item in _knowledge()["changes"] if item["affected_entity"] in BASICS
+    ]
 
     assert changes
     for change in changes:
         assert change["evidence_refs"], change
         assert all(
-            "/migration8" in urls[ref] for ref in change["evidence_refs"]  # type: ignore[attr-defined]
+            "/migration8" in urls[ref]
+            for ref in change["evidence_refs"]  # type: ignore[attr-defined]
         ), change
 
 
@@ -162,7 +166,11 @@ def test_l4b_objective_ids_kept() -> None:
     if git is None:
         pytest.skip("git is not installed")
     shown = subprocess.run(
-        [git, "show", "19b6397:content-packages/php/curricula/php-8-5-curriculum-0.1.0.json"],
+        [
+            git,
+            "show",
+            f"19b6397:{OLD_SCRATCH}",
+        ],
         cwd=PACKAGE,
         capture_output=True,
         text=True,
