@@ -838,10 +838,11 @@ work_025_php_content_layer4_session:
   id: work-025-php-content-layer4-2026-12-23
   branch: feature/work-025-php-curriculum
   feature: FEATURE-049
-  status: in_progress
+  status: done
   decisions: "Developer 2026-12-23: layer 4 ships a PHP 8.5 learn-from-scratch curriculum and a PHP 8.0 to 8.5 upgrade curriculum with the competency taxonomy, in one pull request; FEATURE-049 design and plan approved."
   done:
     - "content-packages/php 0.5.0: php-8-5-curriculum 0.1.0 (152 objectives: 39 beginner, 75 intermediate, 33 advanced, 5 professional; 141 authored prerequisites; 10 paths), php-8-0-to-8-5-upgrade-curriculum 0.1.0 (73 objectives, 49 prerequisites, all plus one path per release 8.1 to 8.5), the shared knowledge snapshot, and php-8-5-competencies 1.0.0 (24 competencies, 22 programming_language and 2 software_engineering). All drafts; no approval record."
     - "Rulings: the AI-drafted statement goes in each curriculum's description (curricula have only structured provenance) and in the taxonomy's provenance; test_ac1_package_validates now checks knowledge is among the kinds, with the exact kinds pinned by test_l4_package_validates."
     - "docs/reviews/php-curricula-0.1.0.md pending maintainer review; FEATURE-049 implemented; traceability row added."
     - "Final review (opus): no Critical; six Important (objective importance optional while the paths said required; ungrammatical generated outcomes; path order mixing levels; competency boundaries contradicting objective prerequisites; the typed-class-constants justification; the undisclosed coverage gap) and three regraded minors (the preg_match, date, and reference-counting justifications) fixed test-first; ten minors deferred."
+  verification: "pytest -q: 1161 passed, 21 skipped in 896.78s after the review fixes (the two PHP sandbox tests skip locally, no runtime here); tests/unit/test_php_curricula.py 23 passed (17 layer tests and 6 review tests, each failed first); apprentice content validate valid (php-content@0.5.0, 2 curriculum, 1 knowledge, 1 snapshot, 1 taxonomy); ruff check and format clean (244 files); mypy clean (94 files); check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
