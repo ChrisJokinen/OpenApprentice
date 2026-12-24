@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-errors-and-exceptions-practical",
+  "version": "1.0.0",
+  "name": "Errors and exceptions: an account",
+  "description": "Throw and catch domain exceptions, keep state consistent on failure, catch engine errors through Throwable with finally, explain the throwable hierarchy, and fix a catch that misses a DivisionByZeroError.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Put one class per file in `src/`, and functions in `src/functions.php`.",
+    "Write `final class InsufficientFunds extends \\RuntimeException`.",
+    "Write `final class Account` constructed with a balance in cents, with `balance(): int`; `deposit(int $cents): void` and `withdraw(int $cents): void`, which throw `\\InvalidArgumentException` for 0 or less; withdraw throws InsufficientFunds with the message 'balance 500, requested 700' when the balance is too low; and `transfer(Account $to, int $cents): void`, which leaves both balances unchanged when it fails.",
+    "In `src/functions.php`, write `function attempt(callable $work, array &$log): bool`. It calls work and returns true; if work throws any Throwable, it appends the class name to the log and returns false; in both cases a finally block appends 'done'.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: withdraw(0) throws InvalidArgumentException; withdrawing 700 from 500 throws InsufficientFunds, which is a RuntimeException, with that message; a failed transfer leaves both balances unchanged; attempt with `fn () => intdiv(1, 0)` returns false and logs ['DivisionByZeroError', 'done']; attempt with work that succeeds logs ['done']. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-errors-and-exceptions",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-type-throwable-hierarchy",
+      "objective-feature-exceptions",
+      "objective-semantic-engine-errors-in-8-0",
+      "objective-api-logicexception",
+      "objective-api-runtimeexception"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement InsufficientFunds, Account, and attempt with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `safeDivide(1, 0)` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction safeDivide(int $a, int $b): ?int\n{\n    try {\n        return intdiv($a, $b);\n    } catch (\\Exception $e) {\n        return null;\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: What is Throwable, and how do Error and Exception differ? Which former warnings throw Error exceptions since PHP 8.0, such as assigning a property on null, and what do internal functions throw for an invalid argument? When should a class extend LogicException, and when RuntimeException? When does a finally block run, including after return? How do you rethrow with the original exception attached?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct exception handling",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Throwing, catching, and cleaning up with a sensible exception hierarchy.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-errors-and-exceptions",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "InsufficientFunds extends RuntimeException and carries the stated message.",
+          "withdraw rejects amounts of 0 or less with InvalidArgumentException.",
+          "transfer checks before it changes either balance.",
+          "attempt catches Throwable and appends 'done' in finally.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-errors-and-exceptions",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the missed Error",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-errors-and-exceptions",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: throws DivisionByZeroError: \"Division by zero\" instead of returning null.",
+          "Explains the cause: DivisionByZeroError extends ArithmeticError and Error, not Exception, so `catch (\\Exception)` does not catch it.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-errors-and-exceptions",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that Throwable is the interface for everything that can be thrown, and that Error is for engine failures while Exception is for application failures.",
+          "States that since PHP 8.0 several former warnings throw Error exceptions, such as assigning a property on null, and that internal functions throw TypeError or ValueError for an invalid argument.",
+          "States that LogicException signals a bug in the calling code and RuntimeException a failure only detectable at run time.",
+          "States that finally runs whether the try block returns, throws, or completes.",
+          "States that the previous exception is passed as the third constructor argument and read with getPrevious."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise set_error_handler and warnings, ErrorException, or exit inside finally."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

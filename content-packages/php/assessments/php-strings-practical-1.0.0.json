@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-strings-practical",
+  "version": "1.0.0",
+  "name": "Strings: tags, files, and labels",
+  "description": "Normalise tags, classify file names, split and join text, format prices, pad and count multibyte text, explain bytes versus characters, and fix a shortener that breaks UTF-8.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/text.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "In `src/text.php`, write `function normalizeTag(string $tag): string`: trim it, lowercase it with strtolower, and replace spaces with '-' using str_replace.",
+    "Write `function fileKind(string $name): string`: 'hidden' when the name starts with '.', otherwise 'php' when it ends with '.php', otherwise 'other' when it contains a '.', otherwise 'none'. Use str_starts_with, str_ends_with, and str_contains.",
+    "Write `function extensionOf(string $name): string` with strrpos and substr: the text after the last '.', or '' when there is none.",
+    "Write `function joinWords(string $csv): string`: explode on ',', trim each part, and implode with ' '.",
+    "Write `function price(int $cents): string` with sprintf, for cents of 0 or more: price(5) is '0.05'.",
+    "Write `function padLabel(string $label, int $width): string` with mb_str_pad, and `function letters(string $text): int` with mb_strlen.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: normalizeTag('  Hello World ') is 'hello-world'; fileKind of '.env', 'a.php', 'a.txt', and 'README'; extensionOf('archive.tar.gz') is 'gz'; joinWords(' a, b ,c') is 'a b c'; price(5) and price(1234); padLabel('café', 6) is 'café' followed by two spaces; letters('café') is 4 while strlen('café') is 5. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-strings",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-concept-bytes-vs-multibyte",
+      "objective-stdlib-standard",
+      "objective-api-str-contains",
+      "objective-api-str-starts-with",
+      "objective-api-str-ends-with",
+      "objective-api-strpos",
+      "objective-api-substr",
+      "objective-api-str-replace",
+      "objective-api-explode",
+      "objective-api-implode",
+      "objective-api-trim",
+      "objective-api-sprintf",
+      "objective-stdlib-mbstring",
+      "objective-api-mb-strlen",
+      "objective-api-mb-str-pad"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the seven functions with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `shorten('Ärger', 1)` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction shorten(string $text, int $max): string\n{\n    return strlen($text) > $max ? substr($text, 0, $max) . '…' : $text;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Why is strlen('café') 5? Which of the functions you used count bytes and which count characters? What does strtolower do to 'É' since PHP 8.2, and what would you use instead? Why must a strpos result be compared with `=== false`? What does `%02d` mean in sprintf? What did PHP 8.3 add to mbstring that padLabel uses?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct string handling",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Choosing byte and multibyte string functions, searching, splitting, and formatting.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-strings",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "fileKind checks in the stated order with str_starts_with, str_ends_with, and str_contains.",
+          "extensionOf handles a name with no '.' without treating position 0 as missing.",
+          "padLabel and letters use mb_str_pad and mb_strlen.",
+          "price(5) is '0.05'.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-strings",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the split character",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-strings",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: a string that is not valid UTF-8 (mb_check_encoding returns false).",
+          "Explains the cause: strlen and substr count bytes, and 'Ä' is two bytes in UTF-8, so substr keeps half a character.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-strings",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that PHP strings are byte sequences and 'é' is two bytes in UTF-8.",
+          "Names strlen, substr, strpos, and str_pad as byte-based and the mb_ functions as character-based.",
+          "States that since PHP 8.2 strtolower changes only ASCII letters, and mb_strtolower handles others.",
+          "States that strpos returns 0 for a match at the start, which is falsy, and false for no match.",
+          "States that `%02d` pads an integer to at least two digits with zeros, and that mb_str_pad was added in PHP 8.3."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "The tasks do not exercise regular expressions, iconv, the intl extension, or printf with argument positions."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

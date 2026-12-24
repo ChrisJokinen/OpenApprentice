@@ -1,15 +1,64 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0.",
+  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0. Version 0.7.0 adds practical assessments for the 12 core competencies, from scalars to errors and exceptions, pending maintainer review.",
   "license": "CC-BY-4.0",
   "attribution": [
-    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
+    "The assessment definitions are written for OpenApprentice by OpenApprentice contributors; no third-party material is copied."
   ],
   "requires_open_apprentice": "0.1.0",
   "files": [
+    {
+      "path": "assessments/php-arrays-practical-1.0.0.json",
+      "sha256": "0563d66ec1c3a007e828567102040c271406df229683897bc240025c378d32ee"
+    },
+    {
+      "path": "assessments/php-classes-and-objects-practical-1.0.0.json",
+      "sha256": "567add16a438bcfc83b60526e5d9a9de99e0538c5b7d19dccc5d89146d676019"
+    },
+    {
+      "path": "assessments/php-comparison-practical-1.0.0.json",
+      "sha256": "47043d2661b4f89687afb5e795c7a7439f83f4ac4c676e64065613e9a4cc4dc2"
+    },
+    {
+      "path": "assessments/php-control-flow-practical-1.0.0.json",
+      "sha256": "cc931b0a77a1bd35e01e573cd9e5419f381335b2e8fd7d8e23f94cc00f7c17ba"
+    },
+    {
+      "path": "assessments/php-errors-and-exceptions-practical-1.0.0.json",
+      "sha256": "04885ff090e9d77ca9a8873666d825fbd6241cf10648b8827fd5661a8733676e"
+    },
+    {
+      "path": "assessments/php-first-scripts-practical-1.0.0.json",
+      "sha256": "2f93084d12cea20fd710cef28a85e0b82570ad2597569876924489079c0eaab8"
+    },
+    {
+      "path": "assessments/php-functions-and-closures-practical-1.0.0.json",
+      "sha256": "f3855d10b05f9c75ca7cfe8678e6b10ec74dd35955f05106a1f7fe00898ae18b"
+    },
+    {
+      "path": "assessments/php-inheritance-and-contracts-practical-1.0.0.json",
+      "sha256": "809243d5b39dbaed6a1a13165fa0a16e0bfb9898ac1593138bc40d6a6c121ec4"
+    },
+    {
+      "path": "assessments/php-language-basics-practical-1.0.0.json",
+      "sha256": "f0db2f6b0147cfe59bd355331cb31d8548488decab287af1a4e015f6e5cd985b"
+    },
+    {
+      "path": "assessments/php-scalars-and-juggling-practical-1.0.0.json",
+      "sha256": "06e474c530daa419cdc6493fb59a91a4676b4d77f4f95829627dc755398e295d"
+    },
+    {
+      "path": "assessments/php-strings-practical-1.0.0.json",
+      "sha256": "e0c19e4595f1779a6542c0484780dd9a72d8a817b613240fa1961e253e431fe0"
+    },
+    {
+      "path": "assessments/php-type-declarations-practical-1.0.0.json",
+      "sha256": "e24cbbac4b2b5a019898ab3bc21af431577bfde478004a34d9e2d74fb8700d79"
+    },
     {
       "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.2.0.json",
       "sha256": "ede27595909aa6d262f001679417e4d954375eb9db8277470bea1f3019eb303a"

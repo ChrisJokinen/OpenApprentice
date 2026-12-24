@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-inheritance-and-contracts-practical",
+  "version": "1.0.0",
+  "name": "Inheritance and contracts: shapes and units",
+  "description": "Model shapes with an interface, an abstract class, a trait, final classes, and #[\\Override], build them with a late-static-binding factory, convert units with a backed enum, explain self versus static, and fix a factory that returns the parent class.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Put one class, interface, trait, or enum per file in `src/`, named after it, and functions in `src/functions.php`.",
+    "Write `interface Shape` with `area(): float` and `name(): string`, and `trait Labels` with `label(): string`, the uppercase name().",
+    "Write `abstract class BaseShape implements Shape, \\Stringable` that uses Labels, with `__toString()` giving sprintf('%s %.2f', name(), area()), and `public static function create(float ...$sides): static` returning `new static(...$sides)`.",
+    "Write `final class Circle` (radius) and `final class Rectangle` (width, height) extending BaseShape, with names 'circle' and 'rectangle'. Mark every method that overrides or implements one with `#[\\Override]`.",
+    "Write `enum Unit: string` with `case Cm = 'cm'` and `case M = 'm'`, and `toMetres(float $value): float`. In `src/functions.php`, write `function totalArea(Shape ...$shapes): float`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: Circle::create(1.0) is a Circle; (string) Rectangle::create(2, 3) is 'rectangle 6.00'; the label of a circle is 'CIRCLE'; Unit::from('m') is Unit::M and Unit::tryFrom('km') is null; Unit::Cm->toMetres(150) is 1.5; totalArea of two rectangles, and of none. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-inheritance-and-contracts",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-abstract-final",
+      "objective-feature-interfaces",
+      "objective-feature-traits",
+      "objective-semantic-late-static-binding",
+      "objective-feature-anonymous-classes",
+      "objective-feature-enums",
+      "objective-feature-attributes",
+      "objective-feature-override-attribute",
+      "objective-type-intersection",
+      "objective-type-dnf",
+      "objective-feature-new-in-initializers"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Shape, Labels, BaseShape, Circle, Rectangle, Unit, and totalArea with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `User::create()` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nclass Model\n{\n    public static function create(): static\n    {\n        return new self();\n    }\n}\n\nclass User extends Model\n{\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: When would you choose an interface, an abstract class, or a trait? How do `self` and `static` differ inside a method, and what is late static binding? What does `#[\\Override]` check, and when? How do backed and pure enums differ, and from and tryFrom? What does final prevent?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct contracts and inheritance",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Combining interfaces, abstract and final classes, traits, attributes, enums, and late static binding.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-inheritance-and-contracts",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "BaseShape implements Shape and Stringable and uses Labels.",
+          "create returns `new static`, so Circle::create gives a Circle.",
+          "Every overriding or implementing method carries `#[\\Override]`.",
+          "Unit is a string-backed enum with a method.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-inheritance-and-contracts",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses self versus static",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-inheritance-and-contracts",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: throws TypeError: \"Practice\\Model::create(): Return value must be of type Practice\\User, Practice\\Model returned\".",
+          "Explains the cause: `new self()` always creates the class where the method is written, while the static return type means the class it was called on.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-inheritance-and-contracts",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that an interface declares methods without state, an abstract class may hold state and partial implementation for one parent chain, and a trait copies methods into a class.",
+          "States that `self` names the class where the code is written, while `static` names the class used at run time (late static binding).",
+          "States that `#[\\Override]` (PHP 8.3) makes PHP report an error when the class is declared if no parent class or interface has that method.",
+          "States that a backed enum's cases have int or string values, and from throws ValueError for an unknown value while tryFrom returns null.",
+          "States that a final class cannot be extended and a final method cannot be overridden."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise anonymous classes, attributes other than Override, intersection and DNF types, or `new` in initializers."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

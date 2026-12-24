@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-scalars-and-juggling-practical",
+  "version": "1.0.0",
+  "name": "Scalars and juggling: splitting a bill",
+  "description": "Split a bill in integer cents, detect integer overflow, round half to even, explain how PHP converts between scalar types, and fix a cents conversion that loses a cent.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/money.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "In `src/money.php`, write `function shareCents(int $totalCents, int $people): int`, each person's whole share, using intdiv.",
+    "Write `function leftoverCents(int $totalCents, int $people): int`, the cents left over after the shares, using the `%` operator.",
+    "Write `function overflows(int $a, int $b): bool`. It returns true when `$a + $b` does not fit in an int, which PHP shows by making the sum a float.",
+    "Write `function roundHalfEven(float $value): int`. It rounds to the nearest integer, and a value exactly halfway goes to the even neighbour: use round with PHP_ROUND_HALF_EVEN, then cast to int.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: shareCents(1000, 3) is 333; leftoverCents(1000, 3) is 1; overflows(PHP_INT_MAX, 1) is true and overflows(1, 2) is false; roundHalfEven of 2.5, 3.5, and -2.5 is 2, 4, and -2. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-scalars-and-juggling",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-type-scalar",
+      "objective-type-null",
+      "objective-semantic-type-juggling",
+      "objective-semantic-integer-float-limits",
+      "objective-api-intdiv",
+      "objective-api-round"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement shareCents, leftoverCents, overflows, and roundHalfEven with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `toCents('0.29')` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction toCents(string $amount): int\n{\n    return (int) ((float) $amount * 100);\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: What are PHP's four scalar types, and what is null? Why is `0.29 * 100` not exactly 29, and what does `(int)` do to a float? What happens to an int sum that passes PHP_INT_MAX? What does `declare(strict_types=1)` change when you pass a string such as '5' to an int parameter? How does round with PHP_ROUND_HALF_EVEN differ from round's default?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct integer and float arithmetic",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Choosing integer division, remainder, and rounding, and detecting overflow.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-scalars-and-juggling",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "shareCents uses intdiv and leftoverCents uses `%`.",
+          "overflows detects the float result of an overflowing int sum.",
+          "roundHalfEven returns 2, 4, and -2 for 2.5, 3.5, and -2.5.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-scalars-and-juggling",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the lost cent",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-scalars-and-juggling",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: 28.",
+          "Explains the cause: 0.29 has no exact binary floating-point form, so `0.29 * 100` is 28.999999999999996, and an `(int)` cast truncates it toward zero.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-scalars-and-juggling",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Names bool, int, float, and string as the scalar types, and null as the type of the single value null.",
+          "Explains that 0.29 is stored as the nearest binary float, so the product is just below 29, and `(int)` truncates toward zero.",
+          "States that an int result past PHP_INT_MAX becomes a float.",
+          "States that under strict_types a string passed to an int parameter is a TypeError, while without it a numeric string is converted.",
+          "States that round by default rounds halves away from zero (2.5 to 3, -2.5 to -3), while PHP_ROUND_HALF_EVEN rounds them to the even neighbour."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "The tasks do not exercise conversion of leading-numeric strings such as '12abc', settype, or the bcmath and gmp extensions."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 45,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

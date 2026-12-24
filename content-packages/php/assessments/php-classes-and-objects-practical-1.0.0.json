@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-classes-and-objects-practical",
+  "version": "1.0.0",
+  "name": "Classes and objects: money and temperature",
+  "description": "Build immutable value objects with promoted readonly properties, validate with a property hook, restrict writes with asymmetric visibility, read through nullsafe chains, explain object identity and readonly, and fix a copy that modifies a readonly property.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "Put one class per file in `src/`, named after the class.",
+    "Write `final class Money implements \\Stringable` with promoted `public readonly int $cents` and `public readonly string $currency`; `add(Money $other): Money`, which returns a new Money and throws `\\InvalidArgumentException` when the currencies differ; `equals(Money $other): bool`; and `__toString()`, giving 'USD 12.34' for 1234 cents.",
+    "Write `final class Temperature` with a constructor taking the Celsius value, a `public float $celsius` whose set hook throws `\\InvalidArgumentException` below -273.15, and a virtual `public float $fahrenheit` with only a get hook.",
+    "Write `final class Counter` with `public private(set) int $count = 0` and `increment(): void`.",
+    "Write `final class Customer` with a promoted `public ?string $email = null`, and `final class Order` with a promoted `public ?Customer $customer = null` and `public static function emailOf(?Order $order): ?string`, using `?->`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: adding 150 and 250 USD gives 400; adding USD to EUR throws; two Money objects with the same values are equal by equals and `==` but not `===`; (string) of 1234 USD; setting celsius to -300.0 throws; fahrenheit of 100.0 is 212.0; writing `$counter->count` from a test throws Error; emailOf(null), emailOf of an Order with no customer, and of one with an email. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-classes-and-objects",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-class-declarations",
+      "objective-type-object",
+      "objective-semantic-visibility",
+      "objective-feature-constructor-promotion",
+      "objective-feature-readonly",
+      "objective-feature-asymmetric-visibility",
+      "objective-feature-property-hooks",
+      "objective-feature-magic-methods",
+      "objective-semantic-clone-and-compare",
+      "objective-feature-typed-class-constants",
+      "objective-syntax-nullsafe",
+      "objective-semantic-closure-binding"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Money, Temperature, Counter, Customer, and Order with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `(new Money(100, 'USD'))->withCents(200)`, with withCents written as below, does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Money\n{\n    public function __construct(\n        public readonly int $cents,\n        public readonly string $currency,\n    ) {\n    }\n\n    public function withCents(int $cents): self\n    {\n        $copy = clone $this;\n        $copy->cents = $cents;\n\n        return $copy;\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 150 to 300 words: When can a readonly property be written, and what does clone copy? How do `==` and `===` compare objects? What do property hooks replace, and what makes a property virtual? How does `public private(set)` differ from readonly? How does `?->` differ from `??`, and what does it skip?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct classes and objects",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Designing classes with promoted readonly properties, hooks, asymmetric visibility, and nullsafe access.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-classes-and-objects",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Money is immutable: add returns a new object.",
+          "Temperature validates in a set hook and fahrenheit is virtual.",
+          "Counter's count can be read but not written from outside.",
+          "emailOf uses `?->` and handles every null case.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-classes-and-objects",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the readonly write",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-classes-and-objects",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: throws Error: \"Cannot modify readonly property Practice\\Money::$cents\".",
+          "Explains the cause: a readonly property can be initialized only once, from inside the class scope; a clone keeps it initialized, and since PHP 8.3 it can be reinitialized only inside __clone.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-classes-and-objects",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a readonly property is written once from inside the class, and that clone is shallow and copies the initialized property.",
+          "States that `==` compares class and property values, while `===` is true only for the same instance.",
+          "States that hooks (PHP 8.4) run code on get or set without separate getter and setter methods, and that a property whose hooks never use the backing value is virtual and has no storage.",
+          "States that asymmetric visibility (PHP 8.4) lets a property be read publicly and written only privately, and can be written more than once, unlike readonly.",
+          "States that `?->` stops the chain and yields null when the left side is null, and does not suppress missing properties as `??` does."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The tasks do not exercise magic methods other than __toString, __clone, static properties, or closures bound to objects."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

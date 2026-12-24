@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-first-scripts-practical",
+  "version": "1.0.0",
+  "name": "First scripts: a greeting command",
+  "description": "Render text with heredoc and nowdoc, read and write files, write a command-line script with arguments and an exit status, explain how PHP resolves included paths, and fix a script that only works from one directory.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/template.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "In `src/template.php`, write `function renderGreeting(string $name, int $count): string` with a heredoc. renderGreeting('Ada', 3) is \"Hello, Ada!\\nYou have 3 new messages.\" with no final newline.",
+    "Write `function rawTemplate(): string` with a nowdoc. It returns the text `Hello, {$name}!` unchanged.",
+    "Write `function saveReport(string $path, string $text): int` with file_put_contents. It returns the number of bytes written, or -1 if writing fails.",
+    "Write `function readReport(string $path): string` with file_get_contents. It returns '' if reading fails.",
+    "Write `bin/greet.php`. It requires `__DIR__ . '/../vendor/autoload.php'`. Given exactly two arguments, a name and a count, it prints renderGreeting of them and PHP_EOL, and exits with status 0. Otherwise it writes 'usage: greet.php NAME COUNT' to STDERR and exits with status 1.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: renderGreeting('Ada', 3); rawTemplate(); a saveReport then readReport round trip on a file in sys_get_temp_dir(); bin/greet.php run with `exec(PHP_BINARY . ' ' . escapeshellarg($script) . ' Ada 3', $output, $status)`, checking the two output lines and status 0, and run with no arguments, checking status 1 and no standard output. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-first-scripts",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-tool-php-cli",
+      "objective-feature-include-require",
+      "objective-feature-string-interpolation",
+      "objective-syntax-heredoc-nowdoc",
+      "objective-api-file-get-contents",
+      "objective-api-file-put-contents"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement the four functions and bin/greet.php with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `php bin/hello.php`, run from the project root, does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nrequire '../src/template.php';\n\necho \\Practice\\renderGreeting('Ada', 3), PHP_EOL;\n```\n\nwith `src/template.php` holding renderGreeting.",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: How does PHP resolve a required path that starts with `./` or `../`, and how does it resolve a bare name such as 'template.php'? What does `__DIR__` hold? How do require and include differ when the file is missing? Which escape sequences and variables does a double-quoted string or heredoc interpret, and why does a nowdoc not? What do `$argv` and `$argc` hold? How does a script set its exit status, and why does greet.php write the usage line to STDERR?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "A working script and file handling",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Writing a command-line script with arguments, output, an exit status, and file input and output.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-first-scripts",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "renderGreeting uses a heredoc and rawTemplate a nowdoc.",
+          "saveReport and readReport handle a false return from file_put_contents and file_get_contents.",
+          "bin/greet.php requires the autoloader through `__DIR__`, prints the greeting with status 0, and writes the usage line to STDERR with status 1.",
+          "The tests run the script with exec and PHP_BINARY.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-first-scripts",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the relative include path",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-first-scripts",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: a warning that `require(../src/template.php)` failed to open the stream, then the fatal error \"Failed opening required '../src/template.php'\"; run from bin/, it prints the greeting.",
+          "Explains the cause: a path that starts with `../` is resolved against the current working directory, not the directory of the script, and include_path is not searched.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-first-scripts",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a path starting with `./` or `../` is resolved against the current working directory and skips include_path, while a bare name is searched in include_path, then in the calling script's directory and the current working directory.",
+          "States that `__DIR__` is the directory of the file it appears in.",
+          "States that a failed require is a fatal error, while a failed include is a warning and the script continues.",
+          "States that double-quoted strings and heredocs interpolate variables and escapes, while single-quoted strings and nowdocs do not.",
+          "States that `$argv[0]` is the script name and `$argc` counts it, and that exit with an int sets the status."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "The tasks do not exercise include_path, the built-in web server (`php -S`), getopt, or stream wrappers."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

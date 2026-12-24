@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-arrays-practical",
+  "version": "1.0.0",
+  "name": "Arrays: indexing records",
+  "description": "Index records by id, take the first and last items, merge defaults, tell a null value from a missing key, recognise lists, explain array key coercion, and fix a search that loses position 0.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "beginner",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/records.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your code in the namespace `Practice`.",
+    "In `src/records.php`, write `function indexById(array $rows): array` with array_column, keyed by each row's 'id'.",
+    "Write `function firstAndLast(array $items): ?array` with array_first and array_last. It returns `[first, last]`, or null for an empty array.",
+    "Write `function withDefaults(array $defaults, array $options): array` with array_merge, so an option overrides the default with the same string key.",
+    "Write `function hasSetting(array $settings, string $key): bool` with array_key_exists.",
+    "Write `function isSequence(array $items): bool` with array_is_list.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: indexById of two rows whose ids are '1' and '2' has the int keys 1 and 2; firstAndLast([]) is null, and `[$first, $last] = firstAndLast(['a', 'b', 'c'])` gives 'a' and 'c'; withDefaults(['debug' => false, 'level' => 2], ['debug' => true]); hasSetting(['debug' => null], 'debug') is true while isset of that key is false; isSequence([1 => 'a']) is false. Each test class extends `PHPUnit\\Framework\\TestCase`; a test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-arrays",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-type-array",
+      "objective-semantic-array-key-coercion",
+      "objective-syntax-destructuring",
+      "objective-api-count",
+      "objective-api-in-array",
+      "objective-api-array-key-exists",
+      "objective-api-array-merge",
+      "objective-api-array-search",
+      "objective-api-array-column",
+      "objective-api-array-is-list",
+      "objective-api-array-first",
+      "objective-api-array-last"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement indexById, firstAndLast, withDefaults, hasSetting, and isSequence with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `position(['a', 'b'], 'a')` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction position(array $list, string $value): ?int\n{\n    $index = array_search($value, $list, true);\n\n    return $index ? $index : null;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Which keys does PHP convert, and to what: '1', '01', '1.5', true, and 1.5? How do array_merge and `+` differ for string keys and for integer keys? Why are array_key_exists and isset different for a null value? What makes an array a list? What do array_first and array_last return for an empty array, and since which PHP version do they exist? How does destructuring with `[$a, $b] =` work?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct array operations",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Choosing array functions for indexing, merging, lookup, and list checks.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-arrays",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "indexById uses array_column with null as the column and 'id' as the index.",
+          "firstAndLast uses array_first and array_last and returns null for [].",
+          "hasSetting uses array_key_exists.",
+          "The tests destructure the result of firstAndLast.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-arrays",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the falsy key",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-arrays",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: null.",
+          "Explains the cause: array_search returns the key 0, which is falsy, so the ternary treats a match at position 0 like no match (false).",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-arrays",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that '1' and true become the int key 1, that a float key such as 1.5 is truncated to 1 (deprecated since PHP 8.1 when it has a fractional part), and that '01' and '1.5' stay strings.",
+          "States that array_merge renumbers integer keys and lets later string keys win, while `+` keeps the left-hand value for every key present in both.",
+          "States that isset is false for a null value while array_key_exists is true.",
+          "States that a list has keys 0, 1, 2, … in order.",
+          "States that array_first and array_last return null for an empty array and were added in PHP 8.5."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer and PHPUnit come later in the curriculum (php-composer, php-testing-and-static-analysis), so the setup and the test-class shape are given in the instructions.",
+      "The tasks do not exercise sorting, the array functions that take callbacks, or references in foreach."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
