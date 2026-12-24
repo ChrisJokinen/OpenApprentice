@@ -60,9 +60,12 @@ design: >
   every definition's tasks, rubric, and pass criteria for the maintainer.
 
 builder_calls: >
-  Settled by the assistant, for the developer to correct. PHPUnit 12 is
-  named as the version learners install with Composer, because it
-  supports PHP 8.5 and is not in life support. Every example and solution
+  Settled by the assistant, for the developer to correct. PHPUnit 13 is
+  named as the version learners install with Composer: it supports PHP
+  8.5, gets bugfix support, and is the version the sandbox tests already
+  install in the pinned image. Taxonomy 1.1.0 is pending review, so
+  `student profile init --taxonomy` refuses it until it is approved; the
+  tests build the profile its approval would yield. Every example and solution
   starts with declare(strict_types=1). Expected durations follow the Go
   definitions (45 to 90 minutes). The two software-engineering
   competencies, php-composer and php-testing-and-static-analysis, are in
