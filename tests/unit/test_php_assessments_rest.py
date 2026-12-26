@@ -430,3 +430,15 @@ def test_final_learner_facing_fixes() -> None:
             if item.requirement_id == "source"
         )
         assert name in source, competency_id
+
+
+def test_copilot_name_resolution_starts_with_imports() -> None:
+    explanation = _rubric("php-namespaces-and-autoloading", "explanation")
+    assert "first matched against the file's imports" in explanation
+    assert "is resolved relative to the current namespace and" not in explanation
+
+
+def test_copilot_opcache_check_is_about_the_process() -> None:
+    instructions = _instructions("php-runtime-and-configuration")
+    assert "OPcache is enabled for this PHP process" in instructions
+    assert "caching this script" not in instructions

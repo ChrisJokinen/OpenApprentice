@@ -77,7 +77,7 @@
     },
     {
       "path": "assessments/php-namespaces-and-autoloading-practical-1.0.0.json",
-      "sha256": "b62e271e0c719bb4d7ef524f6f9cf37d90224012f15fe7b16cd618caefebb54e"
+      "sha256": "08c13003346f71d7d53d6f112d3210c4b6e3d6e87a21aab7807a2d00d89d5498"
     },
     {
       "path": "assessments/php-references-and-memory-practical-1.0.0.json",
@@ -89,7 +89,7 @@
     },
     {
       "path": "assessments/php-runtime-and-configuration-practical-1.0.0.json",
-      "sha256": "ae9e03d5ec7276d9d2cdb31f7fffa0e6e5507fc4f112743ede994166f62c8a10"
+      "sha256": "a54b1224805cd0667850d7fb91b7c43f252d99a0827b924b7bc06fef9bd45fb4"
     },
     {
       "path": "assessments/php-scalars-and-juggling-practical-1.0.0.json",

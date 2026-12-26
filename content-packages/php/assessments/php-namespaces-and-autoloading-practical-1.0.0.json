@@ -199,7 +199,7 @@
         "competency_id": "php-namespaces-and-autoloading",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that an unqualified or qualified name is resolved relative to the current namespace and a name starting with `\\` is fully qualified.",
+          "States that an unqualified or qualified name is first matched against the file's imports (for a qualified name, its first segment) and otherwise resolved relative to the current namespace, and that a name starting with `\\` is fully qualified.",
           "States that for an unqualified function or constant name PHP falls back to the global one when the namespace has none, while class names never fall back.",
           "States that use statements are resolved at compile time, apply to the file (or namespace block) they appear in, and `as` gives a local alias.",
           "Explains that an autoloader registered with spl_autoload_register is called with the full class name when an unknown class, interface, trait, or enum is used, and that PSR-4 turns the name after the prefix into a path under the prefix's directory.",
