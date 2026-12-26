@@ -515,6 +515,33 @@ BASICS_EXAMPLE_ATTRIBUTION = (
     "Written for OpenApprentice with AI assistance; pending review by "
     "ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md)."
 )
+# FEATURE-053: examples written or rewritten in the taxonomy-review revision.
+REVISION_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md)."
+)
+REVISION_EXAMPLES = frozenset(
+    {
+        "semantic-bool-conversion",
+        "semantic-array-comparison",
+        "semantic-typed-properties",
+        "api-set-error-handler",
+        "api-datetimezone",
+        "api-preg-quote",
+        "api-preg-replace",
+        "api-preg-match-all",
+        "api-preg-split",
+        "api-parse-url",
+        "semantic-error-display-settings",
+        "api-ini-get",
+        "semantic-copy-on-write",
+        "api-htmlspecialchars",
+        "api-password-hash",
+        "feature-closures",
+        "semantic-numeric-strings",
+        "feature-loops",
+    }
+)
 # Examples about coercion run without strict_types.
 COERCIVE_EXAMPLES = frozenset(
     {
@@ -578,7 +605,9 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        if item.related_entity in EXPECTED_ENTITIES:
+        if item.related_entity in REVISION_EXAMPLES:
+            attribution = REVISION_EXAMPLE_ATTRIBUTION
+        elif item.related_entity in EXPECTED_ENTITIES:
             attribution = EXAMPLE_ATTRIBUTION
         elif item.related_entity.startswith("api-"):
             attribution = STDLIB_EXAMPLE_ATTRIBUTION
@@ -625,7 +654,11 @@ def test_deterministic_check_matches_whole_function_names() -> None:
 
 # random_int's own example calls it, but prints only values that do not depend
 # on the random result (FEATURE-047 builder calls).
-DETERMINISTIC_USES = {("example-api-random-int", "random_int(")}
+DETERMINISTIC_USES = {
+    ("example-api-random-int", "random_int("),
+    # parse_url only splits the string; nothing is fetched.
+    ("example-api-parse-url", "https://"),
+}
 
 
 def test_ban_list_still_catches_time_and_random_functions() -> None:

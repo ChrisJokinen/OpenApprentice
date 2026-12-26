@@ -17140,7 +17140,7 @@
       "syntax": null,
       "grammar_reference": null,
       "semantics": "A common use throws new ErrorException($message, 0, $level, $file, $line) from the callback, so a warning becomes an exception the caller can catch. E_ERROR, E_PARSE, E_CORE_ERROR, E_CORE_WARNING, E_COMPILE_ERROR, and E_COMPILE_WARNING cannot be handled this way. The callback is called even for an error silenced with @, so check error_reporting() & $level first.",
-      "signature": "set_error_handler(?callable $callback, int $error_levels = E_ALL): ?callable",
+      "signature": "set_error_handler(?callable $callback, int $error_levels = E_ALL)",
       "package_id": "stdlib-standard",
       "standard_library": true,
       "type_refs": [],
@@ -23563,10 +23563,10 @@
       "example_id": "example-feature-loops",
       "version_id": "8.5",
       "related_entity": "feature-loops",
-      "purpose": "Show while, do-while, for, foreach with keys, and break 2 and continue. Trap: a do-while body runs once even when the condition starts false.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$i = 0;\nwhile ($i < 3) {\n    echo $i++;\n}\necho PHP_EOL;\n\n$j = 10;\ndo {\n    echo \"ran once with $j\", PHP_EOL;\n} while ($j < 5);\n\nfor ($k = 0; $k < 10; $k++) {\n    if ($k % 2 === 1) {\n        continue;\n    }\n    echo $k;\n}\necho PHP_EOL;\n\nforeach (['apple' => 3, 'pear' => 5] as $fruit => $count) {\n    echo \"$fruit: $count\", PHP_EOL;\n}\n\nforeach ([[1, 2], [3, 4]] as $row) {\n    foreach ($row as $cell) {\n        if ($cell === 3) {\n            break 2;\n        }\n        echo $cell;\n    }\n}\necho PHP_EOL;\n// Output:\n// 012\n// ran once with 10\n// 02468\n// apple: 3\n// pear: 5\n// 12\n",
-      "expected_behavior": "while checks first; do-while runs its body once before checking; continue skips odd numbers; foreach gives keys and values; break 2 leaves both loops at 3.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "purpose": "Show while, do-while, for, foreach with keys, and break 2 and continue. Traps: a do-while body runs once even when the condition starts false, and foreach over a value that is not an array or object warns and skips the loop.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$i = 0;\nwhile ($i < 3) {\n    echo $i++;\n}\necho PHP_EOL;\n\n$j = 10;\ndo {\n    echo \"ran once with $j\", PHP_EOL;\n} while ($j < 5);\n\nfor ($k = 0; $k < 10; $k++) {\n    if ($k % 2 === 1) {\n        continue;\n    }\n    echo $k;\n}\necho PHP_EOL;\n\nforeach (['apple' => 3, 'pear' => 5] as $fruit => $count) {\n    echo \"$fruit: $count\", PHP_EOL;\n}\n\nforeach ([[1, 2], [3, 4]] as $row) {\n    foreach ($row as $cell) {\n        if ($cell === 3) {\n            break 2;\n        }\n        echo $cell;\n    }\n}\necho PHP_EOL;\n\n$notAList = 5;\nforeach ($notAList as $item) {\n    echo 'never', PHP_EOL;\n}\necho 'after', PHP_EOL;\n// Output:\n// 012\n// ran once with 10\n// 02468\n// apple: 3\n// pear: 5\n// 12\n// Warning: foreach() argument must be of type array|object, int given\n// after\n",
+      "expected_behavior": "Runs each loop form, stops both loops at 3, and warns and skips the foreach over an int.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -23844,17 +23844,18 @@
       "example_id": "example-semantic-numeric-strings",
       "version_id": "8.5",
       "related_entity": "semantic-numeric-strings",
-      "purpose": "Show numeric-string comparison and arithmetic. Traps: \"10\" == \"1e1\" is true, 0 == \"a\" is false since PHP 8.0, a leading-numeric string warns, and a non-numeric string throws.",
-      "code": "<?php\n// No strict_types: this example is about string-to-number conversion.\n\nvar_dump('10' == '1e1');\nvar_dump(100 == '1e2');\nvar_dump('1' == '01');\nvar_dump(0 == 'a');\nvar_dump('42 ' == 42);\nvar_dump(is_numeric('42 '));\n\nvar_dump('10 apples' + 5);\n\ntry {\n    var_dump('apples' + 5);\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// bool(true)\n// bool(true)\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(true)\n// Warning: A non-numeric value encountered\n// int(15)\n// Unsupported operand types: string + int\n",
-      "expected_behavior": "Numeric strings compare numerically, so \"10\" equals \"1e1\" and \"1\" equals \"01\"; 0 and \"a\" compare as strings and differ; trailing whitespace is allowed; the leading-numeric \"10 apples\" is used as 10 with a warning; the non-numeric \"apples\" throws TypeError.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "purpose": "Show numeric-string comparison and arithmetic. Traps: \"10\" == \"1e1\" is true, 0 == \"a\" is false since PHP 8.0, a leading-numeric string warns in arithmetic while an (int) cast takes its prefix silently, and a non-numeric string throws.",
+      "code": "<?php\n// No strict_types: this example is about string-to-number conversion.\n\nvar_dump('10' == '1e1');\nvar_dump(100 == '1e2');\nvar_dump('1' == '01');\nvar_dump(0 == 'a');\nvar_dump('42 ' == 42);\nvar_dump(is_numeric('42 '));\n\nvar_dump('10 apples' + 5);\nvar_dump((int) '10 apples', (int) 'apples');\n\ntry {\n    var_dump('apples' + 5);\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// bool(true)\n// bool(true)\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(true)\n// Warning: A non-numeric value encountered\n// int(15)\n// int(10)\n// int(0)\n// Unsupported operand types: string + int\n",
+      "expected_behavior": "Compares numeric strings as numbers, warns for the leading-numeric sum, casts without a warning, and throws for the non-numeric sum.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
       "license": "CC-BY-4.0",
       "evidence_refs": [
         "php-examples-8514",
-        "php-manual-numeric-strings"
+        "php-manual-numeric-strings",
+        "php-manual-integer"
       ]
     },
     {
@@ -23931,10 +23932,10 @@
       "example_id": "example-semantic-copy-on-write",
       "version_id": "8.5",
       "related_entity": "semantic-copy-on-write",
-      "purpose": "Show value semantics: assigning an array copies it, while assigning an object copies the identifier, so both variables use the same object until it is cloned.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$list = [1, 2];\n$other = $list;\n$other[] = 3;\necho count($list), ' ', count($other), PHP_EOL;\n\n$object = new ArrayObject([1, 2]);\n$same = $object;\n$same[] = 3;\necho count($object), PHP_EOL;\n\n$independent = clone $object;\n$independent[] = 4;\necho count($object), ' ', count($independent), PHP_EOL;\n// Output:\n// 2 3\n// 3\n// 3 4\n",
-      "expected_behavior": "Appending to the copied array leaves the original with 2 elements; appending through the second object variable changes the one shared object; a clone is independent.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "purpose": "Show value semantics: assigning an array copies it, while assigning an object copies the identifier, so both variables use the same object until it is cloned. debug_zval_dump() shows that the count is on the value, and that an int and a literal string are not counted.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$list = [1, 2];\n$other = $list;\n$other[] = 3;\necho count($list), ' ', count($other), PHP_EOL;\n\n$object = new ArrayObject([1, 2]);\n$same = $object;\n$same[] = 3;\necho count($object), PHP_EOL;\n\n$independent = clone $object;\n$independent[] = 4;\necho count($object), ' ', count($independent), PHP_EOL;\n\n$built = str_repeat('ab', 2);\n$shared = $built;\ndebug_zval_dump($built);\ndebug_zval_dump(42, 'literal');\n// Output:\n// 2 3\n// 3\n// 3 4\n// string(4) \"abab\" refcount(3)\n// int(42)\n// string(7) \"literal\" interned\n",
+      "expected_behavior": "The array copy grows on its own, the object is shared until cloned, the built string shows its count, and the int and the literal show none.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -23942,7 +23943,9 @@
       "evidence_refs": [
         "php-examples-8514",
         "php-manual-array",
-        "php-manual-object-references"
+        "php-manual-object-references",
+        "php-manual-assignment",
+        "php-manual-fn-debug-zval-dump"
       ]
     },
     {
@@ -24224,17 +24227,18 @@
       "example_id": "example-feature-closures",
       "version_id": "8.5",
       "related_entity": "feature-closures",
-      "purpose": "Show a closure capturing an outer variable with use. Trap: use copies the value when the closure is created, so later changes are not seen unless it is captured by reference.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$rate = 2;\n$byValue = function (int $n) use ($rate): int {\n    return $n * $rate;\n};\n$byReference = function (int $n) use (&$rate): int {\n    return $n * $rate;\n};\n\n$rate = 10;\necho $byValue(3), PHP_EOL;\necho $byReference(3), PHP_EOL;\n\n$counter = 0;\n$increment = function () use (&$counter): void {\n    $counter++;\n};\n$increment();\n$increment();\necho $counter, PHP_EOL;\necho get_class($byValue), PHP_EOL;\n// Output:\n// 6\n// 30\n// 2\n// Closure\n",
-      "expected_behavior": "The by-value closure keeps the rate 2 it captured; the by-reference closure sees the later 10; a by-reference capture lets the closure change $counter; a closure is a Closure object.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "purpose": "Show a closure capturing an outer variable with use. Trap: use copies the value when the closure is created, so later changes are not seen unless it is captured by reference. Note: since PHP 8.5 a closure can be a parameter default; it must be static.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$rate = 2;\n$byValue = function (int $n) use ($rate): int {\n    return $n * $rate;\n};\n$byReference = function (int $n) use (&$rate): int {\n    return $n * $rate;\n};\n\n$rate = 10;\necho $byValue(3), PHP_EOL;\necho $byReference(3), PHP_EOL;\n\n$counter = 0;\n$increment = function () use (&$counter): void {\n    $counter++;\n};\n$increment();\n$increment();\necho $counter, PHP_EOL;\necho get_class($byValue), PHP_EOL;\n\nfunction apply(int $n, Closure $f = static function (int $x): int { return $x * 2; }): int\n{\n    return $f($n);\n}\necho apply(4), PHP_EOL;\n// Output:\n// 6\n// 30\n// 2\n// Closure\n// 8\n",
+      "expected_behavior": "The by-value closure keeps 2, the by-reference one sees 10, the counter reaches 2, and the static closure default doubles 4.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
       "license": "CC-BY-4.0",
       "evidence_refs": [
         "php-examples-8514",
-        "php-manual-anonymous-functions"
+        "php-manual-anonymous-functions",
+        "php-migration-85-new"
       ]
     },
     {
@@ -24915,10 +24919,10 @@
       "example_id": "example-api-htmlspecialchars",
       "version_id": "8.5",
       "related_entity": "api-htmlspecialchars",
-      "purpose": "Show htmlspecialchars escaping markup, including single quotes by default since PHP 8.1. Trap: escaping already-escaped text encodes the & again unless double_encode is false.",
-      "code": "<?php\ndeclare(strict_types=1);\n\necho htmlspecialchars(\"<a href='x'>Tom & Jerry</a>\"), PHP_EOL;\necho htmlspecialchars('&amp;'), PHP_EOL;\necho htmlspecialchars('&amp;', double_encode: false), PHP_EOL;\n// Output:\n// &lt;a href=&#039;x&#039;&gt;Tom &amp; Jerry&lt;/a&gt;\n// &amp;amp;\n// &amp;\n",
-      "expected_behavior": "Escapes the tags, quotes, and ampersand; escapes &amp; a second time by default; and leaves it with double_encode false.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "purpose": "Show htmlspecialchars escaping markup, including single quotes by default since PHP 8.1. Trap: escaping already-escaped text encodes the & again unless double_encode is false. Note: a javascript: URL passes through unchanged, so escaping does not make a URL safe in href.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho htmlspecialchars(\"<a href='x'>Tom & Jerry</a>\"), PHP_EOL;\necho htmlspecialchars('&amp;'), PHP_EOL;\necho htmlspecialchars('&amp;', double_encode: false), PHP_EOL;\necho htmlspecialchars('javascript:alert(1)'), PHP_EOL;\n// Output:\n// &lt;a href=&#039;x&#039;&gt;Tom &amp; Jerry&lt;/a&gt;\n// &amp;amp;\n// &amp;\n// javascript:alert(1)\n",
+      "expected_behavior": "Escapes the markup and quotes, double-encodes & unless told not to, and leaves the javascript: URL as it was.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -25221,10 +25225,10 @@
       "example_id": "example-api-password-hash",
       "version_id": "8.5",
       "related_entity": "api-password-hash",
-      "purpose": "Show password_hash producing a bcrypt hash with the default cost of 12 since PHP 8.4. Trap: bcrypt uses only the first 72 bytes, so two passwords that differ after byte 72 verify against the same hash.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$hash = password_hash('correct horse', PASSWORD_DEFAULT);\nvar_dump(str_starts_with($hash, '$2y$'));\nvar_dump(password_get_info($hash)['options']['cost']);\n$long = str_repeat('a', 72);\n$truncated = password_hash($long . 'first', PASSWORD_BCRYPT);\nvar_dump(password_verify($long . 'second', $truncated));\n// Output:\n// bool(true)\n// int(12)\n// bool(true)\n",
-      "expected_behavior": "Produces a $2y$ bcrypt hash with cost 12, and a password that differs only after byte 72 still verifies.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "purpose": "Show password_hash producing a bcrypt hash with the default cost of 12 since PHP 8.4. Trap: bcrypt uses only the first 72 bytes, so two passwords that differ after byte 72 verify against the same hash. Note: a password with a NUL byte throws ValueError.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$hash = password_hash('correct horse', PASSWORD_DEFAULT);\nvar_dump(str_starts_with($hash, '$2y$'));\nvar_dump(password_get_info($hash)['options']['cost']);\n$long = str_repeat('a', 72);\n$truncated = password_hash($long . 'first', PASSWORD_BCRYPT);\nvar_dump(password_verify($long . 'second', $truncated));\ntry {\n    password_hash(\"pass\\0word\", PASSWORD_BCRYPT);\n} catch (ValueError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// bool(true)\n// int(12)\n// bool(true)\n// ValueError\n",
+      "expected_behavior": "The hash is bcrypt with cost 12, the two long passwords verify alike, and the NUL byte throws ValueError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -25691,6 +25695,216 @@
       "evidence_refs": [
         "php-examples-8514",
         "php-manual-class-uri-rfc3986-uri"
+      ]
+    },
+    {
+      "example_id": "example-semantic-bool-conversion",
+      "version_id": "8.5",
+      "related_entity": "semantic-bool-conversion",
+      "purpose": "Show which values convert to false. Trap: among non-empty strings only \"0\" is false, so \"0.0\", \" \", and \"false\" are true.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nforeach ([false, 0, 0.0, -0.0, '', '0', [], null, '0.0', ' ', 'false', -1] as $value) {\n    echo var_export($value, true), ' is ', $value ? 'true' : 'false', PHP_EOL;\n}\n// Output:\n// false is false\n// 0 is false\n// 0.0 is false\n// -0.0 is false\n// '' is false\n// '0' is false\n// array (\n// ) is false\n// NULL is false\n// '0.0' is true\n// ' ' is true\n// 'false' is true\n// -1 is true\n",
+      "expected_behavior": "Prints each value with its truth value: the eight falsy values first, then four truthy values that look empty or zero.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-boolean"
+      ]
+    },
+    {
+      "example_id": "example-semantic-array-comparison",
+      "version_id": "8.5",
+      "related_entity": "semantic-array-comparison",
+      "purpose": "Compare arrays with == and ===. Trap: == ignores key order and compares values loosely; === does not; + keeps the left-hand element for a shared key.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$a = ['a' => 1, 'b' => 2];\n$b = ['b' => 2, 'a' => 1];\nvar_dump($a == $b, $a === $b);\nvar_dump(['1'] == [1], ['1'] === [1]);\nvar_dump(['a' => 1] + ['a' => 2, 'b' => 3]);\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(false)\n// array(2) {\n//   [\"a\"]=>\n//   int(1)\n//   [\"b\"]=>\n//   int(3)\n// }\n",
+      "expected_behavior": "== is true and === false for the reordered and the string/int arrays, and the union keeps a => 1 from the left.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array-operators"
+      ]
+    },
+    {
+      "example_id": "example-semantic-typed-properties",
+      "version_id": "8.5",
+      "related_entity": "semantic-typed-properties",
+      "purpose": "Show a typed property. Traps: reading it before assignment throws Error instead of giving null, and under strict_types a string is not converted to int.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Order\n{\n    public int $quantity;\n    public ?string $note = null;\n}\n\n$order = new Order();\ntry {\n    echo $order->quantity;\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\ntry {\n    $order->quantity = '3';\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n$order->quantity = 3;\nvar_dump($order->quantity, $order->note);\n// Output:\n// Typed property Order::$quantity must not be accessed before initialization\n// Cannot assign string to property Order::$quantity of type int\n// int(3)\n// NULL\n",
+      "expected_behavior": "The uninitialized read throws Error, the string assignment throws TypeError, and the nullable property with a default reads as null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-properties",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-api-set-error-handler",
+      "version_id": "8.5",
+      "related_entity": "api-set-error-handler",
+      "purpose": "Turn warnings into exceptions with set_error_handler. Trap: the handler is called even for an error silenced with @, so check error_reporting() first, as the PHP 8.0 migration guide advises. Note: @ binds tighter than ??, so @$a['k'] ?? 'x' still raises the warning that ?? alone would avoid.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nset_error_handler(function (int $level, string $message, string $file, int $line): bool {\n    if (!(error_reporting() & $level)) {\n        echo \"silenced: $message\", PHP_EOL;\n        return false;\n    }\n    throw new ErrorException($message, 0, $level, $file, $line);\n});\n\n$prices = [];\necho @$prices['tea'] ?? 'none', PHP_EOL;\ntry {\n    echo $prices['tea'];\n} catch (ErrorException $e) {\n    echo get_class($e), ': ', $e->getMessage(), PHP_EOL;\n    var_dump($e->getSeverity() === E_WARNING);\n}\n// Output:\n// silenced: Undefined array key \"tea\"\n// none\n// ErrorException: Undefined array key \"tea\"\n// bool(true)\n",
+      "expected_behavior": "The silenced read still reaches the handler, which lets it pass; the plain read is turned into an ErrorException with severity E_WARNING.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-set-error-handler",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "example_id": "example-api-datetimezone",
+      "version_id": "8.5",
+      "related_entity": "api-datetimezone",
+      "purpose": "Show time zones. Traps: setTimezone() keeps the same instant, and an unknown zone name throws DateInvalidTimeZoneException.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ndate_default_timezone_set('UTC');\n$paris = new DateTimeImmutable('2026-03-29 00:30', new DateTimeZone('Europe/Paris'));\necho $paris->format('c'), PHP_EOL;\necho $paris->setTimezone(new DateTimeZone('UTC'))->format('c'), PHP_EOL;\necho (new DateTimeImmutable('2026-03-29 00:30'))->getTimezone()->getName(), PHP_EOL;\ntry {\n    new DateTimeZone('Mars/Base');\n} catch (DateInvalidTimeZoneException $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// 2026-03-29T00:30:00+01:00\n// 2026-03-28T23:30:00+00:00\n// UTC\n// DateInvalidTimeZoneException\n",
+      "expected_behavior": "The Paris time is shown in UTC as the same instant, a date without a zone takes the default, and an unknown zone throws.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-datetimezone",
+        "php-manual-datetimezone-construct",
+        "php-manual-fn-date-default-timezone-get"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-quote",
+      "version_id": "8.5",
+      "related_entity": "api-preg-quote",
+      "purpose": "Escape user input for a pattern. Trap: the delimiter is escaped only when it is passed as the second argument.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$input = '1.5*2/3?';\necho preg_quote($input), PHP_EOL;\necho preg_quote($input, '/'), PHP_EOL;\nvar_dump(preg_match('/^' . preg_quote($input, '/') . '$/', '1.5*2/3?'));\nvar_dump(preg_match('/^' . preg_quote($input, '/') . '$/', '1x5*2/3'));\n// Output:\n// 1\\.5\\*2/3\\?\n// 1\\.5\\*2\\/3\\?\n// int(1)\n// int(0)\n",
+      "expected_behavior": "Without the delimiter argument the / stays unescaped; the quoted pattern matches the input literally and nothing else.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-quote"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-replace",
+      "version_id": "8.5",
+      "related_entity": "api-preg-replace",
+      "purpose": "Replace with group references. Trap: ${1} is needed when a digit follows the group number, and null means an error.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho preg_replace('/(\\w+) (\\w+)/', '$2 $1', 'hello world'), PHP_EOL;\necho preg_replace('/(\\d+)/', '${1}0', 'room 4'), PHP_EOL;\necho preg_replace('/x/', 'y', 'abc'), PHP_EOL;\n// Output:\n// world hello\n// room 40\n// abc\n",
+      "expected_behavior": "Swaps the two words, appends a literal 0 after group 1, and returns the subject unchanged when nothing matches.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-replace"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-match-all",
+      "version_id": "8.5",
+      "related_entity": "api-preg-match-all",
+      "purpose": "Find every match. Trap: by default $matches is grouped by pattern part, not by match; PREG_SET_ORDER groups it per match.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(preg_match_all('/(\\w)(\\d)/', 'a1 b2', $byPart));\necho json_encode($byPart), PHP_EOL;\npreg_match_all('/(\\w)(\\d)/', 'a1 b2', $byMatch, PREG_SET_ORDER);\necho json_encode($byMatch), PHP_EOL;\nvar_dump(preg_match_all('/z/', 'abc'));\n// Output:\n// int(2)\n// [[\"a1\",\"b2\"],[\"a\",\"b\"],[\"1\",\"2\"]]\n// [[\"a1\",\"a\",\"1\"],[\"b2\",\"b\",\"2\"]]\n// int(0)\n",
+      "expected_behavior": "Counts two matches, shows both orderings of the same groups, and returns 0 when there is no match.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-match-all"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-split",
+      "version_id": "8.5",
+      "related_entity": "api-preg-split",
+      "purpose": "Split on a pattern. Trap: empty pieces are kept unless PREG_SPLIT_NO_EMPTY is set.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho json_encode(preg_split('/\\s*,\\s*/', 'a, b,,c')), PHP_EOL;\necho json_encode(preg_split('/\\s*,\\s*/', 'a, b,,c', -1, PREG_SPLIT_NO_EMPTY)), PHP_EOL;\necho json_encode(preg_split('/(-)/', 'a-b', -1, PREG_SPLIT_DELIM_CAPTURE)), PHP_EOL;\n// Output:\n// [\"a\",\"b\",\"\",\"c\"]\n// [\"a\",\"b\",\"c\"]\n// [\"a\",\"-\",\"b\"]\n",
+      "expected_behavior": "Keeps the empty piece by default, drops it with PREG_SPLIT_NO_EMPTY, and returns the captured delimiter with PREG_SPLIT_DELIM_CAPTURE.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-split"
+      ]
+    },
+    {
+      "example_id": "example-api-parse-url",
+      "version_id": "8.5",
+      "related_entity": "api-parse-url",
+      "purpose": "Read URL parts. Traps: a missing part is null, an empty query is \"\", and a string that is not a URL is still split, so parse_url does not validate.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$url = 'https://user@example.com:8080/path?q=1#top';\necho parse_url($url, PHP_URL_HOST), ' ', parse_url($url, PHP_URL_PORT), PHP_EOL;\nvar_dump(parse_url('https://example.com/path', PHP_URL_QUERY));\nvar_dump(parse_url('https://example.com/path?', PHP_URL_QUERY));\necho json_encode(parse_url('not a url')), PHP_EOL;\n// Output:\n// example.com 8080\n// NULL\n// string(0) \"\"\n// {\"path\":\"not a url\"}\n",
+      "expected_behavior": "Reads the host and the port, gives null for an absent query and \"\" for an empty one, and returns a path for text that is not a URL.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-parse-url"
+      ]
+    },
+    {
+      "example_id": "example-semantic-error-display-settings",
+      "version_id": "8.5",
+      "related_entity": "semantic-error-display-settings",
+      "purpose": "Read and change the error settings at run time. Trap: with display_errors off a warning is not printed, though it still happens.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nerror_reporting(E_ALL);\nini_set('display_errors', '0');\n$list = [];\necho $list['missing'] ?? 'default', PHP_EOL;\necho 'before', PHP_EOL;\necho $list['missing'];\necho 'after', PHP_EOL;\nvar_dump(error_get_last()['message']);\n// Output:\n// default\n// before\n// after\n// string(29) \"Undefined array key \"missing\"\"\n",
+      "expected_behavior": "With display_errors off the warning is not printed, but error_get_last() still shows it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-error-configuration"
+      ]
+    },
+    {
+      "example_id": "example-api-ini-get",
+      "version_id": "8.5",
+      "related_entity": "api-ini-get",
+      "purpose": "Read settings with ini_get. Traps: values are strings, so (int) '128M' is 128; use ini_parse_quantity() for sizes, and compare ini_set's result with === false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nini_set('memory_limit', '128M');\nvar_dump(ini_get('memory_limit'));\nvar_dump((int) ini_get('memory_limit'));\nvar_dump(ini_parse_quantity(ini_get('memory_limit')));\nvar_dump(ini_get('no_such_setting'));\nvar_dump(ini_set('display_errors', '1') === false);\n// Output:\n// string(4) \"128M\"\n// int(128)\n// int(134217728)\n// bool(false)\n// bool(false)\n",
+      "expected_behavior": "Reads the limit as the string 128M, which casts to 128 but parses to bytes, gives false for an unknown setting, and ini_set succeeds.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-ini-get",
+        "php-manual-fn-ini-set",
+        "php-manual-fn-ini-parse-quantity"
       ]
     }
   ],
