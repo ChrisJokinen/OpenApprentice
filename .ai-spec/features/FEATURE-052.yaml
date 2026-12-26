@@ -1,0 +1,131 @@
+id: FEATURE-052
+name: "PHP content package, layer 5b: assessments for the remaining competencies"
+status: implemented
+approval: approved
+created: "2026-12-24"
+work_item: WORK-025
+
+purpose: >
+  Let a PHP learner demonstrate the 14 PHP 8.5 competencies layer 5a did
+  not cover, from references and namespaces to databases, security, and
+  the PHP toolchain, in the format FEATURE-051 shipped and its reviews
+  corrected. With this layer every competency of php-8-5-competencies
+  1.1.0 has an assessment, which completes WORK-025's layer 5.
+
+charter_success_criteria: [8, 11]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-006, Q-018, Q-023, Q-073]
+review: "Decided by the developer on 2026-12-24: layer 5b follows layer 5a (PR #62) with no format changes. Design approved by the developer on 2026-12-24."
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-002, BUSINESS-004, BUSINESS-005, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: []
+
+approaches: >
+  Batching. A (chosen), one pull request for all 14: the format was
+  corrected in 5a by a final review and a Copilot review, and the
+  developer has no format changes. B, two batches of seven, not chosen:
+  a second round of review for a format that is settled. Format: the
+  FEATURE-051 definitions' structure and shared text, unchanged schema.
+
+design: >
+  Fourteen assessment definitions in content-packages/php/assessments/,
+  one per remaining competency of php-8-5-competencies 1.1.0:
+  php-references-and-memory, php-namespaces-and-autoloading,
+  php-iteration-and-fibers, php-json-and-serialization,
+  php-dates-and-times, php-regular-expressions,
+  php-security-primitives, php-databases-with-pdo, php-spl-and-uris,
+  php-runtime-and-configuration, php-coding-standards,
+  php-interoperability-interfaces, php-composer, and
+  php-testing-and-static-analysis. Each is <competency>-practical 1.0.0,
+  review_required (Q-023), PHP 8.5, CC-BY-4.0 attributed to
+  OpenApprentice contributors, mapping exactly its competency's
+  objectives in php-curricula 0.2.0, with the FEATURE-051 tasks
+  (implement with the learner's own PHPUnit tests, debug, explain), its
+  evidence, a required phpunit verification, rubric, and independent
+  pass criteria, and every rule FEATURE-051's final and Copilot reviews
+  added: the scaffolding and exception limitations where they apply,
+  expectException named, namespaced tests that import TestCase and
+  qualify global classes, no implement task that gives away its debug
+  answer, every mapped objective exercised or named in the limitations,
+  every listed case with its result, and explanation indicators that
+  are exact. php-composer and php-testing-and-static-analysis are about
+  the setup itself, so their learners write composer.json and
+  phpunit.xml without the setup being given. php-databases-with-pdo
+  uses SQLite in memory, because the sandbox has no network.
+  php-interoperability-interfaces requires the psr interface packages,
+  and any implementation the instructions name, through composer.lock.
+  php-coding-standards and php-testing-and-static-analysis may add
+  optional, learner-supplied verifications for a style checker, PHPStan,
+  and Psalm, which the sandbox does not run. The package becomes
+  php-content 0.8.0. A reference solution written to each definition's
+  instructions passes its tests through ContainerSandbox with the PHP
+  adapter's plan on PHP 8.5.14, and each debugging snippet gives the
+  result its task states; the runs are recorded in the pull request and
+  the solutions are not shipped. Review record
+  docs/reviews/php-assessments-rest-1.0.0.md lists every definition's
+  tasks, rubric, and pass criteria for the maintainer.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. PHPUnit 13, as
+  in FEATURE-051. The psr packages and a PSR-7 and PSR-17
+  implementation for php-interoperability-interfaces are chosen in the
+  plan, each checked to install in the pinned image. Expected durations
+  45 to 90 minutes. Taxonomy 1.1.0 remains pending review, so the tests
+  build the profile its approval would yield, as in FEATURE-051. Rulings
+  in implementation: the interoperability packages are psr/log ^3,
+  psr/container ^2, psr/http-message ^2, psr/http-factory ^1.1,
+  psr/http-server-handler ^1, psr/http-server-middleware ^1,
+  psr/http-client ^1, and nyholm/psr7 ^1.8. The optional style-checker,
+  PHPStan, and Psalm verifications are not added, because no command can
+  record such a result (verification run runs only PHPUnit and
+  verification add reads only go test output); the instructions ask for
+  the tool's output in the submitted project, judged by reading. The
+  setup and exceptions limitations are computed from each competency's
+  prerequisite closure. The runtime debugging snippet misreads a
+  memory_limit shorthand, because a failing ini_set of a PHP_INI_PERDIR
+  setting has no code fix; that setting moved to the explanation.
+  SplObjectStorage is used through ArrayAccess, since PHP 8.5 deprecates
+  attach and contains. Durations are 60 to 90 minutes. The final review
+  added a classes limitation where a definition has the learner write or
+  use a class and php-classes-and-objects is not in the prerequisite
+  closure (namespaces, coding standards, Composer, testing; conflict
+  C-013 proposes the taxonomy change for the maintainer). For Composer,
+  whose prerequisites do not include testing, the learner writes
+  composer.json, and the phpunit.xml and test-class shape are given, as
+  the closure rule requires; testing gives no setup at all.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.8.0"
+    when: "apprentice content validate runs"
+    then: "it passes with 26 definitions, one for every competency of php-8-5-competencies 1.1.0"
+  - id: AC-2
+    given: "a PHP profile built from php-8-5-competencies 1.1.0"
+    when: "each new definition is imported and validated"
+    then: "it validates with no issues, maps exactly its competency's objectives, and publishes and starts once approved"
+  - id: AC-3
+    given: "each new definition"
+    when: "it is checked"
+    then: "it meets FEATURE-051 AC-3 and AC-4 and every rule its final and Copilot reviews added"
+  - id: AC-4
+    given: "a reference solution written to each new definition's instructions"
+    when: "it runs through ContainerSandbox on PHP 8.5.14"
+    then: "its tests pass, and each debugging snippet gives the result its task states (recorded in the pull request, solutions not shipped)"
+  - id: AC-5
+    given: "the review record"
+    when: "the developer reviews the batch"
+    then: "it lists every new definition's tasks, rubric, and pass criteria, and what was not reviewed"
+
+out_of_scope:
+  - "Approving the definitions or the taxonomy (the maintainer's review, Q-023)."
+  - "Changes to the 12 layer 5a definitions."
+  - "Running a style checker, PHPStan, or Psalm in the sandbox."
+  - "Hidden or course-provided test suites."
+  - "Proficiency levels or mastery claims."
+
+dependencies: [FEATURE-044, FEATURE-050, FEATURE-051]
+decisions: []

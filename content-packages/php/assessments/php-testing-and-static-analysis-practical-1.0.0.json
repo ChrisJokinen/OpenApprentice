@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-testing-and-static-analysis-practical",
+  "version": "1.0.0",
+  "name": "Testing and static analysis: a coupon",
+  "description": "Configure PHPUnit strictly, test a given class with a data provider, a stub, and an expected exception, check it with PHPStan at level 8, explain testing and static analysis, and fix a data provider PHPUnit no longer reads.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project yourself: `phpunit/phpunit` at `^13` and `phpstan/phpstan` at `^2` in `require-dev`, PSR-4 autoloading of the namespace `Practice` from `src/`, and of `Practice\\Tests` from `tests/` in `autoload-dev`. Run `composer install` and keep composer.lock: the sandbox installs exactly what it lists.",
+    "Write a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"`, `failOnWarning=\"true\"`, `failOnRisky=\"true\"`, and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`.",
+    "Add this interface as `src/Clock.php` and this class as `src/Coupon.php`, unchanged:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\ninterface Clock\n{\n    public function today(): \\DateTimeImmutable;\n}\n```\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Coupon\n{\n    public function __construct(private Clock $clock)\n    {\n    }\n\n    /** @param array<string, array{percent: int, expires: string}> $codes */\n    public function apply(int $cents, string $code, array $codes): int\n    {\n        if (!array_key_exists($code, $codes)) {\n            throw new \\InvalidArgumentException(\"Unknown code {$code}.\");\n        }\n        if ($this->clock->today() > new \\DateTimeImmutable($codes[$code]['expires'])) {\n            return $cents;\n        }\n\n        return $cents - intdiv($cents * $codes[$code]['percent'], 100);\n    }\n}\n```",
+    "Write `tests/CouponTest.php` in the namespace `Practice\\Tests`, starting with `use PHPUnit\\Framework\\TestCase;` after the namespace line, with a class that extends `TestCase` and is marked `#[CoversClass(Coupon::class)]`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`. Include: a test that takes price, percent, and expected result from a public static provider through the `#[DataProvider]` attribute (both attributes are in `PHPUnit\\Framework\\Attributes`), with at least these rows: 1000 at 10% is 900, 999 at 10% is 900, 0 at 50% is 0, and 1000 at 100% is 0; tests that use a Clock from `$this->createStub(Clock::class)`, for a code still valid on that day (1000 becomes 900) and for an expired one (1000 stays 1000); and a test that calls `$this->expectException(...)` for an unknown code.",
+    "Run `vendor/bin/phpstan analyse --level 8 src tests`, fix what it reports in your tests until it reports no errors, and keep its output in `phpstan.txt` in the project. You may also run Psalm (`vimeo/psalm`) and keep its output in `psalm.txt`.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, PHPUnit, PHPStan, and, if you choose, Psalm.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, composer.lock, phpunit.xml, and phpstan.txt",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-testing-and-static-analysis",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-tool-phpunit",
+      "objective-tool-phpstan",
+      "objective-tool-psalm"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Write the setup and the tests for Coupon, and run PHPStan, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what PHPUnit does with this test. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n`tests/AnnotationTest.php`:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice\\Tests;\n\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class AnnotationTest extends TestCase\n{\n    public static function amounts(): array\n    {\n        return [[1000, 900], [999, 900]];\n    }\n\n    /** @dataProvider amounts */\n    public function testApply(int $cents, int $expected): void\n    {\n        self::assertSame($expected, $cents - intdiv($cents * 10, 100));\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: What can tests show that static analysis cannot, and the other way round? How do a stub and a mock differ, and why is a stub enough for Clock? Why must a data provider be public and static? What do failOnWarning and failOnRisky change? What do PHPStan's levels and a baseline do? How do PHPStan and Psalm differ? Why does Coupon need the `@param` array shape?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, composer.lock, phpunit.xml, and phpstan.txt.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct tests and analysis",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Configuring PHPUnit and PHPStan and writing tests that isolate the class under test.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-testing-and-static-analysis",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "phpunit.xml sets failOnWarning and failOnRisky.",
+          "The data provider is a public static method used through `#[DataProvider]`, with at least four rows.",
+          "Clock is a stub from createStub, and the unknown code is tested with expectException.",
+          "phpstan.txt shows no errors at level 8.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-testing-and-static-analysis",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the ignored annotation",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-testing-and-static-analysis",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: the test errors with ArgumentCountError: Too few arguments to function Practice\\Tests\\AnnotationTest::testApply(), 0 passed … and exactly 2 expected.",
+          "Explains the cause: PHPUnit 12 removed support for doc-comment annotations such as @dataProvider (PHPUnit 10 added attributes and PHPUnit 11 deprecated the annotations), so the comment is ignored and the method is called with no arguments; use the `#[DataProvider('amounts')]` attribute.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-testing-and-static-analysis",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Explains that tests check behaviour for the inputs they run, while static analysis checks types and calls on every path without running the code, so each finds errors the other misses.",
+          "States that a stub only returns configured values, while a mock also verifies how it was called, so a stub suits Clock, which only supplies a value.",
+          "States that PHPUnit calls data providers before it creates the test objects, which is why current PHPUnit versions require them to be public static methods.",
+          "States that failOnWarning makes the run fail when PHPUnit reports a warning and failOnRisky when a test is risky, such as one with no assertions.",
+          "States that PHPStan's levels run from 0, the least strict, to 10 in PHPStan 2, and that a baseline records existing errors so only new ones are reported.",
+          "States that PHPStan and Psalm are both static analysers that read docblock types, and names a difference, such as Psalm's taint analysis or Psalm's levels running from 1, the strictest, to 8.",
+          "Explains that without the array shape PHPStan knows only `array`, so from level 6 up, level 8 included, it reports the missing iterable value type, while the reads of 'percent' and 'expires' from values of unknown type are reported only at level 10."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
+      "Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.",
+      "phpstan.txt is judged by reading: the sandbox does not run PHPStan or Psalm, and no command records their results as a verification.",
+      "The tasks do not exercise running Psalm (it is optional, so the Psalm objective rests on the explanation), code coverage (the sandbox image has no coverage driver), mutation testing, or Psalm's taint analysis."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

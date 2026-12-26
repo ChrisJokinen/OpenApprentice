@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-iteration-and-fibers-practical",
+  "version": "1.0.0",
+  "name": "Iteration and fibers: lazy ranges and a scheduler",
+  "description": "Build an IteratorAggregate with a generator, chunk an iterable lazily, send values into a generator, run tasks in fibers, explain iterators, generators, and fibers, and fix a summary that reuses a generator.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Put each class in its own file under `src/`, named after the class, such as `src/Range.php`. Put the functions in `src/functions.php`.",
+    "Write `final class Range implements \\IteratorAggregate` with the constructor parameters `int $start`, `int $end`, and `int $step = 1`. Its `getIterator(): \\Generator` yields from start up to and including end, in steps.",
+    "Write `function chunks(iterable $items, int $size): \\Generator`, which yields arrays of up to `$size` items without reading more items than the next chunk needs.",
+    "Write `function accumulator(): \\Generator`. It yields the running total, starting at 0, of the values sent to it with send.",
+    "Write `final class Scheduler` with `add(string $name, int $steps): void` and `run(): array`. Each task runs in a `\\Fiber`; on each step it appends its name and step number to a log, such as 'A1', and calls `\\Fiber::suspend()`. run starts or resumes each unfinished fiber in turn until all have finished and returns the log.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: iterator_to_array(new Range(1, 7, 3)) is [1, 4, 7]; chunks([1, 2, 3, 4, 5], 2) yields [1, 2], [3, 4], and [5]; for one accumulator, current() is 0, send(5) is 5, and send(3) is 8; tasks A and B with 2 steps each log ['A1', 'B1', 'A2', 'B2']. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-iteration-and-fibers",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-type-iterator-interfaces",
+      "objective-feature-generators",
+      "objective-feature-fibers"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Range, chunks, accumulator, and Scheduler with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `summary(6)` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction numbers(int $max): \\Generator\n{\n    for ($i = 1; $i <= $max; $i++) {\n        yield $i;\n    }\n}\n\nfunction summary(int $max): string\n{\n    $numbers = numbers($max);\n    $count = iterator_count($numbers);\n    $sum = array_sum(iterator_to_array($numbers));\n\n    return \"{$count} numbers, sum {$sum}\";\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: How do Traversable, Iterator, and IteratorAggregate relate, and why does Range implement IteratorAggregate rather than Iterator? What makes a generator lazy, and what does that save? What do send and yield from do? Why can a generator not be rewound once it has passed its first yield? How does a fiber differ from a generator, and why are fibers not threads?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct iterators, generators, and fibers",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Producing values lazily and switching between tasks cooperatively.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-iteration-and-fibers",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Range's getIterator is a generator.",
+          "chunks yields lazily and keeps the short last chunk.",
+          "accumulator returns 5 and then 8 from send.",
+          "Scheduler alternates the fibers and logs ['A1', 'B1', 'A2', 'B2'].",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-iteration-and-fibers",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the reused generator",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-iteration-and-fibers",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: it throws Exception: Cannot traverse an already closed generator.",
+          "Explains the cause: a generator runs once: iterator_count consumes it to the end, and iterator_to_array then needs to rewind it, which a finished generator cannot do; make a new generator or collect the values once.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-iteration-and-fibers",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that Traversable is the interface foreach recognises, implemented through Iterator (current, key, next, rewind, valid) or IteratorAggregate (getIterator), and that a generator is an Iterator.",
+          "Explains that a generator runs only when the next value is asked for, so it holds one value at a time rather than a whole array.",
+          "States that send resumes the generator with a value that becomes the result of the paused yield and returns the next yielded value, and that yield from delegates to another iterable or generator.",
+          "States that a generator can be rewound only before it has passed its first yield; after that, rewinding it throws.",
+          "Explains that a fiber can suspend from anywhere in its call stack, while a generator suspends only at a yield in its own body, and that fibers run one at a time in one thread, switching only when they suspend."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise yield from, generator keys, ArrayIterator, or event loops."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

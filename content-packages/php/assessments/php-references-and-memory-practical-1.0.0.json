@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-references-and-memory-practical",
+  "version": "1.0.0",
+  "name": "References and memory: adjusting prices in place",
+  "description": "Change arrays through references, return a reference, show copy-on-write and a collected cycle, explain references and memory, and fix a by-reference foreach that corrupts the next loop.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/refs.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "In `src/refs.php`, write `function addTax(array &$prices, int $percent): void`. It changes the caller's array: use a by-reference foreach to add `intdiv($price * $percent, 100)` to each price.",
+    "Write `function swap(mixed &$a, mixed &$b): void`, which exchanges the two variables' values.",
+    "Write `function withItem(array $list, string $item): array`, which returns the list with the item added and leaves the caller's array unchanged.",
+    "Write `function &counterSlot(array &$counters, string $key): int`. It creates `$counters[$key]` with the value 0 when it is missing and returns a reference to that element, so `$slot = &counterSlot($counters, 'a'); $slot++;` changes `$counters['a']`.",
+    "Write `function makeCycle(): void`, which builds an array that holds a reference to itself (`$list = ['x']; $list[] = &$list;`) and returns, and `function collectCycles(): int`, which calls gc_collect_cycles() once to clear earlier garbage, then calls makeCycle(), then returns what a second gc_collect_cycles() call returns.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: after `$prices = [100, 250]; addTax($prices, 10);` the prices are [110, 275]; after swap of 1 and 'two' the values are 'two' and 1; withItem(['a'], 'b') is ['a', 'b'] while the original is still ['a']; two increments through counterSlot's reference make `$counters['a']` 2; collectCycles() is 1. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-references-and-memory",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-feature-references",
+      "objective-semantic-foreach-by-reference",
+      "objective-semantic-copy-on-write",
+      "objective-concept-reference-counting-gc"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement addTax, swap, withItem, counterSlot, makeCycle, and collectCycles with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `normalize([' a', 'b ', ' c '])` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction normalize(array $names): array\n{\n    foreach ($names as &$name) {\n        $name = trim($name);\n    }\n    $result = [];\n    foreach ($names as $name) {\n        $result[] = $name;\n    }\n\n    return $result;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: What is a PHP reference, and how does it differ from an object handle? Why does withItem not change the caller's array, and when does PHP actually copy it? Why should you unset the variable after a by-reference foreach? How does PHP free memory by reference counting, and why does a cycle need gc_collect_cycles? What must both the function and the caller write for a return by reference to work?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct references and value semantics",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Changing values through references and keeping them apart where PHP copies.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-references-and-memory",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "addTax uses a by-reference foreach and changes the caller's array.",
+          "withItem leaves the caller's array unchanged.",
+          "counterSlot returns by reference and creates the missing element.",
+          "collectCycles returns 1.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-references-and-memory",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the leftover reference",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-references-and-memory",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: ['a', 'b', 'b'].",
+          "Explains the cause: after the first loop `$name` is still a reference to the last element, so each pass of the second loop assigns the current value into that element, and the last pass reads the 'b' just written there.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-references-and-memory",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that a reference makes two names refer to the same value, not a pointer to memory, while an object variable holds a handle, so assigning or passing an object shares the object without `&`.",
+          "Explains copy-on-write: passing or assigning an array shares it until one side writes, and only then is it copied.",
+          "Explains that the loop variable stays a reference to the last element after a by-reference foreach, so unset removes the name and leaves the array intact.",
+          "States that a value is freed when its reference count drops to zero, and that a value referring to itself, directly or through others, never reaches zero, so the cycle collector finds it, automatically when its root buffer fills or when gc_collect_cycles is called.",
+          "States that a return by reference needs `&` before the function name and `=&` in the caller's assignment; without `=&` the caller gets a copy."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise references to object properties, WeakReference and WeakMap, or memory_get_usage."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

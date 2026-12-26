@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0. Version 0.7.0 adds practical assessments for the 12 core competencies, from scalars to errors and exceptions, pending maintainer review.",
+  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0. Version 0.7.0 adds practical assessments for the 12 core competencies, from scalars to errors and exceptions, pending maintainer review. Version 0.8.0 adds practical assessments for the other 14 competencies, so every competency has one, pending maintainer review.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
@@ -20,12 +20,28 @@
       "sha256": "213f82b8e2127e7e93f4a74529c0824f3933438660ae2e4bec472871c4a3c65d"
     },
     {
+      "path": "assessments/php-coding-standards-practical-1.0.0.json",
+      "sha256": "f37122aac0f5f93aef7a66f858014abd37b43cfab26316a71ffdfb76cf2e28b4"
+    },
+    {
       "path": "assessments/php-comparison-practical-1.0.0.json",
       "sha256": "0973337cef72a930f3465f82eaedef802827be42e70f248b3f7b86e422eb0956"
     },
     {
+      "path": "assessments/php-composer-practical-1.0.0.json",
+      "sha256": "947eb63fb898504ab5c89c09758575c29458267718979287b8f29e7aad170daa"
+    },
+    {
       "path": "assessments/php-control-flow-practical-1.0.0.json",
       "sha256": "edd1139a86501051bb7954d25dcedc2a76f772bab8e5f971aaaa3a3e7f94d2fb"
+    },
+    {
+      "path": "assessments/php-databases-with-pdo-practical-1.0.0.json",
+      "sha256": "835269cf6589bce9c63e155cba3edfa91622cb24d38931c8a451d666336bba34"
+    },
+    {
+      "path": "assessments/php-dates-and-times-practical-1.0.0.json",
+      "sha256": "e95c5c6b09e43f486c2a61eb8e1a3253a0bb2eb5c3423e100d71af55235b1742"
     },
     {
       "path": "assessments/php-errors-and-exceptions-practical-1.0.0.json",
@@ -44,16 +60,56 @@
       "sha256": "1c6e7996c1d4335fe2a582742e18d1eadd24966f52e7f11570d9258f3af5ce51"
     },
     {
+      "path": "assessments/php-interoperability-interfaces-practical-1.0.0.json",
+      "sha256": "67636feb84e1c6b60c41f1c76f8f01568c24de217da04f4070994ce41df695a3"
+    },
+    {
+      "path": "assessments/php-iteration-and-fibers-practical-1.0.0.json",
+      "sha256": "c75958269883834580aa5df4123e069f732ac1035c7e5a10084cf865c0bcac35"
+    },
+    {
+      "path": "assessments/php-json-and-serialization-practical-1.0.0.json",
+      "sha256": "f8f1cc331946fe6fb91714113e91ffbfd23694fa2bf67a12d4ba4c474c27aa0e"
+    },
+    {
       "path": "assessments/php-language-basics-practical-1.0.0.json",
       "sha256": "8f6b6702af586924a1c81fc6d4b66c1e4e04ef180dc033f527c12db3c6b94b83"
+    },
+    {
+      "path": "assessments/php-namespaces-and-autoloading-practical-1.0.0.json",
+      "sha256": "08c13003346f71d7d53d6f112d3210c4b6e3d6e87a21aab7807a2d00d89d5498"
+    },
+    {
+      "path": "assessments/php-references-and-memory-practical-1.0.0.json",
+      "sha256": "87bf26463b54a96d4a5c118b895f62bcf5ead81f580cad1f75d5d1bc61dafa45"
+    },
+    {
+      "path": "assessments/php-regular-expressions-practical-1.0.0.json",
+      "sha256": "b5928d38f3f00e52becb59e07a37a1774833dc4c67af9189b0f25057bf8d519f"
+    },
+    {
+      "path": "assessments/php-runtime-and-configuration-practical-1.0.0.json",
+      "sha256": "a54b1224805cd0667850d7fb91b7c43f252d99a0827b924b7bc06fef9bd45fb4"
     },
     {
       "path": "assessments/php-scalars-and-juggling-practical-1.0.0.json",
       "sha256": "97a00381c632cc5dd70591204e661a86bbde945edcb31d1991810b984b88d6ae"
     },
     {
+      "path": "assessments/php-security-primitives-practical-1.0.0.json",
+      "sha256": "4397dd1a4047d9ed77d1cd3eb536d528e0ff5f0762b4cdaba4c516fc0ee72b87"
+    },
+    {
+      "path": "assessments/php-spl-and-uris-practical-1.0.0.json",
+      "sha256": "86e6745ca7d3a40310bd4882c1e0747105da865f90f23a6fa6c90371669aaf1f"
+    },
+    {
       "path": "assessments/php-strings-practical-1.0.0.json",
       "sha256": "6c4910a31e96a69a98c80033310c189298dfab829be9f0840124813282932ec5"
+    },
+    {
+      "path": "assessments/php-testing-and-static-analysis-practical-1.0.0.json",
+      "sha256": "bfdd81cdb368549652831b40bc2c4834ba8c176b9454b311d74fa45d06b11fa3"
     },
     {
       "path": "assessments/php-type-declarations-practical-1.0.0.json",
