@@ -61,7 +61,7 @@
     },
     {
       "path": "assessments/php-interoperability-interfaces-practical-1.0.0.json",
-      "sha256": "67636feb84e1c6b60c41f1c76f8f01568c24de217da04f4070994ce41df695a3"
+      "sha256": "5b9cac4715f1ebc80add2d4f296e55e2359483e0579a1c59e7871309feaa24bc"
     },
     {
       "path": "assessments/php-iteration-and-fibers-practical-1.0.0.json",
@@ -97,7 +97,7 @@
     },
     {
       "path": "assessments/php-security-primitives-practical-1.0.0.json",
-      "sha256": "4397dd1a4047d9ed77d1cd3eb536d528e0ff5f0762b4cdaba4c516fc0ee72b87"
+      "sha256": "2a0b4f09affbc19ae280aa3683710bdc2d9927a06f24b22a7237bbf125ced510"
     },
     {
       "path": "assessments/php-spl-and-uris-practical-1.0.0.json",

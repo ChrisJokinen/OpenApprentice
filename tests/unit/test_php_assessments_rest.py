@@ -442,3 +442,15 @@ def test_copilot_opcache_check_is_about_the_process() -> None:
     instructions = _instructions("php-runtime-and-configuration")
     assert "OPcache is enabled for this PHP process" in instructions
     assert "caching this script" not in instructions
+
+
+def test_copilot_hash_equals_admits_the_length_leak() -> None:
+    explanation = _rubric("php-security-primitives", "explanation")
+    assert "may reveal its length" in explanation
+    assert "leaks no timing information" not in explanation
+
+
+def test_copilot_psr7_does_not_demand_a_new_instance() -> None:
+    explanation = _rubric("php-interoperability-interfaces", "explanation")
+    assert "leaves the original unchanged" in explanation
+    assert "each with-method returns a new instance" not in explanation

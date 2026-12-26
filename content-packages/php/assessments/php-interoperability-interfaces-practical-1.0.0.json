@@ -207,7 +207,7 @@
         "dimension": "understanding",
         "observable_indicators": [
           "Explains that code typed against the shared interfaces works with any implementation, so a library need not depend on one framework's classes.",
-          "States that a PSR-7 message never changes after creation and each with-method returns a new instance, while the body stream itself can still be read and written.",
+          "States that PSR-7 messages are immutable: a with-method returns an instance with the change and leaves the original unchanged, while the body stream itself can still be read and written.",
           "States that PSR-17 factories let code create requests, responses, and streams without naming an implementation.",
           "States that a PSR-15 handler turns a request into a response, while a middleware receives the request and the next handler, and can act before and after calling it.",
           "States that PSR-11 standardizes only fetching entries, get and has, leaving registration to each container, and that get throws a NotFoundExceptionInterface for an unknown id.",

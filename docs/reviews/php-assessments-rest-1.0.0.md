@@ -385,7 +385,7 @@ Rubric, every criterion required:
   - States that escaping belongs at output for the context the text goes into, and that htmlspecialchars covers HTML text and quoted attributes but not URLs or JavaScript.
   - Explains that password_hash adds a random salt stored in the hash, that PASSWORD_DEFAULT is bcrypt today but can change, so the column should hold 255 characters, and that bcrypt uses only the first 72 bytes.
   - Distinguishes a fast hash for integrity, an HMAC that needs a secret key to produce, and a deliberately slow password hash.
-  - States that hash_equals compares in time that does not depend on where the strings differ, so it leaks no timing information, and that `==` on digests can treat '0e…' strings as numbers.
+  - States that hash_equals compares in time that does not depend on where the strings differ, so it leaks nothing about the known string's contents, though strings of different length return false at once and may reveal its length, and that `==` on digests can treat '0e…' strings as numbers.
   - States that Mt19937 with a seed is reproducible and not secure, so it suits tests and simulations, while random_int, random_bytes, and the Randomizer's default Secure engine are for tokens and secrets.
   - States that filter_var returns false on failure, or null with FILTER_NULL_ON_FAILURE, and that FILTER_VALIDATE_INT trims surrounding whitespace.
 
@@ -794,7 +794,7 @@ Rubric, every criterion required:
   - Fixes the code and adds a regression test that fails on the original.
 - **explanation** (understanding): Explains the concepts.
   - Explains that code typed against the shared interfaces works with any implementation, so a library need not depend on one framework's classes.
-  - States that a PSR-7 message never changes after creation and each with-method returns a new instance, while the body stream itself can still be read and written.
+  - States that PSR-7 messages are immutable: a with-method returns an instance with the change and leaves the original unchanged, while the body stream itself can still be read and written.
   - States that PSR-17 factories let code create requests, responses, and streams without naming an implementation.
   - States that a PSR-15 handler turns a request into a response, while a middleware receives the request and the next handler, and can act before and after calling it.
   - States that PSR-11 standardizes only fetching entries, get and has, leaving registration to each container, and that get throws a NotFoundExceptionInterface for an unknown id.
