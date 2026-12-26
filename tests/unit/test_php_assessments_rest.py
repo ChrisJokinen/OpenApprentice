@@ -29,6 +29,7 @@ from tests.unit.test_php_assessments import (
     _assessment,
     _competencies,
     _documents,
+    _provenance_names_review,
     _task,
     environment,  # noqa: F401  (the shared module fixture)
 )
@@ -138,7 +139,7 @@ def _limitations(competency_id: str) -> str:
 
 def test_rest_ac1_every_competency_has_one() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.8.0"
+    assert package.label == "php-content@0.9.0"
     ids = {item["assessment_id"] for item in _documents().values()}
     assert ids == {f"{item}-practical" for item in _competencies()}
     assert set(CORE) | set(REST) == set(_competencies())
@@ -186,7 +187,7 @@ def test_rest_ac2_validates_publishes_and_starts(
 def test_rest_ac3_license_lifecycle_verification(competency_id: str) -> None:
     assessment = _assessment(competency_id)
     assert assessment.assessment_id == f"{competency_id}-practical"
-    assert assessment.version == "1.0.0"
+    assert assessment.version in {"1.0.0", "1.1.0"}
     assert assessment.lifecycle == AssessmentLifecycle.REVIEW_REQUIRED
     assert assessment.language_id == "php"
     assert tuple(assessment.language_versions) == ("8.5",)
@@ -194,8 +195,11 @@ def test_rest_ac3_license_lifecycle_verification(competency_id: str) -> None:
     assert tuple(assessment.attribution) == (ATTRIBUTION,)
     assert assessment.author == "OpenApprentice contributors"
     assert "AI assistance" in assessment.provenance
-    assert "FEATURE-052" in assessment.provenance
-    assert "docs/reviews/php-assessments-rest-1.0.0.md" in assessment.provenance
+    assert _provenance_names_review(
+        assessment, "docs/reviews/php-assessments-rest-1.0.0.md"
+    )
+    if assessment.version == "1.0.0":
+        assert "FEATURE-052" in assessment.provenance
     assert 60 <= (assessment.expected_duration_minutes or 0) <= 90
     expected = "advanced" if competency_id in ADVANCED else "intermediate"
     assert assessment.difficulty == expected

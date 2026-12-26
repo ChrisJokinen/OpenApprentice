@@ -1,0 +1,132 @@
+id: FEATURE-053
+name: "PHP content package: revision from the taxonomy review"
+status: approved
+approval: approved
+created: "2026-12-26"
+work_item: WORK-025
+
+purpose: >
+  Make the PHP content accurate and complete where the developer's
+  competency-by-competency review of php-8-5-competencies 1.1.0
+  (2026-12-24 to 2026-12-26) found it wrong, thin, or badly ordered, so a
+  learner from beginner to expert is taught correct PHP, in a sound order,
+  and assessed on what each competency now covers. The developer chose to
+  ship all of it in one revision ("go big").
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults: []
+decided_by_questions: [Q-003, Q-006, Q-018, Q-023]
+review: "Decided by the developer in the taxonomy review, 26 decisions recorded one by one, 2026-12-24 to 2026-12-26; packaging (one revision) chosen 2026-12-26. Design approved by the developer on 2026-12-26."
+
+applicable_rules:
+  business: [BUSINESS-001, BUSINESS-002, BUSINESS-004, BUSINESS-005, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  Packaging. A (chosen by the developer), one revision: knowledge,
+  curricula, taxonomy, and assessments change together, so every layer
+  maps to the same objective ids. B, one pull request per layer, not
+  chosen: the taxonomy edges and new objectives would ship before the
+  assessments that depend on them. Versions: as in FEATURE-050, the new
+  versions replace the unapproved drafts rather than ship beside them,
+  because nothing is approved and two versions installed together would
+  confuse a learner. Assessments whose mapped objectives, prerequisite
+  closure, or tested facts change become 1.1.0 and their 1.0.0 file is
+  removed; untouched definitions stay 1.0.0. Editing a 1.0.0 file in
+  place is not chosen (ADR 0024: a published version never changes).
+
+design: >
+  Knowledge (content-packages/php/knowledge/php.json). Thirteen new
+  entities, each cited from the PHP Manual (or php-fig.org for PSR-20),
+  with a PHP 8.0 to 8.5 state, change records the migration guides
+  state, cited relationships, and one runnable example checked on PHP
+  8.5.14 (signatures checked by Reflection for api entities):
+  semantic-bool-conversion, semantic-array-comparison,
+  semantic-typed-properties, api-set-error-handler, concept-psr-20,
+  api-datetimezone, api-preg-quote, api-preg-replace,
+  api-preg-match-all, api-preg-split, api-parse-url,
+  semantic-error-display-settings, and api-ini-get (with ini_set and
+  ini_parse_quantity, 8.2.0). The fact fixes and wording changes of
+  decisions 2 to 26 in the review decisions file are applied as
+  recorded, among them array key coercion (float keys truncate,
+  deprecated since 8.1 when a fraction is lost; null key deprecated in
+  8.5), the refcounting of both memory entities, the 8.5 notes for
+  closures, clone-with, closure binding, traits, and
+  fatal_error_backtraces, the regex $ / \z / D, u, and n-modifier
+  notes, the PDO placeholder, fetch-mode, and transaction notes, the
+  security context notes, and api-hash-equals no longer claiming it
+  leaks nothing (a length mismatch returns false at once). Every
+  changed example is rerun on PHP 8.5.14. New fingerprint and snapshot.
+  Curricula: php-8-5-curriculum 0.3.0 and
+  php-8-0-to-8-5-upgrade-curriculum 0.3.0 replace 0.2.0, keep every
+  0.2.0 objective id, add an objective for each new entity (upgrade:
+  only where a change record exists), under the FEATURE-049 rules.
+  Taxonomy: php-8-5-competencies 1.2.0 replaces 1.1.0, mapped to
+  curriculum 0.3.0, every objective mapped once, competency ids kept,
+  with the review's prerequisite edges (language-basics becomes the
+  root and scalars-and-juggling requires it; first-scripts requires
+  arrays; references-and-memory and namespaces-and-autoloading require
+  classes-and-objects; testing-and-static-analysis, json, dates,
+  security, and spl-and-uris require errors-and-exceptions;
+  interoperability-interfaces requires testing-and-static-analysis)
+  and its two description changes (language-basics, type-declarations).
+  This resolves conflict C-013. Assessments: each affected definition
+  is regenerated as 1.1.0 against taxonomy 1.2.0 and curriculum 0.3.0,
+  with the FEATURE-051 and FEATURE-052 rules, its limitations
+  recomputed from the new prerequisite closure (the classes
+  limitations of namespaces, coding standards, Composer, and testing,
+  and the exceptions and setup limitations that the new edges remove,
+  go away), and each reference solution and debugging snippet rerun in
+  the container sandbox on PHP 8.5.14 (recorded in the pull request,
+  not shipped). Package: php-content 0.9.0. Review record:
+  docs/reviews/php-content-revision-0.9.0.md lists every entity,
+  objective, edge, description, and assessment change from 0.8.0, with
+  the review decision it comes from, pending maintainer review.
+
+builder_calls: >
+  Settled by the assistant, for the developer to correct. Every
+  competency keeps all six dimensions and minimum independence A1 (the
+  review's open global question was not answered; nothing changes until
+  it is). New objectives' levels and prerequisites follow the
+  FEATURE-049 rules. One review record for the whole revision, since one
+  review drove it. Which assessments become 1.1.0 is listed in the plan
+  from the diff of objectives, closures, and tested facts.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.9.0"
+    when: "apprentice content validate runs"
+    then: "it passes with 26 assessment definitions, the 0.3.0 curricula, taxonomy 1.2.0, and no 0.2.0, 1.1.0, or replaced 1.0.0 files"
+  - id: AC-2
+    given: "the knowledge model"
+    when: "it is validated and its examples and signatures are run on PHP 8.5.14"
+    then: "the 13 new entities are cited for every snapshot 8.0 to 8.5, each example prints exactly its stated output, and every fact fix and note in the decisions file is present"
+  - id: AC-3
+    given: "the 0.3.0 curricula"
+    when: "validate_curriculum runs"
+    then: "they report no errors, keep every 0.2.0 objective id, add an objective for each new entity, and still meet FEATURE-049 AC-3 to AC-6"
+  - id: AC-4
+    given: "taxonomy 1.2.0"
+    when: "it is validated against curriculum 0.3.0"
+    then: "every objective is mapped once, each prerequisite edge of the review is present and acyclic with php-language-basics as the only root, and C-013 is resolved"
+  - id: AC-5
+    given: "a PHP profile built from taxonomy 1.2.0"
+    when: "every definition is imported and validated"
+    then: "each validates, maps exactly its competency's objectives, has limitations that match its prerequisite closure, and its reference solution passes in ContainerSandbox on PHP 8.5.14"
+  - id: AC-6
+    given: "the review record"
+    when: "the developer reviews the revision"
+    then: "it lists every change from php-content 0.8.0 with the decision it comes from, and what was not reviewed"
+
+out_of_scope:
+  - "Approving the taxonomy, curricula, knowledge, or assessments (the maintainer's review, Q-006, Q-023)."
+  - "A VersionState value for releases before an entity was introduced (the 'unknown' rows); a schema change, a separate item."
+  - "Changes the review declined: heredoc indentation in first-scripts, the PHP 9 and/or precedence note, sorting functions, PSR-6, PSR-14, PSR-16, Uri\\WhatWg\\Url, the MySQL emulation default, and a version for the {,n} quantifier."
+  - "The curriculum generate --language gap, the deferred FEATURE-052 minors, and WORK-030."
+  - "Changes to the curriculum generator or the assessment schema."
+
+dependencies: [FEATURE-049, FEATURE-050, FEATURE-051, FEATURE-052]
+decisions: []

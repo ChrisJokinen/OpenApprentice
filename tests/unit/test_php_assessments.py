@@ -30,8 +30,8 @@ from open_apprentice_php.adapter import PHP_TEST_METHOD
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 TAXONOMY_ID = "php-8-5-competencies"
-TAXONOMY = PACKAGE / "taxonomies" / "php-8-5-competencies-1.1.0.json"
-CURRICULUM = PACKAGE / "curricula" / "php-8-5-curriculum-0.2.0.json"
+TAXONOMY = PACKAGE / "taxonomies" / "php-8-5-competencies-1.2.0.json"
+CURRICULUM = PACKAGE / "curricula" / "php-8-5-curriculum-0.3.0.json"
 CORE = (
     "php-scalars-and-juggling",
     "php-language-basics",
@@ -72,9 +72,29 @@ def _documents() -> dict[str, dict[str, object]]:
     }
 
 
+# FEATURE-053 replaces a definition with 1.1.0 only where its content
+# changed, so each competency has exactly one file, at either version.
+REVISION_RECORD = "docs/reviews/php-content-revision-0.9.0.md"
+
+
+def _document(competency_id: str) -> dict[str, object]:
+    found = [
+        document
+        for name, document in _documents().items()
+        if name.startswith(f"{competency_id}-practical-")
+    ]
+    assert len(found) == 1, competency_id
+    return found[0]
+
+
 def _assessment(competency_id: str) -> Assessment:
-    name = f"{competency_id}-practical-1.0.0.json"
-    return assessment_from_dict(_documents()[name])
+    return assessment_from_dict(_document(competency_id))
+
+
+def _provenance_names_review(assessment: Assessment, first_record: str) -> bool:
+    if assessment.version == "1.0.0":
+        return first_record in assessment.provenance
+    return assessment.version == "1.1.0" and REVISION_RECORD in assessment.provenance
 
 
 @cache
@@ -85,7 +105,7 @@ def _competencies() -> dict[str, dict[str, object]]:
 
 def test_ac1_package_validates_with_the_twelve() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.8.0"
+    assert package.label == "php-content@0.9.0"
     ids = {item["assessment_id"] for item in _documents().values()}
     # Layer 5b (FEATURE-052) adds the other 14; the twelve stay.
     assert {f"{item}-practical" for item in CORE} <= ids
@@ -160,7 +180,7 @@ def test_ac3_licensed_review_required_independent_and_verified(
 ) -> None:
     assessment = _assessment(competency_id)
     assert assessment.assessment_id == f"{competency_id}-practical"
-    assert assessment.version == "1.0.0"
+    assert assessment.version in {"1.0.0", "1.1.0"}
     assert assessment.lifecycle == AssessmentLifecycle.REVIEW_REQUIRED
     assert assessment.language_id == "php"
     assert tuple(assessment.language_versions) == ("8.5",)
@@ -168,7 +188,9 @@ def test_ac3_licensed_review_required_independent_and_verified(
     assert tuple(assessment.attribution) == (ATTRIBUTION,)
     assert assessment.author == "OpenApprentice contributors"
     assert "AI assistance" in assessment.provenance
-    assert "docs/reviews/php-assessments-core-1.0.0.md" in assessment.provenance
+    assert _provenance_names_review(
+        assessment, "docs/reviews/php-assessments-core-1.0.0.md"
+    )
     assert 45 <= (assessment.expected_duration_minutes or 0) <= 90
 
     plan = assessment.plan
@@ -256,7 +278,7 @@ def test_each_names_what_it_does_not_exercise(competency_id: str) -> None:
 
 
 def _text(competency_id: str) -> str:
-    return json.dumps(_documents()[f"{competency_id}-practical-1.0.0.json"])
+    return json.dumps(_document(competency_id))
 
 
 def _task(competency_id: str, task_id: str) -> str:
