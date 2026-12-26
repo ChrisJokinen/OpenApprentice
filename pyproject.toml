@@ -61,7 +61,6 @@ select = ["E", "F", "I", "UP", "B"]
 known-first-party = ["open_apprentice", "open_apprentice_php"]
 
 [tool.mypy]
-python_version = "3.11"
 strict = true
 files = ["src/open_apprentice"]
 
