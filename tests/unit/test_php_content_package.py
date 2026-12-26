@@ -146,6 +146,10 @@ EXPECTED_MEMBERS = {
             "password_verify",
             "file_get_contents",
             "file_put_contents",
+            # FEATURE-053, from the taxonomy review.
+            "set_error_handler",
+            "parse_url",
+            "ini_get",
         ),
         "stdlib-standard",
     ),
@@ -153,8 +157,21 @@ EXPECTED_MEMBERS = {
         ("json_encode", "json_decode", "json_validate", "JsonSerializable"),
         "stdlib-json",
     ),
-    **dict.fromkeys(("DateTimeImmutable", "DateTime", "DateInterval"), "stdlib-date"),
-    **dict.fromkeys(("preg_match", "preg_replace_callback"), "stdlib-pcre"),
+    **dict.fromkeys(
+        ("DateTimeImmutable", "DateTime", "DateInterval", "DateTimeZone"),
+        "stdlib-date",
+    ),
+    **dict.fromkeys(
+        (
+            "preg_match",
+            "preg_replace_callback",
+            "preg_quote",
+            "preg_replace",
+            "preg_match_all",
+            "preg_split",
+        ),
+        "stdlib-pcre",
+    ),
     **dict.fromkeys(
         (
             "SplObjectStorage",
@@ -193,7 +210,9 @@ LAYER_3B_PSRS = frozenset(
 LAYER_3B_INTERFACE_PSRS = frozenset(
     f"concept-psr-{number}" for number in (3, 7, 11, 15, 17, 18)
 )
-LAYER_3B = LAYER_3B_TOOLS | LAYER_3B_COMPOSER | LAYER_3B_PSRS
+# FEATURE-053: PSR-20 from the taxonomy review, cited like the layer 3b PSRs.
+REVISION_PSRS = frozenset({"concept-psr-20"})
+LAYER_3B = LAYER_3B_TOOLS | LAYER_3B_COMPOSER | LAYER_3B_PSRS | REVISION_PSRS
 ECOSYSTEM_PUBLISHERS = {
     "https://getcomposer.org/": "Composer",
     "https://www.php-fig.org/": "PHP-FIG",
@@ -201,6 +220,7 @@ ECOSYSTEM_PUBLISHERS = {
     "https://docs.phpunit.de/": "PHPUnit",
     "https://phpstan.org/": "PHPStan",
     "https://psalm.dev/": "Psalm",
+    "https://packagist.org/": "Packagist",
 }
 COMPOSER_OBSERVATION = "php-image-composer-2114"
 
@@ -255,7 +275,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.6.0"
+    assert model.language.metadata_version == "0.9.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -1063,7 +1083,7 @@ def test_l3b_expected_entities_by_kind() -> None:
             assert entity.kind == EntityKind.CONCEPT, entity_id
             expected = (
                 "abstraction"
-                if entity_id in LAYER_3B_INTERFACE_PSRS
+                if entity_id in LAYER_3B_INTERFACE_PSRS | REVISION_PSRS
                 else "program_organization"
             )
             assert entity.category == expected, entity_id
@@ -1074,7 +1094,7 @@ def test_l3b_psr_set_is_the_core_subset() -> None:
         e.entity_id for e in _model().entities if e.entity_id.startswith("concept-psr-")
     }
 
-    assert psrs == LAYER_3B_PSRS
+    assert psrs == LAYER_3B_PSRS | REVISION_PSRS
 
 
 def test_l3b_interface_psrs_name_package_and_interfaces() -> None:
