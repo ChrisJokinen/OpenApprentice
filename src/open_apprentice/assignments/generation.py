@@ -111,7 +111,8 @@ def generate_assignment(
     unsupported = [
         entity_id
         for entity_id in entity_ids
-        if version_states[entity_id] in {VersionState.UNKNOWN, VersionState.REMOVED}
+        if version_states[entity_id]
+        in {VersionState.UNKNOWN, VersionState.REMOVED, VersionState.ABSENT}
     ]
     if unsupported:
         raise InvalidInputError(

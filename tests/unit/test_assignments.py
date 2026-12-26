@@ -207,3 +207,37 @@ def test_start_requires_a_local_student_profile(tmp_path: Path) -> None:
     )
     assert instance.student_id == "local-learner"
     assert LocalCompetencyStore(environment).load() is None
+
+
+def test_generation_refuses_an_absent_entity(tmp_path: Path) -> None:
+    # FEATURE-054: an entity the evidence shows did not exist is unavailable.
+    import copy
+    from dataclasses import replace
+    from typing import cast
+
+    from open_apprentice.curriculum.generation import knowledge_fingerprint
+    from open_apprentice.knowledge.models import LanguageKnowledge
+
+    _, curriculum, knowledge, objective, profile = _references(tmp_path / "home")
+    entity_id = objective.knowledge_refs[0].entity_id
+    document = cast(dict[str, object], copy.deepcopy(knowledge.to_dict()))
+    entity = next(
+        item
+        for item in cast(list[dict[str, object]], document["entities"])
+        if item["entity_id"] == entity_id
+    )
+    for row in cast(list[dict[str, object]], entity["versions"]):
+        row["state"] = "absent"
+        row["evidence_refs"] = [cast(list[str], entity["evidence_refs"])[0]]
+    changed = LanguageKnowledge.from_dict(document)
+    curriculum = replace(
+        curriculum, knowledge_model_fingerprint=knowledge_fingerprint(changed)
+    )
+
+    with pytest.raises(InvalidInputError, match=f"unavailable.*{entity_id}"):
+        generate_assignment(
+            curriculum,
+            changed,
+            profile,
+            AssignmentRequest(objective_id=objective.objective_id),
+        )

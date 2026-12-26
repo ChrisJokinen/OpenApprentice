@@ -125,6 +125,12 @@ class CurriculumValidationReport:
         }
 
 
+# States in which an entity cannot be taught at that version.
+_UNAVAILABLE = frozenset(
+    {VersionState.UNKNOWN, VersionState.REMOVED, VersionState.ABSENT}
+)
+
+
 def knowledge_fingerprint(knowledge: LanguageKnowledge) -> str:
     """Return a content-addressed identity for the exact canonical model."""
     content = json.dumps(
@@ -191,8 +197,7 @@ def generate_curriculum(
     all_known = [
         (entity, state)
         for entity, state in states
-        if state != VersionState.UNKNOWN
-        and state != VersionState.REMOVED
+        if state not in _UNAVAILABLE
         and entity.assertion_status in _SUPPORTED_ASSERTIONS
         and (changed_ids is None or entity.entity_id in changed_ids)
         and _matches_categories(
@@ -647,7 +652,12 @@ def validate_curriculum(
                 current_state = version_state.state.value
             except StopIteration:
                 current_state = VersionState.UNKNOWN.value
-            if current_state in {
+            if current_state == VersionState.ABSENT.value:
+                errors.append(
+                    f"Knowledge entity {entity.entity_id!r} is absent in "
+                    f"{curriculum.language_version}."
+                )
+            elif current_state in {
                 VersionState.UNKNOWN.value,
                 VersionState.REMOVED.value,
             }:
@@ -693,7 +703,7 @@ def validate_curriculum(
         for entity, state in (
             knowledge.entities_at(curriculum.language_version) if version_known else ()
         )
-        if state not in {VersionState.UNKNOWN, VersionState.REMOVED}
+        if state not in _UNAVAILABLE
         and entity.assertion_status in _SUPPORTED_ASSERTIONS
         and _matches_categories(
             entity.category,
