@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-json-and-serialization-practical",
+  "version": "1.0.0",
+  "name": "JSON and serialization: a product feed",
+  "description": "Encode with explicit flags, serialize an object with JsonSerializable, decode to arrays with errors as exceptions, validate JSON, restore serialized data safely, explain JSON and serialization in PHP, and fix a decoder that treats an object as an array.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Put each class in its own file under `src/`, named after the class, such as `src/Product.php`. Put the functions in `src/functions.php`.",
+    "Write `final class Product implements \\JsonSerializable` with a name and a price in cents. It serializes as an object with `name` and `price`, the price as a string with two decimals, such as '12.34'.",
+    "Write `function encode(mixed $value): string` with json_encode and the flags JSON_THROW_ON_ERROR, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES, and JSON_PRESERVE_ZERO_FRACTION.",
+    "Write `function decodeArray(string $json): array` with json_decode, returning JSON objects as PHP arrays and throwing `\\JsonException` for invalid JSON.",
+    "Write `function isJson(string $text): bool` with json_validate.",
+    "Write `function restore(string $serialized): mixed` with unserialize and the option `['allowed_classes' => false]`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: encode(['é' => 1.0, 'url' => 'a/b']) is '{\"é\":1.0,\"url\":\"a/b\"}'; encode(new Product('Tea', 1234)) is '{\"name\":\"Tea\",\"price\":\"12.34\"}'; decodeArray('{\"a\":{\"b\":1}}') is ['a' => ['b' => 1]]; decodeArray('{bad') throws `\\JsonException`; isJson('{a:1}') is false; restore(serialize([1, 'a'])) is [1, 'a'], and restoring a serialized Product gives a `\\__PHP_Incomplete_Class`. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-json-and-serialization",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-json",
+      "objective-api-json-encode",
+      "objective-api-json-decode",
+      "objective-api-json-validate",
+      "objective-api-jsonserializable",
+      "objective-api-unserialize"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Product, encode, decodeArray, isJson, and restore with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `nameOf('{\"name\":\"Tea\"}')` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction nameOf(string $json): string\n{\n    return json_decode($json)['name'];\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Which PHP type does each JSON type become, by default and with the associative argument? Why use JSON_THROW_ON_ERROR rather than json_last_error? When is json_validate better than decoding? What do JSON_PRESERVE_ZERO_FRACTION and JSON_UNESCAPED_UNICODE change? Why is unserialize on untrusted input dangerous, and what does allowed_classes change?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct encoding and decoding",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Choosing flags and options that make JSON and serialization safe and predictable.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-json-and-serialization",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Product implements JsonSerializable.",
+          "encode uses the four flags.",
+          "decodeArray decodes to arrays and throws JsonException.",
+          "restore passes allowed_classes false.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-json-and-serialization",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the object-versus-array decode",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-json-and-serialization",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: it throws Error: Cannot use object of type stdClass as array.",
+          "Explains the cause: without its second argument set to true, json_decode returns a JSON object as a stdClass object, which does not support `[]` access.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-json-and-serialization",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that JSON objects become stdClass objects by default and associative arrays with the associative argument true, JSON arrays become lists, and numbers become int or float.",
+          "States that without JSON_THROW_ON_ERROR an invalid document makes json_decode return null, which is also the result for the valid document 'null', so json_last_error must be checked, while the flag throws a JsonException.",
+          "States that json_validate, added in PHP 8.3, checks syntax without building the value, so it uses less memory when only validity matters.",
+          "States that JSON_PRESERVE_ZERO_FRACTION keeps 1.0 as 1.0 instead of 1, and JSON_UNESCAPED_UNICODE writes characters such as 'é' as UTF-8 instead of \\u escapes.",
+          "Explains that unserialize can create objects of any loaded class and run their magic methods such as __wakeup, __unserialize, and __destruct, so untrusted input can trigger code, and that allowed_classes false turns every object into __PHP_Incomplete_Class."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.",
+      "The tasks do not exercise __serialize and __unserialize, JSON_BIGINT_AS_STRING, or the depth limit."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 60,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

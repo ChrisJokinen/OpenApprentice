@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-composer-practical",
+  "version": "1.0.0",
+  "name": "Composer: a units package",
+  "description": "Write a package's composer.json with dependencies, platform requirement, autoloading, and a script, use a dependency's API, explain how Composer resolves and locks versions, and fix an autoload prefix Composer rejects.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Write `composer.json` for a library named `practice/units`, with a `description` and a `license`, such as \"MIT\", which `composer validate` requires of a package. In `require`, put `\"php\": \"^8.5\"` and `composer/semver` at `^3.4`; in `require-dev`, `phpunit/phpunit` at `^13`. Autoload the namespace `Practice\\Units` from `src/` with PSR-4 and the file `src/helpers.php` with files autoloading, and autoload the namespace `Practice\\Units\\Tests` from `tests/` in `autoload-dev`. Add a script named `test` that runs `phpunit`.",
+    "Run `composer install`, which writes composer.lock and vendor/. Keep composer.lock: the sandbox installs exactly what it lists. `composer validate` should report no errors.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`. Put the class and functions in the namespace `Practice\\Units` and the tests in `Practice\\Units\\Tests`.",
+    "Write `final class Length` in `src/Length.php` with `public static function fromMetres(float $metres): self`, `metres(): float`, and `feet(): float`, the length in feet (metres divided by 0.3048) rounded to 2 decimal places.",
+    "In `src/helpers.php`, write `function metres(float $value): Length` and `function satisfies(string $version, string $constraint): bool`, which returns `\\Composer\\Semver\\Semver::satisfies($version, $constraint)`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: Length::fromMetres(3.048)->feet() is 10.0; metres(2.0) is a Length whose metres() is 2.0; satisfies is true for ('1.4.0', '^1.2'), false for ('2.0.0', '^1.2'), true for ('1.2.9', '~1.2.3'), false for ('1.3.0', '~1.2.3'), true for ('1.9.0', '~1.2'), true for ('0.3.5', '^0.3'), and false for ('0.4.0', '^0.3'). Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Check that `composer test` runs the suite.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, PHPUnit, and composer/semver.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-composer",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-tool-composer",
+      "objective-concept-composer-json",
+      "objective-concept-composer-lock",
+      "objective-concept-composer-version-constraints",
+      "objective-concept-composer-autoload"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Write composer.json and implement Length, metres, and satisfies with their tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `composer validate` and `composer dump-autoload` report for this composer.json. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```json\n{\n    \"name\": \"practice/units\",\n    \"description\": \"Unit conversions.\",\n    \"license\": \"MIT\",\n    \"autoload\": {\n        \"psr-4\": {\n            \"Practice\\\\Units\": \"src/\"\n        }\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: What do composer.json and composer.lock each record, and why does an application commit the lock? How do `composer install` and `composer update` differ? Which versions do `^1.2`, `~1.2.3`, `~1.2`, and `^0.3` allow, and why is `^0.3` narrower than `^1.2`? What does `\"php\": \"^8.5\"` in require do? How do require and require-dev differ? How do the psr-4, classmap, and files autoload types differ, and what does `dump-autoload -o` change?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "A correct Composer package",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Declaring dependencies, autoloading, and scripts in composer.json and using a dependency.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-composer",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "composer.json has the name, the php and composer/semver requirements, PHPUnit in require-dev, the psr-4, files, and autoload-dev sections, and the test script.",
+          "composer.lock is committed and `composer validate` reports no errors.",
+          "satisfies calls Composer\\Semver\\Semver.",
+          "PHPUnit passes, also through `composer test`."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-composer",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the PSR-4 prefix",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-composer",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: validate reports that autoload.psr-4 has an invalid value and should be Practice\\Units\\\\, and dump-autoload fails with 'A non-empty PSR-4 prefix must end with a namespace separator.'.",
+          "Explains the cause: a PSR-4 prefix must end with `\\\\` (one backslash, escaped in JSON), so that it matches whole namespace parts and cannot match a name such as Practice\\UnitsExtra.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-composer",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that composer.json records the constraints and composer.lock records the exact versions resolved, so committing the lock gives everyone the same versions, while a library's lock is ignored by projects that install the library.",
+          "States that install installs what the lock lists (resolving and writing one only when none exists) and update resolves the constraints again and rewrites the lock.",
+          "States that ^1.2 allows >=1.2.0 <2.0.0, ~1.2.3 allows >=1.2.3 <1.3.0, ~1.2 allows >=1.2 <2.0, and ^0.3 allows >=0.3.0 <0.4.0, because before 1.0 a minor version may break compatibility.",
+          "States that the php entry is a platform requirement: Composer refuses to install when the running PHP does not satisfy it, without installing PHP.",
+          "States that require-dev packages are for development and tests and are skipped by `composer install --no-dev`.",
+          "Explains that psr-4 maps namespaces to directories at run time, classmap scans directories for classes, files are always included, and `dump-autoload -o` turns PSR-4 rules into a classmap for speed."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "PHPUnit is taught in php-testing-and-static-analysis, which is not a prerequisite of this one, so the phpunit.xml, the test-class shape, and expectException are given in the instructions.",
+      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
+      "The tasks do not exercise publishing on Packagist, custom repositories, plugins, or script events."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

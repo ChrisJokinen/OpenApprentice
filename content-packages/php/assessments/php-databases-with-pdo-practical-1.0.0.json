@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-databases-with-pdo-practical",
+  "version": "1.0.0",
+  "name": "Databases with PDO: a to-do repository",
+  "description": "Store and query to-do items through PDO, keep a batch all-or-nothing in a transaction, convert fetched rows, explain how PDO reports errors and runs queries, and fix a lookup that breaks on an apostrophe.",
+  "assessment_types": [
+    "practical_implementation",
+    "debugging",
+    "conceptual",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Write `final class TodoRepository` in `src/TodoRepository.php`. Its constructor takes a `\\PDO`.",
+    "Write `createSchema(): void`, which creates the table `todos` with `id INTEGER PRIMARY KEY`, `title TEXT NOT NULL`, and `done INTEGER NOT NULL DEFAULT 0`.",
+    "Write `add(string $title): int`, which inserts a row and returns its id.",
+    "Write `find(int $id): ?array`, which reads the row from a `\\PDOStatement` and returns `['id' => int, 'title' => string, 'done' => bool]`, or null when there is none.",
+    "Write `complete(int $id): bool`, which marks the row done and returns whether a row changed.",
+    "Write `addMany(array $titles): void`, which adds all the titles in one transaction. If any title is '', it throws `\\InvalidArgumentException` and adds none of them.",
+    "Write `search(string $term): array`, the titles that contain the term, in id order, using LIKE.",
+    "In the tests, give each test its own database: `new \\PDO('sqlite::memory:')`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: add returns 1 and then 2; find(1) returns a title \"O'Brien's list\" unchanged with done false; find(99) is null; complete(1) is true and complete(99) is false; addMany(['a', '']) throws `\\InvalidArgumentException` and find(1) is still null afterwards; search(\"O'B\") is [\"O'Brien's list\"]. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the debugging and explanation tasks."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the debugging, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The debugging write-up",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-databases-with-pdo",
+        "dimensions": [
+          "implementation",
+          "troubleshooting",
+          "understanding",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-stdlib-pdo",
+      "objective-api-pdo",
+      "objective-api-pdostatement"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement TodoRepository with its tests, as the instructions describe.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "debug",
+        "description": "Before running it, predict what `findByTitle($pdo, \"O'Brien\")` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction findByTitle(\\PDO $pdo, string $title): ?array\n{\n    $row = $pdo->query(\"SELECT id, title FROM todos WHERE title = '{$title}'\")\n        ->fetch(\\PDO::FETCH_ASSOC);\n\n    return $row === false ? null : $row;\n}\n```",
+        "evidence_requirement_ids": [
+          "debugging"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: How does PDO report errors since PHP 8.0, and what were the other error modes? What does a prepared statement with bound parameters do that escaping cannot guarantee, and what is emulated preparation? What does beginTransaction, commit, and rollBack give addMany? Which fetch modes did you use, and why does lastInsertId need a cast? Why does each test get its own sqlite::memory: database?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "debugging",
+        "description": "The learner's prediction, the actual result, the cause, and the fix for the debugging snippet.",
+        "accepted_kinds": [
+          "debugging_observation"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Correct database access",
+        "description": "The code behaves as the instructions specify, including the listed cases.",
+        "measures": "Running queries safely, converting results, and keeping a batch atomic.",
+        "rationale": "Working code at the specified cases is direct evidence of implementation.",
+        "competency_id": "php-databases-with-pdo",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "No value is inserted into the SQL text: every value is a bound parameter.",
+          "find returns an int id and a bool done.",
+          "addMany rolls back and adds nothing when a title is ''.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "test-cases",
+        "title": "Tests cover the required cases",
+        "description": "The PHPUnit tests include every case the instructions list.",
+        "measures": "Choosing inputs that exercise each specified behaviour.",
+        "rationale": "A test that misses a listed case cannot show that the behaviour works.",
+        "competency_id": "php-databases-with-pdo",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "diagnosis",
+        "title": "Diagnoses the interpolated SQL",
+        "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
+        "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
+        "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
+        "competency_id": "php-databases-with-pdo",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "Records a prediction, then the actual result: it throws PDOException: SQLSTATE[HY000]: General error: 1 near \"Brien\": syntax error.",
+          "Explains the cause: the title is pasted into the SQL, so its apostrophe ends the SQL string and the rest is read as SQL, the same flaw that allows SQL injection; pass the value as a bound parameter of a prepared statement instead.",
+          "Fixes the code and adds a regression test that fails on the original."
+        ],
+        "evidence_requirement_ids": [
+          "debugging",
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains the concepts",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding the language rules behind the code.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-databases-with-pdo",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "States that since PHP 8.0 the default error mode is PDO::ERRMODE_EXCEPTION, so failures throw PDOException, where earlier the default was silent and ERRMODE_WARNING raised warnings.",
+          "Explains that with a prepared statement the SQL and the values travel separately, so a value is never parsed as SQL, and that emulated preparation, the default for some drivers such as MySQL, substitutes quoted values on the client instead.",
+          "States that a transaction makes the inserts take effect together on commit or not at all on rollBack.",
+          "States that lastInsertId returns a string (or false), so it is cast to int, and that FETCH_ASSOC returns rows as arrays keyed by column name.",
+          "States that each sqlite::memory: connection has its own empty database that disappears when the connection closes, which keeps tests independent."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "test-cases",
+        "diagnosis",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise the MySQL and PostgreSQL drivers, persistent connections, FETCH_CLASS, or the driver subclasses such as Pdo\\Sqlite added in PHP 8.4."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-24T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
