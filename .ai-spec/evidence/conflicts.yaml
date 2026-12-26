@@ -260,4 +260,6 @@ conflicts:
     confidence: confirmed
     severity: low
     proposed_outcome: update-spec
-    status: open
+    status: resolved
+    resolution: "php-8-5-competencies 1.2.0 adds php-classes-and-objects as a prerequisite of php-namespaces-and-autoloading, so php-coding-standards, php-composer, and php-testing-and-static-analysis have it in their closure too; their assessments drop the classes limitation (FEATURE-053, decided by the developer in the taxonomy review, decision 15)."
+    resolved_on: "2026-12-26"

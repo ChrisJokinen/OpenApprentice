@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
   "taxonomy_id": "php-8-5-competencies",
-  "taxonomy_version": "1.1.0",
+  "taxonomy_version": "1.2.0",
   "name": "PHP 8.5 competencies",
-  "description": "What demonstrated PHP 8.5 proficiency means, from first script to production, mapped to every objective of php-8-5-curriculum 0.2.0.",
+  "description": "What demonstrated PHP 8.5 proficiency means, from first script to production, mapped to every objective of php-8-5-curriculum 0.3.0.",
   "language_id": "php",
   "language_version": "8.5",
   "curriculum": {
     "curriculum_id": "php-8-5-curriculum",
-    "curriculum_version": "0.2.0"
+    "curriculum_version": "0.3.0"
   },
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
   ],
-  "provenance": "AI-drafted (Claude Code) on 2026-12-23 from knowledge metadata 0.4.0 and curriculum php-8-5-curriculum@0.1.0, and revised on 2026-12-24 for knowledge metadata 0.6.0 and php-8-5-curriculum@0.2.0, which add the language basics. Groupings, prerequisites, dimensions, and criticality are authored teaching judgments (confidence: inferred), not language facts, and are pending maintainer review (Q-006, Q-016).",
+  "provenance": "AI-drafted (Claude Code) on 2026-12-23 from knowledge metadata 0.4.0 and curriculum php-8-5-curriculum@0.1.0, and revised on 2026-12-24 for knowledge metadata 0.6.0 and php-8-5-curriculum@0.2.0, which add the language basics, and on 2026-12-26 for knowledge metadata 0.9.0 and php-8-5-curriculum@0.3.0 from the maintainer's competency-by-competency review (FEATURE-053). Groupings, prerequisites, dimensions, and criticality are authored teaching judgments (confidence: inferred), not language facts, and are pending maintainer review (Q-006, Q-016).",
   "review": {
     "status": "draft",
     "reviewer": null,
     "reviewed_on": null,
-    "method": "maintainer pull request review (Q-006), pending; docs/reviews/php-curricula-0.2.0.md"
+    "method": "maintainer pull request review (Q-006), pending; docs/reviews/php-content-revision-0.9.0.md"
   },
   "competencies": [
     {
       "competency_id": "php-language-basics",
       "name": "PHP language basics",
-      "description": "Write statements inside PHP tags with comments, use variables and constants, produce output with echo and print, and compute with arithmetic, assignment, string, comparison, logical, and ternary operators, predicting their precedence.",
+      "description": "Write statements inside PHP tags with comments, use variables and constants, produce output with echo and print, and compute with arithmetic, assignment, string, comparison, logical, and ternary operators, predicting their precedence; how comparisons convert values of different types is covered in php-comparison.",
       "category": "programming_language",
       "scope": "language_specific",
       "dimensions": [
@@ -62,15 +62,13 @@
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary"
       ],
-      "prerequisite_ids": [
-        "php-scalars-and-juggling"
-      ],
+      "prerequisite_ids": [],
       "tags": [
         "fundamentals"
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-control-flow",
@@ -112,7 +110,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-first-scripts",
@@ -149,14 +147,15 @@
         "objective-api-file-put-contents"
       ],
       "prerequisite_ids": [
-        "php-language-basics"
+        "php-language-basics",
+        "php-arrays"
       ],
       "tags": [
         "fundamentals"
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-scalars-and-juggling",
@@ -182,7 +181,8 @@
         "semantic-type-juggling",
         "semantic-integer-float-limits",
         "api-intdiv",
-        "api-round"
+        "api-round",
+        "semantic-bool-conversion"
       ],
       "curriculum_objective_ids": [
         "objective-type-scalar",
@@ -190,16 +190,19 @@
         "objective-semantic-type-juggling",
         "objective-semantic-integer-float-limits",
         "objective-api-intdiv",
-        "objective-api-round"
+        "objective-api-round",
+        "objective-semantic-bool-conversion"
       ],
-      "prerequisite_ids": [],
+      "prerequisite_ids": [
+        "php-language-basics"
+      ],
       "tags": [
         "fundamentals",
         "types"
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-comparison",
@@ -241,7 +244,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-strings",
@@ -304,7 +307,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-arrays",
@@ -336,7 +339,8 @@
         "api-array-column",
         "api-array-is-list",
         "api-array-first",
-        "api-array-last"
+        "api-array-last",
+        "semantic-array-comparison"
       ],
       "curriculum_objective_ids": [
         "objective-type-array",
@@ -350,7 +354,8 @@
         "objective-api-array-column",
         "objective-api-array-is-list",
         "objective-api-array-first",
-        "objective-api-array-last"
+        "objective-api-array-last",
+        "objective-semantic-array-comparison"
       ],
       "prerequisite_ids": [
         "php-comparison"
@@ -361,7 +366,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-functions-and-closures",
@@ -424,12 +429,12 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-type-declarations",
       "name": "Type declarations",
-      "description": "Declare parameter, return, and property types, including nullable and union types, mixed, void, and never, under strict typing.",
+      "description": "Declare parameter and return types, including nullable and union types, mixed, void, and never, under strict typing.",
       "category": "programming_language",
       "scope": "language_specific",
       "dimensions": [
@@ -469,7 +474,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-classes-and-objects",
@@ -501,7 +506,8 @@
         "semantic-clone-and-compare",
         "feature-typed-class-constants",
         "syntax-nullsafe",
-        "semantic-closure-binding"
+        "semantic-closure-binding",
+        "semantic-typed-properties"
       ],
       "curriculum_objective_ids": [
         "objective-feature-class-declarations",
@@ -515,7 +521,8 @@
         "objective-semantic-clone-and-compare",
         "objective-feature-typed-class-constants",
         "objective-syntax-nullsafe",
-        "objective-semantic-closure-binding"
+        "objective-semantic-closure-binding",
+        "objective-semantic-typed-properties"
       ],
       "prerequisite_ids": [
         "php-type-declarations",
@@ -526,7 +533,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-inheritance-and-contracts",
@@ -580,7 +587,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-errors-and-exceptions",
@@ -605,14 +612,16 @@
         "feature-exceptions",
         "semantic-engine-errors-in-8-0",
         "api-logicexception",
-        "api-runtimeexception"
+        "api-runtimeexception",
+        "api-set-error-handler"
       ],
       "curriculum_objective_ids": [
         "objective-type-throwable-hierarchy",
         "objective-feature-exceptions",
         "objective-semantic-engine-errors-in-8-0",
         "objective-api-logicexception",
-        "objective-api-runtimeexception"
+        "objective-api-runtimeexception",
+        "objective-api-set-error-handler"
       ],
       "prerequisite_ids": [
         "php-inheritance-and-contracts"
@@ -622,7 +631,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-iteration-and-fibers",
@@ -661,7 +670,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-references-and-memory",
@@ -695,14 +704,15 @@
       ],
       "prerequisite_ids": [
         "php-arrays",
-        "php-control-flow"
+        "php-control-flow",
+        "php-classes-and-objects"
       ],
       "tags": [
         "memory"
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-namespaces-and-autoloading",
@@ -732,14 +742,15 @@
       ],
       "prerequisite_ids": [
         "php-first-scripts",
-        "php-functions-and-closures"
+        "php-functions-and-closures",
+        "php-classes-and-objects"
       ],
       "tags": [
         "program-organization"
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-coding-standards",
@@ -777,7 +788,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-interoperability-interfaces",
@@ -803,7 +814,8 @@
         "concept-psr-11",
         "concept-psr-15",
         "concept-psr-17",
-        "concept-psr-18"
+        "concept-psr-18",
+        "concept-psr-20"
       ],
       "curriculum_objective_ids": [
         "objective-concept-psr-3",
@@ -811,10 +823,12 @@
         "objective-concept-psr-11",
         "objective-concept-psr-15",
         "objective-concept-psr-17",
-        "objective-concept-psr-18"
+        "objective-concept-psr-18",
+        "objective-concept-psr-20"
       ],
       "prerequisite_ids": [
-        "php-inheritance-and-contracts"
+        "php-inheritance-and-contracts",
+        "php-testing-and-static-analysis"
       ],
       "tags": [
         "standards",
@@ -822,7 +836,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-json-and-serialization",
@@ -860,7 +874,8 @@
       ],
       "prerequisite_ids": [
         "php-arrays",
-        "php-inheritance-and-contracts"
+        "php-inheritance-and-contracts",
+        "php-errors-and-exceptions"
       ],
       "tags": [
         "standard-library",
@@ -868,7 +883,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-dates-and-times",
@@ -892,23 +907,26 @@
         "stdlib-date",
         "api-datetimeimmutable",
         "api-datetime",
-        "api-dateinterval"
+        "api-dateinterval",
+        "api-datetimezone"
       ],
       "curriculum_objective_ids": [
         "objective-stdlib-date",
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
-        "objective-api-dateinterval"
+        "objective-api-dateinterval",
+        "objective-api-datetimezone"
       ],
       "prerequisite_ids": [
-        "php-classes-and-objects"
+        "php-classes-and-objects",
+        "php-errors-and-exceptions"
       ],
       "tags": [
         "standard-library"
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-regular-expressions",
@@ -931,12 +949,20 @@
       "knowledge_entity_ids": [
         "stdlib-pcre",
         "api-preg-match",
-        "api-preg-replace-callback"
+        "api-preg-replace-callback",
+        "api-preg-quote",
+        "api-preg-replace",
+        "api-preg-match-all",
+        "api-preg-split"
       ],
       "curriculum_objective_ids": [
         "objective-stdlib-pcre",
         "objective-api-preg-match",
-        "objective-api-preg-replace-callback"
+        "objective-api-preg-replace-callback",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split"
       ],
       "prerequisite_ids": [
         "php-strings",
@@ -947,7 +973,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-databases-with-pdo",
@@ -986,7 +1012,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-security-primitives",
@@ -1033,7 +1059,8 @@
         "objective-api-filter-var"
       ],
       "prerequisite_ids": [
-        "php-strings"
+        "php-strings",
+        "php-errors-and-exceptions"
       ],
       "tags": [
         "security",
@@ -1041,7 +1068,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-spl-and-uris",
@@ -1066,24 +1093,27 @@
         "api-splobjectstorage",
         "api-splpriorityqueue",
         "stdlib-uri",
-        "api-uri-rfc3986-uri"
+        "api-uri-rfc3986-uri",
+        "api-parse-url"
       ],
       "curriculum_objective_ids": [
         "objective-stdlib-spl",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-stdlib-uri",
-        "objective-api-uri-rfc3986-uri"
+        "objective-api-uri-rfc3986-uri",
+        "objective-api-parse-url"
       ],
       "prerequisite_ids": [
-        "php-iteration-and-fibers"
+        "php-iteration-and-fibers",
+        "php-errors-and-exceptions"
       ],
       "tags": [
         "standard-library"
       ],
       "criticality": "low",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-runtime-and-configuration",
@@ -1106,12 +1136,16 @@
       "knowledge_entity_ids": [
         "concept-sapi",
         "tool-php-ini",
-        "tool-opcache"
+        "tool-opcache",
+        "semantic-error-display-settings",
+        "api-ini-get"
       ],
       "curriculum_objective_ids": [
         "objective-concept-sapi",
         "objective-tool-php-ini",
-        "objective-tool-opcache"
+        "objective-tool-opcache",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get"
       ],
       "prerequisite_ids": [
         "php-first-scripts"
@@ -1121,7 +1155,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-composer",
@@ -1164,7 +1198,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
       "competency_id": "php-testing-and-static-analysis",
@@ -1195,7 +1229,8 @@
         "objective-tool-psalm"
       ],
       "prerequisite_ids": [
-        "php-composer"
+        "php-composer",
+        "php-errors-and-exceptions"
       ],
       "tags": [
         "ecosystem",
@@ -1203,7 +1238,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.1.0"
+      "taxonomy_version": "php-8-5-competencies@1.2.0"
     }
   ],
   "relationships": []
