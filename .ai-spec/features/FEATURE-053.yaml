@@ -1,6 +1,6 @@
 id: FEATURE-053
 name: "PHP content package: revision from the taxonomy review"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-26"
 work_item: WORK-025
@@ -93,7 +93,32 @@ builder_calls: >
   it is). New objectives' levels and prerequisites follow the
   FEATURE-049 rules. One review record for the whole revision, since one
   review drove it. Which assessments become 1.1.0 is listed in the plan
-  from the diff of objectives, closures, and tested facts.
+  from the diff of objectives, closures, and tested facts. Rulings in
+  implementation: the knowledge metadata_version is 0.9.0; stdlib-standard's
+  description gains URLs, configuration, and error handling, so
+  set_error_handler, parse_url, and ini_get belong to it; ini_parse_quantity
+  is a PHP 8.2 "modified" change on api-ini-get; the psr/clock package name
+  is cited from Packagist; semantic-bool-conversion records the PHP 8.5
+  warning for casting NAN, observed on 8.5.14; set_error_handler's
+  signature is Reflection's, without the manual's return type. The
+  reference-count fix omits "Since PHP 7", which no current manual page
+  states. htmlspecialchars in href, JavaScript, and CSS, the bcrypt NUL-byte
+  ValueError, and static-only closures in constant expressions are backed
+  by examples run on 8.5.14 rather than manual text. Decision 1's flipped
+  edge reverses three curriculum prerequisites (the operator objectives no
+  longer require type-scalar; type-scalar requires feature-variables; type
+  juggling requires the arithmetic and comparison operators). New levels:
+  bool conversion and array comparison beginner, PSR-20 advanced, the rest
+  intermediate. An assessment keeps 1.0.0 when only its provenance would
+  change; 14 of 26 become 1.1.0. New constructs are exercised in
+  implementation items (falsy values, array == and ===, an uninitialized
+  typed property, set_error_handler with ErrorException, preg_quote,
+  preg_split, a PSR-20 FrozenClock with psr/clock ^1), display_errors in the
+  runtime explanation only. The sandbox showed PHPUnit 13 lowers
+  error_reporting() while a test runs, so the errors assessment requires
+  #[WithoutErrorHandler] on its warning test. An API objective may be
+  exercised by the debugging task (parse_url, whose name would give the SPL
+  defect away in the instructions).
 
 acceptance_criteria:
   - id: AC-1

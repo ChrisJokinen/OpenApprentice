@@ -308,7 +308,9 @@ def test_rest_objectives_are_exercised_or_named(competency_id: str) -> None:
         if objective.startswith("objective-api-"):
             # Fixing the debugging snippet exercises an API as much as the
             # instructions do, and naming parse_url there would give it away.
-            exercised = _instructions(competency_id) + " " + _task(competency_id, "debug")
+            exercised = (
+                _instructions(competency_id) + " " + _task(competency_id, "debug")
+            )
             assert titles[objective] in exercised, objective
         else:
             assert OBJECTIVE_PHRASES[objective] in shown, objective
