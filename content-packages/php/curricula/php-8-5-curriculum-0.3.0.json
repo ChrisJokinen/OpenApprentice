@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.9.0",
-    "fingerprint": "sha256:2d32c232f49d8c0175831d74dab4d3d3d2ae642fe898642850a9924104507802",
-    "snapshot_ref": "sha256:2d32c232f49d8c0175831d74dab4d3d3d2ae642fe898642850a9924104507802"
+    "fingerprint": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6",
+    "snapshot_ref": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-26",
@@ -4467,7 +4467,7 @@
     {
       "objective_id": "objective-api-preg-replace",
       "title": "preg_replace",
-      "outcome": "Replace matches with preg_replace using  and  references, and tell an unchanged result from an error.",
+      "outcome": "Replace matches with preg_replace using $0, $1, and ${1} references, and tell an unchanged result from an error.",
       "proficiency_level": "intermediate",
       "dimension": "application_and_problem_solving",
       "scope": "language_ecosystem",
@@ -10269,7 +10269,7 @@
     "denominator": 179,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",

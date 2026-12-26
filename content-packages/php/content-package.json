@@ -117,19 +117,19 @@
     },
     {
       "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.3.0.json",
-      "sha256": "7abdfb815501b24b0c0ffc848511c79e6cce8a8b1839636798d437f6d1dc89dd"
+      "sha256": "6e6dbcae459c9749e8dc930962ddc106718e9269a7b364caee45cffc2842d897"
     },
     {
       "path": "curricula/php-8-5-curriculum-0.3.0.json",
-      "sha256": "f2375e7fff11c3fc817847ded2166c89cc01e4d3b8d433234657c07684334bb5"
+      "sha256": "254aed149bf513399ccb8fcd34135a187d15969b319edfed01a8006b44f1e8c4"
     },
     {
-      "path": "curricula/snapshots/2d32c232f49d8c0175831d74dab4d3d3d2ae642fe898642850a9924104507802.json",
-      "sha256": "9d665903e0a971ff7389c6709c9200d1dc317246f96899b51d954ab6740091e7"
+      "path": "curricula/snapshots/ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6.json",
+      "sha256": "1d93bc71ff1f954abadc7fb5f2464d2148e3b7c9be2ff809630b0b74058677bb"
     },
     {
       "path": "knowledge/php.json",
-      "sha256": "9d665903e0a971ff7389c6709c9200d1dc317246f96899b51d954ab6740091e7"
+      "sha256": "1d93bc71ff1f954abadc7fb5f2464d2148e3b7c9be2ff809630b0b74058677bb"
     },
     {
       "path": "taxonomies/php-8-5-competencies-1.2.0.json",

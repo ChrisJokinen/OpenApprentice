@@ -92,7 +92,7 @@ FACT_FIXES = (
     ("feature-generators", "send() passes a value back in"),
     ("semantic-copy-on-write", "rather than to each variable"),
     ("semantic-copy-on-write", "debug_zval_dump()"),
-    ("concept-reference-counting-gc", "rather than to each variable"),
+    ("concept-reference-counting-gc", "rather than each variable keeping a count"),
     ("concept-reference-counting-gc", "debug_zval_dump()"),
     ("feature-namespaces", "use function"),
     ("concept-composer-lock", "no effect on projects that depend on a library"),
@@ -100,6 +100,17 @@ FACT_FIXES = (
     ("api-datetimeimmutable", "gives 3 March"),
     ("stdlib-pcre", "u modifier"),
     ("stdlib-pcre", "NO_AUTO_CAPTURE"),
+    # The FEATURE-053 final review.
+    ("semantic-typed-properties", "except void, never, and callable"),
+    ("semantic-bool-conversion", "SimpleXML"),
+    ("api-datetimezone", "elapsed time"),
+    ("api-datetimeimmutable", "2 March in a leap year"),
+    ("stdlib-pcre", "makes the match fail with an error"),
+    ("api-ini-get", "usually"),
+    (
+        "concept-reference-counting-gc",
+        "counts the variables and references that share it",
+    ),
     ("api-pdostatement", "allow-list"),
     ("api-pdostatement", "PDO::FETCH_ASSOC"),
     ("api-pdo", "rollBack()"),
@@ -117,6 +128,12 @@ SUPERSEDED = (
     "Closures can be used in constant expressions",
     "that already emitted E_WARNING, such as binding",
     '"php": ">=7.4"',
+    # The FEATURE-053 final review.
+    "any type except callable",
+    "Every other value is true",
+    "an invalid UTF-8 subject matches nothing",
+    "counts the names that point to it",
+    "Adding to a date follows the zone's wall-clock rules",
 )
 
 
@@ -428,3 +445,48 @@ def test_revision_replaced_definitions_are_1_1_0() -> None:
         if old is None:
             pytest.skip("php-content 0.8.0 is not in this checkout's history")
         assert path.read_text("utf-8") == old, path.name
+
+
+def _authored_text() -> list[tuple[str, str]]:
+    """Prose in the taxonomy, the curricula, and the knowledge entities."""
+    found = [
+        (path.name, text)
+        for path in (
+            *sorted((PACKAGE / "curricula").glob("*.json")),
+            *sorted((PACKAGE / "taxonomies").glob("*.json")),
+        )
+        for text in _strings(json.loads(path.read_text("utf-8")))
+    ]
+    found += [
+        (entity_id, text)
+        for entity_id, entity in _entities().items()
+        for text in _strings(entity)
+    ]
+    return found
+
+
+def test_revision_authored_text_has_no_dropped_tokens() -> None:
+    # A token lost to interpolation, such as $1 in a preg_replace outcome,
+    # leaves two spaces where it stood.
+    # leaves two spaces where it stood. Code (multi-line text) is indented.
+    found = [
+        item for item in _authored_text() if "  " in item[1] and "\n" not in item[1]
+    ]
+
+    assert found == []
+
+
+def test_revision_scope_describes_the_revision() -> None:
+    scope = json.dumps(_knowledge()["scope"], ensure_ascii=False)
+    concepts = next(
+        area["notes"]
+        for area in _knowledge()["scope"]["areas"]  # type: ignore[index]
+        if area["area_id"] == "concepts_and_relationships"
+    )
+    modeled, _, unmodeled = concepts.partition("are not modeled")[0].rpartition(
+        "The accepted"
+    )
+    assert "18, and 20 are concepts" in modeled
+    assert "PSR-20" not in unmodeled
+    assert "2026-12-26" in scope
+    assert "packagist.org" in scope

@@ -153,7 +153,7 @@ and taxonomy ([review](php-curricula-0.2.0.md)), the language basics
 
 - New entity `api-datetimezone`, mapped here, with an example and a PHP 8.3 change record.
 - Edge added: requires `php-errors-and-exceptions`.
-- `api-datetimeimmutable`: relative formats overflow (31 January plus a month is 3 March; 'last day of next month' does not).
+- `api-datetimeimmutable`: relative formats overflow (31 January plus a month is 3 March, or 2 March in a leap year; 'last day of next month' does not).
 
 ### 22. php-regular-expressions
 
@@ -222,6 +222,20 @@ These keep 1.0.0, unchanged: `php-comparison`, `php-control-flow`, `php-database
 - The 14 reference solutions passed their PHPUnit tests in the container sandbox, and the 26 debugging snippets fail as their tasks state. No solution is shipped.
 - The sandbox showed that PHPUnit 13 lowers `error_reporting()` while a test runs, so a handler that respects it lets a warning through. The errors assessment keeps that check and tells the learner to mark the warning test `#[WithoutErrorHandler]`.
 - `apprentice content validate` accepts the package, and the unit tests pin each fact fix, edge, description, objective, and version choice.
+
+## Corrections from the final review
+
+The branch's final review found these, each checked on PHP 8.5.14 and pinned by a test:
+
+- `semantic-typed-properties`: a property can have any type except void, never, and callable (it said only callable).
+- `semantic-bool-conversion`: an internal object that overloads the conversion, such as a SimpleXML object for an empty element without attributes, is also false.
+- `api-datetimezone`: adding days or months follows wall-clock rules, while an interval of hours such as PT24H adds elapsed time.
+- `api-datetimeimmutable`: 31 January plus a month is 2 March in a leap year.
+- `stdlib-pcre`: with u, an invalid UTF-8 subject makes the match fail with an error (preg_match() returns false), consistent with `api-preg-match`.
+- `api-ini-get`: a boolean setting reads back as the text set with ini_set(), such as "On".
+- `concept-reference-counting-gc`: the opening clause described PHP 5's per-variable container; it now says each string, array, or object counts the variables and references that share it, which decision 14's added sentence requires.
+- The `objective-api-preg-replace` outcome had lost `$0`, `$1`, and `${1}` to interpolation.
+- The knowledge model's scope now lists PSR-20 as modeled, the 2026-12-26 retrievals, and packagist.org.
 
 ## Rulings
 
