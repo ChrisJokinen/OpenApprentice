@@ -81,10 +81,43 @@ FACT_FIXES = (
     ("api-preg-match", "preg_last_error_msg()"),
     ("tool-php-ini", "PHP_INI_SCAN_DIR"),
     ("tool-php-ini", "php --ini"),
+    ("tool-php-ini", "php-cli.ini"),
+    ("tool-php-ini", "fatal_error_backtraces"),
+    ("semantic-numeric-strings", "an explicit (int) cast takes the prefix silently"),
+    ("feature-closures", "Static closures (not arrow functions, and without use)"),
+    ("semantic-clone-and-compare", "from a scope allowed to write them"),
+    ("semantic-closure-binding", "will be an error in PHP 9"),
+    ("feature-traits", "a different property type is still an error"),
+    ("feature-generators", "preserve_keys"),
+    ("feature-generators", "send() passes a value back in"),
+    ("semantic-copy-on-write", "rather than to each variable"),
+    ("semantic-copy-on-write", "debug_zval_dump()"),
+    ("concept-reference-counting-gc", "rather than to each variable"),
+    ("concept-reference-counting-gc", "debug_zval_dump()"),
+    ("feature-namespaces", "use function"),
+    ("concept-composer-lock", "no effect on projects that depend on a library"),
+    ("concept-composer-json", '"php": ">=8.5"'),
+    ("api-datetimeimmutable", "gives 3 March"),
+    ("stdlib-pcre", "u modifier"),
+    ("stdlib-pcre", "NO_AUTO_CAPTURE"),
+    ("api-pdostatement", "allow-list"),
+    ("api-pdostatement", "PDO::FETCH_ASSOC"),
+    ("api-pdo", "rollBack()"),
+    ("api-password-hash", "NUL byte throws"),
+    ("api-splpriorityqueue", "no particular order"),
+    ("api-uri-rfc3986-uri", "Uri\\InvalidUriException"),
 )
 
 # Text the review superseded; no package file may still contain it.
-SUPERSEDED = ("leaks nothing to a timing attack",)
+SUPERSEDED = (
+    "leaks nothing to a timing attack",
+    "uses its numeric prefix with a warning",
+    "a float is truncated, a bool",
+    "foreach issues an error for a value",
+    "Closures can be used in constant expressions",
+    "that already emitted E_WARNING, such as binding",
+    '"php": ">=7.4"',
+)
 
 
 def _read(relative: str) -> dict[str, object]:
@@ -110,17 +143,28 @@ def _evidence_urls() -> dict[str, str]:
     }
 
 
+def _strings(value: object) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in _strings(item)]
+    if isinstance(value, list):
+        return [text for item in value for text in _strings(item)]
+    return []
+
+
 def _entity_text(entity_id: str) -> str:
-    """The entity, its examples, and its change records as one string."""
-    parts = [json.dumps(_entities()[entity_id], ensure_ascii=False)]
+    """The entity, its examples, and its change records as plain text."""
+    parts = _strings(_entities()[entity_id])
     parts += [
-        json.dumps(item, ensure_ascii=False)
+        text
         for key, field in (
             ("examples", "related_entity"),
             ("changes", "affected_entity"),
         )
         for item in _knowledge()[key]
         if item[field] == entity_id
+        for text in _strings(item)
     ]
     return "\n".join(parts)
 
