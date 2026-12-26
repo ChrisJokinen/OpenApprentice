@@ -41,7 +41,22 @@ class VersionState(StrEnum):
     REMOVED = "removed"
     EXPERIMENTAL = "experimental"
     IMPLEMENTATION_SPECIFIC = "implementation_specific"
+    # The evidence shows the entity did not exist yet in this version.
+    ABSENT = "absent"
     UNKNOWN = "unknown"
+
+
+# States in which an entity exists in a version.
+_EXISTS = frozenset(
+    {
+        VersionState.INTRODUCED,
+        VersionState.AVAILABLE,
+        VersionState.CHANGED,
+        VersionState.DEPRECATED,
+        VersionState.EXPERIMENTAL,
+        VersionState.IMPLEMENTATION_SPECIFIC,
+    }
+)
 
 
 class RelationType(StrEnum):
@@ -741,8 +756,22 @@ def _validate_references(raw: dict[str, object]) -> None:
             key=lambda item: _order_index(versions, str(item["version_id"])),
         )
         removed = False
+        exists = False
         for item in states:
             current_state = VersionState(cast(str, item["state"]))
+            if current_state == VersionState.ABSENT:
+                if exists or removed:
+                    raise ConfigurationError(
+                        f"{owner} is absent in {item['version_id']} after it exists; "
+                        "a later absence is removed."
+                    )
+                if not item["evidence_refs"]:
+                    raise ConfigurationError(
+                        f"{owner} absent state for {item['version_id']} cites no "
+                        "evidence."
+                    )
+            if current_state in _EXISTS:
+                exists = True
             if removed and current_state in {
                 VersionState.INTRODUCED,
                 VersionState.AVAILABLE,

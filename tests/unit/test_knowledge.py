@@ -375,3 +375,110 @@ def test_package_api_entities_are_queryable_and_version_changes_are_traced(
     assert go_model.changes_between("go1.18", "go1.27")
     with pytest.raises(InvalidInputError, match="must precede"):
         go_model.changes_between("go1.27", "go1.18")
+
+
+# FEATURE-054: the absent version state.
+
+
+def _with_states(
+    model: LanguageKnowledge, entity_id: str, states: dict[str, tuple[str, list[str]]]
+) -> dict[str, object]:
+    document = _document(model)
+    entity = next(
+        item
+        for item in cast(list[dict[str, object]], document["entities"])
+        if item["entity_id"] == entity_id
+    )
+    entity["versions"] = [
+        {"version_id": version, "state": state, "evidence_refs": refs, "notes": None}
+        for version, (state, refs) in states.items()
+    ]
+    refs = {ref for _, ref_list in states.values() for ref in ref_list}
+    entity["evidence_refs"] = sorted(
+        set(cast(list[str], entity["evidence_refs"])) | refs
+    )
+    return document
+
+
+def test_absent_before_introduction_validates(go_model: LanguageKnowledge) -> None:
+    document = _with_states(
+        go_model,
+        "feature-generic-methods",
+        {
+            "go1.18": ("absent", ["go-spec-118"]),
+            "go1.23": ("absent", ["go-spec-123"]),
+            "go1.26": ("absent", ["go-spec-126"]),
+            "go1.27": ("introduced", ["go-spec-127"]),
+        },
+    )
+    validate_knowledge_document(document)
+    model = LanguageKnowledge.from_dict(document)
+    states = dict(
+        (entity.entity_id, state) for entity, state in model.entities_at("go1.18")
+    )
+    assert states["feature-generic-methods"] == VersionState.ABSENT
+
+
+def test_absent_before_available_between_snapshots_validates(
+    go_model: LanguageKnowledge,
+) -> None:
+    # cmp arrived in go1.21, between the go1.18 and go1.23 snapshots.
+    document = _with_states(
+        go_model,
+        "stdlib-cmp",
+        {
+            "go1.18": ("absent", ["go-source-118"]),
+            "go1.23": ("available", ["go-source-123"]),
+            "go1.26": ("available", ["go-source-126"]),
+            "go1.27": ("available", ["go-stdlib-127"]),
+        },
+    )
+    validate_knowledge_document(document)
+
+
+@pytest.mark.parametrize("earlier", ["available", "introduced", "removed"])
+def test_absent_after_existence_or_removal_is_refused(
+    go_model: LanguageKnowledge, earlier: str
+) -> None:
+    document = _with_states(
+        go_model,
+        "stdlib-cmp",
+        {
+            "go1.18": ("introduced", ["go-source-118"]),
+            "go1.23": (earlier, ["go-source-123"]),
+            "go1.26": ("absent", ["go-source-126"]),
+            "go1.27": ("absent", ["go-stdlib-127"]),
+        },
+    )
+    with pytest.raises(ConfigurationError, match="is absent in go1.26 after it exists"):
+        validate_knowledge_document(document)
+
+
+def test_absent_requires_evidence(go_model: LanguageKnowledge) -> None:
+    document = _with_states(
+        go_model,
+        "stdlib-cmp",
+        {
+            "go1.18": ("absent", []),
+            "go1.23": ("available", ["go-source-123"]),
+            "go1.26": ("available", ["go-source-126"]),
+            "go1.27": ("available", ["go-stdlib-127"]),
+        },
+    )
+    with pytest.raises(
+        ConfigurationError, match="absent state for go1.18 cites no evidence"
+    ):
+        validate_knowledge_document(document)
+
+
+def test_missing_row_is_still_unknown(go_model: LanguageKnowledge) -> None:
+    document = _with_states(
+        go_model,
+        "stdlib-cmp",
+        {"go1.27": ("available", ["go-stdlib-127"])},
+    )
+    model = LanguageKnowledge.from_dict(document)
+    states = dict(
+        (entity.entity_id, state) for entity, state in model.entities_at("go1.18")
+    )
+    assert states["stdlib-cmp"] == VersionState.UNKNOWN
