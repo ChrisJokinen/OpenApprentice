@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "assessment_id": "php-errors-and-exceptions-practical",
-  "version": "1.0.0",
-  "name": "Errors and exceptions: an account",
-  "description": "Throw and catch domain exceptions, keep state consistent on failure, catch engine errors through Throwable with finally, explain the throwable hierarchy, and fix a catch that misses a DivisionByZeroError.",
+  "assessment_id": "php-json-and-serialization-practical",
+  "version": "1.1.0",
+  "name": "JSON and serialization: a product feed",
+  "description": "Encode with explicit flags, serialize an object with JsonSerializable, decode to arrays with errors as exceptions, validate JSON, restore serialized data safely, explain JSON and serialization in PHP, and fix a decoder that treats an object as an array.",
   "assessment_types": [
     "practical_implementation",
     "debugging",
@@ -19,11 +19,13 @@
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
-    "Put one class per file in `src/`, and functions in `src/functions.php`.",
-    "Write `final class InsufficientFunds extends \\RuntimeException`.",
-    "Write `final class Account` constructed with a balance in cents, with `balance(): int`; `deposit(int $cents): void` and `withdraw(int $cents): void`, which throw `\\InvalidArgumentException` for 0 or less; withdraw throws InsufficientFunds with the message 'balance 500, requested 700' when the balance is too low; and `transfer(Account $to, int $cents): void`, which leaves both balances unchanged when it fails.",
-    "In `src/functions.php`, write `function attempt(callable $work): array`. It starts an empty log and calls work in a try block, then appends 'ok'; if work throws any Throwable, it appends the class name instead; in both cases a finally block appends 'done'. It returns the log.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: withdraw(0) throws `\\InvalidArgumentException`; withdrawing 700 from 500 throws InsufficientFunds, which is a `\\RuntimeException`, with that message; a failed transfer leaves both balances unchanged; attempt(fn () => intdiv(1, 0)) is ['DivisionByZeroError', 'done']; attempt(fn () => 1) is ['ok', 'done']. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Put each class in its own file under `src/`, named after the class, such as `src/Product.php`. Put the functions in `src/functions.php`.",
+    "Write `final class Product implements \\JsonSerializable` with a name and a price in cents. It serializes as an object with `name` and `price`, the price as a string with two decimals, such as '12.34'.",
+    "Write `function encode(mixed $value): string` with json_encode and the flags JSON_THROW_ON_ERROR, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES, and JSON_PRESERVE_ZERO_FRACTION.",
+    "Write `function decodeArray(string $json): array` with json_decode, returning JSON objects as PHP arrays and throwing `\\JsonException` for invalid JSON.",
+    "Write `function isJson(string $text): bool` with json_validate.",
+    "Write `function restore(string $serialized): mixed` with unserialize and the option `['allowed_classes' => false]`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: encode(['é' => 1.0, 'url' => 'a/b']) is '{\"é\":1.0,\"url\":\"a/b\"}'; encode(new Product('Tea', 1234)) is '{\"name\":\"Tea\",\"price\":\"12.34\"}'; decodeArray('{\"a\":{\"b\":1}}') is ['a' => ['b' => 1]]; decodeArray('{bad') throws `\\JsonException`; isJson('{a:1}') is false; restore(serialize([1, 'a'])) is [1, 'a'], and restoring a serialized Product gives a `\\__PHP_Incomplete_Class`. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -41,7 +43,7 @@
   "plan": {
     "target_competencies": [
       {
-        "competency_id": "php-errors-and-exceptions",
+        "competency_id": "php-json-and-serialization",
         "dimensions": [
           "implementation",
           "troubleshooting",
@@ -52,16 +54,17 @@
       }
     ],
     "curriculum_objective_ids": [
-      "objective-type-throwable-hierarchy",
-      "objective-feature-exceptions",
-      "objective-semantic-engine-errors-in-8-0",
-      "objective-api-logicexception",
-      "objective-api-runtimeexception"
+      "objective-stdlib-json",
+      "objective-api-json-encode",
+      "objective-api-json-decode",
+      "objective-api-json-validate",
+      "objective-api-jsonserializable",
+      "objective-api-unserialize"
     ],
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement InsufficientFunds, Account, and attempt with their tests, as the instructions describe.",
+        "description": "Implement Product, encode, decodeArray, isJson, and restore with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -73,7 +76,7 @@
       },
       {
         "task_id": "debug",
-        "description": "Before running it, predict what `safeDivide(1, 0)` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction safeDivide(int $a, int $b): ?int\n{\n    try {\n        return intdiv($a, $b);\n    } catch (\\Exception $e) {\n        return null;\n    }\n}\n```",
+        "description": "Before running it, predict what `nameOf('{\"name\":\"Tea\"}')` does. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction nameOf(string $json): string\n{\n    return json_decode($json)['name'];\n}\n```",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -84,7 +87,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 150 to 300 words: What is Throwable, and how do Error and Exception differ? Which former warnings throw Error exceptions since PHP 8.0, such as assigning a property on null, and what do internal functions throw for an invalid argument? When should a class extend LogicException, and when RuntimeException? When does a finally block run, including after return? How do you rethrow with the original exception attached?",
+        "description": "In 100 to 250 words: Which PHP type does each JSON type become, by default and with the associative argument? Why use JSON_THROW_ON_ERROR rather than json_last_error? When is json_validate better than decoding? What do JSON_PRESERVE_ZERO_FRACTION and JSON_UNESCAPED_UNICODE change? Why is unserialize on untrusted input dangerous, and what does allowed_classes change?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -139,17 +142,17 @@
     "rubric": [
       {
         "criterion_id": "implementation",
-        "title": "Correct exception handling",
+        "title": "Correct encoding and decoding",
         "description": "The code behaves as the instructions specify, including the listed cases.",
-        "measures": "Throwing, catching, and cleaning up with a sensible exception hierarchy.",
+        "measures": "Choosing flags and options that make JSON and serialization safe and predictable.",
         "rationale": "Working code at the specified cases is direct evidence of implementation.",
-        "competency_id": "php-errors-and-exceptions",
+        "competency_id": "php-json-and-serialization",
         "dimension": "implementation",
         "observable_indicators": [
-          "InsufficientFunds extends RuntimeException and carries the stated message.",
-          "withdraw rejects amounts of 0 or less with InvalidArgumentException.",
-          "transfer checks before it changes either balance.",
-          "attempt catches Throwable and appends 'done' in finally.",
+          "Product implements JsonSerializable.",
+          "encode uses the four flags.",
+          "decodeArray decodes to arrays and throws JsonException.",
+          "restore passes allowed_classes false.",
           "PHPUnit passes."
         ],
         "evidence_requirement_ids": [
@@ -164,7 +167,7 @@
         "description": "The PHPUnit tests include every case the instructions list.",
         "measures": "Choosing inputs that exercise each specified behaviour.",
         "rationale": "A test that misses a listed case cannot show that the behaviour works.",
-        "competency_id": "php-errors-and-exceptions",
+        "competency_id": "php-json-and-serialization",
         "dimension": "implementation",
         "observable_indicators": [
           "Every listed case appears in a test.",
@@ -177,15 +180,15 @@
       },
       {
         "criterion_id": "diagnosis",
-        "title": "Diagnoses the missed Error",
+        "title": "Diagnoses the object-versus-array decode",
         "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
         "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
         "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
-        "competency_id": "php-errors-and-exceptions",
+        "competency_id": "php-json-and-serialization",
         "dimension": "troubleshooting",
         "observable_indicators": [
-          "Records a prediction, then the actual result: throws DivisionByZeroError: \"Division by zero\" instead of returning null.",
-          "Explains the cause: DivisionByZeroError extends ArithmeticError and Error, not Exception, so `catch (\\Exception)` does not catch it.",
+          "Records a prediction, then the actual result: it throws Error: Cannot use object of type stdClass as array.",
+          "Explains the cause: without its second argument set to true, json_decode returns a JSON object as a stdClass object, which does not support `[]` access.",
           "Fixes the code and adds a regression test that fails on the original."
         ],
         "evidence_requirement_ids": [
@@ -200,14 +203,14 @@
         "description": "The explanation answers each question correctly in the learner's own words.",
         "measures": "Understanding the language rules behind the code.",
         "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
-        "competency_id": "php-errors-and-exceptions",
+        "competency_id": "php-json-and-serialization",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that Throwable is the interface for everything that can be thrown, and that Error is for engine failures while Exception is for application failures.",
-          "States that since PHP 8.0 several former warnings throw Error exceptions, such as assigning a property on null, and that internal functions throw TypeError or ValueError for an invalid argument.",
-          "States that LogicException signals a bug in the calling code and RuntimeException a failure only detectable at run time.",
-          "States that finally runs whether the try block returns, throws, or completes.",
-          "States that the previous exception is passed as the third constructor argument and read with getPrevious."
+          "States that JSON objects become stdClass objects by default and associative arrays with the associative argument true, JSON arrays become lists, and numbers become int or float.",
+          "States that without JSON_THROW_ON_ERROR an invalid document makes json_decode return null, which is also the result for the valid document 'null', so json_last_error must be checked, while the flag throws a JsonException.",
+          "States that json_validate, added in PHP 8.3, checks syntax without building the value, so it uses less memory when only validity matters.",
+          "States that JSON_PRESERVE_ZERO_FRACTION keeps 1.0 as 1.0 instead of 1, and JSON_UNESCAPED_UNICODE writes characters such as 'é' as UTF-8 instead of \\u escapes.",
+          "Explains that unserialize can create objects of any loaded class and run their magic methods such as __wakeup, __unserialize, and __destruct, so untrusted input can trigger code, and that allowed_classes false turns every object into __PHP_Incomplete_Class."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -231,15 +234,15 @@
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
       "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
-      "The tasks do not exercise set_error_handler and warnings, ErrorException, or exit inside finally."
+      "The tasks do not exercise __serialize and __unserialize, JSON_BIGINT_AS_STRING, or the depth limit."
     ],
     "human_review_reason": null
   },
   "lifecycle": "review_required",
   "created_at": "2026-12-24T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
-  "expected_duration_minutes": 75,
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), and revised for FEATURE-053 with AI assistance against php-8-5-competencies 1.2.0 and php-8-5-curriculum 0.3.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-content-revision-0.9.0.md, which records the revision, and in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [
     "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."

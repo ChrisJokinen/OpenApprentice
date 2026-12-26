@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "assessment_id": "php-interoperability-interfaces-practical",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Interoperability: a PSR toolkit",
-  "description": "Implement a PSR-3 logger, a PSR-11 container, a PSR-15 handler and middleware, and a PSR-18 client stub against the PSR interfaces, with PSR-7 messages from PSR-17 factories, explain what each PSR standardizes, and fix a function that loses a header.",
+  "description": "Implement a PSR-3 logger, a PSR-11 container, a PSR-15 handler and middleware, and a PSR-18 client stub, and a PSR-20 clock against the PSR interfaces, with PSR-7 messages from PSR-17 factories, explain what each PSR standardizes, and fix a function that loses a header.",
   "assessment_types": [
     "practical_implementation",
     "debugging",
@@ -19,14 +19,15 @@
     "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
-    "Add these packages to `require` in composer.json before running `composer install`: `psr/log` at `^3`, `psr/container` at `^2`, `psr/http-message` at `^2`, `psr/http-factory` at `^1.1`, `psr/http-server-handler` at `^1`, `psr/http-server-middleware` at `^1`, `psr/http-client` at `^1`, and `nyholm/psr7` at `^1.8`. The psr packages hold only interfaces; nyholm/psr7 implements PSR-7 and PSR-17, and the tests create requests and responses with its `\\Nyholm\\Psr7\\Factory\\Psr17Factory`.",
+    "Add these packages to `require` in composer.json before running `composer install`: `psr/log` at `^3`, `psr/container` at `^2`, `psr/http-message` at `^2`, `psr/http-factory` at `^1.1`, `psr/http-server-handler` at `^1`, `psr/http-server-middleware` at `^1`, `psr/http-client` at `^1`, `psr/clock` at `^1`, and `nyholm/psr7` at `^1.8`. The psr packages hold only interfaces; nyholm/psr7 implements PSR-7 and PSR-17, and the tests create requests and responses with its `\\Nyholm\\Psr7\\Factory\\Psr17Factory`.",
     "Put each class in its own file under `src/`, named after the class, such as `src/MemoryLogger.php`. Put fetchStatus in `src/functions.php`.",
     "Write `final class MemoryLogger extends \\Psr\\Log\\AbstractLogger`. Its log method stores 'level: message', replacing each `{key}` in the message with the context value for that key, and `lines(): array` returns the stored lines.",
     "Write `final class Container implements \\Psr\\Container\\ContainerInterface` with `set(string $id, \\Closure $factory): void`. get calls the factory with the container the first time and returns the same object every later time; has tells whether an id is set. For an unknown id, get throws your `NotFoundException`, which extends `\\RuntimeException` and implements `\\Psr\\Container\\NotFoundExceptionInterface`.",
     "Write `final class HelloHandler implements \\Psr\\Http\\Server\\RequestHandlerInterface`. Its constructor takes a `\\Psr\\Http\\Message\\ResponseFactoryInterface` and a `\\Psr\\Http\\Message\\StreamFactoryInterface`; it answers 200 with the header `Content-Type: text/plain` and the body 'Hello, <name>', from the query parameter `name`, or 'Hello, world' without one.",
     "Write `final class TagMiddleware implements \\Psr\\Http\\Server\\MiddlewareInterface`. Its constructor takes a `\\Psr\\Log\\LoggerInterface`; it passes the request to the handler, logs at info 'handled {path}' with the request's path as context, and adds the header `X-Handled-By: practice` to the response.",
+    "Write `final class FrozenClock implements \\Psr\\Clock\\ClockInterface`, constructed with a `\\DateTimeImmutable`, whose now() always returns that instant.",
     "Write `final class StubClient implements \\Psr\\Http\\Client\\ClientInterface`, which returns the response given to its constructor, and `function fetchStatus(\\Psr\\Http\\Client\\ClientInterface $client, \\Psr\\Http\\Message\\RequestFactoryInterface $factory, string $url): int`, the status of a GET to the URL.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: warning('User {name} signed in', ['name' => 'Ada']) stores 'warning: User Ada signed in'; two gets of one id return the same object, and get of an unknown id throws an exception implementing NotFoundExceptionInterface; HelloHandler answers 'Hello, world' without a name and 'Hello, Ada' with name=Ada, with status 200 and Content-Type text/plain; through TagMiddleware the response has X-Handled-By 'practice' and the logger holds 'info: handled /hello'; fetchStatus with a StubClient holding a 204 response is 204. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: warning('User {name} signed in', ['name' => 'Ada']) stores 'warning: User Ada signed in'; two gets of one id return the same object, and get of an unknown id throws an exception implementing NotFoundExceptionInterface; HelloHandler answers 'Hello, world' without a name and 'Hello, Ada' with name=Ada, with status 200 and Content-Type text/plain; through TagMiddleware the response has X-Handled-By 'practice' and the logger holds 'info: handled /hello'; fetchStatus with a StubClient holding a 204 response is 204; FrozenClock's now() returns the instant it was given, on every call. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -60,12 +61,13 @@
       "objective-concept-psr-11",
       "objective-concept-psr-15",
       "objective-concept-psr-17",
-      "objective-concept-psr-18"
+      "objective-concept-psr-18",
+      "objective-concept-psr-20"
     ],
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement MemoryLogger, Container, NotFoundException, HelloHandler, TagMiddleware, StubClient, and fetchStatus with their tests, as the instructions describe.",
+        "description": "Implement MemoryLogger, Container, NotFoundException, HelloHandler, TagMiddleware, FrozenClock, StubClient, and fetchStatus with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -88,7 +90,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: What problem do the PSR interfaces solve, and why are they separate packages from implementations such as nyholm/psr7? Why are PSR-7 messages immutable, and what does that mean for a body stream? What do PSR-17 factories add? How do a PSR-15 handler and a middleware differ? Why does PSR-11 define only get and has? When does a PSR-18 client throw, and what does it do with a 404? How does PSR-3 expect placeholders to be handled?",
+        "description": "In 100 to 250 words: What problem do the PSR interfaces solve, and why are they separate packages from implementations such as nyholm/psr7? Why are PSR-7 messages immutable, and what does that mean for a body stream? What do PSR-17 factories add? How do a PSR-15 handler and a middleware differ? Why does PSR-11 define only get and has? When does a PSR-18 client throw, and what does it do with a 404? How does PSR-3 expect placeholders to be handled? What does PSR-20's ClockInterface standardize, and how does it help tests?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -212,7 +214,8 @@
           "States that a PSR-15 handler turns a request into a response, while a middleware receives the request and the next handler, and can act before and after calling it.",
           "States that PSR-11 standardizes only fetching entries, get and has, leaving registration to each container, and that get throws a NotFoundExceptionInterface for an unknown id.",
           "States that a PSR-18 client throws a ClientExceptionInterface only when it cannot send the request or read a response, so a 404 or 500 is returned as a normal response.",
-          "States that PSR-3 placeholders are `{key}` names replaced from the context array by the implementor, and that the context key `exception` is reserved for a Throwable."
+          "States that PSR-3 placeholders are `{key}` names replaced from the context array by the implementor, and that the context key `exception` is reserved for a Throwable.",
+          "States that PSR-20's ClockInterface has the single method now(), returning a DateTimeImmutable, so code that takes a clock can be tested at a fixed time."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -235,8 +238,6 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
-      "Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.",
       "The tasks do not exercise PSR-6 and PSR-16 caching, PSR-14 events, or a real HTTP transport."
     ],
     "human_review_reason": null
@@ -244,7 +245,7 @@
   "lifecycle": "review_required",
   "created_at": "2026-12-24T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), and revised for FEATURE-053 with AI assistance against php-8-5-competencies 1.2.0 and php-8-5-curriculum 0.3.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-content-revision-0.9.0.md, which records the revision, and in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
   "expected_duration_minutes": 90,
   "license": "CC-BY-4.0",
   "attribution": [

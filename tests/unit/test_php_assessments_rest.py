@@ -97,6 +97,9 @@ OBJECTIVE_PHRASES = {
     "objective-tool-phpunit": "#[DataProvider",
     "objective-tool-phpstan": "phpstan analyse",
     "objective-tool-psalm": "Psalm",
+    # FEATURE-053.
+    "objective-semantic-error-display-settings": "display_errors",
+    "objective-concept-psr-20": "ClockInterface",
 }
 # What the implement instructions must not say: it answers the debugging task.
 GIVEAWAYS = {
@@ -303,7 +306,10 @@ def test_rest_objectives_are_exercised_or_named(competency_id: str) -> None:
         if objective.startswith("objective-stdlib-"):
             continue
         if objective.startswith("objective-api-"):
-            assert titles[objective] in _instructions(competency_id), objective
+            # Fixing the debugging snippet exercises an API as much as the
+            # instructions do, and naming parse_url there would give it away.
+            exercised = _instructions(competency_id) + " " + _task(competency_id, "debug")
+            assert titles[objective] in exercised, objective
         else:
             assert OBJECTIVE_PHRASES[objective] in shown, objective
 
@@ -380,16 +386,6 @@ def test_final_classes_limitation_follows_the_prerequisites(competency_id: str) 
     writes = bool(WRITES_CLASS.search(_instructions(competency_id)))
     expected = writes and CLASSES not in _closure(competency_id)
     assert (CLASSES in _limitations(competency_id)) == expected
-
-
-def test_final_classes_limitation_covers_the_four() -> None:
-    for competency_id in (
-        "php-namespaces-and-autoloading",
-        "php-coding-standards",
-        "php-composer",
-        "php-testing-and-static-analysis",
-    ):
-        assert CLASSES in _limitations(competency_id), competency_id
 
 
 def test_final_composer_validate_needs_description_and_license() -> None:

@@ -401,8 +401,14 @@ def test_revision_new_objectives_exercised_or_limited() -> None:
     for entity_id, competency_id in NEW_ENTITIES.items():
         document = assessments[competency_id]
         assert f"objective-{entity_id}" in document["plan"]["curriculum_objective_ids"]  # type: ignore[index]
+        # A debugging or explanation task exercises a construct as much as
+        # the implementation instructions do.
         text = json.dumps(
-            [document["instructions"], document["plan"]["limitations"]],  # type: ignore[index]
+            [
+                document["instructions"],
+                [task["description"] for task in document["plan"]["tasks"]],  # type: ignore[index]
+                document["plan"]["limitations"],  # type: ignore[index]
+            ],
             ensure_ascii=False,
         )
         assert NEW_ENTITY_KEYWORDS[entity_id] in text, entity_id

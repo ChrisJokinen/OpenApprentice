@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "assessment_id": "php-runtime-and-configuration-practical",
-  "version": "1.0.0",
-  "name": "Runtime and configuration: reading the PHP setup",
-  "description": "Read the SAPI and INI settings, change and restore a setting, detect OPcache from a script, explain how PHP is configured and run, and fix a memory-limit reader that misreads shorthand.",
+  "assessment_id": "php-regular-expressions-practical",
+  "version": "1.1.0",
+  "name": "Regular expressions: versions and prices",
+  "description": "Match with named groups, replace with a callback, split Unicode words, split a line into fields, count a literal with preg_quote, strip tags lazily, explain how PCRE patterns behave, and fix a slug check that lets a newline through.",
   "assessment_types": [
     "practical_implementation",
     "debugging",
@@ -16,14 +16,16 @@
   ],
   "difficulty": "intermediate",
   "instructions": [
-    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/runtime.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/patterns.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
-    "Do not assume php.ini defaults: read the values your code depends on with ini_get.",
-    "In `src/runtime.php`, write `function runningUnder(): string`, which returns PHP_SAPI.",
-    "Write `function piWithPrecision(int $digits): string`. It saves the current `precision` setting with ini_get, sets it to `$digits` with ini_set, converts M_PI to a string, restores the saved setting, and returns the string.",
-    "Write `bin/opcache.php`, a script that prints `var_export(opcache_get_status(false) !== false)` followed by PHP_EOL, so it prints true only when OPcache is enabled for this PHP process. In a test, run it with exec, PHP_BINARY, and the options `-d opcache.enable=1 -d opcache.enable_cli=1`, then with `-d opcache.enable=1 -d opcache.enable_cli=0`, so the result does not depend on your php.ini.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: runningUnder() is 'cli'; piWithPrecision(5) is '3.1416', and ini_get('precision') afterwards equals its value before the call; bin/opcache.php prints true with opcache.enable_cli=1 and false with opcache.enable_cli=0. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "In `src/patterns.php`, write `function parseVersion(string $text): ?array` with preg_match and the named groups major, minor, and patch. It returns `['major' => int, 'minor' => int, 'patch' => int]`, with patch 0 when the text has only two parts, and null when the text is not a version.",
+    "Write `function doublePrices(string $text): string` with preg_replace_callback, doubling the whole number after each `$`.",
+    "Write `function words(string $text): array`, the runs of letters in the text, with preg_match_all, `\\p{L}`, and the `u` modifier.",
+    "Write `function stripTags(string $html): string`, which removes everything from each `<` to the nearest `>` with preg_replace and a lazy quantifier.",
+    "Write `function countLiteral(string $text, string $needle): int`, the number of times the needle occurs in the text, with preg_match_all on a pattern built from the needle with preg_quote, passing your delimiter as its second argument.",
+    "Write `function fields(string $line): array`, which splits the line at each comma and the whitespace around it, with preg_split and PREG_SPLIT_NO_EMPTY.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: parseVersion('8.5.1') is ['major' => 8, 'minor' => 5, 'patch' => 1]; parseVersion('8.5') has patch 0; parseVersion('v8') is null; doublePrices('tea $3, cake $12') is 'tea $6, cake $24'; words('Café au lait') is ['Café', 'au', 'lait']; stripTags('a<b>c<d>e') is 'ace'; countLiteral('1+1=2, 1+1', '1+1') is 2 and countLiteral('axb a.b', 'a.b') is 1; fields('a, b ,c,,d') is ['a', 'b', 'c', 'd']. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -41,7 +43,7 @@
   "plan": {
     "target_competencies": [
       {
-        "competency_id": "php-runtime-and-configuration",
+        "competency_id": "php-regular-expressions",
         "dimensions": [
           "implementation",
           "troubleshooting",
@@ -52,14 +54,18 @@
       }
     ],
     "curriculum_objective_ids": [
-      "objective-concept-sapi",
-      "objective-tool-php-ini",
-      "objective-tool-opcache"
+      "objective-stdlib-pcre",
+      "objective-api-preg-match",
+      "objective-api-preg-replace-callback",
+      "objective-api-preg-quote",
+      "objective-api-preg-replace",
+      "objective-api-preg-match-all",
+      "objective-api-preg-split"
     ],
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement runningUnder, piWithPrecision, and bin/opcache.php with their tests, as the instructions describe.",
+        "description": "Implement parseVersion, doublePrices, words, stripTags, countLiteral, and fields with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -71,7 +77,7 @@
       },
       {
         "task_id": "debug",
-        "description": "Before running it, predict what `memoryLimitBytes()` returns when the memory limit is 1G (for example under `php -d memory_limit=1G`). Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction memoryLimitBytes(): int\n{\n    return (int) ini_get('memory_limit') * 1024 * 1024;\n}\n```",
+        "description": "Before running it, predict what `isSlug(\"hello\\n\")` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction isSlug(string $text): bool\n{\n    return preg_match('/^[a-z0-9-]+$/', $text) === 1;\n}\n```",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -82,7 +88,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: What is a SAPI, and which one runs your tests, PHP-FPM, and a web server module? How do you find which php.ini PHP loaded? Why does `ini_set('upload_max_filesize', '20M')` return false, and where can that setting be changed? What does OPcache cache, and why is it off in the CLI by default? What do php.ini-development and php.ini-production change?",
+        "description": "In 100 to 250 words: What do preg_match's return values 1, 0, and false each mean? How do greedy and lazy quantifiers differ, and what would stripTags return with `.+` instead of `.+?`? What does the `u` modifier change? How do `$` and `\\z` differ? Why must you pass user input through preg_quote before putting it in a pattern?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -137,16 +143,19 @@
     "rubric": [
       {
         "criterion_id": "implementation",
-        "title": "Correct use of the runtime settings",
+        "title": "Correct patterns",
         "description": "The code behaves as the instructions specify, including the listed cases.",
-        "measures": "Reading, changing, and restoring settings, and detecting the runtime.",
+        "measures": "Writing patterns that match exactly the intended text and using the results.",
         "rationale": "Working code at the specified cases is direct evidence of implementation.",
-        "competency_id": "php-runtime-and-configuration",
+        "competency_id": "php-regular-expressions",
         "dimension": "implementation",
         "observable_indicators": [
-          "runningUnder returns PHP_SAPI.",
-          "piWithPrecision restores the saved setting.",
-          "The OPcache test runs bin/opcache.php with both values of opcache.enable_cli.",
+          "parseVersion uses named groups and rejects 'v8'.",
+          "doublePrices uses preg_replace_callback.",
+          "words uses the `u` modifier and keeps 'Café' whole.",
+          "stripTags uses a lazy quantifier.",
+          "countLiteral escapes the needle with preg_quote, passing the delimiter.",
+          "fields uses preg_split with PREG_SPLIT_NO_EMPTY.",
           "PHPUnit passes."
         ],
         "evidence_requirement_ids": [
@@ -161,7 +170,7 @@
         "description": "The PHPUnit tests include every case the instructions list.",
         "measures": "Choosing inputs that exercise each specified behaviour.",
         "rationale": "A test that misses a listed case cannot show that the behaviour works.",
-        "competency_id": "php-runtime-and-configuration",
+        "competency_id": "php-regular-expressions",
         "dimension": "implementation",
         "observable_indicators": [
           "Every listed case appears in a test.",
@@ -174,15 +183,15 @@
       },
       {
         "criterion_id": "diagnosis",
-        "title": "Diagnoses the shorthand misread",
+        "title": "Diagnoses the end anchor",
         "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
         "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
         "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
-        "competency_id": "php-runtime-and-configuration",
+        "competency_id": "php-regular-expressions",
         "dimension": "troubleshooting",
         "observable_indicators": [
-          "Records a prediction, then the actual result: 1048576.",
-          "Explains the cause: ini_get returns the setting as the string '1G', the `(int)` cast reads only its leading digits, 1, and the shorthand suffix is lost; the fix is ini_parse_quantity, which also returns -1 for an unlimited setting.",
+          "Records a prediction, then the actual result: true.",
+          "Explains the cause: `$` matches at the very end and also just before a final newline, so the trailing newline passes; `\\z`, or the D modifier, anchors at the true end.",
           "Fixes the code and adds a regression test that fails on the original."
         ],
         "evidence_requirement_ids": [
@@ -197,14 +206,14 @@
         "description": "The explanation answers each question correctly in the learner's own words.",
         "measures": "Understanding the language rules behind the code.",
         "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
-        "competency_id": "php-runtime-and-configuration",
+        "competency_id": "php-regular-expressions",
         "dimension": "understanding",
         "observable_indicators": [
-          "Explains that a SAPI is the interface between PHP and what runs it, naming cli for the command line and tests, fpm-fcgi for PHP-FPM, and apache2handler for the Apache module.",
-          "Names `php --ini` or php_ini_loaded_file as ways to find the loaded php.ini, and that each SAPI can load a different one.",
-          "States that upload_max_filesize is PHP_INI_PERDIR, so ini_set at run time fails and returns false, and it can be set only in php.ini, .user.ini, server configuration such as .htaccess, or with `-d`.",
-          "States that OPcache keeps compiled scripts in shared memory so later requests skip compilation, and that opcache.enable_cli is 0 by default because a CLI process compiles once and exits.",
-          "States that php.ini-production turns display_errors off, so errors reach only the log, while php.ini-development displays them, and that the files differ in other settings such as zend.assertions."
+          "States that preg_match returns 1 for a match, 0 for none, and false on an error such as an invalid pattern, which also raises a warning, so the result must be compared strictly.",
+          "Explains that a greedy quantifier takes as much as it can and backtracks, so `<.+>` on 'a<b>c<d>e' matches from the first `<` to the last `>` and leaves 'ae', while a lazy one stops at the first `>`.",
+          "States that the `u` modifier treats the pattern and subject as UTF-8, so `\\p{L}` and `.` work on characters rather than bytes, and invalid UTF-8 makes the match fail.",
+          "States that `$` also matches before a final newline unless the D modifier is set, while `\\z` matches only at the end.",
+          "Explains that preg_quote escapes characters that have meaning in a pattern, including the delimiter when it is passed, so input matches literally."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -228,14 +237,14 @@
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
       "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
-      "The tasks do not exercise PHP-FPM pools, OPcache preloading, the JIT, or opcache_reset."
+      "The tasks do not exercise lookbehind, recursive patterns, or pcre.backtrack_limit."
     ],
     "human_review_reason": null
   },
   "lifecycle": "review_required",
   "created_at": "2026-12-24T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), and revised for FEATURE-053 with AI assistance against php-8-5-competencies 1.2.0 and php-8-5-curriculum 0.3.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-content-revision-0.9.0.md, which records the revision, and in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

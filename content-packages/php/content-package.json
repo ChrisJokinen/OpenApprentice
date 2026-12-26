@@ -12,24 +12,24 @@
   "requires_open_apprentice": "0.1.0",
   "files": [
     {
-      "path": "assessments/php-arrays-practical-1.0.0.json",
-      "sha256": "406425989793e0a9b05805cdbb2e5e99901dd828d12573a5a9c091d18807536e"
+      "path": "assessments/php-arrays-practical-1.1.0.json",
+      "sha256": "a5804208228035a8e5807f5f03df6ebf7cc3cb20d2bc2aa7344e1ecaa1f7cb10"
     },
     {
-      "path": "assessments/php-classes-and-objects-practical-1.0.0.json",
-      "sha256": "213f82b8e2127e7e93f4a74529c0824f3933438660ae2e4bec472871c4a3c65d"
+      "path": "assessments/php-classes-and-objects-practical-1.1.0.json",
+      "sha256": "6d75e30df9ce8d0d555008898c05428a50ce85d459cad0e0c84ef8bc9dbfbad4"
     },
     {
-      "path": "assessments/php-coding-standards-practical-1.0.0.json",
-      "sha256": "f37122aac0f5f93aef7a66f858014abd37b43cfab26316a71ffdfb76cf2e28b4"
+      "path": "assessments/php-coding-standards-practical-1.1.0.json",
+      "sha256": "b3ee28a5e1e33bc0383ebde158225e9f71b67c49ed4d8f9b951d034ff135b166"
     },
     {
       "path": "assessments/php-comparison-practical-1.0.0.json",
       "sha256": "0973337cef72a930f3465f82eaedef802827be42e70f248b3f7b86e422eb0956"
     },
     {
-      "path": "assessments/php-composer-practical-1.0.0.json",
-      "sha256": "947eb63fb898504ab5c89c09758575c29458267718979287b8f29e7aad170daa"
+      "path": "assessments/php-composer-practical-1.1.0.json",
+      "sha256": "f83cf35251aacb08e67757a65631094ebf89fa52b10582a77421bc891468e0c6"
     },
     {
       "path": "assessments/php-control-flow-practical-1.0.0.json",
@@ -40,12 +40,12 @@
       "sha256": "835269cf6589bce9c63e155cba3edfa91622cb24d38931c8a451d666336bba34"
     },
     {
-      "path": "assessments/php-dates-and-times-practical-1.0.0.json",
-      "sha256": "e95c5c6b09e43f486c2a61eb8e1a3253a0bb2eb5c3423e100d71af55235b1742"
+      "path": "assessments/php-dates-and-times-practical-1.1.0.json",
+      "sha256": "63dea547fb5fc9ad40aa9f62768d6c985b19d2dc79d21d8743974cf424fd2626"
     },
     {
-      "path": "assessments/php-errors-and-exceptions-practical-1.0.0.json",
-      "sha256": "fcc828f2891f3b15ffdd75d552cf6ce7c4e55195f9aa6ae0f4b7c498f8602f19"
+      "path": "assessments/php-errors-and-exceptions-practical-1.1.0.json",
+      "sha256": "e51fa8ab5f1cba009392cfd627b02e26539f657a7992368594969be73687c6ef"
     },
     {
       "path": "assessments/php-first-scripts-practical-1.0.0.json",
@@ -60,56 +60,56 @@
       "sha256": "1c6e7996c1d4335fe2a582742e18d1eadd24966f52e7f11570d9258f3af5ce51"
     },
     {
-      "path": "assessments/php-interoperability-interfaces-practical-1.0.0.json",
-      "sha256": "5b9cac4715f1ebc80add2d4f296e55e2359483e0579a1c59e7871309feaa24bc"
+      "path": "assessments/php-interoperability-interfaces-practical-1.1.0.json",
+      "sha256": "cf51ff341a3c0bbdd6d666cbd419b95ca2e6a312fda839c5b8d3e30f36737d88"
     },
     {
       "path": "assessments/php-iteration-and-fibers-practical-1.0.0.json",
       "sha256": "c75958269883834580aa5df4123e069f732ac1035c7e5a10084cf865c0bcac35"
     },
     {
-      "path": "assessments/php-json-and-serialization-practical-1.0.0.json",
-      "sha256": "f8f1cc331946fe6fb91714113e91ffbfd23694fa2bf67a12d4ba4c474c27aa0e"
+      "path": "assessments/php-json-and-serialization-practical-1.1.0.json",
+      "sha256": "9a8133f549fb2a9e8d1fb0567bc3cea3454c57fc1797450d99f3c4e92f137ef8"
     },
     {
       "path": "assessments/php-language-basics-practical-1.0.0.json",
       "sha256": "8f6b6702af586924a1c81fc6d4b66c1e4e04ef180dc033f527c12db3c6b94b83"
     },
     {
-      "path": "assessments/php-namespaces-and-autoloading-practical-1.0.0.json",
-      "sha256": "08c13003346f71d7d53d6f112d3210c4b6e3d6e87a21aab7807a2d00d89d5498"
+      "path": "assessments/php-namespaces-and-autoloading-practical-1.1.0.json",
+      "sha256": "cbc13f3d3c2117e4dc51b6d20246acac7f484cfa1627775704208773f0bcf469"
     },
     {
       "path": "assessments/php-references-and-memory-practical-1.0.0.json",
       "sha256": "87bf26463b54a96d4a5c118b895f62bcf5ead81f580cad1f75d5d1bc61dafa45"
     },
     {
-      "path": "assessments/php-regular-expressions-practical-1.0.0.json",
-      "sha256": "b5928d38f3f00e52becb59e07a37a1774833dc4c67af9189b0f25057bf8d519f"
+      "path": "assessments/php-regular-expressions-practical-1.1.0.json",
+      "sha256": "922a66f94fad5bceb1f765ca2377529e75809fe2f2625ad8d53eb9eaf55e8eb4"
     },
     {
-      "path": "assessments/php-runtime-and-configuration-practical-1.0.0.json",
-      "sha256": "a54b1224805cd0667850d7fb91b7c43f252d99a0827b924b7bc06fef9bd45fb4"
+      "path": "assessments/php-runtime-and-configuration-practical-1.1.0.json",
+      "sha256": "b8d66a80765526b809e3c14fd19951aae971ba520f9d6011d0a64416d552f747"
     },
     {
-      "path": "assessments/php-scalars-and-juggling-practical-1.0.0.json",
-      "sha256": "97a00381c632cc5dd70591204e661a86bbde945edcb31d1991810b984b88d6ae"
+      "path": "assessments/php-scalars-and-juggling-practical-1.1.0.json",
+      "sha256": "d91731a9cca7d170fd49580ed9f42f12578eb52dbdb0cddd390e7248bc72b9cd"
     },
     {
       "path": "assessments/php-security-primitives-practical-1.0.0.json",
       "sha256": "2a0b4f09affbc19ae280aa3683710bdc2d9927a06f24b22a7237bbf125ced510"
     },
     {
-      "path": "assessments/php-spl-and-uris-practical-1.0.0.json",
-      "sha256": "86e6745ca7d3a40310bd4882c1e0747105da865f90f23a6fa6c90371669aaf1f"
+      "path": "assessments/php-spl-and-uris-practical-1.1.0.json",
+      "sha256": "889e4b2f5fa55480d22da2d74ef1a9af8e78730c5d4089a5931d04c913b70be1"
     },
     {
       "path": "assessments/php-strings-practical-1.0.0.json",
       "sha256": "6c4910a31e96a69a98c80033310c189298dfab829be9f0840124813282932ec5"
     },
     {
-      "path": "assessments/php-testing-and-static-analysis-practical-1.0.0.json",
-      "sha256": "bfdd81cdb368549652831b40bc2c4834ba8c176b9454b311d74fa45d06b11fa3"
+      "path": "assessments/php-testing-and-static-analysis-practical-1.1.0.json",
+      "sha256": "b672856edfcbd5c3c9438c9eed9559f5fbf23b730848841fd1114b210a4c896f"
     },
     {
       "path": "assessments/php-type-declarations-practical-1.0.0.json",
