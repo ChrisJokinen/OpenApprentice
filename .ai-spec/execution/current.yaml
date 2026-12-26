@@ -885,3 +885,14 @@ work_025_php_content_layer5b_session:
     - "docs/reviews/php-assessments-rest-1.0.0.md pending maintainer review; traceability row added."
     - "Final review (opus): no Critical; five Important fixed test-first (classes before php-classes-and-objects now stated in a limitation, with conflict C-013 proposing the taxonomy prerequisite; Composer names the description and license composer validate requires; the PHPStan level 8 versus 10 claim; PSR-1 has no property-name rule; Psalm named as not required) and six minors fixed (data-provider wording, the dates hint, the Linux-only namespaces run, the OPcache php.ini dependence, the php.ini-production indicator, the evidence file list); four minors deferred (a PDO::quote solution, the shared namespace wording, hash_equals named in security, test phrases that pin presence)."
   verification: "pytest -q: 1440 passed, 21 skipped in 729.81s on the final tree; after the fixes 14 of 14 reference solutions passed in ContainerSandbox (PHPUnit 13.5.5, PHP 8.5.14), a deliberately wrong solution failed, and 14 of 14 debugging snippets gave their stated results; phpcs, PHPStan level 8, Psalm 7.51.0, composer validate, and composer test clean on the solutions; apprentice content validate valid (php-content@0.8.0, 26 assessments); ruff, ruff format, and mypy clean; check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK."
+work_025_php_content_revision_session:
+  id: work-025-php-content-revision-2026-12-26
+  branch: feature/work-025-php-content-revision
+  feature: FEATURE-053
+  status: in_progress
+  decisions: "Developer 2026-12-24 to 2026-12-26: 26 taxonomy-review decisions plus the PR #63 hash_equals carry-over, shipped as one revision ('go big'); FEATURE-053 design and plan approved 2026-12-26."
+  done:
+    - "content-packages/php 0.9.0: knowledge metadata 0.9.0 adds 13 entities, 30 evidence records, 8 change records, and 12 examples, and fixes 29 entities, 6 examples, and one change record (run_examples --only revision: 18 of 18 on PHP 8.5.14)."
+    - "php-8-5-curriculum 0.3.0 (179 objectives), php-8-0-to-8-5-upgrade-curriculum 0.3.0 (83), php-8-5-competencies 1.2.0 (php-language-basics the only root, ten prerequisite changes); C-013 resolved."
+    - "14 assessment definitions replaced by 1.1.0, 12 kept at 1.0.0 byte for byte; 14 of 14 revised reference solutions passed in ContainerSandbox (PHP 8.5.14), 26 of 26 debugging snippets gave their stated results."
+    - "docs/reviews/php-content-revision-0.9.0.md pending maintainer review; FEATURE-053 implemented with its rulings; traceability row added, and the FEATURE-049 to FEATURE-052 rows and C-013 evidence point at the current files."

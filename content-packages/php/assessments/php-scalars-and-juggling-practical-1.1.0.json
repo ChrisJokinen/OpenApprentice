@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "assessment_id": "php-namespaces-and-autoloading-practical",
-  "version": "1.0.0",
-  "name": "Namespaces and autoloading: a legacy library",
-  "description": "Write an autoloader with spl_autoload_register, import classes, functions, and constants with use, explain how PHP resolves names and finds class files, and fix a class that autoloads on one machine but not another.",
+  "assessment_id": "php-scalars-and-juggling-practical",
+  "version": "1.1.0",
+  "name": "Scalars and juggling: splitting a bill",
+  "description": "Split a bill in integer cents, detect integer overflow, round half to even, explain how PHP converts between scalar types, and fix a cents conversion that loses a cent.",
   "assessment_types": [
     "practical_implementation",
     "debugging",
@@ -14,16 +14,17 @@
   "language_versions": [
     "8.5"
   ],
-  "difficulty": "intermediate",
+  "difficulty": "beginner",
   "instructions": [
-    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/autoload.php\", \"src/Text/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/money.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
-    "In `src/autoload.php`, write `function registerLegacyAutoloader(string $directory): void`. It calls spl_autoload_register with a closure that, for a class name starting with `Legacy\\`, requires `$directory/<the rest of the name, with each \\ replaced by />.php` when that file exists, and ignores every other name.",
-    "In `lib/Money/Formatter.php`, outside `src/`, declare `namespace Legacy\\Money;` and `final class Formatter` with `public static function cents(int $cents): string`, which formats 1234 as '12.34'.",
-    "In `src/Text/functions.php`, declare `namespace Practice\\Text;`, the constant `const SUFFIX = '!';`, and `function shout(string $text): string`, which returns the text in capitals followed by SUFFIX, calling the global strtoupper without a leading backslash.",
-    "In the tests, import the formatter with `use Legacy\\Money\\Formatter as Fmt;`, shout with `use function`, and SUFFIX with `use const`.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: after `registerLegacyAutoloader(__DIR__ . '/../lib')`, `Fmt::cents(1234)` is '12.34'; `class_exists('Other\\Missing')` is false; shout('hi') is 'HI!'; SUFFIX is '!'. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "In `src/money.php`, write `function shareCents(int $totalCents, int $people): int`, each person's whole share, using intdiv.",
+    "Write `function leftoverCents(int $totalCents, int $people): int`, the cents left over after the shares, using the `%` operator.",
+    "Write `function overflows(int $a, int $b): bool`. It returns true when `$a + $b` does not fit in an int, which PHP shows by making the sum a float.",
+    "Write `function roundHalfEven(float $value): int`. It rounds to the nearest integer, and a value exactly halfway goes to the even neighbour: use round with PHP_ROUND_HALF_EVEN, then cast to int.",
+    "Write `function isMissing(mixed $value): bool`, which returns true when the value is falsy, that is, when `(bool) $value` is false.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: shareCents(1000, 3) is 333; leftoverCents(1000, 3) is 1; overflows(PHP_INT_MAX, 1) is true and overflows(1, 2) is false; roundHalfEven of 2.5, 3.5, and -2.5 is 2, 4, and -2; isMissing is true for '0', 0.0, [], and null, and false for '0.0', ' ', and 'false'. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -41,7 +42,7 @@
   "plan": {
     "target_competencies": [
       {
-        "competency_id": "php-namespaces-and-autoloading",
+        "competency_id": "php-scalars-and-juggling",
         "dimensions": [
           "implementation",
           "troubleshooting",
@@ -52,13 +53,18 @@
       }
     ],
     "curriculum_objective_ids": [
-      "objective-feature-namespaces",
-      "objective-api-spl-autoload-register"
+      "objective-type-scalar",
+      "objective-type-null",
+      "objective-semantic-type-juggling",
+      "objective-semantic-integer-float-limits",
+      "objective-api-intdiv",
+      "objective-api-round",
+      "objective-semantic-bool-conversion"
     ],
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement registerLegacyAutoloader, the Formatter class, shout, and SUFFIX with their tests, as the instructions describe.",
+        "description": "Implement shareCents, leftoverCents, overflows, roundHalfEven, and isMissing with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -70,7 +76,7 @@
       },
       {
         "task_id": "debug",
-        "description": "Before running it, predict what `new \\Practice\\Http\\Client()` does on Linux. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\nWith PSR-4 autoloading of `Practice\\` from `src/`, this class is saved as `src/Http/client.php`:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice\\Http;\n\nfinal class Client\n{\n    public function get(string $url): string\n    {\n        return \"GET {$url}\";\n    }\n}\n```\n\nand a test calls `(new \\Practice\\Http\\Client())->get('/')`. On macOS or Windows, whose default file systems ignore case, run it in a Linux container; `apprentice assessment verification run` runs your tests in one.",
+        "description": "Before running it, predict what `toCents('0.29')` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction toCents(string $amount): int\n{\n    return (int) ((float) $amount * 100);\n}\n```",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -81,7 +87,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: How does PHP resolve an unqualified, a qualified, and a fully qualified name inside a namespace, and why could shout call strtoupper without a leading backslash when a class name would need one? What do `use`, `use function`, `use const`, and `as` do, and when do they take effect? How do spl_autoload_register and Composer's PSR-4 autoloader find a class file? Why can a function not be autoloaded, and how does Composer load one?",
+        "description": "In 100 to 250 words: What are PHP's four scalar types, and what is null? Why is `0.29 * 100` not exactly 29, and what does `(int)` do to a float? What happens to an int sum that passes PHP_INT_MAX? Which values are falsy, and why is '0.0' not one of them? What does `declare(strict_types=1)` change when you pass a string such as '5' to an int parameter? How does round with PHP_ROUND_HALF_EVEN differ from round's default?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -136,16 +142,17 @@
     "rubric": [
       {
         "criterion_id": "implementation",
-        "title": "Correct namespaces and autoloading",
+        "title": "Correct integer and float arithmetic",
         "description": "The code behaves as the instructions specify, including the listed cases.",
-        "measures": "Declaring and importing namespaced names and loading class files on demand.",
+        "measures": "Choosing integer division, remainder, and rounding, and detecting overflow.",
         "rationale": "Working code at the specified cases is direct evidence of implementation.",
-        "competency_id": "php-namespaces-and-autoloading",
+        "competency_id": "php-scalars-and-juggling",
         "dimension": "implementation",
         "observable_indicators": [
-          "registerLegacyAutoloader loads only `Legacy\\` names and maps the rest of the name to a file path.",
-          "The tests use `use ... as`, `use function`, and `use const`.",
-          "shout relies on the global fallback for strtoupper.",
+          "shareCents uses intdiv and leftoverCents uses `%`.",
+          "overflows detects the float result of an overflowing int sum.",
+          "roundHalfEven returns 2, 4, and -2 for 2.5, 3.5, and -2.5.",
+          "isMissing converts with a bool cast and keeps '0.0' and ' ' truthy.",
           "PHPUnit passes."
         ],
         "evidence_requirement_ids": [
@@ -160,7 +167,7 @@
         "description": "The PHPUnit tests include every case the instructions list.",
         "measures": "Choosing inputs that exercise each specified behaviour.",
         "rationale": "A test that misses a listed case cannot show that the behaviour works.",
-        "competency_id": "php-namespaces-and-autoloading",
+        "competency_id": "php-scalars-and-juggling",
         "dimension": "implementation",
         "observable_indicators": [
           "Every listed case appears in a test.",
@@ -173,15 +180,15 @@
       },
       {
         "criterion_id": "diagnosis",
-        "title": "Diagnoses the case-sensitive file name",
+        "title": "Diagnoses the lost cent",
         "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
         "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
         "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
-        "competency_id": "php-namespaces-and-autoloading",
+        "competency_id": "php-scalars-and-juggling",
         "dimension": "troubleshooting",
         "observable_indicators": [
-          "Records a prediction, then the actual result: Error: Class \"Practice\\Http\\Client\" not found.",
-          "Explains the cause: PSR-4 maps the name Practice\\Http\\Client to exactly `src/Http/Client.php`, and Linux file names are case-sensitive, so `client.php` is not found; on the default macOS and Windows file systems, which ignore case, the same project works.",
+          "Records a prediction, then the actual result: 28.",
+          "Explains the cause: 0.29 has no exact binary floating-point form, so `0.29 * 100` is 28.999999999999996, and an `(int)` cast truncates it toward zero.",
           "Fixes the code and adds a regression test that fails on the original."
         ],
         "evidence_requirement_ids": [
@@ -196,14 +203,15 @@
         "description": "The explanation answers each question correctly in the learner's own words.",
         "measures": "Understanding the language rules behind the code.",
         "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
-        "competency_id": "php-namespaces-and-autoloading",
+        "competency_id": "php-scalars-and-juggling",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that an unqualified or qualified name is first matched against the file's imports (for a qualified name, its first segment) and otherwise resolved relative to the current namespace, and that a name starting with `\\` is fully qualified.",
-          "States that for an unqualified function or constant name PHP falls back to the global one when the namespace has none, while class names never fall back.",
-          "States that use statements are resolved at compile time, apply to the file (or namespace block) they appear in, and `as` gives a local alias.",
-          "Explains that an autoloader registered with spl_autoload_register is called with the full class name when an unknown class, interface, trait, or enum is used, and that PSR-4 turns the name after the prefix into a path under the prefix's directory.",
-          "States that autoloading only covers classes, interfaces, traits, and enums, so Composer loads function files listed in the `files` section on every request."
+          "Names bool, int, float, and string as the scalar types, and null as the type of the single value null.",
+          "Explains that 0.29 is stored as the nearest binary float, so the product is just below 29, and `(int)` truncates toward zero.",
+          "States that an int result past PHP_INT_MAX becomes a float.",
+          "Names the falsy values: false, the int 0, the floats 0.0 and -0.0, the empty string and '0', an empty array, and null, and states that every other string, including '0.0' and ' ', is true.",
+          "States that under strict_types a string passed to an int parameter is a TypeError, while without it a numeric string is converted.",
+          "States that round by default rounds halves away from zero (2.5 to 3, -2.5 to -3), while PHP_ROUND_HALF_EVEN rounds them to the even neighbour."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -226,17 +234,16 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer and PHPUnit are taught in other competencies (php-composer, php-testing-and-static-analysis), neither of them a prerequisite of this one, so the setup, the test-class shape, and expectException are given in the instructions.",
-      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
-      "The tasks do not exercise several namespaces in one file, the `namespace\\` operator, or the order in which several autoloaders run."
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise conversion of leading-numeric strings such as '12abc', settype, or the bcmath and gmp extensions."
     ],
     "human_review_reason": null
   },
   "lifecycle": "review_required",
   "created_at": "2026-12-24T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
-  "expected_duration_minutes": 60,
+  "provenance": "Drafted for WORK-025 (FEATURE-051) with AI assistance (Claude), and revised for FEATURE-053 with AI assistance against php-8-5-competencies 1.2.0 and php-8-5-curriculum 0.3.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-content-revision-0.9.0.md, which records the revision, and in docs/reviews/php-assessments-core-1.0.0.md (Q-006, Q-018, Q-023).",
+  "expected_duration_minutes": 45,
   "license": "CC-BY-4.0",
   "attribution": [
     "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."

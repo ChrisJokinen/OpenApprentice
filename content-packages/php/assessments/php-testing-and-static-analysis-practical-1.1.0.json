@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "assessment_id": "php-testing-and-static-analysis-practical",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Testing and static analysis: a coupon",
   "description": "Configure PHPUnit strictly, test a given class with a data provider, a stub, and an expected exception, check it with PHPStan at level 8, explain testing and static analysis, and fix a data provider PHPUnit no longer reads.",
   "assessment_types": [
@@ -228,8 +228,6 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Classes are taught in php-classes-and-objects, which is not a prerequisite of this one in taxonomy 1.1.0, so the instructions spell out each class's members and modifiers.",
-      "Throwing and catching exceptions are taught in php-errors-and-exceptions, which is not a prerequisite of this one, so the instructions name the exception involved and the tests only expect it.",
       "phpstan.txt is judged by reading: the sandbox does not run PHPStan or Psalm, and no command records their results as a verification.",
       "The tasks do not exercise running Psalm (it is optional, so the Psalm objective rests on the explanation), code coverage (the sandbox image has no coverage driver), mutation testing, or Psalm's taint analysis."
     ],
@@ -238,7 +236,7 @@
   "lifecycle": "review_required",
   "created_at": "2026-12-24T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), and revised for FEATURE-053 with AI assistance against php-8-5-competencies 1.2.0 and php-8-5-curriculum 0.3.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-content-revision-0.9.0.md, which records the revision, and in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
   "expected_duration_minutes": 90,
   "license": "CC-BY-4.0",
   "attribution": [

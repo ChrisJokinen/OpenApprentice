@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "assessment_id": "php-regular-expressions-practical",
-  "version": "1.0.0",
-  "name": "Regular expressions: versions and prices",
-  "description": "Match with named groups, replace with a callback, split Unicode words, strip tags lazily, explain how PCRE patterns behave, and fix a slug check that lets a newline through.",
+  "assessment_id": "php-namespaces-and-autoloading-practical",
+  "version": "1.1.0",
+  "name": "Namespaces and autoloading: a legacy library",
+  "description": "Write an autoloader with spl_autoload_register, import classes, functions, and constants with use, explain how PHP resolves names and finds class files, and fix a class that autoloads on one machine but not another.",
   "assessment_types": [
     "practical_implementation",
     "debugging",
@@ -16,14 +16,14 @@
   ],
   "difficulty": "intermediate",
   "instructions": [
-    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"files\": [\"src/patterns.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}, \"files\": [\"src/autoload.php\", \"src/Text/functions.php\"]}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
     "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
     "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
-    "In `src/patterns.php`, write `function parseVersion(string $text): ?array` with preg_match and the named groups major, minor, and patch. It returns `['major' => int, 'minor' => int, 'patch' => int]`, with patch 0 when the text has only two parts, and null when the text is not a version.",
-    "Write `function doublePrices(string $text): string` with preg_replace_callback, doubling the whole number after each `$`.",
-    "Write `function words(string $text): array`, the runs of letters in the text, with preg_match_all, `\\p{L}`, and the `u` modifier.",
-    "Write `function stripTags(string $html): string`, which removes everything from each `<` to the nearest `>` with preg_replace and a lazy quantifier.",
-    "Write PHPUnit tests in `tests/` that include at least these cases: parseVersion('8.5.1') is ['major' => 8, 'minor' => 5, 'patch' => 1]; parseVersion('8.5') has patch 0; parseVersion('v8') is null; doublePrices('tea $3, cake $12') is 'tea $6, cake $24'; words('Café au lait') is ['Café', 'au', 'lait']; stripTags('a<b>c<d>e') is 'ace'. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "In `src/autoload.php`, write `function registerLegacyAutoloader(string $directory): void`. It calls spl_autoload_register with a closure that, for a class name starting with `Legacy\\`, requires `$directory/<the rest of the name, with each \\ replaced by />.php` when that file exists, and ignores every other name.",
+    "In `lib/Money/Formatter.php`, outside `src/`, declare `namespace Legacy\\Money;` and `final class Formatter` with `public static function cents(int $cents): string`, which formats 1234 as '12.34'.",
+    "In `src/Text/functions.php`, declare `namespace Practice\\Text;`, the constant `const SUFFIX = '!';`, and `function shout(string $text): string`, which returns the text in capitals followed by SUFFIX, calling the global strtoupper without a leading backslash.",
+    "In the tests, import the formatter with `use Legacy\\Money\\Formatter as Fmt;`, shout with `use function`, and SUFFIX with `use const`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: after `registerLegacyAutoloader(__DIR__ . '/../lib')`, `Fmt::cents(1234)` is '12.34'; `class_exists('Other\\Missing')` is false; shout('hi') is 'HI!'; SUFFIX is '!'. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
     "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
     "Complete the debugging and explanation tasks."
   ],
@@ -41,7 +41,7 @@
   "plan": {
     "target_competencies": [
       {
-        "competency_id": "php-regular-expressions",
+        "competency_id": "php-namespaces-and-autoloading",
         "dimensions": [
           "implementation",
           "troubleshooting",
@@ -52,14 +52,13 @@
       }
     ],
     "curriculum_objective_ids": [
-      "objective-stdlib-pcre",
-      "objective-api-preg-match",
-      "objective-api-preg-replace-callback"
+      "objective-feature-namespaces",
+      "objective-api-spl-autoload-register"
     ],
     "tasks": [
       {
         "task_id": "implement",
-        "description": "Implement parseVersion, doublePrices, words, and stripTags with their tests, as the instructions describe.",
+        "description": "Implement registerLegacyAutoloader, the Formatter class, shout, and SUFFIX with their tests, as the instructions describe.",
         "evidence_requirement_ids": [
           "source",
           "test-run"
@@ -71,7 +70,7 @@
       },
       {
         "task_id": "debug",
-        "description": "Before running it, predict what `isSlug(\"hello\\n\")` returns. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfunction isSlug(string $text): bool\n{\n    return preg_match('/^[a-z0-9-]+$/', $text) === 1;\n}\n```",
+        "description": "Before running it, predict what `new \\Practice\\Http\\Client()` does on Linux. Then run it, record the actual result, explain the cause, fix it, and add the fixed code and a regression test to your project.\n\nWith PSR-4 autoloading of `Practice\\` from `src/`, this class is saved as `src/Http/client.php`:\n\n```php\n<?php\ndeclare(strict_types=1);\n\nnamespace Practice\\Http;\n\nfinal class Client\n{\n    public function get(string $url): string\n    {\n        return \"GET {$url}\";\n    }\n}\n```\n\nand a test calls `(new \\Practice\\Http\\Client())->get('/')`. On macOS or Windows, whose default file systems ignore case, run it in a Linux container; `apprentice assessment verification run` runs your tests in one.",
         "evidence_requirement_ids": [
           "debugging"
         ],
@@ -82,7 +81,7 @@
       },
       {
         "task_id": "explain",
-        "description": "In 100 to 250 words: What do preg_match's return values 1, 0, and false each mean? How do greedy and lazy quantifiers differ, and what would stripTags return with `.+` instead of `.+?`? What does the `u` modifier change? How do `$` and `\\z` differ? Why must you pass user input through preg_quote before putting it in a pattern?",
+        "description": "In 100 to 250 words: How does PHP resolve an unqualified, a qualified, and a fully qualified name inside a namespace, and why could shout call strtoupper without a leading backslash when a class name would need one? What do `use`, `use function`, `use const`, and `as` do, and when do they take effect? How do spl_autoload_register and Composer's PSR-4 autoloader find a class file? Why can a function not be autoloaded, and how does Composer load one?",
         "evidence_requirement_ids": [
           "explanation"
         ],
@@ -137,17 +136,16 @@
     "rubric": [
       {
         "criterion_id": "implementation",
-        "title": "Correct patterns",
+        "title": "Correct namespaces and autoloading",
         "description": "The code behaves as the instructions specify, including the listed cases.",
-        "measures": "Writing patterns that match exactly the intended text and using the results.",
+        "measures": "Declaring and importing namespaced names and loading class files on demand.",
         "rationale": "Working code at the specified cases is direct evidence of implementation.",
-        "competency_id": "php-regular-expressions",
+        "competency_id": "php-namespaces-and-autoloading",
         "dimension": "implementation",
         "observable_indicators": [
-          "parseVersion uses named groups and rejects 'v8'.",
-          "doublePrices uses preg_replace_callback.",
-          "words uses the `u` modifier and keeps 'Café' whole.",
-          "stripTags uses a lazy quantifier.",
+          "registerLegacyAutoloader loads only `Legacy\\` names and maps the rest of the name to a file path.",
+          "The tests use `use ... as`, `use function`, and `use const`.",
+          "shout relies on the global fallback for strtoupper.",
           "PHPUnit passes."
         ],
         "evidence_requirement_ids": [
@@ -162,7 +160,7 @@
         "description": "The PHPUnit tests include every case the instructions list.",
         "measures": "Choosing inputs that exercise each specified behaviour.",
         "rationale": "A test that misses a listed case cannot show that the behaviour works.",
-        "competency_id": "php-regular-expressions",
+        "competency_id": "php-namespaces-and-autoloading",
         "dimension": "implementation",
         "observable_indicators": [
           "Every listed case appears in a test.",
@@ -175,15 +173,15 @@
       },
       {
         "criterion_id": "diagnosis",
-        "title": "Diagnoses the end anchor",
+        "title": "Diagnoses the case-sensitive file name",
         "description": "The debugging write-up records a prediction and the actual result, explains the cause, and the project holds the fix with a regression test.",
         "measures": "Troubleshooting a defect by predicting, observing, explaining, and fixing it.",
         "rationale": "A defect explained and pinned by a test shows troubleshooting that working code alone does not.",
-        "competency_id": "php-regular-expressions",
+        "competency_id": "php-namespaces-and-autoloading",
         "dimension": "troubleshooting",
         "observable_indicators": [
-          "Records a prediction, then the actual result: true.",
-          "Explains the cause: `$` matches at the very end and also just before a final newline, so the trailing newline passes; `\\z`, or the D modifier, anchors at the true end.",
+          "Records a prediction, then the actual result: Error: Class \"Practice\\Http\\Client\" not found.",
+          "Explains the cause: PSR-4 maps the name Practice\\Http\\Client to exactly `src/Http/Client.php`, and Linux file names are case-sensitive, so `client.php` is not found; on the default macOS and Windows file systems, which ignore case, the same project works.",
           "Fixes the code and adds a regression test that fails on the original."
         ],
         "evidence_requirement_ids": [
@@ -198,14 +196,14 @@
         "description": "The explanation answers each question correctly in the learner's own words.",
         "measures": "Understanding the language rules behind the code.",
         "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
-        "competency_id": "php-regular-expressions",
+        "competency_id": "php-namespaces-and-autoloading",
         "dimension": "understanding",
         "observable_indicators": [
-          "States that preg_match returns 1 for a match, 0 for none, and false on an error such as an invalid pattern, which also raises a warning, so the result must be compared strictly.",
-          "Explains that a greedy quantifier takes as much as it can and backtracks, so `<.+>` on 'a<b>c<d>e' matches from the first `<` to the last `>` and leaves 'ae', while a lazy one stops at the first `>`.",
-          "States that the `u` modifier treats the pattern and subject as UTF-8, so `\\p{L}` and `.` work on characters rather than bytes, and invalid UTF-8 makes the match fail.",
-          "States that `$` also matches before a final newline unless the D modifier is set, while `\\z` matches only at the end.",
-          "Explains that preg_quote escapes characters that have meaning in a pattern, including the delimiter when it is passed, so input matches literally."
+          "States that an unqualified or qualified name is first matched against the file's imports (for a qualified name, its first segment) and otherwise resolved relative to the current namespace, and that a name starting with `\\` is fully qualified.",
+          "States that for an unqualified function or constant name PHP falls back to the global one when the namespace has none, while class names never fall back.",
+          "States that use statements are resolved at compile time, apply to the file (or namespace block) they appear in, and `as` gives a local alias.",
+          "Explains that an autoloader registered with spl_autoload_register is called with the full class name when an unknown class, interface, trait, or enum is used, and that PSR-4 turns the name after the prefix into a path under the prefix's directory.",
+          "States that autoloading only covers classes, interfaces, traits, and enums, so Composer loads function files listed in the `files` section on every request."
         ],
         "evidence_requirement_ids": [
           "explanation"
@@ -228,15 +226,15 @@
       "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
       "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
       "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
-      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
-      "The tasks do not exercise preg_split, lookbehind, recursive patterns, or pcre.backtrack_limit."
+      "Composer and PHPUnit are taught in other competencies (php-composer, php-testing-and-static-analysis), neither of them a prerequisite of this one, so the setup, the test-class shape, and expectException are given in the instructions.",
+      "The tasks do not exercise several namespaces in one file, the `namespace\\` operator, or the order in which several autoloaders run."
     ],
     "human_review_reason": null
   },
   "lifecycle": "review_required",
   "created_at": "2026-12-24T00:00:00Z",
   "author": "OpenApprentice contributors",
-  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), against php-8-5-competencies 1.1.0 and php-8-5-curriculum 0.2.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
+  "provenance": "Drafted for WORK-025 (FEATURE-052) with AI assistance (Claude), and revised for FEATURE-053 with AI assistance against php-8-5-competencies 1.2.0 and php-8-5-curriculum 0.3.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, and the debugging snippet fails as described; neither solution is shipped. Pending maintainer review in docs/reviews/php-content-revision-0.9.0.md, which records the revision, and in docs/reviews/php-assessments-rest-1.0.0.md (Q-006, Q-018, Q-023).",
   "expected_duration_minutes": 60,
   "license": "CC-BY-4.0",
   "attribution": [

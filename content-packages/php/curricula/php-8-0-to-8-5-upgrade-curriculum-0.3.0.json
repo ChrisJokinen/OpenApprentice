@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-0-to-8-5-upgrade-curriculum",
   "name": "PHP 8.0 to 8.5 upgrade curriculum",
-  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.2.0",
+  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24 and 2026-12-26), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.3.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,15 +21,15 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.6.0",
-    "fingerprint": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b",
-    "snapshot_ref": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b"
+    "metadata_version": "0.9.0",
+    "fingerprint": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6",
+    "snapshot_ref": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6"
   },
   "provenance": {
-    "generator_version": "0.1.0+authored-2026-12-23",
+    "generator_version": "0.1.0+authored-2026-12-26",
     "created_at": "2026-12-23T00:00:00+00:00",
-    "updated_at": "2026-12-24T00:00:00Z",
-    "previous_version": "0.1.0",
+    "updated_at": "2026-12-26T00:00:00Z",
+    "previous_version": "0.2.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
@@ -423,7 +423,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-syntax-arithmetic-operators"
+      ],
       "estimated_minutes": null
     },
     {
@@ -650,6 +652,7 @@
           "evidence_ids": [
             "php-manual-array",
             "php-migration-80-incompatible",
+            "php-migration-81-deprecated",
             "php-migration-83-incompatible",
             "php-migration-85-deprecated"
           ]
@@ -1325,6 +1328,30 @@
       "estimated_minutes": null
     },
     {
+      "objective_id": "objective-stdlib-pcre",
+      "title": "Regular Expressions (Perl-Compatible)",
+      "outcome": "Describe the documented role of Regular Expressions (Perl-Compatible) and identify a situation where that role is relevant.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "stdlib-pcre",
+          "entity_kind": "library_package",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-book-pcre",
+            "php-manual-pcre-modifiers",
+            "php-migration-82-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
       "objective_id": "objective-stdlib-pdo",
       "title": "PHP Data Objects (PDO)",
       "outcome": "Describe the documented role of PHP Data Objects (PDO) and identify a situation where that role is relevant.",
@@ -1825,6 +1852,7 @@
           "assertion_status": "documented",
           "evidence_ids": [
             "php-manual-class-splpriorityqueue",
+            "php-manual-splpriorityqueue-compare",
             "php-migration-84-other"
           ]
         }
@@ -1849,6 +1877,7 @@
           "evidence_ids": [
             "php-manual-class-pdo",
             "php-manual-pdo-error-handling",
+            "php-manual-pdo-transactions",
             "php-migration-80-incompatible",
             "php-migration-85-deprecated"
           ]
@@ -2019,6 +2048,7 @@
           "assertion_status": "documented",
           "evidence_ids": [
             "php-manual-class-uri-rfc3986-uri",
+            "php-manual-uri-rfc3986-uri-construct",
             "php-manual-uri-rfc3986-uri-parse",
             "php-migration-85-new-classes"
           ]
@@ -2027,6 +2057,104 @@
       "prerequisites": [
         "objective-stdlib-uri"
       ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-bool-conversion",
+      "title": "Conversion to bool (truthy and falsy values)",
+      "outcome": "List the values that convert to false, and predict whether a value such as \"0.0\", \" \", or -1 is true in a condition.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-bool-conversion",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-boolean",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-datetimezone",
+      "title": "DateTimeZone",
+      "outcome": "Create dates in a named time zone, convert them with setTimezone(), and explain where a date without a zone gets its zone.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-datetimezone",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get",
+            "php-migration-83-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-datetimeimmutable"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-error-display-settings",
+      "title": "Displaying and logging errors",
+      "outcome": "Configure error_reporting, display_errors, and log_errors for development and for production, and explain why production logs errors without displaying them.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-error-display-settings",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-error-configuration",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-ini-get",
+      "title": "ini_get",
+      "outcome": "Read and change settings with ini_get and ini_set, and convert a size such as 128M with ini_parse_quantity.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-ini-get",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-parse-quantity",
+            "php-manual-fn-ini-set",
+            "php-migration-82-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [],
       "estimated_minutes": null
     }
   ],
@@ -2045,10 +2173,12 @@
       "description": "Knowledge-model entities classified in the Language mechanics and semantics area.",
       "objective_ids": [
         "objective-semantic-array-key-coercion",
+        "objective-semantic-bool-conversion",
         "objective-semantic-clone-and-compare",
         "objective-semantic-closure-binding",
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
+        "objective-semantic-error-display-settings",
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2120,9 +2250,11 @@
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
+        "objective-api-datetimezone",
         "objective-api-filter-var",
         "objective-api-hash",
         "objective-api-htmlspecialchars",
+        "objective-api-ini-get",
         "objective-api-json-validate",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
@@ -2138,6 +2270,7 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-pdo",
         "objective-stdlib-random",
         "objective-stdlib-uri"
@@ -2184,10 +2317,12 @@
       ],
       "objective_ids": [
         "objective-semantic-array-key-coercion",
+        "objective-semantic-bool-conversion",
         "objective-semantic-clone-and-compare",
         "objective-semantic-closure-binding",
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
+        "objective-semantic-error-display-settings",
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2200,10 +2335,12 @@
       ],
       "required_objective_ids": [
         "objective-semantic-array-key-coercion",
+        "objective-semantic-bool-conversion",
         "objective-semantic-clone-and-compare",
         "objective-semantic-closure-binding",
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
+        "objective-semantic-error-display-settings",
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2221,6 +2358,7 @@
         "https://www.php.net/manual/en/class.divisionbyzeroerror.php",
         "https://www.php.net/manual/en/closure.bind.php",
         "https://www.php.net/manual/en/control-structures.foreach.php",
+        "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
@@ -2234,6 +2372,7 @@
         "https://www.php.net/manual/en/language.operators.functional.php",
         "https://www.php.net/manual/en/language.operators.increment.php",
         "https://www.php.net/manual/en/language.types.array.php",
+        "https://www.php.net/manual/en/language.types.boolean.php",
         "https://www.php.net/manual/en/language.types.float.php",
         "https://www.php.net/manual/en/language.types.integer.php",
         "https://www.php.net/manual/en/language.types.type-juggling.php",
@@ -2428,9 +2567,11 @@
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
+        "objective-api-datetimezone",
         "objective-api-filter-var",
         "objective-api-hash",
         "objective-api-htmlspecialchars",
+        "objective-api-ini-get",
         "objective-api-json-validate",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
@@ -2446,6 +2587,7 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-pdo",
         "objective-stdlib-random",
         "objective-stdlib-uri"
@@ -2459,9 +2601,11 @@
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
+        "objective-api-datetimezone",
         "objective-api-filter-var",
         "objective-api-hash",
         "objective-api-htmlspecialchars",
+        "objective-api-ini-get",
         "objective-api-json-validate",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
@@ -2477,6 +2621,7 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-pdo",
         "objective-stdlib-random",
         "objective-stdlib-uri"
@@ -2486,12 +2631,14 @@
       "estimated_minutes": null,
       "supporting_materials": [
         "https://www.php.net/manual/en/book.datetime.php",
+        "https://www.php.net/manual/en/book.pcre.php",
         "https://www.php.net/manual/en/book.pdo.php",
         "https://www.php.net/manual/en/book.random.php",
         "https://www.php.net/manual/en/book.uri.php",
         "https://www.php.net/manual/en/class.dateinterval.php",
         "https://www.php.net/manual/en/class.datetime.php",
         "https://www.php.net/manual/en/class.datetimeimmutable.php",
+        "https://www.php.net/manual/en/class.datetimezone.php",
         "https://www.php.net/manual/en/class.pdo.php",
         "https://www.php.net/manual/en/class.random-randomizer.php",
         "https://www.php.net/manual/en/class.splobjectstorage.php",
@@ -2499,14 +2646,19 @@
         "https://www.php.net/manual/en/class.uri-rfc3986-uri.php",
         "https://www.php.net/manual/en/datetime.modify.php",
         "https://www.php.net/manual/en/datetimeimmutable.modify.php",
+        "https://www.php.net/manual/en/datetimezone.construct.php",
         "https://www.php.net/manual/en/function.array-find.php",
         "https://www.php.net/manual/en/function.array-first.php",
         "https://www.php.net/manual/en/function.array-is-list.php",
         "https://www.php.net/manual/en/function.array-key-exists.php",
         "https://www.php.net/manual/en/function.array-last.php",
+        "https://www.php.net/manual/en/function.date-default-timezone-get.php",
         "https://www.php.net/manual/en/function.filter-var.php",
         "https://www.php.net/manual/en/function.hash.php",
         "https://www.php.net/manual/en/function.htmlspecialchars.php",
+        "https://www.php.net/manual/en/function.ini-get.php",
+        "https://www.php.net/manual/en/function.ini-parse-quantity.php",
+        "https://www.php.net/manual/en/function.ini-set.php",
         "https://www.php.net/manual/en/function.json-validate.php",
         "https://www.php.net/manual/en/function.mb-str-pad.php",
         "https://www.php.net/manual/en/function.mb-strlen.php",
@@ -2521,6 +2673,7 @@
         "https://www.php.net/manual/en/migration81.new-features.php",
         "https://www.php.net/manual/en/migration81.new-functions.php",
         "https://www.php.net/manual/en/migration82.new-features.php",
+        "https://www.php.net/manual/en/migration82.new-functions.php",
         "https://www.php.net/manual/en/migration82.other-changes.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration83.new-functions.php",
@@ -2535,7 +2688,11 @@
         "https://www.php.net/manual/en/migration85.new-features.php",
         "https://www.php.net/manual/en/migration85.new-functions.php",
         "https://www.php.net/manual/en/pdo.error-handling.php",
+        "https://www.php.net/manual/en/pdo.transactions.php",
         "https://www.php.net/manual/en/random-randomizer.construct.php",
+        "https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php",
+        "https://www.php.net/manual/en/splpriorityqueue.compare.php",
+        "https://www.php.net/manual/en/uri-rfc3986-uri.construct.php",
         "https://www.php.net/manual/en/uri-rfc3986-uri.parse.php"
       ]
     },
@@ -2595,6 +2752,7 @@
         "objective-api-htmlspecialchars",
         "objective-api-array-key-exists",
         "objective-api-round",
+        "objective-semantic-bool-conversion",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -2616,6 +2774,7 @@
         "objective-semantic-clone-and-compare",
         "objective-feature-namespaces",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-pdo",
         "objective-stdlib-random",
         "objective-api-usort",
@@ -2634,6 +2793,9 @@
         "objective-api-mb-str-pad",
         "objective-api-filter-var",
         "objective-api-hash",
+        "objective-api-datetimezone",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -2675,6 +2837,7 @@
         "objective-api-htmlspecialchars",
         "objective-api-array-key-exists",
         "objective-api-round",
+        "objective-semantic-bool-conversion",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -2696,6 +2859,7 @@
         "objective-semantic-clone-and-compare",
         "objective-feature-namespaces",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-pdo",
         "objective-stdlib-random",
         "objective-api-usort",
@@ -2714,6 +2878,9 @@
         "objective-api-mb-str-pad",
         "objective-api-filter-var",
         "objective-api-hash",
+        "objective-api-datetimezone",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -2767,6 +2934,7 @@
         "objective-semantic-integer-float-limits",
         "objective-feature-static-variables",
         "objective-syntax-spread-unpacking",
+        "objective-semantic-array-key-coercion",
         "objective-feature-named-arguments",
         "objective-feature-closures",
         "objective-syntax-first-class-callable",
@@ -2799,6 +2967,7 @@
         "objective-semantic-integer-float-limits",
         "objective-feature-static-variables",
         "objective-syntax-spread-unpacking",
+        "objective-semantic-array-key-coercion",
         "objective-feature-named-arguments",
         "objective-feature-closures",
         "objective-syntax-first-class-callable",
@@ -2843,11 +3012,13 @@
         "objective-feature-traits",
         "objective-feature-enums",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-random",
         "objective-api-usort",
         "objective-api-datetimeimmutable",
         "objective-api-dateinterval",
         "objective-api-random-int",
+        "objective-api-ini-get",
         "objective-type-intersection",
         "objective-type-dnf",
         "objective-feature-attributes",
@@ -2867,11 +3038,13 @@
         "objective-feature-traits",
         "objective-feature-enums",
         "objective-stdlib-date",
+        "objective-stdlib-pcre",
         "objective-stdlib-random",
         "objective-api-usort",
         "objective-api-datetimeimmutable",
         "objective-api-dateinterval",
         "objective-api-random-int",
+        "objective-api-ini-get",
         "objective-type-intersection",
         "objective-type-dnf",
         "objective-feature-attributes",
@@ -2915,6 +3088,7 @@
         "objective-api-datetime",
         "objective-api-mb-strlen",
         "objective-api-mb-str-pad",
+        "objective-api-datetimezone",
         "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
         "objective-feature-attributes",
@@ -2946,6 +3120,7 @@
         "objective-api-datetime",
         "objective-api-mb-strlen",
         "objective-api-mb-str-pad",
+        "objective-api-datetimezone",
         "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
         "objective-feature-attributes",
@@ -3054,6 +3229,7 @@
         "objective-syntax-destructuring",
         "objective-api-sprintf",
         "objective-api-array-key-exists",
+        "objective-semantic-bool-conversion",
         "objective-type-object",
         "objective-semantic-integer-float-limits",
         "objective-semantic-array-key-coercion",
@@ -3072,6 +3248,7 @@
         "objective-api-datetimeimmutable",
         "objective-api-pdo",
         "objective-api-filter-var",
+        "objective-semantic-error-display-settings",
         "objective-syntax-pipe-operator",
         "objective-semantic-closure-binding",
         "objective-feature-asymmetric-visibility",
@@ -3097,6 +3274,7 @@
         "objective-syntax-destructuring",
         "objective-api-sprintf",
         "objective-api-array-key-exists",
+        "objective-semantic-bool-conversion",
         "objective-type-object",
         "objective-semantic-integer-float-limits",
         "objective-semantic-array-key-coercion",
@@ -3115,6 +3293,7 @@
         "objective-api-datetimeimmutable",
         "objective-api-pdo",
         "objective-api-filter-var",
+        "objective-semantic-error-display-settings",
         "objective-syntax-pipe-operator",
         "objective-semantic-closure-binding",
         "objective-feature-asymmetric-visibility",
@@ -3141,6 +3320,23 @@
       "knowledge_relationship_ref": "5068c4deef761fc7",
       "evidence_ids": [
         "php-manual-assignment"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-type-juggling--syntax-arithmetic-operators",
+      "source_objective_id": "objective-semantic-type-juggling",
+      "target_objective_id": "objective-syntax-arithmetic-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Juggling is first met when an operator such as + receives a value of another type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-bitwise",
+        "php-manual-type-juggling",
+        "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
+        "php-migration-85-deprecated",
+        "php-migration-85-incompatible"
       ]
     },
     {
@@ -3576,6 +3772,7 @@
       "evidence_ids": [
         "php-manual-class-pdo",
         "php-manual-pdo-error-handling",
+        "php-manual-pdo-transactions",
         "php-migration-80-incompatible",
         "php-migration-85-deprecated"
       ]
@@ -3591,6 +3788,19 @@
       "evidence_ids": [
         "php-manual-fn-random-int",
         "php-migration-82-other"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-datetimezone--api-datetimeimmutable",
+      "source_objective_id": "objective-api-datetimezone",
+      "target_objective_id": "objective-api-datetimeimmutable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A time zone is set on and read from a date object.",
+      "knowledge_relationship_ref": "01949e2bbad5cafc",
+      "evidence_ids": [
+        "php-manual-class-datetimezone",
+        "php-manual-fn-date-default-timezone-get"
       ]
     },
     {
@@ -3815,6 +4025,7 @@
       "knowledge_relationship_ref": null,
       "evidence_ids": [
         "php-manual-class-uri-rfc3986-uri",
+        "php-manual-uri-rfc3986-uri-construct",
         "php-manual-uri-rfc3986-uri-parse",
         "php-migration-85-new-classes"
       ]
@@ -3844,9 +4055,11 @@
       "api-dateinterval",
       "api-datetime",
       "api-datetimeimmutable",
+      "api-datetimezone",
       "api-filter-var",
       "api-hash",
       "api-htmlspecialchars",
+      "api-ini-get",
       "api-json-validate",
       "api-mb-str-pad",
       "api-mb-strlen",
@@ -3887,14 +4100,17 @@
       "feature-traits",
       "feature-typed-class-constants",
       "semantic-array-key-coercion",
+      "semantic-bool-conversion",
       "semantic-clone-and-compare",
       "semantic-closure-binding",
       "semantic-engine-errors-in-8-0",
       "semantic-equality-identity",
+      "semantic-error-display-settings",
       "semantic-integer-float-limits",
       "semantic-type-juggling",
       "semantic-variable-scope",
       "stdlib-date",
+      "stdlib-pcre",
       "stdlib-pdo",
       "stdlib-random",
       "stdlib-uri",
@@ -3920,6 +4136,7 @@
       "0397cae39236ea15",
       "03b8b766925770b5",
       "03e0e050b89f485b",
+      "09cebf78a36264b1",
       "16ce41715d1764c2",
       "18200dd0f4a4d898",
       "1fbd60e0a344047c",
@@ -3938,7 +4155,9 @@
       "8a24c7a1f4b2b6d2",
       "8d47f34e0d4c4579",
       "93875cee1725fe7d",
+      "9fbbd6d777654390",
       "b0b8cf715f3b5ede",
+      "b50fdaf309faf697",
       "bc3e30ca2f146338",
       "cbd60cbde8967906",
       "d9e3b759843ed9d6",
@@ -3948,10 +4167,10 @@
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 78,
+    "denominator": 83,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",

@@ -146,6 +146,10 @@ EXPECTED_MEMBERS = {
             "password_verify",
             "file_get_contents",
             "file_put_contents",
+            # FEATURE-053, from the taxonomy review.
+            "set_error_handler",
+            "parse_url",
+            "ini_get",
         ),
         "stdlib-standard",
     ),
@@ -153,8 +157,21 @@ EXPECTED_MEMBERS = {
         ("json_encode", "json_decode", "json_validate", "JsonSerializable"),
         "stdlib-json",
     ),
-    **dict.fromkeys(("DateTimeImmutable", "DateTime", "DateInterval"), "stdlib-date"),
-    **dict.fromkeys(("preg_match", "preg_replace_callback"), "stdlib-pcre"),
+    **dict.fromkeys(
+        ("DateTimeImmutable", "DateTime", "DateInterval", "DateTimeZone"),
+        "stdlib-date",
+    ),
+    **dict.fromkeys(
+        (
+            "preg_match",
+            "preg_replace_callback",
+            "preg_quote",
+            "preg_replace",
+            "preg_match_all",
+            "preg_split",
+        ),
+        "stdlib-pcre",
+    ),
     **dict.fromkeys(
         (
             "SplObjectStorage",
@@ -193,7 +210,9 @@ LAYER_3B_PSRS = frozenset(
 LAYER_3B_INTERFACE_PSRS = frozenset(
     f"concept-psr-{number}" for number in (3, 7, 11, 15, 17, 18)
 )
-LAYER_3B = LAYER_3B_TOOLS | LAYER_3B_COMPOSER | LAYER_3B_PSRS
+# FEATURE-053: PSR-20 from the taxonomy review, cited like the layer 3b PSRs.
+REVISION_PSRS = frozenset({"concept-psr-20"})
+LAYER_3B = LAYER_3B_TOOLS | LAYER_3B_COMPOSER | LAYER_3B_PSRS | REVISION_PSRS
 ECOSYSTEM_PUBLISHERS = {
     "https://getcomposer.org/": "Composer",
     "https://www.php-fig.org/": "PHP-FIG",
@@ -201,6 +220,7 @@ ECOSYSTEM_PUBLISHERS = {
     "https://docs.phpunit.de/": "PHPUnit",
     "https://phpstan.org/": "PHPStan",
     "https://psalm.dev/": "Psalm",
+    "https://packagist.org/": "Packagist",
 }
 COMPOSER_OBSERVATION = "php-image-composer-2114"
 
@@ -229,7 +249,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.8.0"
+    assert package.label == "php-content@0.9.0"
     assert "knowledge" in {item.kind for item in package.files}
 
 
@@ -255,7 +275,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.6.0"
+    assert model.language.metadata_version == "0.9.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -495,6 +515,33 @@ BASICS_EXAMPLE_ATTRIBUTION = (
     "Written for OpenApprentice with AI assistance; pending review by "
     "ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md)."
 )
+# FEATURE-053: examples written or rewritten in the taxonomy-review revision.
+REVISION_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md)."
+)
+REVISION_EXAMPLES = frozenset(
+    {
+        "semantic-bool-conversion",
+        "semantic-array-comparison",
+        "semantic-typed-properties",
+        "api-set-error-handler",
+        "api-datetimezone",
+        "api-preg-quote",
+        "api-preg-replace",
+        "api-preg-match-all",
+        "api-preg-split",
+        "api-parse-url",
+        "semantic-error-display-settings",
+        "api-ini-get",
+        "semantic-copy-on-write",
+        "api-htmlspecialchars",
+        "api-password-hash",
+        "feature-closures",
+        "semantic-numeric-strings",
+        "feature-loops",
+    }
+)
 # Examples about coercion run without strict_types.
 COERCIVE_EXAMPLES = frozenset(
     {
@@ -558,7 +605,9 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        if item.related_entity in EXPECTED_ENTITIES:
+        if item.related_entity in REVISION_EXAMPLES:
+            attribution = REVISION_EXAMPLE_ATTRIBUTION
+        elif item.related_entity in EXPECTED_ENTITIES:
             attribution = EXAMPLE_ATTRIBUTION
         elif item.related_entity.startswith("api-"):
             attribution = STDLIB_EXAMPLE_ATTRIBUTION
@@ -605,7 +654,11 @@ def test_deterministic_check_matches_whole_function_names() -> None:
 
 # random_int's own example calls it, but prints only values that do not depend
 # on the random result (FEATURE-047 builder calls).
-DETERMINISTIC_USES = {("example-api-random-int", "random_int(")}
+DETERMINISTIC_USES = {
+    ("example-api-random-int", "random_int("),
+    # parse_url only splits the string; nothing is fetched.
+    ("example-api-parse-url", "https://"),
+}
 
 
 def test_ban_list_still_catches_time_and_random_functions() -> None:
@@ -1063,7 +1116,7 @@ def test_l3b_expected_entities_by_kind() -> None:
             assert entity.kind == EntityKind.CONCEPT, entity_id
             expected = (
                 "abstraction"
-                if entity_id in LAYER_3B_INTERFACE_PSRS
+                if entity_id in LAYER_3B_INTERFACE_PSRS | REVISION_PSRS
                 else "program_organization"
             )
             assert entity.category == expected, entity_id
@@ -1074,7 +1127,7 @@ def test_l3b_psr_set_is_the_core_subset() -> None:
         e.entity_id for e in _model().entities if e.entity_id.startswith("concept-psr-")
     }
 
-    assert psrs == LAYER_3B_PSRS
+    assert psrs == LAYER_3B_PSRS | REVISION_PSRS
 
 
 def test_l3b_interface_psrs_name_package_and_interfaces() -> None:

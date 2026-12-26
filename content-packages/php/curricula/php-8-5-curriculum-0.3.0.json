@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-5-curriculum",
   "name": "PHP 8.5 curriculum",
-  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.2.0",
+  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24 and 2026-12-26), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.3.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,15 +21,15 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.6.0",
-    "fingerprint": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b",
-    "snapshot_ref": "sha256:f9278fda552135fc5ef0476a66888536b8e10be46ee32c0af956a0b46c801c9b"
+    "metadata_version": "0.9.0",
+    "fingerprint": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6",
+    "snapshot_ref": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6"
   },
   "provenance": {
-    "generator_version": "0.1.0+authored-2026-12-23",
+    "generator_version": "0.1.0+authored-2026-12-26",
     "created_at": "2026-12-23T00:00:00+00:00",
-    "updated_at": "2026-12-24T00:00:00Z",
-    "previous_version": "0.1.0",
+    "updated_at": "2026-12-26T00:00:00Z",
+    "previous_version": "0.2.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
@@ -163,9 +163,7 @@
           ]
         }
       ],
-      "prerequisites": [
-        "objective-type-scalar"
-      ],
+      "prerequisites": [],
       "estimated_minutes": null
     },
     {
@@ -217,9 +215,7 @@
           ]
         }
       ],
-      "prerequisites": [
-        "objective-type-scalar"
-      ],
+      "prerequisites": [],
       "estimated_minutes": null
     },
     {
@@ -244,9 +240,7 @@
           ]
         }
       ],
-      "prerequisites": [
-        "objective-type-scalar"
-      ],
+      "prerequisites": [],
       "estimated_minutes": null
     },
     {
@@ -436,7 +430,9 @@
           ]
         }
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "objective-feature-variables"
+      ],
       "estimated_minutes": null
     },
     {
@@ -724,6 +720,8 @@
         }
       ],
       "prerequisites": [
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-comparison-logical-operators",
         "objective-type-scalar"
       ],
       "estimated_minutes": null
@@ -768,6 +766,7 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
+            "php-manual-integer",
             "php-manual-numeric-strings",
             "php-migration-80-incompatible"
           ]
@@ -900,6 +899,7 @@
           "evidence_ids": [
             "php-manual-array",
             "php-manual-assignment",
+            "php-manual-fn-debug-zval-dump",
             "php-manual-gc-refcounting",
             "php-manual-object-references"
           ]
@@ -1188,6 +1188,7 @@
           "evidence_ids": [
             "php-manual-array",
             "php-migration-80-incompatible",
+            "php-migration-81-deprecated",
             "php-migration-83-incompatible",
             "php-migration-85-deprecated"
           ]
@@ -1884,6 +1885,7 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
+            "php-manual-exception-construct",
             "php-manual-finally",
             "php-manual-throw",
             "php-manual-try-catch",
@@ -1939,6 +1941,7 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
+            "php-manual-generator-send",
             "php-manual-generators-overview",
             "php-manual-generators-syntax"
           ]
@@ -2126,6 +2129,7 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
+            "php-manual-fn-debug-zval-dump",
             "php-manual-gc-collecting-cycles",
             "php-manual-gc-refcounting"
           ]
@@ -2225,7 +2229,9 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
-            "php-manual-book-pcre"
+            "php-manual-book-pcre",
+            "php-manual-pcre-modifiers",
+            "php-migration-82-new"
           ]
         }
       ],
@@ -2436,10 +2442,12 @@
         {
           "entity_id": "tool-php-ini",
           "entity_kind": "toolchain",
-          "version_state": "available",
+          "version_state": "changed",
           "assertion_status": "documented",
           "evidence_ids": [
-            "php-manual-configuration-file"
+            "php-manual-configuration-file",
+            "php-manual-error-configuration",
+            "php-migration-85-new"
           ]
         }
       ],
@@ -3248,7 +3256,8 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
-            "php-manual-fn-json-encode"
+            "php-manual-fn-json-encode",
+            "php-manual-json-constants"
           ]
         }
       ],
@@ -3272,7 +3281,8 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
-            "php-manual-fn-json-decode"
+            "php-manual-fn-json-decode",
+            "php-manual-json-constants"
           ]
         }
       ],
@@ -3422,7 +3432,9 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
-            "php-manual-fn-preg-match"
+            "php-manual-fn-preg-last-error-msg",
+            "php-manual-fn-preg-match",
+            "php-manual-pcre-modifiers"
           ]
         }
       ],
@@ -3500,6 +3512,7 @@
           "assertion_status": "documented",
           "evidence_ids": [
             "php-manual-class-splpriorityqueue",
+            "php-manual-splpriorityqueue-compare",
             "php-migration-84-other"
           ]
         }
@@ -3607,6 +3620,7 @@
           "evidence_ids": [
             "php-manual-class-pdo",
             "php-manual-pdo-error-handling",
+            "php-manual-pdo-transactions",
             "php-migration-80-incompatible",
             "php-migration-85-deprecated"
           ]
@@ -3634,6 +3648,7 @@
           "evidence_ids": [
             "php-manual-class-pdostatement",
             "php-manual-pdo-prepare",
+            "php-manual-pdostatement-fetch",
             "php-migration-80-other"
           ]
         }
@@ -3836,6 +3851,7 @@
           "assertion_status": "documented",
           "evidence_ids": [
             "php-manual-class-uri-rfc3986-uri",
+            "php-manual-uri-rfc3986-uri-construct",
             "php-manual-uri-rfc3986-uri-parse",
             "php-migration-85-new-classes"
           ]
@@ -3988,6 +4004,7 @@
           "assertion_status": "documented",
           "evidence_ids": [
             "composer-doc-basic-usage",
+            "composer-doc-libraries",
             "composer-doc-merge-conflicts"
           ]
         }
@@ -4267,6 +4284,332 @@
         "objective-concept-psr-7"
       ],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-bool-conversion",
+      "title": "Conversion to bool (truthy and falsy values)",
+      "outcome": "List the values that convert to false, and predict whether a value such as \"0.0\", \" \", or -1 is true in a condition.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-bool-conversion",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-boolean",
+            "php-migration-85-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-array-comparison",
+      "title": "Comparing arrays with == and ===",
+      "outcome": "Compare arrays with == and ===, predict the result when keys are in another order or values differ in type, and tell the + union from a merge.",
+      "proficiency_level": "beginner",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-array-comparison",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-array-operators"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-type-array",
+        "objective-semantic-equality-identity"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-typed-properties",
+      "title": "Typed properties",
+      "outcome": "Declare typed properties and explain why reading one before it is assigned throws Error instead of giving null.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-typed-properties",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-class-declarations",
+        "objective-feature-strict-types"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-set-error-handler",
+      "title": "set_error_handler",
+      "outcome": "Install an error handler that turns warnings into ErrorException, and explain which errors it cannot handle and why it must check error_reporting().",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-set-error-handler",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-set-error-handler",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-exceptions"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-psr-20",
+      "title": "PSR-20: Clock",
+      "outcome": "Depend on a PSR-20 ClockInterface instead of creating the current time, so that code can be tested with a fixed clock.",
+      "proficiency_level": "advanced",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-psr-20",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "packagist-psr-clock",
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-interfaces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-datetimezone",
+      "title": "DateTimeZone",
+      "outcome": "Create dates in a named time zone, convert them with setTimezone(), and explain where a date without a zone gets its zone.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-datetimezone",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get",
+            "php-migration-83-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-datetimeimmutable"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-preg-quote",
+      "title": "preg_quote",
+      "outcome": "Escape user input with preg_quote, including the pattern delimiter, before putting it into a pattern.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-preg-quote",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-preg-quote"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-preg-match"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-preg-replace",
+      "title": "preg_replace",
+      "outcome": "Replace matches with preg_replace using $0, $1, and ${1} references, and tell an unchanged result from an error.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-preg-replace",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-preg-replace"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-preg-match"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-preg-match-all",
+      "title": "preg_match_all",
+      "outcome": "Find every match with preg_match_all and read the result in pattern order and in set order.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-preg-match-all",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-preg-match-all"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-preg-match"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-preg-split",
+      "title": "preg_split",
+      "outcome": "Split a string with preg_split, dropping empty pieces when needed, and choose explode for a fixed separator.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-preg-split",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-preg-split"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-preg-match"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-parse-url",
+      "title": "parse_url",
+      "outcome": "Read the parts of a URL with parse_url, and explain why it does not validate a URL.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-parse-url",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-parse-url",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-error-display-settings",
+      "title": "Displaying and logging errors",
+      "outcome": "Configure error_reporting, display_errors, and log_errors for development and for production, and explain why production logs errors without displaying them.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-error-display-settings",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-error-configuration",
+            "php-migration-85-new"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-tool-php-ini"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-ini-get",
+      "title": "ini_get",
+      "outcome": "Read and change settings with ini_get and ini_set, and convert a size such as 128M with ini_parse_quantity.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-ini-get",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-parse-quantity",
+            "php-manual-fn-ini-set",
+            "php-migration-82-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-tool-php-ini"
+      ],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -4286,6 +4629,7 @@
         "objective-concept-psr-15",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-psr-3",
         "objective-concept-psr-4",
         "objective-concept-psr-7",
@@ -4298,17 +4642,21 @@
       "title": "Language mechanics and semantics",
       "description": "Knowledge-model entities classified in the Language mechanics and semantics area.",
       "objective_ids": [
+        "objective-semantic-array-comparison",
         "objective-semantic-array-key-coercion",
+        "objective-semantic-bool-conversion",
         "objective-semantic-clone-and-compare",
         "objective-semantic-closure-binding",
         "objective-semantic-copy-on-write",
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
+        "objective-semantic-error-display-settings",
         "objective-semantic-foreach-by-reference",
         "objective-semantic-integer-float-limits",
         "objective-semantic-late-static-binding",
         "objective-semantic-numeric-strings",
         "objective-semantic-type-juggling",
+        "objective-semantic-typed-properties",
         "objective-semantic-variable-scope",
         "objective-semantic-visibility",
         "objective-syntax-arithmetic-operators",
@@ -4410,6 +4758,7 @@
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
+        "objective-api-datetimezone",
         "objective-api-explode",
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
@@ -4419,6 +4768,7 @@
         "objective-api-htmlspecialchars",
         "objective-api-implode",
         "objective-api-in-array",
+        "objective-api-ini-get",
         "objective-api-intdiv",
         "objective-api-json-decode",
         "objective-api-json-encode",
@@ -4427,16 +4777,22 @@
         "objective-api-logicexception",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-parse-url",
         "objective-api-password-hash",
         "objective-api-password-verify",
         "objective-api-pdo",
         "objective-api-pdostatement",
         "objective-api-preg-match",
+        "objective-api-preg-match-all",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
         "objective-api-preg-replace-callback",
+        "objective-api-preg-split",
         "objective-api-random-int",
         "objective-api-random-randomizer",
         "objective-api-round",
         "objective-api-runtimeexception",
+        "objective-api-set-error-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
@@ -4499,6 +4855,7 @@
         "objective-concept-psr-15",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-psr-3",
         "objective-concept-psr-4",
         "objective-concept-psr-7",
@@ -4517,6 +4874,7 @@
         "objective-concept-psr-15",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-psr-3",
         "objective-concept-psr-4",
         "objective-concept-psr-7",
@@ -4528,9 +4886,11 @@
       "estimated_minutes": null,
       "supporting_materials": [
         "https://getcomposer.org/doc/01-basic-usage.md",
+        "https://getcomposer.org/doc/02-libraries.md",
         "https://getcomposer.org/doc/04-schema.md",
         "https://getcomposer.org/doc/articles/resolving-merge-conflicts.md",
         "https://getcomposer.org/doc/articles/versions.md",
+        "https://packagist.org/packages/psr/clock",
         "https://www.php-fig.org/per/coding-style/",
         "https://www.php-fig.org/psr/",
         "https://www.php-fig.org/psr/psr-1/",
@@ -4541,12 +4901,15 @@
         "https://www.php-fig.org/psr/psr-17/",
         "https://www.php-fig.org/psr/psr-18/",
         "https://www.php-fig.org/psr/psr-18/meta/",
+        "https://www.php-fig.org/psr/psr-20/",
+        "https://www.php-fig.org/psr/psr-20/meta/",
         "https://www.php-fig.org/psr/psr-3/",
         "https://www.php-fig.org/psr/psr-4/",
         "https://www.php-fig.org/psr/psr-7/",
         "https://www.php.net/manual/en/features.commandline.differences.php",
         "https://www.php.net/manual/en/features.gc.collecting-cycles.php",
         "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
+        "https://www.php.net/manual/en/function.debug-zval-dump.php",
         "https://www.php.net/manual/en/install.general.php",
         "https://www.php.net/manual/en/language.types.string.php",
         "https://www.php.net/manual/en/migration85.deprecated.php"
@@ -4560,17 +4923,21 @@
         "topic-language-mechanics"
       ],
       "objective_ids": [
+        "objective-semantic-array-comparison",
         "objective-semantic-array-key-coercion",
+        "objective-semantic-bool-conversion",
         "objective-semantic-clone-and-compare",
         "objective-semantic-closure-binding",
         "objective-semantic-copy-on-write",
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
+        "objective-semantic-error-display-settings",
         "objective-semantic-foreach-by-reference",
         "objective-semantic-integer-float-limits",
         "objective-semantic-late-static-binding",
         "objective-semantic-numeric-strings",
         "objective-semantic-type-juggling",
+        "objective-semantic-typed-properties",
         "objective-semantic-variable-scope",
         "objective-semantic-visibility",
         "objective-syntax-arithmetic-operators",
@@ -4589,17 +4956,21 @@
         "objective-syntax-ternary"
       ],
       "required_objective_ids": [
+        "objective-semantic-array-comparison",
         "objective-semantic-array-key-coercion",
+        "objective-semantic-bool-conversion",
         "objective-semantic-clone-and-compare",
         "objective-semantic-closure-binding",
         "objective-semantic-copy-on-write",
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
+        "objective-semantic-error-display-settings",
         "objective-semantic-foreach-by-reference",
         "objective-semantic-integer-float-limits",
         "objective-semantic-late-static-binding",
         "objective-semantic-numeric-strings",
         "objective-semantic-type-juggling",
+        "objective-semantic-typed-properties",
         "objective-semantic-variable-scope",
         "objective-semantic-visibility",
         "objective-syntax-arithmetic-operators",
@@ -4624,7 +4995,9 @@
         "https://www.php.net/manual/en/class.divisionbyzeroerror.php",
         "https://www.php.net/manual/en/closure.bind.php",
         "https://www.php.net/manual/en/control-structures.foreach.php",
+        "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
+        "https://www.php.net/manual/en/function.debug-zval-dump.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
@@ -4636,10 +5009,12 @@
         "https://www.php.net/manual/en/language.oop5.cloning.php",
         "https://www.php.net/manual/en/language.oop5.late-static-bindings.php",
         "https://www.php.net/manual/en/language.oop5.object-comparison.php",
+        "https://www.php.net/manual/en/language.oop5.properties.php",
         "https://www.php.net/manual/en/language.oop5.references.php",
         "https://www.php.net/manual/en/language.oop5.static.php",
         "https://www.php.net/manual/en/language.oop5.visibility.php",
         "https://www.php.net/manual/en/language.operators.arithmetic.php",
+        "https://www.php.net/manual/en/language.operators.array.php",
         "https://www.php.net/manual/en/language.operators.assignment.php",
         "https://www.php.net/manual/en/language.operators.bitwise.php",
         "https://www.php.net/manual/en/language.operators.comparison.php",
@@ -4650,6 +5025,8 @@
         "https://www.php.net/manual/en/language.operators.string.php",
         "https://www.php.net/manual/en/language.references.whatdo.php",
         "https://www.php.net/manual/en/language.types.array.php",
+        "https://www.php.net/manual/en/language.types.boolean.php",
+        "https://www.php.net/manual/en/language.types.declarations.php",
         "https://www.php.net/manual/en/language.types.float.php",
         "https://www.php.net/manual/en/language.types.integer.php",
         "https://www.php.net/manual/en/language.types.numeric-strings.php",
@@ -4834,6 +5211,7 @@
         "https://www.php.net/manual/en/control-structures.throw.php",
         "https://www.php.net/manual/en/control-structures.try-catch.php",
         "https://www.php.net/manual/en/control-structures.while.php",
+        "https://www.php.net/manual/en/exception.construct.php",
         "https://www.php.net/manual/en/function.echo.php",
         "https://www.php.net/manual/en/function.include.php",
         "https://www.php.net/manual/en/function.print.php",
@@ -4843,6 +5221,7 @@
         "https://www.php.net/manual/en/functions.arrow.php",
         "https://www.php.net/manual/en/functions.returning-values.php",
         "https://www.php.net/manual/en/functions.user-defined.php",
+        "https://www.php.net/manual/en/generator.send.php",
         "https://www.php.net/manual/en/language.attributes.overview.php",
         "https://www.php.net/manual/en/language.constants.magic.php",
         "https://www.php.net/manual/en/language.constants.php",
@@ -4917,6 +5296,7 @@
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
+        "objective-api-datetimezone",
         "objective-api-explode",
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
@@ -4926,6 +5306,7 @@
         "objective-api-htmlspecialchars",
         "objective-api-implode",
         "objective-api-in-array",
+        "objective-api-ini-get",
         "objective-api-intdiv",
         "objective-api-json-decode",
         "objective-api-json-encode",
@@ -4934,16 +5315,22 @@
         "objective-api-logicexception",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-parse-url",
         "objective-api-password-hash",
         "objective-api-password-verify",
         "objective-api-pdo",
         "objective-api-pdostatement",
         "objective-api-preg-match",
+        "objective-api-preg-match-all",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
         "objective-api-preg-replace-callback",
+        "objective-api-preg-split",
         "objective-api-random-int",
         "objective-api-random-randomizer",
         "objective-api-round",
         "objective-api-runtimeexception",
+        "objective-api-set-error-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
@@ -4986,6 +5373,7 @@
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
+        "objective-api-datetimezone",
         "objective-api-explode",
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
@@ -4995,6 +5383,7 @@
         "objective-api-htmlspecialchars",
         "objective-api-implode",
         "objective-api-in-array",
+        "objective-api-ini-get",
         "objective-api-intdiv",
         "objective-api-json-decode",
         "objective-api-json-encode",
@@ -5003,16 +5392,22 @@
         "objective-api-logicexception",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-parse-url",
         "objective-api-password-hash",
         "objective-api-password-verify",
         "objective-api-pdo",
         "objective-api-pdostatement",
         "objective-api-preg-match",
+        "objective-api-preg-match-all",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
         "objective-api-preg-replace-callback",
+        "objective-api-preg-split",
         "objective-api-random-int",
         "objective-api-random-randomizer",
         "objective-api-round",
         "objective-api-runtimeexception",
+        "objective-api-set-error-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
@@ -5059,6 +5454,7 @@
         "https://www.php.net/manual/en/class.dateinterval.php",
         "https://www.php.net/manual/en/class.datetime.php",
         "https://www.php.net/manual/en/class.datetimeimmutable.php",
+        "https://www.php.net/manual/en/class.datetimezone.php",
         "https://www.php.net/manual/en/class.invalidargumentexception.php",
         "https://www.php.net/manual/en/class.jsonserializable.php",
         "https://www.php.net/manual/en/class.logicexception.php",
@@ -5074,6 +5470,7 @@
         "https://www.php.net/manual/en/class.uri-rfc3986-uri.php",
         "https://www.php.net/manual/en/datetime.modify.php",
         "https://www.php.net/manual/en/datetimeimmutable.modify.php",
+        "https://www.php.net/manual/en/datetimezone.construct.php",
         "https://www.php.net/manual/en/function.array-column.php",
         "https://www.php.net/manual/en/function.array-filter.php",
         "https://www.php.net/manual/en/function.array-find.php",
@@ -5087,6 +5484,7 @@
         "https://www.php.net/manual/en/function.array-search.php",
         "https://www.php.net/manual/en/function.class-exists.php",
         "https://www.php.net/manual/en/function.count.php",
+        "https://www.php.net/manual/en/function.date-default-timezone-get.php",
         "https://www.php.net/manual/en/function.explode.php",
         "https://www.php.net/manual/en/function.file-get-contents.php",
         "https://www.php.net/manual/en/function.file-put-contents.php",
@@ -5096,18 +5494,28 @@
         "https://www.php.net/manual/en/function.htmlspecialchars.php",
         "https://www.php.net/manual/en/function.implode.php",
         "https://www.php.net/manual/en/function.in-array.php",
+        "https://www.php.net/manual/en/function.ini-get.php",
+        "https://www.php.net/manual/en/function.ini-parse-quantity.php",
+        "https://www.php.net/manual/en/function.ini-set.php",
         "https://www.php.net/manual/en/function.intdiv.php",
         "https://www.php.net/manual/en/function.json-decode.php",
         "https://www.php.net/manual/en/function.json-encode.php",
         "https://www.php.net/manual/en/function.json-validate.php",
         "https://www.php.net/manual/en/function.mb-str-pad.php",
         "https://www.php.net/manual/en/function.mb-strlen.php",
+        "https://www.php.net/manual/en/function.parse-url.php",
         "https://www.php.net/manual/en/function.password-hash.php",
         "https://www.php.net/manual/en/function.password-verify.php",
+        "https://www.php.net/manual/en/function.preg-last-error-msg.php",
+        "https://www.php.net/manual/en/function.preg-match-all.php",
         "https://www.php.net/manual/en/function.preg-match.php",
+        "https://www.php.net/manual/en/function.preg-quote.php",
         "https://www.php.net/manual/en/function.preg-replace-callback.php",
+        "https://www.php.net/manual/en/function.preg-replace.php",
+        "https://www.php.net/manual/en/function.preg-split.php",
         "https://www.php.net/manual/en/function.random-int.php",
         "https://www.php.net/manual/en/function.round.php",
+        "https://www.php.net/manual/en/function.set-error-handler.php",
         "https://www.php.net/manual/en/function.spl-autoload-register.php",
         "https://www.php.net/manual/en/function.sprintf.php",
         "https://www.php.net/manual/en/function.str-contains.php",
@@ -5119,6 +5527,7 @@
         "https://www.php.net/manual/en/function.trim.php",
         "https://www.php.net/manual/en/function.unserialize.php",
         "https://www.php.net/manual/en/function.usort.php",
+        "https://www.php.net/manual/en/json.constants.php",
         "https://www.php.net/manual/en/json.installation.php",
         "https://www.php.net/manual/en/language.types.numeric-strings.php",
         "https://www.php.net/manual/en/mbstring.installation.php",
@@ -5129,6 +5538,7 @@
         "https://www.php.net/manual/en/migration81.new-features.php",
         "https://www.php.net/manual/en/migration81.new-functions.php",
         "https://www.php.net/manual/en/migration82.new-features.php",
+        "https://www.php.net/manual/en/migration82.new-functions.php",
         "https://www.php.net/manual/en/migration82.other-changes.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration83.new-functions.php",
@@ -5144,7 +5554,12 @@
         "https://www.php.net/manual/en/migration85.new-functions.php",
         "https://www.php.net/manual/en/pdo.error-handling.php",
         "https://www.php.net/manual/en/pdo.prepare.php",
+        "https://www.php.net/manual/en/pdo.transactions.php",
+        "https://www.php.net/manual/en/pdostatement.fetch.php",
         "https://www.php.net/manual/en/random-randomizer.construct.php",
+        "https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php",
+        "https://www.php.net/manual/en/splpriorityqueue.compare.php",
+        "https://www.php.net/manual/en/uri-rfc3986-uri.construct.php",
         "https://www.php.net/manual/en/uri-rfc3986-uri.parse.php"
       ]
     },
@@ -5187,9 +5602,11 @@
         "https://psalm.dev/docs/running_psalm/installation/",
         "https://www.php.net/manual/en/book.opcache.php",
         "https://www.php.net/manual/en/configuration.file.php",
+        "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/features.commandline.differences.php",
         "https://www.php.net/manual/en/features.commandline.php",
         "https://www.php.net/manual/en/migration85.incompatible.php",
+        "https://www.php.net/manual/en/migration85.new-features.php",
         "https://www.php.net/manual/en/opcache.installation.php"
       ]
     }
@@ -5214,12 +5631,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -5263,6 +5680,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -5338,6 +5757,16 @@
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
         "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -5371,6 +5800,7 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
@@ -5382,12 +5812,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -5431,6 +5861,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -5506,6 +5938,16 @@
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
         "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -5539,6 +5981,7 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
@@ -5566,12 +6009,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -5614,19 +6057,21 @@
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
         "objective-api-json-encode",
-        "objective-api-json-decode"
+        "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison"
       ],
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -5669,7 +6114,9 @@
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
         "objective-api-json-encode",
-        "objective-api-json-decode"
+        "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison"
       ],
       "optional_objective_ids": []
     },
@@ -5692,12 +6139,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -5741,6 +6188,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -5815,19 +6264,29 @@
         "objective-concept-psr-4",
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
-        "objective-concept-psr-12"
+        "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get"
       ],
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -5871,6 +6330,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -5945,7 +6406,17 @@
         "objective-concept-psr-4",
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
-        "objective-concept-psr-12"
+        "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get"
       ],
       "optional_objective_ids": []
     },
@@ -5968,12 +6439,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6017,6 +6488,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6092,6 +6565,16 @@
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
         "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6124,19 +6607,20 @@
         "objective-concept-psr-7",
         "objective-concept-psr-11",
         "objective-concept-psr-17",
-        "objective-concept-psr-18"
+        "objective-concept-psr-18",
+        "objective-concept-psr-20"
       ],
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6180,6 +6664,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6255,6 +6741,16 @@
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
         "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6287,7 +6783,8 @@
         "objective-concept-psr-7",
         "objective-concept-psr-11",
         "objective-concept-psr-17",
-        "objective-concept-psr-18"
+        "objective-concept-psr-18",
+        "objective-concept-psr-20"
       ],
       "optional_objective_ids": []
     },
@@ -6310,12 +6807,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6359,6 +6856,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6434,6 +6933,16 @@
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
         "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6467,6 +6976,7 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
@@ -6478,12 +6988,12 @@
         "objective-feature-variables",
         "objective-feature-constants",
         "objective-feature-output",
-        "objective-type-scalar",
         "objective-syntax-arithmetic-operators",
         "objective-syntax-string-operators",
         "objective-syntax-assignment-operators",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-ternary",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6527,6 +7037,8 @@
         "objective-api-file-put-contents",
         "objective-api-json-encode",
         "objective-api-json-decode",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6602,6 +7114,16 @@
         "objective-concept-composer-autoload",
         "objective-concept-psr-1",
         "objective-concept-psr-12",
+        "objective-semantic-typed-properties",
+        "objective-api-set-error-handler",
+        "objective-api-datetimezone",
+        "objective-api-preg-quote",
+        "objective-api-preg-replace",
+        "objective-api-preg-match-all",
+        "objective-api-preg-split",
+        "objective-api-parse-url",
+        "objective-semantic-error-display-settings",
+        "objective-api-ini-get",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6635,6 +7157,7 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
@@ -6657,8 +7180,9 @@
       "objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6692,8 +7216,9 @@
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6740,8 +7265,9 @@
       "objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6750,6 +7276,8 @@
         "objective-feature-function-declarations",
         "objective-feature-class-declarations",
         "objective-semantic-equality-identity",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6760,6 +7288,7 @@
         "objective-semantic-integer-float-limits",
         "objective-semantic-array-key-coercion",
         "objective-feature-interfaces",
+        "objective-semantic-typed-properties",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf"
@@ -6767,8 +7296,9 @@
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-null",
         "objective-type-array",
         "objective-semantic-type-juggling",
@@ -6777,6 +7307,8 @@
         "objective-feature-function-declarations",
         "objective-feature-class-declarations",
         "objective-semantic-equality-identity",
+        "objective-semantic-bool-conversion",
+        "objective-semantic-array-comparison",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6787,6 +7319,7 @@
         "objective-semantic-integer-float-limits",
         "objective-semantic-array-key-coercion",
         "objective-feature-interfaces",
+        "objective-semantic-typed-properties",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf"
@@ -6807,8 +7340,9 @@
       "objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-feature-if-else",
@@ -6831,8 +7365,9 @@
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-feature-if-else",
@@ -6869,8 +7404,9 @@
       "objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-feature-if-else",
@@ -6883,13 +7419,15 @@
         "objective-feature-exceptions",
         "objective-api-logicexception",
         "objective-api-runtimeexception",
+        "objective-api-set-error-handler",
         "objective-semantic-engine-errors-in-8-0"
       ],
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-feature-if-else",
@@ -6902,6 +7440,7 @@
         "objective-feature-exceptions",
         "objective-api-logicexception",
         "objective-api-runtimeexception",
+        "objective-api-set-error-handler",
         "objective-semantic-engine-errors-in-8-0"
       ],
       "optional_objective_ids": []
@@ -6922,8 +7461,9 @@
       "objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-feature-if-else",
@@ -6951,13 +7491,15 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-psr-15"
       ],
       "required_objective_ids": [
         "objective-syntax-basic",
         "objective-feature-variables",
-        "objective-type-scalar",
+        "objective-syntax-arithmetic-operators",
         "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
         "objective-type-array",
         "objective-semantic-type-juggling",
         "objective-feature-if-else",
@@ -6985,6 +7527,7 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
+        "objective-concept-psr-20",
         "objective-concept-psr-15"
       ],
       "optional_objective_ids": []
@@ -7030,36 +7573,6 @@
       ]
     },
     {
-      "relationship_id": "requires-syntax-arithmetic-operators--type-scalar",
-      "source_objective_id": "objective-syntax-arithmetic-operators",
-      "target_objective_id": "objective-type-scalar",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Arithmetic operates on int and float values.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-arithmetic",
-        "php-manual-division-by-zero-error",
-        "php-migration-80-incompatible",
-        "php-migration-81-deprecated",
-        "php-migration-84-deprecated"
-      ]
-    },
-    {
-      "relationship_id": "requires-syntax-string-operators--type-scalar",
-      "source_objective_id": "objective-syntax-string-operators",
-      "target_objective_id": "objective-type-scalar",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Concatenation joins string values.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-precedence",
-        "php-manual-string-operators",
-        "php-migration-80-incompatible"
-      ]
-    },
-    {
       "relationship_id": "requires-syntax-assignment-operators--syntax-arithmetic-operators",
       "source_objective_id": "objective-syntax-assignment-operators",
       "target_objective_id": "objective-syntax-arithmetic-operators",
@@ -7085,21 +7598,6 @@
       ]
     },
     {
-      "relationship_id": "requires-syntax-comparison-logical-operators--type-scalar",
-      "source_objective_id": "objective-syntax-comparison-logical-operators",
-      "target_objective_id": "objective-type-scalar",
-      "relationship_type": "requires",
-      "basis": "authored_learning_sequence",
-      "justification": "Comparison and logical operators produce and combine bool values.",
-      "knowledge_relationship_ref": null,
-      "evidence_ids": [
-        "php-manual-comparison",
-        "php-manual-logical",
-        "php-manual-precedence",
-        "php-migration-80-incompatible"
-      ]
-    },
-    {
       "relationship_id": "requires-syntax-ternary--syntax-comparison-logical-operators",
       "source_objective_id": "objective-syntax-ternary",
       "target_objective_id": "objective-syntax-comparison-logical-operators",
@@ -7111,6 +7609,19 @@
         "php-manual-comparison",
         "php-manual-precedence",
         "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-type-scalar--feature-variables",
+      "source_objective_id": "objective-type-scalar",
+      "target_objective_id": "objective-feature-variables",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Scalar values are written as literals and kept in variables.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-type-declarations",
+        "php-manual-types-intro"
       ]
     },
     {
@@ -7128,6 +7639,40 @@
         "php-migration-81-new",
         "php-migration-83-incompatible",
         "php-migration-85-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-type-juggling--syntax-arithmetic-operators",
+      "source_objective_id": "objective-semantic-type-juggling",
+      "target_objective_id": "objective-syntax-arithmetic-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Juggling is first met when an operator such as + receives a value of another type.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-bitwise",
+        "php-manual-type-juggling",
+        "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
+        "php-migration-85-deprecated",
+        "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-type-juggling--syntax-comparison-logical-operators",
+      "source_objective_id": "objective-semantic-type-juggling",
+      "target_objective_id": "objective-syntax-comparison-logical-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Loose comparison and the logical operators convert their operands, which is what juggling explains.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-bitwise",
+        "php-manual-type-juggling",
+        "php-migration-80-incompatible",
+        "php-migration-81-deprecated",
+        "php-migration-85-deprecated",
+        "php-migration-85-incompatible"
       ]
     },
     {
@@ -7589,7 +8134,8 @@
       "justification": "json_encode is part of the JSON extension.",
       "knowledge_relationship_ref": null,
       "evidence_ids": [
-        "php-manual-fn-json-encode"
+        "php-manual-fn-json-encode",
+        "php-manual-json-constants"
       ]
     },
     {
@@ -7601,7 +8147,58 @@
       "justification": "json_decode is part of the JSON extension.",
       "knowledge_relationship_ref": null,
       "evidence_ids": [
-        "php-manual-fn-json-decode"
+        "php-manual-fn-json-decode",
+        "php-manual-json-constants"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-bool-conversion--syntax-comparison-logical-operators",
+      "source_objective_id": "objective-semantic-bool-conversion",
+      "target_objective_id": "objective-syntax-comparison-logical-operators",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "if, ! and the logical operators are where a value is converted to bool.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-boolean",
+        "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-bool-conversion--type-scalar",
+      "source_objective_id": "objective-semantic-bool-conversion",
+      "target_objective_id": "objective-type-scalar",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Conversion to bool maps each scalar type's values to true or false.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-boolean",
+        "php-migration-85-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-array-comparison--type-array",
+      "source_objective_id": "objective-semantic-array-comparison",
+      "target_objective_id": "objective-type-array",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Comparing arrays needs arrays and their keys.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-array-operators"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-array-comparison--semantic-equality-identity",
+      "source_objective_id": "objective-semantic-array-comparison",
+      "target_objective_id": "objective-semantic-equality-identity",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Array == and === apply the scalar comparison rules to each element.",
+      "knowledge_relationship_ref": "aa41429ee1d17cd2",
+      "evidence_ids": [
+        "php-manual-array-operators"
       ]
     },
     {
@@ -8433,7 +9030,9 @@
       "justification": "preg_match uses PCRE patterns.",
       "knowledge_relationship_ref": null,
       "evidence_ids": [
-        "php-manual-fn-preg-match"
+        "php-manual-fn-preg-last-error-msg",
+        "php-manual-fn-preg-match",
+        "php-manual-pcre-modifiers"
       ]
     },
     {
@@ -8501,6 +9100,7 @@
       "evidence_ids": [
         "php-manual-class-pdo",
         "php-manual-pdo-error-handling",
+        "php-manual-pdo-transactions",
         "php-migration-80-incompatible",
         "php-migration-85-deprecated"
       ]
@@ -8704,6 +9304,129 @@
       "knowledge_relationship_ref": "c279ad8153ddb6e9",
       "evidence_ids": [
         "php-fig-psr-12"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-typed-properties--feature-class-declarations",
+      "source_objective_id": "objective-semantic-typed-properties",
+      "target_objective_id": "objective-feature-class-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A typed property is a property of a declared class.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-properties",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-typed-properties--feature-strict-types",
+      "source_objective_id": "objective-semantic-typed-properties",
+      "target_objective_id": "objective-feature-strict-types",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Assigning to a typed property follows the file's typing mode.",
+      "knowledge_relationship_ref": "7b7f9a17341e298c",
+      "evidence_ids": [
+        "php-manual-properties",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-set-error-handler--feature-exceptions",
+      "source_objective_id": "objective-api-set-error-handler",
+      "target_objective_id": "objective-feature-exceptions",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A common handler throws ErrorException, so exceptions come first.",
+      "knowledge_relationship_ref": "ce6682209ee0ce1d",
+      "evidence_ids": [
+        "php-manual-fn-set-error-handler"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-datetimezone--api-datetimeimmutable",
+      "source_objective_id": "objective-api-datetimezone",
+      "target_objective_id": "objective-api-datetimeimmutable",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A time zone is set on and read from a date object.",
+      "knowledge_relationship_ref": "01949e2bbad5cafc",
+      "evidence_ids": [
+        "php-manual-class-datetimezone",
+        "php-manual-fn-date-default-timezone-get"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-preg-quote--api-preg-match",
+      "source_objective_id": "objective-api-preg-quote",
+      "target_objective_id": "objective-api-preg-match",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "preg_quote escapes text for a pattern used with preg_match.",
+      "knowledge_relationship_ref": "bba8027d1bae6edf",
+      "evidence_ids": [
+        "php-manual-fn-preg-quote"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-preg-replace--api-preg-match",
+      "source_objective_id": "objective-api-preg-replace",
+      "target_objective_id": "objective-api-preg-match",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "preg_replace uses the patterns and groups of preg_match.",
+      "knowledge_relationship_ref": "91a5c9ae8efe017d",
+      "evidence_ids": [
+        "php-manual-fn-preg-replace"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-preg-match-all--api-preg-match",
+      "source_objective_id": "objective-api-preg-match-all",
+      "target_objective_id": "objective-api-preg-match",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "preg_match_all repeats preg_match over the whole subject.",
+      "knowledge_relationship_ref": "b9181babd16914ae",
+      "evidence_ids": [
+        "php-manual-fn-preg-match-all"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-preg-split--api-preg-match",
+      "source_objective_id": "objective-api-preg-split",
+      "target_objective_id": "objective-api-preg-match",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "preg_split splits where a preg_match pattern matches.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-preg-split"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-error-display-settings--tool-php-ini",
+      "source_objective_id": "objective-semantic-error-display-settings",
+      "target_objective_id": "objective-tool-php-ini",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The error settings are php.ini directives.",
+      "knowledge_relationship_ref": "09cebf78a36264b1",
+      "evidence_ids": [
+        "php-manual-error-configuration"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-ini-get--tool-php-ini",
+      "source_objective_id": "objective-api-ini-get",
+      "target_objective_id": "objective-tool-php-ini",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "ini_get reads, and ini_set changes, the settings php.ini sets.",
+      "knowledge_relationship_ref": "b50fdaf309faf697",
+      "evidence_ids": [
+        "php-manual-fn-ini-get"
       ]
     },
     {
@@ -9078,6 +9801,7 @@
       "knowledge_relationship_ref": null,
       "evidence_ids": [
         "php-manual-class-splpriorityqueue",
+        "php-manual-splpriorityqueue-compare",
         "php-migration-84-other"
       ]
     },
@@ -9134,6 +9858,7 @@
       "knowledge_relationship_ref": null,
       "evidence_ids": [
         "php-manual-class-uri-rfc3986-uri",
+        "php-manual-uri-rfc3986-uri-construct",
         "php-manual-uri-rfc3986-uri-parse",
         "php-migration-85-new-classes"
       ]
@@ -9235,6 +9960,20 @@
       ]
     },
     {
+      "relationship_id": "requires-concept-psr-20--feature-interfaces",
+      "source_objective_id": "objective-concept-psr-20",
+      "target_objective_id": "objective-feature-interfaces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "PSR-20 is an interface, ClockInterface.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "packagist-psr-clock",
+        "php-fig-psr-20",
+        "php-fig-psr-20-meta"
+      ]
+    },
+    {
       "relationship_id": "requires-concept-sapi--tool-php-cli",
       "source_objective_id": "objective-concept-sapi",
       "target_objective_id": "objective-tool-php-cli",
@@ -9326,6 +10065,7 @@
       "api-dateinterval",
       "api-datetime",
       "api-datetimeimmutable",
+      "api-datetimezone",
       "api-explode",
       "api-file-get-contents",
       "api-file-put-contents",
@@ -9335,6 +10075,7 @@
       "api-htmlspecialchars",
       "api-implode",
       "api-in-array",
+      "api-ini-get",
       "api-intdiv",
       "api-json-decode",
       "api-json-encode",
@@ -9343,16 +10084,22 @@
       "api-logicexception",
       "api-mb-str-pad",
       "api-mb-strlen",
+      "api-parse-url",
       "api-password-hash",
       "api-password-verify",
       "api-pdo",
       "api-pdostatement",
       "api-preg-match",
+      "api-preg-match-all",
+      "api-preg-quote",
+      "api-preg-replace",
       "api-preg-replace-callback",
+      "api-preg-split",
       "api-random-int",
       "api-random-randomizer",
       "api-round",
       "api-runtimeexception",
+      "api-set-error-handler",
       "api-spl-autoload-register",
       "api-splobjectstorage",
       "api-splpriorityqueue",
@@ -9378,6 +10125,7 @@
       "concept-psr-15",
       "concept-psr-17",
       "concept-psr-18",
+      "concept-psr-20",
       "concept-psr-3",
       "concept-psr-4",
       "concept-psr-7",
@@ -9419,17 +10167,21 @@
       "feature-traits",
       "feature-typed-class-constants",
       "feature-variables",
+      "semantic-array-comparison",
       "semantic-array-key-coercion",
+      "semantic-bool-conversion",
       "semantic-clone-and-compare",
       "semantic-closure-binding",
       "semantic-copy-on-write",
       "semantic-engine-errors-in-8-0",
       "semantic-equality-identity",
+      "semantic-error-display-settings",
       "semantic-foreach-by-reference",
       "semantic-integer-float-limits",
       "semantic-late-static-binding",
       "semantic-numeric-strings",
       "semantic-type-juggling",
+      "semantic-typed-properties",
       "semantic-variable-scope",
       "semantic-visibility",
       "stdlib-date",
@@ -9482,6 +10234,7 @@
     "unresolved_knowledge_relationships": [
       "0397cae39236ea15",
       "03b8b766925770b5",
+      "067e469dd064cbad",
       "0a910a73c94559f7",
       "1224b5ba66eac537",
       "16ce41715d1764c2",
@@ -9489,15 +10242,18 @@
       "24be6be912d1b69b",
       "2f0e2ac8235ef61d",
       "3ce46c13ade5e8bc",
+      "439346ebb15484be",
       "4eff0a2a989c4df1",
       "581d43c3593dd78e",
       "639c232dba177357",
       "6ac1441041a67ded",
       "8a24c7a1f4b2b6d2",
       "8d47f34e0d4c4579",
+      "8fa420f4947fed35",
       "93875cee1725fe7d",
       "9d7d0cc21e29e5ac",
       "9dd4f39809612191",
+      "9fbbd6d777654390",
       "ae4988282f2f9498",
       "afd68905a762b969",
       "b0b8cf715f3b5ede",
@@ -9510,10 +10266,10 @@
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 166,
+    "denominator": 179,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",

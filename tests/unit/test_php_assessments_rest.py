@@ -29,6 +29,7 @@ from tests.unit.test_php_assessments import (
     _assessment,
     _competencies,
     _documents,
+    _provenance_names_review,
     _task,
     environment,  # noqa: F401  (the shared module fixture)
 )
@@ -96,6 +97,9 @@ OBJECTIVE_PHRASES = {
     "objective-tool-phpunit": "#[DataProvider",
     "objective-tool-phpstan": "phpstan analyse",
     "objective-tool-psalm": "Psalm",
+    # FEATURE-053.
+    "objective-semantic-error-display-settings": "display_errors",
+    "objective-concept-psr-20": "ClockInterface",
 }
 # What the implement instructions must not say: it answers the debugging task.
 GIVEAWAYS = {
@@ -138,7 +142,7 @@ def _limitations(competency_id: str) -> str:
 
 def test_rest_ac1_every_competency_has_one() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.8.0"
+    assert package.label == "php-content@0.9.0"
     ids = {item["assessment_id"] for item in _documents().values()}
     assert ids == {f"{item}-practical" for item in _competencies()}
     assert set(CORE) | set(REST) == set(_competencies())
@@ -186,7 +190,7 @@ def test_rest_ac2_validates_publishes_and_starts(
 def test_rest_ac3_license_lifecycle_verification(competency_id: str) -> None:
     assessment = _assessment(competency_id)
     assert assessment.assessment_id == f"{competency_id}-practical"
-    assert assessment.version == "1.0.0"
+    assert assessment.version in {"1.0.0", "1.1.0"}
     assert assessment.lifecycle == AssessmentLifecycle.REVIEW_REQUIRED
     assert assessment.language_id == "php"
     assert tuple(assessment.language_versions) == ("8.5",)
@@ -194,8 +198,11 @@ def test_rest_ac3_license_lifecycle_verification(competency_id: str) -> None:
     assert tuple(assessment.attribution) == (ATTRIBUTION,)
     assert assessment.author == "OpenApprentice contributors"
     assert "AI assistance" in assessment.provenance
-    assert "FEATURE-052" in assessment.provenance
-    assert "docs/reviews/php-assessments-rest-1.0.0.md" in assessment.provenance
+    assert _provenance_names_review(
+        assessment, "docs/reviews/php-assessments-rest-1.0.0.md"
+    )
+    if assessment.version == "1.0.0":
+        assert "FEATURE-052" in assessment.provenance
     assert 60 <= (assessment.expected_duration_minutes or 0) <= 90
     expected = "advanced" if competency_id in ADVANCED else "intermediate"
     assert assessment.difficulty == expected
@@ -299,7 +306,12 @@ def test_rest_objectives_are_exercised_or_named(competency_id: str) -> None:
         if objective.startswith("objective-stdlib-"):
             continue
         if objective.startswith("objective-api-"):
-            assert titles[objective] in _instructions(competency_id), objective
+            # Fixing the debugging snippet exercises an API as much as the
+            # instructions do, and naming parse_url there would give it away.
+            exercised = (
+                _instructions(competency_id) + " " + _task(competency_id, "debug")
+            )
+            assert titles[objective] in exercised, objective
         else:
             assert OBJECTIVE_PHRASES[objective] in shown, objective
 
@@ -376,16 +388,6 @@ def test_final_classes_limitation_follows_the_prerequisites(competency_id: str) 
     writes = bool(WRITES_CLASS.search(_instructions(competency_id)))
     expected = writes and CLASSES not in _closure(competency_id)
     assert (CLASSES in _limitations(competency_id)) == expected
-
-
-def test_final_classes_limitation_covers_the_four() -> None:
-    for competency_id in (
-        "php-namespaces-and-autoloading",
-        "php-coding-standards",
-        "php-composer",
-        "php-testing-and-static-analysis",
-    ):
-        assert CLASSES in _limitations(competency_id), competency_id
 
 
 def test_final_composer_validate_needs_description_and_license() -> None:

@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.6.0",
+    "metadata_version": "0.9.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -3940,6 +3940,486 @@
       "verification_method": "composer --version in the pinned image docker.io/library/composer@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e printed Composer version 2.11.4 and PHP version 8.5.14, on 2026-12-23.",
       "verification_result": "passed",
       "license": "CC-BY-4.0"
+    },
+    {
+      "evidence_id": "php-manual-boolean",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_boolean",
+      "source_url": "https://www.php.net/manual/en/language.types.boolean.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Booleans: converting to boolean.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-array-operators",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_array_operators",
+      "source_url": "https://www.php.net/manual/en/language.operators.array.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Operators, Array Operators.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-set-error-handler",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_set_error_handler",
+      "source_url": "https://www.php.net/manual/en/function.set-error-handler.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "set_error_handler: description, callback, return values, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-datetimezone",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_datetimezone",
+      "source_url": "https://www.php.net/manual/en/class.datetimezone.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateTimeZone: class synopsis and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-datetimezone-construct",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_datetimezone_construct",
+      "source_url": "https://www.php.net/manual/en/datetimezone.construct.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "DateTimeZone::__construct: errors and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-date-default-timezone-get",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_date_default_timezone_get",
+      "source_url": "https://www.php.net/manual/en/function.date-default-timezone-get.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "date_default_timezone_get: how the default time zone is chosen.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-quote",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_quote",
+      "source_url": "https://www.php.net/manual/en/function.preg-quote.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_quote: description, special characters, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-replace",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_replace",
+      "source_url": "https://www.php.net/manual/en/function.preg-replace.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_replace: replacement references and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-match-all",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_match_all",
+      "source_url": "https://www.php.net/manual/en/function.preg-match-all.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_match_all: flags, return values, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-split",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_split",
+      "source_url": "https://www.php.net/manual/en/function.preg-split.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_split: limit, flags, and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-parse-url",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_parse_url",
+      "source_url": "https://www.php.net/manual/en/function.parse-url.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "parse_url: caution, return values, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-error-configuration",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_error_configuration",
+      "source_url": "https://www.php.net/manual/en/errorfunc.configuration.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Errors and Logging, runtime configuration: error_reporting, display_errors, log_errors, error_log, and fatal_error_backtraces.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-ini-get",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_ini_get",
+      "source_url": "https://www.php.net/manual/en/function.ini-get.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "ini_get: return values and notes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-ini-set",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_ini_set",
+      "source_url": "https://www.php.net/manual/en/function.ini-set.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "ini_set: return values and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-ini-parse-quantity",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_ini_parse_quantity",
+      "source_url": "https://www.php.net/manual/en/function.ini-parse-quantity.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "ini_parse_quantity: description, errors, and version.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-82-new-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_82_new_functions",
+      "source_url": "https://www.php.net/manual/en/migration82.new-functions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.1.x to PHP 8.2.x, New Functions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-fig-psr-20",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_20",
+      "source_url": "https://www.php-fig.org/psr/psr-20/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-20: Clock, the accepted recommendation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-fig-psr-20-meta",
+      "source_type": "official_documentation",
+      "source_identifier": "php_fig_psr_20_meta",
+      "source_url": "https://www.php-fig.org/psr/psr-20/meta/",
+      "publisher": "PHP-FIG",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PSR-20 meta document: time zones and a frozen clock.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "packagist-psr-clock",
+      "source_type": "official_documentation",
+      "source_identifier": "packagist_psr_clock",
+      "source_url": "https://packagist.org/packages/psr/clock",
+      "publisher": "Packagist",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "psr/clock on Packagist: the package that holds the interface.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "php-manual-fn-debug-zval-dump",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_debug_zval_dump",
+      "source_url": "https://www.php.net/manual/en/function.debug-zval-dump.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "debug_zval_dump: description, reference counts, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-pcre-modifiers",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_pcre_modifiers",
+      "source_url": "https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PCRE pattern modifiers: D, u, and n.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-preg-last-error-msg",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_preg_last_error_msg",
+      "source_url": "https://www.php.net/manual/en/function.preg-last-error-msg.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "preg_last_error_msg: description and example.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-pdostatement-fetch",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_pdostatement_fetch",
+      "source_url": "https://www.php.net/manual/en/pdostatement.fetch.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PDOStatement::fetch: fetch modes and the default.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-pdo-transactions",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_pdo_transactions",
+      "source_url": "https://www.php.net/manual/en/pdo.transactions.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PDO, Transactions and auto-commit.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-splpriorityqueue-compare",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_splpriorityqueue_compare",
+      "source_url": "https://www.php.net/manual/en/splpriorityqueue.compare.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "SplPriorityQueue::compare: equal priorities.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-uri-rfc3986-uri-construct",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_uri_rfc3986_uri_construct",
+      "source_url": "https://www.php.net/manual/en/uri-rfc3986-uri.construct.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Uri\\Rfc3986\\Uri::__construct: errors.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-generator-send",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_generator_send",
+      "source_url": "https://www.php.net/manual/en/generator.send.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Generator::send: description.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-json-constants",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_json_constants",
+      "source_url": "https://www.php.net/manual/en/json.constants.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "JSON predefined constants: JSON_PRESERVE_ZERO_FRACTION, JSON_THROW_ON_ERROR, JSON_ERROR_INF_OR_NAN.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-exception-construct",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_exception_construct",
+      "source_url": "https://www.php.net/manual/en/exception.construct.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Exception::__construct: the previous parameter.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "composer-doc-libraries",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_libraries",
+      "source_url": "https://getcomposer.org/doc/02-libraries.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-26",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Composer documentation, Libraries: the lock file.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
     }
   ],
   "entities": [
@@ -4934,7 +5414,7 @@
       "category": "iteration",
       "syntax": "foreach ($prices as $item => $price) {\n    echo \"$item: $price\", PHP_EOL;\n}",
       "grammar_reference": "https://www.php.net/manual/en/control-structures.foreach.php",
-      "semantics": "break n leaves n enclosing loops or switch statements, and continue n goes to the next iteration of the nth enclosing loop; n defaults to 1. foreach issues an error for a value that is not an array or object.",
+      "semantics": "break n leaves n enclosing loops or switch statements, and continue n goes to the next iteration of the nth enclosing loop; n defaults to 1. foreach raises a warning and skips the loop for a value that is not an array or object.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -6097,7 +6577,7 @@
       "entity_id": "semantic-numeric-strings",
       "name": "Numeric strings and string-to-number comparison",
       "kind": "semantic",
-      "description": "A numeric string can be read as an int or float. A leading-numeric string (\"10 apples\") uses its numeric prefix with a warning; a non-numeric string throws TypeError in arithmetic. Comparing a number with a non-numeric string compares them as strings.",
+      "description": "A numeric string can be read as an int or float. In arithmetic, a leading-numeric string (\"10 apples\") uses its numeric prefix and raises a warning, and a non-numeric string throws TypeError; an explicit (int) cast takes the prefix silently and gives 0 for a non-numeric string. Comparing a number with a non-numeric string compares them as strings.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -6152,7 +6632,8 @@
       ],
       "evidence_refs": [
         "php-manual-numeric-strings",
-        "php-migration-80-incompatible"
+        "php-migration-80-incompatible",
+        "php-manual-integer"
       ],
       "category": "type_compatibility",
       "syntax": null,
@@ -6482,7 +6963,7 @@
       "entity_id": "semantic-copy-on-write",
       "name": "Value semantics and shared containers",
       "kind": "semantic",
-      "description": "Assigning a scalar or an array copies it by value: changing the copy does not change the original. The manual's reference-counting page (from the PHP 5.3 garbage collector documentation) explains that PHP does not copy a value's container until it needs to: assignment shares it and increments its reference count. Object variables hold an object identifier, so assigning or passing an object shares the same object without being a reference.",
+      "description": "Assigning a scalar or an array copies it by value: changing the copy does not change the original. The manual's reference-counting page (from the PHP 5.3 garbage collector documentation) explains that PHP does not copy a value's container until it needs to: assignment shares it and increments its reference count. The count belongs to the value (a string, array, or object) rather than to each variable; integers, floats, booleans, and null are not counted at all, nor are interned strings such as literals; debug_zval_dump() shows the current counts. Object variables hold an object identifier, so assigning or passing an object shares the same object without being a reference.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -6556,7 +7037,8 @@
         "php-manual-assignment",
         "php-manual-gc-refcounting",
         "php-manual-object-references",
-        "php-manual-array"
+        "php-manual-array",
+        "php-manual-fn-debug-zval-dump"
       ],
       "category": "memory",
       "syntax": null,
@@ -7321,7 +7803,7 @@
       "entity_id": "semantic-array-key-coercion",
       "name": "Array key coercion",
       "kind": "semantic",
-      "description": "Array keys are int or string. A decimal integer string such as \"8\" becomes the int 8 (\"08\" does not), a float is truncated, a bool becomes 0 or 1, and null becomes \"\". Keys that collide overwrite each other.",
+      "description": "Array keys are int or string. A decimal integer string such as \"8\" becomes the int 8 (\"08\" does not), a float is truncated toward zero (deprecated since 8.1 when that loses a fractional part, as 15.5 does), a bool becomes 0 or 1, and null becomes \"\" (deprecated since 8.5). Keys that collide overwrite each other.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -7335,11 +7817,12 @@
         },
         {
           "version_id": "8.1",
-          "state": "available",
+          "state": "changed",
           "evidence_refs": [
-            "php-manual-array"
+            "php-manual-array",
+            "php-migration-81-deprecated"
           ],
-          "notes": null
+          "notes": "A float key that loses a fractional part, such as 15.5, is deprecated."
         },
         {
           "version_id": "8.2",
@@ -7380,7 +7863,8 @@
         "php-manual-array",
         "php-migration-80-incompatible",
         "php-migration-83-incompatible",
-        "php-migration-85-deprecated"
+        "php-migration-85-deprecated",
+        "php-migration-81-deprecated"
       ],
       "category": "type_compatibility",
       "syntax": null,
@@ -7821,7 +8305,7 @@
             "php-manual-anonymous-functions",
             "php-migration-85-new"
           ],
-          "notes": "Closures can be used in constant expressions, such as parameter defaults and attribute arguments."
+          "notes": "Static closures (not arrow functions, and without use) and first-class callables can be used in constant expressions, such as parameter defaults and attribute arguments."
         }
       ],
       "evidence_refs": [
@@ -8045,7 +8529,7 @@
             "php-manual-anonymous-functions",
             "php-migration-85-deprecated"
           ],
-          "notes": "Invalid bindings that already emitted E_WARNING, such as binding an instance to a static closure, are also deprecated."
+          "notes": "Invalid bindings, such as binding an instance to a static closure, are deprecated: they still raise E_WARNING, whose message now says they will be an error in PHP 9."
         }
       ],
       "evidence_refs": [
@@ -8749,7 +9233,7 @@
             "php-manual-traits",
             "php-migration-85-incompatible"
           ],
-          "notes": "Traits are bound before the parent class; per the manual, a trait property or constant that the parent also declares takes precedence instead of a fatal error."
+          "notes": "Traits are bound before the parent class; per the manual, a trait property or constant that the parent also declares takes precedence instead of a fatal error; the usual inheritance rules still apply, so a different property type is still an error."
         }
       ],
       "evidence_refs": [
@@ -8997,7 +9481,7 @@
             "php-manual-object-comparison",
             "php-migration-85-new"
           ],
-          "notes": "clone is a function with an optional array of properties to set on the copy."
+          "notes": "clone is a function with an optional array of properties to set on the copy, readonly ones included, from a scope allowed to write them."
         }
       ],
       "evidence_refs": [
@@ -9326,7 +9810,7 @@
       "entity_id": "feature-exceptions",
       "name": "throw, try, catch, and finally",
       "kind": "feature",
-      "description": "throw unwinds the call stack to the first matching catch, running finally blocks on the way; an uncaught throwable goes to set_exception_handler() or ends the script. One catch can list several classes with |. finally always runs unless the script is terminated abruptly, for example by exit().",
+      "description": "throw unwinds the call stack to the first matching catch, running finally blocks on the way; an uncaught throwable goes to set_exception_handler() or ends the script. One catch can list several classes with |. finally always runs unless the script is terminated abruptly, for example by exit(). An exception can wrap the one that caused it: pass that one as the $previous constructor argument, and read it back with getPrevious().",
       "assertion_status": "documented",
       "versions": [
         {
@@ -9395,7 +9879,8 @@
         "php-manual-try-catch",
         "php-manual-finally",
         "php-manual-throw",
-        "php-migration-80-new"
+        "php-migration-80-new",
+        "php-manual-exception-construct"
       ],
       "category": "error_handling",
       "syntax": "try { ... } catch (NotFound | Forbidden $e) { ... } finally { ... }",
@@ -9555,12 +10040,13 @@
       ],
       "evidence_refs": [
         "php-manual-generators-overview",
-        "php-manual-generators-syntax"
+        "php-manual-generators-syntax",
+        "php-manual-generator-send"
       ],
       "category": "iteration",
       "syntax": "function lines($file) { foreach (file($file) as $line) { yield $line; } }",
       "grammar_reference": "https://www.php.net/manual/en/language.generators.syntax.php",
-      "semantics": "A generator is forward-only: once it has advanced past its first yield, it cannot be rewound.",
+      "semantics": "A generator is forward-only: once it has advanced past its first yield, it cannot be rewound. yield from does not reset keys, so iterator_to_array() with its default preserve_keys can overwrite values; pass false to collect them all. send() passes a value back in as the result of yield.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -9878,7 +10364,7 @@
       "category": "program_organization",
       "syntax": "namespace App\\Billing; use App\\Users\\User as Customer;",
       "grammar_reference": "https://www.php.net/manual/en/language.namespaces.php",
-      "semantics": "A global class inside a namespace is reached with a leading backslash, as in \\Exception, or imported, as in use ArrayObject;.",
+      "semantics": "A global class inside a namespace is reached with a leading backslash, as in \\Exception, or imported, as in use ArrayObject;. use function and use const import functions and constants, as in use function App\\Text\\slugify;.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -10046,7 +10532,7 @@
       "entity_id": "concept-reference-counting-gc",
       "name": "Reference counting and cycle collection",
       "kind": "concept",
-      "description": "The manual's garbage-collection pages, which describe the cycle collector PHP has had since PHP 5.3, explain memory through reference counting: a value's container (a zval) counts the names that point to it, and the value is freed when the count reaches zero. Circular references never reach zero, so a cycle collector runs when its root buffer passes a threshold; gc_collect_cycles() forces a run and zend.enable_gc turns it off.",
+      "description": "The manual's garbage-collection pages, which describe the cycle collector PHP has had since PHP 5.3, explain memory through reference counting: each string, array, or object counts the variables and references that share it, rather than each variable keeping a count, and the value is freed when the count reaches zero; integers, floats, booleans, and null are not counted at all, nor are interned strings such as literals; debug_zval_dump() shows the current counts. Circular references never reach zero, so a cycle collector runs when its root buffer passes a threshold; gc_collect_cycles() forces a run and zend.enable_gc turns it off.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -10106,7 +10592,8 @@
       ],
       "evidence_refs": [
         "php-manual-gc-refcounting",
-        "php-manual-gc-collecting-cycles"
+        "php-manual-gc-collecting-cycles",
+        "php-manual-fn-debug-zval-dump"
       ],
       "category": "memory_management",
       "syntax": null,
@@ -10123,7 +10610,7 @@
       "entity_id": "stdlib-standard",
       "name": "Standard functions",
       "kind": "library_package",
-      "description": "The functions built into every PHP build for strings, arrays, math, variable handling, files, and password hashing; the manual documents them in its Strings, Arrays, and related chapters.",
+      "description": "The functions built into every PHP build for strings, arrays, math, variable handling, files, URLs, configuration, error handling, and password hashing; the manual documents them in its Strings, Arrays, and related chapters.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -10361,11 +10848,13 @@
         },
         {
           "version_id": "8.2",
-          "state": "available",
+          "state": "changed",
           "evidence_refs": [
-            "php-manual-book-pcre"
+            "php-manual-book-pcre",
+            "php-manual-pcre-modifiers",
+            "php-migration-82-new"
           ],
-          "notes": null
+          "notes": "The n modifier (NO_AUTO_CAPTURE) makes plain groups non-capturing; named groups still capture."
         },
         {
           "version_id": "8.3",
@@ -10393,12 +10882,14 @@
         }
       ],
       "evidence_refs": [
-        "php-manual-book-pcre"
+        "php-manual-book-pcre",
+        "php-manual-pcre-modifiers",
+        "php-migration-82-new"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "Patterns and subjects are bytes unless the u modifier is used: '/^.$/' does not match 'é', which is two bytes in UTF-8, while '/^.$/u' does. With u, an invalid UTF-8 subject makes the match fail with an error: preg_match() returns false.",
       "signature": null,
       "package_id": null,
       "standard_library": true,
@@ -10980,7 +11471,7 @@
       "entity_id": "tool-php-ini",
       "name": "php.ini",
       "kind": "toolchain",
-      "description": "The primary configuration file, read when PHP starts: once for a server module, on every invocation for CGI and CLI. PHP searches the PHPRC environment variable, the working directory (not for CLI), the binary's directory, and the compiled-in path.",
+      "description": "The primary configuration file, read when PHP starts: once for a server module, on every invocation for CGI and CLI. A path given to the SAPI, such as -c for the CLI or PHPIniDir in Apache, is used first; otherwise PHP searches the PHPRC environment variable, the working directory (not for CLI), the binary's directory, and the compiled-in path, and in each it prefers php-SAPI.ini, such as php-cli.ini, over php.ini. It may then also load every .ini file in the directories named by PHP_INI_SCAN_DIR, or in the compiled-in scan directory; php --ini lists the files actually loaded.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -11025,15 +11516,19 @@
         },
         {
           "version_id": "8.5",
-          "state": "available",
+          "state": "changed",
           "evidence_refs": [
-            "php-manual-configuration-file"
+            "php-manual-configuration-file",
+            "php-manual-error-configuration",
+            "php-migration-85-new"
           ],
-          "notes": null
+          "notes": "fatal_error_backtraces, on by default, adds a backtrace to fatal errors."
         }
       ],
       "evidence_refs": [
-        "php-manual-configuration-file"
+        "php-manual-configuration-file",
+        "php-manual-error-configuration",
+        "php-migration-85-new"
       ],
       "category": "compiler_and_toolchain",
       "syntax": null,
@@ -11892,7 +12387,7 @@
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "It makes text safe for element content and for a quoted attribute value. It does not make a URL safe in href: javascript:alert(1) passes through unchanged, so check the scheme against an allow-list. Text placed inside inline JavaScript or CSS needs that language's own escaping instead.",
       "signature": "htmlspecialchars(string $string, int $flags = 11, ?string $encoding = null, bool $double_encode = true): string",
       "package_id": "stdlib-standard",
       "standard_library": true,
@@ -13112,7 +13607,7 @@
       "entity_id": "api-password-hash",
       "name": "password_hash",
       "kind": "api",
-      "description": "Creates a salted, one-way password hash with a strong algorithm (bcrypt by default); the hash includes the algorithm, cost, and salt. With bcrypt the password is truncated to 72 bytes.",
+      "description": "Creates a salted, one-way password hash with a strong algorithm (bcrypt by default); the hash includes the algorithm, cost, and salt. With bcrypt the password is truncated to 72 bytes, and a password containing a NUL byte throws ValueError.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -13394,7 +13889,7 @@
       "entity_id": "api-json-encode",
       "name": "json_encode",
       "kind": "api",
-      "description": "Returns the JSON representation of a value, or false on failure unless JSON_THROW_ON_ERROR is set; flags control escaping and formatting.",
+      "description": "Returns the JSON representation of a value, or false on failure unless JSON_THROW_ON_ERROR is set; flags control escaping and formatting. A float loses a zero fraction (10.0 becomes 10) unless JSON_PRESERVE_ZERO_FRACTION is set, and NAN or INF makes encoding fail.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -13447,7 +13942,8 @@
         }
       ],
       "evidence_refs": [
-        "php-manual-fn-json-encode"
+        "php-manual-fn-json-encode",
+        "php-manual-json-constants"
       ],
       "category": "standard_library",
       "syntax": null,
@@ -13464,7 +13960,7 @@
       "entity_id": "api-json-decode",
       "name": "json_decode",
       "kind": "api",
-      "description": "Decodes a JSON string into PHP values, objects as stdClass unless associative is true; it returns null when the JSON cannot be decoded, the same as for the JSON null.",
+      "description": "Decodes a JSON string into PHP values, objects as stdClass unless associative is true; it returns null when the JSON cannot be decoded, the same as for the JSON null; JSON_THROW_ON_ERROR (which throws JsonException) or json_last_error() tells the two apart.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -13517,7 +14013,8 @@
         }
       ],
       "evidence_refs": [
-        "php-manual-fn-json-decode"
+        "php-manual-fn-json-decode",
+        "php-manual-json-constants"
       ],
       "category": "standard_library",
       "syntax": null,
@@ -13676,7 +14173,7 @@
       "entity_id": "api-datetimeimmutable",
       "name": "DateTimeImmutable",
       "kind": "api",
-      "description": "An immutable date and time: modify(), add(), sub(), and setters return a new object and leave the original unchanged.",
+      "description": "An immutable date and time: modify(), add(), sub(), and setters return a new object and leave the original unchanged. Relative formats overflow: adding a month to 31 January gives 3 March, or 2 March in a leap year; 'last day of next month' does not.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -13950,12 +14447,14 @@
         }
       ],
       "evidence_refs": [
-        "php-manual-fn-preg-match"
+        "php-manual-fn-preg-match",
+        "php-manual-pcre-modifiers",
+        "php-manual-fn-preg-last-error-msg"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "$ also matches before a final newline, so '/^abc$/' matches \"abc\\n\"; use \\z, or the D modifier, to match only at the very end. false means an error, not no match: preg_last_error_msg() says which, such as \"Backtrack limit exhausted\".",
       "signature": "preg_match(string $pattern, string $subject, &$matches = null, int $flags = 0, int $offset = 0): int|false",
       "package_id": "stdlib-pcre",
       "standard_library": true,
@@ -14168,12 +14667,13 @@
       ],
       "evidence_refs": [
         "php-manual-class-splpriorityqueue",
-        "php-migration-84-other"
+        "php-migration-84-other",
+        "php-manual-splpriorityqueue-compare"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "Elements with equal priority come out in no particular order, not in the order they were inserted.",
       "signature": "class SplPriorityQueue implements Iterator, Traversable, Countable",
       "package_id": "stdlib-spl",
       "standard_library": true,
@@ -14463,12 +14963,13 @@
         "php-manual-class-pdo",
         "php-manual-pdo-error-handling",
         "php-migration-80-incompatible",
-        "php-migration-85-deprecated"
+        "php-migration-85-deprecated",
+        "php-manual-pdo-transactions"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "Group statements that must succeed together between beginTransaction() and commit(), and call rollBack() in the catch block so that a failure undoes them all.",
       "signature": "class PDO",
       "package_id": "stdlib-pdo",
       "standard_library": true,
@@ -14536,12 +15037,13 @@
       "evidence_refs": [
         "php-manual-class-pdostatement",
         "php-manual-pdo-prepare",
-        "php-migration-80-other"
+        "php-migration-80-other",
+        "php-manual-pdostatement-fetch"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "Placeholders bind values only: a table or column name, a keyword, or a whole list cannot be bound, so take identifiers from an allow-list and write one placeholder per value in IN (...). The default fetch mode, PDO::FETCH_BOTH, returns each column twice, by name and by number; set PDO::ATTR_DEFAULT_FETCH_MODE to PDO::FETCH_ASSOC, or pass a mode to fetch().",
       "signature": "class PDOStatement implements IteratorAggregate, Traversable",
       "package_id": "stdlib-pdo",
       "standard_library": true,
@@ -14904,7 +15406,7 @@
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "A valid result can be falsy, such as 0 from '0' with FILTER_VALIDATE_INT, so compare the result with === false.",
       "signature": "filter_var(mixed $value, int $filter = FILTER_DEFAULT, array|int $options = 0): mixed",
       "package_id": "stdlib-filter",
       "standard_library": true,
@@ -14988,7 +15490,7 @@
       "entity_id": "api-hash-equals",
       "name": "hash_equals",
       "kind": "api",
-      "description": "Compares a known string with a user-supplied one in time that does not depend on where they differ, so the comparison leaks nothing to a timing attack; strings of different length return false at once.",
+      "description": "Compares a known string with a user-supplied one in time that does not depend on where they differ, so the known string's contents do not leak through timing; strings of different length return false at once, which may reveal its length. Pass the user-supplied string second.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -15115,12 +15617,13 @@
       "evidence_refs": [
         "php-manual-class-uri-rfc3986-uri",
         "php-manual-uri-rfc3986-uri-parse",
-        "php-migration-85-new-classes"
+        "php-migration-85-new-classes",
+        "php-manual-uri-rfc3986-uri-construct"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": null,
+      "semantics": "Uri\\Rfc3986\\Uri::parse() returns null for an invalid URI, while the constructor throws Uri\\InvalidUriException.",
       "signature": "final readonly class Uri\\Rfc3986\\Uri",
       "package_id": "stdlib-uri",
       "standard_library": true,
@@ -15426,7 +15929,7 @@
       "entity_id": "concept-composer-json",
       "name": "composer.json",
       "kind": "concept",
-      "description": "A project's Composer manifest. require lists the packages the project needs, each with a version constraint; require-dev lists those needed only for development, such as testing and static analysis; and autoload says how the project's own classes are loaded. require can also name the PHP version and the extensions the project needs, such as \"php\": \">=7.4\" and \"ext-mbstring\": \"*\".",
+      "description": "A project's Composer manifest. require lists the packages the project needs, each with a version constraint; require-dev lists those needed only for development, such as testing and static analysis; and autoload says how the project's own classes are loaded. require can also name the PHP version and the extensions the project needs, such as \"php\": \">=8.5\" and \"ext-mbstring\": \"*\".",
       "assertion_status": "documented",
       "versions": [
         {
@@ -15503,7 +16006,7 @@
       "entity_id": "concept-composer-lock",
       "name": "composer.lock",
       "kind": "concept",
-      "description": "Records the exact version of every installed package. composer install installs exactly those versions, so everyone on the project gets the same dependencies; composer update fetches the newest versions that composer.json allows and rewrites the lock file. Commit composer.lock to version control, in libraries as well as applications. Trap: install warns when composer.json has changed since the lock file was last updated, and still installs the locked versions. Since Composer 2.5, a package that composer.json requires but composer.lock lacks makes install fail with an error.",
+      "description": "Records the exact version of every installed package. composer install installs exactly those versions, so everyone on the project gets the same dependencies; composer update fetches the newest versions that composer.json allows and rewrites the lock file. Commit composer.lock to version control, in libraries as well as applications, although the lock file has no effect on projects that depend on a library: they install whatever versions its constraints allow. Trap: install warns when composer.json has changed since the lock file was last updated, and still installs the locked versions. Since Composer 2.5, a package that composer.json requires but composer.lock lacks makes install fail with an error.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -15557,7 +16060,8 @@
       ],
       "evidence_refs": [
         "composer-doc-basic-usage",
-        "composer-doc-merge-conflicts"
+        "composer-doc-merge-conflicts",
+        "composer-doc-libraries"
       ],
       "category": "program_organization",
       "syntax": null,
@@ -16348,6 +16852,972 @@
       "signature": null,
       "package_id": null,
       "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-bool-conversion",
+      "name": "Conversion to bool (truthy and falsy values)",
+      "kind": "semantic",
+      "description": "When a value is used as a bool, as in if, while, or with !, these are false: false, the int 0, the floats 0.0 and -0.0, the empty string \"\" and the string \"0\", an empty array, and null, as is an internal object that overloads the conversion, such as a SimpleXML object made from an empty element without attributes. All other values are true, including -1, NAN, and the strings \"0.0\", \" \", and \"false\".",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-boolean"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-boolean"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-boolean"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-boolean"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-boolean"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-boolean",
+            "php-migration-85-incompatible"
+          ],
+          "notes": "Converting NAN to another type, bool included, now emits a warning; it is still true."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-boolean",
+        "php-migration-85-incompatible"
+      ],
+      "category": "type_compatibility",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Only the exact string \"0\" is false among non-empty strings, so a value read from a form or a file can be true while it reads as zero. When the difference matters, compare with === against the value you mean, such as === '' or === null, instead of relying on the conversion.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-array-comparison",
+      "name": "Comparing arrays with == and ===",
+      "kind": "semantic",
+      "description": "$a == $b is true when both arrays have the same key/value pairs, compared loosely and in any order; $a === $b also requires the same order and the same types. != and <> negate ==, and !== negates ===.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array-operators"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array-operators"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array-operators"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array-operators"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array-operators"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-array-operators"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-array-operators"
+      ],
+      "category": "composite_type",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "['a' => 1, 'b' => 2] == ['b' => 2, 'a' => 1] is true but === is false, and ['1'] == [1] is true. $a + $b is a union, not a merge: for a key in both arrays it keeps the left-hand element.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-typed-properties",
+      "name": "Typed properties",
+      "kind": "semantic",
+      "description": "Since PHP 7.4 a property can declare a type: any type except void, never, and callable. Assigning to it is checked like passing an argument of that type: coerced in the default mode, and a TypeError for the wrong scalar type under declare(strict_types=1).",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-properties",
+            "php-manual-type-declarations"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-properties",
+        "php-manual-type-declarations"
+      ],
+      "category": "type_system",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "A typed property with no default starts uninitialized, not null: reading it before it is assigned throws Error, while an untyped property reads as null. Declare a nullable type with = null when null is a valid starting value.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-set-error-handler",
+      "name": "set_error_handler",
+      "kind": "api",
+      "description": "Sets a function to handle warnings, notices, and deprecations instead of the standard handler, and returns the previous handler. The callback receives the error level, message, file, and line; returning false passes the error on to the standard handler.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-set-error-handler",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "The errcontext argument is no longer passed to the callback."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-set-error-handler",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "A common use throws new ErrorException($message, 0, $level, $file, $line) from the callback, so a warning becomes an exception the caller can catch. E_ERROR, E_PARSE, E_CORE_ERROR, E_CORE_WARNING, E_COMPILE_ERROR, and E_COMPILE_WARNING cannot be handled this way. The callback is called even for an error silenced with @, so check error_reporting() & $level first.",
+      "signature": "set_error_handler(?callable $callback, int $error_levels = E_ALL)",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-psr-20",
+      "name": "PSR-20: Clock",
+      "kind": "concept",
+      "description": "Psr\\Clock\\ClockInterface, in the psr/clock package, has one method, now(), which must return the current time as a \\DateTimeImmutable. Code that asks a clock for the time instead of calling new DateTimeImmutable() can be given a fixed clock in tests.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta",
+            "packagist-psr-clock"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta",
+            "packagist-psr-clock"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta",
+            "packagist-psr-clock"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta",
+            "packagist-psr-clock"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta",
+            "packagist-psr-clock"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-fig-psr-20",
+            "php-fig-psr-20-meta",
+            "packagist-psr-clock"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-fig-psr-20",
+        "php-fig-psr-20-meta",
+        "packagist-psr-clock"
+      ],
+      "category": "abstraction",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The time zone of the returned value is left to the implementation.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-datetimezone",
+      "name": "DateTimeZone",
+      "kind": "api",
+      "description": "A time zone, such as new DateTimeZone('Europe/Paris') or 'UTC'. Every date object has one: a date created without a zone takes the default, set by date_default_timezone_set() or else the date.timezone ini setting, and UTC if neither is set.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get",
+            "php-migration-83-incompatible"
+          ],
+          "notes": "An unknown zone throws DateInvalidTimeZoneException instead of a generic Exception."
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get"
+          ],
+          "notes": "The class constants are typed."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-datetimezone",
+            "php-manual-datetimezone-construct",
+            "php-manual-fn-date-default-timezone-get"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-datetimezone",
+        "php-manual-datetimezone-construct",
+        "php-manual-fn-date-default-timezone-get",
+        "php-migration-83-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "setTimezone() shows the same instant in another zone; it does not change the instant. Adding days or months, with modify('+1 day') or an interval such as P1D, follows the zone's wall-clock rules, so across a daylight-saving change a day is not always 24 hours, while an interval of hours such as PT24H adds elapsed time. An unknown zone name throws DateInvalidTimeZoneException.",
+      "signature": "class DateTimeZone",
+      "package_id": "stdlib-date",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-preg-quote",
+      "name": "preg_quote",
+      "kind": "api",
+      "description": "Escapes the characters that are special in a regular expression, . \\ + * ? [ ^ ] $ ( ) { } = ! < > | : - #, so that user input can be matched literally.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-quote"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-quote"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-quote"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-quote"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-quote"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-quote"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-quote"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The pattern delimiter is not escaped unless it is passed as the second argument, so pass the delimiter you use, as in preg_quote($input, '/').",
+      "signature": "preg_quote(string $str, ?string $delimiter = null): string",
+      "package_id": "stdlib-pcre",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-preg-replace",
+      "name": "preg_replace",
+      "kind": "api",
+      "description": "Replaces matches of a pattern. In the replacement, $0 is the whole match and $1 to $99 are the numbered groups; ${1} separates a group number from a digit that follows it.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-replace"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-replace"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It returns the subject unchanged when nothing matches, and null when an error occurs, such as an exhausted backtrack limit. Named groups cannot be referenced in the replacement string; use preg_replace_callback() for them.",
+      "signature": "preg_replace(array|string $pattern, array|string $replacement, array|string $subject, int $limit = -1, &$count = null): array|string|null",
+      "package_id": "stdlib-pcre",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-preg-match-all",
+      "name": "preg_match_all",
+      "kind": "api",
+      "description": "Finds every match of a pattern and returns how many there were (possibly 0), or false on failure.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match-all"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match-all"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match-all"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match-all"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match-all"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-match-all"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-match-all"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "By default (PREG_PATTERN_ORDER) $matches[0] lists every full match and $matches[1] every first group; PREG_SET_ORDER instead gives one array per match.",
+      "signature": "preg_match_all(string $pattern, string $subject, &$matches = null, int $flags = 0, int $offset = 0): int|false",
+      "package_id": "stdlib-pcre",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-preg-split",
+      "name": "preg_split",
+      "kind": "api",
+      "description": "Splits a string where a pattern matches and returns the pieces, or false on failure. A limit of -1 or 0 means no limit.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-split"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-split"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-split"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-split"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-split"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-preg-split"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-split"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Empty pieces are kept unless PREG_SPLIT_NO_EMPTY is set, and PREG_SPLIT_DELIM_CAPTURE also returns the delimiter's groups. For a fixed separator, explode() is simpler and faster.",
+      "signature": "preg_split(string $pattern, string $subject, int $limit = -1, int $flags = 0): array|false",
+      "package_id": "stdlib-pcre",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-parse-url",
+      "name": "parse_url",
+      "kind": "api",
+      "description": "Splits a URL into its parts (scheme, host, port, user, pass, path, query, fragment), or returns one part when a PHP_URL_* constant is passed, and null if that part is absent.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-parse-url",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "An empty query or fragment (a trailing ? or #) is \"\" rather than null."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-parse-url"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-parse-url"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-parse-url"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-parse-url"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-parse-url"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-parse-url",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It follows neither RFC 3986 nor the WHATWG URL Standard and gives wrong results for relative or malformed URLs, so it does not validate a URL; it returns false only for seriously malformed ones. The manual recommends Uri\\Rfc3986\\Uri or Uri\\WhatWg\\Url for new code.",
+      "signature": "parse_url(string $url, int $component = -1): array|string|int|false|null",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-error-display-settings",
+      "name": "Displaying and logging errors",
+      "kind": "semantic",
+      "description": "error_reporting chooses which errors are reported (E_ALL by default), display_errors whether they are printed with the output (On, Off, or stderr), and log_errors whether they are written to the log named by error_log.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-error-configuration"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-error-configuration",
+            "php-migration-85-new"
+          ],
+          "notes": "fatal_error_backtraces, on by default, adds a backtrace to fatal errors."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-error-configuration",
+        "php-migration-85-new"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Display errors while developing and log them, without displaying them, in production: printed errors can reveal paths and data. The bundled php.ini-development turns display_errors on and php.ini-production turns it off.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-ini-get",
+      "name": "ini_get",
+      "kind": "api",
+      "description": "ini_get() returns a setting's value as a string, or false if there is no such setting; ini_set() changes a setting for the rest of the script and returns the old value, or false on failure.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-set"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-set"
+          ],
+          "notes": "ini_set() accepts any scalar value, null included; before, only strings."
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-set",
+            "php-manual-fn-ini-parse-quantity",
+            "php-migration-82-new-functions"
+          ],
+          "notes": "ini_parse_quantity() is added."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-set"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-set"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-ini-get",
+            "php-manual-fn-ini-set"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-ini-get",
+        "php-manual-fn-ini-set",
+        "php-manual-fn-ini-parse-quantity",
+        "php-migration-82-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Values come back as they were written: a boolean setting is usually \"1\", \"0\", or \"\", but after ini_set() it is the text that was set, such as \"On\", and a size such as \"128M\" stays a string, so (int) '1G' is 1. ini_parse_quantity() converts the shorthand to bytes. Not every setting can be changed with ini_set(), and since the old value may be \"0\" or \"\", compare its result with === false.",
+      "signature": "ini_get(string $option): string|false",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
@@ -18453,6 +19923,263 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "Visibility applies to the properties, methods, and constants a class declares."
+    },
+    {
+      "source_id": "semantic-bool-conversion",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-boolean"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Using a value as a bool applies the conversion; comparing it with === does not."
+    },
+    {
+      "source_id": "semantic-array-comparison",
+      "target_id": "semantic-equality-identity",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-array-operators"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Array == compares the elements loosely and === strictly, by the same rules as for scalars."
+    },
+    {
+      "source_id": "semantic-typed-properties",
+      "target_id": "feature-strict-types",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-properties",
+        "php-manual-type-declarations"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A property type is a type declaration, checked under the file's typing mode."
+    },
+    {
+      "source_id": "api-set-error-handler",
+      "target_id": "feature-exceptions",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-set-error-handler"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A handler that throws ErrorException turns warnings into exceptions."
+    },
+    {
+      "source_id": "concept-psr-20",
+      "target_id": "api-datetimeimmutable",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-fig-psr-20"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "ClockInterface::now() returns a \\DateTimeImmutable."
+    },
+    {
+      "source_id": "api-datetimezone",
+      "target_id": "api-datetimeimmutable",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-datetimezone",
+        "php-manual-fn-date-default-timezone-get"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Every DateTimeImmutable has a DateTimeZone, the default one when none is given."
+    },
+    {
+      "source_id": "api-preg-quote",
+      "target_id": "api-preg-match",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-quote"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "preg_quote escapes text so it can be put into a pattern for preg_match and the other preg functions."
+    },
+    {
+      "source_id": "api-preg-replace",
+      "target_id": "api-preg-match",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-replace"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "preg_replace uses the same patterns and groups as preg_match."
+    },
+    {
+      "source_id": "api-preg-match-all",
+      "target_id": "api-preg-match",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-match-all"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "preg_match stops at the first match; preg_match_all finds them all."
+    },
+    {
+      "source_id": "api-preg-split",
+      "target_id": "api-explode",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-preg-split"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "explode splits on a fixed string; preg_split on a pattern."
+    },
+    {
+      "source_id": "api-parse-url",
+      "target_id": "api-uri-rfc3986-uri",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-parse-url"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The manual recommends Uri\\Rfc3986\\Uri, which follows RFC 3986, over parse_url for new code."
+    },
+    {
+      "source_id": "semantic-error-display-settings",
+      "target_id": "tool-php-ini",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-error-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The error settings are php.ini directives, also changeable at run time."
+    },
+    {
+      "source_id": "api-ini-get",
+      "target_id": "tool-php-ini",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-ini-get"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "ini_get reads, and ini_set changes, the settings php.ini sets."
     }
   ],
   "changes": [
@@ -19872,7 +21599,7 @@
       "target_version": "8.5",
       "affected_entity": "feature-closures",
       "change_type": "modified",
-      "description": "Closures can be used in constant expressions: parameter and property defaults, attribute arguments, and constants.",
+      "description": "Static closures (not arrow functions, and without use) can be used in constant expressions: parameter and property defaults, attribute arguments, and constants.",
       "technical_impact": "Extends an existing language feature.",
       "compatibility_impact": "Backward compatible for existing code.",
       "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
@@ -21497,6 +23224,140 @@
         "php-migration-84-new"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-bool-conversion-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-bool-conversion",
+      "change_type": "behavior_changed",
+      "description": "Converting NAN to another type, including bool, emits a warning.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.5 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-migration-85-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-set-error-handler-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-set-error-handler",
+      "change_type": "behavior_changed",
+      "description": "The errcontext argument is no longer passed to the error handler.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-set-error-handler",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-api-datetimezone-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-datetimezone",
+      "change_type": "behavior_changed",
+      "description": "An unknown time zone throws DateInvalidTimeZoneException instead of a generic Exception.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-datetimezone-construct",
+        "php-migration-83-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-api-parse-url-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-parse-url",
+      "change_type": "behavior_changed",
+      "description": "An empty query or fragment is returned as \"\" and an absent one as null; before, both were null.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-parse-url",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-api-ini-get-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "api-ini-get",
+      "change_type": "modified",
+      "description": "ini_parse_quantity is added, to convert a shorthand such as \"128M\" from ini_get() to bytes.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-manual-fn-ini-parse-quantity",
+        "php-migration-82-new-functions"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-array-key-coercion-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "semantic-array-key-coercion",
+      "change_type": "deprecated",
+      "description": "Using a float key that loses a fractional part, such as 15.5, is deprecated; 15.0 is still fine.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.1, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-81-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-stdlib-pcre-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "stdlib-pcre",
+      "change_type": "modified",
+      "description": "The n (NO_AUTO_CAPTURE) modifier is added: plain groups do not capture, named groups do.",
+      "technical_impact": "Extends an existing standard-library function, class, or extension.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.2 or later.",
+      "evidence_refs": [
+        "php-manual-pcre-modifiers",
+        "php-migration-82-new"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-error-display-settings-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-error-display-settings",
+      "change_type": "modified",
+      "description": "Fatal errors include a backtrace, controlled by the new fatal_error_backtraces setting (on by default).",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-error-configuration",
+        "php-migration-85-new"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -21702,10 +23563,10 @@
       "example_id": "example-feature-loops",
       "version_id": "8.5",
       "related_entity": "feature-loops",
-      "purpose": "Show while, do-while, for, foreach with keys, and break 2 and continue. Trap: a do-while body runs once even when the condition starts false.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$i = 0;\nwhile ($i < 3) {\n    echo $i++;\n}\necho PHP_EOL;\n\n$j = 10;\ndo {\n    echo \"ran once with $j\", PHP_EOL;\n} while ($j < 5);\n\nfor ($k = 0; $k < 10; $k++) {\n    if ($k % 2 === 1) {\n        continue;\n    }\n    echo $k;\n}\necho PHP_EOL;\n\nforeach (['apple' => 3, 'pear' => 5] as $fruit => $count) {\n    echo \"$fruit: $count\", PHP_EOL;\n}\n\nforeach ([[1, 2], [3, 4]] as $row) {\n    foreach ($row as $cell) {\n        if ($cell === 3) {\n            break 2;\n        }\n        echo $cell;\n    }\n}\necho PHP_EOL;\n// Output:\n// 012\n// ran once with 10\n// 02468\n// apple: 3\n// pear: 5\n// 12\n",
-      "expected_behavior": "while checks first; do-while runs its body once before checking; continue skips odd numbers; foreach gives keys and values; break 2 leaves both loops at 3.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-basics-0.6.0.md).",
+      "purpose": "Show while, do-while, for, foreach with keys, and break 2 and continue. Traps: a do-while body runs once even when the condition starts false, and foreach over a value that is not an array or object warns and skips the loop.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$i = 0;\nwhile ($i < 3) {\n    echo $i++;\n}\necho PHP_EOL;\n\n$j = 10;\ndo {\n    echo \"ran once with $j\", PHP_EOL;\n} while ($j < 5);\n\nfor ($k = 0; $k < 10; $k++) {\n    if ($k % 2 === 1) {\n        continue;\n    }\n    echo $k;\n}\necho PHP_EOL;\n\nforeach (['apple' => 3, 'pear' => 5] as $fruit => $count) {\n    echo \"$fruit: $count\", PHP_EOL;\n}\n\nforeach ([[1, 2], [3, 4]] as $row) {\n    foreach ($row as $cell) {\n        if ($cell === 3) {\n            break 2;\n        }\n        echo $cell;\n    }\n}\necho PHP_EOL;\n\n$notAList = 5;\nforeach ($notAList as $item) {\n    echo 'never', PHP_EOL;\n}\necho 'after', PHP_EOL;\n// Output:\n// 012\n// ran once with 10\n// 02468\n// apple: 3\n// pear: 5\n// 12\n// Warning: foreach() argument must be of type array|object, int given\n// after\n",
+      "expected_behavior": "Runs each loop form, stops both loops at 3, and warns and skips the foreach over an int.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -21983,17 +23844,18 @@
       "example_id": "example-semantic-numeric-strings",
       "version_id": "8.5",
       "related_entity": "semantic-numeric-strings",
-      "purpose": "Show numeric-string comparison and arithmetic. Traps: \"10\" == \"1e1\" is true, 0 == \"a\" is false since PHP 8.0, a leading-numeric string warns, and a non-numeric string throws.",
-      "code": "<?php\n// No strict_types: this example is about string-to-number conversion.\n\nvar_dump('10' == '1e1');\nvar_dump(100 == '1e2');\nvar_dump('1' == '01');\nvar_dump(0 == 'a');\nvar_dump('42 ' == 42);\nvar_dump(is_numeric('42 '));\n\nvar_dump('10 apples' + 5);\n\ntry {\n    var_dump('apples' + 5);\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// bool(true)\n// bool(true)\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(true)\n// Warning: A non-numeric value encountered\n// int(15)\n// Unsupported operand types: string + int\n",
-      "expected_behavior": "Numeric strings compare numerically, so \"10\" equals \"1e1\" and \"1\" equals \"01\"; 0 and \"a\" compare as strings and differ; trailing whitespace is allowed; the leading-numeric \"10 apples\" is used as 10 with a warning; the non-numeric \"apples\" throws TypeError.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "purpose": "Show numeric-string comparison and arithmetic. Traps: \"10\" == \"1e1\" is true, 0 == \"a\" is false since PHP 8.0, a leading-numeric string warns in arithmetic while an (int) cast takes its prefix silently, and a non-numeric string throws.",
+      "code": "<?php\n// No strict_types: this example is about string-to-number conversion.\n\nvar_dump('10' == '1e1');\nvar_dump(100 == '1e2');\nvar_dump('1' == '01');\nvar_dump(0 == 'a');\nvar_dump('42 ' == 42);\nvar_dump(is_numeric('42 '));\n\nvar_dump('10 apples' + 5);\nvar_dump((int) '10 apples', (int) 'apples');\n\ntry {\n    var_dump('apples' + 5);\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n// Output:\n// bool(true)\n// bool(true)\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(true)\n// Warning: A non-numeric value encountered\n// int(15)\n// int(10)\n// int(0)\n// Unsupported operand types: string + int\n",
+      "expected_behavior": "Compares numeric strings as numbers, warns for the leading-numeric sum, casts without a warning, and throws for the non-numeric sum.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
       "license": "CC-BY-4.0",
       "evidence_refs": [
         "php-examples-8514",
-        "php-manual-numeric-strings"
+        "php-manual-numeric-strings",
+        "php-manual-integer"
       ]
     },
     {
@@ -22070,10 +23932,10 @@
       "example_id": "example-semantic-copy-on-write",
       "version_id": "8.5",
       "related_entity": "semantic-copy-on-write",
-      "purpose": "Show value semantics: assigning an array copies it, while assigning an object copies the identifier, so both variables use the same object until it is cloned.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$list = [1, 2];\n$other = $list;\n$other[] = 3;\necho count($list), ' ', count($other), PHP_EOL;\n\n$object = new ArrayObject([1, 2]);\n$same = $object;\n$same[] = 3;\necho count($object), PHP_EOL;\n\n$independent = clone $object;\n$independent[] = 4;\necho count($object), ' ', count($independent), PHP_EOL;\n// Output:\n// 2 3\n// 3\n// 3 4\n",
-      "expected_behavior": "Appending to the copied array leaves the original with 2 elements; appending through the second object variable changes the one shared object; a clone is independent.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "purpose": "Show value semantics: assigning an array copies it, while assigning an object copies the identifier, so both variables use the same object until it is cloned. debug_zval_dump() shows that the count is on the value, and that an int and a literal string are not counted.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$list = [1, 2];\n$other = $list;\n$other[] = 3;\necho count($list), ' ', count($other), PHP_EOL;\n\n$object = new ArrayObject([1, 2]);\n$same = $object;\n$same[] = 3;\necho count($object), PHP_EOL;\n\n$independent = clone $object;\n$independent[] = 4;\necho count($object), ' ', count($independent), PHP_EOL;\n\n$built = str_repeat('ab', 2);\n$shared = $built;\ndebug_zval_dump($built);\ndebug_zval_dump(42, 'literal');\n// Output:\n// 2 3\n// 3\n// 3 4\n// string(4) \"abab\" refcount(3)\n// int(42)\n// string(7) \"literal\" interned\n",
+      "expected_behavior": "The array copy grows on its own, the object is shared until cloned, the built string shows its count, and the int and the literal show none.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -22081,7 +23943,9 @@
       "evidence_refs": [
         "php-examples-8514",
         "php-manual-array",
-        "php-manual-object-references"
+        "php-manual-object-references",
+        "php-manual-assignment",
+        "php-manual-fn-debug-zval-dump"
       ]
     },
     {
@@ -22363,17 +24227,18 @@
       "example_id": "example-feature-closures",
       "version_id": "8.5",
       "related_entity": "feature-closures",
-      "purpose": "Show a closure capturing an outer variable with use. Trap: use copies the value when the closure is created, so later changes are not seen unless it is captured by reference.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$rate = 2;\n$byValue = function (int $n) use ($rate): int {\n    return $n * $rate;\n};\n$byReference = function (int $n) use (&$rate): int {\n    return $n * $rate;\n};\n\n$rate = 10;\necho $byValue(3), PHP_EOL;\necho $byReference(3), PHP_EOL;\n\n$counter = 0;\n$increment = function () use (&$counter): void {\n    $counter++;\n};\n$increment();\n$increment();\necho $counter, PHP_EOL;\necho get_class($byValue), PHP_EOL;\n// Output:\n// 6\n// 30\n// 2\n// Closure\n",
-      "expected_behavior": "The by-value closure keeps the rate 2 it captured; the by-reference closure sees the later 10; a by-reference capture lets the closure change $counter; a closure is a Closure object.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-relationships-examples-0.2.0.md).",
+      "purpose": "Show a closure capturing an outer variable with use. Trap: use copies the value when the closure is created, so later changes are not seen unless it is captured by reference. Note: since PHP 8.5 a closure can be a parameter default; it must be static.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$rate = 2;\n$byValue = function (int $n) use ($rate): int {\n    return $n * $rate;\n};\n$byReference = function (int $n) use (&$rate): int {\n    return $n * $rate;\n};\n\n$rate = 10;\necho $byValue(3), PHP_EOL;\necho $byReference(3), PHP_EOL;\n\n$counter = 0;\n$increment = function () use (&$counter): void {\n    $counter++;\n};\n$increment();\n$increment();\necho $counter, PHP_EOL;\necho get_class($byValue), PHP_EOL;\n\nfunction apply(int $n, Closure $f = static function (int $x): int { return $x * 2; }): int\n{\n    return $f($n);\n}\necho apply(4), PHP_EOL;\n// Output:\n// 6\n// 30\n// 2\n// Closure\n// 8\n",
+      "expected_behavior": "The by-value closure keeps 2, the by-reference one sees 10, the counter reaches 2, and the static closure default doubles 4.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
       "license": "CC-BY-4.0",
       "evidence_refs": [
         "php-examples-8514",
-        "php-manual-anonymous-functions"
+        "php-manual-anonymous-functions",
+        "php-migration-85-new"
       ]
     },
     {
@@ -23054,10 +24919,10 @@
       "example_id": "example-api-htmlspecialchars",
       "version_id": "8.5",
       "related_entity": "api-htmlspecialchars",
-      "purpose": "Show htmlspecialchars escaping markup, including single quotes by default since PHP 8.1. Trap: escaping already-escaped text encodes the & again unless double_encode is false.",
-      "code": "<?php\ndeclare(strict_types=1);\n\necho htmlspecialchars(\"<a href='x'>Tom & Jerry</a>\"), PHP_EOL;\necho htmlspecialchars('&amp;'), PHP_EOL;\necho htmlspecialchars('&amp;', double_encode: false), PHP_EOL;\n// Output:\n// &lt;a href=&#039;x&#039;&gt;Tom &amp; Jerry&lt;/a&gt;\n// &amp;amp;\n// &amp;\n",
-      "expected_behavior": "Escapes the tags, quotes, and ampersand; escapes &amp; a second time by default; and leaves it with double_encode false.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "purpose": "Show htmlspecialchars escaping markup, including single quotes by default since PHP 8.1. Trap: escaping already-escaped text encodes the & again unless double_encode is false. Note: a javascript: URL passes through unchanged, so escaping does not make a URL safe in href.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho htmlspecialchars(\"<a href='x'>Tom & Jerry</a>\"), PHP_EOL;\necho htmlspecialchars('&amp;'), PHP_EOL;\necho htmlspecialchars('&amp;', double_encode: false), PHP_EOL;\necho htmlspecialchars('javascript:alert(1)'), PHP_EOL;\n// Output:\n// &lt;a href=&#039;x&#039;&gt;Tom &amp; Jerry&lt;/a&gt;\n// &amp;amp;\n// &amp;\n// javascript:alert(1)\n",
+      "expected_behavior": "Escapes the markup and quotes, double-encodes & unless told not to, and leaves the javascript: URL as it was.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -23360,10 +25225,10 @@
       "example_id": "example-api-password-hash",
       "version_id": "8.5",
       "related_entity": "api-password-hash",
-      "purpose": "Show password_hash producing a bcrypt hash with the default cost of 12 since PHP 8.4. Trap: bcrypt uses only the first 72 bytes, so two passwords that differ after byte 72 verify against the same hash.",
-      "code": "<?php\ndeclare(strict_types=1);\n\n$hash = password_hash('correct horse', PASSWORD_DEFAULT);\nvar_dump(str_starts_with($hash, '$2y$'));\nvar_dump(password_get_info($hash)['options']['cost']);\n$long = str_repeat('a', 72);\n$truncated = password_hash($long . 'first', PASSWORD_BCRYPT);\nvar_dump(password_verify($long . 'second', $truncated));\n// Output:\n// bool(true)\n// int(12)\n// bool(true)\n",
-      "expected_behavior": "Produces a $2y$ bcrypt hash with cost 12, and a password that differs only after byte 72 still verifies.",
-      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-knowledge-stdlib-0.3.0.md).",
+      "purpose": "Show password_hash producing a bcrypt hash with the default cost of 12 since PHP 8.4. Trap: bcrypt uses only the first 72 bytes, so two passwords that differ after byte 72 verify against the same hash. Note: a password with a NUL byte throws ValueError.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$hash = password_hash('correct horse', PASSWORD_DEFAULT);\nvar_dump(str_starts_with($hash, '$2y$'));\nvar_dump(password_get_info($hash)['options']['cost']);\n$long = str_repeat('a', 72);\n$truncated = password_hash($long . 'first', PASSWORD_BCRYPT);\nvar_dump(password_verify($long . 'second', $truncated));\ntry {\n    password_hash(\"pass\\0word\", PASSWORD_BCRYPT);\n} catch (ValueError $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// bool(true)\n// int(12)\n// bool(true)\n// ValueError\n",
+      "expected_behavior": "The hash is bcrypt with cost 12, the two long passwords verify alike, and the NUL byte throws ValueError.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
       "ownership": "OpenApprentice contributors",
       "verification_status": "passed",
       "test_reference": "plugins/php/tests/test_php_example_runs.py",
@@ -23831,6 +25696,216 @@
         "php-examples-8514",
         "php-manual-class-uri-rfc3986-uri"
       ]
+    },
+    {
+      "example_id": "example-semantic-bool-conversion",
+      "version_id": "8.5",
+      "related_entity": "semantic-bool-conversion",
+      "purpose": "Show which values convert to false. Trap: among non-empty strings only \"0\" is false, so \"0.0\", \" \", and \"false\" are true.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nforeach ([false, 0, 0.0, -0.0, '', '0', [], null, '0.0', ' ', 'false', -1] as $value) {\n    echo var_export($value, true), ' is ', $value ? 'true' : 'false', PHP_EOL;\n}\n// Output:\n// false is false\n// 0 is false\n// 0.0 is false\n// -0.0 is false\n// '' is false\n// '0' is false\n// array (\n// ) is false\n// NULL is false\n// '0.0' is true\n// ' ' is true\n// 'false' is true\n// -1 is true\n",
+      "expected_behavior": "Prints each value with its truth value: the eight falsy values first, then four truthy values that look empty or zero.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-boolean"
+      ]
+    },
+    {
+      "example_id": "example-semantic-array-comparison",
+      "version_id": "8.5",
+      "related_entity": "semantic-array-comparison",
+      "purpose": "Compare arrays with == and ===. Trap: == ignores key order and compares values loosely; === does not; + keeps the left-hand element for a shared key.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$a = ['a' => 1, 'b' => 2];\n$b = ['b' => 2, 'a' => 1];\nvar_dump($a == $b, $a === $b);\nvar_dump(['1'] == [1], ['1'] === [1]);\nvar_dump(['a' => 1] + ['a' => 2, 'b' => 3]);\n// Output:\n// bool(true)\n// bool(false)\n// bool(true)\n// bool(false)\n// array(2) {\n//   [\"a\"]=>\n//   int(1)\n//   [\"b\"]=>\n//   int(3)\n// }\n",
+      "expected_behavior": "== is true and === false for the reordered and the string/int arrays, and the union keeps a => 1 from the left.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-array-operators"
+      ]
+    },
+    {
+      "example_id": "example-semantic-typed-properties",
+      "version_id": "8.5",
+      "related_entity": "semantic-typed-properties",
+      "purpose": "Show a typed property. Traps: reading it before assignment throws Error instead of giving null, and under strict_types a string is not converted to int.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfinal class Order\n{\n    public int $quantity;\n    public ?string $note = null;\n}\n\n$order = new Order();\ntry {\n    echo $order->quantity;\n} catch (Error $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\ntry {\n    $order->quantity = '3';\n} catch (TypeError $e) {\n    echo $e->getMessage(), PHP_EOL;\n}\n$order->quantity = 3;\nvar_dump($order->quantity, $order->note);\n// Output:\n// Typed property Order::$quantity must not be accessed before initialization\n// Cannot assign string to property Order::$quantity of type int\n// int(3)\n// NULL\n",
+      "expected_behavior": "The uninitialized read throws Error, the string assignment throws TypeError, and the nullable property with a default reads as null.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-properties",
+        "php-manual-type-declarations"
+      ]
+    },
+    {
+      "example_id": "example-api-set-error-handler",
+      "version_id": "8.5",
+      "related_entity": "api-set-error-handler",
+      "purpose": "Turn warnings into exceptions with set_error_handler. Trap: the handler is called even for an error silenced with @, so check error_reporting() first, as the PHP 8.0 migration guide advises. Note: @ binds tighter than ??, so @$a['k'] ?? 'x' still raises the warning that ?? alone would avoid.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nset_error_handler(function (int $level, string $message, string $file, int $line): bool {\n    if (!(error_reporting() & $level)) {\n        echo \"silenced: $message\", PHP_EOL;\n        return false;\n    }\n    throw new ErrorException($message, 0, $level, $file, $line);\n});\n\n$prices = [];\necho @$prices['tea'] ?? 'none', PHP_EOL;\ntry {\n    echo $prices['tea'];\n} catch (ErrorException $e) {\n    echo get_class($e), ': ', $e->getMessage(), PHP_EOL;\n    var_dump($e->getSeverity() === E_WARNING);\n}\n// Output:\n// silenced: Undefined array key \"tea\"\n// none\n// ErrorException: Undefined array key \"tea\"\n// bool(true)\n",
+      "expected_behavior": "The silenced read still reaches the handler, which lets it pass; the plain read is turned into an ErrorException with severity E_WARNING.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-set-error-handler",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "example_id": "example-api-datetimezone",
+      "version_id": "8.5",
+      "related_entity": "api-datetimezone",
+      "purpose": "Show time zones. Traps: setTimezone() keeps the same instant, and an unknown zone name throws DateInvalidTimeZoneException.",
+      "code": "<?php\ndeclare(strict_types=1);\n\ndate_default_timezone_set('UTC');\n$paris = new DateTimeImmutable('2026-03-29 00:30', new DateTimeZone('Europe/Paris'));\necho $paris->format('c'), PHP_EOL;\necho $paris->setTimezone(new DateTimeZone('UTC'))->format('c'), PHP_EOL;\necho (new DateTimeImmutable('2026-03-29 00:30'))->getTimezone()->getName(), PHP_EOL;\ntry {\n    new DateTimeZone('Mars/Base');\n} catch (DateInvalidTimeZoneException $e) {\n    echo get_class($e), PHP_EOL;\n}\n// Output:\n// 2026-03-29T00:30:00+01:00\n// 2026-03-28T23:30:00+00:00\n// UTC\n// DateInvalidTimeZoneException\n",
+      "expected_behavior": "The Paris time is shown in UTC as the same instant, a date without a zone takes the default, and an unknown zone throws.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-datetimezone",
+        "php-manual-datetimezone-construct",
+        "php-manual-fn-date-default-timezone-get"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-quote",
+      "version_id": "8.5",
+      "related_entity": "api-preg-quote",
+      "purpose": "Escape user input for a pattern. Trap: the delimiter is escaped only when it is passed as the second argument.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$input = '1.5*2/3?';\necho preg_quote($input), PHP_EOL;\necho preg_quote($input, '/'), PHP_EOL;\nvar_dump(preg_match('/^' . preg_quote($input, '/') . '$/', '1.5*2/3?'));\nvar_dump(preg_match('/^' . preg_quote($input, '/') . '$/', '1x5*2/3'));\n// Output:\n// 1\\.5\\*2/3\\?\n// 1\\.5\\*2\\/3\\?\n// int(1)\n// int(0)\n",
+      "expected_behavior": "Without the delimiter argument the / stays unescaped; the quoted pattern matches the input literally and nothing else.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-quote"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-replace",
+      "version_id": "8.5",
+      "related_entity": "api-preg-replace",
+      "purpose": "Replace with group references. Trap: ${1} is needed when a digit follows the group number, and null means an error.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho preg_replace('/(\\w+) (\\w+)/', '$2 $1', 'hello world'), PHP_EOL;\necho preg_replace('/(\\d+)/', '${1}0', 'room 4'), PHP_EOL;\necho preg_replace('/x/', 'y', 'abc'), PHP_EOL;\n// Output:\n// world hello\n// room 40\n// abc\n",
+      "expected_behavior": "Swaps the two words, appends a literal 0 after group 1, and returns the subject unchanged when nothing matches.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-replace"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-match-all",
+      "version_id": "8.5",
+      "related_entity": "api-preg-match-all",
+      "purpose": "Find every match. Trap: by default $matches is grouped by pattern part, not by match; PREG_SET_ORDER groups it per match.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(preg_match_all('/(\\w)(\\d)/', 'a1 b2', $byPart));\necho json_encode($byPart), PHP_EOL;\npreg_match_all('/(\\w)(\\d)/', 'a1 b2', $byMatch, PREG_SET_ORDER);\necho json_encode($byMatch), PHP_EOL;\nvar_dump(preg_match_all('/z/', 'abc'));\n// Output:\n// int(2)\n// [[\"a1\",\"b2\"],[\"a\",\"b\"],[\"1\",\"2\"]]\n// [[\"a1\",\"a\",\"1\"],[\"b2\",\"b\",\"2\"]]\n// int(0)\n",
+      "expected_behavior": "Counts two matches, shows both orderings of the same groups, and returns 0 when there is no match.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-match-all"
+      ]
+    },
+    {
+      "example_id": "example-api-preg-split",
+      "version_id": "8.5",
+      "related_entity": "api-preg-split",
+      "purpose": "Split on a pattern. Trap: empty pieces are kept unless PREG_SPLIT_NO_EMPTY is set.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho json_encode(preg_split('/\\s*,\\s*/', 'a, b,,c')), PHP_EOL;\necho json_encode(preg_split('/\\s*,\\s*/', 'a, b,,c', -1, PREG_SPLIT_NO_EMPTY)), PHP_EOL;\necho json_encode(preg_split('/(-)/', 'a-b', -1, PREG_SPLIT_DELIM_CAPTURE)), PHP_EOL;\n// Output:\n// [\"a\",\"b\",\"\",\"c\"]\n// [\"a\",\"b\",\"c\"]\n// [\"a\",\"-\",\"b\"]\n",
+      "expected_behavior": "Keeps the empty piece by default, drops it with PREG_SPLIT_NO_EMPTY, and returns the captured delimiter with PREG_SPLIT_DELIM_CAPTURE.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-preg-split"
+      ]
+    },
+    {
+      "example_id": "example-api-parse-url",
+      "version_id": "8.5",
+      "related_entity": "api-parse-url",
+      "purpose": "Read URL parts. Traps: a missing part is null, an empty query is \"\", and a string that is not a URL is still split, so parse_url does not validate.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$url = 'https://user@example.com:8080/path?q=1#top';\necho parse_url($url, PHP_URL_HOST), ' ', parse_url($url, PHP_URL_PORT), PHP_EOL;\nvar_dump(parse_url('https://example.com/path', PHP_URL_QUERY));\nvar_dump(parse_url('https://example.com/path?', PHP_URL_QUERY));\necho json_encode(parse_url('not a url')), PHP_EOL;\n// Output:\n// example.com 8080\n// NULL\n// string(0) \"\"\n// {\"path\":\"not a url\"}\n",
+      "expected_behavior": "Reads the host and the port, gives null for an absent query and \"\" for an empty one, and returns a path for text that is not a URL.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-parse-url"
+      ]
+    },
+    {
+      "example_id": "example-semantic-error-display-settings",
+      "version_id": "8.5",
+      "related_entity": "semantic-error-display-settings",
+      "purpose": "Read and change the error settings at run time. Trap: with display_errors off a warning is not printed, though it still happens.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nerror_reporting(E_ALL);\nini_set('display_errors', '0');\n$list = [];\necho $list['missing'] ?? 'default', PHP_EOL;\necho 'before', PHP_EOL;\necho $list['missing'];\necho 'after', PHP_EOL;\nvar_dump(error_get_last()['message']);\n// Output:\n// default\n// before\n// after\n// string(29) \"Undefined array key \"missing\"\"\n",
+      "expected_behavior": "With display_errors off the warning is not printed, but error_get_last() still shows it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-error-configuration"
+      ]
+    },
+    {
+      "example_id": "example-api-ini-get",
+      "version_id": "8.5",
+      "related_entity": "api-ini-get",
+      "purpose": "Read settings with ini_get. Traps: values are strings, so (int) '128M' is 128; use ini_parse_quantity() for sizes, and compare ini_set's result with === false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nini_set('memory_limit', '128M');\nvar_dump(ini_get('memory_limit'));\nvar_dump((int) ini_get('memory_limit'));\nvar_dump(ini_parse_quantity(ini_get('memory_limit')));\nvar_dump(ini_get('no_such_setting'));\nvar_dump(ini_set('display_errors', '1') === false);\n// Output:\n// string(4) \"128M\"\n// int(128)\n// int(134217728)\n// bool(false)\n// bool(false)\n",
+      "expected_behavior": "Reads the limit as the string 128M, which casts to 128 but parses to bytes, gives false for an unknown setting, and ini_set succeeds.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-content-revision-0.9.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-ini-get",
+        "php-manual-fn-ini-set",
+        "php-manual-fn-ini-parse-quantity"
+      ]
     }
   ],
   "conflicts": [],
@@ -23874,7 +25949,7 @@
       {
         "area_id": "semantics",
         "status": "partially_represented",
-        "notes": "Selected rules: type juggling, numeric strings, comparison, references and copy-on-write, scope, and the class model."
+        "notes": "Selected rules: type juggling, conversion to bool, numeric strings, comparison of scalars and arrays, references and copy-on-write, scope, and the class model."
       },
       {
         "area_id": "type_system",
@@ -23899,12 +25974,12 @@
       {
         "area_id": "concepts_and_relationships",
         "status": "partially_represented",
-        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, and 18 are concepts. The accepted PSR-6, PSR-13, PSR-14, PSR-16, and PSR-20, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded."
+        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded."
       },
       {
         "area_id": "evidence",
         "status": "partially_represented",
-        "notes": "Every entity, change, and relationship cites PHP Manual pages retrieved on 2026-12-21, 2026-12-22, or 2026-12-24; facts are paraphrased with a link. Examples also cite the behavioral-verification record php-examples-8514."
+        "notes": "Every entity, change, and relationship cites PHP Manual pages retrieved on 2026-12-21, 2026-12-22, 2026-12-24, or 2026-12-26; facts are paraphrased with a link. Examples also cite the behavioral-verification record php-examples-8514."
       },
       {
         "area_id": "behavioral_verification",
@@ -23919,7 +25994,7 @@
     ],
     "limitations": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
-      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, and 2026-12-24; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23.",
+      "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
       "Composer, PHPUnit, PHPStan, and Psalm release on their own schedules; their support for each PHP version is as their documentation stated on 2026-12-23.",
       "The PHP Manual is one living document, so states for older versions rest on its version notes and the migration guides rather than on a per-version copy.",
       "PHP 7.x and PHP 8.6 are not modeled.",
