@@ -59,8 +59,11 @@ def test_ac1_each_relationship_cites_the_spec_of_each_version(
         assert item.evidence_refs == tuple(SPEC[v] for v in item.versions)
         for version in item.versions:
             # Both ends exist in every version the relationship claims.
-            assert states[(item.source_id, version)] != VersionState.UNKNOWN
-            assert states[(item.target_id, version)] != VersionState.UNKNOWN
+            for end in (item.source_id, item.target_id):
+                assert states[(end, version)] not in {
+                    VersionState.UNKNOWN,
+                    VersionState.ABSENT,
+                }
     by_pair = {(item.source_id, item.target_id): item for item in added}
     assert by_pair[("feature-generic-methods", "type-type-parameter")].versions == (
         "go1.27",

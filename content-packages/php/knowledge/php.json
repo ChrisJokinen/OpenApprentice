@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.9.0",
+    "metadata_version": "0.10.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -5994,7 +5994,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations"
           ],
@@ -6286,7 +6286,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations"
           ],
@@ -6360,7 +6360,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations"
           ],
@@ -6368,7 +6368,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations"
           ],
@@ -6738,7 +6738,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations",
             "php-manual-class-constants"
@@ -6747,7 +6747,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations",
             "php-manual-class-constants"
@@ -6756,7 +6756,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations",
             "php-manual-class-constants"
@@ -7501,7 +7501,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-functional-operators"
           ],
@@ -7509,7 +7509,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-functional-operators"
           ],
@@ -7517,7 +7517,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-functional-operators"
           ],
@@ -7525,7 +7525,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-functional-operators"
           ],
@@ -7533,7 +7533,7 @@
         },
         {
           "version_id": "8.4",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-functional-operators"
           ],
@@ -8403,7 +8403,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-first-class-callable"
           ],
@@ -8702,7 +8702,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-visibility"
           ],
@@ -8710,7 +8710,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-visibility"
           ],
@@ -8718,7 +8718,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-visibility"
           ],
@@ -8726,7 +8726,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-visibility"
           ],
@@ -8776,7 +8776,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
@@ -8786,7 +8786,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
@@ -8796,7 +8796,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
@@ -8806,7 +8806,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
@@ -8862,7 +8862,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-properties"
           ],
@@ -9266,7 +9266,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-enum-basics",
             "php-manual-enum-backed",
@@ -9509,7 +9509,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-constructors",
             "php-manual-function-arguments"
@@ -9588,7 +9588,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-override"
           ],
@@ -9596,7 +9596,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-override"
           ],
@@ -9604,7 +9604,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-override"
           ],
@@ -10140,7 +10140,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fibers"
           ],
@@ -11048,7 +11048,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-random"
           ],
@@ -11056,7 +11056,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-random"
           ],
@@ -11333,7 +11333,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-uri"
           ],
@@ -11341,7 +11341,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-uri"
           ],
@@ -11349,7 +11349,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-uri"
           ],
@@ -11357,7 +11357,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-uri"
           ],
@@ -11365,7 +11365,7 @@
         },
         {
           "version_id": "8.4",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-book-uri"
           ],
@@ -13036,7 +13036,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-is-list"
           ],
@@ -13108,7 +13108,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-find"
           ],
@@ -13116,7 +13116,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-find"
           ],
@@ -13124,7 +13124,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-find"
           ],
@@ -13132,7 +13132,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-find"
           ],
@@ -13180,7 +13180,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-first"
           ],
@@ -13188,7 +13188,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-first"
           ],
@@ -13196,7 +13196,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-first"
           ],
@@ -13204,7 +13204,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-first"
           ],
@@ -13212,7 +13212,7 @@
         },
         {
           "version_id": "8.4",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-first"
           ],
@@ -13252,7 +13252,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-last"
           ],
@@ -13260,7 +13260,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-last"
           ],
@@ -13268,7 +13268,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-last"
           ],
@@ -13276,7 +13276,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-last"
           ],
@@ -13284,7 +13284,7 @@
         },
         {
           "version_id": "8.4",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-array-last"
           ],
@@ -14036,7 +14036,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-json-validate"
           ],
@@ -14044,7 +14044,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-json-validate"
           ],
@@ -14052,7 +14052,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-json-validate"
           ],
@@ -15060,7 +15060,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-random-randomizer"
           ],
@@ -15068,7 +15068,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-random-randomizer"
           ],
@@ -15279,7 +15279,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-mb-str-pad"
           ],
@@ -15287,7 +15287,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-mb-str-pad"
           ],
@@ -15295,7 +15295,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-fn-mb-str-pad"
           ],
@@ -15566,7 +15566,7 @@
       "versions": [
         {
           "version_id": "8.0",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-uri-rfc3986-uri"
           ],
@@ -15574,7 +15574,7 @@
         },
         {
           "version_id": "8.1",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-uri-rfc3986-uri"
           ],
@@ -15582,7 +15582,7 @@
         },
         {
           "version_id": "8.2",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-uri-rfc3986-uri"
           ],
@@ -15590,7 +15590,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-uri-rfc3986-uri"
           ],
@@ -15598,7 +15598,7 @@
         },
         {
           "version_id": "8.4",
-          "state": "unknown",
+          "state": "absent",
           "evidence_refs": [
             "php-manual-class-uri-rfc3986-uri"
           ],

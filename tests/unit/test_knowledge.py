@@ -146,8 +146,8 @@ def test_version_scoped_feature_queries_do_not_leak_newer_features(
     }
 
     assert go18["feature-generics"] == VersionState.INTRODUCED
-    assert go18["feature-generic-methods"] == VersionState.UNKNOWN
-    assert go18["feature-range-over-functions"] == VersionState.UNKNOWN
+    assert go18["feature-generic-methods"] == VersionState.ABSENT
+    assert go18["feature-range-over-functions"] == VersionState.ABSENT
     assert go27["feature-generic-methods"] == VersionState.INTRODUCED
     assert go27["feature-range-over-functions"] == VersionState.AVAILABLE
 

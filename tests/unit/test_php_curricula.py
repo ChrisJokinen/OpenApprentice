@@ -32,6 +32,7 @@ from open_apprentice.curriculum.models import (
 )
 from open_apprentice.environment import initialize_environment
 from open_apprentice.knowledge.models import LanguageKnowledge
+from tests.unit.test_knowledge_entities import assert_only_absent_rows_changed
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 SCRATCH = "php-8-5-curriculum"
@@ -58,6 +59,11 @@ def _knowledge() -> LanguageKnowledge:
 
 def _curriculum(curriculum_id: str) -> Curriculum:
     return Curriculum.from_dict(_read(f"curricula/{curriculum_id}-{VERSION}.json"))
+
+
+def _snapshot(curriculum: Curriculum) -> LanguageKnowledge:
+    stem = curriculum.knowledge_snapshot_ref.removeprefix("sha256:")
+    return LanguageKnowledge.from_dict(_read(f"curricula/snapshots/{stem}.json"))
 
 
 def _taxonomy() -> TaxonomyDocument:
@@ -87,7 +93,7 @@ def _closure(curriculum: Curriculum, seeds: set[str]) -> set[str]:
 def test_l4_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.9.0"
+    assert package.label == "php-content@0.10.0"
     kinds = sorted(item.kind for item in package.files if item.kind != "assessment")
     assert kinds == ["curriculum", "curriculum", "knowledge", "snapshot", "taxonomy"]
 
@@ -104,21 +110,39 @@ def test_l4_curricula_validate_against_knowledge() -> None:
         assert curriculum.curriculum_id == curriculum_id
         assert curriculum.language_version == "8.5"
         assert curriculum.knowledge_model_fingerprint == knowledge_fingerprint(
-            knowledge
+            _snapshot(curriculum)
         )
     upgrade = _curriculum(UPGRADE)
     assert upgrade.learning_mode == LearningMode.VERSION_UPGRADE
     assert upgrade.source_language_version == "8.0"
 
 
-def test_l4_snapshot_is_the_shipped_knowledge_model() -> None:
+def test_l4_snapshot_is_knowledge_0_9_0_before_absent_states() -> None:
+    # FEATURE-054 keeps the 0.3.0 snapshots: knowledge 0.10.0 changes only
+    # unknown rows to absent ones.
     curriculum = _curriculum(SCRATCH)
-    stem = curriculum.knowledge_snapshot_ref.removeprefix("sha256:")
+    snapshot = _snapshot(curriculum)
+    knowledge = _knowledge()
 
-    assert _read(f"curricula/snapshots/{stem}.json") == _read("knowledge/php.json")
     assert _curriculum(UPGRADE).knowledge_snapshot_ref == (
         curriculum.knowledge_snapshot_ref
     )
+    assert snapshot.language.metadata_version == "0.9.0"
+    assert knowledge.language.metadata_version == "0.10.0"
+    current = {entity.entity_id: entity for entity in knowledge.entities}
+    assert current.keys() == {entity.entity_id for entity in snapshot.entities}
+    for old_entity in snapshot.entities:
+        assert_only_absent_rows_changed(old_entity, current[old_entity.entity_id])
+    # At the curricula's own version nothing changes; at 8.0, the upgrade's
+    # source version, only unknown rows became absent, both unavailable.
+    assert [state for _, state in snapshot.entities_at("8.5")] == [
+        state for _, state in knowledge.entities_at("8.5")
+    ]
+    unchanged = ("entities", "language")
+    old, new = snapshot.to_dict(), knowledge.to_dict()
+    assert {k: v for k, v in old.items() if k not in unchanged} == {
+        k: v for k, v in new.items() if k not in unchanged
+    }
 
 
 def test_l4_scratch_covers_every_entity_and_level() -> None:

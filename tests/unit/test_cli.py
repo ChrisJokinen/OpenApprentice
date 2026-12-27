@@ -116,8 +116,10 @@ def test_knowledge_cli_queries_versioned_go_model(
     )
     features = capsys.readouterr().out
     assert "feature-generics" in features
-    assert "feature-generic-methods" not in features
-    assert "feature states unknown" in features
+    # Absent from go1.18: printed as a known state (FEATURE-054).
+    assert "feature-generic-methods: " in features
+    assert "[absent]" in features
+    assert "0 feature states unknown" in features
 
     assert (
         main(

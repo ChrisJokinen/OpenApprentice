@@ -137,7 +137,7 @@ def _expected(name: str, version_id: str) -> tuple[VersionState, str | None]:
     first = _lines_for(name)[0][0]
     if first > minor:
         return (
-            VersionState.UNKNOWN,
+            VersionState.ABSENT,
             f"Not listed in the api files at tag {tag}; added in go1.{first}.",
         )
     if first == minor:
@@ -171,11 +171,8 @@ def test_version_states_follow_the_api_files(knowledge: LanguageKnowledge) -> No
                 entity_id,
                 version_id,
             )
-            # An unknown state cites nothing; its note says why.
-            expected_refs = (
-                () if state.state == VersionState.UNKNOWN else (evidence_id,)
-            )
-            assert state.evidence_refs == expected_refs
+            # An absent state cites the api files that do not list it.
+            assert state.evidence_refs == (evidence_id,)
 
     def state(entity_id: str, version_id: str) -> VersionState:
         return next(
@@ -184,9 +181,9 @@ def test_version_states_follow_the_api_files(knowledge: LanguageKnowledge) -> No
             if item.version_id == version_id
         )
 
-    assert state("api-maps-keys", "go1.18") == VersionState.UNKNOWN
+    assert state("api-maps-keys", "go1.18") == VersionState.ABSENT
     assert state("api-maps-keys", "go1.23") == VersionState.INTRODUCED
-    assert state("api-cmp-compare", "go1.18") == VersionState.UNKNOWN
+    assert state("api-cmp-compare", "go1.18") == VersionState.ABSENT
     assert state("api-cmp-compare", "go1.23") == VersionState.AVAILABLE
     notes = {
         item.version_id: item.notes
@@ -244,7 +241,7 @@ def test_descriptions_cite_the_member_documentation(
 def test_scope_reports_apis_partially_represented(
     knowledge: LanguageKnowledge,
 ) -> None:
-    assert knowledge.language.metadata_version == "1.5.0"
+    assert knowledge.language.metadata_version == "1.6.0"
     report = knowledge.completeness_report()
     areas = {
         area["area_id"]: area  # type: ignore[index]
