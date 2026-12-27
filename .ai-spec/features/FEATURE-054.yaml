@@ -1,6 +1,6 @@
 id: FEATURE-054
 name: "Absent version state for language knowledge"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-26"
 work_item: WORK-031
@@ -89,6 +89,23 @@ out_of_scope:
   - "Inferring absence where no source says the entity did not exist."
   - "Changes to curricula, taxonomies, or assessments."
   - "The deferred FEATURE-053 minors."
+
+builder_calls: >
+  Rulings in implementation, for the developer to correct. The `knowledge
+  features --version` CLI needed no code change: it already counts every
+  state but unknown as known, so the test uses the bundled Go model's real
+  absent rows. Go's go.json is converted by line-wise text edits, keeping
+  its inline lists. The curricula keep their snapshots (the non-blocking
+  default above): tests that pinned the PHP draft curricula to the current
+  knowledge fingerprint now pin the 0.9.0 snapshot, unchanged states at
+  PHP 8.5, and differences that are only unknown rows become absent; the
+  Go 0.3.0 test pins the same against the 1.4.0 snapshot. At PHP 8.0, the
+  upgrade curriculum's source version, rows did change, from one
+  unavailable state to the other, and that curriculum records no excluded
+  unknown entities. PHP absent rows keep the manual page they already
+  cited; Go absent rows gain the tagged specification, source, or api
+  record, which each entity's evidence now lists. docs/CLI_SPECIFICATION.md
+  names absent beside unknown availability.
 
 dependencies: [FEATURE-053]
 decisions: [docs/architecture/decisions/0014-language-knowledge-model.md]

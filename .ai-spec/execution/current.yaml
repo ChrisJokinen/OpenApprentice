@@ -896,3 +896,13 @@ work_025_php_content_revision_session:
     - "php-8-5-curriculum 0.3.0 (179 objectives), php-8-0-to-8-5-upgrade-curriculum 0.3.0 (83), php-8-5-competencies 1.2.0 (php-language-basics the only root, ten prerequisite changes); C-013 resolved."
     - "14 assessment definitions replaced by 1.1.0, 12 kept at 1.0.0 byte for byte; 14 of 14 revised reference solutions passed in ContainerSandbox (PHP 8.5.14), 26 of 26 debugging snippets gave their stated results."
     - "docs/reviews/php-content-revision-0.9.0.md pending maintainer review; FEATURE-053 implemented with its rulings; traceability row added, and the FEATURE-049 to FEATURE-052 rows and C-013 evidence point at the current files."
+work_031_absent_version_state_session:
+  id: work-031-absent-version-state-2026-12-26
+  branch: feature/work-031-absent-version-state
+  feature: FEATURE-054
+  status: in_progress
+  decisions: "Developer 2026-12-26: the absent state for Go and PHP together; FEATURE-054 design, the ADR 0014 amendment, and the plan approved."
+  done:
+    - "VersionState.ABSENT: valid only before every version in which the entity exists, and only with evidence; a missing row still reads unknown. Curriculum and assignment generation treat it as unavailable but not as unknown coverage."
+    - "Go knowledge 1.6.0: 24 rows absent, citing go-spec, go-source, or go-api records. php-content 0.10.0 (knowledge 0.10.0): 63 rows absent; tool-psalm 8.0 and 8.1 stay unknown. The curricula keep their snapshots."
+    - "docs/LANGUAGE_KNOWLEDGE.md and docs/CLI_SPECIFICATION.md define absent; ADR 0014 amended; review records go-knowledge-absent-states-1.6.0.md and php-knowledge-absent-states-0.10.0.md pending maintainer review; FEATURE-054 implemented with its rulings; traceability row added."

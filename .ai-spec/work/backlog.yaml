@@ -342,4 +342,4 @@ items:
     blocked_by: []
     depends_on: [WORK-025]
     status: in_progress
-    note: "FEATURE-054, approved 2026-12-26: a new absent state for Go and PHP together, with an ADR 0014 amendment."
+    note: "FEATURE-054, approved 2026-12-26: a new absent state for Go and PHP together, with an ADR 0014 amendment. Implemented on feature/work-031-absent-version-state: Go knowledge 1.6.0 (24 absent rows) and php-content 0.10.0 (63; Psalm 8.0 and 8.1 stay unknown), review records pending maintainer review."

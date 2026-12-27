@@ -310,8 +310,8 @@ provider request.
 `feature`, `changes`, and `diff` read the bundled canonical Language
 Knowledge Model. These commands do not require a registered language, student
 profile, or live provider. Queries use exact language-version identifiers:
-unknown versions fail explicitly, and entities with unknown availability are
-not reported as available for that version.
+unknown versions fail explicitly, and entities with unknown or absent
+availability are not reported as available for that version.
 
 `knowledge refresh LANGUAGE` requires an initialized environment and a cached
 Section 7 discovery result. It writes a local reconciliation proposal under
