@@ -103,8 +103,10 @@ builder_calls: >
   upgrade curriculum's source version, rows did change, from one
   unavailable state to the other, and that curriculum records no excluded
   unknown entities. PHP absent rows keep the manual page they already
-  cited; Go absent rows gain the tagged specification, source, or api
-  record, which each entity's evidence now lists. docs/CLI_SPECIFICATION.md
+  cited and gain the migration guide their note names, which the adding
+  release's row already cites (final review); Go absent rows gain the
+  tagged specification, source, or api record, which each entity's
+  evidence now lists. docs/CLI_SPECIFICATION.md
   names absent beside unknown availability.
 
 dependencies: [FEATURE-053]

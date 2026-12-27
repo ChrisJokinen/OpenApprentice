@@ -5996,7 +5996,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-type-declarations"
+            "php-manual-type-declarations",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -6288,7 +6289,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-type-declarations"
+            "php-manual-type-declarations",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -6362,7 +6364,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-type-declarations"
+            "php-manual-type-declarations",
+            "php-migration-82-new"
           ],
           "notes": "Not available before PHP 8.2, which introduced it."
         },
@@ -6370,7 +6373,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-type-declarations"
+            "php-manual-type-declarations",
+            "php-migration-82-new"
           ],
           "notes": "Not available before PHP 8.2, which introduced it."
         },
@@ -6741,7 +6745,8 @@
           "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations",
-            "php-manual-class-constants"
+            "php-manual-class-constants",
+            "php-migration-83-new"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -6750,7 +6755,8 @@
           "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations",
-            "php-manual-class-constants"
+            "php-manual-class-constants",
+            "php-migration-83-new"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -6759,7 +6765,8 @@
           "state": "absent",
           "evidence_refs": [
             "php-manual-type-declarations",
-            "php-manual-class-constants"
+            "php-manual-class-constants",
+            "php-migration-83-new"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -7503,7 +7510,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-functional-operators"
+            "php-manual-functional-operators",
+            "php-migration-85-new"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -7511,7 +7519,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-functional-operators"
+            "php-manual-functional-operators",
+            "php-migration-85-new"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -7519,7 +7528,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-functional-operators"
+            "php-manual-functional-operators",
+            "php-migration-85-new"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -7527,7 +7537,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-functional-operators"
+            "php-manual-functional-operators",
+            "php-migration-85-new"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -7535,7 +7546,8 @@
           "version_id": "8.4",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-functional-operators"
+            "php-manual-functional-operators",
+            "php-migration-85-new"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -8405,7 +8417,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-first-class-callable"
+            "php-manual-first-class-callable",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -8704,7 +8717,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-visibility"
+            "php-manual-visibility",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8712,7 +8726,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-visibility"
+            "php-manual-visibility",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8720,7 +8735,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-visibility"
+            "php-manual-visibility",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8728,7 +8744,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-visibility"
+            "php-manual-visibility",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8780,7 +8797,8 @@
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
-            "php-manual-abstract"
+            "php-manual-abstract",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8790,7 +8808,8 @@
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
-            "php-manual-abstract"
+            "php-manual-abstract",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8800,7 +8819,8 @@
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
-            "php-manual-abstract"
+            "php-manual-abstract",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8810,7 +8830,8 @@
           "evidence_refs": [
             "php-manual-property-hooks",
             "php-manual-interfaces",
-            "php-manual-abstract"
+            "php-manual-abstract",
+            "php-migration-84-new"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -8864,7 +8885,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-properties"
+            "php-manual-properties",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -9270,7 +9292,8 @@
           "evidence_refs": [
             "php-manual-enum-basics",
             "php-manual-enum-backed",
-            "php-manual-enum-listing"
+            "php-manual-enum-listing",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -9512,7 +9535,8 @@
           "state": "absent",
           "evidence_refs": [
             "php-manual-constructors",
-            "php-manual-function-arguments"
+            "php-manual-function-arguments",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -9590,7 +9614,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-override"
+            "php-manual-override",
+            "php-migration-83-new"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -9598,7 +9623,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-override"
+            "php-manual-override",
+            "php-migration-83-new"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -9606,7 +9632,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-override"
+            "php-manual-override",
+            "php-migration-83-new"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -10142,7 +10169,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fibers"
+            "php-manual-fibers",
+            "php-migration-81-new"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -11050,7 +11078,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-random"
+            "php-manual-book-random",
+            "php-migration-82-new"
           ],
           "notes": "Not available before PHP 8.2, which introduced it."
         },
@@ -11058,7 +11087,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-random"
+            "php-manual-book-random",
+            "php-migration-82-new"
           ],
           "notes": "Not available before PHP 8.2, which introduced it."
         },
@@ -11335,7 +11365,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-uri"
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -11343,7 +11374,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-uri"
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -11351,7 +11383,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-uri"
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -11359,7 +11392,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-uri"
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -11367,7 +11401,8 @@
           "version_id": "8.4",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-book-uri"
+            "php-manual-book-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13038,7 +13073,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-is-list"
+            "php-manual-fn-array-is-list",
+            "php-migration-81-new-functions"
           ],
           "notes": "Not available before PHP 8.1, which introduced it."
         },
@@ -13110,7 +13146,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-find"
+            "php-manual-fn-array-find",
+            "php-migration-84-new-functions"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -13118,7 +13155,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-find"
+            "php-manual-fn-array-find",
+            "php-migration-84-new-functions"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -13126,7 +13164,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-find"
+            "php-manual-fn-array-find",
+            "php-migration-84-new-functions"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -13134,7 +13173,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-find"
+            "php-manual-fn-array-find",
+            "php-migration-84-new-functions"
           ],
           "notes": "Not available before PHP 8.4, which introduced it."
         },
@@ -13182,7 +13222,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-first"
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13190,7 +13231,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-first"
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13198,7 +13240,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-first"
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13206,7 +13249,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-first"
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13214,7 +13258,8 @@
           "version_id": "8.4",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-first"
+            "php-manual-fn-array-first",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13254,7 +13299,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-last"
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13262,7 +13308,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-last"
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13270,7 +13317,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-last"
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13278,7 +13326,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-last"
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -13286,7 +13335,8 @@
           "version_id": "8.4",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-array-last"
+            "php-manual-fn-array-last",
+            "php-migration-85-new-functions"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -14038,7 +14088,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-json-validate"
+            "php-manual-fn-json-validate",
+            "php-migration-83-new-functions"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -14046,7 +14097,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-json-validate"
+            "php-manual-fn-json-validate",
+            "php-migration-83-new-functions"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -14054,7 +14106,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-json-validate"
+            "php-manual-fn-json-validate",
+            "php-migration-83-new-functions"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -15062,7 +15115,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-random-randomizer"
+            "php-manual-class-random-randomizer",
+            "php-migration-82-new"
           ],
           "notes": "Not available before PHP 8.2, which introduced it."
         },
@@ -15070,7 +15124,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-random-randomizer"
+            "php-manual-class-random-randomizer",
+            "php-migration-82-new"
           ],
           "notes": "Not available before PHP 8.2, which introduced it."
         },
@@ -15281,7 +15336,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-mb-str-pad"
+            "php-manual-fn-mb-str-pad",
+            "php-migration-83-new-functions"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -15289,7 +15345,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-mb-str-pad"
+            "php-manual-fn-mb-str-pad",
+            "php-migration-83-new-functions"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -15297,7 +15354,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-fn-mb-str-pad"
+            "php-manual-fn-mb-str-pad",
+            "php-migration-83-new-functions"
           ],
           "notes": "Not available before PHP 8.3, which introduced it."
         },
@@ -15568,7 +15626,8 @@
           "version_id": "8.0",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-uri-rfc3986-uri"
+            "php-manual-class-uri-rfc3986-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -15576,7 +15635,8 @@
           "version_id": "8.1",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-uri-rfc3986-uri"
+            "php-manual-class-uri-rfc3986-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -15584,7 +15644,8 @@
           "version_id": "8.2",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-uri-rfc3986-uri"
+            "php-manual-class-uri-rfc3986-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -15592,7 +15653,8 @@
           "version_id": "8.3",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-uri-rfc3986-uri"
+            "php-manual-class-uri-rfc3986-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },
@@ -15600,7 +15662,8 @@
           "version_id": "8.4",
           "state": "absent",
           "evidence_refs": [
-            "php-manual-class-uri-rfc3986-uri"
+            "php-manual-class-uri-rfc3986-uri",
+            "php-migration-85-new-classes"
           ],
           "notes": "Not available before PHP 8.5, which introduced it."
         },

@@ -1356,3 +1356,24 @@ def test_absent_states_replace_known_absences() -> None:
         assert record.notes is not None
         assert record.notes.startswith("Not available before PHP 8.")
         assert record.evidence_refs
+
+
+def test_absent_states_cite_the_migration_guide_of_the_adding_release() -> None:
+    # An absent row cites the source its note names: the migration guide
+    # of the release that added the entity, which its first row cites.
+    model = _model()
+    for entity in model.entities:
+        rows = [record for record in entity.versions if record.state != "unknown"]
+        first = next(record for record in rows if record.state != "absent")
+        guides = {ref for ref in first.evidence_refs if ref.startswith("php-migration")}
+        for record in rows:
+            if record.state != "absent":
+                continue
+            assert record.notes is not None
+            release = record.notes.removeprefix("Not available before PHP ")
+            assert release.startswith(f"{first.version_id},"), entity.entity_id
+            assert guides, entity.entity_id
+            assert guides <= set(record.evidence_refs), (
+                entity.entity_id,
+                record.version_id,
+            )
