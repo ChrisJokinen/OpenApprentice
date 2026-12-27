@@ -133,6 +133,7 @@
             "removed",
             "experimental",
             "implementation_specific",
+            "absent",
             "unknown"
           ]
         },

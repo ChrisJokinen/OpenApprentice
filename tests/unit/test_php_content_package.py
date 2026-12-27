@@ -249,7 +249,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.9.0"
+    assert package.label == "php-content@0.10.0"
     assert "knowledge" in {item.kind for item in package.files}
 
 
@@ -275,7 +275,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.9.0"
+    assert model.language.metadata_version == "0.10.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -397,19 +397,20 @@ def test_l3_packages_and_tools_fields() -> None:
             assert entity.tool_role, entity.entity_id
 
 
-def test_l3_unknown_states_name_the_adding_release() -> None:
+def test_l3_absent_states_name_the_adding_release() -> None:
     for entity in _new_entities():
         states = [record.state for record in entity.versions]
         for record in entity.versions:
-            if record.state == "unknown":
+            if record.state == "absent":
                 assert record.notes, (entity.entity_id, record.version_id)
                 assert record.notes.startswith("Not available before PHP 8."), (
                     entity.entity_id,
                     record.version_id,
                 )
-        if "unknown" in states:
+        assert "unknown" not in states, entity.entity_id
+        if "absent" in states:
             first = states.index("introduced")
-            assert set(states[:first]) == {"unknown"}, entity.entity_id
+            assert set(states[:first]) == {"absent"}, entity.entity_id
 
 
 def test_l3_mbstring_note_says_not_enabled_by_default() -> None:
@@ -456,7 +457,7 @@ def _known_snapshots(entity_id: str) -> list[str]:
     return [
         str(snapshot["version_id"])
         for snapshot in _entity(entity_id)["versions"]  # type: ignore[attr-defined]
-        if snapshot["state"] not in ("unknown", "removed")
+        if snapshot["state"] not in ("unknown", "removed", "absent")
     ]
 
 
@@ -1328,3 +1329,51 @@ def test_copilot_59_psr_18_names_its_package() -> None:
 
     assert "psr/http-client" in entity.description
     assert "php-fig-psr-18-meta" in entity.evidence_refs
+
+
+# FEATURE-054: a release before an entity existed is absent, not unknown.
+
+
+def test_absent_states_replace_known_absences() -> None:
+    model = _model()
+    unknown = sorted(
+        (entity.entity_id, record.version_id)
+        for entity in model.entities
+        for record in entity.versions
+        if record.state == "unknown"
+    )
+    absent = [
+        record
+        for entity in model.entities
+        for record in entity.versions
+        if record.state == "absent"
+    ]
+
+    # Psalm's support for 8.0 and 8.1 is a real gap in its documentation.
+    assert unknown == [("tool-psalm", "8.0"), ("tool-psalm", "8.1")]
+    assert len(absent) == 63
+    for record in absent:
+        assert record.notes is not None
+        assert record.notes.startswith("Not available before PHP 8.")
+        assert record.evidence_refs
+
+
+def test_absent_states_cite_the_migration_guide_of_the_adding_release() -> None:
+    # An absent row cites the source its note names: the migration guide
+    # of the release that added the entity, which its first row cites.
+    model = _model()
+    for entity in model.entities:
+        rows = [record for record in entity.versions if record.state != "unknown"]
+        first = next(record for record in rows if record.state != "absent")
+        guides = {ref for ref in first.evidence_refs if ref.startswith("php-migration")}
+        for record in rows:
+            if record.state != "absent":
+                continue
+            assert record.notes is not None
+            release = record.notes.removeprefix("Not available before PHP ")
+            assert release.startswith(f"{first.version_id},"), entity.entity_id
+            assert guides, entity.entity_id
+            assert guides <= set(record.evidence_refs), (
+                entity.entity_id,
+                record.version_id,
+            )

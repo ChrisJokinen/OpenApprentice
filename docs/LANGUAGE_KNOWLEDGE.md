@@ -79,16 +79,24 @@ Each entity has an `assertion_status`: documented, observed, behaviorally
 verified, inferred, AI interpretation, unverified, or conflicting. Each
 version-state entry records an exact known language version and a state:
 introduced, available, changed, deprecated, removed, experimental,
-implementation-specific, or unknown. Unknown boundaries are represented
-explicitly and are never filled by numeric guessing or cross-version
-inheritance.
+implementation-specific, absent, or unknown. Boundaries are never filled by
+numeric guessing or cross-version inheritance.
+
+`absent` records that a source shows the entity does not exist in that
+version: the version's specification, source tree, or API files do not have
+it, or a release note names a later version that adds it. An absent state
+must cite that evidence and may appear only in versions before the entity
+exists; once an entity has been removed, a later version records `removed`.
+`unknown` means no source settles the question. Curricula and assignments
+treat an absent entity as unavailable in that version, as they treat
+`removed` and `unknown`, but they do not report it as unknown coverage.
 
 Go identifiers such as `go1.27` are language versions. A compiler observation
 such as `1.27.3` is retained as `toolchain_version`, not mistaken for a
 language-version ID. The core model does not prescribe semantic-version
 comparison; a model declares its own version scheme and ordered snapshots.
 Queries for a version absent from a model raise an actionable error. For a
-known version, entities with no established state return `unknown`.
+known version, entities with no recorded state return `unknown`.
 
 ## Types, libraries, tools, and concepts
 
@@ -251,7 +259,7 @@ modeled language features and is not embedded as a universal fact.
 | Language metadata | Populated, evidence-backed | High-level facts from the Go specification |
 | Selected Go 1.18, 1.23, 1.26, 1.27 history | Populated, evidence-backed | Representative snapshots, not every release. Historical states cite each version's specification and source tree; Go 1.19–1.22, 1.24, and 1.25 are not modeled |
 | Generics, iterator functions, generic methods, `new` initializer | Populated, evidence-backed | Release boundaries follow official release notes |
-| Fundamentals, syntax, semantics, and types | Partially represented | Go 1.27 specification references, traced to the go1.18, go1.23, and go1.26 specifications; an entity absent from a version stays unknown, with the reason |
+| Fundamentals, syntax, semantics, and types | Partially represented | Go 1.27 specification references, traced to the go1.18, go1.23, and go1.26 specifications; an entity absent from a version is `absent`, citing that version's source, with the reason |
 | Standard library | Partially represented | Overviews of 17 selected packages |
 | APIs | Partially represented | 34 members that curriculum 0.3.0 names, with signatures and version states from the `api/go1.N.txt` files; no complete member inventory |
 | Tooling | Populated, evidence-backed | Selected official tool roles and Go modules (`go.mod`); no compiler/implementation matrix |
@@ -290,8 +298,11 @@ Each state cites that version's specification, taken from the Go repository
 at the release tag (`go-spec-118`, `go-spec-123`, `go-spec-126`), or, for
 packages and tools, the documentation in the source tree at that tag
 (`go-source-118`, `go-source-123`, `go-source-126`). An entity that is absent
-from a version stays `unknown`, and its notes say why; nothing is inherited
-from another version. `encoding/json/v2` is `experimental` in go1.26, where it
+from a version was recorded as `unknown`, with notes that say why; nothing is
+inherited from another version. Metadata version 1.6.0 records those 24 rows
+as `absent`, each citing the specification, source tree, or API files that do
+not have the entity
+([review](reviews/go-knowledge-absent-states-1.6.0.md)). `encoding/json/v2` is `experimental` in go1.26, where it
 builds only with `GOEXPERIMENT=jsonv2`.
 
 Version states record availability. What changed in a release is a
@@ -326,7 +337,7 @@ Version states:
 - Fundamentals cite each version's specification.
 - Packages and `go.mod` cite each tag's source tree. For go1.27, they cite the
   package index or the go command reference.
-- `maps` and `cmp` stay unknown in go1.18, because they arrived in Go 1.21,
+- `maps` and `cmp` are absent in go1.18, because they arrived in Go 1.21,
   which is not modeled.
 
 Examples:
@@ -356,8 +367,8 @@ files at each modeled tag (Q-089), cited as `go-api-118`, `go-api-123`,
   its method names, and a type set such as `cmp.Ordered`'s is not shown.
 - A member is `introduced` in the version whose own file adds it,
   `available` in later versions (a note names an unmodeled adding release,
-  such as go1.21), and `unknown` where no file at the tag lists it, with a
-  note naming the release that adds it.
+  such as go1.21), and `absent` where no file at the tag lists it, citing
+  that tag's api files, with a note naming the release that adds it.
 - `tests/unit/fixtures/go-api-1.5.0.txt` keeps the exact lines used, with
   each file's SHA-256, and the tests check every signature and state
   against it.
@@ -383,7 +394,8 @@ coverage and reports the bundled curriculum as `incomplete`
 4. Model features, syntax, semantics, types, libraries, APIs, tools, concepts,
    and relationships as distinct entity kinds where appropriate.
 5. Add explicit version states and changes only where sources support them;
-   represent unknown boundaries as `unknown`.
+   record `absent`, with its evidence, where a source shows the entity does
+   not exist yet, and `unknown` where no source settles it.
 6. Declare completeness area statuses and limitations. Do not claim the
    language is complete because the file validates.
 7. Add deterministic tests for language identity, references, version

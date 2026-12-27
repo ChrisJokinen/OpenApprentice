@@ -51,11 +51,11 @@ def test_ac1_historical_states_cite_that_versions_sources(
         assert spec.content_hash is not None
         for entity in knowledge.entities:
             state = next(s for s in entity.versions if s.version_id == version)
-            if state.state == VersionState.UNKNOWN:
-                # An unknown state says why; it is never filled by inheritance.
+            # No state is left unknown: an absent one says why and cites the
+            # source that shows the absence (FEATURE-054).
+            assert state.state != VersionState.UNKNOWN, (entity.entity_id, version)
+            if state.state == VersionState.ABSENT:
                 assert state.notes, (entity.entity_id, version)
-                assert state.evidence_refs == ()
-                continue
             # Standard-library members cite the api files at the tag (Q-089).
             assert {
                 f"go-spec-{short}",
@@ -65,13 +65,13 @@ def test_ac1_historical_states_cite_that_versions_sources(
             assert set(state.evidence_refs) <= set(entity.evidence_refs)
 
 
-def test_ac1_only_later_additions_stay_unknown(knowledge: LanguageKnowledge) -> None:
+def test_ac1_only_later_additions_are_absent(knowledge: LanguageKnowledge) -> None:
     unknown = {
         version: {
             entity.entity_id
             for entity in knowledge.entities
             for state in entity.versions
-            if state.version_id == version and state.state == VersionState.UNKNOWN
+            if state.version_id == version and state.state == VersionState.ABSENT
         }
         for version in HISTORICAL
     }

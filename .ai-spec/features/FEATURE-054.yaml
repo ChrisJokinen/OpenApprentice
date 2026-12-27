@@ -1,0 +1,113 @@
+id: FEATURE-054
+name: "Absent version state for language knowledge"
+status: implemented
+approval: approved
+created: "2026-12-26"
+work_item: WORK-031
+
+purpose: >
+  Say what the evidence shows when a language version predates an entity:
+  it did not exist yet. Today both knowledge models record such versions as
+  `unknown` with a note ("Not available before PHP 8.5, which introduced
+  it"; "Not listed in the api files at tag go1.18; added in go1.23"), so a
+  reader, the CLI, and the curriculum generator cannot tell a known absence
+  from a missing fact. The developer raised it in the PHP taxonomy review
+  (decision 7) and chose on 2026-12-26 to fix it for Go and PHP together,
+  so the product keeps one meaning.
+
+charter_success_criteria: [4, 8]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Knowledge schema_version stays 1: `absent` is an added enum value, and no released OpenApprentice reads these files yet (the project is 0.1.0, and php-content requires 0.1.0)."
+  - "The PHP curricula 0.3.0 and the Go curricula keep their knowledge snapshots, as Go curriculum 0.3.0 kept knowledge 1.4.0 when 1.5.0 shipped: no state at a curriculum's own version changes."
+decided_by_questions: []
+review: "Raised by the developer in the PHP taxonomy review (decision 7); scope (Go and PHP together) chosen by the developer on 2026-12-26. Design, including the ADR 0014 amendment, approved by the developer on 2026-12-26."
+
+applicable_rules:
+  business: [BUSINESS-005]
+  security: []
+  architecture: [ARCH-003, ARCH-005]
+
+approaches: >
+  A (proposed): one new state, `absent`, for a version the evidence shows
+  predates the entity. B: keep `unknown` and add a structured reason field
+  (unknown with reason "not_yet_introduced"); it keeps the enum but makes
+  every consumer read two fields to know whether a fact is missing. C:
+  omit the version rows, which ADR 0014 already reads as unknown, so it
+  loses the evidence. A is the one that answers the question in the state
+  itself.
+
+design: >
+  VersionState gains `absent`: the evidence shows the entity did not exist
+  in that version. The knowledge validator accepts it only before every
+  version in which the entity exists (introduced, available, changed,
+  deprecated, experimental, or implementation_specific), because an
+  introduction can fall between snapshots (Go's cmp arrived in go1.21,
+  between the go1.18 and go1.23 snapshots); a later absence is `removed`.
+  An `absent` row must cite evidence, like every other state. For
+  availability it behaves as `removed` does: the curriculum generator
+  leaves the entity out without listing it in
+  excluded_unknown_entity_ids or the "unknown state" gap, the curriculum
+  validator refuses an objective that references it at the curriculum's
+  version, and assignment generation refuses it. `knowledge features
+  --version` counts it as a known state and prints it. A version with no
+  row still reads as `unknown` (ADR 0014). Content: every PHP and Go row
+  whose note records a known absence becomes `absent` and cites the
+  source its note names (for Go, the tagged specification, source tree, or
+  api file record); rows whose note records a real gap, such as Psalm's
+  PHP 8.0 and 8.1 support, stay `unknown`. php-content 0.10.0 (knowledge
+  metadata 0.10.0) and Go knowledge metadata 1.6.0 ship the change, each
+  with a review record. ADR 0014 gains an amendment and
+  docs/LANGUAGE_KNOWLEDGE.md the new state, replacing "an entity absent
+  from a version stays unknown".
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a knowledge model"
+    when: "it is validated"
+    then: "`absent` is accepted only before every version in which the entity exists and only with evidence, and an absence after one is refused with a message naming the entity and version"
+  - id: AC-2
+    given: "an entity that is absent at the requested version"
+    when: "a curriculum is generated or validated, or an assignment is generated, for that version"
+    then: "the generator leaves it out without reporting it as unknown, the validator refuses an objective that uses it, and assignment generation refuses it"
+  - id: AC-3
+    given: "`apprentice knowledge features --version V`"
+    when: "some features are absent in V"
+    then: "they print as absent and count as known states, and only versions with no established state count as unknown"
+  - id: AC-4
+    given: "the PHP and Go knowledge models"
+    when: "every unknown row is classified"
+    then: "each row whose note records a known absence is absent and cites its source, each remaining unknown row records a real gap, and both models validate"
+  - id: AC-5
+    given: "ADR 0014 and docs/LANGUAGE_KNOWLEDGE.md"
+    when: "they are read"
+    then: "they define absent, and no document still says an absent entity stays unknown"
+
+out_of_scope:
+  - "A state for the versions after a removal (that is `removed`)."
+  - "Inferring absence where no source says the entity did not exist."
+  - "Changes to curricula, taxonomies, or assessments."
+  - "The deferred FEATURE-053 minors."
+
+builder_calls: >
+  Rulings in implementation, for the developer to correct. The `knowledge
+  features --version` CLI needed no code change: it already counts every
+  state but unknown as known, so the test uses the bundled Go model's real
+  absent rows. Go's go.json is converted by line-wise text edits, keeping
+  its inline lists. The curricula keep their snapshots (the non-blocking
+  default above): tests that pinned the PHP draft curricula to the current
+  knowledge fingerprint now pin the 0.9.0 snapshot, unchanged states at
+  PHP 8.5, and differences that are only unknown rows become absent; the
+  Go 0.3.0 test pins the same against the 1.4.0 snapshot. At PHP 8.0, the
+  upgrade curriculum's source version, rows did change, from one
+  unavailable state to the other, and that curriculum records no excluded
+  unknown entities. PHP absent rows keep the manual page they already
+  cited and gain the migration guide their note names, which the adding
+  release's row already cites (final review); Go absent rows gain the
+  tagged specification, source, or api record, which each entity's
+  evidence now lists. docs/CLI_SPECIFICATION.md
+  names absent beside unknown availability.
+
+dependencies: [FEATURE-053]
+decisions: [docs/architecture/decisions/0014-language-knowledge-model.md]

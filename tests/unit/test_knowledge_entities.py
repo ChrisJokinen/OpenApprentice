@@ -6,6 +6,7 @@ The sandbox test tests/sandbox/test_example_runs.py runs the examples (AC-2).
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -24,7 +25,11 @@ from open_apprentice.curriculum.models import CurriculumStatus
 from open_apprentice.curriculum.store import _content_digest
 from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.errors import ConfigurationError, InvalidInputError
-from open_apprentice.knowledge.models import LanguageKnowledge, VersionState
+from open_apprentice.knowledge.models import (
+    KnowledgeEntity,
+    LanguageKnowledge,
+    VersionState,
+)
 from open_apprentice.knowledge.store import JsonKnowledgeStore
 from tests.unit.test_knowledge_apis import MEMBERS
 
@@ -55,6 +60,36 @@ NEW = FUNDAMENTALS | PACKAGES | {"tool-go-modules"}
 FROM_GO_121 = {"stdlib-maps", "stdlib-cmp"}
 
 
+def assert_only_absent_rows_changed(
+    old_entity: KnowledgeEntity, new_entity: KnowledgeEntity
+) -> None:
+    """Assert FEATURE-054 is the only change: unknown rows became absent.
+
+    An absent row keeps the version, notes, and evidence of the unknown row
+    it replaces and cites at least one source, and the entity's evidence
+    gains only the sources those rows cite.
+    """
+    assert set(old_entity.evidence_refs) <= set(new_entity.evidence_refs)
+    cited = set(new_entity.evidence_refs) - set(old_entity.evidence_refs)
+    absent: set[str] = set()
+    for old_row, new_row in zip(old_entity.versions, new_entity.versions, strict=True):
+        if old_row == new_row:
+            continue
+        assert old_row.state == VersionState.UNKNOWN, old_entity.entity_id
+        assert new_row.state == VersionState.ABSENT
+        assert new_row.evidence_refs
+        assert set(old_row.evidence_refs) <= set(new_row.evidence_refs)
+        assert (new_row.version_id, new_row.notes) == (
+            old_row.version_id,
+            old_row.notes,
+        )
+        absent.update(new_row.evidence_refs)
+    assert cited <= absent, old_entity.entity_id
+    assert replace(new_entity, versions=(), evidence_refs=()) == replace(
+        old_entity, versions=(), evidence_refs=()
+    )
+
+
 @pytest.fixture(scope="module")
 def knowledge() -> LanguageKnowledge:
     return JsonKnowledgeStore().get("go")
@@ -83,8 +118,9 @@ def test_ac1_new_entities_cite_each_versions_sources(
         for state in entity.versions:
             short = SHORT[state.version_id]
             if entity_id in FROM_GO_121 and state.version_id == "go1.18":
-                assert state.state == VersionState.UNKNOWN
+                assert state.state == VersionState.ABSENT
                 assert state.notes and "absent at tag go1.18" in state.notes
+                assert state.evidence_refs == ("go-source-118",)
                 continue
             assert state.state == VersionState.AVAILABLE, (entity_id, state)
             if entity_id in FUNDAMENTALS:
@@ -128,13 +164,16 @@ def test_ac3_curriculum_0_3_0_covers_every_entity_and_keeps_0_2_0(
     assert report.errors == ()
     assert report.missing_entity_ids == ()
     # 0.3.0 keeps the 1.4.0 snapshot it was approved against. The current
-    # model adds only the standard-library members, which have no objectives
-    # (Q-090), and leaves every snapshot entity unchanged.
+    # model adds the standard-library members, which have no objectives
+    # (Q-090). Its only other change to a snapshot entity is FEATURE-054:
+    # a row that was unknown before the entity existed is now absent and
+    # cites its source, which the entity's evidence also lists.
     snapshot = store.knowledge_snapshot(latest)
     assert set(report.covered_entity_ids) == {e.entity_id for e in snapshot.entities}
     current = {e.entity_id: e for e in knowledge.entities}
     assert current.keys() == {e.entity_id for e in snapshot.entities} | MEMBERS.keys()
-    assert all(current[e.entity_id] == e for e in snapshot.entities)
+    for old_entity in snapshot.entities:
+        assert_only_absent_rows_changed(old_entity, current[old_entity.entity_id])
 
     previous = store.get(GO_CURRICULUM, "0.2.0")
     old = {item.objective_id: item for item in previous.objectives}

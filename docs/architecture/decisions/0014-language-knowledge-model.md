@@ -7,6 +7,10 @@ This decision does not approve curriculum generation, student assessment,
 AI-authored canonical facts, or a complete language specification ingestion
 pipeline.
 
+Amended by the developer on 2026-12-26 (FEATURE-054): a version state may be
+`absent` when the evidence shows the entity did not exist yet. See
+[Absent version state](#absent-version-state).
+
 ## Context
 
 Section 7 already provides validated, versioned discovery evidence but does
@@ -51,6 +55,22 @@ one storage format.
   assertions.
 - Future storage implementations can replace packaged JSON through the
   `KnowledgeStore` interface without changing entity semantics.
+
+## Absent version state
+
+Amendment of 2026-12-26, approved by the developer in FEATURE-054 for
+WORK-031.
+
+- `absent` is a version state: a cited source shows the entity does not exist
+  in that version, because the version's specification, source tree, or API
+  files do not have it, or a release note names a later version that adds it.
+- An absent state must cite its evidence and is valid only in versions before
+  every version in which the entity exists. A version after a removal is
+  `removed`, not `absent`.
+- `unknown` keeps its meaning: no source settles the question. A known version
+  with no recorded state for an entity still returns `unknown`.
+- Consumers treat `absent` as unavailable, as they treat `removed` and
+  `unknown`, but do not report it as unknown coverage.
 
 ## Human approval
 

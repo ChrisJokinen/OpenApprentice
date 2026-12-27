@@ -19,7 +19,7 @@
     ],
     "known_implementations": ["Go toolchain"],
     "current_versions": ["go1.26", "go1.27"],
-    "metadata_version": "1.5.0",
+    "metadata_version": "1.6.0",
     "version_scheme": "Go language versions use major.minor identifiers; toolchain patch versions are separate identifiers."
   },
   "versions": [
@@ -606,12 +606,12 @@
       "description": "A method declaration may declare its own type parameters; interface methods cannot declare type parameters.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 specification: the go1.27 specification's Language versions appendix lists method type parameters under Go 1.27."},
-        {"version_id": "go1.23", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.23 specification: the go1.27 specification's Language versions appendix lists method type parameters under Go 1.27."},
-        {"version_id": "go1.26", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.26 specification: the go1.27 specification's Language versions appendix lists method type parameters under Go 1.27."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-spec-118"], "notes": "Not in the go1.18 specification: the go1.27 specification's Language versions appendix lists method type parameters under Go 1.27."},
+        {"version_id": "go1.23", "state": "absent", "evidence_refs": ["go-spec-123"], "notes": "Not in the go1.23 specification: the go1.27 specification's Language versions appendix lists method type parameters under Go 1.27."},
+        {"version_id": "go1.26", "state": "absent", "evidence_refs": ["go-spec-126"], "notes": "Not in the go1.26 specification: the go1.27 specification's Language versions appendix lists method type parameters under Go 1.27."},
         {"version_id": "go1.27", "state": "introduced", "evidence_refs": ["go-release-127"], "notes": null}
       ],
-      "evidence_refs": ["go-release-127"],
+      "evidence_refs": ["go-release-127", "go-spec-118", "go-spec-123", "go-spec-126"],
       "category": "type_system",
       "syntax": "A method declaration may include a type parameter list.",
       "grammar_reference": "https://go.dev/ref/spec#Method_declarations",
@@ -750,12 +750,12 @@
       "description": "A for-range clause can iterate over supported iterator-function forms that yield zero, one, or two values.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 specification: the Language versions appendix lists iterator functions as range expressions under Go 1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-spec-118"], "notes": "Not in the go1.18 specification: the Language versions appendix lists iterator functions as range expressions under Go 1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-release-123", "go-spec-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-spec-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-spec-127"], "notes": null}
       ],
-      "evidence_refs": ["go-spec-127", "go-release-123", "go-spec-123", "go-spec-126"],
+      "evidence_refs": ["go-spec-127", "go-release-123", "go-spec-123", "go-spec-126", "go-spec-118"],
       "category": "iteration",
       "syntax": "for value := range iterator",
       "grammar_reference": "https://go.dev/ref/spec#For_range",
@@ -774,12 +774,12 @@
       "description": "The built-in new function accepts an expression that initializes the newly allocated variable.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "The go1.18 specification's new takes only a type; the expression operand arrived in go1.26."},
-        {"version_id": "go1.23", "state": "unknown", "evidence_refs": [], "notes": "The go1.23 specification's new takes only a type; the expression operand arrived in go1.26."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-spec-118"], "notes": "The go1.18 specification's new takes only a type; the expression operand arrived in go1.26."},
+        {"version_id": "go1.23", "state": "absent", "evidence_refs": ["go-spec-123"], "notes": "The go1.23 specification's new takes only a type; the expression operand arrived in go1.26."},
         {"version_id": "go1.26", "state": "introduced", "evidence_refs": ["go-release-126", "go-spec-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-release-126", "go-spec-127"], "notes": null}
       ],
-      "evidence_refs": ["go-spec-127", "go-release-126", "go-spec-126"],
+      "evidence_refs": ["go-spec-127", "go-release-126", "go-spec-126", "go-spec-118", "go-spec-123"],
       "category": "allocation",
       "syntax": "new(expression)",
       "grammar_reference": "https://go.dev/ref/spec#Allocation",
@@ -1590,12 +1590,12 @@
       "description": "Generic functions operating on slices; selected iterator-based functions were added in Go 1.23.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/slices is absent at tag go1.18."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-source-118"], "notes": "Not in the go1.18 standard library: src/slices is absent at tag go1.18."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-release-123", "go-source-123"], "notes": "Iterator-related additions are version-specific."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
       ],
-      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126"],
+      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126", "go-source-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1614,12 +1614,12 @@
       "description": "Defines iterator types used by range-over-function iteration.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/iter is absent at tag go1.18."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-source-118"], "notes": "Not in the go1.18 standard library: src/iter is absent at tag go1.18."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-release-123", "go-source-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
       ],
-      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126"],
+      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126", "go-source-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1638,12 +1638,12 @@
       "description": "A major revision of the JSON encoding API, available in the Go 1.27 standard library.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/encoding/json/v2 is absent at tag go1.18."},
-        {"version_id": "go1.23", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.23 standard library: src/encoding/json/v2 is absent at tag go1.23.0."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-source-118"], "notes": "Not in the go1.18 standard library: src/encoding/json/v2 is absent at tag go1.18."},
+        {"version_id": "go1.23", "state": "absent", "evidence_refs": ["go-source-123"], "notes": "Not in the go1.23 standard library: src/encoding/json/v2 is absent at tag go1.23.0."},
         {"version_id": "go1.26", "state": "experimental", "evidence_refs": ["go-source-126"], "notes": "Builds only with GOEXPERIMENT=jsonv2; the package documentation calls it experimental and outside the Go 1 compatibility promise."},
         {"version_id": "go1.27", "state": "introduced", "evidence_refs": ["go-release-127"], "notes": "The release notes describe encoding/json/v2 and encoding/json/jsontext as newly available."}
       ],
-      "evidence_refs": ["go-release-127", "go-stdlib-127", "go-source-126"],
+      "evidence_refs": ["go-release-127", "go-stdlib-127", "go-source-126", "go-source-118", "go-source-123"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1830,12 +1830,12 @@
       "description": "Generic functions for maps of any type, such as Clone, Equal, and DeleteFunc; the iterator functions All, Keys, Values, Insert, and Collect arrived in Go 1.23.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/maps is absent at tag go1.18."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-source-118"], "notes": "Not in the go1.18 standard library: src/maps is absent at tag go1.18."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-release-123", "go-source-123"], "notes": "Iterator functions such as Keys are version-specific."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
       ],
-      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126"],
+      "evidence_refs": ["go-release-123", "go-stdlib-127", "go-source-123", "go-source-126", "go-source-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1854,12 +1854,12 @@
       "description": "The Ordered constraint and the Compare, Less, and Or functions for comparing ordered values.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not in the go1.18 standard library: src/cmp is absent at tag go1.18."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-source-118"], "notes": "Not in the go1.18 standard library: src/cmp is absent at tag go1.18."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-source-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-source-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-stdlib-127"], "notes": null}
       ],
-      "evidence_refs": ["go-stdlib-127", "go-source-123", "go-source-126"],
+      "evidence_refs": ["go-stdlib-127", "go-source-123", "go-source-126", "go-source-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1878,12 +1878,12 @@
       "description": "Compares two ordered values and returns -1, 0, or +1; a NaN is less than any non-NaN value and equal to another NaN.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": "Added in go1.21 (api/go1.21.txt), which is not modeled."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1902,12 +1902,12 @@
       "description": "Reports whether one ordered value is less than another; a NaN is less than any non-NaN value.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": "Added in go1.21 (api/go1.21.txt), which is not modeled."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1926,12 +1926,12 @@
       "description": "Returns the first of its arguments that is not the zero value, or the zero value if all are.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.22."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.22."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": "Added in go1.22 (api/go1.22.txt), which is not modeled."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -1950,12 +1950,12 @@
       "description": "Constraint permitting any type that supports the <, <=, >=, and > operators.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": "Added in go1.21 (api/go1.21.txt), which is not modeled."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2238,12 +2238,12 @@
       "description": "Iterator function type over sequences of individual values, usable with range.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2262,12 +2262,12 @@
       "description": "Iterator function type over sequences of pairs of values, most commonly key-value pairs, usable with range.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2286,12 +2286,12 @@
       "description": "Returns an iterator over the keys of a map, in no particular order.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2310,12 +2310,12 @@
       "description": "Returns an iterator over the values of a map, in no particular order.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2430,12 +2430,12 @@
       "description": "Returns an iterator over the index-value pairs of a slice, in order.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2454,12 +2454,12 @@
       "description": "Returns the index of the first occurrence of a value in a slice, or -1 if it is not present.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": "Added in go1.21 (api/go1.21.txt), which is not modeled."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2478,12 +2478,12 @@
       "description": "Sorts a slice in ascending order as determined by a comparison function; the sort is not guaranteed to be stable.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.21."},
         {"version_id": "go1.23", "state": "available", "evidence_refs": ["go-api-123"], "notes": "Added in go1.21 (api/go1.21.txt), which is not modeled."},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -2502,12 +2502,12 @@
       "description": "Collects the values of an iterator into a new slice and returns it sorted.",
       "assertion_status": "documented",
       "versions": [
-        {"version_id": "go1.18", "state": "unknown", "evidence_refs": [], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
+        {"version_id": "go1.18", "state": "absent", "evidence_refs": ["go-api-118"], "notes": "Not listed in the api files at tag go1.18; added in go1.23."},
         {"version_id": "go1.23", "state": "introduced", "evidence_refs": ["go-api-123"], "notes": null},
         {"version_id": "go1.26", "state": "available", "evidence_refs": ["go-api-126"], "notes": null},
         {"version_id": "go1.27", "state": "available", "evidence_refs": ["go-api-127"], "notes": null}
       ],
-      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127"],
+      "evidence_refs": ["go-api-123", "go-api-126", "go-api-127", "go-doc-127", "go-api-118"],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
@@ -4733,7 +4733,7 @@
     ],
     "areas": [
       {"area_id": "language_metadata", "status": "complete_for_declared_scope", "notes": "Metadata is limited to cited high-level facts and one known Go toolchain implementation."},
-      {"area_id": "version_history", "status": "partially_represented", "notes": "Snapshots are Go 1.18, 1.23, 1.26, and 1.27. Historical states cite each version's specification and source tree; an entity absent from a version stays unknown, with the reason. Go 1.19-1.22, 1.24, and 1.25 are not modeled, so changes there (for example the maps and cmp packages and the clear, min, and max built-ins in 1.21, per-iteration loop variables in 1.22, and encoding/json/v2 as an experiment in 1.25) appear only in notes. Language and tool changes are recorded for 1.26 and 1.27; tool changes in 1.18 and 1.23 are not. The release notes of the four versions deprecate or remove no modeled entity."},
+      {"area_id": "version_history", "status": "partially_represented", "notes": "Snapshots are Go 1.18, 1.23, 1.26, and 1.27. Historical states cite each version's specification and source tree; an entity absent from a version is recorded as absent, citing that version's source, with the reason. Go 1.19-1.22, 1.24, and 1.25 are not modeled, so changes there (for example the maps and cmp packages and the clear, min, and max built-ins in 1.21, per-iteration loop variables in 1.22, and encoding/json/v2 as an experiment in 1.25) appear only in notes. Language and tool changes are recorded for 1.26 and 1.27; tool changes in 1.18 and 1.23 are not. The release notes of the four versions deprecate or remove no modeled entity."},
       {"area_id": "fundamental_features", "status": "evidence_incomplete", "notes": "Selected features are documented for Go 1.27 and traced to the go1.18, go1.23, and go1.26 specifications; behavior between modeled versions is not reconstructed."},
       {"area_id": "syntax", "status": "partially_represented", "notes": "Selected grammar references and illustrative syntax only; no complete grammar ingestion."},
       {"area_id": "semantics", "status": "partially_represented", "notes": "Selected rules, including constant expressions, conversions, zero values, and method sets; memory-model and runtime guarantees are not exhaustively modeled."},
@@ -4748,7 +4748,7 @@
     ],
     "limitations": [
       "This model is an explicitly scoped subset, not a complete Go specification.",
-      "Only representative language-version snapshots are represented; unknown version state is returned rather than inferred.",
+      "Only representative language-version snapshots are represented; a version with no recorded state returns unknown rather than an inferred state.",
       "Language version identifiers are distinct from compiler patch versions.",
       "Official source content hashes, publication dates for some older releases, and exact retrieval timestamps were not exposed by the retrieval interface.",
       "Compiler and runtime observations are environment-specific and are not embedded as universal language claims.",

@@ -577,3 +577,29 @@ links:
       - tests/unit/test_php_basics.py
       - plugins/php/tests/test_php_example_runs.py
     status: implemented
+  - feature: FEATURE-054
+    code:
+      - src/open_apprentice/knowledge/models.py
+      - src/open_apprentice/schemas/language-knowledge.schema.json
+      - src/open_apprentice/curriculum/generation.py
+      - src/open_apprentice/assignments/generation.py
+      - src/open_apprentice/knowledge/go.json
+      - content-packages/php/content-package.json
+      - content-packages/php/knowledge/php.json
+      - docs/LANGUAGE_KNOWLEDGE.md
+      - docs/CLI_SPECIFICATION.md
+      - docs/architecture/decisions/0014-language-knowledge-model.md
+      - docs/reviews/go-knowledge-absent-states-1.6.0.md
+      - docs/reviews/php-knowledge-absent-states-0.10.0.md
+    tests:
+      - tests/unit/test_knowledge.py
+      - tests/unit/test_curriculum.py
+      - tests/unit/test_assignments.py
+      - tests/unit/test_cli.py
+      - tests/unit/test_knowledge_history.py
+      - tests/unit/test_knowledge_apis.py
+      - tests/unit/test_knowledge_entities.py
+      - tests/unit/test_knowledge_relationships.py
+      - tests/unit/test_php_content_package.py
+      - tests/unit/test_php_curricula.py
+    status: implemented

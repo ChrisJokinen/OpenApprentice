@@ -103,9 +103,11 @@ def test_generation_is_repeatable_and_modes_are_explicit(
 
 def test_version_upgrade_and_unknown_coverage(knowledge: LanguageKnowledge) -> None:
     old = generate_curriculum(knowledge, GenerationRequest("go", "go1.18"))
-    # Generic methods arrived in go1.27, so go1.18 has no known state for them.
-    assert "feature-generic-methods" in old.excluded_unknown_entity_ids
+    # Generic methods arrived in go1.27, so they are absent from go1.18: left
+    # out, and not reported as unknown (FEATURE-054).
+    assert "feature-generic-methods" not in old.excluded_unknown_entity_ids
     assert "feature-generic-methods" not in old.covered_entity_ids
+    assert old.excluded_unknown_entity_ids == ()
     with pytest.raises(InvalidInputError, match="requires --from-version"):
         generate_curriculum(
             knowledge,
@@ -509,3 +511,59 @@ def test_go_bundled_artifact_and_cli(
         )
         == 0
     )
+
+
+# FEATURE-054: an absent entity is unavailable, not unknown.
+
+
+def _absent(
+    knowledge: LanguageKnowledge, entity_id: str, *versions: str
+) -> LanguageKnowledge:
+    document = cast(dict[str, object], copy.deepcopy(knowledge.to_dict()))
+    entity = next(
+        item
+        for item in cast(list[dict[str, object]], document["entities"])
+        if item["entity_id"] == entity_id
+    )
+    for row in cast(list[dict[str, object]], entity["versions"]):
+        if row["version_id"] in versions:
+            row["state"] = "absent"
+            row["evidence_refs"] = [cast(list[str], entity["evidence_refs"])[0]]
+    return LanguageKnowledge.from_dict(document)
+
+
+def test_absent_entities_are_left_out_but_not_reported_unknown(
+    knowledge: LanguageKnowledge,
+) -> None:
+    changed = _absent(
+        knowledge,
+        "feature-generic-methods",
+        "go1.18",
+        "go1.23",
+        "go1.26",
+    )
+    old = generate_curriculum(changed, GenerationRequest("go", "go1.18"))
+
+    assert "feature-generic-methods" not in old.covered_entity_ids
+    assert "feature-generic-methods" not in old.excluded_unknown_entity_ids
+    unknown = len(old.excluded_unknown_entity_ids)
+    gap = next((item for item in old.coverage_gaps if "unknown state" in item), None)
+    if unknown:
+        assert gap is not None and gap.startswith(f"{unknown} knowledge entities")
+    else:
+        assert gap is None
+    report = validate_curriculum(old, changed)
+    assert not any("feature-generic-methods" in item for item in report.errors)
+
+
+def test_objective_using_an_absent_entity_is_refused(
+    curriculum: Curriculum, knowledge: LanguageKnowledge
+) -> None:
+    entity_id = curriculum.objectives[0].knowledge_refs[0].entity_id
+    changed = _absent(knowledge, entity_id, "go1.18", "go1.23", "go1.26", "go1.27")
+
+    report = validate_curriculum(curriculum, changed)
+
+    assert report.status == "invalid"
+    assert f"Knowledge entity {entity_id!r} is absent in go1.27." in report.errors
+    assert not any("Knowledge state changed" in item for item in report.errors)
