@@ -1,6 +1,6 @@
 id: FEATURE-056
 name: "PHP engineering content: the security area"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-28"
 work_item: WORK-030
@@ -152,6 +152,21 @@ builder_calls: >
   session_regenerate_id changing the id); topics whose behavior needs an
   HTTP request (cookie flags) are concept entities without an example,
   and the review record says which.
+  Implementation rulings (2026-12-28), for the developer to correct:
+  (4) A specialization path, path-php-8-5-security, gives learners one
+  path through the area. (5) The foundation objectives (untrusted input,
+  keeping PHP current) come first in path-php-8-5-all and
+  path-php-8-5-beginner, before objective-syntax-basic; the FEATURE-050
+  test now checks the first non-foundation objective. (6) The practical's
+  explanation criterion uses the implementation dimension, since the
+  practical targets only implementation and independence. (7) Learner
+  tests use real sessions: under PHPUnit no output counts as sent
+  headers, so session_regenerate_id works; the instructions say not to
+  print in a test. (8) The review's loose-comparison plant is reproduced
+  with a numeric-looking session token; the upload plant is reproduced
+  through the path it would store to, since move_uploaded_file refuses
+  files not uploaded by HTTP POST. (9) Existing invariant tests gained
+  exceptions scoped to the security content rather than being removed.
 
 acceptance_criteria:
   - id: AC-1

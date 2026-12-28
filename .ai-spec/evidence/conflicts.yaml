@@ -254,7 +254,7 @@ conflicts:
       prerequisite of this one in taxonomy 1.1.0 ..."); the taxonomy is not
       changed.
     evidence:
-      - content-packages/php/taxonomies/php-8-5-competencies-1.2.0.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
       - content-packages/php/assessments/php-namespaces-and-autoloading-practical-1.1.0.json
       - tests/unit/test_php_assessments_rest.py
     confidence: confirmed
