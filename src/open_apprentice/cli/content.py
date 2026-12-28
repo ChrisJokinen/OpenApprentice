@@ -8,6 +8,10 @@ from collections import Counter
 from pathlib import Path
 
 from open_apprentice.cli._common import CommandFactory, add_common_options
+from open_apprentice.competency.taxonomy import (
+    taxonomy_document_from_dict,
+    uncovered_engineering_areas,
+)
 from open_apprentice.content import (
     MANIFEST,
     ContentPackage,
@@ -27,12 +31,37 @@ def _summary(package: ContentPackage) -> str:
     return ", ".join(f"{count} {kind}" for kind, count in sorted(kinds.items()))
 
 
-def run_content_validate(args: argparse.Namespace) -> int:
-    """Check a package without an environment; nothing is written."""
-    package = validate_package(args.package)
+def _coverage_lines(package: ContentPackage) -> list[str]:
+    """Report, per taxonomy, the engineering areas it does not cover yet."""
+    lines = []
+    for item in package.documents("taxonomy"):
+        document = taxonomy_document_from_dict(item.document)
+        missing = uncovered_engineering_areas(document)
+        if missing:
+            lines.append(
+                f"{document.version_label}: engineering areas not covered: "
+                + ", ".join(area.value for area in missing)
+                + "."
+            )
+        else:
+            lines.append(
+                f"{document.version_label}: every engineering area is covered."
+            )
+    return lines
+
+
+def _print_valid(package: ContentPackage) -> None:
     print(
         f"{package.label} is valid: {len(package.files)} files ({_summary(package)})."
     )
+    for line in _coverage_lines(package):
+        print(line)
+
+
+def run_content_validate(args: argparse.Namespace) -> int:
+    """Check a package without an environment; nothing is written."""
+    package = validate_package(args.package)
+    _print_valid(package)
     return 0
 
 
@@ -45,9 +74,7 @@ def run_content_manifest(args: argparse.Namespace) -> int:
     except ContentPackageError as exc:
         print(str(exc), file=sys.stderr)
         return 1
-    print(
-        f"{package.label} is valid: {len(package.files)} files ({_summary(package)})."
-    )
+    _print_valid(package)
     return 0
 
 

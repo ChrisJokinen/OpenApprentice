@@ -19,6 +19,7 @@ from typing import cast
 from open_apprentice.competency.models import (
     Competency,
     CompetencyRelationship,
+    EngineeringArea,
     StudentCompetencyProfile,
     Taxonomy,
     competency_from_dict,
@@ -151,6 +152,14 @@ def validate_taxonomy_document(
         )
     validate_taxonomy_against_knowledge(document.taxonomy(), knowledge)
     validate_taxonomy_against_curriculum(document.taxonomy(), curriculum)
+
+
+def uncovered_engineering_areas(
+    document: TaxonomyDocument,
+) -> tuple[EngineeringArea, ...]:
+    """Return the engineering areas no competency names, in area order."""
+    covered = {item.engineering_area for item in document.competencies}
+    return tuple(area for area in EngineeringArea if area not in covered)
 
 
 def uncovered_objectives(

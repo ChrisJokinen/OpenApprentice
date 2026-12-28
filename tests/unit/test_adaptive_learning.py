@@ -33,6 +33,7 @@ from open_apprentice.competency import (
     CompetencyEvidence,
     CompetencyScope,
     CrossLanguageMapping,
+    EngineeringArea,
     EvaluationMethod,
     EvaluationStatus,
     EvidenceOutcome,
@@ -409,3 +410,120 @@ def test_unapproved_curriculum_is_not_used_for_adaptation(curriculum) -> None:
     draft = replace(curriculum, status=CurriculumStatus.GENERATED)
     with pytest.raises(InvalidInputError, match="approved or published"):
         build_learning_state(_profile(draft), draft, now=_NOW)
+
+
+def _single_objective(curriculum, **changes):
+    first = curriculum.learning_paths[0].objective_ids[0]
+    return replace(
+        curriculum,
+        learning_paths=(
+            replace(
+                curriculum.learning_paths[0],
+                objective_ids=(first,),
+                required_objective_ids=(first,),
+                optional_objective_ids=(),
+            ),
+        ),
+        **changes,
+    )
+
+
+def _as_engineering(competency: Competency, language_id: str = "go") -> Competency:
+    return replace(
+        competency,
+        category=CompetencyCategory.SOFTWARE_ENGINEERING,
+        scope=CompetencyScope.ENGINEERING,
+        language_id=language_id,
+        engineering_area=EngineeringArea.TESTING,
+    )
+
+
+def _engineering_profile(curriculum):
+    first = curriculum.learning_paths[0].objective_ids[0]
+    base = _profile(curriculum, (first,))
+    return replace(base, competencies=(_as_engineering(base.competencies[0]),))
+
+
+def test_engineering_evidence_counts_in_its_own_language(curriculum) -> None:
+    curriculum = _single_objective(curriculum)
+
+    state = build_learning_state(_engineering_profile(curriculum), curriculum, now=_NOW)
+
+    assert state.current_path.activities[0].state == ActivityState.DEMONSTRATED
+
+
+def test_engineering_evidence_does_not_count_for_another_language(
+    curriculum,
+) -> None:
+    profile = _engineering_profile(_single_objective(curriculum))
+    rust = _single_objective(curriculum, language_id="rust", language_version="1.80")
+
+    state = build_learning_state(profile, rust, now=_NOW)
+
+    assert state.current_path.activities[0].state != ActivityState.DEMONSTRATED
+
+
+def test_engineering_evidence_needs_the_curriculum_version(curriculum) -> None:
+    profile = _engineering_profile(_single_objective(curriculum))
+    older = _single_objective(curriculum, language_version="go1.26")
+
+    state = build_learning_state(profile, older, now=_NOW)
+
+    assert state.current_path.activities[0].state != ActivityState.DEMONSTRATED
+
+
+def test_engineering_evidence_without_language_does_not_count(curriculum) -> None:
+    curriculum = _single_objective(curriculum)
+    profile = _engineering_profile(curriculum)
+    profile = replace(
+        profile,
+        evidence=(
+            replace(profile.evidence[0], language_id=None, language_version=None),
+        ),
+    )
+
+    state = build_learning_state(profile, curriculum, now=_NOW)
+
+    assert state.current_path.activities[0].state != ActivityState.DEMONSTRATED
+
+
+def test_engineering_mapping_only_recommends_target_verification(
+    curriculum,
+) -> None:
+    rust = _single_objective(curriculum, language_id="rust", language_version="1.80")
+    base = _engineering_profile(rust)
+    source = replace(
+        base.competencies[0], competency_id="go.testing", curriculum_objective_ids=()
+    )
+    target = replace(
+        base.competencies[0],
+        competency_id="rust.testing",
+        language_id="rust",
+        language_versions=("1.80",),
+    )
+    profile = replace(
+        base,
+        competencies=(source, target),
+        evidence=(replace(base.evidence[0], competency_id=source.competency_id),),
+        evaluations=(
+            replace(
+                base.evaluations[0],
+                evaluation_id="evaluation.go.testing",
+                competency_id=source.competency_id,
+            ),
+        ),
+        cross_language_mappings=(
+            CrossLanguageMapping(
+                mapping_id="mapping.go.rust.testing",
+                source_competency_id=source.competency_id,
+                target_competency_id=target.competency_id,
+                mapping_type=TransferMappingType.SHARED_CONCEPT,
+                rationale="Testing practice is shared; each language's tools differ.",
+            ),
+        ),
+    )
+
+    state = build_learning_state(profile, rust, now=_NOW)
+
+    assert state.current_path.activities[0].state == ActivityState.READY
+    assert state.recommendations[0].kind == RecommendationKind.DIAGNOSTIC_ASSESSMENT

@@ -14,12 +14,13 @@ import pytest
 from open_apprentice.cli import main
 from open_apprentice.competency import LocalCompetencyStore
 from open_apprentice.competency import taxonomy as taxonomy_module
-from open_apprentice.competency.models import StudentCompetencyProfile
+from open_apprentice.competency.models import EngineeringArea, StudentCompetencyProfile
 from open_apprentice.competency.taxonomy import (
     BundledTaxonomyStore,
     TaxonomyReviewStatus,
     apply_taxonomy,
     taxonomy_document_from_dict,
+    uncovered_engineering_areas,
     uncovered_objectives,
     validate_taxonomy_document,
 )
@@ -289,3 +290,10 @@ def test_taxonomy_list_and_show(
     assert "go-interfaces" in shown
     assert "objective-feature-interfaces" in shown
     assert "Prerequisites:" in shown
+
+
+def test_go_taxonomy_covers_no_engineering_area() -> None:
+    document = BundledTaxonomyStore().get(GO_TAXONOMY)
+
+    assert document.version_label == "go-go1-27-competencies@1.1.0"
+    assert uncovered_engineering_areas(document) == tuple(EngineeringArea)

@@ -1198,6 +1198,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
+      "engineering_area": "maintenance",
       "taxonomy_version": "php-8-5-competencies@1.2.0"
     },
     {
@@ -1238,6 +1239,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
+      "engineering_area": "testing",
       "taxonomy_version": "php-8-5-competencies@1.2.0"
     }
   ],

@@ -603,3 +603,27 @@ links:
       - tests/unit/test_php_content_package.py
       - tests/unit/test_php_curricula.py
     status: implemented
+  - feature: FEATURE-055
+    code:
+      - src/open_apprentice/competency/models.py
+      - src/open_apprentice/competency/__init__.py
+      - src/open_apprentice/competency/taxonomy.py
+      - src/open_apprentice/schemas/competency-profile.schema.json
+      - src/open_apprentice/schemas/competency-taxonomy.schema.json
+      - src/open_apprentice/cli/content.py
+      - src/open_apprentice/adaptive_learning.py
+      - content-packages/php/content-package.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.2.0.json
+      - docs/COMPETENCY_SPECIFICATION.md
+      - docs/CLI_SPECIFICATION.md
+      - docs/reviews/php-taxonomy-engineering-areas-0.11.0.md
+    tests:
+      - tests/unit/test_competency.py
+      - tests/unit/test_competency_taxonomy.py
+      - tests/unit/test_content_packages.py
+      - tests/unit/test_adaptive_learning.py
+      - tests/unit/test_php_content_package.py
+      - tests/unit/test_php_assessments.py
+      - tests/unit/test_php_assessments_rest.py
+      - tests/unit/test_php_curricula.py
+    status: implemented

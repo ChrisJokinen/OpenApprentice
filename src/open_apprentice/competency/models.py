@@ -34,6 +34,19 @@ class CompetencyScope(StrEnum):
     ENGINEERING = "engineering"
 
 
+class EngineeringArea(StrEnum):
+    """The parts of software engineering every language must teach."""
+
+    DESIGN = "design"
+    IMPLEMENTATION = "implementation"
+    TESTING = "testing"
+    DEBUGGING = "debugging"
+    SECURITY = "security"
+    MAINTENANCE = "maintenance"
+    OPERATIONS = "operations"
+    PROBLEM_SOLVING = "problem_solving"
+
+
 class CompetencyDimension(StrEnum):
     UNDERSTANDING = "understanding"
     RECOGNITION = "recognition"
@@ -230,6 +243,7 @@ class Competency:
     tags: tuple[str, ...] = ()
     criticality: Criticality = Criticality.MEDIUM
     minimum_independence: AssistanceLevel = AssistanceLevel.A1
+    engineering_area: EngineeringArea | None = None
     taxonomy_version: str = TAXONOMY_VERSION
 
     def __post_init__(self) -> None:
@@ -265,6 +279,22 @@ class Competency:
         ):
             raise InvalidInputError(
                 "Software engineering competencies require engineering scope."
+            )
+        if self.scope == CompetencyScope.ENGINEERING:
+            if self.engineering_area is None:
+                raise InvalidInputError(
+                    f"Engineering competency {self.competency_id!r} requires an "
+                    "engineering_area."
+                )
+            if self.language_id is None or not _LANGUAGE_ID.fullmatch(self.language_id):
+                raise InvalidInputError(
+                    f"Engineering competency {self.competency_id!r} requires a "
+                    "valid language_id."
+                )
+        elif self.engineering_area is not None:
+            raise InvalidInputError(
+                f"Competency {self.competency_id!r} is not engineering scope and "
+                "cannot have an engineering_area."
             )
         for field_name, values in (
             ("language_versions", self.language_versions),
@@ -776,6 +806,11 @@ def competency_from_dict(raw: dict[str, object]) -> Competency:
         tags=tuple(cast(list[str], raw["tags"])),
         criticality=Criticality(str(raw["criticality"])),
         minimum_independence=AssistanceLevel(str(raw["minimum_independence"])),
+        engineering_area=(
+            None
+            if raw.get("engineering_area") is None
+            else EngineeringArea(str(raw["engineering_area"]))
+        ),
         taxonomy_version=str(raw["taxonomy_version"]),
     )
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from dataclasses import replace
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from open_apprentice.competency import (
     CompetencyRelationshipType,
     CompetencyScope,
     CrossLanguageMapping,
+    EngineeringArea,
     EvaluationMethod,
     EvaluationStatus,
     EvidenceOutcome,
@@ -371,3 +373,90 @@ def test_competency_profile_cli_shows_insufficient_evidence_and_confirms_delete(
     assert "Deletion not confirmed" in capsys.readouterr().err
     assert main(["student", "profile", "delete", "--yes", "--path", str(root)]) == 0
     assert "Deleted only the local competency profile" in capsys.readouterr().out
+
+
+def _engineering(**changes: object) -> Competency:
+    competency = Competency(
+        competency_id="php-testing",
+        name="Testing",
+        description="Write and run automated tests.",
+        category=CompetencyCategory.SOFTWARE_ENGINEERING,
+        scope=CompetencyScope.ENGINEERING,
+        dimensions=(CompetencyDimension.IMPLEMENTATION,),
+        language_id="php",
+        engineering_area=EngineeringArea.TESTING,
+    )
+    return replace(competency, **changes)  # type: ignore[arg-type]
+
+
+def test_engineering_areas_are_the_eight_in_order() -> None:
+    assert [area.value for area in EngineeringArea] == [
+        "design",
+        "implementation",
+        "testing",
+        "debugging",
+        "security",
+        "maintenance",
+        "operations",
+        "problem_solving",
+    ]
+
+
+def test_engineering_competency_requires_an_area() -> None:
+    with pytest.raises(InvalidInputError, match="'php-testing'.*engineering_area"):
+        _engineering(engineering_area=None)
+
+
+def test_engineering_competency_requires_a_language() -> None:
+    with pytest.raises(InvalidInputError, match="'php-testing'.*language_id"):
+        _engineering(language_id=None)
+
+
+def test_non_engineering_competency_refuses_an_area() -> None:
+    with pytest.raises(InvalidInputError, match="'go.interfaces'.*engineering_area"):
+        replace(_competency(), engineering_area=EngineeringArea.TESTING)
+
+
+def test_engineering_area_round_trips_and_old_json_loads(tmp_path: Path) -> None:
+    profile = _profile(_engineering(), _competency())
+    assert profile_from_dict(profile.to_dict()) == profile
+
+    root = tmp_path / "learning"
+    initialize_environment(root)
+    store = LocalCompetencyStore(LocalEnvironment(root))
+    store.create(profile)
+    assert store.load() == profile
+
+    raw = profile.to_dict()
+    old = json.loads(json.dumps(raw))
+    del old["competencies"][1]["engineering_area"]
+    assert profile_from_dict(old).competencies[1].engineering_area is None
+
+
+def test_competency_show_prints_engineering_area(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "learning"
+    initialize_environment(root)
+    LocalCompetencyStore(LocalEnvironment(root)).create(_profile(_engineering()))
+
+    assert main(["competency", "show", "php-testing", "--path", str(root)]) == 0
+    assert '"engineering_area": "testing"' in capsys.readouterr().out
+
+
+def test_engineering_areas_doc_describes_every_area_at_every_level() -> None:
+    from open_apprentice.curriculum.models import ProficiencyLevel as CurriculumLevel
+
+    text = (
+        Path(__file__).resolve().parents[2] / "docs" / "COMPETENCY_SPECIFICATION.md"
+    ).read_text(encoding="utf-8")
+    section = text.split("## Engineering areas", 1)[1].split("\n## ", 1)[0]
+    blocks = section.split("\n### ")[1:]
+    described = {block.split("`", 2)[1]: block for block in blocks if block[0] != "R"}
+
+    assert list(described) == [area.value for area in EngineeringArea]
+    assert len(CurriculumLevel) == 5
+    assert "the five curriculum levels" in section
+    for area, block in described.items():
+        for level in CurriculumLevel:
+            assert f"- **{level.value.capitalize()}:**" in block, (area, level)

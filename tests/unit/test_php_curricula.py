@@ -93,7 +93,7 @@ def _closure(curriculum: Curriculum, seeds: set[str]) -> set[str]:
 def test_l4_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.10.0"
+    assert package.label == "php-content@0.11.0"
     kinds = sorted(item.kind for item in package.files if item.kind != "assessment")
     assert kinds == ["curriculum", "curriculum", "knowledge", "snapshot", "taxonomy"]
 

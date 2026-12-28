@@ -150,6 +150,12 @@
         "tags": {"$ref": "#/$defs/stringArray"},
         "criticality": {"enum": ["low", "medium", "high"]},
         "minimum_independence": {"$ref": "#/$defs/assistanceLevel"},
+        "engineering_area": {
+          "enum": [
+            "design", "implementation", "testing", "debugging", "security",
+            "maintenance", "operations", "problem_solving", null
+          ]
+        },
         "taxonomy_version": {"type": "string", "minLength": 1}
       }
     },
