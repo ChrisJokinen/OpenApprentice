@@ -32,17 +32,25 @@ from open_apprentice.curriculum.models import (
 )
 from open_apprentice.environment import initialize_environment
 from open_apprentice.knowledge.models import LanguageKnowledge
-from tests.unit.test_knowledge_entities import assert_only_absent_rows_changed
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 SCRATCH = "php-8-5-curriculum"
 UPGRADE = "php-8-0-to-8-5-upgrade-curriculum"
-VERSION = "0.3.0"
-TAXONOMY = "php-8-5-competencies-1.2.0"
-LEVELS = ("beginner", "intermediate", "advanced", "professional")
+VERSION = "0.4.0"
+TAXONOMY = "php-8-5-competencies-1.3.0"
+LEVELS = ("foundation", "beginner", "intermediate", "advanced", "professional")
 RELEASES = ("8.1", "8.2", "8.3", "8.4", "8.5")
 ENGINEERING_ENTITIES = frozenset(
-    {"tool-composer", "tool-phpunit", "tool-phpstan", "tool-psalm"}
+    {
+        "tool-composer",
+        "tool-phpunit",
+        "tool-phpstan",
+        "tool-psalm",
+        # FEATURE-056: the security area.
+        "concept-untrusted-input",
+        "concept-sql-injection",
+        "concept-csrf",
+    }
 )
 
 
@@ -93,7 +101,7 @@ def _closure(curriculum: Curriculum, seeds: set[str]) -> set[str]:
 def test_l4_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.11.0"
+    assert package.label == "php-content@0.12.0"
     kinds = sorted(item.kind for item in package.files if item.kind != "assessment")
     assert kinds == ["curriculum", "curriculum", "knowledge", "snapshot", "taxonomy"]
 
@@ -117,9 +125,9 @@ def test_l4_curricula_validate_against_knowledge() -> None:
     assert upgrade.source_language_version == "8.0"
 
 
-def test_l4_snapshot_is_knowledge_0_9_0_before_absent_states() -> None:
-    # FEATURE-054 keeps the 0.3.0 snapshots: knowledge 0.10.0 changes only
-    # unknown rows to absent ones.
+def test_l4_snapshot_is_the_current_knowledge() -> None:
+    # FEATURE-056 regenerates the curricula on knowledge 0.12.0, so the
+    # snapshot is the model itself (FEATURE-054 had kept a 0.9.0 snapshot).
     curriculum = _curriculum(SCRATCH)
     snapshot = _snapshot(curriculum)
     knowledge = _knowledge()
@@ -127,12 +135,8 @@ def test_l4_snapshot_is_knowledge_0_9_0_before_absent_states() -> None:
     assert _curriculum(UPGRADE).knowledge_snapshot_ref == (
         curriculum.knowledge_snapshot_ref
     )
-    assert snapshot.language.metadata_version == "0.9.0"
-    assert knowledge.language.metadata_version == "0.10.0"
-    current = {entity.entity_id: entity for entity in knowledge.entities}
-    assert current.keys() == {entity.entity_id for entity in snapshot.entities}
-    for old_entity in snapshot.entities:
-        assert_only_absent_rows_changed(old_entity, current[old_entity.entity_id])
+    assert snapshot.language.metadata_version == "0.12.0"
+    assert snapshot.to_dict() == knowledge.to_dict()
     # At the curricula's own version nothing changes; at 8.0, the upgrade's
     # source version, only unknown rows became absent, both unavailable.
     assert [state for _, state in snapshot.entities_at("8.5")] == [
@@ -284,7 +288,7 @@ def test_l4_taxonomy_maps_every_objective() -> None:
 
     validate_taxonomy_document(taxonomy, curriculum, _knowledge())
     assert uncovered_objectives(taxonomy, curriculum) == ()
-    assert 20 <= len(taxonomy.competencies) <= 26
+    assert 20 <= len(taxonomy.competencies) <= 27
     assert taxonomy.review.status == "draft"
     assert (taxonomy.curriculum_id, taxonomy.curriculum_version) == (SCRATCH, VERSION)
     mapped = [

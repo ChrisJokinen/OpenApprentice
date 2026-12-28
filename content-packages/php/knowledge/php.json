@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.10.0",
+    "metadata_version": "0.12.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -4420,6 +4420,278 @@
       "verification_method": "Official source retrieved and inspected",
       "verification_result": "passed",
       "license": "MIT"
+    },
+    {
+      "evidence_id": "php-manual-security-sql-injection",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_security_sql_injection",
+      "source_url": "https://www.php.net/manual/en/security.database.sql-injection.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Security, Database Security, SQL Injection: avoidance techniques.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-security-variables",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_security_variables",
+      "source_url": "https://www.php.net/manual/en/security.variables.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Security, User Submitted Data.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-security-filesystem",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_security_filesystem",
+      "source_url": "https://www.php.net/manual/en/security.filesystem.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Security, Filesystem Security: examples 1 to 4.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-security-nullbytes",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_security_nullbytes",
+      "source_url": "https://www.php.net/manual/en/security.filesystem.nullbytes.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Security, Filesystem Security, Null bytes related issues.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-security-errors",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_security_errors",
+      "source_url": "https://www.php.net/manual/en/security.errors.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Security, Error Reporting.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-security-current",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_security_current",
+      "source_url": "https://www.php.net/manual/en/security.current.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Security, Keeping Current.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-session-management",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_session_management",
+      "source_url": "https://www.php.net/manual/en/features.session.security.management.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Sessions and Security, Session Management Basics: non-adaptive session management, session ID regeneration, CSRF, and auto-login.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-session-ini",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_session_ini",
+      "source_url": "https://www.php.net/manual/en/session.security.ini.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Sessions and Security, Securing Session INI Settings.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-session-regenerate-id",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_session_regenerate_id",
+      "source_url": "https://www.php.net/manual/en/function.session-regenerate-id.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "session_regenerate_id: parameters, return values, and warnings.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-file-upload-post",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_file_upload_post",
+      "source_url": "https://www.php.net/manual/en/features.file-upload.post-method.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Handling file uploads, POST method uploads: the $_FILES keys and validation.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-file-upload-pitfalls",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_file_upload_pitfalls",
+      "source_url": "https://www.php.net/manual/en/features.file-upload.common-pitfalls.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Handling file uploads, Common Pitfalls.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-move-uploaded-file",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_move_uploaded_file",
+      "source_url": "https://www.php.net/manual/en/function.move-uploaded-file.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "move_uploaded_file: description, return values, notes, and warning.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-rawurlencode",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_rawurlencode",
+      "source_url": "https://www.php.net/manual/en/function.rawurlencode.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "rawurlencode: description and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-migration-81-new-features",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_81_new_features",
+      "source_url": "https://www.php.net/manual/en/migration81.new-features.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.0.x to PHP 8.1.x, New Features: full-path key for file uploads.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "owasp-csrf-prevention",
+      "source_type": "secondary_source",
+      "source_identifier": "owasp_csrf_prevention",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "publisher": "OWASP Foundation",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Cross-Site Request Forgery Prevention Cheat Sheet: introduction, synchronizer token pattern, and SameSite.",
+      "verification_method": "Secondary source retrieved and inspected; facts are paraphrased.",
+      "verification_result": "passed",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "evidence_id": "owasp-authentication",
+      "source_type": "secondary_source",
+      "source_identifier": "owasp_authentication",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "publisher": "OWASP Foundation",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Authentication Cheat Sheet: authentication and error messages, and protect against automated attacks (login throttling and account lockout).",
+      "verification_method": "Secondary source retrieved and inspected; facts are paraphrased.",
+      "verification_result": "passed",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "evidence_id": "owasp-xss-prevention",
+      "source_type": "secondary_source",
+      "source_identifier": "owasp_xss_prevention",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "publisher": "OWASP Foundation",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Cross Site Scripting Prevention Cheat Sheet: output encoding by context, dangerous contexts, and the output encoding rules summary.",
+      "verification_method": "Secondary source retrieved and inspected; facts are paraphrased.",
+      "verification_result": "passed",
+      "license": "CC-BY-SA-4.0"
     }
   ],
   "entities": [
@@ -17884,6 +18156,899 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "concept-untrusted-input",
+      "name": "Untrusted input",
+      "kind": "concept",
+      "description": "Every value a browser submits is untrusted until the code has checked it, above all before it reaches a file, a command, or another sensitive operation. The manual asks of each script: will it affect only the intended files, can unusual or undesirable data be acted on, can it be used in unintended ways or together with other scripts, and are its transactions logged? Asking while writing the code avoids a rewrite later.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-variables"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-variables"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-variables"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-variables"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-variables"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-variables"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-security-variables"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The manual also advises error_reporting(E_ALL) during development, to find uninitialized variables, and declare(strict_types=1), to prevent unintended type conversions. register_globals and magic_quotes, which created variables from input and escaped it inconsistently, were removed in PHP 5.4.0; the same risks return when input handling is careless.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-sql-injection",
+      "name": "SQL injection",
+      "kind": "concept",
+      "description": "SQL injection exploits code that builds an SQL statement by concatenating or interpolating input, so the input can change the statement. Bind every data value through a prepared statement: the data is sent separately from the SQL, so every literal in WHERE, SET, and VALUES becomes a placeholder. A placeholder can stand only for data, so any other dynamic part, such as an ORDER BY direction, must be chosen from a list of allowed values. Never connect as a superuser or the database owner; use an account with the fewest privileges the application needs.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-sql-injection"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-sql-injection"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-sql-injection"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-sql-injection"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-sql-injection"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-sql-injection"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-security-sql-injection"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Prepared statements are the easiest and safest way to pass input to SQL, but not enough on their own, because of the parts that cannot be bound. Where a database layer cannot bind values, quote each non-numeric value with the database's own escape function; addslashes() is safe only in very specific settings, so avoid it.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-filesystem-security",
+      "name": "Filesystem security",
+      "kind": "concept",
+      "description": "A path built from submitted input can reach files the script should never touch: a user name \"../etc\" and a file name \"passwd\" turn \"/home/$username/$userfile\" into /home/../etc/passwd. Give the PHP web user as few file permissions as possible, and check every submitted value: basename() keeps only the last part of a submitted file name, and it is usually easier to allow only what is explicitly permitted than to forbid what is dangerous.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-security-filesystem",
+        "php-manual-security-nullbytes"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Filesystem functions are built on C functions, which treat a null byte as the end of a string, so the manual warns that a null byte in a path can cut it short; validate every tainted string used in a filesystem operation, for example against a fixed list of names. On PHP 8.5.14, file_get_contents(), fopen(), and unlink() throw a ValueError for a path that contains a null byte, while file_exists() and is_file() return false (shown by the example).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-production-error-reporting",
+      "name": "Error reporting in production",
+      "kind": "concept",
+      "description": "Error messages help an attacker profile a system: a PHP error shows that PHP runs, and can reveal the failing function, file, and line, the database engine, the web server's permissions, and the layout of its files. Test with error_reporting set to E_ALL before deployment. In production either turn error reporting off, or turn display_errors off and, with it, turn log_errors on and set error_log to a log file.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-errors"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-errors"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-errors"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-security-errors"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The manual names three approaches, which can be combined: check every function for errors, disable error reporting, or install a custom error handler.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-session-security",
+      "name": "Session security",
+      "kind": "concept",
+      "description": "Regenerate the session ID whenever privileges rise, such as after login, before storing the authentication data in $_SESSION, so only the new session is authenticated; regenerating periodically, for example every 15 minutes for sensitive content, further limits a stolen ID. With session.use_strict_mode on, PHP rejects a session ID it did not create and starts a new one, so an attacker cannot make a victim use a known ID; the manual calls it mandatory, and it is on by default only from PHP 8.6.0. The manual also recommends session.cookie_httponly, session.cookie_secure on a site served only over HTTPS, session.cookie_samesite Lax or Strict, the session ID in cookies only (session.use_only_cookies on, session.use_trans_sid off), and session.cookie_lifetime 0.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-session-management",
+            "php-manual-session-ini"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-session-management",
+            "php-manual-session-ini"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-session-management",
+            "php-manual-session-ini"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-session-management",
+            "php-manual-session-ini"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-session-management",
+            "php-manual-session-ini",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "Changing session.use_only_cookies, session.use_trans_sid, session.trans_sid_tags, session.trans_sid_hosts, or session.referer_check is deprecated."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-session-management",
+            "php-manual-session-ini"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-session-management",
+        "php-manual-session-ini",
+        "php-migration-84-deprecated"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Strict mode is a mitigation, not enough alone: the ID must still be regenerated. Sessions and authentication do not protect against cross-site request forgery. On PHP 8.5.14 with no php.ini, use_strict_mode, cookie_httponly, and cookie_secure are off and cookie_samesite is empty.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-session-regenerate-id",
+      "name": "session_regenerate_id",
+      "kind": "api",
+      "description": "Replaces the current session ID with a new one and keeps the session data. Returns false when there is no active session, when headers have already been sent, or when the session cannot be written or its new cookie sent. By default the old session's data is kept.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-session-regenerate-id"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-session-regenerate-id"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-session-regenerate-id"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-session-regenerate-id"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-session-regenerate-id"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-session-regenerate-id"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-session-regenerate-id"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Call it before storing authentication data in $_SESSION. The manual advises against deleting the old session at once with true: concurrent requests can then lose the session, and hijack detection is lost; it suggests marking the old session with a destroy time-stamp instead. On an unstable network, such as mobile or WiFi, a regeneration can lose the session.",
+      "signature": "session_regenerate_id(bool $delete_old_session = false): bool",
+      "package_id": null,
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-file-uploads",
+      "name": "Handling file uploads",
+      "kind": "concept",
+      "description": "PHP stores an uploaded file in a temporary file and describes it in $_FILES: name, the file's name on the client; type, the MIME type the browser sent, if any; size; tmp_name; error; and, from PHP 8.1, full_path. PHP does not check type or full_path, so neither can be trusted, and the MAX_FILE_SIZE form field is easily bypassed; only the server's settings are enforced. Validate the file, then move it with move_uploaded_file() or delete it: the temporary file is deleted at the end of the request if it has not been moved.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-file-upload-post",
+            "php-manual-file-upload-pitfalls"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-file-upload-post",
+            "php-manual-file-upload-pitfalls",
+            "php-migration-81-new-features"
+          ],
+          "notes": "Uploads gain a full_path key with the full path the browser sent, for use with directory uploads (webkitdirectory)."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-file-upload-post",
+            "php-manual-file-upload-pitfalls"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-file-upload-post",
+            "php-manual-file-upload-pitfalls"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-file-upload-post",
+            "php-manual-file-upload-pitfalls"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-file-upload-post",
+            "php-manual-file-upload-pitfalls"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-file-upload-post",
+        "php-manual-file-upload-pitfalls",
+        "php-migration-81-new-features"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The manual warns that not validating which file the code operates on may let users reach sensitive information in other directories, so a client-sent name is checked as any other path from input. upload_max_filesize (2 megabytes by default), post_max_size, max_file_uploads, max_input_time, and memory_limit limit what can be uploaded.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-move-uploaded-file",
+      "name": "move_uploaded_file",
+      "kind": "api",
+      "description": "Moves an uploaded file to to, after checking that from was uploaded through PHP's HTTP POST mechanism. Returns false and does nothing when from is not such a file, and false with a warning when it is one but cannot be moved. An existing file at to is overwritten.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-move-uploaded-file"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-move-uploaded-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-move-uploaded-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-move-uploaded-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-move-uploaded-file"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-move-uploaded-file"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-move-uploaded-file"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Because only real uploads are moved, a request cannot name another file on the server as from. open_basedir restricts only the destination.",
+      "signature": "move_uploaded_file(string $from, string $to): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-keeping-current",
+      "name": "Keeping PHP current",
+      "kind": "concept",
+      "description": "New PHP releases often fix security flaws and configuration problems, so the manual's advice is to update often and follow new versions and their changes. php.net lists the versions that still receive security support and the dates that support ends.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-security-current",
+        "php-supported-versions"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-csrf",
+      "name": "Cross-site request forgery (CSRF)",
+      "kind": "concept",
+      "description": "A CSRF attack makes an authenticated user's browser perform an unwanted action on a trusted site, from a malicious site, email, or program; an unprotected site cannot tell the forged request from a real one. Sessions and authentication do not prevent it (PHP Manual). OWASP's synchronizer token pattern: generate an unpredictable token with a secure random generator once per session or per request, add it to every state-changing request, and reject the request on the server when the token is missing or wrong. Keep the token out of URLs and logs, and never change state on a GET request.",
+      "assertion_status": "inferred",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "owasp-csrf-prevention",
+        "php-manual-session-management"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The SameSite cookie attribute, settable for the session cookie since PHP 7.3, is defense in depth, not a replacement for the token. Cross-site scripting defeats every CSRF defense.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-authentication-throttling",
+      "name": "Protecting login against automated attacks",
+      "kind": "concept",
+      "description": "Brute force tries many passwords against one account; credential stuffing tries username and password pairs taken from another site's breach. The most common defense is account lockout, tuned by a lockout threshold (failed attempts), an observation window, and a lockout duration. Count failures per account, not per source IP address, and design the lockout so it cannot be used to lock other users out. A failed login gets one generic message, such as \"Login failed; Invalid user ID or password.\", and goes through the same process whether the user or the password was wrong, so neither the message nor the response time tells them apart.",
+      "assertion_status": "inferred",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-authentication"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-authentication"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-authentication"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-authentication"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-authentication"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-authentication"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "owasp-authentication"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Multi-factor authentication is by far the best defense against most password-related attacks.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-contextual-output-encoding",
+      "name": "Output encoding by context",
+      "kind": "concept",
+      "description": "Encode untrusted output for the context it lands in: HTML entity encoding in HTML text; attribute encoding in an attribute, with the value always in quotes; percent encoding of each URL parameter value, never of the whole URL; and an encoder made for JavaScript strings or for CSS strings inside a script or a style. Encoding does not check a URL: allow only http and https before putting one in href or src. Untrusted data never goes into JavaScript or CSS as code, identifiers, or expressions, where encoding cannot make it safe.",
+      "assertion_status": "inferred",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "owasp-xss-prevention",
+        "php-manual-fn-htmlspecialchars",
+        "php-manual-fn-rawurlencode"
+      ],
+      "category": "security",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "In PHP, htmlspecialchars() with its default flags since PHP 8.1 encodes text for HTML content and for a quoted attribute value, and rawurlencode() percent-encodes a parameter value by RFC 3986, leaving only letters, digits, and -_.~ unencoded.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -20243,6 +21408,148 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "ini_get reads, and ini_set changes, the settings php.ini sets."
+    },
+    {
+      "source_id": "concept-sql-injection",
+      "target_id": "api-pdostatement",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-security-sql-injection"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The manual's injection-safe example prepares the SQL with PDO and binds the data on execution."
+    },
+    {
+      "source_id": "concept-untrusted-input",
+      "target_id": "feature-strict-types",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-security-variables"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The manual advises strict types to prevent unintended conversions of input."
+    },
+    {
+      "source_id": "concept-production-error-reporting",
+      "target_id": "semantic-error-display-settings",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-security-errors"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Production error handling is set with display_errors, log_errors, and error_log."
+    },
+    {
+      "source_id": "api-session-regenerate-id",
+      "target_id": "concept-session-security",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-session-management"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Regenerating the ID after login is the manual's main defense for session IDs."
+    },
+    {
+      "source_id": "api-move-uploaded-file",
+      "target_id": "concept-file-uploads",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-move-uploaded-file",
+        "php-manual-file-upload-post"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "An upload is validated and then moved with move_uploaded_file or deleted."
+    },
+    {
+      "source_id": "concept-csrf",
+      "target_id": "concept-session-security",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-session-management"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Sessions do not protect against CSRF; the SameSite session cookie attribute only mitigates it."
+    },
+    {
+      "source_id": "concept-contextual-output-encoding",
+      "target_id": "api-htmlspecialchars",
+      "relationship_type": "uses",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "owasp-xss-prevention",
+        "php-manual-fn-htmlspecialchars"
+      ],
+      "verification_status": "inferred",
+      "confidence": null,
+      "explanation": "HTML entity encoding, which OWASP requires in HTML text, is what htmlspecialchars does."
     }
   ],
   "changes": [
@@ -23421,6 +24728,38 @@
         "php-migration-85-new"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-session-security-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "concept-session-security",
+      "change_type": "deprecated",
+      "description": "Changing session.use_only_cookies, session.use_trans_sid, session.trans_sid_tags, session.trans_sid_hosts, or session.referer_check is deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-file-uploads-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "concept-file-uploads",
+      "change_type": "modified",
+      "description": "File uploads gain a full_path key with the full path the browser sent.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-migration-81-new-features"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -25969,6 +27308,132 @@
         "php-manual-fn-ini-set",
         "php-manual-fn-ini-parse-quantity"
       ]
+    },
+    {
+      "example_id": "example-concept-untrusted-input",
+      "version_id": "8.5",
+      "related_entity": "concept-untrusted-input",
+      "purpose": "Check input before using it. Trap: form input always arrives as a string, so \"42abc\" looks numeric enough to slip through a loose check; validation must reject it.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n// Values as a form would submit them: always strings.\nforeach (['42', '42abc', '-1', ''] as $input) {\n    $age = filter_var($input, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 150]]);\n    echo var_export($input, true), ' => ', $age === false ? 'rejected' : $age, PHP_EOL;\n}\n// Output:\n// '42' => 42\n// '42abc' => rejected\n// '-1' => rejected\n// '' => rejected\n",
+      "expected_behavior": "Only '42' passes validation as an age; the other three inputs are rejected.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-security-variables",
+        "php-manual-fn-filter-var"
+      ]
+    },
+    {
+      "example_id": "example-concept-sql-injection",
+      "version_id": "8.5",
+      "related_entity": "concept-sql-injection",
+      "purpose": "Show input changing a concatenated query, and the same input kept as data by a prepared statement. Trap: a placeholder can only hold data, so the sort direction is chosen from an allow-list instead.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$pdo = new PDO('sqlite::memory:', options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\n$pdo->exec(\"CREATE TABLE users (name TEXT, secret TEXT)\");\n$pdo->exec(\"INSERT INTO users VALUES ('alice', 'a1'), ('bob', 'b2')\");\n\n$input = \"nobody' OR '1'='1\";\n\n$unsafe = $pdo->query(\"SELECT name FROM users WHERE name = '$input'\");\necho 'concatenated: ', count($unsafe->fetchAll()), ' rows', PHP_EOL;\n\n$safe = $pdo->prepare('SELECT name FROM users WHERE name = ?');\n$safe->execute([$input]);\necho 'prepared: ', count($safe->fetchAll()), ' rows', PHP_EOL;\n\n$direction = 'DESC; DROP TABLE users';\n$order = $direction === 'DESC' ? 'DESC' : 'ASC';\n$sorted = $pdo->query(\"SELECT name FROM users ORDER BY name $order\");\necho implode(',', $sorted->fetchAll(PDO::FETCH_COLUMN)), PHP_EOL;\n// Output:\n// concatenated: 2 rows\n// prepared: 0 rows\n// alice,bob\n",
+      "expected_behavior": "The concatenated query returns every row because the input rewrote its WHERE clause; the prepared statement looks for a user literally named by the input and finds none; the unexpected sort direction falls back to ASC.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-security-sql-injection",
+        "php-manual-pdo-prepare"
+      ]
+    },
+    {
+      "example_id": "example-concept-filesystem-security",
+      "version_id": "8.5",
+      "related_entity": "concept-filesystem-security",
+      "purpose": "Keep a submitted file name inside its directory. Trap: \"../\" in the name walks out of the directory; basename() keeps only the last part. A null byte in a path is refused.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$base = '/srv/files';\n$name = '../../etc/passwd';\n\necho \"$base/$name\", PHP_EOL;\necho $base . '/' . basename($name), PHP_EOL;\n\ntry {\n    file_get_contents(\"$base/report.txt\\0.php\");\n} catch (ValueError $e) {\n    echo get_class($e), ': ', $e->getMessage(), PHP_EOL;\n}\nvar_dump(file_exists(\"$base/report.txt\\0.php\"));\n// Output:\n// /srv/files/../../etc/passwd\n// /srv/files/passwd\n// ValueError: file_get_contents(): Argument #1 ($filename) must not contain any null bytes\n// bool(false)\n",
+      "expected_behavior": "The raw name produces a path outside /srv/files and basename() removes the directory part; file_get_contents() throws a ValueError for the null byte, while file_exists() returns false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-security-filesystem",
+        "php-manual-security-nullbytes"
+      ]
+    },
+    {
+      "example_id": "example-api-session-regenerate-id",
+      "version_id": "8.5",
+      "related_entity": "api-session-regenerate-id",
+      "purpose": "Give the session a new ID, as after a login. Trap: it needs an active session, started before any output.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nsession_start();\n$before = session_id();\n$_SESSION['user'] = 'alice';\n\n$regenerated = session_regenerate_id();\n\necho $regenerated ? 'regenerated' : 'failed', PHP_EOL;\necho $before !== session_id() ? 'new id' : 'same id', PHP_EOL;\necho $_SESSION['user'], PHP_EOL;\n// Output:\n// regenerated\n// new id\n// alice\n",
+      "expected_behavior": "The session gets a new ID and keeps its data.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-session-regenerate-id"
+      ]
+    },
+    {
+      "example_id": "example-api-move-uploaded-file",
+      "version_id": "8.5",
+      "related_entity": "api-move-uploaded-file",
+      "purpose": "Show that only real uploads are moved. Trap: a file that did not arrive through an HTTP POST upload is refused, so a request cannot name another server file to move.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$from = sys_get_temp_dir() . '/not-uploaded.txt';\n$to = sys_get_temp_dir() . '/moved.txt';\nfile_put_contents($from, 'data');\n\nvar_dump(move_uploaded_file($from, $to));\nvar_dump(file_exists($from), file_exists($to));\n// Output:\n// bool(false)\n// bool(true)\n// bool(false)\n",
+      "expected_behavior": "move_uploaded_file() returns false and leaves both paths as they were, because the file was not uploaded through PHP.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-move-uploaded-file"
+      ]
+    },
+    {
+      "example_id": "example-concept-csrf",
+      "version_id": "8.5",
+      "related_entity": "concept-csrf",
+      "purpose": "Make and check a CSRF token. Trap: a missing token must be rejected too, and the comparison uses hash_equals().",
+      "code": "<?php\ndeclare(strict_types=1);\n\n// Kept in the session when the form is shown.\n$session = ['csrf' => bin2hex(random_bytes(32))];\n\nfunction tokenValid(array $session, mixed $sent): bool\n{\n    return is_string($sent) && hash_equals($session['csrf'], $sent);\n}\n\nvar_dump(tokenValid($session, $session['csrf']));\nvar_dump(tokenValid($session, 'forged'));\nvar_dump(tokenValid($session, null));\necho strlen($session['csrf']), PHP_EOL;\n// Output:\n// bool(true)\n// bool(false)\n// bool(false)\n// 64\n",
+      "expected_behavior": "Only the token stored in the session is accepted; a forged or missing token is rejected. 32 random bytes give 64 hexadecimal characters.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "owasp-csrf-prevention",
+        "php-manual-fn-hash-equals"
+      ]
+    },
+    {
+      "example_id": "example-concept-contextual-output-encoding",
+      "version_id": "8.5",
+      "related_entity": "concept-contextual-output-encoding",
+      "purpose": "Encode one value for HTML text, a quoted attribute, and a URL parameter, and check a URL's scheme. Trap: encoding does not make javascript: safe in href; only an allow-list does.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$name = '<b>\"Tom\" & \\'Jerry\\'</b>';\necho '<p>', htmlspecialchars($name), '</p>', PHP_EOL;\necho '<input value=\"', htmlspecialchars($name), '\">', PHP_EOL;\necho '<a href=\"/search?q=', rawurlencode('a&b c'), '\">', PHP_EOL;\n\nforeach (['https://example.com/', 'javascript:alert(1)'] as $url) {\n    $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));\n    echo in_array($scheme, ['http', 'https'], true) ? 'allowed ' : 'refused ', $url, PHP_EOL;\n}\n// Output:\n// <p>&lt;b&gt;&quot;Tom&quot; &amp; &#039;Jerry&#039;&lt;/b&gt;</p>\n// <input value=\"&lt;b&gt;&quot;Tom&quot; &amp; &#039;Jerry&#039;&lt;/b&gt;\">\n// <a href=\"/search?q=a%26b%20c\">\n// allowed https://example.com/\n// refused javascript:alert(1)\n",
+      "expected_behavior": "htmlspecialchars() encodes the value for HTML text and the quoted attribute, rawurlencode() percent-encodes the parameter value, and only the http(s) URL passes the scheme allow-list.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "owasp-xss-prevention",
+        "php-manual-fn-htmlspecialchars",
+        "php-manual-fn-rawurlencode",
+        "php-manual-fn-parse-url"
+      ]
     }
   ],
   "conflicts": [],
@@ -26037,7 +27502,7 @@
       {
         "area_id": "concepts_and_relationships",
         "status": "partially_represented",
-        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded."
+        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded. Security concepts from the PHP Manual's Security chapter, Sessions and Security, and Handling file uploads, retrieved on 2026-12-28; cross-site request forgery, login protection, and output encoding by context, which the manual does not cover, rest on the OWASP Cheat Sheet Series (CC BY-SA 4.0), a secondary source, and are marked inferred."
       },
       {
         "area_id": "evidence",
@@ -26063,7 +27528,8 @@
       "PHP 7.x and PHP 8.6 are not modeled.",
       "Content hashes and publication dates were not exposed by the retrieval interface.",
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
-      "There are no student records, course or assessment logic, or AI-generated canonical claims in this model."
+      "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
+      "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously."
     ]
   }
 }

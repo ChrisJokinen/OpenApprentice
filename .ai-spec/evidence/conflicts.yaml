@@ -254,7 +254,7 @@ conflicts:
       prerequisite of this one in taxonomy 1.1.0 ..."); the taxonomy is not
       changed.
     evidence:
-      - content-packages/php/taxonomies/php-8-5-competencies-1.2.0.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
       - content-packages/php/assessments/php-namespaces-and-autoloading-practical-1.1.0.json
       - tests/unit/test_php_assessments_rest.py
     confidence: confirmed
@@ -263,3 +263,27 @@ conflicts:
     status: resolved
     resolution: "php-8-5-competencies 1.2.0 adds php-classes-and-objects as a prerequisite of php-namespaces-and-autoloading, so php-coding-standards, php-composer, and php-testing-and-static-analysis have it in their closure too; their assessments drop the classes limitation (FEATURE-053, decided by the developer in the taxonomy review, decision 15)."
     resolved_on: "2026-12-26"
+
+  - id: C-014
+    topic: OWASP-sourced security topics cannot become curriculum objectives
+    documented: "FEATURE-056 (approved 2026-12-28) cites the OWASP Cheat Sheet Series for three topics the PHP Manual does not cover (cross-site request forgery, brute-force protection, output encoding by context) and gives each new entity a curriculum objective, without changing the curriculum generator."
+    observed: >-
+      The knowledge validator lets an entity be documented only when it
+      cites official specification or official documentation evidence
+      (src/open_apprentice/knowledge/models.py), and OWASP is a secondary
+      source; a secondary-source claim is "inferred". The curriculum
+      generator builds objectives only from documented, observed, and
+      behaviorally verified entities (src/open_apprentice/curriculum/generation.py,
+      _SUPPORTED_ASSERTIONS), so an inferred OWASP entity gets no objective.
+      BUSINESS-005 requires curricula to distinguish verified facts from
+      other information. Found while planning FEATURE-056.
+    evidence:
+      - src/open_apprentice/knowledge/models.py
+      - src/open_apprentice/curriculum/generation.py
+      - .ai-spec/features/FEATURE-056.yaml
+    confidence: confirmed
+    severity: medium
+    proposed_outcome: update-spec
+    status: resolved
+    resolution: "The developer chose option 1 on 2026-12-28: OWASP-sourced entities are inferred, and the curriculum generator and validator accept an inferred entity or relationship that cites secondary-source evidence, generally, since later areas will cite other secondary sources such as design-pattern references. Each objective's knowledge reference records the assertion status, so curricula still distinguish verified facts (BUSINESS-005). Applied by FEATURE-056."
+    resolved_on: "2026-12-28"

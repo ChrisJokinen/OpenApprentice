@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-secure-development-review",
+  "version": "1.0.0",
+  "name": "Secure development: reviewing a vulnerable application",
+  "description": "Review a short PHP application for vulnerabilities, report each with its location, attack, risk, and fix, fix the application, and reproduce each attack in a test that fails before the fix and passes after it.",
+  "assessment_types": [
+    "code_review",
+    "debugging"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Copy the project given in the findings task into it: `config/bootstrap.php` and the three classes under `src/`.",
+    "Review the project and record your findings.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: one test for each of your findings, which performs its attack and asserts that the attack fails, so the test fails on the project as given and passes on your fix. Give each test its own `new \\PDO('sqlite::memory:')` and its own directory under `sys_get_temp_dir()`. Code that uses `$_SESSION` needs an active session in a test: call `session_start()` before it and `session_destroy()` in a `finally` block after it, and set `$_SESSION = []` in `setUp()`. Do not print anything in a test: once output is sent, a session cannot change its ID. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Before you fix anything, run the tests against the project as given and keep the PHPUnit result: each reproduction test should fail.",
+    "Fix every vulnerability you found, keeping the behaviour that is not vulnerable, then run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the findings, the fixes, or the tests.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result for the fixed project",
+    "The PHPUnit result of the tests run against the project as given",
+    "The findings"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-secure-development",
+        "dimensions": [
+          "understanding",
+          "recognition",
+          "troubleshooting"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-concept-untrusted-input",
+      "objective-concept-keeping-current",
+      "objective-concept-production-error-reporting",
+      "objective-concept-sql-injection",
+      "objective-concept-filesystem-security",
+      "objective-concept-contextual-output-encoding",
+      "objective-concept-session-security",
+      "objective-api-session-regenerate-id",
+      "objective-concept-file-uploads",
+      "objective-api-move-uploaded-file",
+      "objective-concept-csrf",
+      "objective-concept-authentication-throttling"
+    ],
+    "tasks": [
+      {
+        "task_id": "findings",
+        "description": "Review this project as you would a colleague's pull request. `public/` is the web root; `public/index.php`, not shown, requires `config/bootstrap.php` on every request, starts the session, and passes `$_POST` and `$_FILES` entries to these classes. For each vulnerability, record one finding: the file and line, an attack that works against the code as written, what the attacker gains, and the fix. Report only vulnerabilities: code that is safe is not a finding, even if it looks unusual.\n\n`config/bootstrap.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\n// public/index.php requires this file first, on every request.\nerror_reporting(E_ALL);\nini_set('display_errors', '1');\nini_set('log_errors', '0');\n```\n\n`src/Accounts.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Accounts\n{\n    public function __construct(private \\PDO $pdo)\n    {\n    }\n\n    public function createSchema(): void\n    {\n        $this->pdo->exec(\n            'CREATE TABLE users (id INTEGER PRIMARY KEY, '\n            . 'email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL)'\n        );\n    }\n\n    public function register(string $email, string $password): int\n    {\n        $statement = $this->pdo->prepare(\n            'INSERT INTO users (email, password_hash) VALUES (?, ?)'\n        );\n        $statement->execute([$email, password_hash($password, PASSWORD_DEFAULT)]);\n\n        return (int) $this->pdo->lastInsertId();\n    }\n\n    public function login(string $email, string $password): bool\n    {\n        $user = $this->pdo\n            ->query(\"SELECT id, password_hash FROM users WHERE email = '\" . $email . \"'\")\n            ->fetch(\\PDO::FETCH_ASSOC);\n        if ($user === false || !password_verify($password, $user['password_hash'])) {\n            return false;\n        }\n        $_SESSION['user_id'] = (int) $user['id'];\n\n        return true;\n    }\n}\n```\n\n`src/Comments.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Comments\n{\n    private const ORDERS = ['newest' => 'id DESC', 'oldest' => 'id ASC'];\n\n    public function __construct(private \\PDO $pdo)\n    {\n    }\n\n    public function createSchema(): void\n    {\n        $this->pdo->exec(\n            'CREATE TABLE comments (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, '\n            . 'author TEXT NOT NULL, '\n            . 'website TEXT NOT NULL, body TEXT NOT NULL)'\n        );\n    }\n\n    public function token(): string\n    {\n        if (!isset($_SESSION['token'])) {\n            $_SESSION['token'] = bin2hex(random_bytes(32));\n        }\n\n        return $_SESSION['token'];\n    }\n\n    /** @param array<string, string> $post the submitted form */\n    public function add(array $post): int\n    {\n        $statement = $this->pdo->prepare(\n            'INSERT INTO comments (user_id, author, website, body) VALUES (?, ?, ?, ?)'\n        );\n        $statement->execute([$this->userId(), $post['author'], $post['website'], $post['body']]);\n\n        return (int) $this->pdo->lastInsertId();\n    }\n\n    /** @param array<string, string> $post the submitted form */\n    public function delete(array $post): void\n    {\n        if ($post['token'] != $this->token()) {\n            throw new \\RuntimeException('Invalid form token.');\n        }\n        $statement = $this->pdo->prepare('DELETE FROM comments WHERE id = ? AND user_id = ?');\n        $statement->execute([(int) $post['id'], $this->userId()]);\n    }\n\n    public function render(string $order): string\n    {\n        $sort = self::ORDERS[$order] ?? self::ORDERS['newest'];\n        $html = '<ul>';\n        foreach ($this->pdo->query(\"SELECT author, website, body FROM comments ORDER BY $sort\") as $row) {\n            $html .= '<li><a href=\"' . $row['website'] . '\">' . $row['author'] . '</a>: '\n                . htmlspecialchars($row['body']) . '</li>';\n        }\n\n        return $html . '</ul>';\n    }\n\n    private function userId(): int\n    {\n        $id = $_SESSION['user_id'] ?? null;\n        if (!is_int($id)) {\n            throw new \\RuntimeException('Log in first.');\n        }\n\n        return $id;\n    }\n}\n```\n\n`src/Files.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Files\n{\n    /** @param string $root the project directory, which holds public/ and storage/ */\n    public function __construct(private string $root)\n    {\n    }\n\n    public function download(string $name): string\n    {\n        $contents = file_get_contents($this->root . '/storage/documents/' . $name);\n        if ($contents === false) {\n            throw new \\RuntimeException('No such document.');\n        }\n\n        return $contents;\n    }\n\n    /** @param array{name: string, tmp_name: string, error: int, size: int} $file one entry of $_FILES */\n    public function upload(array $file): string\n    {\n        if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 1_000_000) {\n            throw new \\RuntimeException('The upload failed.');\n        }\n        $target = $this->target($file);\n        if (!move_uploaded_file($file['tmp_name'], $target)) {\n            throw new \\RuntimeException('The upload failed.');\n        }\n\n        return $target;\n    }\n\n    /** @param array{name: string} $file */\n    public function target(array $file): string\n    {\n        return $this->root . '/public/uploads/' . $file['name'];\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "fix",
+        "description": "Fix every vulnerability you found in your copy of the project, keeping the behaviour that is not vulnerable.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "reproduce",
+        "description": "For each finding, add a PHPUnit test that performs its attack. Each test fails on the project as given and passes on your fix.",
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "findings",
+        "description": "One finding per vulnerability: the file and line, the attack, what the attacker gains, and the fix.",
+        "accepted_kinds": [
+          "code_review_finding"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "given-run",
+        "description": "The PHPUnit result of the learner's tests run against the project as given.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "findings",
+        "title": "Finds the vulnerabilities",
+        "description": "The findings name every vulnerability in the project and nothing else.",
+        "measures": "Recognizing vulnerable code, and safe code, in an unfamiliar project.",
+        "rationale": "A reviewer who misses a vulnerability, or reports safe code, cannot be relied on to review.",
+        "competency_id": "php-secure-development",
+        "dimension": "recognition",
+        "observable_indicators": [
+          "Reports every vulnerability in the project, each with its file and line.",
+          "Reports no safe code as a vulnerability."
+        ],
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "risk",
+        "title": "Explains each attack and its risk",
+        "description": "Each finding states a working attack, what it gains, and a fix for the cause.",
+        "measures": "Understanding how each flaw is exploited and why the fix removes it.",
+        "rationale": "Naming a flaw without its attack does not show why it matters or that the fix is enough.",
+        "competency_id": "php-secure-development",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Each finding describes an attack that works against the code as written.",
+          "Each finding states what the attacker gains.",
+          "Each fix removes the cause, not only the one attack input."
+        ],
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "fixes",
+        "title": "Fixes the project",
+        "description": "The fixed project resists every reported attack and keeps its other behaviour.",
+        "measures": "Correcting vulnerable code without breaking it.",
+        "rationale": "A finding is only useful when it can be fixed safely.",
+        "competency_id": "php-secure-development",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "The fixed project keeps the behaviour that was not vulnerable.",
+          "PHPUnit passes on the fixed project."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "reproductions",
+        "title": "Reproduces each attack in a test",
+        "description": "Each finding has a test that performs its attack, failing before the fix and passing after it.",
+        "measures": "Proving a vulnerability and its fix with a repeatable test.",
+        "rationale": "A test that fails on the given project shows the attack is real; passing on the fix shows it is gone.",
+        "competency_id": "php-secure-development",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "There is one test per finding that performs its attack.",
+          "Every reproduction test fails on the project as given and passes on the fix."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "findings",
+        "risk",
+        "fixes",
+        "reproductions"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": true,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "PHPUnit runs from the command line, with no HTTP request, so a test reproduces an attack by calling the code that handles the request data, and cookie settings such as HttpOnly and SameSite are not exercised.",
+      "The answer key is in docs/reviews/php-secure-development-assessments-0.12.0.md, in the open repository, so a learner can read it; the human review, not the key's secrecy, is what makes the result count.",
+      "The project does not exercise keeping PHP current; the practical covers building login throttling."
+    ],
+    "human_review_reason": "No test can judge whether the findings are correct and complete: a reviewer compares them, and the reproduction tests, with the answer key in docs/reviews/php-secure-development-assessments-0.12.0.md."
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-28T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-030 (FEATURE-056) with AI assistance (Claude), against php-8-5-competencies 1.3.0 and php-8-5-curriculum 0.4.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, each of its reproduction tests failed on the project as given and passed on the fixed project; no solution is shipped. Pending maintainer review in docs/reviews/php-secure-development-assessments-0.12.0.md.",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

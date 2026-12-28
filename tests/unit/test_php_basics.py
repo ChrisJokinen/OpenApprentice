@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
-SCRATCH = "curricula/php-8-5-curriculum-0.3.0.json"
+SCRATCH = "curricula/php-8-5-curriculum-0.4.0.json"
 OLD_SCRATCH = "content-packages/php/curricula/php-8-5-curriculum-0.1.0.json"
 SNAPSHOTS = ("8.0", "8.1", "8.2", "8.3", "8.4", "8.5")
 BASICS = (
@@ -157,8 +157,15 @@ def test_l4b_beginner_objectives() -> None:
         objective = objectives[f"objective-{entity_id}"]
         assert objective["proficiency_level"] == "beginner", entity_id
     assert objectives["objective-syntax-basic"]["prerequisites"] == []
+    # FEATURE-056 adds foundation objectives, which precede every beginner
+    # one; the first beginner objective is still the PHP tags.
     for path_id in ("path-php-8-5-all", "path-php-8-5-beginner"):
-        assert paths[path_id][0] == "objective-syntax-basic", path_id  # type: ignore[index]
+        beginner = [
+            item
+            for item in paths[path_id]  # type: ignore[attr-defined]
+            if objectives[item]["proficiency_level"] != "foundation"
+        ]
+        assert beginner[0] == "objective-syntax-basic", path_id
 
 
 def test_l4b_objective_ids_kept() -> None:
@@ -189,10 +196,10 @@ def test_l4b_old_versions_removed() -> None:
     snapshots = list((PACKAGE / "curricula" / "snapshots").glob("*.json"))
 
     assert curricula == [
-        "php-8-0-to-8-5-upgrade-curriculum-0.3.0.json",
-        "php-8-5-curriculum-0.3.0.json",
+        "php-8-0-to-8-5-upgrade-curriculum-0.4.0.json",
+        "php-8-5-curriculum-0.4.0.json",
     ]
-    assert taxonomies == ["php-8-5-competencies-1.2.0.json"]
+    assert taxonomies == ["php-8-5-competencies-1.3.0.json"]
     assert len(snapshots) == 1
 
 

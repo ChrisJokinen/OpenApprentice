@@ -111,7 +111,13 @@ kind. A supplied study-time value is recorded but not used to invent effort
 estimates. No network or AI access is required.
 
 Only documented, observed, or behaviorally verified LKM assertions with
-recognized evidence are included. Unknown and removed version states are not
+recognized evidence are included, and inferred assertions that cite
+secondary-source evidence, such as a security or design reference that the
+language's own documentation does not cover (C-014). An inferred assertion
+backed only by official documentation, and an AI interpretation, are not
+included. Each objective's knowledge reference keeps the entity's assertion
+status and evidence, so a curriculum distinguishes verified language facts
+from secondary-source teaching. Unknown and removed version states are not
 treated as available. An LKM technical dependency is not automatically a
 teaching prerequisite: its identifier is retained as unresolved for review.
 An explicitly version-scoped, evidence-backed LKM learning-sequence

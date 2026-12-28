@@ -31,6 +31,16 @@ MODEL = (
 WITHOUT_EXAMPLES = {EntityKind.LIBRARY_PACKAGE, EntityKind.TOOLCHAIN}
 # Ecosystem concepts (FEATURE-048) are cited from their documentation, not run.
 ECOSYSTEM_CONCEPTS = ("concept-composer-", "concept-psr-")
+# Security concepts (FEATURE-056) whose behavior needs an HTTP request, a
+# server, or time, which a command-line run cannot show; the review record
+# docs/reviews/php-security-knowledge-0.12.0.md gives each reason.
+SECURITY_WITHOUT_EXAMPLES = {
+    "concept-session-security",
+    "concept-file-uploads",
+    "concept-keeping-current",
+    "concept-production-error-reporting",
+    "concept-authentication-throttling",
+}
 # About 120 short scripts run one after another in one container.
 LIMITS = SandboxLimits(wall_seconds=300, runner_timeout_seconds=240)
 
@@ -44,6 +54,7 @@ def test_every_example_prints_its_output_in_the_pinned_image(
         for entity in knowledge.entities
         if entity.kind not in WITHOUT_EXAMPLES
         and not entity.entity_id.startswith(ECOSYSTEM_CONCEPTS)
+        and entity.entity_id not in SECURITY_WITHOUT_EXAMPLES
     }
     assert {example.related_entity for example in knowledge.examples} == with_examples
     assert len(knowledge.examples) == len(with_examples)

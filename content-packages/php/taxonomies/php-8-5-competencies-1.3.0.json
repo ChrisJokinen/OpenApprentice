@@ -1,25 +1,26 @@
 {
   "schema_version": 1,
   "taxonomy_id": "php-8-5-competencies",
-  "taxonomy_version": "1.2.0",
+  "taxonomy_version": "1.3.0",
   "name": "PHP 8.5 competencies",
-  "description": "What demonstrated PHP 8.5 proficiency means, from first script to production, mapped to every objective of php-8-5-curriculum 0.3.0.",
+  "description": "What demonstrated PHP 8.5 proficiency means, from first script to production, mapped to every objective of php-8-5-curriculum 0.4.0.",
   "language_id": "php",
   "language_version": "8.5",
   "curriculum": {
     "curriculum_id": "php-8-5-curriculum",
-    "curriculum_version": "0.3.0"
+    "curriculum_version": "0.4.0"
   },
   "license": "CC-BY-4.0",
   "attribution": [
-    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
+    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/)."
   ],
-  "provenance": "AI-drafted (Claude Code) on 2026-12-23 from knowledge metadata 0.4.0 and curriculum php-8-5-curriculum@0.1.0, and revised on 2026-12-24 for knowledge metadata 0.6.0 and php-8-5-curriculum@0.2.0, which add the language basics, and on 2026-12-26 for knowledge metadata 0.9.0 and php-8-5-curriculum@0.3.0 from the maintainer's competency-by-competency review (FEATURE-053). Groupings, prerequisites, dimensions, and criticality are authored teaching judgments (confidence: inferred), not language facts, and are pending maintainer review (Q-006, Q-016).",
+  "provenance": "AI-drafted (Claude Code) on 2026-12-23 from knowledge metadata 0.4.0 and curriculum php-8-5-curriculum@0.1.0, and revised on 2026-12-24 for knowledge metadata 0.6.0 and php-8-5-curriculum@0.2.0, which add the language basics, and on 2026-12-26 for knowledge metadata 0.9.0 and php-8-5-curriculum@0.3.0 from the maintainer's competency-by-competency review (FEATURE-053), and on 2026-12-28 for knowledge metadata 0.12.0 and php-8-5-curriculum@0.4.0, which add the security engineering area (FEATURE-056). Groupings, prerequisites, dimensions, and criticality are authored teaching judgments (confidence: inferred), not language facts, and are pending maintainer review (Q-006, Q-016).",
   "review": {
     "status": "draft",
     "reviewer": null,
     "reviewed_on": null,
-    "method": "maintainer pull request review (Q-006), pending; docs/reviews/php-content-revision-0.9.0.md"
+    "method": "maintainer pull request review (Q-006), pending; docs/reviews/php-security-knowledge-0.12.0.md"
   },
   "competencies": [
     {
@@ -68,7 +69,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-control-flow",
@@ -110,7 +111,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-first-scripts",
@@ -155,7 +156,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-scalars-and-juggling",
@@ -202,7 +203,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-comparison",
@@ -244,7 +245,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-strings",
@@ -307,7 +308,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-arrays",
@@ -366,7 +367,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-functions-and-closures",
@@ -429,7 +430,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-type-declarations",
@@ -474,7 +475,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-classes-and-objects",
@@ -533,7 +534,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-inheritance-and-contracts",
@@ -587,7 +588,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-errors-and-exceptions",
@@ -631,7 +632,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-iteration-and-fibers",
@@ -670,7 +671,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-references-and-memory",
@@ -712,7 +713,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-namespaces-and-autoloading",
@@ -750,7 +751,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-coding-standards",
@@ -788,7 +789,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-interoperability-interfaces",
@@ -836,7 +837,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-json-and-serialization",
@@ -883,7 +884,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-dates-and-times",
@@ -926,7 +927,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-regular-expressions",
@@ -973,7 +974,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-databases-with-pdo",
@@ -1012,7 +1013,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-security-primitives",
@@ -1068,7 +1069,7 @@
       ],
       "criticality": "high",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-spl-and-uris",
@@ -1113,7 +1114,7 @@
       ],
       "criticality": "low",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-runtime-and-configuration",
@@ -1155,7 +1156,7 @@
       ],
       "criticality": "medium",
       "minimum_independence": "A1",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-composer",
@@ -1199,7 +1200,7 @@
       "criticality": "high",
       "minimum_independence": "A1",
       "engineering_area": "maintenance",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     },
     {
       "competency_id": "php-testing-and-static-analysis",
@@ -1240,7 +1241,66 @@
       "criticality": "high",
       "minimum_independence": "A1",
       "engineering_area": "testing",
-      "taxonomy_version": "php-8-5-competencies@1.2.0"
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
+    },
+    {
+      "competency_id": "php-secure-development",
+      "name": "Secure PHP application development",
+      "description": "Build and review PHP web applications that treat input as untrusted and resist SQL injection, cross-site scripting, cross-site request forgery, session attacks, path traversal, unsafe uploads, brute-force login, and error disclosure, and keep PHP current.",
+      "category": "software_engineering",
+      "scope": "engineering",
+      "dimensions": [
+        "understanding",
+        "recognition",
+        "implementation",
+        "troubleshooting",
+        "independence",
+        "retention"
+      ],
+      "language_id": "php",
+      "language_versions": [
+        "8.5"
+      ],
+      "knowledge_entity_ids": [
+        "concept-untrusted-input",
+        "concept-keeping-current",
+        "concept-production-error-reporting",
+        "concept-sql-injection",
+        "concept-filesystem-security",
+        "concept-contextual-output-encoding",
+        "concept-session-security",
+        "api-session-regenerate-id",
+        "concept-file-uploads",
+        "api-move-uploaded-file",
+        "concept-csrf",
+        "concept-authentication-throttling"
+      ],
+      "curriculum_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
+        "objective-concept-production-error-reporting",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-contextual-output-encoding",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-csrf",
+        "objective-concept-authentication-throttling"
+      ],
+      "prerequisite_ids": [
+        "php-security-primitives",
+        "php-databases-with-pdo"
+      ],
+      "tags": [
+        "security",
+        "web"
+      ],
+      "criticality": "high",
+      "minimum_independence": "A1",
+      "engineering_area": "security",
+      "taxonomy_version": "php-8-5-competencies@1.3.0"
     }
   ],
   "relationships": []

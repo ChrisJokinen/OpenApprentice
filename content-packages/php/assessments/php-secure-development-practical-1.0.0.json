@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-secure-development-practical",
+  "version": "1.0.0",
+  "name": "Secure development: accounts, comments, and downloads",
+  "description": "Build login with throttling, a comment form, a search, and a file download that resist SQL injection, brute force, session fixation, cross-site request forgery, cross-site scripting, and path traversal, test each with an attack input, and explain the decisions.",
+  "assessment_types": [
+    "practical_implementation",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Put each class in its own file under `src/`, named after the class, such as `src/Accounts.php`. Every class takes a `\\PDO` in its constructor, except Downloads.",
+    "Write `final class Accounts` with `createSchema(): void`, which creates the tables `users` (`id INTEGER PRIMARY KEY`, `email TEXT NOT NULL UNIQUE`, `password_hash TEXT NOT NULL`) and `login_failures` (`email TEXT NOT NULL`, `failed_at INTEGER NOT NULL`), and `register(string $email, string $password): int`, which stores a hash of the password made with `password_hash()` and `PASSWORD_DEFAULT` and returns the new id.",
+    "Write `login(string $email, string $password, int $now): bool`, where `$now` is the current Unix time (pass `time()` in production). Risks: SQL injection, brute force, and session fixation. Pass every value to SQL as a bound parameter. Return false, without checking the password, when the email has 5 or more failures with `failed_at` greater than `$now - 900`, the last 15 minutes. Otherwise check the password with `password_verify()`; when the email has no account, still verify the password against a fixed hash, so both failures take about as long. Record each failure's email and `$now` in `login_failures`, whether or not the account exists. On success, delete the email's failures, give the session a new ID while keeping its data, then store the account id in `$_SESSION['user_id']`.",
+    "Write `final class Comments` with `createSchema(): void`, which creates the table `comments` (`id INTEGER PRIMARY KEY`, `author TEXT NOT NULL`, `website TEXT NOT NULL`, `body TEXT NOT NULL`), and `token(): string`, which returns the session's form token in `$_SESSION['token']`, first creating it as 64 hexadecimal characters from 32 bytes of a cryptographically secure random generator when the session has none.",
+    "Write `add(string $author, string $website, string $body, string $token): int`, which stores a comment and returns its id. Risk: cross-site request forgery. Throw `\\RuntimeException` and store nothing unless the session has a token and `$token` equals it, compared in constant time.",
+    "Write `search(string $term): array`, the bodies that contain the term, in id order, using LIKE. Risk: SQL injection.",
+    "Write `render(): string`: `<ul>`, then one item per comment in id order, then `</ul>`. An item is `<li><a href=\"WEBSITE\">AUTHOR</a>: BODY</li>`, or `<li>AUTHOR: BODY</li>` when the website does not start with `http://` or `https://` in any letter case. Risk: cross-site scripting. Encode every value with `htmlspecialchars()` and its default flags.",
+    "Write `final class Downloads` whose constructor takes a directory path, with `read(string $name): string`, the contents of the file with that name directly inside the directory. Risk: path traversal. Throw `\\RuntimeException` when the name holds a null byte, when no such file exists, or when the resolved path is not directly inside the directory.",
+    "In the tests, give each test its own `new \\PDO('sqlite::memory:')`, and create the download directory and a file in its parent directory under `sys_get_temp_dir()`. Code that uses `$_SESSION` needs an active session in a test: call `session_start()` before it and `session_destroy()` in a `finally` block after it, and set `$_SESSION = []` in `setUp()`. Do not print anything in a test: once output is sent, a session cannot change its ID.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: for SQL injection, login with the email `x' UNION SELECT 1, 'HASH' --`, where HASH is `password_hash('pw', PASSWORD_DEFAULT)`, and the password 'pw' is false, and search(\"' OR '1'='1\") is [] while a comment exists; for brute force, after register('ana@example.com', 'correct horse'), login with 'wrong' at the times 1000 to 1004 is false each time, then with 'correct horse' at 1005 is false and at 1905 is true; for session fixation, a successful login changes session_id() and sets $_SESSION['user_id'] to the account's id; for cross-site request forgery, token() returns the same 64-character string twice, add with the token 'wrong' throws `\\RuntimeException`, and so does add with the token '' when the session has none; for cross-site scripting, a comment by '<b>Ann</b>' with the website 'javascript:alert(1)' and the body 'Hi & bye' renders `<ul><li>&lt;b&gt;Ann&lt;/b&gt;: Hi &amp; bye</li></ul>`, and the website 'https://example.com/?q=\"><script>' renders as `href=\"https://example.com/?q=&quot;&gt;&lt;script&gt;\"`; for path traversal, read('notes.txt') returns the file's contents, and read('../secret.txt') and read(\"notes.txt\\0.png\") throw `\\RuntimeException`. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "Complete the explanation task."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-secure-development",
+        "dimensions": [
+          "implementation",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-concept-untrusted-input",
+      "objective-concept-keeping-current",
+      "objective-concept-production-error-reporting",
+      "objective-concept-sql-injection",
+      "objective-concept-filesystem-security",
+      "objective-concept-contextual-output-encoding",
+      "objective-concept-session-security",
+      "objective-api-session-regenerate-id",
+      "objective-concept-file-uploads",
+      "objective-api-move-uploaded-file",
+      "objective-concept-csrf",
+      "objective-concept-authentication-throttling"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement Accounts, Comments, and Downloads with their tests, as the instructions describe, including an attack input for each named risk.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Why does a bound parameter stop SQL injection? Why must the session ID change at login? Why is the form token compared in constant time rather than with ==? Why does htmlspecialchars() not make a javascript: URL safe in href? How could someone abuse your login throttle, and how do you find out whether the PHP version you run still receives security fixes?",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Resists the named attacks",
+        "description": "The code behaves as the instructions specify, including each attack input.",
+        "measures": "Building features that treat every submitted value as untrusted.",
+        "rationale": "Code that withstands each named attack is direct evidence of secure implementation.",
+        "competency_id": "php-secure-development",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every value reaches SQL as a bound parameter.",
+          "A sixth attempt within 15 minutes fails even with the right password, and a successful login changes the session ID.",
+          "add rejects a missing or wrong token, render encodes every value and links only http and https websites, and read serves only files directly inside its directory.",
+          "PHPUnit passes."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "attack-tests",
+        "title": "Tests attack each risk",
+        "description": "The PHPUnit tests include every attack input the instructions list.",
+        "measures": "Choosing inputs that attack each specified defence.",
+        "rationale": "A defence that no test attacks cannot be shown to work.",
+        "competency_id": "php-secure-development",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Every listed case appears in a test.",
+          "Each case checks the exact expected value with assertSame, or the expected exception."
+        ],
+        "evidence_requirement_ids": [
+          "source"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Justifies the security decisions",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Justifying each defence in the implementation.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-secure-development",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "States that a bound value is never parsed as SQL: with native preparation it is sent separately from the SQL text, and with emulated preparation, the default for some drivers such as MySQL, the driver quotes it.",
+          "States that a new session ID at login means an ID an attacker set or learned before login does not become an authenticated session.",
+          "States that == compares two numeric strings as numbers, and that hash_equals takes the same time wherever the strings differ, so timing does not reveal the token.",
+          "States that encoding keeps a value inside its attribute but does not change what a javascript: URL does, so only http and https are linked.",
+          "States that anyone who knows an email address can lock its account for 15 minutes with five wrong passwords, and that php.net lists the PHP versions that still receive security support and when that support ends."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "attack-tests",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "Composer, PHPUnit, and namespaces are taught in other competencies (php-composer, php-testing-and-static-analysis, php-namespaces-and-autoloading), none of them a prerequisite of this one, so the setup, the namespace line, the test-class shape, and expectException are given in the instructions.",
+      "PHPUnit runs from the command line, with no HTTP request, so a test reproduces an attack by calling the code that handles the request data, and cookie settings such as HttpOnly and SameSite are not exercised.",
+      "The tasks do not exercise file uploads or production error settings, which the code review covers; keeping PHP current is asked only in the explanation."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-28T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-030 (FEATURE-056) with AI assistance (Claude), against php-8-5-competencies 1.3.0 and php-8-5-curriculum 0.4.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox; no solution is shipped. Pending maintainer review in docs/reviews/php-secure-development-assessments-0.12.0.md.",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

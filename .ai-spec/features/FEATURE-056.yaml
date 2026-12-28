@@ -1,0 +1,218 @@
+id: FEATURE-056
+name: "PHP engineering content: the security area"
+status: implemented
+approval: approved
+created: "2026-12-28"
+work_item: WORK-030
+
+purpose: >
+  Teach and assess security as a software engineering skill in PHP, the
+  first engineering area added after FEATURE-055 made coverage visible.
+  php-content 0.11.0 covers testing and maintenance only; security is
+  uncovered. The existing language competency php-security-primitives
+  teaches the functions (htmlspecialchars, password_hash, hash_equals,
+  random_int, filter_var); this feature teaches applying them in an
+  application, and finding where someone else's application fails to.
+  A learner who completes it can both build a feature securely and
+  review existing PHP code for vulnerabilities (developer, 2026-12-28).
+  Sources: the PHP Manual first, and the OWASP Cheat Sheet Series for
+  the topics the manual does not cover (developer, 2026-12-28).
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Versions follow FEATURE-053 (php-content 0.9.0): new curricula 0.4.0 and taxonomy 1.3.0 replace 0.3.0 and 1.2.0 rather than shipping beside them, because all are unapproved drafts; existing assessments change only if the taxonomy change affects them; php-content becomes 0.12.0."
+  - "OWASP evidence is recorded with evidence source_type secondary_source (the curriculum generator already accepts it) and license CC-BY-SA-4.0, and the package attribution gains an OWASP line; facts are paraphrased, never copied."
+decided_by_questions: []
+review: "Approach A chosen by the developer on 2026-12-28: one engineering competency for the security area, with a build practical and a code-review assessment. The developer asked for both skills: building securely and reviewing code for vulnerabilities. Design approved by the developer on 2026-12-28. Sources decided by the developer on 2026-12-28 (option 2 of 2): cite the PHP Manual, and the OWASP Cheat Sheet Series only for topics the manual does not cover. Conflict C-014 found while planning: an OWASP-only entity can only be inferred, and the curriculum generator skipped inferred entities. Resolved by the developer on 2026-12-28 (option 1 of 2): OWASP entities are inferred, and the generator includes inferred entities backed by secondary-source evidence, generally rather than for OWASP alone, because later areas will cite other secondary sources such as design-pattern references."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  A (chosen): one engineering competency, php-secure-development (area
+  security), assessed by two assessments: a practical where the learner
+  builds a small feature securely and proves it with attack-case tests,
+  and a code review where the learner finds, explains, and fixes the
+  vulnerabilities in a given project. One competency per area, as
+  Composer and testing have; the profile records both skills together,
+  so it cannot show that someone builds securely but reviews poorly.
+  B: two competencies, secure implementation and security review, each
+  with its own mastery record; separates the skills, but splits the area
+  and sets a pattern every later area (debugging your own code versus
+  someone else's) would face. C: one competency and one combined
+  assessment (review, fix, then extend); smallest, but a single long
+  sitting, and one failure hides which skill was missing.
+
+design: >
+  Knowledge. New entities in content-packages/php/knowledge/php.json,
+  each cited for PHP 8.0 to 8.5 from the PHP Manual's Security chapter
+  (security.*), Sessions and Security (session.security*,
+  features.session.security.management), and Handling file uploads
+  (features.file-upload*), with a runnable example checked on PHP 8.5.14
+  by plugins/php/tests/test_php_example_runs.py that shows the trap the
+  manual documents, and change records only where an 8.0 to 8.5
+  migration guide states a change. Topics the PHP Manual does not cover
+  are cited from the OWASP Cheat Sheet Series instead (cheatsheetseries.owasp.org),
+  never for a fact the manual states: cross-site request forgery and
+  anti-forgery tokens; brute-force protection and rate limiting on
+  authentication; and output encoding by context (HTML body, attribute,
+  URL, JavaScript), which extends api-htmlspecialchars's existing
+  semantics rather than contradicting it. Candidate topics, final list set by
+  what the fetched pages actually say: SQL injection and its prevention
+  with prepared statements and least-privilege database accounts;
+  treating all user-submitted data as untrusted; filesystem security
+  (paths built from user input, null bytes); error reporting in
+  production (display_errors off, log_errors on); session security
+  (session fixation, session_regenerate_id, session.use_strict_mode,
+  cookie httponly, secure, and samesite); file uploads
+  (move_uploaded_file, never trusting the client's name and type);
+  keeping PHP current; and the three OWASP topics above. Existing entities are reused, not duplicated:
+  api-htmlspecialchars, api-password-hash, api-password-verify,
+  api-hash-equals, api-random-int, api-filter-var, api-pdo,
+  api-pdostatement, semantic-error-display-settings, tool-php-ini.
+  Cited relationships join the new entities to these where a fetched
+  page states the link.
+  Generator (C-014). In src/open_apprentice/curriculum/generation.py an
+  entity or relationship is usable when its assertion status is
+  documented, observed, or behaviorally verified, as now, or when it is
+  inferred and cites at least one secondary_source evidence record; the
+  same predicate applies in generation and in curriculum validation.
+  Inferred without secondary-source evidence, AI interpretation,
+  unverified, and conflicting stay excluded. Each objective's knowledge
+  reference already records the entity's assertion_status and evidence
+  ids, so the curriculum keeps the BUSINESS-005 distinction between
+  verified facts and secondary-source teaching; the curriculum
+  specification's evidence paragraph says so. The OWASP entities are
+  assertion_status inferred, citing only OWASP pages (and existing PHP
+  Manual evidence where the entity also states a PHP fact, which does
+  not make the entity documented).
+  Curricula. php-8-5-curriculum 0.4.0 and
+  php-8-0-to-8-5-upgrade-curriculum 0.4.0, regenerated under the
+  FEATURE-049 rules: one objective per new entity, with levels,
+  dimensions, prerequisites, and paths authored so the area runs from
+  foundation (recognizes that input is untrusted) to professional
+  (secures an unfamiliar feature and explains the decisions, the
+  FEATURE-055 mastery bar).
+  Taxonomy. php-8-5-competencies 1.3.0 adds php-secure-development:
+  scope engineering, category software_engineering, engineering_area
+  security, language php 8.5, the six dimensions, criticality high,
+  prerequisites php-security-primitives and php-databases-with-pdo;
+  every new objective is mapped to it, and every objective in the
+  curriculum is still mapped exactly once.
+  Assessments. php-secure-development-practical 1.0.0
+  (practical_implementation; PHPUnit on PHP 8.5; no human review): the
+  learner builds a small feature (for example login, search, and a
+  comment form) and their own tests must include attack inputs for each
+  risk the instructions name. php-secure-development-review 1.0.0
+  (code_review): the instructions give a short, deliberately vulnerable
+  PHP project; the learner submits a finding for each vulnerability
+  (location, attack, risk, fix) as code_review_finding evidence, the
+  fixed project, and a test that reproduces each attack; PHPUnit checks
+  the fixes, and require_human_review is true with a human_review_reason
+  stating that no test can judge whether the findings are correct and
+  complete. The vulnerable project contains only vulnerabilities the
+  knowledge entities teach, and its answer key is a review record, not
+  part of the learner-facing assessment.
+  Coverage. apprentice content validate reports php-8-5-competencies
+  1.3.0 with five uncovered areas: design, implementation, debugging,
+  operations, problem_solving.
+  Review records. docs/reviews/php-security-knowledge-0.12.0.md (entities,
+  citations, examples, changes) and docs/reviews/php-secure-development-assessments-0.12.0.md
+  (both assessments and the review project's answer key), both pending
+  maintainer review.
+
+builder_calls: >
+  Settled by the assistant after the builder check, for the developer to
+  correct. (1) Answer key: the code-review rubric's observable indicators
+  are generic (each finding names a location, an attack, the risk, and a
+  fix; every reproduction test fails on the given project and passes on
+  the fix; no secure code is reported as vulnerable), unlike the earlier
+  practicals that spell out expected results, so the assessment itself
+  does not name the planted vulnerabilities. The key lives in
+  docs/reviews/php-secure-development-assessments-0.12.0.md and the
+  human_review_reason points the reviewer to it. In an open repository a
+  determined learner can read it; the assessment states this in its
+  limitations, as the human review is what makes the result count.
+  (2) Dimensions: the practical targets implementation and independence;
+  the review targets understanding, recognition, and troubleshooting;
+  retention is targeted by neither (as in the existing assessments that
+  omit it), so passing one assessment leaves the other's dimensions
+  unproven and the competency cannot be fully demonstrated by one alone.
+  required_level stays null, as in every earlier PHP assessment.
+  (3) Examples: following the existing concept and tool entities
+  (concept-composer-*, concept-psr-*, tool-*), an entity gets a runnable
+  example only where a command-line run on PHP 8.5.14 can show the
+  documented behavior (for example a prepared statement on SQLite
+  keeping an injection string as data, basename stripping a path,
+  move_uploaded_file refusing a file that was not uploaded,
+  session_regenerate_id changing the id); topics whose behavior needs an
+  HTTP request (cookie flags) are concept entities without an example,
+  and the review record says which.
+  Implementation rulings (2026-12-28), for the developer to correct:
+  (4) A specialization path, path-php-8-5-security, gives learners one
+  path through the area. (5) The foundation objectives (untrusted input,
+  keeping PHP current) come first in path-php-8-5-all and
+  path-php-8-5-beginner, before objective-syntax-basic; the FEATURE-050
+  test now checks the first non-foundation objective. (6) The practical's
+  explanation criterion uses the implementation dimension, since the
+  practical targets only implementation and independence. (7) Learner
+  tests use real sessions: under PHPUnit no output counts as sent
+  headers, so session_regenerate_id works; the instructions say not to
+  print in a test. (8) The review's loose-comparison plant is reproduced
+  with a numeric-looking session token; the upload plant is reproduced
+  through the path it would store to, since move_uploaded_file refuses
+  files not uploaded by HTTP POST. (9) Existing invariant tests gained
+  exceptions scoped to the security content rather than being removed.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.12.0"
+    when: "apprentice content validate runs"
+    then: "it passes, holds one from-scratch curriculum 0.4.0, one upgrade curriculum 0.4.0, one snapshot, and taxonomy 1.3.0, and reports exactly design, implementation, debugging, operations, and problem_solving as uncovered"
+  - id: AC-2
+    given: "the new knowledge entities"
+    when: "the knowledge model is validated"
+    then: "each is cited from a PHP Manual page, or for the three OWASP topics an OWASP Cheat Sheet, for every snapshot 8.0 to 8.5, and each api, feature, or semantic entity, and each concept whose behavior a command-line run can show, has one example that runs on PHP 8.5.14 and prints exactly its stated output; the review record lists the entities without one and why"
+  - id: AC-3
+    given: "taxonomy 1.3.0"
+    when: "it is validated against curriculum 0.4.0"
+    then: "php-secure-development is an engineering competency with engineering_area security, every objective is mapped exactly once, and its prerequisites are php-security-primitives and php-databases-with-pdo"
+  - id: AC-4
+    given: "the 0.4.0 curricula"
+    when: "validate_curriculum runs"
+    then: "they report no errors, keep every 0.3.0 objective id, add one objective per new entity, and the security objectives span foundation to professional"
+  - id: AC-5
+    given: "php-secure-development-practical 1.0.0"
+    when: "it is validated and read"
+    then: "it targets php-secure-development, verifies with PHPUnit on PHP 8.5, and names each risk the learner's tests must attack"
+  - id: AC-6
+    given: "php-secure-development-review 1.0.0"
+    when: "an attempt is evaluated"
+    then: "it requires code_review_finding evidence and passing PHPUnit verification, and the result requires human review"
+  - id: AC-7
+    given: "the review project in the code-review assessment"
+    when: "it is compared with its answer key"
+    then: "every planted vulnerability is taught by a new or reused entity, and the answer key lists each with its location and fix"
+  - id: AC-9
+    given: "a knowledge model with one inferred entity citing secondary_source evidence, one inferred entity citing only official documentation, and one AI-interpretation entity"
+    when: "a curriculum is generated and validated"
+    then: "only the first gets an objective, its knowledge reference records assertion_status inferred, and validation accepts it; a curriculum naming either of the others is rejected"
+  - id: AC-8
+    given: "the review records"
+    when: "the developer reviews the layer"
+    then: "they list every new entity with its citations, example, and changes, every curriculum and taxonomy change from 0.3.0 and 1.2.0, and both assessments with the answer key"
+
+out_of_scope:
+  - "The other uncovered areas (debugging and operations next, then design, implementation, and problem solving) and Go."
+  - "Approval records; approval follows the developer's review."
+  - "Running the vulnerable review project anywhere but in the learner's own sandboxed PHPUnit run."
+  - "Changes to the assessment engine or the competency model; the only generator change is the C-014 predicate."
+  - "OWASP topics beyond the three named in design (for example content security policy, XML external entities, server-side request forgery); a later feature may add them."
+  - "Any source other than the PHP Manual and the OWASP Cheat Sheet Series."
+
+dependencies: [FEATURE-052, FEATURE-053, FEATURE-055]
+decisions: []

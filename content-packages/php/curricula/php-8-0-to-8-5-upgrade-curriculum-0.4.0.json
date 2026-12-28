@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-0-to-8-5-upgrade-curriculum",
   "name": "PHP 8.0 to 8.5 upgrade curriculum",
-  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24 and 2026-12-26), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.3.0",
+  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, and 2026-12-28), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.4.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,20 +21,21 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.9.0",
-    "fingerprint": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6",
-    "snapshot_ref": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6"
+    "metadata_version": "0.12.0",
+    "fingerprint": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804",
+    "snapshot_ref": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804"
   },
   "provenance": {
-    "generator_version": "0.1.0+authored-2026-12-26",
+    "generator_version": "0.1.0+authored-2026-12-28",
     "created_at": "2026-12-23T00:00:00+00:00",
-    "updated_at": "2026-12-26T00:00:00Z",
-    "previous_version": "0.2.0",
+    "updated_at": "2026-12-28T00:00:00Z",
+    "previous_version": "0.3.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
   "attribution": [
-    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
+    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/)."
   ],
   "objectives": [
     {
@@ -2156,6 +2157,54 @@
       ],
       "prerequisites": [],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-session-security",
+      "title": "Session security",
+      "outcome": "Configure sessions with strict mode and HttpOnly, Secure, and SameSite cookies, and explain how a known or stolen session ID is used against a user.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-session-security",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-session-ini",
+            "php-manual-session-management",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-file-uploads",
+      "title": "Handling file uploads",
+      "outcome": "Accept an upload safely: check its error code and size, do not trust the browser's type or file name, and store it under a name the server chooses.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-file-uploads",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-file-upload-pitfalls",
+            "php-manual-file-upload-post",
+            "php-migration-81-new-features"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -2164,7 +2213,9 @@
       "title": "Shared programming concepts",
       "description": "Knowledge-model entities classified in the Shared programming concepts area.",
       "objective_ids": [
-        "objective-concept-sapi"
+        "objective-concept-file-uploads",
+        "objective-concept-sapi",
+        "objective-concept-session-security"
       ]
     },
     {
@@ -2294,18 +2345,28 @@
         "topic-shared-concepts"
       ],
       "objective_ids": [
-        "objective-concept-sapi"
+        "objective-concept-file-uploads",
+        "objective-concept-sapi",
+        "objective-concept-session-security"
       ],
       "required_objective_ids": [
-        "objective-concept-sapi"
+        "objective-concept-file-uploads",
+        "objective-concept-sapi",
+        "objective-concept-session-security"
       ],
       "optional_objective_ids": [],
       "order_hint": 0,
       "estimated_minutes": null,
       "supporting_materials": [
         "https://www.php.net/manual/en/features.commandline.differences.php",
+        "https://www.php.net/manual/en/features.file-upload.common-pitfalls.php",
+        "https://www.php.net/manual/en/features.file-upload.post-method.php",
+        "https://www.php.net/manual/en/features.session.security.management.php",
         "https://www.php.net/manual/en/install.general.php",
-        "https://www.php.net/manual/en/migration85.deprecated.php"
+        "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php",
+        "https://www.php.net/manual/en/session.security.ini.php"
       ]
     },
     {
@@ -2796,6 +2857,8 @@
         "objective-api-datetimezone",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-session-security",
+        "objective-concept-file-uploads",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -2881,6 +2944,8 @@
         "objective-api-datetimezone",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-session-security",
+        "objective-concept-file-uploads",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -2913,6 +2978,7 @@
       "learning_mode": "version_upgrade",
       "proficiency_target": "advanced",
       "module_ids": [
+        "module-shared-concepts",
         "module-language-mechanics",
         "module-types",
         "module-language-features",
@@ -2945,6 +3011,7 @@
         "objective-feature-enums",
         "objective-api-array-is-list",
         "objective-api-hash",
+        "objective-concept-file-uploads",
         "objective-type-never",
         "objective-type-intersection",
         "objective-feature-fibers",
@@ -2978,6 +3045,7 @@
         "objective-feature-enums",
         "objective-api-array-is-list",
         "objective-api-hash",
+        "objective-concept-file-uploads",
         "objective-type-never",
         "objective-type-intersection",
         "objective-feature-fibers",
@@ -3137,6 +3205,7 @@
       "learning_mode": "version_upgrade",
       "proficiency_target": "professional",
       "module_ids": [
+        "module-shared-concepts",
         "module-language-mechanics",
         "module-types",
         "module-language-features",
@@ -3163,6 +3232,7 @@
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
         "objective-api-pdo",
+        "objective-concept-session-security",
         "objective-feature-asymmetric-visibility",
         "objective-feature-property-hooks",
         "objective-semantic-engine-errors-in-8-0",
@@ -3192,6 +3262,7 @@
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
         "objective-api-pdo",
+        "objective-concept-session-security",
         "objective-feature-asymmetric-visibility",
         "objective-feature-property-hooks",
         "objective-semantic-engine-errors-in-8-0",
@@ -4074,7 +4145,9 @@
       "api-unserialize",
       "api-uri-rfc3986-uri",
       "api-usort",
+      "concept-file-uploads",
       "concept-sapi",
+      "concept-session-security",
       "feature-abstract-final",
       "feature-anonymous-classes",
       "feature-asymmetric-visibility",
@@ -4167,7 +4240,7 @@
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 83,
+    "denominator": 85,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
@@ -4177,6 +4250,7 @@
       "Content hashes and publication dates were not exposed by the retrieval interface.",
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
+      "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
       "Objective wording and proficiency classifications are provisional and require educational review; modes do not personalize the content."
     ]
   },

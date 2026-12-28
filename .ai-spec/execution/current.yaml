@@ -913,7 +913,7 @@ work_030_engineering_areas_session:
   id: work-030-engineering-areas-2026-12-27
   branch: feature/work-030-engineering-track
   feature: FEATURE-055
-  status: in_progress
+  status: merged
   decisions: "Developer 2026-12-27: approach A (shared areas, a coverage report, then content per language); engineering competencies and problem solving are per language; FEATURE-055 design and plan approved."
   done:
     - "EngineeringArea (design, implementation, testing, debugging, security, maintenance, operations, problem_solving); Competency.engineering_area required for engineering scope and refused otherwise; engineering competencies require a language_id; both competency schemas gain the optional property."
@@ -921,3 +921,16 @@ work_030_engineering_areas_session:
     - "Engineering evidence counts only for a curriculum of its own language and version; cross-language mappings still only recommend a diagnostic."
     - "php-content 0.11.0: taxonomy 1.2.0 names testing and maintenance; six areas uncovered; review record pending maintainer review. docs/COMPETENCY_SPECIFICATION.md describes the eight areas at four levels."
   next: "Gate, final review, PR. Then the PHP engineering content layers, then Go."
+
+work_030_security_session:
+  id: work-030-security-2026-12-28
+  branch: feature/work-030-php-security
+  feature: FEATURE-056
+  status: implemented
+  decisions: "Developer 2026-12-28: one engineering competency with a build practical and a code-review assessment (approach A, both skills); sources the PHP Manual and, where it is silent, the OWASP Cheat Sheet Series; C-014 resolved (option 1): curricula include inferred entities backed by any secondary source."
+  done:
+    - "Curriculum generation and validation accept inferred entities with secondary-source evidence (generation.py _usable); docs/CURRICULUM_SPECIFICATION.md states the rule."
+    - "php-content 0.12.0: 12 security entities (9 documented, 3 inferred from OWASP), 7 examples checked on PHP 8.5.14, 2 change records, 7 relationships; curricula 0.4.0 (191 and 85 objectives); taxonomy 1.3.0 with php-secure-development; five engineering areas uncovered."
+    - "php-secure-development-practical and -review 1.0.0: reference solutions pass in the sandbox; all eight review reproduction tests fail on the given project and pass on the fix."
+    - "Review records php-security-knowledge-0.12.0.md and php-secure-development-assessments-0.12.0.md (with the answer key), pending maintainer review; traceability row added; older PHP rows repointed to 0.4.0 and 1.3.0."
+  next: "Gate, final review, PR. Then the debugging area, then operations, then design, implementation, and problem solving, then Go."
