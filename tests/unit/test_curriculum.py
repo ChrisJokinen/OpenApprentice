@@ -704,3 +704,25 @@ def test_generation_secondary_inferred_relationship_sequences(
     assert source is not None and target is not None
     assert target.objective_id in source.prerequisites  # type: ignore[attr-defined]
     assert not validate_curriculum(result, changed).errors
+
+
+def test_validation_expects_secondary_inferred_entities(
+    knowledge: LanguageKnowledge,
+) -> None:
+    a = "feature-variables-constants"
+    changed = _statuses(knowledge, secondary=(a,))
+    generated = generate_curriculum(changed, GenerationRequest("go", "go1.27"))
+    full = validate_curriculum(generated, changed)
+    objective = _objective_for(generated, a)
+    assert objective is not None
+    without = replace(
+        generated,
+        objectives=tuple(
+            item for item in generated.objectives if item is not objective
+        ),
+    )
+
+    report = validate_curriculum(without, changed)
+
+    assert full.denominator == len(generated.objectives)
+    assert a in report.missing_entity_ids

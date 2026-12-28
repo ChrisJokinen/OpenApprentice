@@ -314,6 +314,8 @@ def test_revision_taxonomy_edges() -> None:
     }
     old["php-language-basics"] = set()  # decision 1 flips this edge
     for competency_id, item in taxonomy.items():
+        if competency_id not in old:
+            continue  # added after the revision (FEATURE-056)
         expected = old[competency_id] | ADDED_EDGES.get(competency_id, set())
         assert set(item["prerequisite_ids"]) == expected, competency_id  # type: ignore[call-overload]
 

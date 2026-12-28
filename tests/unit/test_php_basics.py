@@ -157,8 +157,15 @@ def test_l4b_beginner_objectives() -> None:
         objective = objectives[f"objective-{entity_id}"]
         assert objective["proficiency_level"] == "beginner", entity_id
     assert objectives["objective-syntax-basic"]["prerequisites"] == []
+    # FEATURE-056 adds foundation objectives, which precede every beginner
+    # one; the first beginner objective is still the PHP tags.
     for path_id in ("path-php-8-5-all", "path-php-8-5-beginner"):
-        assert paths[path_id][0] == "objective-syntax-basic", path_id  # type: ignore[index]
+        beginner = [
+            item
+            for item in paths[path_id]  # type: ignore[attr-defined]
+            if objectives[item]["proficiency_level"] != "foundation"
+        ]
+        assert beginner[0] == "objective-syntax-basic", path_id
 
 
 def test_l4b_objective_ids_kept() -> None:

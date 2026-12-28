@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-5-curriculum",
   "name": "PHP 8.5 curriculum",
-  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24 and 2026-12-26), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.3.0",
+  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, and 2026-12-28), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.4.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,20 +21,21 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.9.0",
-    "fingerprint": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6",
-    "snapshot_ref": "sha256:ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6"
+    "metadata_version": "0.12.0",
+    "fingerprint": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804",
+    "snapshot_ref": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804"
   },
   "provenance": {
-    "generator_version": "0.1.0+authored-2026-12-26",
+    "generator_version": "0.1.0+authored-2026-12-28",
     "created_at": "2026-12-23T00:00:00+00:00",
-    "updated_at": "2026-12-26T00:00:00Z",
-    "previous_version": "0.2.0",
+    "updated_at": "2026-12-28T00:00:00Z",
+    "previous_version": "0.3.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
   "attribution": [
-    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php)."
+    "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
+    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/)."
   ],
   "objectives": [
     {
@@ -4610,6 +4611,299 @@
         "objective-tool-php-ini"
       ],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-untrusted-input",
+      "title": "Untrusted input",
+      "outcome": "Name the values in a request that come from the user, such as form fields, query strings, cookies, and uploaded file names, and explain why each is checked before it reaches a file, a command, a query, or a page.",
+      "proficiency_level": "foundation",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-untrusted-input",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-security-variables"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-sql-injection",
+      "title": "SQL injection",
+      "outcome": "Find SQL built from input by concatenation or interpolation, replace it with a prepared statement, choose any other dynamic part, such as a sort direction, from an allow-list, and connect with a least-privilege account.",
+      "proficiency_level": "intermediate",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-sql-injection",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-security-sql-injection"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-untrusted-input",
+        "objective-api-pdostatement"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-filesystem-security",
+      "title": "Filesystem security",
+      "outcome": "Keep a path built from input inside its directory, with basename() or an allow-list, and explain the ../ and null-byte attacks.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-filesystem-security",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-security-filesystem",
+            "php-manual-security-nullbytes"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-untrusted-input"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-production-error-reporting",
+      "title": "Error reporting in production",
+      "outcome": "Configure a production site to log errors instead of displaying them, and explain what a displayed error tells an attacker.",
+      "proficiency_level": "beginner",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-production-error-reporting",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-security-errors"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-session-security",
+      "title": "Session security",
+      "outcome": "Configure sessions with strict mode and HttpOnly, Secure, and SameSite cookies, and explain how a known or stolen session ID is used against a user.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-session-security",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-session-ini",
+            "php-manual-session-management",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-session-regenerate-id",
+      "title": "session_regenerate_id",
+      "outcome": "Regenerate the session ID after login, before storing the authentication data in the session.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-session-regenerate-id",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-session-regenerate-id"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-session-security"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-file-uploads",
+      "title": "Handling file uploads",
+      "outcome": "Accept an upload safely: check its error code and size, do not trust the browser's type or file name, and store it under a name the server chooses.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-file-uploads",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-file-upload-pitfalls",
+            "php-manual-file-upload-post",
+            "php-migration-81-new-features"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-filesystem-security"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-move-uploaded-file",
+      "title": "move_uploaded_file",
+      "outcome": "Store a validated upload with move_uploaded_file() and explain why it refuses a file that was not uploaded.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-move-uploaded-file",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-move-uploaded-file"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-file-uploads"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-keeping-current",
+      "title": "Keeping PHP current",
+      "outcome": "Check on php.net whether a PHP version still receives security fixes, and explain why a project updates PHP often.",
+      "proficiency_level": "foundation",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-keeping-current",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-security-current",
+            "php-supported-versions"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-csrf",
+      "title": "Cross-site request forgery (CSRF)",
+      "outcome": "Protect every state-changing request with a token from a secure random generator, checked with hash_equals(), and explain why SameSite cookies alone are not enough.",
+      "proficiency_level": "advanced",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-csrf",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "inferred",
+          "evidence_ids": [
+            "owasp-csrf-prevention",
+            "php-manual-session-management"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-hash-equals",
+        "objective-concept-session-security"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-authentication-throttling",
+      "title": "Protecting login against automated attacks",
+      "outcome": "Design login protection against brute force and credential stuffing for an unfamiliar application: choose a per-account lockout threshold, window, and duration, keep failures indistinguishable, and explain the trade-off with denial of service.",
+      "proficiency_level": "professional",
+      "dimension": "design_and_engineering_judgment",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-authentication-throttling",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "inferred",
+          "evidence_ids": [
+            "owasp-authentication"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-password-verify",
+        "objective-concept-session-security"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-contextual-output-encoding",
+      "title": "Output encoding by context",
+      "outcome": "Encode output for the context it lands in, HTML text, a quoted attribute, or a URL parameter, and refuse a URL whose scheme is not http or https.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-contextual-output-encoding",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "inferred",
+          "evidence_ids": [
+            "owasp-xss-prevention",
+            "php-manual-fn-htmlspecialchars",
+            "php-manual-fn-rawurlencode"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-untrusted-input",
+        "objective-api-htmlspecialchars"
+      ],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -4618,11 +4912,18 @@
       "title": "Shared programming concepts",
       "description": "Knowledge-model entities classified in the Shared programming concepts area.",
       "objective_ids": [
+        "objective-concept-authentication-throttling",
         "objective-concept-bytes-vs-multibyte",
         "objective-concept-composer-autoload",
         "objective-concept-composer-json",
         "objective-concept-composer-lock",
         "objective-concept-composer-version-constraints",
+        "objective-concept-contextual-output-encoding",
+        "objective-concept-csrf",
+        "objective-concept-file-uploads",
+        "objective-concept-filesystem-security",
+        "objective-concept-keeping-current",
+        "objective-concept-production-error-reporting",
         "objective-concept-psr-1",
         "objective-concept-psr-11",
         "objective-concept-psr-12",
@@ -4634,7 +4935,10 @@
         "objective-concept-psr-4",
         "objective-concept-psr-7",
         "objective-concept-reference-counting-gc",
-        "objective-concept-sapi"
+        "objective-concept-sapi",
+        "objective-concept-session-security",
+        "objective-concept-sql-injection",
+        "objective-concept-untrusted-input"
       ]
     },
     {
@@ -4777,6 +5081,7 @@
         "objective-api-logicexception",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-move-uploaded-file",
         "objective-api-parse-url",
         "objective-api-password-hash",
         "objective-api-password-verify",
@@ -4792,6 +5097,7 @@
         "objective-api-random-randomizer",
         "objective-api-round",
         "objective-api-runtimeexception",
+        "objective-api-session-regenerate-id",
         "objective-api-set-error-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
@@ -4844,11 +5150,18 @@
         "topic-shared-concepts"
       ],
       "objective_ids": [
+        "objective-concept-authentication-throttling",
         "objective-concept-bytes-vs-multibyte",
         "objective-concept-composer-autoload",
         "objective-concept-composer-json",
         "objective-concept-composer-lock",
         "objective-concept-composer-version-constraints",
+        "objective-concept-contextual-output-encoding",
+        "objective-concept-csrf",
+        "objective-concept-file-uploads",
+        "objective-concept-filesystem-security",
+        "objective-concept-keeping-current",
+        "objective-concept-production-error-reporting",
         "objective-concept-psr-1",
         "objective-concept-psr-11",
         "objective-concept-psr-12",
@@ -4860,14 +5173,24 @@
         "objective-concept-psr-4",
         "objective-concept-psr-7",
         "objective-concept-reference-counting-gc",
-        "objective-concept-sapi"
+        "objective-concept-sapi",
+        "objective-concept-session-security",
+        "objective-concept-sql-injection",
+        "objective-concept-untrusted-input"
       ],
       "required_objective_ids": [
+        "objective-concept-authentication-throttling",
         "objective-concept-bytes-vs-multibyte",
         "objective-concept-composer-autoload",
         "objective-concept-composer-json",
         "objective-concept-composer-lock",
         "objective-concept-composer-version-constraints",
+        "objective-concept-contextual-output-encoding",
+        "objective-concept-csrf",
+        "objective-concept-file-uploads",
+        "objective-concept-filesystem-security",
+        "objective-concept-keeping-current",
+        "objective-concept-production-error-reporting",
         "objective-concept-psr-1",
         "objective-concept-psr-11",
         "objective-concept-psr-12",
@@ -4879,12 +5202,18 @@
         "objective-concept-psr-4",
         "objective-concept-psr-7",
         "objective-concept-reference-counting-gc",
-        "objective-concept-sapi"
+        "objective-concept-sapi",
+        "objective-concept-session-security",
+        "objective-concept-sql-injection",
+        "objective-concept-untrusted-input"
       ],
       "optional_objective_ids": [],
       "order_hint": 0,
       "estimated_minutes": null,
       "supporting_materials": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
         "https://getcomposer.org/doc/01-basic-usage.md",
         "https://getcomposer.org/doc/02-libraries.md",
         "https://getcomposer.org/doc/04-schema.md",
@@ -4907,12 +5236,27 @@
         "https://www.php-fig.org/psr/psr-4/",
         "https://www.php-fig.org/psr/psr-7/",
         "https://www.php.net/manual/en/features.commandline.differences.php",
+        "https://www.php.net/manual/en/features.file-upload.common-pitfalls.php",
+        "https://www.php.net/manual/en/features.file-upload.post-method.php",
         "https://www.php.net/manual/en/features.gc.collecting-cycles.php",
         "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
+        "https://www.php.net/manual/en/features.session.security.management.php",
         "https://www.php.net/manual/en/function.debug-zval-dump.php",
+        "https://www.php.net/manual/en/function.htmlspecialchars.php",
+        "https://www.php.net/manual/en/function.rawurlencode.php",
         "https://www.php.net/manual/en/install.general.php",
         "https://www.php.net/manual/en/language.types.string.php",
-        "https://www.php.net/manual/en/migration85.deprecated.php"
+        "https://www.php.net/manual/en/migration81.new-features.php",
+        "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration85.deprecated.php",
+        "https://www.php.net/manual/en/security.current.php",
+        "https://www.php.net/manual/en/security.database.sql-injection.php",
+        "https://www.php.net/manual/en/security.errors.php",
+        "https://www.php.net/manual/en/security.filesystem.nullbytes.php",
+        "https://www.php.net/manual/en/security.filesystem.php",
+        "https://www.php.net/manual/en/security.variables.php",
+        "https://www.php.net/manual/en/session.security.ini.php",
+        "https://www.php.net/supported-versions.php"
       ]
     },
     {
@@ -5315,6 +5659,7 @@
         "objective-api-logicexception",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-move-uploaded-file",
         "objective-api-parse-url",
         "objective-api-password-hash",
         "objective-api-password-verify",
@@ -5330,6 +5675,7 @@
         "objective-api-random-randomizer",
         "objective-api-round",
         "objective-api-runtimeexception",
+        "objective-api-session-regenerate-id",
         "objective-api-set-error-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
@@ -5392,6 +5738,7 @@
         "objective-api-logicexception",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-move-uploaded-file",
         "objective-api-parse-url",
         "objective-api-password-hash",
         "objective-api-password-verify",
@@ -5407,6 +5754,7 @@
         "objective-api-random-randomizer",
         "objective-api-round",
         "objective-api-runtimeexception",
+        "objective-api-session-regenerate-id",
         "objective-api-set-error-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
@@ -5503,6 +5851,7 @@
         "https://www.php.net/manual/en/function.json-validate.php",
         "https://www.php.net/manual/en/function.mb-str-pad.php",
         "https://www.php.net/manual/en/function.mb-strlen.php",
+        "https://www.php.net/manual/en/function.move-uploaded-file.php",
         "https://www.php.net/manual/en/function.parse-url.php",
         "https://www.php.net/manual/en/function.password-hash.php",
         "https://www.php.net/manual/en/function.password-verify.php",
@@ -5515,6 +5864,7 @@
         "https://www.php.net/manual/en/function.preg-split.php",
         "https://www.php.net/manual/en/function.random-int.php",
         "https://www.php.net/manual/en/function.round.php",
+        "https://www.php.net/manual/en/function.session-regenerate-id.php",
         "https://www.php.net/manual/en/function.set-error-handler.php",
         "https://www.php.net/manual/en/function.spl-autoload-register.php",
         "https://www.php.net/manual/en/function.sprintf.php",
@@ -5627,6 +5977,8 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -5682,6 +6034,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -5767,6 +6120,13 @@
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -5801,13 +6161,17 @@
         "objective-concept-psr-17",
         "objective-concept-psr-18",
         "objective-concept-psr-20",
+        "objective-concept-csrf",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
-        "objective-concept-psr-15"
+        "objective-concept-psr-15",
+        "objective-concept-authentication-throttling"
       ],
       "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -5863,6 +6227,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -5948,6 +6313,13 @@
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -5982,11 +6354,32 @@
         "objective-concept-psr-17",
         "objective-concept-psr-18",
         "objective-concept-psr-20",
+        "objective-concept-csrf",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
-        "objective-concept-psr-15"
+        "objective-concept-psr-15",
+        "objective-concept-authentication-throttling"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-5-foundation",
+      "title": "PHP 8.5 to foundation level",
+      "description": "Every objective at foundation level or below, prerequisites first.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "foundation",
+      "module_ids": [
+        "module-shared-concepts"
+      ],
+      "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current"
+      ],
+      "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current"
       ],
       "optional_objective_ids": []
     },
@@ -6005,6 +6398,8 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6059,9 +6454,12 @@
         "objective-api-json-encode",
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
-        "objective-semantic-array-comparison"
+        "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting"
       ],
       "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6116,7 +6514,8 @@
         "objective-api-json-encode",
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
-        "objective-semantic-array-comparison"
+        "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting"
       ],
       "optional_objective_ids": []
     },
@@ -6135,6 +6534,8 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6190,6 +6591,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6274,9 +6676,18 @@
         "objective-api-preg-split",
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
-        "objective-api-ini-get"
+        "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding"
       ],
       "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6332,6 +6743,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6416,7 +6828,14 @@
         "objective-api-preg-split",
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
-        "objective-api-ini-get"
+        "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding"
       ],
       "optional_objective_ids": []
     },
@@ -6435,6 +6854,8 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6490,6 +6911,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6575,6 +6997,13 @@
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6608,9 +7037,12 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
-        "objective-concept-psr-20"
+        "objective-concept-psr-20",
+        "objective-concept-csrf"
       ],
       "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6666,6 +7098,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6751,6 +7184,13 @@
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6784,7 +7224,8 @@
         "objective-concept-psr-11",
         "objective-concept-psr-17",
         "objective-concept-psr-18",
-        "objective-concept-psr-20"
+        "objective-concept-psr-20",
+        "objective-concept-csrf"
       ],
       "optional_objective_ids": []
     },
@@ -6803,6 +7244,8 @@
         "module-toolchain"
       ],
       "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -6858,6 +7301,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6943,6 +7387,13 @@
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6977,13 +7428,17 @@
         "objective-concept-psr-17",
         "objective-concept-psr-18",
         "objective-concept-psr-20",
+        "objective-concept-csrf",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
-        "objective-concept-psr-15"
+        "objective-concept-psr-15",
+        "objective-concept-authentication-throttling"
       ],
       "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
         "objective-syntax-basic",
         "objective-feature-variables",
         "objective-feature-constants",
@@ -7039,6 +7494,7 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
+        "objective-concept-production-error-reporting",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -7124,6 +7580,13 @@
         "objective-api-parse-url",
         "objective-semantic-error-display-settings",
         "objective-api-ini-get",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -7158,11 +7621,13 @@
         "objective-concept-psr-17",
         "objective-concept-psr-18",
         "objective-concept-psr-20",
+        "objective-concept-csrf",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
-        "objective-concept-psr-15"
+        "objective-concept-psr-15",
+        "objective-concept-authentication-throttling"
       ],
       "optional_objective_ids": []
     },
@@ -7442,6 +7907,97 @@
         "objective-api-runtimeexception",
         "objective-api-set-error-handler",
         "objective-semantic-engine-errors-in-8-0"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-5-security",
+      "title": "Secure PHP applications",
+      "description": "Untrusted input, injection, output encoding, sessions, CSRF, uploads, and login protection. Includes the objectives they require.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "professional",
+      "module_ids": [
+        "module-shared-concepts",
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library"
+      ],
+      "objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
+        "objective-api-htmlspecialchars",
+        "objective-concept-production-error-reporting",
+        "objective-type-object",
+        "objective-feature-interfaces",
+        "objective-type-throwable-hierarchy",
+        "objective-feature-exceptions",
+        "objective-stdlib-pdo",
+        "objective-stdlib-hash",
+        "objective-api-password-hash",
+        "objective-api-password-verify",
+        "objective-api-pdo",
+        "objective-api-pdostatement",
+        "objective-api-hash",
+        "objective-api-hash-equals",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
+        "objective-concept-csrf",
+        "objective-concept-authentication-throttling"
+      ],
+      "required_objective_ids": [
+        "objective-concept-untrusted-input",
+        "objective-concept-keeping-current",
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
+        "objective-api-htmlspecialchars",
+        "objective-concept-production-error-reporting",
+        "objective-type-object",
+        "objective-feature-interfaces",
+        "objective-type-throwable-hierarchy",
+        "objective-feature-exceptions",
+        "objective-stdlib-pdo",
+        "objective-stdlib-hash",
+        "objective-api-password-hash",
+        "objective-api-password-verify",
+        "objective-api-pdo",
+        "objective-api-pdostatement",
+        "objective-api-hash",
+        "objective-api-hash-equals",
+        "objective-concept-sql-injection",
+        "objective-concept-filesystem-security",
+        "objective-concept-session-security",
+        "objective-api-session-regenerate-id",
+        "objective-concept-file-uploads",
+        "objective-api-move-uploaded-file",
+        "objective-concept-contextual-output-encoding",
+        "objective-concept-csrf",
+        "objective-concept-authentication-throttling"
       ],
       "optional_objective_ids": []
     },
@@ -9430,6 +9986,109 @@
       ]
     },
     {
+      "relationship_id": "requires-concept-sql-injection--concept-untrusted-input",
+      "source_objective_id": "objective-concept-sql-injection",
+      "target_objective_id": "objective-concept-untrusted-input",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "SQL injection is untrusted input reaching a query.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-security-sql-injection"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-sql-injection--api-pdostatement",
+      "source_objective_id": "objective-concept-sql-injection",
+      "target_objective_id": "objective-api-pdostatement",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The defense is a PDO prepared statement.",
+      "knowledge_relationship_ref": "b50ea158f804355f",
+      "evidence_ids": [
+        "php-manual-security-sql-injection"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-filesystem-security--concept-untrusted-input",
+      "source_objective_id": "objective-concept-filesystem-security",
+      "target_objective_id": "objective-concept-untrusted-input",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Path traversal is untrusted input reaching a path.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-security-filesystem",
+        "php-manual-security-nullbytes"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-session-regenerate-id--concept-session-security",
+      "source_objective_id": "objective-api-session-regenerate-id",
+      "target_objective_id": "objective-concept-session-security",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Regeneration is one of the session defenses.",
+      "knowledge_relationship_ref": "8a7694ed2a601a85",
+      "evidence_ids": [
+        "php-manual-session-management"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-file-uploads--concept-filesystem-security",
+      "source_objective_id": "objective-concept-file-uploads",
+      "target_objective_id": "objective-concept-filesystem-security",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "An upload is stored at a path the server must control.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-file-upload-pitfalls",
+        "php-manual-file-upload-post",
+        "php-migration-81-new-features"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-move-uploaded-file--concept-file-uploads",
+      "source_objective_id": "objective-api-move-uploaded-file",
+      "target_objective_id": "objective-concept-file-uploads",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "move_uploaded_file is the step that stores a validated upload.",
+      "knowledge_relationship_ref": "b734b0686a059d70",
+      "evidence_ids": [
+        "php-manual-fn-move-uploaded-file",
+        "php-manual-file-upload-post"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-contextual-output-encoding--concept-untrusted-input",
+      "source_objective_id": "objective-concept-contextual-output-encoding",
+      "target_objective_id": "objective-concept-untrusted-input",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Cross-site scripting is untrusted input reaching a page.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "owasp-xss-prevention",
+        "php-manual-fn-htmlspecialchars",
+        "php-manual-fn-rawurlencode"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-contextual-output-encoding--api-htmlspecialchars",
+      "source_objective_id": "objective-concept-contextual-output-encoding",
+      "target_objective_id": "objective-api-htmlspecialchars",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "htmlspecialchars does the HTML entity encoding.",
+      "knowledge_relationship_ref": "5b87d74710fb413b",
+      "evidence_ids": [
+        "owasp-xss-prevention",
+        "php-manual-fn-htmlspecialchars"
+      ]
+    },
+    {
       "relationship_id": "requires-type-never--type-void",
       "source_objective_id": "objective-type-never",
       "target_objective_id": "objective-type-void",
@@ -9974,6 +10633,31 @@
       ]
     },
     {
+      "relationship_id": "requires-concept-csrf--api-hash-equals",
+      "source_objective_id": "objective-concept-csrf",
+      "target_objective_id": "objective-api-hash-equals",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The token is compared with hash_equals.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "owasp-csrf-prevention",
+        "php-manual-session-management"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-csrf--concept-session-security",
+      "source_objective_id": "objective-concept-csrf",
+      "target_objective_id": "objective-concept-session-security",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "CSRF abuses the session cookie, which sessions alone do not protect.",
+      "knowledge_relationship_ref": "e9734cb9da1927c8",
+      "evidence_ids": [
+        "php-manual-session-management"
+      ]
+    },
+    {
       "relationship_id": "requires-concept-sapi--tool-php-cli",
       "source_objective_id": "objective-concept-sapi",
       "target_objective_id": "objective-tool-php-cli",
@@ -10046,6 +10730,30 @@
       "evidence_ids": [
         "php-fig-psr-15"
       ]
+    },
+    {
+      "relationship_id": "requires-concept-authentication-throttling--api-password-verify",
+      "source_objective_id": "objective-concept-authentication-throttling",
+      "target_objective_id": "objective-api-password-verify",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Throttling protects the password check.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "owasp-authentication"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-authentication-throttling--concept-session-security",
+      "source_objective_id": "objective-concept-authentication-throttling",
+      "target_objective_id": "objective-concept-session-security",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A successful login starts an authenticated session.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "owasp-authentication"
+      ]
     }
   ],
   "coverage": {
@@ -10084,6 +10792,7 @@
       "api-logicexception",
       "api-mb-str-pad",
       "api-mb-strlen",
+      "api-move-uploaded-file",
       "api-parse-url",
       "api-password-hash",
       "api-password-verify",
@@ -10099,6 +10808,7 @@
       "api-random-randomizer",
       "api-round",
       "api-runtimeexception",
+      "api-session-regenerate-id",
       "api-set-error-handler",
       "api-spl-autoload-register",
       "api-splobjectstorage",
@@ -10114,11 +10824,18 @@
       "api-unserialize",
       "api-uri-rfc3986-uri",
       "api-usort",
+      "concept-authentication-throttling",
       "concept-bytes-vs-multibyte",
       "concept-composer-autoload",
       "concept-composer-json",
       "concept-composer-lock",
       "concept-composer-version-constraints",
+      "concept-contextual-output-encoding",
+      "concept-csrf",
+      "concept-file-uploads",
+      "concept-filesystem-security",
+      "concept-keeping-current",
+      "concept-production-error-reporting",
       "concept-psr-1",
       "concept-psr-11",
       "concept-psr-12",
@@ -10131,6 +10848,9 @@
       "concept-psr-7",
       "concept-reference-counting-gc",
       "concept-sapi",
+      "concept-session-security",
+      "concept-sql-injection",
+      "concept-untrusted-input",
       "feature-abstract-final",
       "feature-anonymous-classes",
       "feature-arrow-functions",
@@ -10257,6 +10977,8 @@
       "ae4988282f2f9498",
       "afd68905a762b969",
       "b0b8cf715f3b5ede",
+      "c401c30a784831ce",
+      "c6688aa832599363",
       "cbd60cbde8967906",
       "d71d12036c9bd6f3",
       "dd4a9f9c47c78aa1",
@@ -10266,7 +10988,7 @@
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 179,
+    "denominator": 191,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
@@ -10276,6 +10998,7 @@
       "Content hashes and publication dates were not exposed by the retrieval interface.",
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
+      "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
       "Objective wording and proficiency classifications are provisional and require educational review; modes do not personalize the content."
     ]
   },

@@ -230,6 +230,45 @@ ECOSYSTEM_PUBLISHERS = {
     "https://packagist.org/": "Packagist",
 }
 COMPOSER_OBSERVATION = "php-image-composer-2114"
+# FEATURE-056: the security area. These entities teach from the OWASP Cheat
+# Sheet Series, a secondary source, and are inferred (C-014).
+OWASP_URL = "https://cheatsheetseries.owasp.org/"
+OWASP_EVIDENCE = (
+    "owasp-csrf-prevention",
+    "owasp-authentication",
+    "owasp-xss-prevention",
+)
+OWASP_ENTITIES = frozenset(
+    {
+        "concept-csrf",
+        "concept-authentication-throttling",
+        "concept-contextual-output-encoding",
+    }
+)
+SECURITY_APIS = frozenset({"api-session-regenerate-id", "api-move-uploaded-file"})
+# Security concepts whose behavior needs a request, a server, or time.
+SECURITY_WITHOUT_EXAMPLES = frozenset(
+    {
+        "concept-session-security",
+        "concept-file-uploads",
+        "concept-keeping-current",
+        "concept-production-error-reporting",
+        "concept-authentication-throttling",
+    }
+)
+SECURITY_PREFIXES = (
+    "concept-untrusted-input",
+    "concept-sql-injection",
+    "concept-filesystem-security",
+    "concept-csrf",
+    "concept-contextual-output-encoding",
+    "api-session-regenerate-id",
+    "api-move-uploaded-file",
+)
+SECURITY_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-security-knowledge-0.12.0.md)."
+)
 
 
 def _api_id(name: str) -> str:
@@ -313,7 +352,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.10.0"
+    assert model.language.metadata_version == "0.12.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -343,6 +382,8 @@ def test_ac3_entities_cite_php_net() -> None:
             refs.update(record.evidence_refs)
         assert refs, entity.entity_id
         for ref in refs:
+            if entity.entity_id in OWASP_ENTITIES and urls[ref].startswith(OWASP_URL):
+                continue
             assert urls[ref].startswith("https://www.php.net/"), (entity.entity_id, ref)
 
 
@@ -359,8 +400,15 @@ def test_evidence_fields() -> None:
         for item in evidence  # type: ignore[attr-defined]
         if item["source_type"] != "official_documentation"
     ]
-    assert others == ["php-examples-8514", COMPOSER_OBSERVATION]
+    assert others == ["php-examples-8514", COMPOSER_OBSERVATION, *OWASP_EVIDENCE]
     for item in evidence:  # type: ignore[attr-defined]
+        if item["evidence_id"] in OWASP_EVIDENCE:
+            assert item["source_type"] == "secondary_source"
+            assert item["source_url"].startswith(OWASP_URL)
+            assert item["publisher"] == "OWASP Foundation"
+            assert item["license"] == "CC-BY-SA-4.0"
+            assert item["retrieved_at"] == "2026-12-28"
+            continue
         if item["source_type"] != "official_documentation":
             continue
         if item["source_url"].startswith(tuple(ECOSYSTEM_PUBLISHERS)):
@@ -404,7 +452,9 @@ def test_l3_expected_entities_by_kind() -> None:
 
     assert by_kind[EntityKind.LIBRARY_PACKAGE] == EXPECTED_PACKAGES
     assert by_kind[EntityKind.TOOLCHAIN] == EXPECTED_TOOLS | LAYER_3B_TOOLS
-    assert by_kind[EntityKind.API] == {_api_id(name) for name in EXPECTED_MEMBERS}
+    assert by_kind[EntityKind.API] == {
+        _api_id(name) for name in EXPECTED_MEMBERS
+    } | set(SECURITY_APIS)
 
 
 def test_l3_members_name_their_extension_and_signature() -> None:
@@ -508,7 +558,9 @@ def test_ac2_relationships_are_documented_dependencies() -> None:
     for item in model.relationships:
         name = (item.source_id, item.relationship_type, item.target_id)
         assert item.basis == "technical_dependency", name
-        assert item.verification_status == "documented", name
+        # A link that OWASP states is inferred (C-014); every other is documented.
+        owasp = any(urls[ref].startswith(OWASP_URL) for ref in item.evidence_refs)
+        assert item.verification_status == ("inferred" if owasp else "documented"), name
         assert item.confidence is None, name
         assert item.explanation, name
         assert item.source_id in entity_ids, name
@@ -518,6 +570,8 @@ def test_ac2_relationships_are_documented_dependencies() -> None:
         hosts = ("https://www.php.net/",)
         if item.source_id in LAYER_3B or item.target_id in LAYER_3B:
             hosts = tuple(ECOSYSTEM_PUBLISHERS)
+        if item.source_id in OWASP_ENTITIES:
+            hosts = ("https://www.php.net/", OWASP_URL)
         for ref in item.evidence_refs:
             assert urls[ref].startswith(hosts), (name, ref)
 
@@ -629,7 +683,9 @@ def test_ac3_every_entity_has_one_example() -> None:
     assert sorted(item.example_id for item in model.examples) == sorted(
         f"example-{entity.entity_id}"
         for entity in model.entities
-        if entity.kind not in without and entity.entity_id not in LAYER_3B
+        if entity.kind not in without
+        and entity.entity_id not in LAYER_3B
+        and entity.entity_id not in SECURITY_WITHOUT_EXAMPLES
     )
     for item in model.examples:
         assert item.example_id == f"example-{item.related_entity}"
@@ -644,7 +700,9 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        if item.related_entity in REVISION_EXAMPLES:
+        if item.related_entity.startswith(SECURITY_PREFIXES):
+            attribution = SECURITY_EXAMPLE_ATTRIBUTION
+        elif item.related_entity in REVISION_EXAMPLES:
             attribution = REVISION_EXAMPLE_ATTRIBUTION
         elif item.related_entity in EXPECTED_ENTITIES:
             attribution = EXAMPLE_ATTRIBUTION
@@ -656,10 +714,15 @@ def test_ac3_example_fields() -> None:
         assert item.verification_status == "passed", item.example_id
         assert item.test_reference == EXAMPLE_TEST, item.example_id
         assert "php-examples-8514" in item.evidence_refs, item.example_id
+        sources = (
+            ("https://www.php.net/", OWASP_URL)
+            if item.related_entity in OWASP_ENTITIES
+            else ("https://www.php.net/",)
+        )
         official = [
             ref
             for ref in item.evidence_refs
-            if (urls.get(ref) or "").startswith("https://www.php.net/")
+            if (urls.get(ref) or "").startswith(sources)
         ]
         assert set(official) & set(entity_refs[item.related_entity]), item.example_id
 
@@ -697,6 +760,10 @@ DETERMINISTIC_USES = {
     ("example-api-random-int", "random_int("),
     # parse_url only splits the string; nothing is fetched.
     ("example-api-parse-url", "https://"),
+    # The token is random, but the example prints only comparisons and its length.
+    ("example-concept-csrf", "random_bytes("),
+    # The URLs are only checked against an allow-list; nothing is fetched.
+    ("example-concept-contextual-output-encoding", "https://"),
 }
 
 

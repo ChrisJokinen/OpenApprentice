@@ -706,7 +706,7 @@ def validate_curriculum(
             knowledge.entities_at(curriculum.language_version) if version_known else ()
         )
         if state not in _UNAVAILABLE
-        and entity.assertion_status in _SUPPORTED_ASSERTIONS
+        and _usable(knowledge, entity.assertion_status, entity.evidence_refs)
         and _matches_categories(
             entity.category,
             entity.kind.value,

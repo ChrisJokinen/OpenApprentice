@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0. Version 0.7.0 adds practical assessments for the 12 core competencies, from scalars to errors and exceptions, pending maintainer review. Version 0.8.0 adds practical assessments for the other 14 competencies, so every competency has one, pending maintainer review. Version 0.9.0 applies the maintainer's taxonomy review: 13 new knowledge entities and corrected facts, curricula 0.3.0, taxonomy 1.2.0 with revised prerequisites, and the assessments it changes as 1.1.0. Version 0.10.0 records the PHP versions before an entity existed as absent instead of unknown. Version 0.11.0 names the engineering area of the two engineering competencies in taxonomy 1.2.0: testing for testing and static analysis, maintenance for Composer.",
+  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0. Version 0.7.0 adds practical assessments for the 12 core competencies, from scalars to errors and exceptions, pending maintainer review. Version 0.8.0 adds practical assessments for the other 14 competencies, so every competency has one, pending maintainer review. Version 0.9.0 applies the maintainer's taxonomy review: 13 new knowledge entities and corrected facts, curricula 0.3.0, taxonomy 1.2.0 with revised prerequisites, and the assessments it changes as 1.1.0. Version 0.10.0 records the PHP versions before an entity existed as absent instead of unknown. Version 0.11.0 names the engineering area of the two engineering competencies in taxonomy 1.2.0: testing for testing and static analysis, maintenance for Composer. Version 0.12.0 adds the security engineering area: security knowledge from the PHP Manual and, where the manual is silent, the OWASP Cheat Sheet Series; curricula 0.4.0; taxonomy 1.3.0 with Secure PHP application development; and a practical and a code-review assessment for it, pending maintainer review.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
+    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/).",
     "The assessment definitions are written for OpenApprentice by OpenApprentice contributors; no third-party material is copied."
   ],
   "requires_open_apprentice": "0.1.0",
@@ -116,24 +117,24 @@
       "sha256": "d632bdd551cf779478ba55bea3f401e7f0ca2b45de89820a216edd1376090b11"
     },
     {
-      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.3.0.json",
-      "sha256": "6e6dbcae459c9749e8dc930962ddc106718e9269a7b364caee45cffc2842d897"
+      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.4.0.json",
+      "sha256": "adf414efe5f384282efbb774d4b245426757bfb655fa6eaa2589ca2f8eb8d1e3"
     },
     {
-      "path": "curricula/php-8-5-curriculum-0.3.0.json",
-      "sha256": "254aed149bf513399ccb8fcd34135a187d15969b319edfed01a8006b44f1e8c4"
+      "path": "curricula/php-8-5-curriculum-0.4.0.json",
+      "sha256": "c0ac3dea5c1714d72e2a1584a518c92a0d9e4a52572d8a1c0cb564d24fff0186"
     },
     {
-      "path": "curricula/snapshots/ea22398407a9bd8ca2bb8ff9d0810f4d00d72a2390e2dd688bac900cb92563b6.json",
-      "sha256": "1d93bc71ff1f954abadc7fb5f2464d2148e3b7c9be2ff809630b0b74058677bb"
+      "path": "curricula/snapshots/1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804.json",
+      "sha256": "8097fbd2ea9fe60d16fcc19ff4a24f1dac8474c8bca41db59f1963b859a4ddca"
     },
     {
       "path": "knowledge/php.json",
       "sha256": "8097fbd2ea9fe60d16fcc19ff4a24f1dac8474c8bca41db59f1963b859a4ddca"
     },
     {
-      "path": "taxonomies/php-8-5-competencies-1.2.0.json",
-      "sha256": "8b83c1c37506c476c6956de9d5c154fc2c59cf9275a6f1a0bea1deefed995e23"
+      "path": "taxonomies/php-8-5-competencies-1.3.0.json",
+      "sha256": "65e2914a83885b8dce702d8b0013492e91d053b9b8cef49d7e66da4f2e4c2ce7"
     }
   ]
 }
