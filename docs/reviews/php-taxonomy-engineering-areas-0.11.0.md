@@ -17,9 +17,12 @@ stays 0.10.0, and the curricula and assessments are unchanged.
 | `php-testing-and-static-analysis` | `testing` | PHPUnit tests and PHPStan or Psalm analysis check that code does what it should. |
 | `php-composer` | `maintenance` | Composer declares, locks, and updates a project's dependencies, keeping them current and the installed set reproducible. |
 
-`operations` was considered for Composer and not chosen. Composer prepares
-a codebase's dependencies, but it does not run or observe software in
-production.
+`operations` was considered for Composer and not chosen. Composer is also
+used when deploying, for example `composer install --no-dev` on a server,
+but the competency's objectives teach composer.json, the lock file, version
+constraints, and autoloading: declaring and keeping a project's dependency
+set current and reproducible, which is maintenance. Deployment with
+Composer belongs to a later `operations` competency.
 
 ## Coverage
 

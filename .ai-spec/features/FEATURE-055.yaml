@@ -53,8 +53,9 @@ design: >
   definition (independently solving unfamiliar problems, explaining
   decisions, troubleshooting failures, producing maintainable solutions).
   docs/COMPETENCY_SPECIFICATION.md gains an "Engineering areas" section
-  describing each area at the four curriculum levels (beginner,
-  intermediate, advanced, professional). For every area, the professional
+  describing each area at the five curriculum levels (foundation,
+  beginner, intermediate, advanced, professional; the design first said
+  four, corrected in the final review to the curricula's actual levels). For every area, the professional
   level is the charter's mastery bar applied to it: an unfamiliar problem,
   done with little or no help (A0 or A1), with the decisions explained.
   The section also replaces the sentences saying no software engineering
@@ -113,7 +114,7 @@ acceptance_criteria:
   - id: AC-5
     given: "docs/COMPETENCY_SPECIFICATION.md"
     when: "it is read"
-    then: "it lists the eight areas with a description at each curriculum level, and no longer says no software engineering competencies are bundled"
+    then: "it lists the eight areas with a description at each of the five curriculum levels, and no longer says no software engineering competencies are bundled"
 
 out_of_scope:
   - "New engineering competencies, knowledge concept entities, curriculum objectives, or assessments for any language (later WORK-030 features, PHP first)."

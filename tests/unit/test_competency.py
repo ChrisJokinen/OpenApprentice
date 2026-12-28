@@ -442,3 +442,21 @@ def test_competency_show_prints_engineering_area(
 
     assert main(["competency", "show", "php-testing", "--path", str(root)]) == 0
     assert '"engineering_area": "testing"' in capsys.readouterr().out
+
+
+def test_engineering_areas_doc_describes_every_area_at_every_level() -> None:
+    from open_apprentice.curriculum.models import ProficiencyLevel as CurriculumLevel
+
+    text = (
+        Path(__file__).resolve().parents[2] / "docs" / "COMPETENCY_SPECIFICATION.md"
+    ).read_text(encoding="utf-8")
+    section = text.split("## Engineering areas", 1)[1].split("\n## ", 1)[0]
+    blocks = section.split("\n### ")[1:]
+    described = {block.split("`", 2)[1]: block for block in blocks if block[0] != "R"}
+
+    assert list(described) == [area.value for area in EngineeringArea]
+    assert len(CurriculumLevel) == 5
+    assert "the five curriculum levels" in section
+    for area, block in described.items():
+        for level in CurriculumLevel:
+            assert f"- **{level.value.capitalize()}:**" in block, (area, level)

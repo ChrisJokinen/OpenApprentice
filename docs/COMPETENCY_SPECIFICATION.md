@@ -63,7 +63,7 @@ OpenApprentice names eight engineering areas, `EngineeringArea` in
 `competency/models.py`: the charter's seven parts of software engineering and
 problem solving. Every language must teach all eight.
 
-Each area is described at the four curriculum levels. For every area, the
+Each area is described at the five curriculum levels. For every area, the
 professional level is the charter's mastery bar applied to that area: an
 unfamiliar problem in the language, done with little or no help (A0 or A1),
 with the decisions explained.
@@ -72,15 +72,17 @@ with the decisions explained.
 
 `design`: Choosing a program's structure before and while writing it: how responsibilities divide into functions, types, and modules, and how they depend on one another.
 
+- **Foundation:** Recognizes functions, types, and modules as the units a program is built from.
 - **Beginner:** Splits a small program into functions with clear names, inputs, and outputs.
 - **Intermediate:** Groups related code into modules or types with one responsibility each, and keeps their dependencies one-directional.
-- **Advanced:** Compares alternative structures for a feature, such as composition against inheritance or a separate component against an extension point, and chooses one by its trade-offs.
+- **Advanced:** Compares alternative structures for a feature, such as composition against inheritance (in a language that has inheritance) or a separate component against an extension point, and chooses one by its trade-offs.
 - **Professional:** Designs the structure of an unfamiliar system in the language and explains which decisions were made, which were deferred, and why.
 
 ### Implementation
 
 `implementation`: Turning a design into working, readable code that follows the language's conventions.
 
+- **Foundation:** Recognizes the language's basic syntax and follows what a short program does.
 - **Beginner:** Writes short programs that run and produce the expected output.
 - **Intermediate:** Implements a described feature across several files using the language's idioms, its standard library, and its coding standards.
 - **Advanced:** Implements features with non-trivial constraints, such as performance, concurrency, or compatibility, and keeps the code readable.
@@ -90,6 +92,7 @@ with the decisions explained.
 
 `testing`: Showing that code does what it should, with automated tests and with the checks the language's tooling provides.
 
+- **Foundation:** Recognizes what an automated test is and why code is tested.
 - **Beginner:** Runs existing tests and reads their results.
 - **Intermediate:** Writes unit tests for normal, boundary, and error cases with the language's test tools.
 - **Advanced:** Designs a test strategy that combines unit, integration, and static checks, isolates dependencies, and keeps tests fast and reliable.
@@ -99,6 +102,7 @@ with the decisions explained.
 
 `debugging`: Finding and fixing the cause of a failure rather than its symptom.
 
+- **Foundation:** Recognizes error messages and unexpected output as clues to what went wrong.
 - **Beginner:** Reads an error message and stack trace and locates the line that failed.
 - **Intermediate:** Reproduces a reported bug, narrows its cause with output, a debugger, or a failing test, and fixes it.
 - **Advanced:** Diagnoses failures that are intermittent or that cross components, such as state, concurrency, or configuration problems, using the language's diagnostic tools.
@@ -108,7 +112,8 @@ with the decisions explained.
 
 `security`: Writing code that withstands misuse: validating input, handling secrets, and avoiding the vulnerabilities common in the language's typical uses.
 
-- **Beginner:** Recognizes that input from users and files cannot be trusted.
+- **Foundation:** Recognizes that software can be misused and that some input is malicious.
+- **Beginner:** Checks that input from users and files has the expected type, length, and range before using it.
 - **Intermediate:** Validates and encodes input and output, uses the language's safe APIs for queries, files, and processes, and keeps secrets out of code.
 - **Advanced:** Reviews code for common vulnerability classes, such as those in the OWASP Top 10 where they apply, and fixes them, including in dependencies.
 - **Professional:** Assesses an unfamiliar codebase in the language for security risks, prioritizes them, fixes them, and explains the threat each fix addresses.
@@ -117,6 +122,7 @@ with the decisions explained.
 
 `maintenance`: Keeping software working and changeable over time: refactoring, managing dependencies, and upgrading versions.
 
+- **Foundation:** Recognizes that code is read and changed after it is written, so it must stay understandable.
 - **Beginner:** Makes a small change to existing code without breaking its tests.
 - **Intermediate:** Refactors code without changing its behavior, and manages the project's dependencies with the language's package tools.
 - **Advanced:** Plans and carries out upgrades of the language version or of dependencies, including their deprecations and breaking changes.
@@ -126,6 +132,7 @@ with the decisions explained.
 
 `operations`: Running software outside the developer's machine: configuration, packaging, deployment, logging, and observing it while it runs.
 
+- **Foundation:** Recognizes the difference between running a program on a developer's machine and in production.
 - **Beginner:** Runs a program from the command line with its configuration.
 - **Intermediate:** Configures a program per environment, packages it with the language's tools, and writes useful logs.
 - **Advanced:** Deploys and monitors a service, and diagnoses production problems from logs and metrics.
@@ -135,6 +142,7 @@ with the decisions explained.
 
 `problem_solving`: The charter's demonstrated mastery: independently solving unfamiliar problems, explaining decisions, troubleshooting failures, and producing maintainable solutions.
 
+- **Foundation:** Recognizes the parts of a problem statement: its inputs, outputs, and constraints.
 - **Beginner:** Restates a small problem, breaks it into steps, and solves it with guidance.
 - **Intermediate:** Breaks a familiar kind of problem into parts and solves it with limited help.
 - **Advanced:** Solves problems with several valid approaches, compares them, and justifies the chosen one.
@@ -307,7 +315,8 @@ for testing and maintenance.
 ## Known limitations and future interfaces
 
 There are no assignment or assessment producers, no bundled software
-engineering competencies beyond the PHP draft's two, no automatic links from refresher/migration records, no AI-assisted summary
+engineering competencies (the separately installed PHP content package's
+draft taxonomy defines two), no automatic links from refresher/migration records, no AI-assisted summary
 integration, no schema migration beyond version 1, and no shipped complete
 competency taxonomy. The typed evidence and
 evaluation contracts are the future assignment/assessment integration
