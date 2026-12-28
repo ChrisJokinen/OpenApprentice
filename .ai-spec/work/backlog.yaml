@@ -324,8 +324,8 @@ items:
     blocked_by: []
     depends_on: [WORK-025]
     status: in_progress
-    feature: FEATURE-055
-    note: "Approach A chosen 2026-12-27: OpenApprentice defines eight engineering areas (design, implementation, testing, debugging, security, maintenance, operations, problem_solving), engineering competencies and problem solving are per language, and content validation reports a taxonomy's uncovered areas. FEATURE-055 (approved 2026-12-27) is the first feature; PHP engineering content in layers follows, then Go. Previously: to decide first: the shared competencies (design, testing, debugging, security, maintenance, problem decomposition) and their levels; how each language supplies assessments for them; how they appear in curricula. Brainstormed after the first PHP content layers."
+    feature: FEATURE-056
+    note: "FEATURE-055 (engineering areas, coverage report, per-language engineering evidence) merged in PR #66. FEATURE-056 (approved 2026-12-28) adds the PHP security area: one engineering competency, a build practical and a code-review assessment, cited from the PHP Manual and, for topics it does not cover, the OWASP Cheat Sheet Series. Next: debugging, then operations, then design, implementation, and problem solving (their sources to decide), then Go. Earlier: approach A chosen 2026-12-27: OpenApprentice defines eight engineering areas (design, implementation, testing, debugging, security, maintenance, operations, problem_solving), engineering competencies and problem solving are per language, and content validation reports a taxonomy's uncovered areas. FEATURE-055 (approved 2026-12-27) is the first feature; PHP engineering content in layers follows, then Go. Previously: to decide first: the shared competencies (design, testing, debugging, security, maintenance, problem decomposition) and their levels; how each language supplies assessments for them; how they appear in curricula. Brainstormed after the first PHP content layers."
   - id: WORK-029
     title: PHP test execution follow-ups
     why: "Findings from the FEATURE-044 final review, none giving a false pass. Deferred when WORK-024 closed."
