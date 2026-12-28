@@ -1,0 +1,128 @@
+id: FEATURE-055
+name: "Engineering areas and per-language engineering coverage"
+status: approved
+approval: approved
+created: "2026-12-27"
+work_item: WORK-030
+
+purpose: >
+  Make "every language teaches software engineering and problem solving"
+  something the product states and checks, not a convention. The charter
+  tracks software engineering proficiency ("designing, implementing,
+  testing, debugging, securing, maintaining, and operating software") and
+  demonstrated mastery separately from language proficiency (BUSINESS-008),
+  and the developer confirmed on 2026-12-21 that every language must teach
+  both. Today the competency model has an engineering scope but no shared
+  list of what engineering covers, so nothing says which parts a language's
+  taxonomy is missing; the bundled Go taxonomy has no engineering
+  competencies and the PHP draft has two. This is the first feature of
+  WORK-030; PHP engineering content and then Go follow as later features.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Taxonomy and profile schema_version stay 1: `engineering_area` is an added field, and no released OpenApprentice reads these files yet (the project is 0.1.0). No approved taxonomy has an engineering competency, and only approved taxonomies can be applied to a profile, so no stored profile holds one."
+  - "The PHP draft taxonomy 1.2.0 is edited in place, not versioned, because it has never been approved; php-content becomes 0.11.0."
+  - "Level descriptions are documentation, not data: nothing reads them yet."
+decided_by_questions: []
+review: "Approach A chosen and design approved by the developer on 2026-12-27. Engineering competencies and problem solving are per language (developer, 2026-12-27): evidence in one language does not count toward another, and a skilled learner proves it quickly through the initial assessment."
+
+applicable_rules:
+  business: [BUSINESS-008, BUSINESS-009]
+  security: []
+  architecture: [ARCH-003]
+
+approaches: >
+  A (chosen): OpenApprentice defines eight engineering areas, each
+  engineering competency names the area it covers, and content validation
+  reports the areas a taxonomy does not cover yet; PHP and then Go content
+  follow as separate features. B: add engineering competencies to PHP and
+  Go following a documented list, with no check; content arrives sooner,
+  but nothing stops a later language from skipping engineering, the
+  failure the developer's rule exists to prevent. C: A with PHP and Go
+  content on one branch; one meaning across both languages sooner, but a
+  much larger branch, and the Go part waits on approval of new taxonomy
+  and curriculum versions.
+
+design: >
+  Areas. A new enum EngineeringArea in competency/models.py, with values in
+  this order: design, implementation, testing, debugging, security,
+  maintenance, operations, problem_solving. The first seven are the
+  charter's software engineering list, and problem_solving is its mastery
+  definition (independently solving unfamiliar problems, explaining
+  decisions, troubleshooting failures, producing maintainable solutions).
+  docs/COMPETENCY_SPECIFICATION.md gains an "Engineering areas" section
+  describing each area at the four curriculum levels (beginner,
+  intermediate, advanced, professional). For every area, the professional
+  level is the charter's mastery bar applied to it: an unfamiliar problem,
+  done with little or no help (A0 or A1), with the decisions explained.
+  The section also replaces the sentences saying no software engineering
+  competencies are bundled.
+  Competencies. Competency gains `engineering_area: EngineeringArea | None`.
+  It is required when scope is engineering and refused otherwise. An
+  engineering competency also now requires a valid language_id, because
+  engineering proficiency is per language. The taxonomy schema gains the
+  optional property with the enum. from_dict and to_dict carry it, and
+  `apprentice competency show` prints it.
+  Coverage. A function
+  `uncovered_engineering_areas(document: TaxonomyDocument) ->
+  tuple[EngineeringArea, ...]` in competency/taxonomy.py returns the areas
+  no competency in the document names, in enum order. `apprentice content
+  validate` and `content manifest` print, after the "is valid" line, one
+  line per taxonomy, using its version label (php-8-5-competencies@1.2.0):
+  "<version label>: engineering areas not covered: <comma-separated
+  areas>." It prints "<version label>: every engineering area is covered."
+  when none are missing. Taxonomies are listed in package file order. The report never fails
+  validation. A unit test pins the bundled Go taxonomy's uncovered areas
+  (all eight today), so adding Go coverage changes it deliberately.
+  Language fix. `_evaluation_matches_language_context` in
+  adaptive_learning.py stops treating engineering competencies as
+  language-free. They pass through the same language_id and evidence
+  language-and-version checks as language competencies, so PHP testing
+  evidence never satisfies a Go curriculum. Evidence with no language
+  therefore never counts for an engineering competency: engineering work
+  is shown in a language (builder call; the profile still accepts such
+  evidence). A cross-language mapping between engineering competencies
+  stays allowed. It only suggests a transfer diagnostic, which fits the
+  developer's rule that a skilled learner proves it quickly in the new
+  language, and the target competency stays unmet until evidence in that
+  language arrives (builder call).
+  Content. In the PHP draft taxonomy, php-testing-and-static-analysis gets
+  testing and php-composer gets maintenance (dependency management keeps
+  a codebase's dependencies current and reproducible). php-content 0.11.0
+  then reports six uncovered areas.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "a competency"
+    when: "it is constructed or loaded"
+    then: "an engineering-scope competency without an engineering_area or a language_id is refused, a non-engineering competency with an engineering_area is refused, and each message names the competency"
+  - id: AC-2
+    given: "a taxonomy document"
+    when: "its coverage is computed"
+    then: "the areas no competency names are returned in the fixed order, and the bundled Go taxonomy returns all eight"
+  - id: AC-3
+    given: "`apprentice content validate content-packages/php`"
+    when: "it runs"
+    then: "it exits 0 and prints the six uncovered areas for php-8-5-competencies@1.2.0 after the valid line"
+  - id: AC-4
+    given: "a profile with an engineering competency for PHP and passing PHP evidence"
+    when: "the adaptive path is built for a Go curriculum"
+    then: "that evaluation does not count toward the Go curriculum, the same evaluation still counts for a PHP curriculum of the evidence's version, and a PHP-to-Go mapping yields a transfer diagnostic while the Go competency stays unmet"
+  - id: AC-5
+    given: "docs/COMPETENCY_SPECIFICATION.md"
+    when: "it is read"
+    then: "it lists the eight areas with a description at each curriculum level, and no longer says no software engineering competencies are bundled"
+
+out_of_scope:
+  - "New engineering competencies, knowledge concept entities, curriculum objectives, or assessments for any language (later WORK-030 features, PHP first)."
+  - "Changes to the Go taxonomy or curricula."
+  - "Reporting or grouping evaluations across languages by area."
+  - "Making missing coverage a validation failure."
+  - "Professional readiness as its own tracked objective."
+
+builder_calls: ""
+
+dependencies: [FEATURE-017, FEATURE-053]
+decisions: []

@@ -323,8 +323,9 @@ items:
     rules: [BUSINESS-008]
     blocked_by: []
     depends_on: [WORK-025]
-    status: proposed
-    note: "To decide first: the shared competencies (design, testing, debugging, security, maintenance, problem decomposition) and their levels; how each language supplies assessments for them; how they appear in curricula. Brainstormed after the first PHP content layers."
+    status: in_progress
+    feature: FEATURE-055
+    note: "Approach A chosen 2026-12-27: OpenApprentice defines eight engineering areas (design, implementation, testing, debugging, security, maintenance, operations, problem_solving), engineering competencies and problem solving are per language, and content validation reports a taxonomy's uncovered areas. FEATURE-055 (approved 2026-12-27) is the first feature; PHP engineering content in layers follows, then Go. Previously: to decide first: the shared competencies (design, testing, debugging, security, maintenance, problem decomposition) and their levels; how each language supplies assessments for them; how they appear in curricula. Brainstormed after the first PHP content layers."
   - id: WORK-029
     title: PHP test execution follow-ups
     why: "Findings from the FEATURE-044 final review, none giving a false pass. Deferred when WORK-024 closed."
@@ -341,5 +342,5 @@ items:
     rules: [BUSINESS-005, ARCH-003]
     blocked_by: []
     depends_on: [WORK-025]
-    status: in_progress
-    note: "FEATURE-054, approved 2026-12-26: a new absent state for Go and PHP together, with an ADR 0014 amendment. Implemented on feature/work-031-absent-version-state: Go knowledge 1.6.0 (24 absent rows) and php-content 0.10.0 (63; Psalm 8.0 and 8.1 stay unknown), review records pending maintainer review."
+    status: done
+    note: "FEATURE-054, approved 2026-12-26: a new absent state for Go and PHP together, with an ADR 0014 amendment. Implemented on feature/work-031-absent-version-state: Go knowledge 1.6.0 (24 absent rows) and php-content 0.10.0 (63; Psalm 8.0 and 8.1 stay unknown), review records pending maintainer review. Merged in PR #65."
