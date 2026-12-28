@@ -567,3 +567,140 @@ def test_objective_using_an_absent_entity_is_refused(
     assert report.status == "invalid"
     assert f"Knowledge entity {entity_id!r} is absent in go1.27." in report.errors
     assert not any("Knowledge state changed" in item for item in report.errors)
+
+
+# FEATURE-056 / C-014: an inferred claim citing a secondary source can be taught.
+
+_SECONDARY = "owasp-example-cheat-sheet"
+_AI = "ai-example-inference"
+
+
+def _statuses(
+    knowledge: LanguageKnowledge,
+    *,
+    secondary: tuple[str, ...] = (),
+    official_inferred: tuple[str, ...] = (),
+    ai: tuple[str, ...] = (),
+    sequence: tuple[str, str] | None = None,
+) -> LanguageKnowledge:
+    document = cast(dict[str, object], copy.deepcopy(knowledge.to_dict()))
+    evidence = cast(list[dict[str, object]], document["evidence"])
+    template = evidence[0]
+    evidence.append(
+        {
+            **template,
+            "evidence_id": _SECONDARY,
+            "source_type": "secondary_source",
+            "source_identifier": "owasp_example",
+            "source_url": "https://cheatsheetseries.owasp.org/example.html",
+            "publisher": "OWASP Foundation",
+            "retrieved_at": "2026-12-28",
+            "license": "CC-BY-SA-4.0",
+        }
+    )
+    evidence.append(
+        {
+            **template,
+            "evidence_id": _AI,
+            "source_type": "ai_inference",
+            "source_identifier": "ai_example",
+            "source_url": None,
+            "verification_result": "indeterminate",
+        }
+    )
+    for entity in cast(list[dict[str, object]], document["entities"]):
+        entity_id = entity["entity_id"]
+        rows = cast(list[dict[str, object]], entity["versions"])
+        if entity_id in secondary:
+            entity["assertion_status"] = "inferred"
+            entity["evidence_refs"] = [_SECONDARY]
+            for row in rows:
+                row["evidence_refs"] = [_SECONDARY]
+        elif entity_id in official_inferred:
+            entity["assertion_status"] = "inferred"
+        elif entity_id in ai:
+            entity["assertion_status"] = "ai_interpretation"
+            entity["evidence_refs"] = [_AI]
+            for row in rows:
+                row["evidence_refs"] = [_AI]
+    if sequence is not None:
+        relationships = cast(list[dict[str, object]], document["relationships"])
+        relationships.append(
+            {
+                "source_id": sequence[0],
+                "target_id": sequence[1],
+                "relationship_type": "requires",
+                "basis": "learning_sequence",
+                "versions": ["go1.27"],
+                "evidence_refs": [_SECONDARY],
+                "verification_status": "inferred",
+                "confidence": None,
+                "explanation": "A secondary source teaches the target first.",
+            }
+        )
+    return LanguageKnowledge.from_dict(document)
+
+
+def _objective_for(result: Curriculum, entity_id: str) -> object | None:
+    return next(
+        (
+            item
+            for item in result.objectives
+            if item.knowledge_refs[0].entity_id == entity_id
+        ),
+        None,
+    )
+
+
+def test_generation_secondary_source_inferred_only(
+    knowledge: LanguageKnowledge,
+) -> None:
+    a, b, c = (
+        "feature-variables-constants",
+        "feature-control-flow",
+        "feature-functions-methods",
+    )
+    changed = _statuses(knowledge, secondary=(a,), official_inferred=(b,), ai=(c,))
+
+    result = generate_curriculum(changed, GenerationRequest("go", "go1.27"))
+
+    objective = _objective_for(result, a)
+    assert objective is not None
+    reference = objective.knowledge_refs[0]  # type: ignore[attr-defined]
+    assert reference.assertion_status == "inferred"
+    assert _SECONDARY in reference.evidence_ids
+    assert _objective_for(result, b) is None
+    assert _objective_for(result, c) is None
+
+
+def test_validation_accepts_secondary_inferred_rejects_others(
+    curriculum: Curriculum, knowledge: LanguageKnowledge
+) -> None:
+    a, b, c = (
+        "feature-variables-constants",
+        "feature-control-flow",
+        "feature-functions-methods",
+    )
+    changed = _statuses(knowledge, secondary=(a,), official_inferred=(b,), ai=(c,))
+    generated = generate_curriculum(changed, GenerationRequest("go", "go1.27"))
+    assert not validate_curriculum(generated, changed).errors
+
+    errors = validate_curriculum(curriculum, changed).errors
+    assert f"Knowledge entity {b!r} is not verified." in errors
+    assert f"Knowledge entity {c!r} is not verified." in errors
+    assert f"Knowledge entity {a!r} is not verified." not in errors
+
+
+def test_generation_secondary_inferred_relationship_sequences(
+    knowledge: LanguageKnowledge,
+) -> None:
+    a, b = "feature-variables-constants", "feature-control-flow"
+    changed = _statuses(knowledge, secondary=(a, b), sequence=(b, a))
+
+    result = generate_curriculum(changed, GenerationRequest("go", "go1.27"))
+
+    source = _objective_for(result, b)
+    target = _objective_for(result, a)
+    assert source is not None and target is not None
+    assert target.objective_id in source.prerequisites  # type: ignore[attr-defined]
+    assert not validate_curriculum(result, changed).errors

@@ -198,7 +198,7 @@ def generate_curriculum(
         (entity, state)
         for entity, state in states
         if state not in _UNAVAILABLE
-        and entity.assertion_status in _SUPPORTED_ASSERTIONS
+        and _usable(knowledge, entity.assertion_status, entity.evidence_refs)
         and (changed_ids is None or entity.entity_id in changed_ids)
         and _matches_categories(
             entity.category,
@@ -273,7 +273,9 @@ def generate_curriculum(
             if (
                 relation.relationship_type
                 not in {RelationType.REQUIRES, RelationType.DEPENDS_ON}
-                or relation.verification_status not in _SUPPORTED_ASSERTIONS
+                or not _usable(
+                    knowledge, relation.verification_status, relation.evidence_refs
+                )
                 or not _has_citable_evidence(knowledge, relation.evidence_refs)
             ):
                 unresolved_relationships.append(relationship_id)
@@ -641,7 +643,7 @@ def validate_curriculum(
                     f"Objective {objective.objective_id!r} cites evidence not "
                     f"linked to {entity.entity_id!r}."
                 )
-            if entity.assertion_status not in _SUPPORTED_ASSERTIONS:
+            if not _usable(knowledge, entity.assertion_status, entity.evidence_refs):
                 errors.append(f"Knowledge entity {entity.entity_id!r} is not verified.")
             try:
                 version_state = next(
@@ -838,6 +840,30 @@ def _prerequisite_closure(
                 result.add(prerequisite)
                 pending.append(prerequisite)
     return result
+
+
+def _usable(
+    knowledge: LanguageKnowledge,
+    status: AssertionStatus,
+    evidence_ids: tuple[str, ...],
+) -> bool:
+    """Whether a claim may be taught (C-014).
+
+    Documented, observed, and behaviorally verified claims may be taught, and
+    so may an inferred claim that cites a secondary source. An inferred claim
+    with only official evidence is the author's own inference, and AI
+    interpretations are never a source.
+    """
+    if status in _SUPPORTED_ASSERTIONS:
+        return True
+    if status != AssertionStatus.INFERRED:
+        return False
+    evidence = {item.evidence_id: item for item in knowledge.evidence}
+    return any(
+        evidence_id in evidence
+        and evidence[evidence_id].source_type.value == "secondary_source"
+        for evidence_id in evidence_ids
+    )
 
 
 def _has_citable_evidence(
