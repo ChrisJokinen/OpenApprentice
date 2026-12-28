@@ -1,6 +1,6 @@
 id: FEATURE-055
 name: "Engineering areas and per-language engineering coverage"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-27"
 work_item: WORK-030
@@ -122,7 +122,21 @@ out_of_scope:
   - "Making missing coverage a validation failure."
   - "Professional readiness as its own tracked objective."
 
-builder_calls: ""
+builder_calls: >
+  Rulings in implementation, for the developer to correct. Evidence that
+  names no language never counts for an engineering competency, and a
+  cross-language mapping between engineering competencies stays allowed but
+  only recommends a diagnostic in the target language (both pinned by
+  tests). The coverage line uses the taxonomy's version label
+  (php-8-5-competencies@1.2.0), one line per taxonomy in package file order,
+  printed by both content validate and content manifest through one helper;
+  a package without a taxonomy prints none. apprentice competency show
+  needed no code: it prints the whole competency, area included. A profile
+  saved before this change still loads, with no area on its competencies.
+  php-composer is maintenance, not operations (the review record says why).
+  The PHP draft taxonomy 1.2.0 is edited in place; php-content 0.11.0
+  updates the package label pinned by four test files, while knowledge
+  metadata stays 0.10.0.
 
 dependencies: [FEATURE-017, FEATURE-053]
 decisions: []

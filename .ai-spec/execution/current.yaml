@@ -900,7 +900,7 @@ work_031_absent_version_state_session:
   id: work-031-absent-version-state-2026-12-26
   branch: feature/work-031-absent-version-state
   feature: FEATURE-054
-  status: in_progress
+  status: done  # merged in PR #65
   decisions: "Developer 2026-12-26: the absent state for Go and PHP together; FEATURE-054 design, the ADR 0014 amendment, and the plan approved."
   done:
     - "VersionState.ABSENT: valid only before every version in which the entity exists, and only with evidence; a missing row still reads unknown. Curriculum and assignment generation treat it as unavailable but not as unknown coverage."
@@ -908,3 +908,16 @@ work_031_absent_version_state_session:
     - "docs/LANGUAGE_KNOWLEDGE.md and docs/CLI_SPECIFICATION.md define absent; ADR 0014 amended; review records go-knowledge-absent-states-1.6.0.md and php-knowledge-absent-states-0.10.0.md pending maintainer review; FEATURE-054 implemented with its rulings; traceability row added."
     - "Final review (opus): no Critical; the stdlib-random finding ruled not an error (the entity is the 8.2 Random extension; random_int is its own entity from 8.0); PHP absent rows now also cite the adding release's migration guide, test-first; five minors deferred."
   verification: "pytest -q: 1475 passed, 16 skipped in 740.50s on the final tree; ruff, ruff format, and mypy clean; check_ai_spec.py and validate_repository.py pass; markdownlint 0 errors; lychee --offline OK; apprentice content validate valid (php-content@0.10.0)."
+
+work_030_engineering_areas_session:
+  id: work-030-engineering-areas-2026-12-27
+  branch: feature/work-030-engineering-track
+  feature: FEATURE-055
+  status: in_progress
+  decisions: "Developer 2026-12-27: approach A (shared areas, a coverage report, then content per language); engineering competencies and problem solving are per language; FEATURE-055 design and plan approved."
+  done:
+    - "EngineeringArea (design, implementation, testing, debugging, security, maintenance, operations, problem_solving); Competency.engineering_area required for engineering scope and refused otherwise; engineering competencies require a language_id; both competency schemas gain the optional property."
+    - "uncovered_engineering_areas; content validate and content manifest print one coverage line per taxonomy without failing; the bundled Go taxonomy covers none."
+    - "Engineering evidence counts only for a curriculum of its own language and version; cross-language mappings still only recommend a diagnostic."
+    - "php-content 0.11.0: taxonomy 1.2.0 names testing and maintenance; six areas uncovered; review record pending maintainer review. docs/COMPETENCY_SPECIFICATION.md describes the eight areas at four levels."
+  next: "Gate, final review, PR. Then the PHP engineering content layers, then Go."

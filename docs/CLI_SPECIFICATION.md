@@ -370,7 +370,11 @@ packages (ADR 0026). `content upgrade` replaces an installed package with a
 higher version of the same package and refuses a downgrade or a version that
 drops content your records use.
 `content manifest` writes a package's file list for its author. `content
-validate` and `content manifest` need no environment. `content remove`
+validate` and `content manifest` need no environment. After a package passes,
+both print one line per taxonomy naming the
+[engineering areas](COMPETENCY_SPECIFICATION.md#engineering-areas) it does
+not cover yet, or saying it covers every area; this report never fails the
+package. `content remove`
 refuses while records or another installed package use the package. An
 installed package is a copy under `content/`, separate from the course
 registry. The format, checks, and loading rules are in
