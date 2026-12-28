@@ -34,7 +34,6 @@ from open_apprentice.competency.models import (
     Competency,
     CompetencyDimension,
     CompetencyEvaluation,
-    CompetencyScope,
     EvaluationStatus,
     EvidenceOutcome,
     IndependenceStatus,
@@ -2030,8 +2029,6 @@ def _evaluation_matches_language_context(
     evaluation: CompetencyEvaluation,
     curriculum: Curriculum,
 ) -> bool:
-    if competency.scope == CompetencyScope.ENGINEERING:
-        return True
     if (
         competency.language_id is not None
         and competency.language_id != curriculum.language_id
