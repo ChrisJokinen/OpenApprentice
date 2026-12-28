@@ -37,8 +37,8 @@ from tests.unit.test_knowledge_entities import assert_only_absent_rows_changed
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 SCRATCH = "php-8-5-curriculum"
 UPGRADE = "php-8-0-to-8-5-upgrade-curriculum"
-VERSION = "0.3.0"
-TAXONOMY = "php-8-5-competencies-1.2.0"
+VERSION = "0.4.0"
+TAXONOMY = "php-8-5-competencies-1.3.0"
 LEVELS = ("beginner", "intermediate", "advanced", "professional")
 RELEASES = ("8.1", "8.2", "8.3", "8.4", "8.5")
 ENGINEERING_ENTITIES = frozenset(
@@ -93,7 +93,7 @@ def _closure(curriculum: Curriculum, seeds: set[str]) -> set[str]:
 def test_l4_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.11.0"
+    assert package.label == "php-content@0.12.0"
     kinds = sorted(item.kind for item in package.files if item.kind != "assessment")
     assert kinds == ["curriculum", "curriculum", "knowledge", "snapshot", "taxonomy"]
 
@@ -284,7 +284,7 @@ def test_l4_taxonomy_maps_every_objective() -> None:
 
     validate_taxonomy_document(taxonomy, curriculum, _knowledge())
     assert uncovered_objectives(taxonomy, curriculum) == ()
-    assert 20 <= len(taxonomy.competencies) <= 26
+    assert 20 <= len(taxonomy.competencies) <= 27
     assert taxonomy.review.status == "draft"
     assert (taxonomy.curriculum_id, taxonomy.curriculum_version) == (SCRATCH, VERSION)
     mapped = [

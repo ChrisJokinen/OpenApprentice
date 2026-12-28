@@ -187,7 +187,7 @@ def _entity_text(entity_id: str) -> str:
 
 
 def _taxonomy() -> dict[str, dict[str, object]]:
-    document = _read("taxonomies/php-8-5-competencies-1.2.0.json")
+    document = _read("taxonomies/php-8-5-competencies-1.3.0.json")
     return {
         str(item["competency_id"]): item
         for item in document["competencies"]  # type: ignore[attr-defined]
@@ -211,6 +211,9 @@ def _assessments() -> dict[str, dict[str, object]]:
     found: dict[str, dict[str, object]] = {}
     for path in sorted((PACKAGE / "assessments").glob("*.json")):
         document = json.loads(path.read_text("utf-8"))
+        # FEATURE-056 adds a code review beside the security practical.
+        if not document["assessment_id"].endswith("-practical"):
+            continue
         competency = document["plan"]["target_competencies"][0]["competency_id"]
         assert competency not in found, path.name
         found[competency] = document
@@ -326,7 +329,7 @@ def test_revision_descriptions() -> None:
 
 
 def test_revision_new_objectives_mapped() -> None:
-    curriculum = _read("curricula/php-8-5-curriculum-0.3.0.json")
+    curriculum = _read("curricula/php-8-5-curriculum-0.4.0.json")
     objectives = {
         str(item["objective_id"])
         for item in curriculum["objectives"]  # type: ignore[attr-defined]
@@ -350,7 +353,7 @@ def test_revision_objective_ids_kept(name: str) -> None:
     old = {item["objective_id"] for item in json.loads(old_text)["objectives"]}
     new = {
         str(item["objective_id"])
-        for item in _read(f"curricula/{name}-0.3.0.json")["objectives"]  # type: ignore[attr-defined]
+        for item in _read(f"curricula/{name}-0.4.0.json")["objectives"]  # type: ignore[attr-defined]
     }
 
     assert old - new == set()
@@ -362,10 +365,10 @@ def test_revision_old_versions_removed() -> None:
     snapshots = list((PACKAGE / "curricula" / "snapshots").glob("*.json"))
 
     assert curricula == [
-        "php-8-0-to-8-5-upgrade-curriculum-0.3.0.json",
-        "php-8-5-curriculum-0.3.0.json",
+        "php-8-0-to-8-5-upgrade-curriculum-0.4.0.json",
+        "php-8-5-curriculum-0.4.0.json",
     ]
-    assert taxonomies == ["php-8-5-competencies-1.2.0.json"]
+    assert taxonomies == ["php-8-5-competencies-1.3.0.json"]
     assert len(snapshots) == 1
     assert set(_assessments()) == set(_taxonomy())
 
@@ -435,6 +438,8 @@ def test_revision_replaced_definitions_are_1_1_0() -> None:
     for path in sorted((PACKAGE / "assessments").glob("*.json")):
         document = json.loads(path.read_text("utf-8"))
         assert path.name.endswith(f"-{document['version']}.json"), path.name
+        if document["assessment_id"].startswith("php-secure-development-"):
+            continue  # FEATURE-056, not part of the revision
         if document["version"] == "1.1.0":
             assert REVISION_RECORD in document["provenance"], path.name
             assert "php-8-5-competencies 1.2.0" in document["provenance"], path.name
