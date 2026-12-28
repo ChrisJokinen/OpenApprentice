@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
 from importlib.resources import files
 from pathlib import Path
 
 import pytest
 
 from open_apprentice.cli import main
+from open_apprentice.cli.content import _coverage_lines
+from open_apprentice.competency.models import EngineeringArea
 from open_apprentice.content import (
     ContentPackageError,
     install_package,
@@ -21,6 +24,7 @@ from open_apprentice.environment import LocalEnvironment, initialize_environment
 from tests.unit.content_fixtures import (
     MANIFEST,
     TOY_CURRICULUM,
+    TOY_TAXONOMY,
     toy_documents,
     toy_package,
     write_package,
@@ -448,3 +452,60 @@ def test_an_unreadable_package_directory_is_skipped(
     assert content.packages == ()
     ((label, reason),) = content.skipped
     assert label == "toy-content" and reason.startswith("unreadable")
+
+
+ALL_AREAS_UNCOVERED = (
+    f"{TOY_TAXONOMY}@1.0.0: engineering areas not covered: design, "
+    "implementation, testing, debugging, security, maintenance, operations, "
+    "problem_solving."
+)
+
+
+def test_cli_validate_reports_engineering_coverage_per_taxonomy(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["content", "validate", str(toy_package(tmp_path / "toy"))]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0].startswith("toy-content@1.0.0 is valid")
+    assert lines[1:] == [ALL_AREAS_UNCOVERED]
+
+    plain = toy_package(
+        tmp_path / "plain", parts=("knowledge", "curriculum", "approval")
+    )
+    assert main(["content", "validate", str(plain)]) == 0
+    assert "engineering" not in capsys.readouterr().out
+
+    bad = toy_package(tmp_path / "bad")
+    (bad / "extra.json").write_text("{}\n")
+    assert main(["content", "validate", str(bad)]) != 0
+    assert "engineering" not in capsys.readouterr().out
+
+
+def test_cli_manifest_reports_engineering_coverage(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["content", "manifest", str(toy_package(tmp_path / "toy"))]) == 0
+    assert capsys.readouterr().out.splitlines()[-1] == ALL_AREAS_UNCOVERED
+
+
+def test_coverage_line_when_every_area_is_covered(tmp_path: Path) -> None:
+    package = validate_package(toy_package(tmp_path / "toy"))
+    item = package.documents("taxonomy")[0]
+    document = json.loads(json.dumps(item.document))
+    template = document["competencies"][0]
+    for area in EngineeringArea:
+        document["competencies"].append(
+            {
+                **template,
+                "competency_id": f"toy-engineering-{area.value.replace('_', '-')}",
+                "category": "software_engineering",
+                "scope": "engineering",
+                "engineering_area": area.value,
+                "prerequisite_ids": [],
+            }
+        )
+    covered = replace(package, files=(replace(item, document=document),))
+
+    assert _coverage_lines(covered) == [
+        f"{TOY_TAXONOMY}@1.0.0: every engineering area is covered."
+    ]

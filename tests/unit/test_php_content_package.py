@@ -6,7 +6,14 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from open_apprentice.cli import main
+from open_apprentice.competency.models import EngineeringArea
+from open_apprentice.competency.taxonomy import (
+    taxonomy_document_from_dict,
+    uncovered_engineering_areas,
+)
 from open_apprentice.content import install_package, validate_package
 from open_apprentice.environment import LocalEnvironment, initialize_environment
 from open_apprentice.knowledge.models import (
@@ -249,12 +256,43 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.10.0"
+    assert package.label == "php-content@0.11.0"
     assert "knowledge" in {item.kind for item in package.files}
 
 
-def test_ac1_cli_validate_passes() -> None:
+def test_ac1_cli_validate_passes(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["content", "validate", str(PACKAGE)]) == 0
+    lines = capsys.readouterr().out.splitlines()
+
+    assert lines[0].startswith("php-content@0.11.0 is valid")
+    assert lines[1:] == [
+        "php-8-5-competencies@1.2.0: engineering areas not covered: design, "
+        "implementation, debugging, security, operations, problem_solving."
+    ]
+
+
+def test_php_taxonomy_engineering_areas() -> None:
+    document = taxonomy_document_from_dict(
+        json.loads(
+            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.2.0.json").read_text(
+                encoding="utf-8"
+            )
+        )
+    )
+    areas = {
+        item.competency_id: item.engineering_area for item in document.competencies
+    }
+
+    assert areas["php-composer"] == EngineeringArea.MAINTENANCE
+    assert areas["php-testing-and-static-analysis"] == EngineeringArea.TESTING
+    assert uncovered_engineering_areas(document) == (
+        EngineeringArea.DESIGN,
+        EngineeringArea.IMPLEMENTATION,
+        EngineeringArea.DEBUGGING,
+        EngineeringArea.SECURITY,
+        EngineeringArea.OPERATIONS,
+        EngineeringArea.PROBLEM_SOLVING,
+    )
 
 
 # AC-2

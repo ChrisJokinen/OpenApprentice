@@ -105,7 +105,7 @@ def _competencies() -> dict[str, dict[str, object]]:
 
 def test_ac1_package_validates_with_the_twelve() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.10.0"
+    assert package.label == "php-content@0.11.0"
     ids = {item["assessment_id"] for item in _documents().values()}
     # Layer 5b (FEATURE-052) adds the other 14; the twelve stay.
     assert {f"{item}-practical" for item in CORE} <= ids

@@ -142,7 +142,7 @@ def _limitations(competency_id: str) -> str:
 
 def test_rest_ac1_every_competency_has_one() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.10.0"
+    assert package.label == "php-content@0.11.0"
     ids = {item["assessment_id"] for item in _documents().values()}
     assert ids == {f"{item}-practical" for item in _competencies()}
     assert set(CORE) | set(REST) == set(_competencies())
