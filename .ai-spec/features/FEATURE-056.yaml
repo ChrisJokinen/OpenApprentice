@@ -25,7 +25,7 @@ non_blocking_defaults:
   - "Versions follow FEATURE-053 (php-content 0.9.0): new curricula 0.4.0 and taxonomy 1.3.0 replace 0.3.0 and 1.2.0 rather than shipping beside them, because all are unapproved drafts; existing assessments change only if the taxonomy change affects them; php-content becomes 0.12.0."
   - "OWASP evidence is recorded with evidence source_type secondary_source (the curriculum generator already accepts it) and license CC-BY-SA-4.0, and the package attribution gains an OWASP line; facts are paraphrased, never copied."
 decided_by_questions: []
-review: "Approach A chosen by the developer on 2026-12-28: one engineering competency for the security area, with a build practical and a code-review assessment. The developer asked for both skills: building securely and reviewing code for vulnerabilities. Design approved by the developer on 2026-12-28. Sources decided by the developer on 2026-12-28 (option 2 of 2): cite the PHP Manual, and the OWASP Cheat Sheet Series only for topics the manual does not cover."
+review: "Approach A chosen by the developer on 2026-12-28: one engineering competency for the security area, with a build practical and a code-review assessment. The developer asked for both skills: building securely and reviewing code for vulnerabilities. Design approved by the developer on 2026-12-28. Sources decided by the developer on 2026-12-28 (option 2 of 2): cite the PHP Manual, and the OWASP Cheat Sheet Series only for topics the manual does not cover. Conflict C-014 found while planning: an OWASP-only entity can only be inferred, and the curriculum generator skipped inferred entities. Resolved by the developer on 2026-12-28 (option 1 of 2): OWASP entities are inferred, and the generator includes inferred entities backed by secondary-source evidence, generally rather than for OWASP alone, because later areas will cite other secondary sources such as design-pattern references."
 
 applicable_rules:
   business: [BUSINESS-005, BUSINESS-008, BUSINESS-010, BUSINESS-013]
@@ -76,6 +76,20 @@ design: >
   api-pdostatement, semantic-error-display-settings, tool-php-ini.
   Cited relationships join the new entities to these where a fetched
   page states the link.
+  Generator (C-014). In src/open_apprentice/curriculum/generation.py an
+  entity or relationship is usable when its assertion status is
+  documented, observed, or behaviorally verified, as now, or when it is
+  inferred and cites at least one secondary_source evidence record; the
+  same predicate applies in generation and in curriculum validation.
+  Inferred without secondary-source evidence, AI interpretation,
+  unverified, and conflicting stay excluded. Each objective's knowledge
+  reference already records the entity's assertion_status and evidence
+  ids, so the curriculum keeps the BUSINESS-005 distinction between
+  verified facts and secondary-source teaching; the curriculum
+  specification's evidence paragraph says so. The OWASP entities are
+  assertion_status inferred, citing only OWASP pages (and existing PHP
+  Manual evidence where the entity also states a PHP fact, which does
+  not make the entity documented).
   Curricula. php-8-5-curriculum 0.4.0 and
   php-8-0-to-8-5-upgrade-curriculum 0.4.0, regenerated under the
   FEATURE-049 rules: one objective per new entity, with levels,
@@ -168,6 +182,10 @@ acceptance_criteria:
     given: "the review project in the code-review assessment"
     when: "it is compared with its answer key"
     then: "every planted vulnerability is taught by a new or reused entity, and the answer key lists each with its location and fix"
+  - id: AC-9
+    given: "a knowledge model with one inferred entity citing secondary_source evidence, one inferred entity citing only official documentation, and one AI-interpretation entity"
+    when: "a curriculum is generated and validated"
+    then: "only the first gets an objective, its knowledge reference records assertion_status inferred, and validation accepts it; a curriculum naming either of the others is rejected"
   - id: AC-8
     given: "the review records"
     when: "the developer reviews the layer"
@@ -177,7 +195,7 @@ out_of_scope:
   - "The other uncovered areas (debugging and operations next, then design, implementation, and problem solving) and Go."
   - "Approval records; approval follows the developer's review."
   - "Running the vulnerable review project anywhere but in the learner's own sandboxed PHPUnit run."
-  - "Changes to the curriculum generator, the assessment engine, or the competency model."
+  - "Changes to the assessment engine or the competency model; the only generator change is the C-014 predicate."
   - "OWASP topics beyond the three named in design (for example content security policy, XML external entities, server-side request forgery); a later feature may add them."
   - "Any source other than the PHP Manual and the OWASP Cheat Sheet Series."
 
