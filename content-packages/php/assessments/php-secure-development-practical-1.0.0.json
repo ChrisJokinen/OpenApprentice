@@ -171,7 +171,7 @@
         "competency_id": "php-secure-development",
         "dimension": "implementation",
         "observable_indicators": [
-          "States that a bound value is sent separately from the SQL text, so it is never parsed as SQL.",
+          "States that a bound value is never parsed as SQL: with native preparation it is sent separately from the SQL text, and with emulated preparation, the default for some drivers such as MySQL, the driver quotes it.",
           "States that a new session ID at login means an ID an attacker set or learned before login does not become an authenticated session.",
           "States that == compares two numeric strings as numbers, and that hash_equals takes the same time wherever the strings differ, so timing does not reveal the token.",
           "States that encoding keeps a value inside its attribute but does not change what a javascript: URL does, so only http and https are linked.",

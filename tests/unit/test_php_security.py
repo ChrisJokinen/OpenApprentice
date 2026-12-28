@@ -320,3 +320,40 @@ def test_security_package() -> None:
     _one("curricula", "php-8-0-to-8-5-upgrade-curriculum")
     assert _one("taxonomies", "php-8-5-competencies").name.endswith("-1.3.0.json")
     assert len(list((PACKAGE / "curricula" / "snapshots").glob("*.json"))) == 1
+
+
+def _answer_key_section() -> str:
+    text = ASSESSMENT_RECORD.read_text("utf-8")
+    return text.split("## Answer key", 1)[1].split("\n## ", 1)[0]
+
+
+def test_final_review_key_credits_unplanted_login_findings() -> None:
+    # The given login has no throttle and skips password_verify for an
+    # unknown email; a learner who reports either is right.
+    key = _answer_key_section()
+    assert "concept-authentication-throttling" in key
+    assert "unknown email" in key
+    review = _assessment_document("php-secure-development-review")
+    limitations = " ".join(review["plan"]["limitations"])  # type: ignore[index]
+    assert "does not exercise login throttling" not in limitations
+
+
+def test_final_review_delete_checks_the_owner() -> None:
+    review = _assessment_document("php-secure-development-review")
+    findings = review["plan"]["tasks"][0]["description"]  # type: ignore[index]
+    assert "DELETE FROM comments WHERE id = ? AND user_id = ?" in findings
+
+
+def test_final_review_key_fixes_match_the_manual() -> None:
+    key = _answer_key_section()
+    # The manual advises against deleting the old session at once.
+    assert "session_regenerate_id(true)" not in key
+    # basename('..') is '..', so it is no confinement check on its own.
+    assert "basename($name) === $name" not in key
+
+
+def test_final_practical_explanation_allows_emulated_prepares() -> None:
+    practical = _assessment_document("php-secure-development-practical")
+    rubric = practical["plan"]["rubric"]  # type: ignore[index]
+    (explanation,) = [item for item in rubric if item["criterion_id"] == "explanation"]
+    assert any("emulat" in item for item in explanation["observable_indicators"])

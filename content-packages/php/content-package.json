@@ -98,11 +98,11 @@
     },
     {
       "path": "assessments/php-secure-development-practical-1.0.0.json",
-      "sha256": "9203602b37730f01fd5aba1f03a9abb3b37a33e5089d5c0063b99cecfc41bb3a"
+      "sha256": "7b5fcfe573bf2bdcec7627ea8311cb9e80ba9dbbcf806d07407345b21a8ee693"
     },
     {
       "path": "assessments/php-secure-development-review-1.0.0.json",
-      "sha256": "5b0ccd822cc59c419f4255abb3304d3db5a454a309abbdc88c19585c4ef1fcb9"
+      "sha256": "6595a4543abf121af2be22df89d3864ff0c9b3624378e852ed6e02db98ba4750"
     },
     {
       "path": "assessments/php-security-primitives-practical-1.0.0.json",
