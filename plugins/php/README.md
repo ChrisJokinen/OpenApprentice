@@ -28,5 +28,15 @@ includes `phpunit/phpunit`. Download the image first with
 The adapter ships no learning content; a PHP content package is planned
 separately.
 
+## Tests that need a container runtime
+
+Some tests in `plugins/php/tests/` run PHP in the pinned sandbox image and
+skip when no container runtime is available. The Xdebug tests
+(`test_php_xdebug_runs.py`) also build a test-only image: the pinned image
+with Xdebug 3.5.3 from PECL, checked against a pinned SHA-256. The grading
+sandbox never uses it. Building it needs network access, to download Xdebug
+and Alpine's build tools; without network the tests skip. A skip is a
+missing reading, not a pass.
+
 Licensed under the MIT License, as the rest of OpenApprentice's code
 ([LICENSE](../../LICENSE)).

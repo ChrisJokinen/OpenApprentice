@@ -926,7 +926,7 @@ work_030_security_session:
   id: work-030-security-2026-12-28
   branch: feature/work-030-php-security
   feature: FEATURE-056
-  status: implemented
+  status: merged  # PR #67
   decisions: "Developer 2026-12-28: one engineering competency with a build practical and a code-review assessment (approach A, both skills); sources the PHP Manual and, where it is silent, the OWASP Cheat Sheet Series; C-014 resolved (option 1): curricula include inferred entities backed by any secondary source."
   done:
     - "Curriculum generation and validation accept inferred entities with secondary-source evidence (generation.py _usable); docs/CURRICULUM_SPECIFICATION.md states the rule."
@@ -934,3 +934,16 @@ work_030_security_session:
     - "php-secure-development-practical and -review 1.0.0: reference solutions pass in the sandbox; all eight review reproduction tests fail on the given project and pass on the fix."
     - "Review records php-security-knowledge-0.12.0.md and php-secure-development-assessments-0.12.0.md (with the answer key), pending maintainer review; traceability row added; older PHP rows repointed to 0.4.0 and 1.3.0."
   next: "Gate, final review, PR. Then the debugging area, then operations, then design, implementation, and problem solving, then Go."
+
+work_030_debugging_session:
+  id: work-030-debugging-2026-12-28
+  branch: feature/work-030-php-debugging
+  feature: FEATURE-057
+  status: implemented
+  decisions: "Developer 2026-12-28: sources the PHP Manual plus Xdebug cited from xdebug.org (option B); Xdebug checked in a test-only image (option 2); observation-first Xdebug evidence, since xdebug.org states all rights reserved (option a); one engineering competency with a debugging practical and a review assessment; FEATURE-057 design and plan approved."
+  done:
+    - "Test-only Xdebug 3.5.3 image (plugins/php/tests/php_xdebug.py), SHA-256 pinned on first download and cross-checked against the GitHub 3.5.3 tag; Xdebug example, signature, and version tests; a scripted phpdbg session in the pinned image."
+    - "php-content 0.13.0: 19 debugging entities (14 from the PHP Manual, 5 Xdebug: 4 observed, step debugging documented from xdebug.org), 13 examples checked on PHP 8.5.14 and 3 in the Xdebug image, 12 change records, 13 relationships; curricula 0.5.0 (210 and 92 objectives); taxonomy 1.4.0 with php-debugging; four engineering areas uncovered."
+    - "php-debugging-practical and -review 1.0.0: the practical's given project fails only the reported test, its reference test fails there and passes on the fix, and a patch at the traced line fails the given suite; the review's eight reproduction tests fail on the given project, each on an assertion, and pass on the fix."
+    - "Review records php-debugging-knowledge-0.13.0.md and php-debugging-assessments-0.13.0.md (with both answer keys), pending maintainer review; traceability row added; older PHP rows repointed to 0.5.0 and 1.4.0."
+  next: "Gate, final review, PR. Then operations, then design, implementation, and problem solving, then Go. The package description is at 1989 of 2000 characters: the next version needs older sentences shortened or a schema change (developer decision)."

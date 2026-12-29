@@ -1,6 +1,6 @@
 id: FEATURE-057
 name: "PHP engineering content: the debugging area"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-28"
 work_item: WORK-030
@@ -174,6 +174,29 @@ builder_calls: >
   test_php_xdebug_runs is reported as a missing reading, as the Podman
   skips are, not a failure; AC-3 is met only by a run that builds the
   image, and the layer does not ship until one has run.
+  Implementation rulings (2026-12-28), for the developer to correct:
+  (8) The Xdebug examples run in Xdebug's default mode, develop, with no
+  -d xdebug.mode option, so the run observes the default. (9) Xdebug API
+  signatures are checked by Reflection in the Xdebug image, and the
+  pinned-image signature test skips api-xdebug-* entities; signatures
+  follow Reflection on 8.5.14, so set_exception_handler has no rendered
+  return type. (10) language.exceptions.php returned 404, so exception
+  facts cite the Exception class, getPrevious, and getTraceAsString
+  pages. (11) Reading stack traces is a beginner objective built on
+  function declarations, not on exceptions, which are intermediate;
+  Xdebug's objective builds on var_dump, since the php.ini entity is
+  outside the competency's prerequisites; path-php-8-5-debugging holds
+  the nineteen objectives and their prerequisites. (12) The 0.13.0
+  description sentence is short: the schema caps a package description
+  at 2000 characters and 0.12.0's had 1893. (13) The practical embeds
+  the given suite's real PHPUnit 13.5.6 run in the pinned image, with
+  the project at /app; the review's findings on the shutdown function,
+  the exception handler, and the error level are reproduced in a child
+  PHP process with production logging, as the instructions describe.
+  (14) Existing invariant tests gained exceptions scoped to the
+  debugging and Xdebug ids rather than being removed. (15) The
+  assessments carry no scaffolding limitation, since Composer,
+  namespaces, and testing are prerequisites of php-debugging.
 
 acceptance_criteria:
   - id: AC-1
