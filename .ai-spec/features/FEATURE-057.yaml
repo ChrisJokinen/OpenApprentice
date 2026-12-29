@@ -1,0 +1,230 @@
+id: FEATURE-057
+name: "PHP engineering content: the debugging area"
+status: approved
+approval: approved
+created: "2026-12-28"
+work_item: WORK-030
+
+purpose: >
+  Teach and assess debugging as a software engineering skill in PHP, the
+  next area after security (FEATURE-056). php-content 0.12.0 teaches how
+  PHP reports errors (the Throwable hierarchy, engine errors in 8.0,
+  set_error_handler, the display settings, production error reporting)
+  but not how to find a bug: reading a stack trace, inspecting state,
+  narrowing a failure down, catching a fatal error, or stepping through
+  code in a debugger. A learner who completes it can take a bug report
+  and a failing run to a reproduction test, a root-cause fix, and an
+  explanation, and can recognize code that hides its own failures.
+  Sources: the PHP Manual, plus Xdebug, the debugger PHP professionals
+  use (developer, 2026-12-28, option B of 2).
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Versions follow FEATURE-056: curricula 0.5.0 and taxonomy 1.4.0 replace 0.4.0 and 1.3.0 rather than shipping beside them, because all are unapproved drafts; existing assessments change only if the taxonomy change affects them; php-content becomes 0.13.0."
+  - "Xdebug is pinned at 3.5.3, the latest stable release on PECL on 2026-12-28; xdebug.org's compatibility page lists 3.5 and 3.6 for PHP 8.5, and 3.6 is not yet a stable PECL release."
+decided_by_questions: []
+review: "Sources decided by the developer on 2026-12-28 (option B of 2): the PHP Manual, plus Xdebug cited from xdebug.org. Verification decided by the developer on 2026-12-28 (option 2 of 3): Xdebug facts are checked in a test-only image built from the pinned sandbox image with a pinned Xdebug; the grading sandbox is unchanged. Xdebug evidence decided by the developer on 2026-12-28 (option a of 3), after the assistant found that xdebug.org states 'Copyright 2002-2026 by Derick Rethans. All rights reserved.' and no license: every Xdebug fact a run can show rests on toolchain_observation evidence from that image, with the xdebug.org page as a reference recorded with license null and an attribution line; facts are paraphrased, never quoted, and no xdebug.org example is copied; facts no run can show (step debugging over DBGp) are paraphrased from xdebug.org and listed in the review record. Shape proposed by the assistant on 2026-12-28 and not corrected: one engineering competency with a debugging practical and a review assessment, as FEATURE-056. Design approved by the developer on 2026-12-28."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  Tools (developer, option B): A, PHP Manual tools only, every fact
+  authoritative, but leaving out the debugger most professionals use;
+  B (chosen), A plus Xdebug. Verification (developer, option 2): 1,
+  cite Xdebug without running it, cheapest but a renamed setting or
+  changed default would ship unnoticed (Xdebug 3 replaced Xdebug 2's
+  per-feature switches with xdebug.mode); 2 (chosen), check Xdebug
+  facts in a test-only image; 3, add Xdebug to the grading sandbox,
+  ruled out because it changes the image every learner's code runs in
+  and grading needs no debugger. Evidence (developer, option a): a,
+  observation first (chosen); b, xdebug.org paraphrase for every fact,
+  so every Xdebug fact rests on an all-rights-reserved source; c, drop
+  Xdebug. Assessment shape follows FEATURE-056's approach A: one
+  competency, two assessments, one per skill.
+
+design: >
+  Knowledge (PHP Manual). New entities in
+  content-packages/php/knowledge/php.json, each cited for PHP 8.0 to 8.5
+  from the PHP Manual with a runnable example checked on PHP 8.5.14 by
+  plugins/php/tests/test_php_example_runs.py, and change records only
+  where an 8.0 to 8.5 migration guide states a change. Candidate topics,
+  final list set by what the fetched pages actually say: debug_backtrace
+  and debug_print_backtrace; exception chaining (the previous argument,
+  getPrevious) and reading a trace (getTrace, getTraceAsString, getFile,
+  getLine); inspecting values (var_dump, var_export, print_r and how
+  their output differs); error_log and the log_errors and error_log
+  settings; assert() with zend.assertions and the assertion changes
+  the 8.x migration guides record; fatal errors after the fact
+  (register_shutdown_function with error_get_last); the last-resort
+  handler (set_exception_handler); the error control operator @ and its
+  8.0 change; error_reporting levels; and phpdbg, which ships in the
+  pinned image (/usr/local/bin/phpdbg), including breakpoints and
+  stepping as far as a scripted, non-interactive run can show.
+  Existing entities are reused, not duplicated: type-throwable-hierarchy,
+  feature-exceptions, semantic-engine-errors-in-8-0,
+  api-set-error-handler, semantic-error-display-settings,
+  concept-production-error-reporting, api-logicexception,
+  api-runtimeexception, tool-php-ini, and the PHPUnit tool entity.
+  Cited relationships join the new entities to these where a fetched
+  page states the link.
+  Knowledge (Xdebug). Entities for Xdebug as a tool (installation as a
+  zend_extension, the 3.5 release supporting PHP 8.5), xdebug.mode and
+  its values, develop mode (its var_dump and error stack traces),
+  xdebug_info(), and step debugging (the DBGp protocol, start
+  triggers, the client port). Each fact a run can show cites
+  toolchain_observation evidence from the Xdebug test image, recording
+  the image and Xdebug version, and references the xdebug.org page it
+  matches as official_documentation evidence with license null; the
+  package attribution gains a line naming Derick Rethans's copyright
+  and stating that facts are paraphrased and nothing is copied. The
+  step-debugging facts cite xdebug.org only. Xdebug's own 2-to-3
+  setting changes are recorded in the entity's description, not as PHP
+  change records, which cover PHP versions only.
+  Xdebug test image. A new test,
+  plugins/php/tests/test_php_xdebug_runs.py, builds a local image from
+  the pinned composer image (PHP_SANDBOX_IMAGES, PHP 8.5.14) that
+  installs Xdebug 3.5.3 from PECL, checking the downloaded release's
+  SHA-256 against a value pinned in the test, and runs each Xdebug
+  example there; output must equal the example's stated output, as for
+  every other example. The general example-run test does not run the
+  Xdebug examples. The build needs network access on the first run;
+  when the image cannot be built, the test skips, and a skip is a
+  missing reading. The grading sandbox, PHP_SANDBOX_IMAGES, and the
+  adapter do not change.
+  Curricula. php-8-5-curriculum 0.5.0 and
+  php-8-0-to-8-5-upgrade-curriculum 0.5.0, regenerated under the
+  FEATURE-049 rules: one objective per new entity, with levels,
+  dimensions, prerequisites, and paths authored so the area runs from
+  beginner (reads a stack trace and inspects a value) to professional
+  (takes an unfamiliar failure to a root-cause fix and explains it, the
+  FEATURE-055 mastery bar). The upgrade curriculum includes the
+  entities with 8.0 to 8.5 changes.
+  Taxonomy. php-8-5-competencies 1.4.0 adds php-debugging: scope
+  engineering, category software_engineering, engineering_area
+  debugging, language php 8.5, the six dimensions, criticality high,
+  prerequisites php-errors-and-exceptions and
+  php-testing-and-static-analysis; every new objective is mapped to it,
+  and every objective in the curriculum is still mapped exactly once.
+  Assessments. php-debugging-practical 1.0.0 (debugging,
+  independent_challenge; PHPUnit on PHP 8.5; no human review): the
+  instructions give a small project with its PHPUnit suite, a bug
+  report, and the failing run of that suite with its stack trace; the
+  learner submits a test that reproduces the bug at its cause (it fails
+  on the given project), the root-cause fix (the whole given suite and
+  the learner's test pass), and an explanation of how the trace led to
+  the cause. The trace names a line downstream of the cause, and the
+  given suite holds passing tests for another caller of that line, so a
+  patch at the line the trace names breaks them and does not pass. php-debugging-review
+  1.0.0 (code_review): the instructions give a short project that hides
+  its own failures (for example a catch that swallows an exception and
+  returns null, a rethrow that drops the previous exception, @ hiding a
+  warning, a shutdown path that logs nothing); the learner submits a
+  finding for each (location, what it hides, the cost when it fails,
+  the fix) as code_review_finding evidence, the fixed project, and a
+  test for each that shows the failure is now visible; PHPUnit checks
+  the fixes, and require_human_review is true with a human_review_reason
+  naming the answer key. Neither assessment requires Xdebug or phpdbg;
+  the instructions say learners may use either on their own machine.
+  Every planted bug or hidden failure is one the knowledge entities
+  teach, and the answer key is a review record, not part of the
+  learner-facing assessment.
+  Coverage. apprentice content validate reports php-8-5-competencies
+  1.4.0 with four uncovered areas: design, implementation, operations,
+  problem_solving.
+  Review records. docs/reviews/php-debugging-knowledge-0.13.0.md
+  (entities, citations, examples, changes, and which Xdebug facts rest
+  on observation and which on xdebug.org alone) and
+  docs/reviews/php-debugging-assessments-0.13.0.md (both assessments
+  and both answer keys), both pending maintainer review.
+
+builder_calls: >
+  Settled by the assistant after the builder check, for the developer to
+  correct. (1) Proving the reproduction test fails on the given project:
+  as in php-secure-development-review, the learner submits the run of
+  their test against the unmodified project as test_result evidence
+  (given-run) beside the run on their fix (test-run); the engine runs
+  PHPUnit on the submission only, and no mutation or two-phase run is
+  added, so the given-run is the learner's claim and the rubric checks
+  it; the limitations say so. The guard against a patch at the trace
+  line is the given suite alone (AC-7). (2) The practical's
+  explanation is a rubric criterion, as in
+  php-secure-development-practical, under a dimension the practical
+  targets (troubleshooting); there is no human review, and the
+  limitations say the explanation is not checked by a test. (3) No
+  schema or validator change: toolchain_observation is already an
+  evidence source_type, and evidence license is already nullable. (4)
+  Xdebug entities apply to PHP 8.2 to 8.5, the range xdebug.org's
+  compatibility page gives for Xdebug 3.5, as tool entities record the
+  releases their documentation supports (FEATURE-048); they are observed
+  on 8.5.14 only, they have no PHP change records, and so the upgrade
+  curriculum does not include them. (5) Xdebug and phpdbg objectives sit
+  at intermediate and advanced levels in php-8-5-curriculum and its
+  debugging path; the assessments exercise neither, and both
+  assessments say so in their limitations, so a learner can pass them
+  without a debugger. (6) The Xdebug release is downloaded from
+  pecl.php.net/get/xdebug-3.5.3.tgz; its SHA-256 is computed on the
+  first download and pinned, a trust-on-first-use basis the review
+  record states, and cross-checked against the 3.5.3 source archive on
+  github.com/xdebug/xdebug where the two can be compared. (7) A skip of
+  test_php_xdebug_runs is reported as a missing reading, as the Podman
+  skips are, not a failure; AC-3 is met only by a run that builds the
+  image, and the layer does not ship until one has run.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.13.0"
+    when: "apprentice content validate runs"
+    then: "it passes, holds one from-scratch curriculum 0.5.0, one upgrade curriculum 0.5.0, one snapshot, and taxonomy 1.4.0, and reports exactly design, implementation, operations, and problem_solving as uncovered"
+  - id: AC-2
+    given: "the new PHP Manual entities"
+    when: "the knowledge model is validated and the example-run test runs"
+    then: "each is cited from a PHP Manual page for every snapshot 8.0 to 8.5, and each api, feature, semantic, or tool entity whose behavior a command-line run can show has one example that runs on PHP 8.5.14 and prints exactly its stated output; the review record lists the entities without one and why"
+  - id: AC-3
+    given: "the Xdebug entities"
+    when: "test_php_xdebug_runs runs with network access"
+    then: "it builds the image from the pinned composer image with Xdebug 3.5.3 whose download matches the pinned SHA-256, and every Xdebug example prints exactly its stated output; a download with a different SHA-256 fails the build"
+  - id: AC-4
+    given: "the Xdebug evidence"
+    when: "the knowledge model is read"
+    then: "every Xdebug fact a run can show cites toolchain_observation evidence naming the image and Xdebug version, every xdebug.org evidence record has license null, the package attribution names the copyright holder, and the review record lists the facts that rest on xdebug.org alone"
+  - id: AC-5
+    given: "taxonomy 1.4.0"
+    when: "it is validated against curriculum 0.5.0"
+    then: "php-debugging is an engineering competency with engineering_area debugging, every objective is mapped exactly once, and its prerequisites are php-errors-and-exceptions and php-testing-and-static-analysis"
+  - id: AC-6
+    given: "the 0.5.0 curricula"
+    when: "validate_curriculum runs"
+    then: "they report no errors, keep every 0.4.0 objective id, add one objective per new entity, and the debugging objectives span beginner to professional"
+  - id: AC-7
+    given: "php-debugging-practical 1.0.0 and its reference solution"
+    when: "the reference solution and the given project are run in the sandbox"
+    then: "the reference reproduction test fails on the given project and passes on the fix, the whole given suite passes on the fix, and a reference patch at the line the trace names fails the given suite"
+  - id: AC-8
+    given: "php-debugging-review 1.0.0"
+    when: "an attempt is evaluated"
+    then: "it requires code_review_finding evidence and passing PHPUnit verification, and the result requires human review"
+  - id: AC-9
+    given: "the projects in both assessments"
+    when: "they are compared with their answer keys"
+    then: "every planted bug and hidden failure is taught by a new or reused entity, and each answer key lists each with its location and fix"
+  - id: AC-10
+    given: "the review records"
+    when: "the developer reviews the layer"
+    then: "they list every new entity with its citations, example, and changes, every curriculum and taxonomy change from 0.4.0 and 1.3.0, and both assessments with their answer keys"
+
+out_of_scope:
+  - "The other uncovered areas (operations next, then design, implementation, and problem solving) and Go."
+  - "Approval records; approval follows the developer's review."
+  - "Adding Xdebug or any extension to the grading sandbox, or changing PHP_SANDBOX_IMAGES or the adapter."
+  - "Xdebug's profiler, function tracing, code coverage, and flame graphs; a later feature may add them (operations or testing)."
+  - "Running an interactive step-debugging session in a test; step-debugging facts are cited, not run."
+  - "Quoting xdebug.org or copying its examples."
+  - "Any source other than the PHP Manual, xdebug.org, and our own observations."
+
+dependencies: [FEATURE-053, FEATURE-055, FEATURE-056]
+decisions: []
