@@ -3,7 +3,8 @@
 Xdebug is not in the grading sandbox. This test builds a local image from the
 pinned PHP image with Xdebug 3.5.3 from PECL, whose download must match the
 SHA-256 pinned in php_xdebug, and runs the examples whose test_reference names
-this file there, offline. Building needs network access; when the download
+this file there, offline, with no Xdebug setting, so Xdebug's default mode
+(develop) applies. Building needs network access; when the download
 cannot be reached the test skips, and a skip is a missing reading.
 """
 
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import pytest
 from php_examples import runner_script, summarize_examples, write_examples
+from php_signatures import summarize_signatures, write_names
 from php_xdebug import (
     XDEBUG_VERSION,
     XdebugNetworkError,
@@ -91,9 +93,34 @@ def test_every_xdebug_example_prints_its_output(
         executable,
         xdebug_image,
         project,
-        runner_script("-d xdebug.mode=develop"),
+        runner_script(),
     )
     summary = summarize_examples(expected)(output)
 
     assert summary.status == TestOutcome.PASSED, summary.diagnostics
     assert set(summary.packages) == {item.related_entity for item in examples}
+
+
+def test_xdebug_api_signatures_match_reflection(
+    executable: str, xdebug_image: str, tmp_path: Path
+) -> None:
+    knowledge = LanguageKnowledge.from_dict(json.loads(MODEL.read_text("utf-8")))
+    expected = {
+        entity.name: entity.signature or ""
+        for entity in knowledge.entities
+        if entity.entity_id.startswith("api-xdebug-")
+    }
+    assert expected, "the model has no Xdebug api entities"
+    project = tmp_path / "project"
+    write_names(project, [("function", name) for name in sorted(expected)])
+
+    output = run_in_image(
+        executable,
+        xdebug_image,
+        project,
+        "php -d display_errors=1 -d error_reporting=-1 signatures.php",
+    )
+    summary = summarize_signatures(expected)(output)
+
+    assert summary.status == TestOutcome.PASSED, summary.diagnostics
+    assert set(summary.packages) == set(expected)
