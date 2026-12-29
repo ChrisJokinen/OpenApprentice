@@ -41,6 +41,12 @@ SECURITY_WITHOUT_EXAMPLES = {
     "concept-production-error-reporting",
     "concept-authentication-throttling",
 }
+# Xdebug step debugging (FEATURE-057) needs a debugging client, which a
+# command-line run cannot be; the review record
+# docs/reviews/php-debugging-knowledge-0.13.0.md says so.
+DEBUGGING_WITHOUT_EXAMPLES = {"concept-xdebug-step-debugging"}
+HERE = "plugins/php/tests/test_php_example_runs.py"
+XDEBUG_RUNS = "plugins/php/tests/test_php_xdebug_runs.py"
 # About 120 short scripts run one after another in one container.
 LIMITS = SandboxLimits(wall_seconds=300, runner_timeout_seconds=240)
 
@@ -49,17 +55,28 @@ def test_every_example_prints_its_output_in_the_pinned_image(
     sandbox: ContainerSandbox, tmp_path: Path
 ) -> None:
     knowledge = LanguageKnowledge.from_dict(json.loads(MODEL.read_text("utf-8")))
+    # Xdebug examples run only in the Xdebug test image (FEATURE-057).
+    examples = [item for item in knowledge.examples if item.test_reference == HERE]
+    assert all(item.test_reference != XDEBUG_RUNS for item in examples)
+    xdebug_examples = {
+        item.related_entity
+        for item in knowledge.examples
+        if item.test_reference == XDEBUG_RUNS
+    }
     with_examples = {
         entity.entity_id
         for entity in knowledge.entities
         if entity.kind not in WITHOUT_EXAMPLES
         and not entity.entity_id.startswith(ECOSYSTEM_CONCEPTS)
         and entity.entity_id not in SECURITY_WITHOUT_EXAMPLES
+        and entity.entity_id not in DEBUGGING_WITHOUT_EXAMPLES
+        and entity.entity_id not in xdebug_examples
     }
-    assert {example.related_entity for example in knowledge.examples} == with_examples
-    assert len(knowledge.examples) == len(with_examples)
+    assert {example.related_entity for example in examples} == with_examples
+    assert len(examples) == len(with_examples)
+    assert len(examples) + len(xdebug_examples) == len(knowledge.examples)
     project = tmp_path / "project"
-    expected = write_examples(project, knowledge.examples)
+    expected = write_examples(project, examples)
     runner = ContainerSandbox(
         sandbox.runtime, limits=LIMITS, temp_root=sandbox.temp_root
     )
