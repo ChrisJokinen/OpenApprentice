@@ -353,10 +353,42 @@ def test_debugging_review_key_covers_plants() -> None:
 
 
 def test_debugging_practical_symptom_patch_recorded() -> None:
+    # One patch at each project line the given trace names; both must fail
+    # the given suite.
     text = ASSESSMENT_RECORD.read_text("utf-8")
     lines = [line for line in text.splitlines() if line.startswith("Symptom patch")]
-    assert len(lines) == 1
-    assert "given suite failed" in lines[0]
+    assert len(lines) == 2
+    assert all("given suite failed" in line for line in lines)
+    assert "src/Ledger.php:21" in lines[0]
+    assert "src/BankImport.php:17" in lines[1]
+
+
+def test_debugging_partial_deprecations_keep_a_changed_state() -> None:
+    # assert() and the error levels are not deprecated; only parts of them
+    # are, which earlier entities record as a changed state.
+    entities = _entities()
+    for entity_id in NEW:
+        states = {
+            str(row["state"])
+            for row in entities[entity_id]["versions"]  # type: ignore[union-attr]
+        }
+        assert "deprecated" not in states, entity_id
+
+
+def test_debugging_changes_cite_the_guide_they_name() -> None:
+    changes = [
+        item for item in _knowledge()["changes"] if item["affected_entity"] in NEW
+    ]
+    for change in changes:
+        found = re.search(
+            r"PHP (\d)\.(\d) migration guide", str(change["compatibility_impact"])
+        )
+        if found:
+            guide = f"php-migration-{found[1]}{found[2]}-incompatible"
+            assert guide in change["evidence_refs"], change["change_id"]  # type: ignore[operator]
+    var_export_change = "change-php82-var-export-behavior-changed"
+    (var_export,) = [item for item in changes if item["change_id"] == var_export_change]
+    assert "php-migration-82-incompatible" in var_export["evidence_refs"]  # type: ignore[operator]
 
 
 def test_debugging_review_records_exist() -> None:

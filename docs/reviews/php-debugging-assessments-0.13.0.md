@@ -25,15 +25,19 @@ Follow a stack trace from where a bug is reported to where it is caused, reprodu
 - Rubric, all required: `reproduction`, `fix`, `explanation`.
 - Verification: `phpunit` in the sandbox. Human review: no.
 
-The project is six files, 144 lines: four classes and two
+The project is six files, 152 lines: four classes and two
 test files, embedded in the reproduce task with a bug report and the
 given suite's real PHPUnit run, PHPUnit 13.5.6 on PHP 8.5.14 in the
 pinned image. The run's trace names `src/Ledger.php:21`, where a
 refund that arrived positive is rejected; the cause is upstream, in
 `Amount::toCents()`. The till is the line's other caller, and a given
 test checks that it still rejects a positive refund, so a patch at the
-line the trace names fails the given suite. The rubric indicators
-describe the method, not the answer.
+line the trace names fails the given suite. Another given test rejects
+a refund line without its minus sign, so negating every refund one
+frame down, in `BankImport`, fails too. A caller that restores the
+sign itself, leaving `Amount::toCents()` wrong, can still pass PHPUnit;
+only the fix criterion catches it, and the limitations say so. The
+rubric indicators describe the method, not the answer.
 
 ## Code review: reviewing code that hides its own failures
 
@@ -58,7 +62,7 @@ open repository.
 
 | Item | Location | Cause | Entities | Fix |
 | --- | --- | --- | --- | --- |
-| 1 | `src/Amount.php:12` | `preg_replace()` removes every character but digits and the point, so `-$12.00` loses its minus sign with the dollar sign and becomes 1200 cents. `src/Ledger.php:21`, the line the trace names, only reports the positive refund; the frame below it, `src/BankImport.php:17`, passed the value `Amount::toCents()` returned. | `concept-reading-stack-traces`, `api-preg-replace` | Keep the sign: `preg_replace('/[^0-9.-]/', '', $text)`. A patch at `src/Ledger.php:21` that negates a positive refund makes `testRefundLine` pass and fails `TillTest::testPositiveRefundIsRejected`. |
+| 1 | `src/Amount.php:12` | `preg_replace()` removes every character but digits and the point, so `-$12.00` loses its minus sign with the dollar sign and becomes 1200 cents. `src/Ledger.php:21`, the line the trace names, only reports the positive refund; the frame below it, `src/BankImport.php:17`, passed the value `Amount::toCents()` returned. | `concept-reading-stack-traces`, `api-preg-replace` | Keep the sign: `preg_replace('/[^0-9.-]/', '', $text)`. A patch at `src/Ledger.php:21` that negates a positive refund makes `testRefundLine` pass and fails `TillTest::testPositiveRefundIsRejected`; a patch at `src/BankImport.php:17` that negates every refund fails `BankImportTest::testRefundLineWithoutItsSignIsRejected`. |
 
 ## Review answer key
 
@@ -102,6 +106,8 @@ PHP 8.5.14:
 - Practical, fixed project with the reference test: every test passed.
 
 Symptom patch (`src/Ledger.php:21` changed to negate a positive refund instead of rejecting it): `testRefundLine` passed, and the given suite failed `TillTest::testPositiveRefundIsRejected`.
+
+Symptom patch (`src/BankImport.php:17` changed to negate every refund before recording it): `testRefundLine` passed, and the given suite failed `BankImportTest::testRefundLineWithoutItsSignIsRejected`.
 
 - Review, given project with the reference tests: exactly the eight
   reproduction tests failed, each on an assertion, and the three tests

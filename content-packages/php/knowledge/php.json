@@ -4694,6 +4694,22 @@
       "license": "CC-BY-SA-4.0"
     },
     {
+      "evidence_id": "php-migration-82-incompatible",
+      "source_type": "official_documentation",
+      "source_identifier": "php_migration_82_incompatible",
+      "source_url": "https://www.php.net/manual/en/migration82.incompatible.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.2",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Migrating from PHP 8.1.x to PHP 8.2.x: backward incompatible changes, Standard: var_export().",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
       "evidence_id": "php-manual-fn-debug-backtrace",
       "source_type": "official_documentation",
       "source_identifier": "php_manual_fn_debug_backtrace",
@@ -19796,7 +19812,8 @@
           "version_id": "8.2",
           "state": "changed",
           "evidence_refs": [
-            "php-manual-fn-var-export"
+            "php-manual-fn-var-export",
+            "php-migration-82-incompatible"
           ],
           "notes": "Exported class names are fully qualified, with the leading backslash."
         },
@@ -19826,7 +19843,8 @@
         }
       ],
       "evidence_refs": [
-        "php-manual-fn-var-export"
+        "php-manual-fn-var-export",
+        "php-migration-82-incompatible"
       ],
       "category": "standard_library",
       "syntax": null,
@@ -20020,7 +20038,7 @@
         },
         {
           "version_id": "8.3",
-          "state": "deprecated",
+          "state": "changed",
           "evidence_refs": [
             "php-manual-fn-assert",
             "php-migration-83-deprecated"
@@ -20398,7 +20416,7 @@
         },
         {
           "version_id": "8.4",
-          "state": "deprecated",
+          "state": "changed",
           "evidence_refs": [
             "php-manual-errorfunc-constants",
             "php-manual-fn-error-reporting",
@@ -26899,7 +26917,8 @@
       "compatibility_impact": "Backward incompatible: listed among the PHP 8.2 migration guide's backward incompatible changes.",
       "migration_relevance": "When upgrading to PHP 8.2, check code that relied on the previous behavior.",
       "evidence_refs": [
-        "php-manual-fn-var-export"
+        "php-manual-fn-var-export",
+        "php-migration-82-incompatible"
       ],
       "verification_status": "documented"
     },
@@ -26978,7 +26997,7 @@
       "change_type": "behavior_changed",
       "description": "A parameterless exit() inside a shutdown function resets the exit code to 0.",
       "technical_impact": "Changes the behavior of code that already ran on the previous version.",
-      "compatibility_impact": "Backward incompatible: listed among the PHP 8.4 migration guide's backward incompatible changes.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
       "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
       "evidence_refs": [
         "php-manual-fn-register-shutdown-function"
@@ -27010,7 +27029,7 @@
       "change_type": "behavior_changed",
       "description": "The active exception handler is unset while it runs.",
       "technical_impact": "Changes the behavior of code that already ran on the previous version.",
-      "compatibility_impact": "Backward incompatible: listed among the PHP 8.3 migration guide's backward incompatible changes.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
       "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
       "evidence_refs": [
         "php-manual-fn-set-exception-handler"

@@ -33,7 +33,7 @@ xdebug.org alone.
 | `semantic-exception-chaining` | semantic | documented | PHP Manual | `php-manual-class-exception`, `php-manual-exception-getprevious` | `example-semantic-exception-chaining` |
 | `concept-reading-stack-traces` | concept | documented | PHP Manual | `php-manual-class-exception`, `php-manual-exception-gettraceasstring` | `example-concept-reading-stack-traces` |
 | `api-var-dump` | api | documented | PHP Manual | `php-manual-fn-var-dump` | `example-api-var-dump` |
-| `api-var-export` | api | documented | PHP Manual | `php-manual-fn-var-export` | `example-api-var-export` |
+| `api-var-export` | api | documented | PHP Manual | `php-manual-fn-var-export`, `php-migration-82-incompatible` | `example-api-var-export` |
 | `api-print-r` | api | documented | PHP Manual | `php-manual-fn-print-r` | `example-api-print-r` |
 | `api-error-log` | api | documented | PHP Manual | `php-manual-fn-error-log`, `php-manual-error-configuration` | `example-api-error-log` |
 | `api-assert` | api | documented | PHP Manual | `php-manual-fn-assert`, `php-migration-80-incompatible`, `php-migration-83-deprecated` | `example-api-assert` |
@@ -114,6 +114,7 @@ a pass.
 
 | Evidence | Source | License |
 | --- | --- | --- |
+| `php-migration-82-incompatible` | <https://www.php.net/manual/en/migration82.incompatible.php> | CC-BY-3.0 |
 | `php-manual-fn-debug-backtrace` | <https://www.php.net/manual/en/function.debug-backtrace.php> | CC-BY-3.0 |
 | `php-manual-fn-debug-print-backtrace` | <https://www.php.net/manual/en/function.debug-print-backtrace.php> | CC-BY-3.0 |
 | `php-manual-class-exception` | <https://www.php.net/manual/en/class.exception.php> | CC-BY-3.0 |

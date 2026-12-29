@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.13.0",
-    "fingerprint": "sha256:604274ef891c7bea8b7a17ad5e15f5ab164fd2d5225667aa3410b6b1a9197d3f",
-    "snapshot_ref": "sha256:604274ef891c7bea8b7a17ad5e15f5ab164fd2d5225667aa3410b6b1a9197d3f"
+    "fingerprint": "sha256:819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee",
+    "snapshot_ref": "sha256:819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
@@ -2222,7 +2222,8 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
-            "php-manual-fn-var-export"
+            "php-manual-fn-var-export",
+            "php-migration-82-incompatible"
           ]
         }
       ],
@@ -2930,6 +2931,7 @@
         "https://www.php.net/manual/en/migration81.incompatible.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
         "https://www.php.net/manual/en/migration81.new-functions.php",
+        "https://www.php.net/manual/en/migration82.incompatible.php",
         "https://www.php.net/manual/en/migration82.new-features.php",
         "https://www.php.net/manual/en/migration82.new-functions.php",
         "https://www.php.net/manual/en/migration82.other-changes.php",
