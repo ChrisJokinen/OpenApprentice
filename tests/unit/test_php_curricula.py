@@ -50,6 +50,10 @@ ENGINEERING_ENTITIES = frozenset(
         "concept-untrusted-input",
         "concept-sql-injection",
         "concept-csrf",
+        # FEATURE-057: the debugging area.
+        "concept-reading-stack-traces",
+        "tool-phpdbg",
+        "tool-xdebug",
     }
 )
 

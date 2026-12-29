@@ -355,7 +355,7 @@ def test_revision_objective_ids_kept(name: str) -> None:
     old = {item["objective_id"] for item in json.loads(old_text)["objectives"]}
     new = {
         str(item["objective_id"])
-        for item in _read(f"curricula/{name}-0.4.0.json")["objectives"]  # type: ignore[attr-defined]
+        for item in _read(f"curricula/{name}-0.5.0.json")["objectives"]  # type: ignore[attr-defined]
     }
 
     assert old - new == set()

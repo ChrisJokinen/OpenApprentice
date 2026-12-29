@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-5-curriculum",
   "name": "PHP 8.5 curriculum",
-  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, and 2026-12-28), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.4.0",
+  "description": "Learn PHP 8.5 from scratch, from beginner to professional level: every modeled entity, with prerequisites and paths per level and per specialization. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, and twice on 2026-12-28), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.5.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,21 +21,22 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.12.0",
-    "fingerprint": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804",
-    "snapshot_ref": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804"
+    "metadata_version": "0.13.0",
+    "fingerprint": "sha256:604274ef891c7bea8b7a17ad5e15f5ab164fd2d5225667aa3410b6b1a9197d3f",
+    "snapshot_ref": "sha256:604274ef891c7bea8b7a17ad5e15f5ab164fd2d5225667aa3410b6b1a9197d3f"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
     "created_at": "2026-12-23T00:00:00+00:00",
     "updated_at": "2026-12-28T00:00:00Z",
-    "previous_version": "0.3.0",
+    "previous_version": "0.4.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
-    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/)."
+    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/).",
+    "Xdebug facts are paraphrased from, and cite, the Xdebug documentation at https://xdebug.org/docs/, copyright 2002-2026 Derick Rethans, all rights reserved; no text or example is copied, and every Xdebug fact a run can show is also our own observation of Xdebug 3.5.3."
   ],
   "objectives": [
     {
@@ -4904,6 +4905,487 @@
         "objective-api-htmlspecialchars"
       ],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-debug-backtrace",
+      "title": "debug_backtrace",
+      "outcome": "Take a backtrace at any point with debug_backtrace(), without arguments and limited to the frames needed.",
+      "proficiency_level": "intermediate",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-debug-backtrace",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-reading-stack-traces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-exception-chaining",
+      "title": "Exception chaining",
+      "outcome": "Wrap a low-level exception in one that says what the code was doing, keep it as the previous exception, and follow getPrevious() to the root cause.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-exception-chaining",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-reading-stack-traces"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-reading-stack-traces",
+      "title": "Reading a stack trace",
+      "outcome": "Read an exception's message, file, line, and trace, and follow the frames from where it was thrown to the caller that passed the bad value.",
+      "proficiency_level": "beginner",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-reading-stack-traces",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-function-declarations"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-var-dump",
+      "title": "var_dump",
+      "outcome": "Inspect a value's type and contents with var_dump() and tell false, null, and an empty string apart.",
+      "proficiency_level": "beginner",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-var-dump",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-var-dump"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-var-export",
+      "title": "var_export",
+      "outcome": "Export a value as PHP code with var_export(), for example to turn observed data into a test fixture.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-var-export",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-var-export"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-var-dump"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-print-r",
+      "title": "print_r",
+      "outcome": "Print a value with print_r(), capture it with print_r(..., true), and explain why error_log(print_r($x)) logs 1.",
+      "proficiency_level": "beginner",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-print-r",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-print-r"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-var-dump"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-error-log",
+      "title": "error_log",
+      "outcome": "Log diagnostics with error_log() to the configured log or a named file, instead of printing them to the page.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-error-log",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-error-configuration",
+            "php-manual-fn-error-log"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-print-r"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-assert",
+      "title": "assert",
+      "outcome": "State development-time expectations with assert(), and explain why input validation must not depend on assertions.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-assert",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-assert",
+            "php-migration-80-incompatible",
+            "php-migration-83-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-feature-exceptions"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-register-shutdown-function",
+      "title": "register_shutdown_function",
+      "outcome": "Register shutdown functions for final cleanup and reporting, and predict the order they run in.",
+      "proficiency_level": "advanced",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-register-shutdown-function",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-register-shutdown-function"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-set-exception-handler"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-error-get-last",
+      "title": "error_get_last",
+      "outcome": "Diagnose an unfamiliar production failure that ends in a fatal error: record it with a shutdown function and error_get_last(), read its backtrace, and trace it to the root cause.",
+      "proficiency_level": "professional",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-error-get-last",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-error-get-last"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-syntax-error-control-operator",
+        "objective-api-register-shutdown-function"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-set-exception-handler",
+      "title": "set_exception_handler",
+      "outcome": "Install a last-resort exception handler that logs the exception, its causes, and its trace.",
+      "proficiency_level": "advanced",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-set-exception-handler",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-set-exception-handler",
+            "php-migration-85-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-exception-chaining"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-syntax-error-control-operator",
+      "title": "Error control operator (@)",
+      "outcome": "Find failures hidden by @, and check error_get_last() or the return value instead of suppressing the diagnostic.",
+      "proficiency_level": "intermediate",
+      "dimension": "syntax_and_language_mechanics",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "syntax-error-control-operator",
+          "entity_kind": "syntax",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-errorcontrol-operator",
+            "php-migration-80-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-error-reporting-levels"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-error-reporting-levels",
+      "title": "Error reporting levels",
+      "outcome": "Choose error_reporting levels with E_* constants, and recognize a mask that hides the warning explaining a bug.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-error-reporting-levels",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-error-configuration",
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-fn-set-error-handler",
+            "php-migration-80-incompatible",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-set-error-handler"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-phpdbg",
+      "title": "phpdbg",
+      "outcome": "Stop a script at a breakpoint with phpdbg, inspect a variable, and continue.",
+      "proficiency_level": "advanced",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-phpdbg",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-image-phpdbg-8514",
+            "php-manual-book-phpdbg"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-debug-backtrace"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-xdebug",
+      "title": "Xdebug",
+      "outcome": "Install Xdebug as a Zend extension and check that it is loaded.",
+      "proficiency_level": "intermediate",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-xdebug",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "observed",
+          "evidence_ids": [
+            "xdebug-docs-compat",
+            "xdebug-docs-install",
+            "xdebug-docs-upgrade-guide",
+            "xdebug-image-353"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-var-dump"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-xdebug-modes",
+      "title": "Xdebug modes (xdebug.mode)",
+      "outcome": "Enable the Xdebug features a task needs with xdebug.mode or XDEBUG_MODE, and check which are on.",
+      "proficiency_level": "intermediate",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-xdebug-modes",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "observed",
+          "evidence_ids": [
+            "xdebug-docs-all-settings",
+            "xdebug-docs-compat",
+            "xdebug-image-353"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-tool-xdebug"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-xdebug-develop-mode",
+      "title": "Xdebug develop mode",
+      "outcome": "Use develop mode's located var_dump() and call stacks on warnings to find where output and diagnostics come from.",
+      "proficiency_level": "intermediate",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-xdebug-develop-mode",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "observed",
+          "evidence_ids": [
+            "xdebug-docs-compat",
+            "xdebug-docs-develop",
+            "xdebug-image-353"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-xdebug-modes"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-xdebug-info",
+      "title": "xdebug_info",
+      "outcome": "Check from code which Xdebug modes are enabled with xdebug_info('mode').",
+      "proficiency_level": "intermediate",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-xdebug-info",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "observed",
+          "evidence_ids": [
+            "xdebug-docs-all-functions",
+            "xdebug-docs-compat",
+            "xdebug-image-353"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-xdebug-modes"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-xdebug-step-debugging",
+      "title": "Step debugging with Xdebug",
+      "outcome": "Start a step-debugging session from an IDE with Xdebug's debug mode and a trigger, and step through the code to the failing line.",
+      "proficiency_level": "advanced",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-xdebug-step-debugging",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "xdebug-docs-all-settings",
+            "xdebug-docs-compat",
+            "xdebug-docs-step-debug"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-xdebug-develop-mode"
+      ],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -4934,11 +5416,15 @@
         "objective-concept-psr-3",
         "objective-concept-psr-4",
         "objective-concept-psr-7",
+        "objective-concept-reading-stack-traces",
         "objective-concept-reference-counting-gc",
         "objective-concept-sapi",
         "objective-concept-session-security",
         "objective-concept-sql-injection",
-        "objective-concept-untrusted-input"
+        "objective-concept-untrusted-input",
+        "objective-concept-xdebug-develop-mode",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-step-debugging"
       ]
     },
     {
@@ -4955,6 +5441,8 @@
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
         "objective-semantic-error-display-settings",
+        "objective-semantic-error-reporting-levels",
+        "objective-semantic-exception-chaining",
         "objective-semantic-foreach-by-reference",
         "objective-semantic-integer-float-limits",
         "objective-semantic-late-static-binding",
@@ -4968,6 +5456,7 @@
         "objective-syntax-basic",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-destructuring",
+        "objective-syntax-error-control-operator",
         "objective-syntax-first-class-callable",
         "objective-syntax-heredoc-nowdoc",
         "objective-syntax-null-coalescing",
@@ -5058,11 +5547,15 @@
         "objective-api-array-merge",
         "objective-api-array-reduce",
         "objective-api-array-search",
+        "objective-api-assert",
         "objective-api-count",
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
         "objective-api-datetimezone",
+        "objective-api-debug-backtrace",
+        "objective-api-error-get-last",
+        "objective-api-error-log",
         "objective-api-explode",
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
@@ -5093,12 +5586,15 @@
         "objective-api-preg-replace",
         "objective-api-preg-replace-callback",
         "objective-api-preg-split",
+        "objective-api-print-r",
         "objective-api-random-int",
         "objective-api-random-randomizer",
+        "objective-api-register-shutdown-function",
         "objective-api-round",
         "objective-api-runtimeexception",
         "objective-api-session-regenerate-id",
         "objective-api-set-error-handler",
+        "objective-api-set-exception-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
@@ -5113,6 +5609,9 @@
         "objective-api-unserialize",
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
+        "objective-api-var-dump",
+        "objective-api-var-export",
+        "objective-api-xdebug-info",
         "objective-stdlib-date",
         "objective-stdlib-filter",
         "objective-stdlib-hash",
@@ -5135,9 +5634,11 @@
         "objective-tool-opcache",
         "objective-tool-php-cli",
         "objective-tool-php-ini",
+        "objective-tool-phpdbg",
         "objective-tool-phpstan",
         "objective-tool-phpunit",
-        "objective-tool-psalm"
+        "objective-tool-psalm",
+        "objective-tool-xdebug"
       ]
     }
   ],
@@ -5172,11 +5673,15 @@
         "objective-concept-psr-3",
         "objective-concept-psr-4",
         "objective-concept-psr-7",
+        "objective-concept-reading-stack-traces",
         "objective-concept-reference-counting-gc",
         "objective-concept-sapi",
         "objective-concept-session-security",
         "objective-concept-sql-injection",
-        "objective-concept-untrusted-input"
+        "objective-concept-untrusted-input",
+        "objective-concept-xdebug-develop-mode",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-step-debugging"
       ],
       "required_objective_ids": [
         "objective-concept-authentication-throttling",
@@ -5201,11 +5706,15 @@
         "objective-concept-psr-3",
         "objective-concept-psr-4",
         "objective-concept-psr-7",
+        "objective-concept-reading-stack-traces",
         "objective-concept-reference-counting-gc",
         "objective-concept-sapi",
         "objective-concept-session-security",
         "objective-concept-sql-injection",
-        "objective-concept-untrusted-input"
+        "objective-concept-untrusted-input",
+        "objective-concept-xdebug-develop-mode",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-step-debugging"
       ],
       "optional_objective_ids": [],
       "order_hint": 0,
@@ -5235,6 +5744,8 @@
         "https://www.php-fig.org/psr/psr-3/",
         "https://www.php-fig.org/psr/psr-4/",
         "https://www.php-fig.org/psr/psr-7/",
+        "https://www.php.net/manual/en/class.exception.php",
+        "https://www.php.net/manual/en/exception.gettraceasstring.php",
         "https://www.php.net/manual/en/features.commandline.differences.php",
         "https://www.php.net/manual/en/features.file-upload.common-pitfalls.php",
         "https://www.php.net/manual/en/features.file-upload.post-method.php",
@@ -5256,7 +5767,11 @@
         "https://www.php.net/manual/en/security.filesystem.php",
         "https://www.php.net/manual/en/security.variables.php",
         "https://www.php.net/manual/en/session.security.ini.php",
-        "https://www.php.net/supported-versions.php"
+        "https://www.php.net/supported-versions.php",
+        "https://xdebug.org/docs/all_settings",
+        "https://xdebug.org/docs/compat",
+        "https://xdebug.org/docs/develop",
+        "https://xdebug.org/docs/step_debug"
       ]
     },
     {
@@ -5276,6 +5791,8 @@
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
         "objective-semantic-error-display-settings",
+        "objective-semantic-error-reporting-levels",
+        "objective-semantic-exception-chaining",
         "objective-semantic-foreach-by-reference",
         "objective-semantic-integer-float-limits",
         "objective-semantic-late-static-binding",
@@ -5289,6 +5806,7 @@
         "objective-syntax-basic",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-destructuring",
+        "objective-syntax-error-control-operator",
         "objective-syntax-first-class-callable",
         "objective-syntax-heredoc-nowdoc",
         "objective-syntax-null-coalescing",
@@ -5309,6 +5827,8 @@
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
         "objective-semantic-error-display-settings",
+        "objective-semantic-error-reporting-levels",
+        "objective-semantic-exception-chaining",
         "objective-semantic-foreach-by-reference",
         "objective-semantic-integer-float-limits",
         "objective-semantic-late-static-binding",
@@ -5322,6 +5842,7 @@
         "objective-syntax-basic",
         "objective-syntax-comparison-logical-operators",
         "objective-syntax-destructuring",
+        "objective-syntax-error-control-operator",
         "objective-syntax-first-class-callable",
         "objective-syntax-heredoc-nowdoc",
         "objective-syntax-null-coalescing",
@@ -5337,11 +5858,16 @@
       "estimated_minutes": null,
       "supporting_materials": [
         "https://www.php.net/manual/en/class.divisionbyzeroerror.php",
+        "https://www.php.net/manual/en/class.exception.php",
         "https://www.php.net/manual/en/closure.bind.php",
         "https://www.php.net/manual/en/control-structures.foreach.php",
         "https://www.php.net/manual/en/errorfunc.configuration.php",
+        "https://www.php.net/manual/en/errorfunc.constants.php",
+        "https://www.php.net/manual/en/exception.getprevious.php",
         "https://www.php.net/manual/en/features.gc.refcounting-basics.php",
         "https://www.php.net/manual/en/function.debug-zval-dump.php",
+        "https://www.php.net/manual/en/function.error-reporting.php",
+        "https://www.php.net/manual/en/function.set-error-handler.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
@@ -5362,6 +5888,7 @@
         "https://www.php.net/manual/en/language.operators.assignment.php",
         "https://www.php.net/manual/en/language.operators.bitwise.php",
         "https://www.php.net/manual/en/language.operators.comparison.php",
+        "https://www.php.net/manual/en/language.operators.errorcontrol.php",
         "https://www.php.net/manual/en/language.operators.functional.php",
         "https://www.php.net/manual/en/language.operators.increment.php",
         "https://www.php.net/manual/en/language.operators.logical.php",
@@ -5636,11 +6163,15 @@
         "objective-api-array-merge",
         "objective-api-array-reduce",
         "objective-api-array-search",
+        "objective-api-assert",
         "objective-api-count",
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
         "objective-api-datetimezone",
+        "objective-api-debug-backtrace",
+        "objective-api-error-get-last",
+        "objective-api-error-log",
         "objective-api-explode",
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
@@ -5671,12 +6202,15 @@
         "objective-api-preg-replace",
         "objective-api-preg-replace-callback",
         "objective-api-preg-split",
+        "objective-api-print-r",
         "objective-api-random-int",
         "objective-api-random-randomizer",
+        "objective-api-register-shutdown-function",
         "objective-api-round",
         "objective-api-runtimeexception",
         "objective-api-session-regenerate-id",
         "objective-api-set-error-handler",
+        "objective-api-set-exception-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
@@ -5691,6 +6225,9 @@
         "objective-api-unserialize",
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
+        "objective-api-var-dump",
+        "objective-api-var-export",
+        "objective-api-xdebug-info",
         "objective-stdlib-date",
         "objective-stdlib-filter",
         "objective-stdlib-hash",
@@ -5715,11 +6252,15 @@
         "objective-api-array-merge",
         "objective-api-array-reduce",
         "objective-api-array-search",
+        "objective-api-assert",
         "objective-api-count",
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
         "objective-api-datetimezone",
+        "objective-api-debug-backtrace",
+        "objective-api-error-get-last",
+        "objective-api-error-log",
         "objective-api-explode",
         "objective-api-file-get-contents",
         "objective-api-file-put-contents",
@@ -5750,12 +6291,15 @@
         "objective-api-preg-replace",
         "objective-api-preg-replace-callback",
         "objective-api-preg-split",
+        "objective-api-print-r",
         "objective-api-random-int",
         "objective-api-random-randomizer",
+        "objective-api-register-shutdown-function",
         "objective-api-round",
         "objective-api-runtimeexception",
         "objective-api-session-regenerate-id",
         "objective-api-set-error-handler",
+        "objective-api-set-exception-handler",
         "objective-api-spl-autoload-register",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
@@ -5770,6 +6314,9 @@
         "objective-api-unserialize",
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
+        "objective-api-var-dump",
+        "objective-api-var-export",
+        "objective-api-xdebug-info",
         "objective-stdlib-date",
         "objective-stdlib-filter",
         "objective-stdlib-hash",
@@ -5819,6 +6366,7 @@
         "https://www.php.net/manual/en/datetime.modify.php",
         "https://www.php.net/manual/en/datetimeimmutable.modify.php",
         "https://www.php.net/manual/en/datetimezone.construct.php",
+        "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/function.array-column.php",
         "https://www.php.net/manual/en/function.array-filter.php",
         "https://www.php.net/manual/en/function.array-find.php",
@@ -5830,9 +6378,14 @@
         "https://www.php.net/manual/en/function.array-merge.php",
         "https://www.php.net/manual/en/function.array-reduce.php",
         "https://www.php.net/manual/en/function.array-search.php",
+        "https://www.php.net/manual/en/function.assert.php",
         "https://www.php.net/manual/en/function.class-exists.php",
         "https://www.php.net/manual/en/function.count.php",
         "https://www.php.net/manual/en/function.date-default-timezone-get.php",
+        "https://www.php.net/manual/en/function.debug-backtrace.php",
+        "https://www.php.net/manual/en/function.debug-print-backtrace.php",
+        "https://www.php.net/manual/en/function.error-get-last.php",
+        "https://www.php.net/manual/en/function.error-log.php",
         "https://www.php.net/manual/en/function.explode.php",
         "https://www.php.net/manual/en/function.file-get-contents.php",
         "https://www.php.net/manual/en/function.file-put-contents.php",
@@ -5862,10 +6415,13 @@
         "https://www.php.net/manual/en/function.preg-replace-callback.php",
         "https://www.php.net/manual/en/function.preg-replace.php",
         "https://www.php.net/manual/en/function.preg-split.php",
+        "https://www.php.net/manual/en/function.print-r.php",
         "https://www.php.net/manual/en/function.random-int.php",
+        "https://www.php.net/manual/en/function.register-shutdown-function.php",
         "https://www.php.net/manual/en/function.round.php",
         "https://www.php.net/manual/en/function.session-regenerate-id.php",
         "https://www.php.net/manual/en/function.set-error-handler.php",
+        "https://www.php.net/manual/en/function.set-exception-handler.php",
         "https://www.php.net/manual/en/function.spl-autoload-register.php",
         "https://www.php.net/manual/en/function.sprintf.php",
         "https://www.php.net/manual/en/function.str-contains.php",
@@ -5877,6 +6433,8 @@
         "https://www.php.net/manual/en/function.trim.php",
         "https://www.php.net/manual/en/function.unserialize.php",
         "https://www.php.net/manual/en/function.usort.php",
+        "https://www.php.net/manual/en/function.var-dump.php",
+        "https://www.php.net/manual/en/function.var-export.php",
         "https://www.php.net/manual/en/json.constants.php",
         "https://www.php.net/manual/en/json.installation.php",
         "https://www.php.net/manual/en/language.types.numeric-strings.php",
@@ -5890,6 +6448,7 @@
         "https://www.php.net/manual/en/migration82.new-features.php",
         "https://www.php.net/manual/en/migration82.new-functions.php",
         "https://www.php.net/manual/en/migration82.other-changes.php",
+        "https://www.php.net/manual/en/migration83.deprecated.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration83.new-functions.php",
         "https://www.php.net/manual/en/migration83.other-changes.php",
@@ -5910,7 +6469,9 @@
         "https://www.php.net/manual/en/reference.pcre.pattern.modifiers.php",
         "https://www.php.net/manual/en/splpriorityqueue.compare.php",
         "https://www.php.net/manual/en/uri-rfc3986-uri.construct.php",
-        "https://www.php.net/manual/en/uri-rfc3986-uri.parse.php"
+        "https://www.php.net/manual/en/uri-rfc3986-uri.parse.php",
+        "https://xdebug.org/docs/all_functions",
+        "https://xdebug.org/docs/compat"
       ]
     },
     {
@@ -5925,18 +6486,22 @@
         "objective-tool-opcache",
         "objective-tool-php-cli",
         "objective-tool-php-ini",
+        "objective-tool-phpdbg",
         "objective-tool-phpstan",
         "objective-tool-phpunit",
-        "objective-tool-psalm"
+        "objective-tool-psalm",
+        "objective-tool-xdebug"
       ],
       "required_objective_ids": [
         "objective-tool-composer",
         "objective-tool-opcache",
         "objective-tool-php-cli",
         "objective-tool-php-ini",
+        "objective-tool-phpdbg",
         "objective-tool-phpstan",
         "objective-tool-phpunit",
-        "objective-tool-psalm"
+        "objective-tool-psalm",
+        "objective-tool-xdebug"
       ],
       "optional_objective_ids": [],
       "order_hint": 5,
@@ -5951,13 +6516,17 @@
         "https://psalm.dev/docs/",
         "https://psalm.dev/docs/running_psalm/installation/",
         "https://www.php.net/manual/en/book.opcache.php",
+        "https://www.php.net/manual/en/book.phpdbg.php",
         "https://www.php.net/manual/en/configuration.file.php",
         "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/features.commandline.differences.php",
         "https://www.php.net/manual/en/features.commandline.php",
         "https://www.php.net/manual/en/migration85.incompatible.php",
         "https://www.php.net/manual/en/migration85.new-features.php",
-        "https://www.php.net/manual/en/opcache.installation.php"
+        "https://www.php.net/manual/en/opcache.installation.php",
+        "https://xdebug.org/docs/compat",
+        "https://xdebug.org/docs/install",
+        "https://xdebug.org/docs/upgrade_guide"
       ]
     }
   ],
@@ -6035,6 +6604,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6127,6 +6699,17 @@
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
         "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6162,12 +6745,17 @@
         "objective-concept-psr-18",
         "objective-concept-psr-20",
         "objective-concept-csrf",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
         "objective-concept-psr-15",
-        "objective-concept-authentication-throttling"
+        "objective-concept-authentication-throttling",
+        "objective-api-error-get-last"
       ],
       "required_objective_ids": [
         "objective-concept-untrusted-input",
@@ -6228,6 +6816,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6320,6 +6911,17 @@
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
         "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -6355,12 +6957,17 @@
         "objective-concept-psr-18",
         "objective-concept-psr-20",
         "objective-concept-csrf",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
         "objective-concept-psr-15",
-        "objective-concept-authentication-throttling"
+        "objective-concept-authentication-throttling",
+        "objective-api-error-get-last"
       ],
       "optional_objective_ids": []
     },
@@ -6455,7 +7062,10 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
-        "objective-concept-production-error-reporting"
+        "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r"
       ],
       "required_objective_ids": [
         "objective-concept-untrusted-input",
@@ -6515,7 +7125,10 @@
         "objective-api-json-decode",
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
-        "objective-concept-production-error-reporting"
+        "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r"
       ],
       "optional_objective_ids": []
     },
@@ -6592,6 +7205,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6683,7 +7299,18 @@
         "objective-api-session-regenerate-id",
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
-        "objective-concept-contextual-output-encoding"
+        "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info"
       ],
       "required_objective_ids": [
         "objective-concept-untrusted-input",
@@ -6744,6 +7371,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -6835,7 +7465,18 @@
         "objective-api-session-regenerate-id",
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
-        "objective-concept-contextual-output-encoding"
+        "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info"
       ],
       "optional_objective_ids": []
     },
@@ -6912,6 +7553,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -7004,6 +7648,17 @@
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
         "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -7038,7 +7693,11 @@
         "objective-concept-psr-17",
         "objective-concept-psr-18",
         "objective-concept-psr-20",
-        "objective-concept-csrf"
+        "objective-concept-csrf",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging"
       ],
       "required_objective_ids": [
         "objective-concept-untrusted-input",
@@ -7099,6 +7758,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -7191,6 +7853,17 @@
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
         "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -7225,7 +7898,11 @@
         "objective-concept-psr-17",
         "objective-concept-psr-18",
         "objective-concept-psr-20",
-        "objective-concept-csrf"
+        "objective-concept-csrf",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging"
       ],
       "optional_objective_ids": []
     },
@@ -7302,6 +7979,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -7394,6 +8074,17 @@
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
         "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -7429,12 +8120,17 @@
         "objective-concept-psr-18",
         "objective-concept-psr-20",
         "objective-concept-csrf",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
         "objective-concept-psr-15",
-        "objective-concept-authentication-throttling"
+        "objective-concept-authentication-throttling",
+        "objective-api-error-get-last"
       ],
       "required_objective_ids": [
         "objective-concept-untrusted-input",
@@ -7495,6 +8191,9 @@
         "objective-semantic-bool-conversion",
         "objective-semantic-array-comparison",
         "objective-concept-production-error-reporting",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -7587,6 +8286,17 @@
         "objective-concept-file-uploads",
         "objective-api-move-uploaded-file",
         "objective-concept-contextual-output-encoding",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -7622,12 +8332,17 @@
         "objective-concept-psr-18",
         "objective-concept-psr-20",
         "objective-concept-csrf",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging",
         "objective-concept-sapi",
         "objective-concept-reference-counting-gc",
         "objective-tool-opcache",
         "objective-api-unserialize",
         "objective-concept-psr-15",
-        "objective-concept-authentication-throttling"
+        "objective-concept-authentication-throttling",
+        "objective-api-error-get-last"
       ],
       "optional_objective_ids": []
     },
@@ -7998,6 +8713,96 @@
         "objective-concept-contextual-output-encoding",
         "objective-concept-csrf",
         "objective-concept-authentication-throttling"
+      ],
+      "optional_objective_ids": []
+    },
+    {
+      "path_id": "path-php-8-5-debugging",
+      "title": "Debugging PHP",
+      "description": "Reading traces, inspecting values, logging, assertions, fatal errors, phpdbg, and Xdebug. Includes the objectives they require.",
+      "learning_mode": "learn_from_scratch",
+      "proficiency_target": "professional",
+      "module_ids": [
+        "module-shared-concepts",
+        "module-language-mechanics",
+        "module-types",
+        "module-language-features",
+        "module-standard-library",
+        "module-toolchain"
+      ],
+      "objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
+        "objective-type-object",
+        "objective-feature-interfaces",
+        "objective-type-throwable-hierarchy",
+        "objective-feature-exceptions",
+        "objective-api-set-error-handler",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging",
+        "objective-api-error-get-last"
+      ],
+      "required_objective_ids": [
+        "objective-syntax-basic",
+        "objective-feature-variables",
+        "objective-syntax-arithmetic-operators",
+        "objective-syntax-comparison-logical-operators",
+        "objective-type-scalar",
+        "objective-type-array",
+        "objective-semantic-type-juggling",
+        "objective-feature-if-else",
+        "objective-feature-loops",
+        "objective-feature-function-declarations",
+        "objective-feature-class-declarations",
+        "objective-concept-reading-stack-traces",
+        "objective-api-var-dump",
+        "objective-api-print-r",
+        "objective-type-object",
+        "objective-feature-interfaces",
+        "objective-type-throwable-hierarchy",
+        "objective-feature-exceptions",
+        "objective-api-set-error-handler",
+        "objective-api-debug-backtrace",
+        "objective-semantic-exception-chaining",
+        "objective-api-var-export",
+        "objective-api-error-log",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
+        "objective-syntax-error-control-operator",
+        "objective-tool-xdebug",
+        "objective-concept-xdebug-modes",
+        "objective-concept-xdebug-develop-mode",
+        "objective-api-xdebug-info",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
+        "objective-tool-phpdbg",
+        "objective-concept-xdebug-step-debugging",
+        "objective-api-error-get-last"
       ],
       "optional_objective_ids": []
     },
@@ -8755,6 +9560,31 @@
       "knowledge_relationship_ref": "aa41429ee1d17cd2",
       "evidence_ids": [
         "php-manual-array-operators"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-reading-stack-traces--feature-function-declarations",
+      "source_objective_id": "objective-concept-reading-stack-traces",
+      "target_objective_id": "objective-feature-function-declarations",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A stack trace lists the function calls that led to the error, one frame per call.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-exception",
+        "php-manual-exception-gettraceasstring"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-print-r--api-var-dump",
+      "source_objective_id": "objective-api-print-r",
+      "target_objective_id": "objective-api-var-dump",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "print_r is read against var_dump, which also shows the types.",
+      "knowledge_relationship_ref": "91ea3ff9aa586e44",
+      "evidence_ids": [
+        "php-manual-fn-print-r"
       ]
     },
     {
@@ -10089,6 +10919,157 @@
       ]
     },
     {
+      "relationship_id": "requires-api-debug-backtrace--concept-reading-stack-traces",
+      "source_objective_id": "objective-api-debug-backtrace",
+      "target_objective_id": "objective-concept-reading-stack-traces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A backtrace has the frames of a stack trace, taken at any point.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-debug-backtrace",
+        "php-manual-fn-debug-print-backtrace",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-exception-chaining--concept-reading-stack-traces",
+      "source_objective_id": "objective-semantic-exception-chaining",
+      "target_objective_id": "objective-concept-reading-stack-traces",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Each exception in a chain has its own message and trace.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-class-exception",
+        "php-manual-exception-getprevious"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-var-export--api-var-dump",
+      "source_objective_id": "objective-api-var-export",
+      "target_objective_id": "objective-api-var-dump",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "var_export is var_dump with output that is valid PHP code.",
+      "knowledge_relationship_ref": "f2ea9e3b5c4ae25d",
+      "evidence_ids": [
+        "php-manual-fn-var-export"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-error-log--api-print-r",
+      "source_objective_id": "objective-api-error-log",
+      "target_objective_id": "objective-api-print-r",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A structure is logged as text with print_r(..., true).",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-error-configuration",
+        "php-manual-fn-error-log"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-assert--feature-exceptions",
+      "source_objective_id": "objective-api-assert",
+      "target_objective_id": "objective-feature-exceptions",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A failed assertion throws an AssertionError.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-assert",
+        "php-migration-80-incompatible",
+        "php-migration-83-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-semantic-error-reporting-levels--api-set-error-handler",
+      "source_objective_id": "objective-semantic-error-reporting-levels",
+      "target_objective_id": "objective-api-set-error-handler",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The levels decide what is displayed and logged, and a handler checks them itself.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-error-configuration",
+        "php-manual-errorfunc-constants",
+        "php-manual-fn-error-reporting",
+        "php-manual-fn-set-error-handler",
+        "php-migration-80-incompatible",
+        "php-migration-84-deprecated"
+      ]
+    },
+    {
+      "relationship_id": "requires-syntax-error-control-operator--semantic-error-reporting-levels",
+      "source_objective_id": "objective-syntax-error-control-operator",
+      "target_objective_id": "objective-semantic-error-reporting-levels",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "@ changes the reporting level while its expression runs.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-errorcontrol-operator",
+        "php-migration-80-incompatible"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-xdebug--api-var-dump",
+      "source_objective_id": "objective-tool-xdebug",
+      "target_objective_id": "objective-api-var-dump",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Xdebug's development helpers start from var_dump and PHP's error display.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "xdebug-docs-compat",
+        "xdebug-docs-install",
+        "xdebug-docs-upgrade-guide",
+        "xdebug-image-353"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-xdebug-modes--tool-xdebug",
+      "source_objective_id": "objective-concept-xdebug-modes",
+      "target_objective_id": "objective-tool-xdebug",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The mode chooses which Xdebug features run.",
+      "knowledge_relationship_ref": "3517d7a884d671f7",
+      "evidence_ids": [
+        "xdebug-docs-all-settings"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-xdebug-develop-mode--concept-xdebug-modes",
+      "source_objective_id": "objective-concept-xdebug-develop-mode",
+      "target_objective_id": "objective-concept-xdebug-modes",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Develop mode is one of Xdebug's modes.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "xdebug-docs-compat",
+        "xdebug-docs-develop",
+        "xdebug-image-353"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-xdebug-info--concept-xdebug-modes",
+      "source_objective_id": "objective-api-xdebug-info",
+      "target_objective_id": "objective-concept-xdebug-modes",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "xdebug_info('mode') reports the enabled modes.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "xdebug-docs-all-functions",
+        "xdebug-docs-compat",
+        "xdebug-image-353"
+      ]
+    },
+    {
       "relationship_id": "requires-type-never--type-void",
       "source_objective_id": "objective-type-never",
       "target_objective_id": "objective-type-void",
@@ -10658,6 +11639,58 @@
       ]
     },
     {
+      "relationship_id": "requires-api-set-exception-handler--semantic-exception-chaining",
+      "source_objective_id": "objective-api-set-exception-handler",
+      "target_objective_id": "objective-semantic-exception-chaining",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A last-resort handler logs the exception and its causes.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-set-exception-handler",
+        "php-migration-85-new-functions"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-register-shutdown-function--api-set-exception-handler",
+      "source_objective_id": "objective-api-register-shutdown-function",
+      "target_objective_id": "objective-api-set-exception-handler",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Shutdown functions are the last code to run, after the exception handler.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-register-shutdown-function"
+      ]
+    },
+    {
+      "relationship_id": "requires-tool-phpdbg--api-debug-backtrace",
+      "source_objective_id": "objective-tool-phpdbg",
+      "target_objective_id": "objective-api-debug-backtrace",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "At a phpdbg breakpoint the frames and variables are inspected as a backtrace shows them.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-image-phpdbg-8514",
+        "php-manual-book-phpdbg"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-xdebug-step-debugging--concept-xdebug-develop-mode",
+      "source_objective_id": "objective-concept-xdebug-step-debugging",
+      "target_objective_id": "objective-concept-xdebug-develop-mode",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Step debugging adds the debug mode to the development helpers.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "xdebug-docs-all-settings",
+        "xdebug-docs-compat",
+        "xdebug-docs-step-debug"
+      ]
+    },
+    {
       "relationship_id": "requires-concept-sapi--tool-php-cli",
       "source_objective_id": "objective-concept-sapi",
       "target_objective_id": "objective-tool-php-cli",
@@ -10754,6 +11787,31 @@
       "evidence_ids": [
         "owasp-authentication"
       ]
+    },
+    {
+      "relationship_id": "requires-api-error-get-last--syntax-error-control-operator",
+      "source_objective_id": "objective-api-error-get-last",
+      "target_objective_id": "objective-syntax-error-control-operator",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A suppressed error is still recorded for error_get_last().",
+      "knowledge_relationship_ref": "7e114db9b8218511",
+      "evidence_ids": [
+        "php-manual-errorcontrol-operator"
+      ]
+    },
+    {
+      "relationship_id": "requires-api-error-get-last--api-register-shutdown-function",
+      "source_objective_id": "objective-api-error-get-last",
+      "target_objective_id": "objective-api-register-shutdown-function",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A fatal error is read with error_get_last() in a shutdown function.",
+      "knowledge_relationship_ref": "0fdc27dad3bd0f85",
+      "evidence_ids": [
+        "php-manual-fn-error-get-last",
+        "php-manual-fn-register-shutdown-function"
+      ]
     }
   ],
   "coverage": {
@@ -10769,11 +11827,15 @@
       "api-array-merge",
       "api-array-reduce",
       "api-array-search",
+      "api-assert",
       "api-count",
       "api-dateinterval",
       "api-datetime",
       "api-datetimeimmutable",
       "api-datetimezone",
+      "api-debug-backtrace",
+      "api-error-get-last",
+      "api-error-log",
       "api-explode",
       "api-file-get-contents",
       "api-file-put-contents",
@@ -10804,12 +11866,15 @@
       "api-preg-replace",
       "api-preg-replace-callback",
       "api-preg-split",
+      "api-print-r",
       "api-random-int",
       "api-random-randomizer",
+      "api-register-shutdown-function",
       "api-round",
       "api-runtimeexception",
       "api-session-regenerate-id",
       "api-set-error-handler",
+      "api-set-exception-handler",
       "api-spl-autoload-register",
       "api-splobjectstorage",
       "api-splpriorityqueue",
@@ -10824,6 +11889,9 @@
       "api-unserialize",
       "api-uri-rfc3986-uri",
       "api-usort",
+      "api-var-dump",
+      "api-var-export",
+      "api-xdebug-info",
       "concept-authentication-throttling",
       "concept-bytes-vs-multibyte",
       "concept-composer-autoload",
@@ -10846,11 +11914,15 @@
       "concept-psr-3",
       "concept-psr-4",
       "concept-psr-7",
+      "concept-reading-stack-traces",
       "concept-reference-counting-gc",
       "concept-sapi",
       "concept-session-security",
       "concept-sql-injection",
       "concept-untrusted-input",
+      "concept-xdebug-develop-mode",
+      "concept-xdebug-modes",
+      "concept-xdebug-step-debugging",
       "feature-abstract-final",
       "feature-anonymous-classes",
       "feature-arrow-functions",
@@ -10896,6 +11968,8 @@
       "semantic-engine-errors-in-8-0",
       "semantic-equality-identity",
       "semantic-error-display-settings",
+      "semantic-error-reporting-levels",
+      "semantic-exception-chaining",
       "semantic-foreach-by-reference",
       "semantic-integer-float-limits",
       "semantic-late-static-binding",
@@ -10920,6 +11994,7 @@
       "syntax-basic",
       "syntax-comparison-logical-operators",
       "syntax-destructuring",
+      "syntax-error-control-operator",
       "syntax-first-class-callable",
       "syntax-heredoc-nowdoc",
       "syntax-null-coalescing",
@@ -10933,9 +12008,11 @@
       "tool-opcache",
       "tool-php-cli",
       "tool-php-ini",
+      "tool-phpdbg",
       "tool-phpstan",
       "tool-phpunit",
       "tool-psalm",
+      "tool-xdebug",
       "type-array",
       "type-dnf",
       "type-intersection",
@@ -10959,14 +12036,20 @@
       "1224b5ba66eac537",
       "16ce41715d1764c2",
       "18200dd0f4a4d898",
+      "21d26937b11edff4",
       "24be6be912d1b69b",
       "2f0e2ac8235ef61d",
+      "303b4ac97240bb05",
       "3ce46c13ade5e8bc",
       "439346ebb15484be",
+      "45d4cb123223df82",
       "4eff0a2a989c4df1",
       "581d43c3593dd78e",
+      "6209e9c3d21ffb0f",
       "639c232dba177357",
       "6ac1441041a67ded",
+      "6d3d5600f78005a0",
+      "6d7d2a91d64e48a8",
       "8a24c7a1f4b2b6d2",
       "8d47f34e0d4c4579",
       "8fa420f4947fed35",
@@ -10974,6 +12057,7 @@
       "9d7d0cc21e29e5ac",
       "9dd4f39809612191",
       "9fbbd6d777654390",
+      "ab52d9bb9205a68e",
       "ae4988282f2f9498",
       "afd68905a762b969",
       "b0b8cf715f3b5ede",
@@ -10986,9 +12070,10 @@
       "e172ba71717755a9",
       "f65dd32fb903bdfd",
       "fe0c0ecdd4a40c25",
+      "fe1ec9ffde37226b",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 191,
+    "denominator": 210,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
@@ -10999,6 +12084,7 @@
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
       "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
+      "Xdebug facts a run can show rest on Xdebug 3.5.3 observed on PHP 8.5.14 in a test-only image and cite xdebug.org, retrieved on 2026-12-28; xdebug.org states its contents are all rights reserved, so facts are paraphrased and nothing is quoted or copied. Step debugging rests on xdebug.org alone, because a test cannot be a debugging client.",
       "Objective wording and proficiency classifications are provisional and require educational review; modes do not personalize the content."
     ]
   },

@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.12.0",
+    "metadata_version": "0.13.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -4692,6 +4692,422 @@
       "verification_method": "Secondary source retrieved and inspected; facts are paraphrased.",
       "verification_result": "passed",
       "license": "CC-BY-SA-4.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-debug-backtrace",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_debug_backtrace",
+      "source_url": "https://www.php.net/manual/en/function.debug-backtrace.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "debug_backtrace: options, limit, and the returned frame keys.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-debug-print-backtrace",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_debug_print_backtrace",
+      "source_url": "https://www.php.net/manual/en/function.debug-print-backtrace.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "debug_print_backtrace: options, limit, and the printed form.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-class-exception",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_class_exception",
+      "source_url": "https://www.php.net/manual/en/class.exception.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "The Exception class: properties and methods, including the previous argument of the constructor.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-exception-getprevious",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_exception_getprevious",
+      "source_url": "https://www.php.net/manual/en/exception.getprevious.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Exception::getPrevious: return values and the chained-exception example.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-exception-gettraceasstring",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_exception_gettraceasstring",
+      "source_url": "https://www.php.net/manual/en/exception.gettraceasstring.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Exception::getTraceAsString: return values and example.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-var-dump",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_var_dump",
+      "source_url": "https://www.php.net/manual/en/function.var-dump.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "var_dump: description and tip.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-var-export",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_var_export",
+      "source_url": "https://www.php.net/manual/en/function.var-export.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "var_export: return parameter, changelog (8.2.0), and notes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-print-r",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_print_r",
+      "source_url": "https://www.php.net/manual/en/function.print-r.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "print_r: return parameter, return values, and changelog (8.4.0).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-error-log",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_error_log",
+      "source_url": "https://www.php.net/manual/en/function.error-log.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "error_log: message types, return values, changelog (8.0.0), and warning.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-assert",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_assert",
+      "source_url": "https://www.php.net/manual/en/function.assert.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "assert: description, zend.assertions and assert.* settings, parameters, return values, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-register-shutdown-function",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_register_shutdown_function",
+      "source_url": "https://www.php.net/manual/en/function.register-shutdown-function.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "register_shutdown_function: description, caution (8.4.0), parameters, and notes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-error-get-last",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_error_get_last",
+      "source_url": "https://www.php.net/manual/en/function.error-get-last.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "error_get_last: return values and changelog (8.5.0).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-set-exception-handler",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_set_exception_handler",
+      "source_url": "https://www.php.net/manual/en/function.set-exception-handler.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "set_exception_handler: description, parameters, return values, and changelog.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-errorcontrol-operator",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_errorcontrol_operator",
+      "source_url": "https://www.php.net/manual/en/language.operators.errorcontrol.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Error Control Operators: what @ suppresses, error_get_last, and the warnings.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-errorfunc-constants",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_errorfunc_constants",
+      "source_url": "https://www.php.net/manual/en/errorfunc.constants.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Error handling predefined constants: levels, values, and warnings.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-error-reporting",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_error_reporting",
+      "source_url": "https://www.php.net/manual/en/function.error-reporting.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "error_reporting: parameters, return values, changelog, and examples.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-book-phpdbg",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_book_phpdbg",
+      "source_url": "https://www.php.net/manual/en/book.phpdbg.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "phpdbg: The interactive PHP debugger, introduction and features.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "xdebug-docs-all-settings",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_all_settings",
+      "source_url": "https://xdebug.org/docs/all_settings",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "All settings: xdebug.mode, xdebug.start_with_request, xdebug.client_host, and xdebug.client_port.",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-docs-develop",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_develop",
+      "source_url": "https://xdebug.org/docs/develop",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Development Helpers: the improved var_dump, its display settings, and stack traces.",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-docs-all-functions",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_all_functions",
+      "source_url": "https://xdebug.org/docs/all_functions",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "All functions: xdebug_info().",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-docs-step-debug",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_step_debug",
+      "source_url": "https://xdebug.org/docs/step_debug",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Step Debugging: the DBGp protocol, the connection direction, the port, and triggers.",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-docs-install",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_install",
+      "source_url": "https://xdebug.org/docs/install",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Installation: PECL, the zend_extension line, OPcache order, and checking it loaded.",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-docs-upgrade-guide",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_upgrade_guide",
+      "source_url": "https://xdebug.org/docs/upgrade_guide",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Upgrading from Xdebug 2 to 3: modes and the default port.",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-docs-compat",
+      "source_type": "official_documentation",
+      "source_identifier": "xdebug_docs_compat",
+      "source_url": "https://xdebug.org/docs/compat",
+      "publisher": "Derick Rethans (xdebug.org)",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-28",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Supported versions and compatibility: the PHP versions each Xdebug release supports.",
+      "verification_method": "Official Xdebug documentation retrieved and inspected; facts are paraphrased and nothing is quoted or copied.",
+      "verification_result": "passed",
+      "license": null
+    },
+    {
+      "evidence_id": "xdebug-image-353",
+      "source_type": "toolchain_observation",
+      "source_identifier": "openapprentice_php_xdebug_image",
+      "source_url": null,
+      "publisher": "OpenApprentice contributors",
+      "applicable_version": "8.5",
+      "toolchain_version": "Xdebug 3.5.3 on PHP 8.5.14",
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Settings, modes, and output of Xdebug 3.5.3 in the Xdebug test image.",
+      "verification_method": "plugins/php/tests/php_xdebug.py builds an image from docker.io/library/composer@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e with Xdebug 3.5.3 from pecl.php.net, whose download must have SHA-256 sha256:f073de91bea046106abf4d6071c963ea71e58571df6ce58948ceca89d121cb2d, and plugins/php/tests/test_php_xdebug_runs.py runs the Xdebug examples there offline, on 2026-12-28. With no Xdebug setting: php -m lists Xdebug among the Zend modules; xdebug.mode is develop and ini_set() cannot change it; xdebug.client_port is 9003, xdebug.client_host localhost, and xdebug.start_with_request default; the var_display limits are depth 3, 128 children, and 512 bytes; var_dump prefixes its output with the file and line; a warning prints a Call Stack; and with XDEBUG_MODE=debug,develop, xdebug_info('mode') lists both modes while ini_get('xdebug.mode') stays develop.",
+      "verification_result": "passed",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "evidence_id": "php-image-phpdbg-8514",
+      "source_type": "toolchain_observation",
+      "source_identifier": "openapprentice_php_image_phpdbg",
+      "source_url": null,
+      "publisher": "OpenApprentice contributors",
+      "applicable_version": "8.5",
+      "toolchain_version": "PHP 8.5.14",
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "A scripted phpdbg session in the pinned image.",
+      "verification_method": "plugins/php/tests/test_php_phpdbg_runs.py runs phpdbg -q -e with a command file in the pinned image docker.io/library/composer@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e on 2026-12-28: break on a file and line, run, ev of a local variable at the breakpoint, continue, and quit; phpdbg adds the breakpoint, stops before the line runs, prints the variable's value, and finishes the script.",
+      "verification_result": "passed",
+      "license": "CC-BY-4.0"
     }
   ],
   "entities": [
@@ -19049,6 +19465,1445 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "api-debug-backtrace",
+      "name": "debug_backtrace",
+      "kind": "api",
+      "description": "Returns the current call stack as a list of frames, newest first. Each frame can hold the function, line, file, class, object, call type, and args. DEBUG_BACKTRACE_IGNORE_ARGS leaves out the arguments to save memory, and limit keeps only that many frames (0, the default, keeps all).",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "Frames no longer provide references to the arguments."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-debug-backtrace",
+            "php-manual-fn-debug-print-backtrace"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-debug-backtrace",
+        "php-manual-fn-debug-print-backtrace",
+        "php-migration-80-incompatible"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "debug_print_backtrace() prints the same calls instead of returning them, one numbered line per frame. Since PHP 8.0 a frame's args no longer hold references to the arguments, so a backtrace cannot change a function's arguments.",
+      "signature": "debug_backtrace(int $options = DEBUG_BACKTRACE_PROVIDE_OBJECT, int $limit = 0): array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-exception-chaining",
+      "name": "Exception chaining",
+      "kind": "semantic",
+      "description": "An exception's constructor takes a previous Throwable, so code that catches a low-level failure can throw an exception that says what it was doing and still carry the original. getPrevious() returns that previous Throwable, or null, so following it from the outermost exception reaches the root cause.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-getprevious"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-exception",
+        "php-manual-exception-getprevious"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Throwing a new exception from a catch block without passing the caught one as previous loses the cause and its trace.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-reading-stack-traces",
+      "name": "Reading a stack trace",
+      "kind": "concept",
+      "description": "An exception records where it was created, getFile() and getLine(), and the calls that led there, getTrace() as an array or getTraceAsString() as numbered lines, newest first, ending with {main}. Each line names the file and line of a call and the function called with its arguments.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-class-exception",
+            "php-manual-exception-gettraceasstring"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-class-exception",
+        "php-manual-exception-gettraceasstring"
+      ],
+      "category": "debugging",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The line an exception names is where it was created, which may be far from the cause: a function that throws on bad input names its own line, and the frames below it show which caller passed the input.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-var-dump",
+      "name": "var_dump",
+      "kind": "api",
+      "description": "Displays the type and value of one or more expressions, exploring arrays and objects recursively with indentation. Objects show all public, protected, and private properties unless the class defines __debugInfo().",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-dump"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-dump"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-dump"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-dump"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-dump"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-dump"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-var-dump"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It prints directly; output buffering can capture it as a string. It shows false, null, and the empty string as different values, which echo does not (shown by the example).",
+      "signature": "var_dump(mixed $value, mixed ...$values): void",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-var-export",
+      "name": "var_export",
+      "kind": "api",
+      "description": "Like var_dump(), but the representation is valid PHP code. With return true it returns the representation instead of printing it, and otherwise returns null.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-export"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-export"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-var-export"
+          ],
+          "notes": "Exported class names are fully qualified, with the leading backslash."
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-export"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-export"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-var-export"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-var-export"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Objects are exported as a __set_state() call, which the class must implement for the code to be evaluated; stdClass is exported as an array cast to an object. Resources cannot be exported, and circular references are not handled.",
+      "signature": "var_export(mixed $value, bool $return = false): ?string",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-print-r",
+      "name": "print_r",
+      "kind": "api",
+      "description": "Displays a value in a form people can read: a string or number as itself, an array or object as its keys and elements. With return true it returns the text instead of printing it; otherwise it prints and returns true.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-print-r"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-print-r"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-print-r"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-print-r"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-print-r"
+          ],
+          "notes": "The return type changed from string|bool to string|true."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-print-r"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-print-r"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Like var_dump() and var_export(), it shows protected and private properties; it does not show static members. Because it returns true when printing, error_log(print_r($value)) prints the value and logs 1.",
+      "signature": "print_r(mixed $value, bool $return = false): string|true",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-error-log",
+      "name": "error_log",
+      "kind": "api",
+      "description": "Sends a message to PHP's error log. Type 0, the default, writes where the error_log setting points: a file, the system logger for syslog, or, when it is not set, the SAPI's error logger (stderr in the CLI). Type 3 appends to the file named by destination without adding a newline, type 4 sends to the SAPI logging handler, and type 1 emails the message.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-error-log",
+            "php-manual-error-configuration"
+          ],
+          "notes": "destination and additional_headers are nullable."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-log",
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-log",
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-log",
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-log",
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-log",
+            "php-manual-error-configuration"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-error-log",
+        "php-manual-error-configuration"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "With type 0 it always returns true, whether or not the message was logged. It is not binary safe: a null byte ends the message. The log_errors setting decides whether PHP's own error messages are logged too; the manual advises logging rather than displaying errors on production sites.",
+      "signature": "error_log(string $message, int $message_type = 0, ?string $destination = null, ?string $additional_headers = null): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-assert",
+      "name": "assert",
+      "kind": "api",
+      "description": "Checks an expectation while developing and testing. With zend.assertions 1 a failed assertion throws an AssertionError, or the Throwable given as description; with 0 the code is compiled but skipped, and with -1, for production, it is not compiled at all.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-assert",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "A failed assertion throws by default, and a string argument is no longer evaluated as code."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-assert"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-assert"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "deprecated",
+          "evidence_refs": [
+            "php-manual-fn-assert",
+            "php-migration-83-deprecated"
+          ],
+          "notes": "The assert.* ini settings, assert_options(), and the ASSERT_* constants are deprecated."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-assert"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-assert"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-assert",
+        "php-migration-80-incompatible",
+        "php-migration-83-deprecated"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Because assertions can be compiled out, they must not do normal work such as checking input: the code must behave correctly with them off. A string description becomes the message; without one, the message is the source of the assert() call.",
+      "signature": "assert(mixed $assertion, Throwable|string|null $description = null): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-register-shutdown-function",
+      "name": "register_shutdown_function",
+      "kind": "api",
+      "description": "Registers a callback to run when the script finishes or exit() is called; callbacks run in the order they were registered, with any extra arguments given. They run as part of the request, so they can still send output.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-register-shutdown-function"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-register-shutdown-function"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-register-shutdown-function"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-register-shutdown-function"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-register-shutdown-function"
+          ],
+          "notes": "A parameterless exit() inside a shutdown function resets the exit code to 0."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-register-shutdown-function"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-register-shutdown-function"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Calling exit() inside one stops the rest. They do not run when the process is killed by SIGINT, SIGQUIT, SIGTERM, or SIGKILL, and they share what remains of max_execution_time. With error_get_last() a shutdown function can report a fatal error, which try/catch cannot catch.",
+      "signature": "register_shutdown_function(callable $callback, mixed ...$args): void",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-error-get-last",
+      "name": "error_get_last",
+      "kind": "api",
+      "description": "Returns the last error as an array with the keys type, message, file, and line, or null if no error has occurred. A message from an internal function begins with the function's name.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-get-last"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-get-last"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-get-last"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-get-last"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-error-get-last"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-error-get-last"
+          ],
+          "notes": "The array includes a trace key when a fatal error backtrace is available."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-error-get-last"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It describes errors that @ suppressed, and, called from a shutdown function, the fatal error that ended the script. Since PHP 8.5 a fatal error's array also holds its backtrace under trace when fatal_error_backtraces is on; fatal errors from uncaught exceptions do not. On PHP 8.5.14 an out-of-memory fatal error printed a backtrace but had no trace key (observed).",
+      "signature": "error_get_last(): ?array",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-set-exception-handler",
+      "name": "set_exception_handler",
+      "kind": "api",
+      "description": "Sets the handler for exceptions no try/catch block catches; it receives the Throwable, and execution stops after it returns. It returns the previous handler, and null resets the default.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-exception-handler"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-exception-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-exception-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-set-exception-handler"
+          ],
+          "notes": "The active exception handler is unset while it runs."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-exception-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-set-exception-handler",
+            "php-migration-85-new-functions"
+          ],
+          "notes": "get_exception_handler() returns the current handler."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-set-exception-handler",
+        "php-migration-85-new-functions"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "A handler that only prints a friendly message discards the type, message, and trace; log them. Since PHP 8.3 the active handler is unset while it runs; since 8.3.5 it is reinstalled once it returns, unless it changed the handler itself. PHP 8.5 adds get_exception_handler() to read the current handler.",
+      "signature": "set_exception_handler(?callable $callback)",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "syntax-error-control-operator",
+      "name": "Error control operator (@)",
+      "kind": "syntax",
+      "description": "@ before an expression suppresses the diagnostics it generates. The message is still recorded for error_get_last(), and a custom error handler is still called, so @ hides a problem from the screen and the log without making it go away.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-errorcontrol-operator",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "@ no longer silences fatal errors, and inside a custom handler error_reporting() no longer returns 0."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorcontrol-operator"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorcontrol-operator"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorcontrol-operator"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorcontrol-operator"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorcontrol-operator"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-errorcontrol-operator",
+        "php-migration-80-incompatible"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It applies to expressions only, not to definitions or control structures. Inside a custom handler, error_reporting() returns the fatal levels (E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR, E_PARSE) while @ is in effect, so a handler checks error_reporting() & $level.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-error-reporting-levels",
+      "name": "Error reporting levels",
+      "kind": "semantic",
+      "description": "Each diagnostic has a level, an E_* constant such as E_WARNING or E_DEPRECATED, and the error_reporting setting is a bitmask of the levels to report, combined and masked with bitwise operators, as in E_ALL & ~E_DEPRECATED. error_reporting() sets it at runtime and returns the previous level.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-error-configuration",
+            "php-manual-fn-set-error-handler",
+            "php-migration-80-incompatible"
+          ],
+          "notes": "The default error_reporting level is E_ALL; it used to exclude E_NOTICE and E_DEPRECATED."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-error-configuration",
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-error-configuration",
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-error-configuration",
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "deprecated",
+          "evidence_refs": [
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-error-configuration",
+            "php-manual-fn-set-error-handler",
+            "php-migration-84-deprecated"
+          ],
+          "notes": "E_ALL is 30719, without the removed E_STRICT level; the E_STRICT constant and trigger_error() with E_USER_ERROR are deprecated."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-error-configuration",
+            "php-manual-fn-set-error-handler"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-errorfunc-constants",
+        "php-manual-fn-error-reporting",
+        "php-manual-error-configuration",
+        "php-manual-fn-set-error-handler",
+        "php-migration-80-incompatible",
+        "php-migration-84-deprecated"
+      ],
+      "category": "error_handling",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "A masked level is neither displayed nor logged. A custom error handler is still called for it, because error_reporting has no effect on the handler, which checks error_reporting() & $level itself. Named constants are safer than numbers, because the values change as levels are added and removed. The default is E_ALL.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "tool-phpdbg",
+      "name": "phpdbg",
+      "kind": "toolchain",
+      "description": "PHP's own interactive debugger, implemented as a SAPI module so it controls the environment without changing the code. It offers step-through debugging, breakpoints on a function, method, file and line, address, or opcode, and an eval of PHP at a breakpoint.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-phpdbg",
+            "php-image-phpdbg-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-phpdbg",
+            "php-image-phpdbg-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-phpdbg",
+            "php-image-phpdbg-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-phpdbg",
+            "php-image-phpdbg-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-phpdbg",
+            "php-image-phpdbg-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-book-phpdbg",
+            "php-image-phpdbg-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-book-phpdbg",
+        "php-image-phpdbg-8514"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It reads commands from a terminal or a command file: break, run, ev, continue, and quit, for example (observed on PHP 8.5.14 in the pinned image, where phpdbg is installed).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Debugs PHP scripts interactively from the command line."
+    },
+    {
+      "entity_id": "tool-xdebug",
+      "name": "Xdebug",
+      "kind": "toolchain",
+      "description": "A PHP extension for development: step debugging, development helpers, profiling, code coverage, and tracing. It is loaded with zend_extension=xdebug in php.ini, after OPcache when both are used, and php -v and xdebug_info() show that it is loaded. Xdebug 3.5 supports PHP 8.2 to 8.5.",
+      "assertion_status": "observed",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-install",
+            "xdebug-docs-compat",
+            "xdebug-docs-upgrade-guide",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-install",
+            "xdebug-docs-compat",
+            "xdebug-docs-upgrade-guide",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-install",
+            "xdebug-docs-compat",
+            "xdebug-docs-upgrade-guide",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-install",
+            "xdebug-docs-compat",
+            "xdebug-docs-upgrade-guide",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "xdebug-docs-compat",
+        "xdebug-docs-install",
+        "xdebug-docs-upgrade-guide",
+        "xdebug-image-353"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Xdebug 3 replaced Xdebug 2's per-feature switches, such as xdebug.remote_enable, with the single xdebug.mode setting, and moved the default debugging port from 9000 to 9003. It is installed from PECL, and Xdebug's documentation names PIE as PECL's replacement.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Debugs, profiles, and traces PHP code during development."
+    },
+    {
+      "entity_id": "concept-xdebug-modes",
+      "name": "Xdebug modes (xdebug.mode)",
+      "kind": "concept",
+      "description": "xdebug.mode chooses which features Xdebug runs: off, develop (the default), coverage, debug, gcstats, profile, or trace, several separated by commas. It can be set only in php.ini or an ini file such as 99-xdebug.ini, not with ini_set(), .htaccess, or .user.ini.",
+      "assertion_status": "observed",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-settings",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-settings",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-settings",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-settings",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "xdebug-docs-compat",
+        "xdebug-docs-all-settings",
+        "xdebug-image-353"
+      ],
+      "category": "debugging",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The XDEBUG_MODE environment variable overrides the setting for one command, without changing what ini_get('xdebug.mode') reports.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-xdebug-develop-mode",
+      "name": "Xdebug develop mode",
+      "kind": "concept",
+      "description": "Develop mode adds development helpers: var_dump() shows the file and line it was called from, and warnings, notices, and uncaught exceptions are shown with a call stack, because Xdebug replaces PHP's error display.",
+      "assertion_status": "observed",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-develop",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-develop",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-develop",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-develop",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "xdebug-docs-compat",
+        "xdebug-docs-develop",
+        "xdebug-image-353"
+      ],
+      "category": "debugging",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "var_dump() output is limited to 3 levels, 128 children, and 512 bytes of a string by default, set by xdebug.var_display_max_depth, max_children, and max_data.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-xdebug-info",
+      "name": "xdebug_info",
+      "kind": "api",
+      "description": "Shows Xdebug's diagnostic information, or with 'mode' returns the enabled modes as an array, wherever they were set (Xdebug 3.1 and later).",
+      "assertion_status": "observed",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-functions",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-functions",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-functions",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-all-functions",
+            "xdebug-image-353"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "xdebug-docs-compat",
+        "xdebug-docs-all-functions",
+        "xdebug-image-353"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": null,
+      "signature": "xdebug_info(string $category = null)",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-xdebug-step-debugging",
+      "name": "Step debugging with Xdebug",
+      "kind": "concept",
+      "description": "Step debugging pauses running code to walk through it and examine its data, from an IDE or another client that speaks the DBGp protocol. xdebug.mode must include debug. Xdebug connects to the client, not the other way round, at xdebug.client_host and xdebug.client_port, 9003 by default.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "unknown",
+          "evidence_refs": [
+            "xdebug-docs-compat"
+          ],
+          "notes": "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-step-debug",
+            "xdebug-docs-all-settings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-step-debug",
+            "xdebug-docs-all-settings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-step-debug",
+            "xdebug-docs-all-settings"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "xdebug-docs-step-debug",
+            "xdebug-docs-all-settings"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "xdebug-docs-compat",
+        "xdebug-docs-step-debug",
+        "xdebug-docs-all-settings"
+      ],
+      "category": "debugging",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "By default a session starts only when a trigger is present, such as an XDEBUG_SESSION cookie or GET or POST parameter, or the XDEBUG_TRIGGER environment variable; xdebug.start_with_request=yes starts one for every request.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -21550,6 +23405,260 @@
       "verification_status": "inferred",
       "confidence": null,
       "explanation": "HTML entity encoding, which OWASP requires in HTML text, is what htmlspecialchars does."
+    },
+    {
+      "source_id": "semantic-exception-chaining",
+      "target_id": "type-throwable-hierarchy",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-class-exception"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The previous exception is any Throwable."
+    },
+    {
+      "source_id": "concept-reading-stack-traces",
+      "target_id": "semantic-error-display-settings",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-error-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Uncaught exceptions and fatal errors are displayed or logged as the display settings say."
+    },
+    {
+      "source_id": "api-set-exception-handler",
+      "target_id": "feature-exceptions",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-set-exception-handler"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The handler receives exceptions no catch block caught."
+    },
+    {
+      "source_id": "api-error-get-last",
+      "target_id": "api-register-shutdown-function",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-error-get-last",
+        "php-manual-fn-register-shutdown-function"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A shutdown function reads the fatal error that ended the script with error_get_last()."
+    },
+    {
+      "source_id": "syntax-error-control-operator",
+      "target_id": "api-set-error-handler",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-errorcontrol-operator"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A custom error handler is still called for suppressed errors."
+    },
+    {
+      "source_id": "syntax-error-control-operator",
+      "target_id": "api-error-get-last",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-errorcontrol-operator"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "A suppressed message is still available from error_get_last()."
+    },
+    {
+      "source_id": "semantic-error-reporting-levels",
+      "target_id": "semantic-error-display-settings",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-error-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "error_reporting decides which levels display_errors shows."
+    },
+    {
+      "source_id": "api-print-r",
+      "target_id": "api-var-dump",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-print-r"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "print_r(), var_dump(), and var_export() all show private and protected properties; only var_dump shows types."
+    },
+    {
+      "source_id": "api-var-export",
+      "target_id": "api-var-dump",
+      "relationship_type": "alternative_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-var-export"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "var_export() is like var_dump(), except that its output is valid PHP code."
+    },
+    {
+      "source_id": "concept-xdebug-develop-mode",
+      "target_id": "api-var-dump",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "xdebug-docs-develop"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Develop mode overloads var_dump()."
+    },
+    {
+      "source_id": "tool-xdebug",
+      "target_id": "tool-php-ini",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "xdebug-docs-install",
+        "xdebug-docs-all-settings"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Xdebug is loaded and configured, including xdebug.mode, in php.ini."
+    },
+    {
+      "source_id": "concept-xdebug-modes",
+      "target_id": "tool-xdebug",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "xdebug-docs-all-settings"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "xdebug.mode chooses the features Xdebug runs."
+    },
+    {
+      "source_id": "concept-xdebug-step-debugging",
+      "target_id": "concept-xdebug-modes",
+      "relationship_type": "requires",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "xdebug-docs-step-debug"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Step debugging needs debug in xdebug.mode."
     }
   ],
   "changes": [
@@ -24760,6 +26869,204 @@
         "php-migration-81-new-features"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-debug-backtrace-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-debug-backtrace",
+      "change_type": "behavior_changed",
+      "description": "Backtrace frames no longer provide references to the arguments, so they cannot change them.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-debug-backtrace",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php82-var-export-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.2",
+      "affected_entity": "api-var-export",
+      "change_type": "behavior_changed",
+      "description": "Exported class names are fully qualified; the leading backslash used to be omitted.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.2 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.2, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-var-export"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-print-r-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-print-r",
+      "change_type": "modified",
+      "description": "The return type changed from string|bool to string|true.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-manual-fn-print-r"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-error-log-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-error-log",
+      "change_type": "modified",
+      "description": "destination and additional_headers are nullable.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-fn-error-log"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-assert-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-assert",
+      "change_type": "behavior_changed",
+      "description": "A failed assertion throws by default, and a string assertion is no longer evaluated as code.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-assert",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-assert-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-assert",
+      "change_type": "deprecated",
+      "description": "The assert.* ini settings, assert_options(), and the ASSERT_* constants are deprecated.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.3, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-manual-fn-assert",
+        "php-migration-83-deprecated"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-register-shutdown-function-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "api-register-shutdown-function",
+      "change_type": "behavior_changed",
+      "description": "A parameterless exit() inside a shutdown function resets the exit code to 0.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.4 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-register-shutdown-function"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-error-get-last-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "api-error-get-last",
+      "change_type": "modified",
+      "description": "The returned array includes a trace key when a fatal error backtrace is available.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-fn-error-get-last"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-set-exception-handler-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-set-exception-handler",
+      "change_type": "behavior_changed",
+      "description": "The active exception handler is unset while it runs.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.3 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-set-exception-handler"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-error-control-operator-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "syntax-error-control-operator",
+      "change_type": "behavior_changed",
+      "description": "@ no longer silences fatal errors, and error_reporting() in a handler no longer returns 0 for suppressed errors.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-errorcontrol-operator",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-error-reporting-levels-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "semantic-error-reporting-levels",
+      "change_type": "behavior_changed",
+      "description": "The default error_reporting level is E_ALL; it used to exclude E_NOTICE and E_DEPRECATED.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.0 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.0, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-errorfunc-constants",
+        "php-migration-80-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-error-reporting-levels-deprecated",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "semantic-error-reporting-levels",
+      "change_type": "deprecated",
+      "description": "The E_STRICT constant and trigger_error() with E_USER_ERROR are deprecated; E_ALL is 30719.",
+      "technical_impact": "Marks existing usage as deprecated.",
+      "compatibility_impact": "Still works in PHP 8.4, with a deprecation diagnostic unless the guide calls it a soft deprecation.",
+      "migration_relevance": "Replace the deprecated usage before a later release removes it.",
+      "evidence_refs": [
+        "php-manual-errorfunc-constants",
+        "php-migration-84-deprecated"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -27434,6 +29741,283 @@
         "php-manual-fn-rawurlencode",
         "php-manual-fn-parse-url"
       ]
+    },
+    {
+      "example_id": "example-api-debug-backtrace",
+      "version_id": "8.5",
+      "related_entity": "api-debug-backtrace",
+      "purpose": "See how execution reached a line: each frame names the function and the line it was called from. Trap: frames list the arguments too, so pass DEBUG_BACKTRACE_IGNORE_ARGS when logging, and a limit to keep only the frames needed.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction inner(int $n): void\n{\n    foreach (debug_backtrace() as $i => $frame) {\n        echo \"#$i {$frame['function']}() called on line {$frame['line']}, args \",\n            json_encode($frame['args']), PHP_EOL;\n    }\n    $frames = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);\n    echo count($frames), ' frame, args ', isset($frames[0]['args']) ? 'kept' : 'omitted', PHP_EOL;\n}\n\nfunction outer(): void\n{\n    inner(7);\n}\n\nouter();\n// Output:\n// #0 inner() called on line 16, args [7]\n// #1 outer() called on line 19, args []\n// 1 frame, args omitted\n",
+      "expected_behavior": "The first backtrace lists inner and outer with the lines they were called from and their arguments; the limited one has one frame and no arguments.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-debug-backtrace"
+      ]
+    },
+    {
+      "example_id": "example-semantic-exception-chaining",
+      "version_id": "8.5",
+      "related_entity": "semantic-exception-chaining",
+      "purpose": "Wrap a low-level failure in an exception that says what the code was doing, and keep the original as the previous exception. Trap: throwing a new exception without the previous argument loses the cause.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction loadConfig(string $path): array\n{\n    try {\n        throw new JsonException('Syntax error', 4);\n    } catch (JsonException $e) {\n        throw new RuntimeException(\"Cannot load config $path\", 0, $e);\n    }\n}\n\ntry {\n    loadConfig('app.json');\n} catch (RuntimeException $e) {\n    for ($cause = $e; $cause !== null; $cause = $cause->getPrevious()) {\n        echo get_class($cause), ': ', $cause->getMessage(), PHP_EOL;\n    }\n}\n// Output:\n// RuntimeException: Cannot load config app.json\n// JsonException: Syntax error\n",
+      "expected_behavior": "Following getPrevious() from the outer exception reaches the JsonException that caused it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-exception",
+        "php-manual-exception-getprevious"
+      ]
+    },
+    {
+      "example_id": "example-concept-reading-stack-traces",
+      "version_id": "8.5",
+      "related_entity": "concept-reading-stack-traces",
+      "purpose": "Read where an exception was created and how execution got there. Trap: getLine() is the line where the exception was created, which can be far from the real cause; the trace's frames, newest first, show the calls that led there.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction parsePrice(string $text): int\n{\n    if (!is_numeric($text)) {\n        throw new InvalidArgumentException(\"Not a price: '$text'\");\n    }\n    return (int) round((float) $text * 100);\n}\n\nfunction total(array $lines): int\n{\n    return array_sum(array_map(fn (array $line): int => parsePrice($line['price']), $lines));\n}\n\ntry {\n    total([['price' => '1.50'], ['price' => '2,00']]);\n} catch (InvalidArgumentException $e) {\n    echo $e->getMessage(), ' at line ', $e->getLine(), PHP_EOL;\n    echo str_replace(__FILE__, 'example.php', $e->getTraceAsString()), PHP_EOL;\n}\n// Output:\n// Not a price: '2,00' at line 7\n// #0 example.php(14): parsePrice('2,00')\n// #1 [internal function]: {closure:total():14}(Array)\n// #2 example.php(14): array_map(Object(Closure), Array)\n// #3 example.php(18): total(Array)\n// #4 {main}\n",
+      "expected_behavior": "The message and line point into parsePrice; the trace shows the closure inside total, called by array_map, called from the main script.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-class-exception",
+        "php-manual-exception-gettraceasstring"
+      ]
+    },
+    {
+      "example_id": "example-api-var-dump",
+      "version_id": "8.5",
+      "related_entity": "api-var-dump",
+      "purpose": "Inspect a value with its type. Trap: echo and print_r show false, null, and '' alike, while var_dump shows each type, and a string's length.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$row = ['id' => 7, 'price' => 1.5, 'paid' => false, 'note' => null, 'code' => ''];\nvar_dump($row);\necho '[', $row['paid'], '][', $row['note'], '][', $row['code'], ']', PHP_EOL;\n// Output:\n// array(5) {\n//   [\"id\"]=>\n//   int(7)\n//   [\"price\"]=>\n//   float(1.5)\n//   [\"paid\"]=>\n//   bool(false)\n//   [\"note\"]=>\n//   NULL\n//   [\"code\"]=>\n//   string(0) \"\"\n// }\n// [][][]\n",
+      "expected_behavior": "var_dump shows the type of every element; echo prints false, null, and the empty string all as nothing.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-var-dump"
+      ]
+    },
+    {
+      "example_id": "example-api-var-export",
+      "version_id": "8.5",
+      "related_entity": "api-var-export",
+      "purpose": "Print a value as PHP code, for example to paste it into a test. Trap: since PHP 8.2 class names are fully qualified; objects other than stdClass come back through __set_state, which the class must implement to be loaded again.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nnamespace App;\n\nfinal class Point\n{\n    public function __construct(public int $x = 1, public int $y = 2) {}\n}\n\nvar_export(['a' => true, 'b' => null]);\necho PHP_EOL;\n$code = var_export(new Point(), true);\necho $code, PHP_EOL;\necho var_export((object) ['k' => 'v'], true), PHP_EOL;\n// Output:\n// array (\n//   'a' => true,\n//   'b' => NULL,\n// )\n// \\App\\Point::__set_state(array(\n//    'x' => 1,\n//    'y' => 2,\n// ))\n// (object) array(\n//    'k' => 'v',\n// )\n",
+      "expected_behavior": "The array prints as an array literal; the object as a fully qualified __set_state call; stdClass as an array cast to an object.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-var-export"
+      ]
+    },
+    {
+      "example_id": "example-api-print-r",
+      "version_id": "8.5",
+      "related_entity": "api-print-r",
+      "purpose": "Print a value in a readable form, or with true, get it as a string. Trap: without true it prints and returns true, so error_log(print_r($data)) prints the data and logs \"1\".",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$data = ['user' => 'ana', 'roles' => ['admin']];\n$returned = print_r($data);\nvar_dump($returned);\n$text = print_r($data, true);\necho strlen($text) > 0 ? 'captured ' . strlen($text) . ' bytes' : 'empty', PHP_EOL;\n// Output:\n// Array\n// (\n//     [user] => ana\n//     [roles] => Array\n//         (\n//             [0] => admin\n//         )\n//\n// )\n// bool(true)\n// captured 95 bytes\n",
+      "expected_behavior": "print_r prints the array and returns true; with true it prints nothing and returns the text instead.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-print-r"
+      ]
+    },
+    {
+      "example_id": "example-api-error-log",
+      "version_id": "8.5",
+      "related_entity": "api-error-log",
+      "purpose": "Write a diagnostic to the log rather than the page. With the default message type the message goes where the error_log setting points, with a time stamp and a newline; type 3 appends to a named file exactly as given.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$log = sys_get_temp_dir() . '/app-' . getmypid() . '.log';\nini_set('error_log', $log);\nerror_log('payment failed: order 42');\nerror_log(\"raw line\\n\", 3, $log);\necho preg_replace('/^\\[[^\\]]+\\] /m', '[time] ', file_get_contents($log));\nunlink($log);\n// Output:\n// [time] payment failed: order 42\n// raw line\n",
+      "expected_behavior": "The default type adds a time stamp and a newline; type 3 appends the message exactly as given.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-error-log",
+        "php-manual-error-configuration"
+      ]
+    },
+    {
+      "example_id": "example-api-assert",
+      "version_id": "8.5",
+      "related_entity": "api-assert",
+      "purpose": "State what must be true while developing; a failed assertion throws AssertionError when zend.assertions is 1. Trap: production sets zend.assertions to -1 and the check is not even compiled, so never use assert() to validate input.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction average(array $values): float\n{\n    assert($values !== [], 'average() needs at least one value');\n    return array_sum($values) / count($values);\n}\n\necho 'zend.assertions = ', ini_get('zend.assertions'), PHP_EOL;\necho average([2, 4]), PHP_EOL;\ntry {\n    average([]);\n} catch (AssertionError $e) {\n    echo get_class($e), ': ', $e->getMessage(), PHP_EOL;\n}\n// Output:\n// zend.assertions = 1\n// 3\n// AssertionError: average() needs at least one value\n",
+      "expected_behavior": "With zend.assertions 1 the failed assertion throws AssertionError with the given description.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-assert"
+      ]
+    },
+    {
+      "example_id": "example-api-register-shutdown-function",
+      "version_id": "8.5",
+      "related_entity": "api-register-shutdown-function",
+      "purpose": "Run code after the script ends, in the order registered, even after exit(). Trap: calling exit() inside a shutdown function stops the ones registered after it.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nregister_shutdown_function(function (): void {\n    echo 'first shutdown function', PHP_EOL;\n});\nregister_shutdown_function(function (string $name): void {\n    echo \"second, with argument $name\", PHP_EOL;\n}, 'cleanup');\n\necho 'script ends with exit()', PHP_EOL;\nexit();\necho 'never printed', PHP_EOL;\n// Output:\n// script ends with exit()\n// first shutdown function\n// second, with argument cleanup\n",
+      "expected_behavior": "After exit() both shutdown functions run, in the order they were registered, the second with its extra argument.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-register-shutdown-function"
+      ]
+    },
+    {
+      "example_id": "example-api-error-get-last",
+      "version_id": "8.5",
+      "related_entity": "api-error-get-last",
+      "purpose": "Find out, in a shutdown function, which fatal error ended the script: try/catch cannot catch a fatal error, but error_get_last() still describes it, and since PHP 8.5 includes its backtrace. The failing script runs in a child process because a fatal error ends PHP with exit status 255.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$child = sys_get_temp_dir() . '/fatal-' . getmypid() . '.php';\nfile_put_contents($child, <<<'PHP'\n<?php\nregister_shutdown_function(function (): void {\n    $error = error_get_last();\n    if ($error !== null && $error['type'] === E_ERROR) {\n        echo 'logged: ', $error['message'], PHP_EOL;\n        foreach ($error['trace'] ?? [] as $frame) {\n            echo '  in ', $frame['function'], '()', PHP_EOL;\n        }\n    }\n});\nset_time_limit(1);\nfunction spin(): void { while (true) {} }\nfunction work(): void { spin(); }\nwork();\nPHP);\nexec(escapeshellarg(PHP_BINARY) . ' -d display_errors=0 ' . escapeshellarg($child), $lines, $status);\nunlink($child);\necho implode(PHP_EOL, $lines), PHP_EOL, \"exit status $status\", PHP_EOL;\n// Output:\n// logged: Maximum execution time of 1 second exceeded\n//   in spin()\n//   in work()\n// exit status 255\n",
+      "expected_behavior": "The shutdown function reads the fatal error and its backtrace from error_get_last(); the child process exits with status 255.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-error-get-last",
+        "php-manual-fn-register-shutdown-function"
+      ]
+    },
+    {
+      "example_id": "example-api-set-exception-handler",
+      "version_id": "8.5",
+      "related_entity": "api-set-exception-handler",
+      "purpose": "Give uncaught exceptions a last-resort handler, for example to log them; execution stops after it runs. Trap: a handler that only prints a friendly message hides the type, message, and trace unless it logs them.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nset_exception_handler(function (Throwable $e): void {\n    echo 'uncaught ', get_class($e), ': ', $e->getMessage(), ' (line ', $e->getLine(), ')', PHP_EOL;\n});\n\necho 'before', PHP_EOL;\nthrow new LogicException('state not initialised');\necho 'never printed', PHP_EOL;\n// Output:\n// before\n// uncaught LogicException: state not initialised (line 9)\n",
+      "expected_behavior": "The handler receives the uncaught exception, and the script stops after it returns.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-set-exception-handler"
+      ]
+    },
+    {
+      "example_id": "example-syntax-error-control-operator",
+      "version_id": "8.5",
+      "related_entity": "syntax-error-control-operator",
+      "purpose": "See what @ hides and what it does not. Trap: the warning is still recorded in error_get_last() and still reaches a custom error handler, where error_reporting() returns 4437, the fatal levels, instead of the real setting.",
+      "code": "<?php\ndeclare(strict_types=1);\n\n$contents = @file_get_contents('/no/such/file');\nvar_dump($contents);\necho error_get_last()['message'], PHP_EOL;\n\nset_error_handler(function (int $level, string $message): bool {\n    echo 'handler still called, error_reporting() = ', error_reporting(), PHP_EOL;\n    return true;\n});\n@file_get_contents('/no/such/file');\n// Output:\n// bool(false)\n// file_get_contents(/no/such/file): Failed to open stream: No such file or directory\n// handler still called, error_reporting() = 4437\n",
+      "expected_behavior": "@ suppresses the warning's display, but the message remains in error_get_last() and the custom handler still runs.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-errorcontrol-operator"
+      ]
+    },
+    {
+      "example_id": "example-semantic-error-reporting-levels",
+      "version_id": "8.5",
+      "related_entity": "semantic-error-reporting-levels",
+      "purpose": "Choose which diagnostics are reported with a bitmask of E_* constants. Trap: a masked level is not reported at all, so a bootstrap that masks warnings hides the warning that explains a bug.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nerror_reporting(E_ALL);\necho 'E_ALL = ', E_ALL, PHP_EOL;\n$previous = error_reporting(E_ALL & ~E_WARNING);\necho 'previous level ', $previous, ', now ', error_reporting(), PHP_EOL;\n$items = [];\n$value = $items['missing'];\necho 'masked: [', $value, ']', PHP_EOL;\nerror_reporting(E_ALL);\n$value = $items['missing'];\necho 'reported: [', $value, ']', PHP_EOL;\n// Output:\n// E_ALL = 30719\n// previous level 30719, now 30717\n// masked: []\n// Warning: Undefined array key \"missing\"\n// reported: []\n",
+      "expected_behavior": "With E_WARNING masked the undefined key is not reported; after restoring E_ALL the same access warns.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-errorfunc-constants",
+        "php-manual-fn-error-reporting"
+      ]
+    },
+    {
+      "example_id": "example-concept-xdebug-modes",
+      "version_id": "8.5",
+      "related_entity": "concept-xdebug-modes",
+      "purpose": "Check which Xdebug features are on: xdebug.mode, develop by default. Trap: the mode can only be set in php.ini or with the XDEBUG_MODE environment variable, so ini_set() cannot change it.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho 'xdebug.mode = ', ini_get('xdebug.mode'), PHP_EOL;\necho 'ini_set() returned ', var_export(ini_set('xdebug.mode', 'debug'), true), PHP_EOL;\necho 'still ', ini_get('xdebug.mode'), PHP_EOL;\n// Output:\n// xdebug.mode = develop\n// ini_set() returned false\n// still develop\n",
+      "expected_behavior": "With no setting the mode is develop, and ini_set() cannot change it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_xdebug_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "xdebug-image-353",
+        "xdebug-docs-all-settings"
+      ]
+    },
+    {
+      "example_id": "example-concept-xdebug-develop-mode",
+      "version_id": "8.5",
+      "related_entity": "concept-xdebug-develop-mode",
+      "purpose": "See develop mode's var_dump: it prefixes each dump with the file and line it came from, which helps find stray debugging output.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(['id' => 7]);\n// Output:\n// /work/examples/concept-xdebug-develop-mode.php:4:\n// array(1) {\n//   'id' =>\n//   int(7)\n// }\n",
+      "expected_behavior": "The dump starts with the file and line of the var_dump call, and keys are shown in single quotes.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_xdebug_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "xdebug-image-353",
+        "xdebug-docs-develop"
+      ]
+    },
+    {
+      "example_id": "example-api-xdebug-info",
+      "version_id": "8.5",
+      "related_entity": "api-xdebug-info",
+      "purpose": "Ask Xdebug which modes are enabled, from code, for example in a health check.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho 'Xdebug ', phpversion('xdebug'), PHP_EOL;\necho 'modes: ', implode(',', xdebug_info('mode')), PHP_EOL;\n// Output:\n// Xdebug 3.5.3\n// modes: develop\n",
+      "expected_behavior": "xdebug_info('mode') returns the enabled modes as an array.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_xdebug_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "xdebug-image-353",
+        "xdebug-docs-all-functions"
+      ]
     }
   ],
   "conflicts": [],
@@ -27497,12 +30081,12 @@
       {
         "area_id": "toolchains",
         "status": "partially_represented",
-        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm as their own documentation describes them, with the releases that support each PHP version as stated on 2026-12-23. Other tools, such as PHP_CodeSniffer, PHP-CS-Fixer, Rector, Pest, Infection, Xdebug, and PCOV, are not modeled."
+        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm as their own documentation describes them, with the releases that support each PHP version as stated on 2026-12-23. Other tools, such as PHP_CodeSniffer, PHP-CS-Fixer, Rector, Pest, Infection, and PCOV, are not modeled. phpdbg, PHP's bundled debugger, from the PHP Manual and a scripted session in the pinned image; Xdebug 3.5, observed in a test-only image (Xdebug 3.5.3 on PHP 8.5.14) and cited from xdebug.org, retrieved on 2026-12-28. Xdebug's profiler, function tracing, code coverage, and flame graphs are not modeled."
       },
       {
         "area_id": "concepts_and_relationships",
         "status": "partially_represented",
-        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded. Security concepts from the PHP Manual's Security chapter, Sessions and Security, and Handling file uploads, retrieved on 2026-12-28; cross-site request forgery, login protection, and output encoding by context, which the manual does not cover, rest on the OWASP Cheat Sheet Series (CC BY-SA 4.0), a secondary source, and are marked inferred."
+        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded. Security concepts from the PHP Manual's Security chapter, Sessions and Security, and Handling file uploads, retrieved on 2026-12-28; cross-site request forgery, login protection, and output encoding by context, which the manual does not cover, rest on the OWASP Cheat Sheet Series (CC BY-SA 4.0), a secondary source, and are marked inferred. Debugging concepts from the PHP Manual's error handling, exception, and variable handling pages, retrieved on 2026-12-28, and Xdebug's modes, develop mode, and step debugging."
       },
       {
         "area_id": "evidence",
@@ -27529,7 +30113,8 @@
       "Content hashes and publication dates were not exposed by the retrieval interface.",
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
-      "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously."
+      "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
+      "Xdebug facts a run can show rest on Xdebug 3.5.3 observed on PHP 8.5.14 in a test-only image and cite xdebug.org, retrieved on 2026-12-28; xdebug.org states its contents are all rights reserved, so facts are paraphrased and nothing is quoted or copied. Step debugging rests on xdebug.org alone, because a test cannot be a debugging client."
     ]
   }
 }
