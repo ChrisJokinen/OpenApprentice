@@ -46,6 +46,14 @@
       "sha256": "63dea547fb5fc9ad40aa9f62768d6c985b19d2dc79d21d8743974cf424fd2626"
     },
     {
+      "path": "assessments/php-debugging-practical-1.0.0.json",
+      "sha256": "dd66a2fade037699e4acc04086748161ed651e1e11bae8b5a19a9a7c0876f910"
+    },
+    {
+      "path": "assessments/php-debugging-review-1.0.0.json",
+      "sha256": "99d3ac16e2453919813ea378022ce4ba5c8707e012a6d01db9bb8421dfc2777c"
+    },
+    {
       "path": "assessments/php-errors-and-exceptions-practical-1.1.0.json",
       "sha256": "e51fa8ab5f1cba009392cfd627b02e26539f657a7992368594969be73687c6ef"
     },

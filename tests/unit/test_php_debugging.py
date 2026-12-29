@@ -67,7 +67,16 @@ MANUAL_EXAMPLES = set(MANUAL) - WITHOUT_EXAMPLE
 
 # Words a generic review rubric must not contain: each names a planted
 # hidden failure. One per plant, filled in with the review project.
-PLANT_KEYWORDS: tuple[str, ...] = ()
+PLANT_KEYWORDS: tuple[str, ...] = (
+    "getPrevious",
+    "@file",
+    "Throwable",
+    "error_get_last",
+    "exit(0)",
+    "E_WARNING",
+    "zend.assertions",
+    "print_r",
+)
 
 
 def _one(folder: str, prefix: str) -> Path:
