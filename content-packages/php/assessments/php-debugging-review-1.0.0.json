@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-debugging-review",
+  "version": "1.0.0",
+  "name": "Debugging: reviewing code that hides its own failures",
+  "description": "Review a short nightly import for code that hides its own failures, report each with its location, what it hides, its cost, and its fix, fix the import, and show in a test that each failure is now visible.",
+  "assessment_types": [
+    "code_review",
+    "debugging"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Copy the project given in the findings task into it: the three classes under `src/`.",
+    "Review the project and record your findings.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: one test for each of your findings, which shows that the failure is now visible, so the test fails on the project as given and passes on your fix. To read what the code logs, point `error_log` at a file under `sys_get_temp_dir()` with `ini_set()`. A failure that ends the process, such as a fatal error or an uncaught exception, cannot be shown inside the test's own process: write a short script under `sys_get_temp_dir()` that requires `vendor/autoload.php` and calls `Bootstrap::boot()`, run it with `exec()` and `PHP_BINARY`, and check its exit status and its error log. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Before you fix anything, run the tests against the project as given and keep the PHPUnit result: each reproduction test should fail.",
+    "Fix every finding, keeping the behaviour that works, then run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result.",
+    "You may use a debugger, such as Xdebug or phpdbg, on your own machine. Neither is needed."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the findings, the fixes, or the tests.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result for the fixed project",
+    "The PHPUnit result of the tests run against the project as given",
+    "The findings"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-debugging",
+        "dimensions": [
+          "understanding",
+          "recognition",
+          "troubleshooting"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-api-var-dump",
+      "objective-api-print-r",
+      "objective-concept-reading-stack-traces",
+      "objective-api-var-export",
+      "objective-semantic-exception-chaining",
+      "objective-api-debug-backtrace",
+      "objective-api-error-log",
+      "objective-semantic-error-reporting-levels",
+      "objective-syntax-error-control-operator",
+      "objective-api-assert",
+      "objective-tool-xdebug",
+      "objective-concept-xdebug-modes",
+      "objective-concept-xdebug-develop-mode",
+      "objective-api-xdebug-info",
+      "objective-api-set-exception-handler",
+      "objective-api-register-shutdown-function",
+      "objective-tool-phpdbg",
+      "objective-concept-xdebug-step-debugging",
+      "objective-api-error-get-last"
+    ],
+    "tasks": [
+      {
+        "task_id": "findings",
+        "description": "Review this project as you would a colleague's pull request. `bin/import.php`, not shown, is run by cron every night: it calls `Bootstrap::boot()`, then `Importer::importFile()` with the bank's export. Production runs with `display_errors` off, `log_errors` on, and `zend.assertions` set to -1, and the error log is the only place anyone looks when an import goes wrong. For each place where the code hides a failure, record one finding: the file and line, what it hides, what that costs when the failure happens, and the fix. Report only code that hides a failure: code that reports its failure is not a finding, even if it catches an exception.\n\n`src/Bootstrap.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Bootstrap\n{\n    /** The error levels the import reports. */\n    public static function errorLevel(): int\n    {\n        return E_ALL & ~E_WARNING & ~E_DEPRECATED;\n    }\n\n    /**\n     * Called first by bin/import.php, which cron runs every night. The lock\n     * file stops a second import from starting while one is running.\n     */\n    public static function boot(string $lockFile): void\n    {\n        error_reporting(self::errorLevel());\n        set_exception_handler([self::class, 'onException']);\n        register_shutdown_function([self::class, 'onShutdown'], $lockFile);\n        touch($lockFile);\n    }\n\n    public static function onException(\\Throwable $exception): void\n    {\n        echo \"The import could not finish.\\n\";\n        exit(0);\n    }\n\n    public static function onShutdown(string $lockFile): void\n    {\n        if (is_file($lockFile)) {\n            unlink($lockFile);\n        }\n        error_log('import finished');\n    }\n}\n```\n\n`src/Rates.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Rates\n{\n    /**\n     * Parses the exchange rates the bank publishes each morning, such as\n     * {\"EUR\": 0.92, \"GBP\": 0.79}. Returns null when they cannot be used, so\n     * the import keeps yesterday's rates.\n     *\n     * @return array<string, float>|null\n     */\n    public static function parse(string $json): ?array\n    {\n        try {\n            $rates = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\n\n            return array_map(static fn (int|float $rate): float => (float) $rate, $rates);\n        } catch (\\Throwable) {\n            return null;\n        }\n    }\n\n    /** @param array<string, float> $rates */\n    public static function toUsdCents(int $cents, string $currency, array $rates): int\n    {\n        if ($currency === 'USD') {\n            return $cents;\n        }\n        if (!isset($rates[$currency])) {\n            throw new \\DomainException(\"no rate for $currency\");\n        }\n\n        return (int) round($cents / $rates[$currency]);\n    }\n}\n```\n\n`src/Importer.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nfinal class Importer\n{\n    /** @param array<string, float> $rates */\n    public function __construct(private \\PDO $db, private array $rates)\n    {\n        $this->db->exec(\n            'CREATE TABLE IF NOT EXISTS payments ('\n            . 'id INTEGER PRIMARY KEY, reference TEXT NOT NULL UNIQUE, '\n            . 'usd_cents INTEGER NOT NULL)'\n        );\n    }\n\n    /**\n     * Imports the bank's export, one JSON object per line, such as\n     * {\"reference\": \"A1\", \"cents\": 1250, \"currency\": \"EUR\"}, and returns the\n     * number of payments imported.\n     */\n    public function importFile(string $path): int\n    {\n        $lines = @file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);\n        $count = 0;\n        foreach ($lines ?: [] as $index => $line) {\n            $this->importLine($line, $index + 1);\n            $count++;\n        }\n\n        return $count;\n    }\n\n    public function importLine(string $line, int $number): void\n    {\n        try {\n            $row = json_decode($line, true, flags: JSON_THROW_ON_ERROR);\n        } catch (\\JsonException) {\n            throw new \\RuntimeException(\"line $number is not valid JSON\");\n        }\n        assert(is_int($row['cents'] ?? null) && $row['cents'] > 0, \"line $number needs positive cents\");\n        $this->log(\"importing line $number\", $row);\n        $cents = Rates::toUsdCents($row['cents'], (string) ($row['currency'] ?? 'USD'), $this->rates);\n        $this->save((string) $row['reference'], $cents, $number);\n    }\n\n    public function total(): int\n    {\n        return (int) $this->db->query('SELECT COALESCE(SUM(usd_cents), 0) FROM payments')->fetchColumn();\n    }\n\n    private function save(string $reference, int $cents, int $number): void\n    {\n        try {\n            $this->db\n                ->prepare('INSERT INTO payments (reference, usd_cents) VALUES (?, ?)')\n                ->execute([$reference, $cents]);\n        } catch (\\PDOException $exception) {\n            error_log(\"line $number could not be saved: \" . $exception->getMessage());\n            throw new \\RuntimeException(\"line $number could not be saved\", 0, $exception);\n        }\n    }\n\n    /** @param array<string, mixed> $context */\n    private function log(string $message, array $context): void\n    {\n        error_log($message . ' ' . print_r($context));\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "fix",
+        "description": "Fix every finding in your copy of the project, keeping the behaviour that works.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "reproduce",
+        "description": "For each finding, add a PHPUnit test that shows the failure is now visible. Each test fails on the project as given and passes on your fix.",
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "findings",
+        "description": "One finding per hidden failure: the file and line, what it hides, what it costs, and the fix.",
+        "accepted_kinds": [
+          "code_review_finding"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "given-run",
+        "description": "The PHPUnit result of the learner's tests run against the project as given.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "findings",
+        "title": "Finds the hidden failures",
+        "description": "The findings name every place the project hides a failure, and nothing else.",
+        "measures": "Recognizing code that hides its failures, and code that reports them, in an unfamiliar project.",
+        "rationale": "A reviewer who misses a hidden failure, or reports code that is fine, cannot be relied on to review.",
+        "competency_id": "php-debugging",
+        "dimension": "recognition",
+        "observable_indicators": [
+          "Reports every place the project hides a failure, each with its file and line.",
+          "Reports no code that makes its failure visible as a finding."
+        ],
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "cost",
+        "title": "Explains what each hides and costs",
+        "description": "Each finding states what failure is hidden, what that costs, and a fix that makes it visible.",
+        "measures": "Understanding how each pattern hides a failure and what an operator then misses.",
+        "rationale": "Naming a pattern without what it hides does not show why it matters or that the fix is enough.",
+        "competency_id": "php-debugging",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Each finding states which failure is hidden and how it would otherwise have been seen.",
+          "Each finding states what the hidden failure costs, such as missing data or a failed run reported as a success.",
+          "Each fix makes the failure visible, with its cause, rather than only quieter."
+        ],
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "fixes",
+        "title": "Fixes the project",
+        "description": "The fixed project reports every failure the findings name and keeps its other behaviour.",
+        "measures": "Correcting code that hides failures without breaking it.",
+        "rationale": "A finding is only useful when it can be fixed safely.",
+        "competency_id": "php-debugging",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "The fixed project keeps the behaviour that worked.",
+          "PHPUnit passes on the fixed project."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "reproductions",
+        "title": "Shows each failure is now visible",
+        "description": "Each finding has a test that fails on the project as given and passes on the fix.",
+        "measures": "Proving that a hidden failure is now reported with a repeatable test.",
+        "rationale": "A test that fails on the given project shows the failure was hidden; passing on the fix shows it is now seen.",
+        "competency_id": "php-debugging",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "There is one test per finding.",
+          "Every such test fails on the project as given and passes on the fix."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "findings",
+        "cost",
+        "fixes",
+        "reproductions"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": true,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The given-run is the learner's own PHPUnit run against the project as given: the engine runs PHPUnit only on the submission, so whether a test failed before the fix is the learner's claim, which the rubric checks by reading the given-run beside the test.",
+      "There is no separate explanation task: each finding's account of what it hides and costs stands in for one, and the human review judges it.",
+      "Neither debugging assessment needs Xdebug or phpdbg, and the sandbox has neither: a learner may use either on their own machine, can pass without a debugger, and the curriculum's Xdebug and phpdbg objectives are not exercised.",
+      "The answer key is in docs/reviews/php-debugging-assessments-0.13.0.md, in the open repository, so a learner can read it; the human review, not the key's secrecy, is what makes the result count."
+    ],
+    "human_review_reason": "No test can judge whether the findings are correct and complete: a reviewer compares them, and the tests, with the answer key in docs/reviews/php-debugging-assessments-0.13.0.md."
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-28T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-030 (FEATURE-057) with AI assistance (Claude), against php-8-5-competencies 1.4.0 and php-8-5-curriculum 0.5.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, each of its reproduction tests failed on the project as given and passed on the fixed project; no solution is shipped. Pending maintainer review in docs/reviews/php-debugging-assessments-0.13.0.md.",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

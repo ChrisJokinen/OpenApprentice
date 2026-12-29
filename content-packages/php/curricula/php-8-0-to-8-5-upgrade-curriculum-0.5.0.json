@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-0-to-8-5-upgrade-curriculum",
   "name": "PHP 8.0 to 8.5 upgrade curriculum",
-  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, and 2026-12-28), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.4.0",
+  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, and twice on 2026-12-28), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.5.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,21 +21,22 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.12.0",
-    "fingerprint": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804",
-    "snapshot_ref": "sha256:1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804"
+    "metadata_version": "0.13.0",
+    "fingerprint": "sha256:819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee",
+    "snapshot_ref": "sha256:819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
     "created_at": "2026-12-23T00:00:00+00:00",
     "updated_at": "2026-12-28T00:00:00Z",
-    "previous_version": "0.3.0",
+    "previous_version": "0.4.0",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
-    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/)."
+    "Security facts marked inferred are paraphrased from, and cite, the OWASP Cheat Sheet Series (https://cheatsheetseries.owasp.org/), an OWASP Foundation project distributed under the Creative Commons Attribution-ShareAlike 4.0 License (https://creativecommons.org/licenses/by-sa/4.0/).",
+    "Xdebug facts are paraphrased from, and cite, the Xdebug documentation at https://xdebug.org/docs/, copyright 2002-2026 Derick Rethans, all rights reserved; no text or example is copied, and every Xdebug fact a run can show is also our own observation of Xdebug 3.5.3."
   ],
   "objectives": [
     {
@@ -2205,6 +2206,173 @@
       ],
       "prerequisites": [],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-var-export",
+      "title": "var_export",
+      "outcome": "Export a value as PHP code with var_export(), for example to turn observed data into a test fixture.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-var-export",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-var-export",
+            "php-migration-82-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-print-r",
+      "title": "print_r",
+      "outcome": "Print a value with print_r(), capture it with print_r(..., true), and explain why error_log(print_r($x)) logs 1.",
+      "proficiency_level": "beginner",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-print-r",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-print-r"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-assert",
+      "title": "assert",
+      "outcome": "State development-time expectations with assert(), and explain why input validation must not depend on assertions.",
+      "proficiency_level": "intermediate",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-assert",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-assert",
+            "php-migration-80-incompatible",
+            "php-migration-83-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-register-shutdown-function",
+      "title": "register_shutdown_function",
+      "outcome": "Register shutdown functions for final cleanup and reporting, and predict the order they run in.",
+      "proficiency_level": "advanced",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-register-shutdown-function",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-register-shutdown-function"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-set-exception-handler"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-error-get-last",
+      "title": "error_get_last",
+      "outcome": "Diagnose an unfamiliar production failure that ends in a fatal error: record it with a shutdown function and error_get_last(), read its backtrace, and trace it to the root cause.",
+      "proficiency_level": "professional",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-error-get-last",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-error-get-last"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-api-register-shutdown-function"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-set-exception-handler",
+      "title": "set_exception_handler",
+      "outcome": "Install a last-resort exception handler that logs the exception, its causes, and its trace.",
+      "proficiency_level": "advanced",
+      "dimension": "practical_implementation",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-set-exception-handler",
+          "entity_kind": "api",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-set-exception-handler",
+            "php-migration-85-new-functions"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-error-reporting-levels",
+      "title": "Error reporting levels",
+      "outcome": "Choose error_reporting levels with E_* constants, and recognize a mask that hides the warning explaining a bug.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-error-reporting-levels",
+          "entity_kind": "semantic",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-error-configuration",
+            "php-manual-errorfunc-constants",
+            "php-manual-fn-error-reporting",
+            "php-manual-fn-set-error-handler",
+            "php-migration-80-incompatible",
+            "php-migration-84-deprecated"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -2230,6 +2398,7 @@
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
         "objective-semantic-error-display-settings",
+        "objective-semantic-error-reporting-levels",
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2298,10 +2467,12 @@
         "objective-api-array-is-list",
         "objective-api-array-key-exists",
         "objective-api-array-last",
+        "objective-api-assert",
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
         "objective-api-datetimezone",
+        "objective-api-error-get-last",
         "objective-api-filter-var",
         "objective-api-hash",
         "objective-api-htmlspecialchars",
@@ -2311,15 +2482,19 @@
         "objective-api-mb-strlen",
         "objective-api-password-hash",
         "objective-api-pdo",
+        "objective-api-print-r",
         "objective-api-random-int",
         "objective-api-random-randomizer",
+        "objective-api-register-shutdown-function",
         "objective-api-round",
+        "objective-api-set-exception-handler",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-api-sprintf",
         "objective-api-unserialize",
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
+        "objective-api-var-export",
         "objective-stdlib-date",
         "objective-stdlib-pcre",
         "objective-stdlib-pdo",
@@ -2384,6 +2559,7 @@
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
         "objective-semantic-error-display-settings",
+        "objective-semantic-error-reporting-levels",
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2402,6 +2578,7 @@
         "objective-semantic-engine-errors-in-8-0",
         "objective-semantic-equality-identity",
         "objective-semantic-error-display-settings",
+        "objective-semantic-error-reporting-levels",
         "objective-semantic-integer-float-limits",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
@@ -2420,6 +2597,9 @@
         "https://www.php.net/manual/en/closure.bind.php",
         "https://www.php.net/manual/en/control-structures.foreach.php",
         "https://www.php.net/manual/en/errorfunc.configuration.php",
+        "https://www.php.net/manual/en/errorfunc.constants.php",
+        "https://www.php.net/manual/en/function.error-reporting.php",
+        "https://www.php.net/manual/en/function.set-error-handler.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
@@ -2625,10 +2805,12 @@
         "objective-api-array-is-list",
         "objective-api-array-key-exists",
         "objective-api-array-last",
+        "objective-api-assert",
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
         "objective-api-datetimezone",
+        "objective-api-error-get-last",
         "objective-api-filter-var",
         "objective-api-hash",
         "objective-api-htmlspecialchars",
@@ -2638,15 +2820,19 @@
         "objective-api-mb-strlen",
         "objective-api-password-hash",
         "objective-api-pdo",
+        "objective-api-print-r",
         "objective-api-random-int",
         "objective-api-random-randomizer",
+        "objective-api-register-shutdown-function",
         "objective-api-round",
+        "objective-api-set-exception-handler",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-api-sprintf",
         "objective-api-unserialize",
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
+        "objective-api-var-export",
         "objective-stdlib-date",
         "objective-stdlib-pcre",
         "objective-stdlib-pdo",
@@ -2659,10 +2845,12 @@
         "objective-api-array-is-list",
         "objective-api-array-key-exists",
         "objective-api-array-last",
+        "objective-api-assert",
         "objective-api-dateinterval",
         "objective-api-datetime",
         "objective-api-datetimeimmutable",
         "objective-api-datetimezone",
+        "objective-api-error-get-last",
         "objective-api-filter-var",
         "objective-api-hash",
         "objective-api-htmlspecialchars",
@@ -2672,15 +2860,19 @@
         "objective-api-mb-strlen",
         "objective-api-password-hash",
         "objective-api-pdo",
+        "objective-api-print-r",
         "objective-api-random-int",
         "objective-api-random-randomizer",
+        "objective-api-register-shutdown-function",
         "objective-api-round",
+        "objective-api-set-exception-handler",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-api-sprintf",
         "objective-api-unserialize",
         "objective-api-uri-rfc3986-uri",
         "objective-api-usort",
+        "objective-api-var-export",
         "objective-stdlib-date",
         "objective-stdlib-pcre",
         "objective-stdlib-pdo",
@@ -2713,7 +2905,9 @@
         "https://www.php.net/manual/en/function.array-is-list.php",
         "https://www.php.net/manual/en/function.array-key-exists.php",
         "https://www.php.net/manual/en/function.array-last.php",
+        "https://www.php.net/manual/en/function.assert.php",
         "https://www.php.net/manual/en/function.date-default-timezone-get.php",
+        "https://www.php.net/manual/en/function.error-get-last.php",
         "https://www.php.net/manual/en/function.filter-var.php",
         "https://www.php.net/manual/en/function.hash.php",
         "https://www.php.net/manual/en/function.htmlspecialchars.php",
@@ -2724,18 +2918,24 @@
         "https://www.php.net/manual/en/function.mb-str-pad.php",
         "https://www.php.net/manual/en/function.mb-strlen.php",
         "https://www.php.net/manual/en/function.password-hash.php",
+        "https://www.php.net/manual/en/function.print-r.php",
         "https://www.php.net/manual/en/function.random-int.php",
+        "https://www.php.net/manual/en/function.register-shutdown-function.php",
         "https://www.php.net/manual/en/function.round.php",
+        "https://www.php.net/manual/en/function.set-exception-handler.php",
         "https://www.php.net/manual/en/function.sprintf.php",
         "https://www.php.net/manual/en/function.unserialize.php",
         "https://www.php.net/manual/en/function.usort.php",
+        "https://www.php.net/manual/en/function.var-export.php",
         "https://www.php.net/manual/en/migration80.incompatible.php",
         "https://www.php.net/manual/en/migration81.incompatible.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
         "https://www.php.net/manual/en/migration81.new-functions.php",
+        "https://www.php.net/manual/en/migration82.incompatible.php",
         "https://www.php.net/manual/en/migration82.new-features.php",
         "https://www.php.net/manual/en/migration82.new-functions.php",
         "https://www.php.net/manual/en/migration82.other-changes.php",
+        "https://www.php.net/manual/en/migration83.deprecated.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration83.new-functions.php",
         "https://www.php.net/manual/en/migration83.other-changes.php",
@@ -2814,6 +3014,7 @@
         "objective-api-array-key-exists",
         "objective-api-round",
         "objective-semantic-bool-conversion",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -2859,6 +3060,9 @@
         "objective-api-ini-get",
         "objective-concept-session-security",
         "objective-concept-file-uploads",
+        "objective-api-var-export",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -2878,9 +3082,12 @@
         "objective-api-splpriorityqueue",
         "objective-api-random-randomizer",
         "objective-api-uri-rfc3986-uri",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
         "objective-concept-sapi",
         "objective-tool-opcache",
-        "objective-api-unserialize"
+        "objective-api-unserialize",
+        "objective-api-error-get-last"
       ],
       "required_objective_ids": [
         "objective-feature-constants",
@@ -2901,6 +3108,7 @@
         "objective-api-array-key-exists",
         "objective-api-round",
         "objective-semantic-bool-conversion",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-void",
         "objective-type-nullable",
@@ -2946,6 +3154,9 @@
         "objective-api-ini-get",
         "objective-concept-session-security",
         "objective-concept-file-uploads",
+        "objective-api-var-export",
+        "objective-api-assert",
+        "objective-semantic-error-reporting-levels",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -2965,9 +3176,12 @@
         "objective-api-splpriorityqueue",
         "objective-api-random-randomizer",
         "objective-api-uri-rfc3986-uri",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
         "objective-concept-sapi",
         "objective-tool-opcache",
-        "objective-api-unserialize"
+        "objective-api-unserialize",
+        "objective-api-error-get-last"
       ],
       "optional_objective_ids": []
     },
@@ -3087,6 +3301,7 @@
         "objective-api-dateinterval",
         "objective-api-random-int",
         "objective-api-ini-get",
+        "objective-api-var-export",
         "objective-type-intersection",
         "objective-type-dnf",
         "objective-feature-attributes",
@@ -3113,6 +3328,7 @@
         "objective-api-dateinterval",
         "objective-api-random-int",
         "objective-api-ini-get",
+        "objective-api-var-export",
         "objective-type-intersection",
         "objective-type-dnf",
         "objective-feature-attributes",
@@ -3157,11 +3373,13 @@
         "objective-api-mb-strlen",
         "objective-api-mb-str-pad",
         "objective-api-datetimezone",
+        "objective-api-assert",
         "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
         "objective-feature-attributes",
         "objective-feature-override-attribute",
         "objective-api-random-randomizer",
+        "objective-api-set-exception-handler",
         "objective-api-unserialize"
       ],
       "required_objective_ids": [
@@ -3189,11 +3407,13 @@
         "objective-api-mb-strlen",
         "objective-api-mb-str-pad",
         "objective-api-datetimezone",
+        "objective-api-assert",
         "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
         "objective-feature-attributes",
         "objective-feature-override-attribute",
         "objective-api-random-randomizer",
+        "objective-api-set-exception-handler",
         "objective-api-unserialize"
       ],
       "optional_objective_ids": []
@@ -3220,6 +3440,7 @@
         "objective-semantic-equality-identity",
         "objective-feature-default-variadic-parameters",
         "objective-api-round",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-nullable",
         "objective-feature-closures",
@@ -3233,12 +3454,15 @@
         "objective-api-datetime",
         "objective-api-pdo",
         "objective-concept-session-security",
+        "objective-semantic-error-reporting-levels",
         "objective-feature-asymmetric-visibility",
         "objective-feature-property-hooks",
         "objective-semantic-engine-errors-in-8-0",
         "objective-feature-attributes",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
         "objective-api-unserialize"
       ],
       "required_objective_ids": [
@@ -3250,6 +3474,7 @@
         "objective-semantic-equality-identity",
         "objective-feature-default-variadic-parameters",
         "objective-api-round",
+        "objective-api-print-r",
         "objective-type-object",
         "objective-type-nullable",
         "objective-feature-closures",
@@ -3263,12 +3488,15 @@
         "objective-api-datetime",
         "objective-api-pdo",
         "objective-concept-session-security",
+        "objective-semantic-error-reporting-levels",
         "objective-feature-asymmetric-visibility",
         "objective-feature-property-hooks",
         "objective-semantic-engine-errors-in-8-0",
         "objective-feature-attributes",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
         "objective-api-unserialize"
       ],
       "optional_objective_ids": []
@@ -3329,8 +3557,11 @@
         "objective-stdlib-uri",
         "objective-api-splobjectstorage",
         "objective-api-uri-rfc3986-uri",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
         "objective-concept-sapi",
-        "objective-tool-opcache"
+        "objective-tool-opcache",
+        "objective-api-error-get-last"
       ],
       "required_objective_ids": [
         "objective-feature-constants",
@@ -3374,8 +3605,11 @@
         "objective-stdlib-uri",
         "objective-api-splobjectstorage",
         "objective-api-uri-rfc3986-uri",
+        "objective-api-set-exception-handler",
+        "objective-api-register-shutdown-function",
         "objective-concept-sapi",
-        "objective-tool-opcache"
+        "objective-tool-opcache",
+        "objective-api-error-get-last"
       ],
       "optional_objective_ids": []
     }
@@ -4102,6 +4336,18 @@
       ]
     },
     {
+      "relationship_id": "requires-api-register-shutdown-function--api-set-exception-handler",
+      "source_objective_id": "objective-api-register-shutdown-function",
+      "target_objective_id": "objective-api-set-exception-handler",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Shutdown functions are the last code to run, after the exception handler.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-register-shutdown-function"
+      ]
+    },
+    {
       "relationship_id": "requires-api-unserialize--type-object",
       "source_objective_id": "objective-api-unserialize",
       "target_objective_id": "objective-type-object",
@@ -4114,6 +4360,19 @@
         "php-migration-83-other",
         "php-migration-84-deprecated"
       ]
+    },
+    {
+      "relationship_id": "requires-api-error-get-last--api-register-shutdown-function",
+      "source_objective_id": "objective-api-error-get-last",
+      "target_objective_id": "objective-api-register-shutdown-function",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "A fatal error is read with error_get_last() in a shutdown function.",
+      "knowledge_relationship_ref": "0fdc27dad3bd0f85",
+      "evidence_ids": [
+        "php-manual-fn-error-get-last",
+        "php-manual-fn-register-shutdown-function"
+      ]
     }
   ],
   "coverage": {
@@ -4123,10 +4382,12 @@
       "api-array-is-list",
       "api-array-key-exists",
       "api-array-last",
+      "api-assert",
       "api-dateinterval",
       "api-datetime",
       "api-datetimeimmutable",
       "api-datetimezone",
+      "api-error-get-last",
       "api-filter-var",
       "api-hash",
       "api-htmlspecialchars",
@@ -4136,15 +4397,19 @@
       "api-mb-strlen",
       "api-password-hash",
       "api-pdo",
+      "api-print-r",
       "api-random-int",
       "api-random-randomizer",
+      "api-register-shutdown-function",
       "api-round",
+      "api-set-exception-handler",
       "api-splobjectstorage",
       "api-splpriorityqueue",
       "api-sprintf",
       "api-unserialize",
       "api-uri-rfc3986-uri",
       "api-usort",
+      "api-var-export",
       "concept-file-uploads",
       "concept-sapi",
       "concept-session-security",
@@ -4179,6 +4444,7 @@
       "semantic-engine-errors-in-8-0",
       "semantic-equality-identity",
       "semantic-error-display-settings",
+      "semantic-error-reporting-levels",
       "semantic-integer-float-limits",
       "semantic-type-juggling",
       "semantic-variable-scope",
@@ -4221,14 +4487,17 @@
       "5174f13648ee5c29",
       "581d43c3593dd78e",
       "596af0983c7cd7c1",
+      "6209e9c3d21ffb0f",
       "63328aa11c0e4ab5",
       "639c232dba177357",
       "66b4d9a6463395e9",
       "6ac1441041a67ded",
       "8a24c7a1f4b2b6d2",
       "8d47f34e0d4c4579",
+      "91ea3ff9aa586e44",
       "93875cee1725fe7d",
       "9fbbd6d777654390",
+      "ab52d9bb9205a68e",
       "b0b8cf715f3b5ede",
       "b50fdaf309faf697",
       "bc3e30ca2f146338",
@@ -4237,10 +4506,11 @@
       "dd4a9f9c47c78aa1",
       "df7ee34ac9713b4a",
       "e172ba71717755a9",
+      "f2ea9e3b5c4ae25d",
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 85,
+    "denominator": 92,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
@@ -4251,6 +4521,7 @@
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
       "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
+      "Xdebug facts a run can show rest on Xdebug 3.5.3 observed on PHP 8.5.14 in a test-only image and cite xdebug.org, retrieved on 2026-12-28; xdebug.org states its contents are all rights reserved, so facts are paraphrased and nothing is quoted or copied. Step debugging rests on xdebug.org alone, because a test cannot be a debugging client.",
       "Objective wording and proficiency classifications are provisional and require educational review; modes do not personalize the content."
     ]
   },

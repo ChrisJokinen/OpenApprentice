@@ -256,6 +256,56 @@ SECURITY_WITHOUT_EXAMPLES = frozenset(
         "concept-authentication-throttling",
     }
 )
+# FEATURE-057: the debugging area. Xdebug facts a run can show rest on our
+# own observation in the Xdebug test image and cite xdebug.org, which states
+# no license (license null); step debugging cites xdebug.org alone.
+XDEBUG_URL = "https://xdebug.org/docs/"
+XDEBUG_OBSERVATION = "xdebug-image-353"
+PHPDBG_OBSERVATION = "php-image-phpdbg-8514"
+XDEBUG_NOTE = (
+    "Xdebug 3.5 supports PHP 8.2 to 8.5; earlier Xdebug releases are not modeled."
+)
+XDEBUG_ENTITIES = frozenset(
+    {
+        "tool-xdebug",
+        "concept-xdebug-modes",
+        "concept-xdebug-develop-mode",
+        "api-xdebug-info",
+        "concept-xdebug-step-debugging",
+    }
+)
+XDEBUG_EXAMPLE_TEST = "plugins/php/tests/test_php_xdebug_runs.py"
+DEBUGGING_APIS = frozenset(
+    {
+        "api-debug-backtrace",
+        "api-var-dump",
+        "api-var-export",
+        "api-print-r",
+        "api-error-log",
+        "api-assert",
+        "api-register-shutdown-function",
+        "api-error-get-last",
+        "api-set-exception-handler",
+        "api-xdebug-info",
+    }
+)
+DEBUGGING_TOOLS = frozenset({"tool-phpdbg", "tool-xdebug"})
+DEBUGGING_ENTITY_IDS = (
+    DEBUGGING_APIS
+    | DEBUGGING_TOOLS
+    | XDEBUG_ENTITIES
+    | {
+        "semantic-exception-chaining",
+        "concept-reading-stack-traces",
+        "syntax-error-control-operator",
+        "semantic-error-reporting-levels",
+    }
+)
+DEBUGGING_WITHOUT_EXAMPLES = frozenset({"concept-xdebug-step-debugging"})
+DEBUGGING_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md)."
+)
 SECURITY_PREFIXES = (
     "concept-untrusted-input",
     "concept-sql-injection",
@@ -295,7 +345,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.12.0"
+    assert package.label == "php-content@0.13.0"
     assert "knowledge" in {item.kind for item in package.files}
 
 
@@ -303,17 +353,17 @@ def test_ac1_cli_validate_passes(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["content", "validate", str(PACKAGE)]) == 0
     lines = capsys.readouterr().out.splitlines()
 
-    assert lines[0].startswith("php-content@0.12.0 is valid")
+    assert lines[0].startswith("php-content@0.13.0 is valid")
     assert lines[1:] == [
-        "php-8-5-competencies@1.3.0: engineering areas not covered: design, "
-        "implementation, debugging, operations, problem_solving."
+        "php-8-5-competencies@1.4.0: engineering areas not covered: design, "
+        "implementation, operations, problem_solving."
     ]
 
 
 def test_php_taxonomy_engineering_areas() -> None:
     document = taxonomy_document_from_dict(
         json.loads(
-            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.3.0.json").read_text(
+            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.4.0.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -325,10 +375,10 @@ def test_php_taxonomy_engineering_areas() -> None:
     assert areas["php-composer"] == EngineeringArea.MAINTENANCE
     assert areas["php-testing-and-static-analysis"] == EngineeringArea.TESTING
     assert areas["php-secure-development"] == EngineeringArea.SECURITY
+    assert areas["php-debugging"] == EngineeringArea.DEBUGGING
     assert uncovered_engineering_areas(document) == (
         EngineeringArea.DESIGN,
         EngineeringArea.IMPLEMENTATION,
-        EngineeringArea.DEBUGGING,
         EngineeringArea.OPERATIONS,
         EngineeringArea.PROBLEM_SOLVING,
     )
@@ -352,7 +402,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.12.0"
+    assert model.language.metadata_version == "0.13.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -384,6 +434,11 @@ def test_ac3_entities_cite_php_net() -> None:
         for ref in refs:
             if entity.entity_id in OWASP_ENTITIES and urls[ref].startswith(OWASP_URL):
                 continue
+            if ref in (XDEBUG_OBSERVATION, PHPDBG_OBSERVATION):
+                continue
+            if entity.entity_id in XDEBUG_ENTITIES:
+                assert urls[ref].startswith(XDEBUG_URL), (entity.entity_id, ref)
+                continue
             assert urls[ref].startswith("https://www.php.net/"), (entity.entity_id, ref)
 
 
@@ -400,8 +455,25 @@ def test_evidence_fields() -> None:
         for item in evidence  # type: ignore[attr-defined]
         if item["source_type"] != "official_documentation"
     ]
-    assert others == ["php-examples-8514", COMPOSER_OBSERVATION, *OWASP_EVIDENCE]
+    assert others == [
+        "php-examples-8514",
+        COMPOSER_OBSERVATION,
+        *OWASP_EVIDENCE,
+        XDEBUG_OBSERVATION,
+        PHPDBG_OBSERVATION,
+    ]
     for item in evidence:  # type: ignore[attr-defined]
+        if item["evidence_id"] in (XDEBUG_OBSERVATION, PHPDBG_OBSERVATION):
+            assert item["source_type"] == "toolchain_observation"
+            assert item["publisher"] == "OpenApprentice contributors"
+            assert item["license"] == "CC-BY-4.0"
+            continue
+        if str(item["source_url"]).startswith(XDEBUG_URL):
+            assert item["source_type"] == "official_documentation"
+            assert item["publisher"] == "Derick Rethans (xdebug.org)"
+            assert item["license"] is None
+            assert item["retrieved_at"] == "2026-12-28"
+            continue
         if item["evidence_id"] in OWASP_EVIDENCE:
             assert item["source_type"] == "secondary_source"
             assert item["source_url"].startswith(OWASP_URL)
@@ -451,10 +523,13 @@ def test_l3_expected_entities_by_kind() -> None:
     }
 
     assert by_kind[EntityKind.LIBRARY_PACKAGE] == EXPECTED_PACKAGES
-    assert by_kind[EntityKind.TOOLCHAIN] == EXPECTED_TOOLS | LAYER_3B_TOOLS
+    assert (
+        by_kind[EntityKind.TOOLCHAIN]
+        == EXPECTED_TOOLS | LAYER_3B_TOOLS | DEBUGGING_TOOLS
+    )
     assert by_kind[EntityKind.API] == {
         _api_id(name) for name in EXPECTED_MEMBERS
-    } | set(SECURITY_APIS)
+    } | set(SECURITY_APIS) | set(DEBUGGING_APIS)
 
 
 def test_l3_members_name_their_extension_and_signature() -> None:
@@ -476,7 +551,9 @@ def test_l3_members_name_their_extension_and_signature() -> None:
 
 def test_l3_packages_and_tools_fields() -> None:
     for entity in _new_entities():
-        assert entity.assertion_status == "documented", entity.entity_id
+        # Xdebug's runnable facts are our own observation (FEATURE-057).
+        expected = "observed" if entity.entity_id in XDEBUG_ENTITIES else "documented"
+        assert entity.assertion_status == expected, entity.entity_id
         if entity.kind == EntityKind.LIBRARY_PACKAGE:
             assert entity.category == "standard_library", entity.entity_id
             assert entity.standard_library is True, entity.entity_id
@@ -495,7 +572,11 @@ def test_l3_absent_states_name_the_adding_release() -> None:
                     entity.entity_id,
                     record.version_id,
                 )
-        assert "unknown" not in states, entity.entity_id
+        if entity.entity_id in XDEBUG_ENTITIES:
+            assert states[:2] == ["unknown", "unknown"], entity.entity_id
+            assert "unknown" not in states[2:], entity.entity_id
+        else:
+            assert "unknown" not in states, entity.entity_id
         if "absent" in states:
             first = states.index("introduced")
             assert set(states[:first]) == {"absent"}, entity.entity_id
@@ -572,6 +653,8 @@ def test_ac2_relationships_are_documented_dependencies() -> None:
             hosts = tuple(ECOSYSTEM_PUBLISHERS)
         if item.source_id in OWASP_ENTITIES:
             hosts = ("https://www.php.net/", OWASP_URL)
+        if item.source_id in XDEBUG_ENTITIES:
+            hosts = (XDEBUG_URL,)
         for ref in item.evidence_refs:
             assert urls[ref].startswith(hosts), (name, ref)
 
@@ -686,6 +769,7 @@ def test_ac3_every_entity_has_one_example() -> None:
         if entity.kind not in without
         and entity.entity_id not in LAYER_3B
         and entity.entity_id not in SECURITY_WITHOUT_EXAMPLES
+        and entity.entity_id not in DEBUGGING_WITHOUT_EXAMPLES
     )
     for item in model.examples:
         assert item.example_id == f"example-{item.related_entity}"
@@ -700,7 +784,10 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        if item.related_entity.startswith(SECURITY_PREFIXES):
+        if item.source_attribution == DEBUGGING_EXAMPLE_ATTRIBUTION:
+            assert item.related_entity in DEBUGGING_ENTITY_IDS, item.example_id
+            attribution = DEBUGGING_EXAMPLE_ATTRIBUTION
+        elif item.related_entity.startswith(SECURITY_PREFIXES):
             attribution = SECURITY_EXAMPLE_ATTRIBUTION
         elif item.related_entity in REVISION_EXAMPLES:
             attribution = REVISION_EXAMPLE_ATTRIBUTION
@@ -712,13 +799,17 @@ def test_ac3_example_fields() -> None:
             attribution = BASICS_EXAMPLE_ATTRIBUTION
         assert item.source_attribution == attribution, item.example_id
         assert item.verification_status == "passed", item.example_id
-        assert item.test_reference == EXAMPLE_TEST, item.example_id
-        assert "php-examples-8514" in item.evidence_refs, item.example_id
-        sources = (
-            ("https://www.php.net/", OWASP_URL)
-            if item.related_entity in OWASP_ENTITIES
-            else ("https://www.php.net/",)
-        )
+        if item.related_entity in XDEBUG_ENTITIES:
+            assert item.test_reference == XDEBUG_EXAMPLE_TEST, item.example_id
+            assert XDEBUG_OBSERVATION in item.evidence_refs, item.example_id
+        else:
+            assert item.test_reference == EXAMPLE_TEST, item.example_id
+            assert "php-examples-8514" in item.evidence_refs, item.example_id
+        sources: tuple[str, ...] = ("https://www.php.net/",)
+        if item.related_entity in OWASP_ENTITIES:
+            sources = ("https://www.php.net/", OWASP_URL)
+        if item.related_entity in XDEBUG_ENTITIES:
+            sources = (XDEBUG_URL,)
         official = [
             ref
             for ref in item.evidence_refs
@@ -1454,8 +1545,14 @@ def test_absent_states_replace_known_absences() -> None:
         if record.state == "absent"
     ]
 
-    # Psalm's support for 8.0 and 8.1 is a real gap in its documentation.
-    assert unknown == [("tool-psalm", "8.0"), ("tool-psalm", "8.1")]
+    # Psalm's support for 8.0 and 8.1 is a real gap in its documentation, and
+    # Xdebug 3.5 does not support them; older Xdebug releases are not modeled.
+    xdebug = [(item, version) for item in XDEBUG_ENTITIES for version in ("8.0", "8.1")]
+    assert unknown == sorted([("tool-psalm", "8.0"), ("tool-psalm", "8.1"), *xdebug])
+    for entity in model.entities:
+        if entity.entity_id in XDEBUG_ENTITIES:
+            for record in entity.versions[:2]:
+                assert record.notes == XDEBUG_NOTE, entity.entity_id
     assert len(absent) == 63
     for record in absent:
         assert record.notes is not None

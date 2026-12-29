@@ -480,10 +480,10 @@ links:
   - feature: FEATURE-049
     code:
       - content-packages/php/content-package.json
-      - content-packages/php/curricula/php-8-5-curriculum-0.4.0.json
-      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.4.0.json
-      - content-packages/php/curricula/snapshots/1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804.json
-      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
+      - content-packages/php/curricula/php-8-5-curriculum-0.5.0.json
+      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.0.json
+      - content-packages/php/curricula/snapshots/819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.4.0.json
     tests:
       - tests/unit/test_php_curricula.py
       - tests/unit/test_php_content_package.py
@@ -492,10 +492,10 @@ links:
     code:
       - content-packages/php/content-package.json
       - content-packages/php/knowledge/php.json
-      - content-packages/php/curricula/php-8-5-curriculum-0.4.0.json
-      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.4.0.json
-      - content-packages/php/curricula/snapshots/1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804.json
-      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
+      - content-packages/php/curricula/php-8-5-curriculum-0.5.0.json
+      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.0.json
+      - content-packages/php/curricula/snapshots/819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.4.0.json
     tests:
       - tests/unit/test_php_basics.py
       - tests/unit/test_php_curricula.py
@@ -549,10 +549,10 @@ links:
     code:
       - content-packages/php/content-package.json
       - content-packages/php/knowledge/php.json
-      - content-packages/php/curricula/php-8-5-curriculum-0.4.0.json
-      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.4.0.json
-      - content-packages/php/curricula/snapshots/1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804.json
-      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
+      - content-packages/php/curricula/php-8-5-curriculum-0.5.0.json
+      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.0.json
+      - content-packages/php/curricula/snapshots/819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.4.0.json
       - content-packages/php/assessments/php-arrays-practical-1.1.0.json
       - content-packages/php/assessments/php-classes-and-objects-practical-1.1.0.json
       - content-packages/php/assessments/php-coding-standards-practical-1.1.0.json
@@ -613,7 +613,7 @@ links:
       - src/open_apprentice/cli/content.py
       - src/open_apprentice/adaptive_learning.py
       - content-packages/php/content-package.json
-      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.4.0.json
       - docs/COMPETENCY_SPECIFICATION.md
       - docs/CLI_SPECIFICATION.md
       - docs/reviews/php-taxonomy-engineering-areas-0.11.0.md
@@ -633,10 +633,10 @@ links:
       - docs/CURRICULUM_SPECIFICATION.md
       - content-packages/php/content-package.json
       - content-packages/php/knowledge/php.json
-      - content-packages/php/curricula/php-8-5-curriculum-0.4.0.json
-      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.4.0.json
-      - content-packages/php/curricula/snapshots/1a26d1eda9053d2d58e31fd9f089595e0ec16cae4cdd5e21e45249fe1f7ce804.json
-      - content-packages/php/taxonomies/php-8-5-competencies-1.3.0.json
+      - content-packages/php/curricula/php-8-5-curriculum-0.5.0.json
+      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.0.json
+      - content-packages/php/curricula/snapshots/819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.4.0.json
       - content-packages/php/assessments/php-secure-development-practical-1.0.0.json
       - content-packages/php/assessments/php-secure-development-review-1.0.0.json
       - docs/reviews/php-security-knowledge-0.12.0.md
@@ -651,4 +651,33 @@ links:
       - tests/unit/test_php_assessments.py
       - tests/unit/test_php_assessments_rest.py
       - plugins/php/tests/test_php_example_runs.py
+    status: implemented
+  - feature: FEATURE-057
+    code:
+      - content-packages/php/content-package.json
+      - content-packages/php/knowledge/php.json
+      - content-packages/php/curricula/php-8-5-curriculum-0.5.0.json
+      - content-packages/php/curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.0.json
+      - content-packages/php/curricula/snapshots/819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.4.0.json
+      - content-packages/php/assessments/php-debugging-practical-1.0.0.json
+      - content-packages/php/assessments/php-debugging-review-1.0.0.json
+      - plugins/php/README.md
+      - docs/reviews/php-debugging-knowledge-0.13.0.md
+      - docs/reviews/php-debugging-assessments-0.13.0.md
+    tests:
+      - tests/unit/test_php_debugging.py
+      - tests/unit/test_php_security.py
+      - tests/unit/test_php_content_package.py
+      - tests/unit/test_php_curricula.py
+      - tests/unit/test_php_basics.py
+      - tests/unit/test_php_content_revision.py
+      - tests/unit/test_php_assessments.py
+      - tests/unit/test_php_assessments_rest.py
+      - plugins/php/tests/php_examples.py
+      - plugins/php/tests/php_xdebug.py
+      - plugins/php/tests/test_php_xdebug_runs.py
+      - plugins/php/tests/test_php_phpdbg_runs.py
+      - plugins/php/tests/test_php_example_runs.py
+      - plugins/php/tests/test_php_signature_runs.py
     status: implemented

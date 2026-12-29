@@ -26,13 +26,20 @@ MARKER = "@@openapprentice-example"
 END = "@@openapprentice-end"
 OUTPUT_LINE = "// Output:"
 
-# Runs from /work. Every example runs even if an earlier one fails, and the
-# script exits 0 once all have run: the comparison decides the result.
-RUNNER = f"""\
+
+def runner_script(php_options: str = "") -> str:
+    """The runner script; php_options, such as "-d xdebug.mode=develop", go first.
+
+    It runs from /work. Every example runs even if an earlier one fails, and the
+    script exits 0 once all have run: the comparison decides the result.
+    """
+    if php_options:
+        php_options += " "
+    return f"""\
 set -u
 for file in examples/*.php; do
     name=$(basename "$file" .php)
-    php -d display_errors=1 -d log_errors=0 -d html_errors=0 \\
+    php {php_options}-d display_errors=1 -d log_errors=0 -d html_errors=0 \\
         -d error_reporting=-1 "$file" > /tmp/out 2>&1
     code=$?
     printf '%s %s %s\\n' '{MARKER}' "$name" "$code"
@@ -40,6 +47,9 @@ for file in examples/*.php; do
     printf '\\n%s\\n' '{END}'
 done
 """
+
+
+RUNNER = runner_script()
 
 _DIAGNOSTIC = re.compile(
     r"^((?:PHP )?(?:Fatal error|Warning|Notice|Deprecated): .*) in \S+ on line \d+$"

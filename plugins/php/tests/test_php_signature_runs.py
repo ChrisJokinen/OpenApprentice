@@ -27,6 +27,10 @@ MODEL = (
     / "php.json"
 )
 
+# Xdebug functions (FEATURE-057) exist only in the Xdebug test image;
+# test_php_xdebug_runs.py checks their signatures there.
+XDEBUG_APIS = "api-xdebug-"
+
 
 def test_every_api_signature_matches_reflection_in_the_pinned_image(
     sandbox: ContainerSandbox, tmp_path: Path
@@ -36,6 +40,7 @@ def test_every_api_signature_matches_reflection_in_the_pinned_image(
         entity.name: entity.signature or ""
         for entity in knowledge.entities
         if entity.kind == EntityKind.API
+        and not entity.entity_id.startswith(XDEBUG_APIS)
     }
     assert expected, "the model has no api entities"
     project = tmp_path / "project"
