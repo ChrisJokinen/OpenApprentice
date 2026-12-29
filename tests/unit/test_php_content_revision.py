@@ -187,7 +187,7 @@ def _entity_text(entity_id: str) -> str:
 
 
 def _taxonomy() -> dict[str, dict[str, object]]:
-    document = _read("taxonomies/php-8-5-competencies-1.4.0.json")
+    document = _read("taxonomies/php-8-5-competencies-1.4.1.json")
     return {
         str(item["competency_id"]): item
         for item in document["competencies"]  # type: ignore[attr-defined]
@@ -331,7 +331,7 @@ def test_revision_descriptions() -> None:
 
 
 def test_revision_new_objectives_mapped() -> None:
-    curriculum = _read("curricula/php-8-5-curriculum-0.5.0.json")
+    curriculum = _read("curricula/php-8-5-curriculum-0.5.1.json")
     objectives = {
         str(item["objective_id"])
         for item in curriculum["objectives"]  # type: ignore[attr-defined]
@@ -355,7 +355,7 @@ def test_revision_objective_ids_kept(name: str) -> None:
     old = {item["objective_id"] for item in json.loads(old_text)["objectives"]}
     new = {
         str(item["objective_id"])
-        for item in _read(f"curricula/{name}-0.5.0.json")["objectives"]  # type: ignore[attr-defined]
+        for item in _read(f"curricula/{name}-0.5.1.json")["objectives"]  # type: ignore[attr-defined]
     }
 
     assert old - new == set()
@@ -367,10 +367,10 @@ def test_revision_old_versions_removed() -> None:
     snapshots = list((PACKAGE / "curricula" / "snapshots").glob("*.json"))
 
     assert curricula == [
-        "php-8-0-to-8-5-upgrade-curriculum-0.5.0.json",
-        "php-8-5-curriculum-0.5.0.json",
+        "php-8-0-to-8-5-upgrade-curriculum-0.5.1.json",
+        "php-8-5-curriculum-0.5.1.json",
     ]
-    assert taxonomies == ["php-8-5-competencies-1.4.0.json"]
+    assert taxonomies == ["php-8-5-competencies-1.4.1.json"]
     assert len(snapshots) == 1
     assert set(_assessments()) == set(_taxonomy())
 

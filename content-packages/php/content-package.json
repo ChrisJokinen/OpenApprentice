@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice. Version 0.3.0 adds layer 3a to the cited knowledge model of PHP 8.0 to 8.5: bundled extensions, the standard-library members a working developer calls, and php.net tooling, each member with a signature checked by Reflection and a runnable example checked on PHP 8.5.14. Version 0.3.1 corrects six layer 3a facts found in review. Version 0.4.0 adds layer 3b: Composer, nine core PSRs, PHPUnit, PHPStan, and Psalm, cited from their own documentation. Version 0.5.0 adds layer 4: a PHP 8.5 curriculum from scratch, a PHP 8.0 to 8.5 upgrade curriculum, and a PHP 8.5 competency taxonomy, as drafts pending review. Version 0.6.0 adds the language basics a beginner needs first, from PHP tags to control structures and function and class declarations, and replaces the layer 4 drafts with curricula 0.2.0 and taxonomy 1.1.0. Version 0.7.0 adds practical assessments for the 12 core competencies, from scalars to errors and exceptions, pending maintainer review. Version 0.8.0 adds practical assessments for the other 14 competencies, so every competency has one, pending maintainer review. Version 0.9.0 applies the maintainer's taxonomy review: 13 new knowledge entities and corrected facts, curricula 0.3.0, taxonomy 1.2.0 with revised prerequisites, and the assessments it changes as 1.1.0. Version 0.10.0 records the PHP versions before an entity existed as absent instead of unknown. Version 0.11.0 names the engineering area of the two engineering competencies in taxonomy 1.2.0: testing for testing and static analysis, maintenance for Composer. Version 0.12.0 adds the security engineering area: security knowledge from the PHP Manual and, where the manual is silent, the OWASP Cheat Sheet Series; curricula 0.4.0; taxonomy 1.3.0 with Secure PHP application development; and a practical and a code-review assessment for it, pending maintainer review. Version 0.13.0 adds debugging: knowledge, curricula 0.5.0, taxonomy 1.4.0, and two assessments.",
+  "description": "PHP learning content for OpenApprentice: a knowledge model of PHP 8.0 to 8.5 cited from the PHP Manual and the tools' own documentation, with runnable examples checked on PHP 8.5.14 and standard-library signatures checked by Reflection; a PHP 8.5 curriculum from scratch and a PHP 8.0 to 8.5 upgrade curriculum; a PHP 8.5 competency taxonomy; and a practical assessment for every competency, with code-review assessments for security and debugging. Everything in it is pending maintainer review. Versions 0.1.0 to 0.11.0 built the language core, standard library, ecosystem tools, curricula, taxonomy, and assessments; 0.12.0 added the security engineering area, citing the OWASP Cheat Sheet Series where the PHP Manual is silent; 0.13.0 added the debugging area, with Xdebug. Version 0.13.1 corrects print_r: under strict_types, error_log(print_r($value)) throws TypeError instead of logging 1.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
@@ -134,24 +134,24 @@
       "sha256": "d632bdd551cf779478ba55bea3f401e7f0ca2b45de89820a216edd1376090b11"
     },
     {
-      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.0.json",
-      "sha256": "0515d4e27bf2f5d972bdd47244e7b0e5e2c2b5609fceb4c10a584b21305c3762"
+      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.1.json",
+      "sha256": "b741aa81baea5912faa7ae8fcee454be89b770309b4e66529e54a90b86bcb70c"
     },
     {
-      "path": "curricula/php-8-5-curriculum-0.5.0.json",
-      "sha256": "4dae9cbfaca69ac0d137ebc1692231ee52b92a5fd5247efe183cdf5a17d52a0b"
+      "path": "curricula/php-8-5-curriculum-0.5.1.json",
+      "sha256": "0d87cc6996a3556c02004433851b0768d6c8549f9669828d6c6bea1b246c796a"
     },
     {
-      "path": "curricula/snapshots/819be290f5480acc84f102a91ee6188b6636667297817d89abdff96712b2c3ee.json",
-      "sha256": "5dc9b47e8c4dc8a2d6beff483152480fe366a3c3d6c5d4af0553842ff4528800"
+      "path": "curricula/snapshots/3d4ef85bf97390f1df04cb4206d173ad7ce89b95dd8602ffd62fb021dd284015.json",
+      "sha256": "1609ba4b819e9031dac577edacbb119dd984b3797ea88fc089f36bfd80fe1a0a"
     },
     {
       "path": "knowledge/php.json",
-      "sha256": "5dc9b47e8c4dc8a2d6beff483152480fe366a3c3d6c5d4af0553842ff4528800"
+      "sha256": "1609ba4b819e9031dac577edacbb119dd984b3797ea88fc089f36bfd80fe1a0a"
     },
     {
-      "path": "taxonomies/php-8-5-competencies-1.4.0.json",
-      "sha256": "eafa33ca9d407fdf2b43eeee4b3dee625c0d936123f12b5e12670777368c2dd5"
+      "path": "taxonomies/php-8-5-competencies-1.4.1.json",
+      "sha256": "463ed7027cba763f07e533157bc1c93ec943627ff8b381b825eeaff3c4d58bcb"
     }
   ]
 }

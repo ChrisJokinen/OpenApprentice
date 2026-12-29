@@ -939,7 +939,7 @@ work_030_debugging_session:
   id: work-030-debugging-2026-12-28
   branch: feature/work-030-php-debugging
   feature: FEATURE-057
-  status: implemented
+  status: merged   # PR #68, 2026-12-29
   decisions: "Developer 2026-12-28: sources the PHP Manual plus Xdebug cited from xdebug.org (option B); Xdebug checked in a test-only image (option 2); observation-first Xdebug evidence, since xdebug.org states all rights reserved (option a); one engineering competency with a debugging practical and a review assessment; FEATURE-057 design and plan approved."
   done:
     - "Test-only Xdebug 3.5.3 image (plugins/php/tests/php_xdebug.py), SHA-256 pinned on first download and cross-checked against the GitHub 3.5.3 tag; Xdebug example, signature, and version tests; a scripted phpdbg session in the pinned image."
@@ -947,3 +947,14 @@ work_030_debugging_session:
     - "php-debugging-practical and -review 1.0.0: the practical's given project fails only the reported test, its reference test fails there and passes on the fix, and a patch at the traced line fails the given suite; the review's eight reproduction tests fail on the given project, each on an assertion, and pass on the fix."
     - "Review records php-debugging-knowledge-0.13.0.md and php-debugging-assessments-0.13.0.md (with both answer keys), pending maintainer review; traceability row added; older PHP rows repointed to 0.5.0 and 1.4.0."
   next: "Gate, final review, PR. Then operations, then design, implementation, and problem solving, then Go. The package description is at 1989 of 2000 characters: the next version needs older sentences shortened or a schema change (developer decision)."
+
+work_030_debugging_fixes_session:
+  id: work-030-debugging-fixes-2026-12-29
+  branch: feature/work-030-php-debugging-fixes
+  feature: FEATURE-058
+  status: implemented
+  decisions: "Developer 2026-12-29: fix the two verified PR #68 Copilot findings in their own release before the operations area; package description option (a); FEATURE-058 design and plan approved. C-015 stays open."
+  done:
+    - "plugins/php/tests/php_xdebug.py run_in_image names each container and removes it with rm --force in a finally block; four unit tests need no container runtime."
+    - "php-content 0.13.1: print_r semantics, example purpose, and objective outcome name the strict_types TypeError and the coercive 1 (observed in the pinned PHP 8.5.14 image); curricula 0.5.1, taxonomy 1.4.1, new snapshot; description summarized."
+  next: "Gate, final review, PR; reply in and resolve the two PR #68 threads. Then the operations area, with C-015 to decide."

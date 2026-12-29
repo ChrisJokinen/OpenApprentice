@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.13.0",
+    "metadata_version": "0.13.1",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -19919,7 +19919,7 @@
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": "Like var_dump() and var_export(), it shows protected and private properties; it does not show static members. Because it returns true when printing, error_log(print_r($value)) prints the value and logs 1.",
+      "semantics": "Like var_dump() and var_export(), it shows protected and private properties; it does not show static members. Because it returns true when printing, error_log(print_r($value)) prints the value and then, under declare(strict_types=1), throws TypeError, since error_log() takes a string; without strict_types it logs 1. Concatenating first, as in error_log('row ' . print_r($value)), logs \"row 1\" in both modes, because the . operator converts true to \"1\".",
       "signature": "print_r(mixed $value, bool $return = false): string|true",
       "package_id": "stdlib-standard",
       "standard_library": true,
@@ -29852,7 +29852,7 @@
       "example_id": "example-api-print-r",
       "version_id": "8.5",
       "related_entity": "api-print-r",
-      "purpose": "Print a value in a readable form, or with true, get it as a string. Trap: without true it prints and returns true, so error_log(print_r($data)) prints the data and logs \"1\".",
+      "purpose": "Print a value in a readable form, or with true, get it as a string. Trap: without true it prints and returns true, so error_log(print_r($data)) prints the data and then throws TypeError under strict_types, or logs \"1\" without it.",
       "code": "<?php\ndeclare(strict_types=1);\n\n$data = ['user' => 'ana', 'roles' => ['admin']];\n$returned = print_r($data);\nvar_dump($returned);\n$text = print_r($data, true);\necho strlen($text) > 0 ? 'captured ' . strlen($text) . ' bytes' : 'empty', PHP_EOL;\n// Output:\n// Array\n// (\n//     [user] => ana\n//     [roles] => Array\n//         (\n//             [0] => admin\n//         )\n//\n// )\n// bool(true)\n// captured 95 bytes\n",
       "expected_behavior": "print_r prints the array and returns true; with true it prints nothing and returns the text instead.",
       "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md).",

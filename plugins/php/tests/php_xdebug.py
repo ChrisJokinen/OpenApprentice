@@ -15,6 +15,7 @@ read-only, with the project mounted read-only.
 
 from __future__ import annotations
 
+import uuid
 from pathlib import Path
 
 from open_apprentice.providers.process import ProcessRequest, SubprocessExecutor
@@ -26,6 +27,7 @@ XDEBUG_SHA256 = "f073de91bea046106abf4d6071c963ea71e58571df6ce58948ceca89d121cb2
 
 _BUILD_SECONDS = 900
 _RUN_SECONDS = 300
+_REMOVE_SECONDS = 60
 _OUTPUT_LIMIT = 4 << 20
 # Phrases wget and apk print when the network cannot be reached.
 _NETWORK_FAILURES = (
@@ -105,29 +107,46 @@ def build_xdebug_image(
 
 
 def run_in_image(executable: str, image_id: str, project: Path, script: str) -> str:
-    """Run a shell script in /work, offline; return what it printed."""
+    """Run a shell script in /work, offline; return what it printed.
+
+    The container is named and removed by name afterwards, whether the run
+    passed, failed, or timed out: a timeout stops only the runtime client,
+    and the container's first process (the shell, or PHP if the shell
+    execs it) runs as PID 1, which ignores a forwarded SIGTERM it does not
+    handle, so --rm alone could leave PHP running.
+    """
     project.mkdir(parents=True, exist_ok=True)
-    code, output = _run(
-        executable,
-        (
-            "run",
-            "--rm",
-            "--network",
-            "none",
-            "--read-only",
-            "--tmpfs",
-            "/tmp",
-            "--volume",
-            f"{project}:/work:ro",
-            "--workdir",
-            "/work",
-            image_id,
-            "sh",
-            "-c",
-            script,
-        ),
-        _RUN_SECONDS,
-    )
+    name = f"openapprentice-xdebug-{uuid.uuid4().hex}"
+    try:
+        code, output = _run(
+            executable,
+            (
+                "run",
+                "--rm",
+                "--name",
+                name,
+                "--network",
+                "none",
+                "--read-only",
+                "--tmpfs",
+                "/tmp",
+                "--volume",
+                f"{project}:/work:ro",
+                "--workdir",
+                "/work",
+                image_id,
+                "sh",
+                "-c",
+                script,
+            ),
+            _RUN_SECONDS,
+        )
+    finally:
+        # Best effort: the run's own result or error is what the test reports.
+        try:
+            _run(executable, ("rm", "--force", name), _REMOVE_SECONDS)
+        except OSError:
+            pass
     if code != 0:
         raise RuntimeError(f"the run failed with exit {code}:\n{output}")
     return output
