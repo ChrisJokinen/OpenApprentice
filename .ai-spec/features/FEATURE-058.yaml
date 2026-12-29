@@ -1,0 +1,91 @@
+id: FEATURE-058
+name: "PHP debugging fixes from the PR #68 review: php-content 0.13.1"
+status: implemented
+approval: approved
+created: "2026-12-29"
+work_item: WORK-030
+
+purpose: >
+  Correct one wrong PHP claim that php-content 0.13.0 (FEATURE-057)
+  teaches, and stop the Xdebug test helper leaving a container running
+  after a timeout. Both were found by the Copilot review of PR #68 and
+  verified locally before it merged; the developer chose on 2026-12-29
+  to fix them in their own release before the operations area.
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Versions follow Q-084: an unapproved curriculum is still never edited in place, so the corrected objective outcome ships as curricula 0.5.1 replacing 0.5.0, as each earlier draft revision replaced the one before; taxonomy 1.4.1 replaces 1.4.0 only to name curriculum 0.5.1; assessments are unchanged; php-content becomes 0.13.1."
+decided_by_questions: []
+review: "Fix release first, then the operations area: developer, 2026-12-29. Package description option (a) of 3, shorten the older version sentences into one summary, with no schema change: developer, 2026-12-29. C-015 stays open for the operations branch. Design approved by the developer on 2026-12-29."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  Release (developer): a 0.13.1 fix release on its own branch, as 0.3.1
+  corrected PR #57's findings (chosen); or fold the fixes into the
+  operations release 0.14.0, which mixes a correction into a large
+  content PR. Description (developer, option a): a, summarize 0.1.0 to
+  0.13.0 in one sentence and add 0.13.1 (chosen); b, raise the schema's
+  2000-character limit, a schema change; c, stop listing versions in the
+  description.
+
+design: >
+  print_r (observed in the pinned PHP 8.5.14 image on 2026-12-29). With
+  declare(strict_types=1), error_log(print_r($value)) prints the value
+  and then throws TypeError ("error_log(): Argument #1 ($message) must be
+  of type string, true given"); without strict types it prints the value
+  and logs 1. Concatenating first, error_log('x ' . print_r($value)),
+  logs "x 1" in both modes, because the . operator converts true to "1".
+  api-print-r semantics and the example-api-print-r purpose state both
+  outcomes; the example itself, which declares strict types and does not
+  call error_log, is unchanged. The objective-api-print-r outcome in both
+  curricula becomes 0.5.1 wording that names both outcomes. The knowledge
+  snapshot is regenerated and every pin to it moves. Review plant 8 of
+  php-debugging-review 1.0.0 concatenates before logging, so its answer
+  key ("the log holds importing line 1 1") is right and is unchanged.
+  The review record docs/reviews/php-debugging-knowledge-0.13.0.md gains
+  a 0.13.1 correction note. Package description: one sentence summarizes
+  0.1.0 to 0.13.0, and one names the 0.13.1 correction.
+  Xdebug helper. plugins/php/tests/php_xdebug.py run_in_image names each
+  container uniquely and removes it with rm --force in a finally block,
+  as the sandbox runner does, so a timed-out or failed run leaves no
+  container behind.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.13.1"
+    when: "apprentice content validate runs"
+    then: "it passes, holds curricula 0.5.1, one snapshot, and taxonomy 1.4.1 naming curriculum 0.5.1, and reports the same four uncovered engineering areas as 0.13.0"
+  - id: AC-2
+    given: "api-print-r, example-api-print-r, and objective-api-print-r in both curricula"
+    when: "the PHP debugging unit tests run"
+    then: "each names the strict_types TypeError and the coercive 1, and none says only that error_log(print_r($x)) logs 1"
+  - id: AC-3
+    given: "a run_in_image call whose run fails or times out"
+    when: "the helper returns or raises"
+    then: "it has run rm --force with the same unique name it passed to --name"
+  - id: AC-4
+    given: "content-package.json"
+    when: "the package is validated"
+    then: "the description is within the 2000-character limit and names version 0.13.1"
+
+out_of_scope:
+  - "C-015 (change records from function-page changelogs): stays open for the operations branch."
+  - "The other FEATURE-057 deferred minors."
+  - "A schema change to the description limit."
+dependencies: [FEATURE-057]
+decisions: []
+
+builder_calls: >
+  (1) run_in_image also ignores an OSError from the removal, so a failed
+  cleanup never hides the run's own result (tested). (2) A test pins the
+  print_r example code unchanged and the description's pending-review
+  wording. (3) The 0.13.1 corrections section sits after the review
+  record's introduction, as 0.3.1's did. (4) FEATURE-057 and earlier
+  traceability rows and C-013's evidence now name curricula 0.5.1,
+  taxonomy 1.4.1, and the new snapshot.
