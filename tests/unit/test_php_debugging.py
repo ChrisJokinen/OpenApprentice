@@ -464,4 +464,6 @@ def test_package_description_names_the_correction() -> None:
     assert len(description) <= 2000
     assert "0.13.1" in description
     assert "print_r" in description
-    assert "pending maintainer review" in description
+    # The knowledge model is unreviewed too: every PHP review record is pending.
+    assert "Everything in it is pending maintainer review." in description
+    assert "drafts pending maintainer review" not in description
