@@ -142,15 +142,20 @@ def _limitations(competency_id: str) -> str:
 
 def test_rest_ac1_every_competency_has_one() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.12.0"
+    assert package.label == "php-content@0.13.0"
     ids = {item["assessment_id"] for item in _documents().values()}
-    # FEATURE-056 adds php-secure-development, with a practical and a code
-    # review; every other competency has one practical.
+    # FEATURE-056 adds php-secure-development and FEATURE-057 php-debugging,
+    # each with a practical and a review; every other competency has one
+    # practical.
     assert ids == {f"{item}-practical" for item in _competencies()} | {
-        "php-secure-development-review"
+        "php-secure-development-review",
+        "php-debugging-review",
     }
-    assert set(CORE) | set(REST) | {"php-secure-development"} == set(_competencies())
-    assert len(_documents()) == 28
+    assert set(CORE) | set(REST) | {
+        "php-secure-development",
+        "php-debugging",
+    } == set(_competencies())
+    assert len(_documents()) == 30
 
 
 @pytest.mark.parametrize("competency_id", REST)
