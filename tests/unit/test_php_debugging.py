@@ -255,7 +255,8 @@ def test_debugging_objectives_levels() -> None:
         for item in _curriculum()["learning_paths"]  # type: ignore[attr-defined]
     }
     path = paths["path-php-8-5-debugging"]
-    assert set(path["objective_ids"]) == mapped
+    # A specialization path is its seeds plus their prerequisite closure.
+    assert mapped <= set(path["objective_ids"])
 
 
 def _dimensions(document: dict[str, object]) -> set[str]:
