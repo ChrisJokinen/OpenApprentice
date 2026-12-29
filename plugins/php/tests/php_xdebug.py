@@ -111,8 +111,9 @@ def run_in_image(executable: str, image_id: str, project: Path, script: str) -> 
 
     The container is named and removed by name afterwards, whether the run
     passed, failed, or timed out: a timeout stops only the runtime client,
-    and the shell running the script, as PID 1, ignores the signal it
-    forwards, so --rm alone could leave PHP running.
+    and the container's first process (the shell, or PHP if the shell
+    execs it) runs as PID 1, which ignores a forwarded SIGTERM it does not
+    handle, so --rm alone could leave PHP running.
     """
     project.mkdir(parents=True, exist_ok=True)
     name = f"openapprentice-xdebug-{uuid.uuid4().hex}"

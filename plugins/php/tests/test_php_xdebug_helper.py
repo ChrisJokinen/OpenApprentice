@@ -1,7 +1,8 @@
 """The Xdebug test helper removes every container it starts (FEATURE-058 AC-3).
 
-The runtime client's timeout does not stop the container: the shell that runs
-the example is PID 1 and ignores the forwarded signal. So run_in_image names
+The runtime client's timeout does not stop the container: its first process
+runs as PID 1, which ignores a forwarded SIGTERM it does not handle. So
+run_in_image names
 each container and removes it by that name whether the run passes or fails.
 No container runtime is needed: the runtime calls are recorded, not made.
 """
