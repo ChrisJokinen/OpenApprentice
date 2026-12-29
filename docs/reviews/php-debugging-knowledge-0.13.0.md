@@ -11,6 +11,27 @@ competency `php-debugging` in a new taxonomy version,
 drafted with AI assistance (Claude Code). Knowledge metadata is
 0.13.0; both curricula are 0.5.0.
 
+## Corrections in 0.13.1
+
+0.13.0 merged before its pull request review comments were answered.
+0.13.1 (FEATURE-058) corrects the one fact they raised, observed in the
+pinned PHP 8.5.14 image:
+
+- `print_r`: without its second argument it prints and returns true, so
+  under `declare(strict_types=1)` the call `error_log(print_r($value))`
+  prints the value and then throws TypeError, because `error_log()` takes
+  a string; only without strict types does it log 1. Concatenating first,
+  `error_log('row ' . print_r($value))`, logs `row 1` in both modes. The
+  `api-print-r` semantics, the `example-api-print-r` purpose, and the
+  `objective-api-print-r` outcome now say so. The example code is
+  unchanged.
+- Knowledge metadata is 0.13.1; both curricula are 0.5.1 and
+  `php-8-5-competencies` is 1.4.1, replacing 0.5.0 and 1.4.0 because a
+  curriculum's content never changes under the same version (Q-084).
+  Nothing else in them changed. Review plant 8 of
+  `php-debugging-review` concatenates before logging, so its answer key
+  is right and unchanged.
+
 ## Sources
 
 The developer chose the sources on 2026-12-28: the PHP Manual, and

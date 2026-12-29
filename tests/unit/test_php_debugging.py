@@ -223,7 +223,7 @@ def test_debugging_competency() -> None:
     ]
     assert competency["tags"] == ["debugging"]
     assert len(competency["dimensions"]) == 6  # type: ignore[arg-type]
-    assert _taxonomy()["taxonomy_version"] == "1.4.0"
+    assert _taxonomy()["taxonomy_version"] == "1.4.1"
 
 
 def test_debugging_engineering_areas() -> None:
@@ -402,8 +402,66 @@ def test_debugging_review_records_exist() -> None:
 
 def test_debugging_package() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.13.0"
+    assert package.label == "php-content@0.13.1"
     _one("curricula", "php-8-5-curriculum")
     _one("curricula", "php-8-0-to-8-5-upgrade-curriculum")
-    assert _one("taxonomies", "php-8-5-competencies").name.endswith("-1.4.0.json")
+    assert _one("taxonomies", "php-8-5-competencies").name.endswith("-1.4.1.json")
     assert len(list((PACKAGE / "curricula" / "snapshots").glob("*.json"))) == 1
+
+
+# FEATURE-058: the 0.13.0 claim, true only without strict types. Observed in
+# the pinned PHP 8.5.14 image: with declare(strict_types=1) the call prints
+# the value and then throws TypeError, because print_r returns true.
+OLD_PRINT_R_CLAIM = "error_log(print_r($value)) prints the value and logs 1."
+OLD_PRINT_R_OUTCOME = "explain why error_log(print_r($x)) logs 1."
+
+
+def _print_r_texts() -> dict[str, str]:
+    entity = _entities()["api-print-r"]
+    example = next(
+        item
+        for item in _knowledge()["examples"]
+        if item["example_id"] == "example-api-print-r"
+    )
+    texts = {
+        "semantics": str(entity["semantics"]),
+        "example purpose": str(example["purpose"]),
+    }
+    for name in ("php-8-5-curriculum", "php-8-0-to-8-5-upgrade-curriculum"):
+        curriculum = json.loads(_one("curricula", name).read_text("utf-8"))
+        (objective,) = [
+            item
+            for item in curriculum["objectives"]
+            if item["knowledge_refs"][0]["entity_id"] == "api-print-r"
+        ]
+        texts[name] = str(objective["outcome"])
+    return texts
+
+
+def test_print_r_logging_names_both_typing_modes() -> None:
+    for where, text in _print_r_texts().items():
+        assert "strict_types" in text, where
+        assert "TypeError" in text, where
+        assert re.search(r"\blogs? (?:\"1\"|1\b)", text), where
+        assert OLD_PRINT_R_CLAIM not in text, where
+        assert OLD_PRINT_R_OUTCOME not in text, where
+
+
+def test_print_r_example_code_is_unchanged() -> None:
+    (example,) = [
+        item
+        for item in _knowledge()["examples"]
+        if item["example_id"] == "example-api-print-r"
+    ]
+    code = str(example["code"])
+    assert code.startswith("<?php\ndeclare(strict_types=1);")
+    assert "error_log" not in code
+
+
+def test_package_description_names_the_correction() -> None:
+    manifest = json.loads((PACKAGE / "content-package.json").read_text("utf-8"))
+    description = manifest["description"]
+    assert len(description) <= 2000
+    assert "0.13.1" in description
+    assert "print_r" in description
+    assert "pending maintainer review" in description

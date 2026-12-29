@@ -142,7 +142,7 @@ def _limitations(competency_id: str) -> str:
 
 def test_rest_ac1_every_competency_has_one() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.13.0"
+    assert package.label == "php-content@0.13.1"
     ids = {item["assessment_id"] for item in _documents().values()}
     # FEATURE-056 adds php-secure-development and FEATURE-057 php-debugging,
     # each with a practical and a review; every other competency has one
