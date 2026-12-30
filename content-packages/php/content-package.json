@@ -90,6 +90,14 @@
       "sha256": "cbc13f3d3c2117e4dc51b6d20246acac7f484cfa1627775704208773f0bcf469"
     },
     {
+      "path": "assessments/php-operations-practical-1.0.0.json",
+      "sha256": "79f1565f7e1707808ea85cfa6dcf3947355547392e4e48fd95a4b8c4ff9499b4"
+    },
+    {
+      "path": "assessments/php-operations-review-1.0.0.json",
+      "sha256": "5e538a44e752f162eb59e97a0583e1306fe3b68ed24a56a5bf917f740d50370c"
+    },
+    {
       "path": "assessments/php-references-and-memory-practical-1.0.0.json",
       "sha256": "87bf26463b54a96d4a5c118b895f62bcf5ead81f580cad1f75d5d1bc61dafa45"
     },
@@ -135,19 +143,19 @@
     },
     {
       "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.6.0.json",
-      "sha256": "811ef34a0737cee51414cb9a345c1b4ba5de4435a958a4f8cd881c530b5aec1c"
+      "sha256": "b00da79ef2b2c2acab359df45ab93b3b7e8c2cf41ecaecbc1a246a4561de5b8e"
     },
     {
       "path": "curricula/php-8-5-curriculum-0.6.0.json",
-      "sha256": "1c4bf2b4a8060b68161308ec83375d3412f0116f149c93d2b6ceff6f124bea06"
+      "sha256": "3afb7185d47df94181d2aba7b877bd57da1d4fa9cdaa39e75cafac95adef8061"
     },
     {
-      "path": "curricula/snapshots/ea3243cf7a122d977db899103276dab30453b41121ebe8896e74fd03d4a651a4.json",
-      "sha256": "ce2dec49d92cca848f2255e1d8a7850ffeeb1c54e90789f7849e63c7beb04312"
+      "path": "curricula/snapshots/55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5.json",
+      "sha256": "25bc7dbeda68c2763ce0c063a7df8df28f630d022658c1097ff75d69346ef11c"
     },
     {
       "path": "knowledge/php.json",
-      "sha256": "ce2dec49d92cca848f2255e1d8a7850ffeeb1c54e90789f7849e63c7beb04312"
+      "sha256": "25bc7dbeda68c2763ce0c063a7df8df28f630d022658c1097ff75d69346ef11c"
     },
     {
       "path": "taxonomies/php-8-5-competencies-1.5.0.json",

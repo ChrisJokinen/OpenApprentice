@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-operations-practical",
+  "version": "1.0.0",
+  "name": "Operations: a production readiness check",
+  "description": "Implement a class that checks PHP's settings and extensions against production's requirements and reports each failure, test a case the given tests miss, and explain why the check takes its values as arguments.",
+  "assessment_types": [
+    "practical_implementation",
+    "independent_challenge"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "intermediate",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Copy the project given in the implement task into it: `src/ReadinessCheck.php` and `tests/ReadinessCheckTest.php`. Do not change the given tests, the constructor's parameters, or `ReadinessCheck::SETTINGS`.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: one test of your own, in its own file under `tests/`, for a case the given tests miss. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Before you implement anything, run the tests against the project as given and keep the PHPUnit result: every test fails, because `failures()` throws.",
+    "Implement `ReadinessCheck`, then run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result: every test, given and yours, passes.",
+    "Complete the explanation task."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the code, the tests, or the explanation.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result for the finished project",
+    "The PHPUnit result of the tests run against the project as given",
+    "The written explanation"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-operations",
+        "dimensions": [
+          "implementation",
+          "independence"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-semantic-memory-limit",
+      "objective-semantic-request-size-limits",
+      "objective-api-set-time-limit",
+      "objective-concept-php-ini-production-files",
+      "objective-concept-composer-production-install",
+      "objective-concept-composer-autoloader-optimization",
+      "objective-concept-composer-platform-check",
+      "objective-tool-php-fpm",
+      "objective-concept-fpm-process-manager",
+      "objective-api-fastcgi-finish-request",
+      "objective-concept-opcache-production-settings",
+      "objective-api-opcache-get-status",
+      "objective-api-opcache-invalidate",
+      "objective-api-pcntl-signal",
+      "objective-api-pcntl-async-signals",
+      "objective-concept-fpm-status-page",
+      "objective-concept-fpm-slow-log",
+      "objective-feature-opcache-preloading",
+      "objective-concept-opcache-jit"
+    ],
+    "tasks": [
+      {
+        "task_id": "implement",
+        "description": "Implement `ReadinessCheck` so that it meets these requirements and the given tests pass.\n\n`ReadinessCheck::failures()` returns one entry per failed requirement, in the order R1 to R6. A setting missing from the settings array fails the requirement that reads it.\n\n- R1: `display_errors` is off: its value is `\"\"`, `\"0\"`, or `\"off\"` in any case. Any other value, such as `\"stderr\"`, is reported as `display_errors`.\n- R2: `memory_limit` is `\"-1\"`, no limit, or at least the minimum. A size is a whole number, optionally followed by K, M, or G in either case, for 1024, 1048576, and 1073741824 bytes; a bare number is bytes. Otherwise report `memory_limit`.\n- R3: `post_max_size` is larger than `upload_max_filesize`, both read as in R2. Otherwise, or if either is not such a size, report `post_max_size`.\n- R4: OPcache is in use: the loaded extensions include `Zend OPcache`, and `opcache.enable` is not off as R1 defines it. Otherwise report `opcache`.\n- R5: every required extension is loaded, compared without regard to case. Report each missing one as `extension:` followed by its name as required, in the order required.\n- R6: `zend.assertions` is `\"-1\"`, as php.ini-production sets it. Otherwise report `zend.assertions`.\n\nWhen the settings are null, the constructor reads each name in `ReadinessCheck::SETTINGS` with `ini_get()`; when the loaded extensions are null, it reads `get_loaded_extensions()`.\n\n`src/ReadinessCheck.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\n/**\n * Checks that PHP is configured for production. The requirements, R1 to R6,\n * are in the task.\n */\nfinal class ReadinessCheck\n{\n    /** The settings read with ini_get() when none are given. */\n    public const SETTINGS = [\n        'display_errors',\n        'memory_limit',\n        'post_max_size',\n        'upload_max_filesize',\n        'opcache.enable',\n        'zend.assertions',\n    ];\n\n    /**\n     * @param int $minimumMemoryBytes The least memory_limit allowed, in bytes.\n     * @param list<string> $requiredExtensions The extensions that must be loaded.\n     * @param array<string, string|false>|null $settings Each setting's value as\n     *     ini_get() returns it; null reads them with ini_get().\n     * @param list<string>|null $loadedExtensions The loaded extensions as\n     *     get_loaded_extensions() returns them; null reads them from it.\n     */\n    public function __construct(\n        private readonly int $minimumMemoryBytes,\n        private readonly array $requiredExtensions,\n        ?array $settings = null,\n        ?array $loadedExtensions = null,\n    ) {\n    }\n\n    /**\n     * @return list<string> One entry per failed requirement, in the order\n     *     R1 to R6.\n     */\n    public function failures(): array\n    {\n        throw new \\LogicException('Not implemented.');\n    }\n}\n```\n\n`tests/ReadinessCheckTest.php`:\n\n```php\n<?php\n\ndeclare(strict_types=1);\n\nnamespace Practice;\n\nuse PHPUnit\\Framework\\TestCase;\n\nfinal class ReadinessCheckTest extends TestCase\n{\n    private const MINIMUM = 128 * 1024 * 1024;\n\n    private const READY = [\n        'display_errors' => '',\n        'memory_limit' => '256M',\n        'post_max_size' => '24M',\n        'upload_max_filesize' => '20M',\n        'opcache.enable' => '1',\n        'zend.assertions' => '-1',\n    ];\n\n    private const LOADED = ['Core', 'date', 'intl', 'Zend OPcache'];\n\n    /**\n     * @param array<string, string|false> $changes\n     * @param list<string> $required\n     * @return list<string>\n     */\n    private function failures(array $changes, array $required = ['intl']): array\n    {\n        $check = new ReadinessCheck(\n            self::MINIMUM,\n            $required,\n            [...self::READY, ...$changes],\n            self::LOADED,\n        );\n\n        return $check->failures();\n    }\n\n    public function testR1DisplayedErrorsFail(): void\n    {\n        self::assertSame(['display_errors'], $this->failures(['display_errors' => '1']));\n    }\n\n    public function testR2ABareNumberIsBytes(): void\n    {\n        self::assertSame(['memory_limit'], $this->failures(['memory_limit' => '128']));\n    }\n\n    public function testR3PostDataMustHoldTheUpload(): void\n    {\n        self::assertSame(['post_max_size'], $this->failures(['post_max_size' => '8M']));\n    }\n\n    public function testR4OpcacheMustBeEnabled(): void\n    {\n        self::assertSame(['opcache'], $this->failures(['opcache.enable' => '0']));\n    }\n\n    public function testR5EachMissingExtensionIsReported(): void\n    {\n        self::assertSame(\n            ['extension:sodium'],\n            $this->failures([], ['intl', 'sodium']),\n        );\n    }\n\n    public function testR6AssertionsMustNotBeCompiled(): void\n    {\n        self::assertSame(['zend.assertions'], $this->failures(['zend.assertions' => '1']));\n    }\n}\n```",
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "test",
+        "description": "Add one test, in its own file, for a case the given tests miss, and say in a comment above it which requirement it checks.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "explain",
+        "description": "In 100 to 250 words: Why does `ReadinessCheck` take the settings and the loaded extensions as arguments, with `ini_get()` and `get_loaded_extensions()` only as defaults? Say what your tests could check if the class always read them itself, and why the check, run with the `php` command on a server, can report different settings from the ones PHP-FPM uses for the site.",
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "given-run",
+        "description": "The PHPUnit result of the learner's tests run against the project as given.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "explanation",
+        "description": "The learner's own written explanation, answering the explanation task's questions.",
+        "accepted_kinds": [
+          "learner_explanation"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "implementation",
+        "title": "Meets R1 to R6",
+        "description": "The class reports exactly the failed requirements, in order, and every given test and the learner's test pass.",
+        "measures": "Reading PHP's settings as the values they are, not as the text they look like.",
+        "rationale": "A readiness check that misreads a size or a boolean setting passes a server that is not ready.",
+        "competency_id": "php-operations",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "The given tests are unchanged.",
+          "PHPUnit passes, with every given test and the learner's test.",
+          "Sizes are compared in bytes, with the K, M, and G shorthand read in either case.",
+          "The checks read the values passed in, and fall back to the running PHP only when none are given."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "own-test",
+        "title": "Tests a case the given tests miss",
+        "description": "The learner's test checks a requirement in a case no given test covers, with the exact expected list.",
+        "measures": "Finding the edge of a requirement and pinning it with a test.",
+        "rationale": "A test that repeats a given case shows nothing new about the class.",
+        "competency_id": "php-operations",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "The test covers a case no given test covers, such as a lower-case shorthand, a missing setting, or several failures at once.",
+          "The test checks the exact list with assertSame.",
+          "The given-run shows the test failing on the project as given."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "explanation",
+        "title": "Explains why the values are injected",
+        "description": "The explanation answers each question correctly in the learner's own words.",
+        "measures": "Understanding that the PHP running a check is not necessarily the PHP serving the site.",
+        "rationale": "Q-003 requires an explanation alongside deterministic evidence.",
+        "competency_id": "php-operations",
+        "dimension": "implementation",
+        "observable_indicators": [
+          "Explains that values read from the running PHP make a test depend on the machine that runs it, and that injected values let each requirement be failed on purpose.",
+          "Explains that the command line and PHP-FPM are different SAPIs, which can load different ini files, such as php-cli.ini, so a check run with `php` reports the CLI's settings."
+        ],
+        "evidence_requirement_ids": [
+          "explanation"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "implementation",
+        "own-test",
+        "explanation"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": false,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The given-run is the learner's own PHPUnit run against the project as given: the engine runs PHPUnit only on the submission, so whether a test failed before the change is the learner's claim, which the rubric checks by reading the given-run beside the test.",
+      "Against the given project every test fails, because `failures()` throws, so the given-run shows only that the learner's test runs; that it covers a case the given tests miss is judged by reading it.",
+      "The explanation is not checked by a test: its criterion is judged by reading it, and the assessment requires no human review.",
+      "The sandbox runs PHPUnit under the CLI and has no PHP-FPM: neither assessment starts a pool, so the curriculum's PHP-FPM status page, slow log, fastcgi_finish_request, and pcntl objectives are not exercised by running them.",
+      "The class checks six settings; a real readiness check would read the pool's own settings through a request PHP-FPM serves, which the sandbox cannot run."
+    ],
+    "human_review_reason": null
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-29T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-030 (FEATURE-059) with AI assistance (Claude), against php-8-5-competencies 1.5.0 and php-8-5-curriculum 0.6.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, each given test failed on the project as given, and each of six fault solutions, one ignoring each requirement, failed the given suite; no solution is shipped. Pending maintainer review in docs/reviews/php-operations-assessments-0.14.0.md.",
+  "expected_duration_minutes": 75,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}

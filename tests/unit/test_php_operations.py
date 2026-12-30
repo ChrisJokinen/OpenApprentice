@@ -74,7 +74,16 @@ PINNED_EXAMPLES = set(NEW) - WITHOUT_EXAMPLE - FPM_EXAMPLES
 
 # Words a generic review rubric must not contain: each names a planted
 # problem. One per plant, filled in with the review project.
-PLANT_KEYWORDS: tuple[str, ...] = ()
+PLANT_KEYWORDS: tuple[str, ...] = (
+    "start_servers",
+    "display_errors",
+    "validate_timestamps",
+    "post_max_size",
+    "memory_limit",
+    "zend.assertions",
+    "--no-dev",
+    "ignore-platform",
+)
 
 
 def _one(folder: str, prefix: str) -> Path:
@@ -162,6 +171,12 @@ def test_operations_fpm_evidence() -> None:
             assert item["toolchain_version"] == "PHP-FPM 8.5.14"
             assert item["license"] == "CC-BY-4.0"
             assert FPM_DIGEST in str(item["verification_method"])
+
+
+def test_memory_limit_startup_refusal_observed() -> None:
+    entity = _entities()["semantic-memory-limit"]
+    assert "php-fpm-image-8514" in entity["evidence_refs"]  # type: ignore[operator]
+    assert "keeps the default, 128M" in str(entity["semantics"])
 
 
 def test_operations_examples() -> None:
@@ -296,7 +311,7 @@ def test_operations_assessments() -> None:
         AssessmentType.PRACTICAL_IMPLEMENTATION,
         AssessmentType.INDEPENDENT_CHALLENGE,
     )
-    assert _dimensions(practical) == {"implementation", "application", "independence"}
+    assert _dimensions(practical) == {"implementation", "independence"}
     assert not practical_model.plan.pass_criteria.require_human_review
     assert AssessmentType.CODE_REVIEW in review_model.assessment_types
     assert _dimensions(review) == {"understanding", "recognition", "troubleshooting"}

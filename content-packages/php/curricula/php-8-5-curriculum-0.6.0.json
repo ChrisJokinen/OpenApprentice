@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.14.0",
-    "fingerprint": "sha256:ea3243cf7a122d977db899103276dab30453b41121ebe8896e74fd03d4a651a4",
-    "snapshot_ref": "sha256:ea3243cf7a122d977db899103276dab30453b41121ebe8896e74fd03d4a651a4"
+    "fingerprint": "sha256:55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5",
+    "snapshot_ref": "sha256:55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
@@ -5660,6 +5660,7 @@
           "version_state": "changed",
           "assertion_status": "documented",
           "evidence_ids": [
+            "php-fpm-image-8514",
             "php-manual-faq-using",
             "php-manual-ini-core"
           ]
@@ -11877,6 +11878,7 @@
       "justification": "memory_limit is a php.ini setting, and its shorthand bytes are php.ini syntax.",
       "knowledge_relationship_ref": null,
       "evidence_ids": [
+        "php-fpm-image-8514",
         "php-manual-faq-using",
         "php-manual-ini-core"
       ]

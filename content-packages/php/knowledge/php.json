@@ -5473,7 +5473,7 @@
       "publication_date": null,
       "content_hash": null,
       "excerpt_reference": "PHP-FPM pool configuration, requests, and the bundled php.ini files in the FPM test image.",
-      "verification_method": "plugins/php/tests/php_fpm.py builds an image from docker.io/library/php:8.5.14-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c with pcntl built from the PHP source the image ships and Alpine's fcgi client, and plugins/php/tests/test_php_fpm_runs.py runs there offline, on 2026-12-29: php-fpm -tt prints the pool defaults the manual states (pm.max_spawn_rate 32, pm.process_idle_timeout 10 seconds, pm.max_requests 0, request_terminate_timeout and request_slowlog_timeout 0, request_slowlog_trace_depth 20, catch_workers_output no, clear_env yes, security.limit_extensions .php .phar); php-fpm -t refuses a pool whose pm.start_servers exceeds pm.max_children; a request to pm.status_path returns the pool, process manager, and accepted conn lines; a request running longer than request_slowlog_timeout is written to the slow log with its PHP backtrace; a request that exceeds max_execution_time is stopped with a fatal error; fastcgi_finish_request() ends the response while the script continues; and the bundled php.ini-production sets display_errors Off, display_startup_errors Off, error_reporting E_ALL & ~E_DEPRECATED, zend.assertions -1, and mysqlnd.collect_memory_statistics Off, where php.ini-development sets On, On, E_ALL, 1, and On.",
+      "verification_method": "plugins/php/tests/php_fpm.py builds an image from docker.io/library/php:8.5.14-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c with pcntl built from the PHP source the image ships and Alpine's fcgi client, and plugins/php/tests/test_php_fpm_runs.py runs there offline, on 2026-12-29: php-fpm -tt prints the pool defaults the manual states (pm.max_spawn_rate 32, pm.process_idle_timeout 10 seconds, pm.max_requests 0, request_terminate_timeout and request_slowlog_timeout 0, request_slowlog_trace_depth 20, catch_workers_output no, clear_env yes, security.limit_extensions .php .phar); php-fpm -t refuses a pool whose pm.start_servers exceeds pm.max_children; a request to pm.status_path returns the pool, process manager, and accepted conn lines; a request running longer than request_slowlog_timeout is written to the slow log with its PHP backtrace; a request that exceeds max_execution_time is stopped with a fatal error; php-fpm -n -d memory_limit=256 warns that it failed to set the limit to 256 bytes and keeps memory_limit at 128M; fastcgi_finish_request() ends the response while the script continues; and the bundled php.ini-production sets display_errors Off, display_startup_errors Off, error_reporting E_ALL & ~E_DEPRECATED, zend.assertions -1, and mysqlnd.collect_memory_statistics Off, where php.ini-development sets On, On, E_ALL, 1, and On.",
       "verification_result": "passed",
       "license": "CC-BY-4.0"
     }
@@ -22070,7 +22070,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-ini-core",
-            "php-manual-faq-using"
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
           ],
           "notes": "Predates PHP 8.0; earlier versions are not modeled."
         },
@@ -22079,7 +22080,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-ini-core",
-            "php-manual-faq-using"
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22088,7 +22090,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-ini-core",
-            "php-manual-faq-using"
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22097,7 +22100,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-ini-core",
-            "php-manual-faq-using"
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22106,7 +22110,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-ini-core",
-            "php-manual-faq-using"
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22115,19 +22120,21 @@
           "state": "changed",
           "evidence_refs": [
             "php-manual-ini-core",
-            "php-manual-faq-using"
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
           ],
           "notes": "max_memory_limit, a startup setting, caps the value memory_limit may be set to."
         }
       ],
       "evidence_refs": [
         "php-manual-ini-core",
-        "php-manual-faq-using"
+        "php-manual-faq-using",
+        "php-fpm-image-8514"
       ],
       "category": "program_organization",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": "A bare number is bytes: memory_limit = 128 is 128 bytes, and ini_set() refuses a limit below what the script already uses (shown by the example). As of PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, memory_limit is a soft limit and memory_hard_limit_percent sets a hard limit above it, twice memory_limit up to 1G by default, past which the process exits at once with status 137.",
+      "semantics": "A bare number is bytes: memory_limit = 128 is 128 bytes, and ini_set() refuses a limit below what the script already uses (shown by the example). At startup, a value in php.ini or given with -d that is below what PHP already uses is refused too: PHP warns 'Failed to set memory limit' and keeps the default, 128M (observed in the FPM test image). As of PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, memory_limit is a soft limit and memory_hard_limit_percent sets a hard limit above it, twice memory_limit up to 1G by default, past which the process exits at once with status 137.",
       "signature": null,
       "package_id": null,
       "standard_library": null,

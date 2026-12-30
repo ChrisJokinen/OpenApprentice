@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "assessment_id": "php-operations-review",
+  "version": "1.0.0",
+  "name": "Operations: reviewing a pool, a php.ini, and a deploy script",
+  "description": "Review a PHP-FPM pool file, a php.ini, and a deploy script for settings and commands that are wrong for production, report each with its location, its consequence, and its fix, fix the files, and show each fix with a test that reads them.",
+  "assessment_types": [
+    "code_review",
+    "debugging"
+  ],
+  "language_id": "php",
+  "language_versions": [
+    "8.5"
+  ],
+  "difficulty": "advanced",
+  "instructions": [
+    "Set up a Composer project: a `composer.json` with `\"require-dev\": {\"phpunit/phpunit\": \"^13\"}` and the autoload section `\"autoload\": {\"psr-4\": {\"Practice\\\\\": \"src/\"}}`, then run `composer install`, which writes `composer.lock`. Keep `composer.lock`: the sandbox installs exactly what it lists.",
+    "Add a `phpunit.xml` with `bootstrap=\"vendor/autoload.php\"` and one test suite for the `tests` directory.",
+    "Start every PHP file with `<?php` and `declare(strict_types=1);`, and put your functions and classes in the namespace `Practice` by starting their files with `namespace Practice;`. Scripts in `bin/` need no namespace.",
+    "Copy the three files given in the findings task into the project's root directory, without the line numbers: `www.conf`, `php.ini`, and `deploy.sh`.",
+    "Review the files and record your findings.",
+    "Write PHPUnit tests in `tests/` that include at least these cases: one test for each of your findings, which reads the file it concerns and fails on the file as given and passes on your fix. Read `www.conf` and `php.ini` with `parse_ini_file()`, using `INI_SCANNER_TYPED` so that numbers and booleans come back as `int` and `bool`, and `deploy.sh` with `file_get_contents()`. `ini_parse_quantity()` converts a size such as `20M` to bytes. Do not run `deploy.sh`. Each test file starts with `use PHPUnit\\Framework\\TestCase;` after its namespace line, and each test class extends `TestCase`. In a namespaced file, write a global class with a leading backslash, such as `\\InvalidArgumentException`, or import it with `use`; without either, PHP looks for it in your namespace. A test is a public method whose name starts with `test`, calling assertions such as `self::assertSame($expected, $actual)`. To test that a call throws, call `$this->expectException(SomeException::class)` just before it.",
+    "Before you fix anything, run the tests against the files as given and keep the PHPUnit result: each test should fail.",
+    "Fix every finding, then run `vendor/bin/phpunit`, or `apprentice assessment verification run`, and keep the result."
+  ],
+  "constraints": [
+    "Use only PHP 8.5, its bundled extensions, and PHPUnit.",
+    "Work independently (A0) or with reference material such as the PHP manual and the PHPUnit documentation (A1). Do not use AI tools or another person's help for the findings, the fixes, or the tests.",
+    "Record any other help honestly. It is not a failure, but the attempt then does not count as an independent demonstration."
+  ],
+  "deliverables": [
+    "A reference to the submitted project with its tests, composer.json, and composer.lock",
+    "The PHPUnit result for the fixed files",
+    "The PHPUnit result of the tests run against the files as given",
+    "The findings"
+  ],
+  "plan": {
+    "target_competencies": [
+      {
+        "competency_id": "php-operations",
+        "dimensions": [
+          "understanding",
+          "recognition",
+          "troubleshooting"
+        ],
+        "required_level": null
+      }
+    ],
+    "curriculum_objective_ids": [
+      "objective-semantic-memory-limit",
+      "objective-semantic-request-size-limits",
+      "objective-api-set-time-limit",
+      "objective-concept-php-ini-production-files",
+      "objective-concept-composer-production-install",
+      "objective-concept-composer-autoloader-optimization",
+      "objective-concept-composer-platform-check",
+      "objective-tool-php-fpm",
+      "objective-concept-fpm-process-manager",
+      "objective-api-fastcgi-finish-request",
+      "objective-concept-opcache-production-settings",
+      "objective-api-opcache-get-status",
+      "objective-api-opcache-invalidate",
+      "objective-api-pcntl-signal",
+      "objective-api-pcntl-async-signals",
+      "objective-concept-fpm-status-page",
+      "objective-concept-fpm-slow-log",
+      "objective-feature-opcache-preloading",
+      "objective-concept-opcache-jit"
+    ],
+    "tasks": [
+      {
+        "task_id": "findings",
+        "description": "Review these three files as you would a colleague's pull request. The shop runs on one server: the web server passes PHP requests to PHP-FPM through the pool's socket, PHP-FPM loads this php.ini, and an operator runs `deploy.sh` with a release tag. The shop's `composer.json` requires `php` `^8.5` and `ext-intl`, and its `require-dev` holds PHPUnit. Visitors upload product photos of up to 20 MB. On this server, `service php-fpm restart` restarts PHP-FPM. For each problem, record one finding: the file and line, what happens in production because of it, and the fix. Report only lines that are wrong for this server; a setting that is right, or has no effect, is not a finding. The line numbers are not part of the files.\n\n`www.conf`:\n\n```ini\n 1  ; PHP-FPM pool for the shop.\n 2  [www]\n 3  user = www-data\n 4  group = www-data\n 5\n 6  listen = /run/php-fpm/www.sock\n 7  listen.owner = www-data\n 8  listen.group = www-data\n 9  listen.mode = 0660\n10\n11  ; Worker processes. Each needs up to memory_limit.\n12  pm = dynamic\n13  pm.max_children = 10\n14  pm.start_servers = 20\n15  pm.min_spare_servers = 2\n16  pm.max_spare_servers = 6\n17  pm.max_requests = 500\n18\n19  ; Slow and stuck requests.\n20  slowlog = /var/log/php-fpm/www-slow.log\n21  request_slowlog_timeout = 5s\n22  request_terminate_timeout = 60s\n23\n24  ; Errors go to the log, never to the browser.\n25  catch_workers_output = yes\n26  php_admin_value[error_log] = /var/log/php-fpm/www-error.log\n27  php_admin_flag[log_errors] = on\n28  php_admin_flag[display_errors] = on\n```\n\n`php.ini`:\n\n```ini\n 1  ; Production settings for the shop, loaded by PHP-FPM.\n 2  ; Started from php.ini-production.\n 3\n 4  [PHP]\n 5  engine = On\n 6  short_open_tag = Off\n 7  max_execution_time = 30\n 8  max_input_time = 60\n 9  memory_limit = 256\n10\n11  error_reporting = E_ALL & ~E_DEPRECATED\n12  display_errors = Off\n13  display_startup_errors = Off\n14  log_errors = On\n15\n16  ; Uploads of product photos, up to 20 MB each.\n17  file_uploads = On\n18  post_max_size = 8M\n19  upload_max_filesize = 20M\n20  max_file_uploads = 20\n21\n22  [Assertion]\n23  zend.assertions = 1\n24\n25  [opcache]\n26  opcache.enable = 1\n27  opcache.enable_cli = 0\n28  opcache.memory_consumption = 256\n29  opcache.interned_strings_buffer = 16\n30  opcache.max_accelerated_files = 20000\n31  ; Code only changes on deploy.\n32  opcache.validate_timestamps = 0\n33  opcache.revalidate_freq = 60\n```\n\n`deploy.sh`:\n\n```sh\n 1  #!/bin/sh\n 2  # Deploys a tagged release of the shop on this server.\n 3  # Usage: deploy.sh TAG\n 4  set -eu\n 5\n 6  tag=$1\n 7  cd /srv/shop\n 8\n 9  git fetch --quiet --tags origin\n10  git checkout --quiet \"$tag\"\n11\n12  composer install \\\n13      --no-interaction \\\n14      --prefer-dist \\\n15      --ignore-platform-reqs \\\n16      --classmap-authoritative\n17\n18  # Clear OPcache so the new code is used.\n19  php -r 'opcache_reset();'\n20\n21  echo \"deployed $tag\"\n```",
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "fix",
+        "description": "Fix every finding in your copy of the files, keeping the settings and commands that are right.",
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      },
+      {
+        "task_id": "reproduce",
+        "description": "For each finding, add a PHPUnit test that reads the file and fails on it as given and passes on your fix.",
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "permitted_assistance": [
+          "A0",
+          "A1"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "requirement_id": "findings",
+        "description": "One finding per problem: the file and line, what happens in production, and the fix.",
+        "accepted_kinds": [
+          "code_review_finding"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "source",
+        "description": "A reference to the learner's submitted project, including its tests, composer.json, and composer.lock.",
+        "accepted_kinds": [
+          "source_reference"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "given-run",
+        "description": "The PHPUnit result of the learner's tests run against the project as given.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      },
+      {
+        "requirement_id": "test-run",
+        "description": "The PHPUnit result for the submitted project.",
+        "accepted_kinds": [
+          "test_result"
+        ],
+        "required": true
+      }
+    ],
+    "verification_requirements": [
+      {
+        "requirement_id": "phpunit",
+        "method": "phpunit",
+        "description": "Run PHPUnit on the submitted project with PHP 8.5. Every test passes.",
+        "required": true
+      }
+    ],
+    "rubric": [
+      {
+        "criterion_id": "findings",
+        "title": "Finds the problems",
+        "description": "The findings name every line that is wrong for this server, and nothing else.",
+        "measures": "Recognizing production configuration and deploy mistakes in files the learner did not write.",
+        "rationale": "A reviewer who misses a problem, or reports a line that is fine, cannot be relied on to review.",
+        "competency_id": "php-operations",
+        "dimension": "recognition",
+        "observable_indicators": [
+          "Reports every planted problem, each with its file and line.",
+          "Reports no setting that is right, or has no effect, as a finding."
+        ],
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "consequence",
+        "title": "Explains each consequence",
+        "description": "Each finding states what happens in production and a fix that prevents it.",
+        "measures": "Understanding how each setting or command behaves when the server runs it.",
+        "rationale": "Naming a rule without its consequence does not show why it matters or that the fix is enough.",
+        "competency_id": "php-operations",
+        "dimension": "understanding",
+        "observable_indicators": [
+          "Each finding states what visitors or operators see when the problem happens.",
+          "Each fix names the setting or command that changes and its new value."
+        ],
+        "evidence_requirement_ids": [
+          "findings"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "fixes",
+        "title": "Fixes the files",
+        "description": "The fixed files correct every finding and keep what was right.",
+        "measures": "Correcting configuration without breaking it.",
+        "rationale": "A finding is only useful when it can be fixed safely.",
+        "competency_id": "php-operations",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "The fixed files keep the settings and commands that were right.",
+          "PHPUnit passes on the fixed files."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "test-run"
+        ],
+        "required": true
+      },
+      {
+        "criterion_id": "reproductions",
+        "title": "Shows each fix with a test",
+        "description": "Each finding has a test that reads the file, fails on it as given, and passes on the fix.",
+        "measures": "Turning a configuration review into checks that can be run again.",
+        "rationale": "A test that fails on the given file shows the problem was there; passing on the fix shows it is gone.",
+        "competency_id": "php-operations",
+        "dimension": "troubleshooting",
+        "observable_indicators": [
+          "There is one test per finding.",
+          "Every such test fails on the files as given and passes on the fix."
+        ],
+        "evidence_requirement_ids": [
+          "source",
+          "given-run",
+          "test-run"
+        ],
+        "required": true
+      }
+    ],
+    "pass_criteria": {
+      "required_criterion_ids": [
+        "findings",
+        "consequence",
+        "fixes",
+        "reproductions"
+      ],
+      "require_required_verifications_pass": true,
+      "require_human_review": true,
+      "require_independent_assistance": true
+    },
+    "limitations": [
+      "No hidden test suite ships with the catalog: PHPUnit runs the learner's own tests, so whether they cover the required cases is judged by reading them.",
+      "`apprentice assessment verification run` runs the required PHPUnit in the container sandbox: it installs composer.lock with network, with no scripts or plugins, then runs PHPUnit with no network. PHPStan and Psalm are not run.",
+      "One passing attempt is one independent demonstration. Competent (level 4) needs two on different tasks at least seven days apart, plus an explanation (Q-003). This assessment sets no proficiency level.",
+      "The given-run is the learner's own PHPUnit run against the project as given: the engine runs PHPUnit only on the submission, so whether a test failed before the change is the learner's claim, which the rubric checks by reading the given-run beside the test.",
+      "There is no separate explanation task: each finding's account of its consequence stands in for one, and the human review judges it.",
+      "The sandbox runs PHPUnit under the CLI and has no PHP-FPM: neither assessment starts a pool, so the curriculum's PHP-FPM status page, slow log, fastcgi_finish_request, and pcntl objectives are not exercised by running them. The learner's tests read the pool file; `php-fpm -t` is not run on the submission.",
+      "The tests read the files rather than run them, so a fix that satisfies a test but would not work on the server, such as a restart command for the wrong service, is caught only by the human review.",
+      "The answer key is in docs/reviews/php-operations-assessments-0.14.0.md, in the open repository, so a learner can read it; the human review, not the key's secrecy, is what makes the result count."
+    ],
+    "human_review_reason": "No test can judge whether the findings are correct and complete: a reviewer compares them, and the tests, with the answer key in docs/reviews/php-operations-assessments-0.14.0.md."
+  },
+  "lifecycle": "review_required",
+  "created_at": "2026-12-29T00:00:00Z",
+  "author": "OpenApprentice contributors",
+  "provenance": "Drafted for WORK-030 (FEATURE-059) with AI assistance (Claude), against php-8-5-competencies 1.5.0 and php-8-5-curriculum 0.6.0. A reference solution passed its tests under PHPUnit 13 on PHP 8.5.14 in the container sandbox, each of its tests failed on an assertion on the files as given and passed on the fixed files, and php-fpm -t in the FPM test image refused the given pool file and accepted the fixed one; no solution is shipped. Pending maintainer review in docs/reviews/php-operations-assessments-0.14.0.md.",
+  "expected_duration_minutes": 90,
+  "license": "CC-BY-4.0",
+  "attribution": [
+    "OpenApprentice contributors. Written for OpenApprentice; no third-party material is copied."
+  ]
+}
