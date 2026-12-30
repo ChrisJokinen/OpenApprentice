@@ -24,7 +24,7 @@
     "current_versions": [
       "8.5"
     ],
-    "metadata_version": "0.13.1",
+    "metadata_version": "0.14.0",
     "version_scheme": "PHP versions use major.minor.patch; this model snapshots major.minor branches."
   },
   "versions": [
@@ -5122,6 +5122,390 @@
       "content_hash": null,
       "excerpt_reference": "A scripted phpdbg session in the pinned image.",
       "verification_method": "plugins/php/tests/test_php_phpdbg_runs.py runs phpdbg -q -e with a command file in the pinned image docker.io/library/composer@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e on 2026-12-28: break on a file and line, run, ev of a local variable at the breakpoint, continue, and quit; phpdbg adds the breakpoint, stops before the line runs, prints the variable's value, and finishes the script.",
+      "verification_result": "passed",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "evidence_id": "php-manual-install-fpm",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_install_fpm",
+      "source_url": "https://www.php.net/manual/en/install.fpm.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "FastCGI Process Manager (FPM): features, and the warning about untrusted networks.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fpm-configuration",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fpm_configuration",
+      "source_url": "https://www.php.net/manual/en/install.fpm.configuration.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "FPM configuration: global and pool directives with their defaults, environment expansion, and php_value, php_flag, php_admin_value, and php_admin_flag.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fpm-status",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fpm_status",
+      "source_url": "https://www.php.net/manual/en/fpm.status.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "FPM status page: configuration, query parameters, displayed fields, and changelog (8.1.0).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-fastcgi-finish-request",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_fastcgi_finish_request",
+      "source_url": "https://www.php.net/manual/en/function.fastcgi-finish-request.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "fastcgi_finish_request: description and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-opcache-configuration",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_opcache_configuration",
+      "source_url": "https://www.php.net/manual/en/opcache.configuration.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "OPcache runtime configuration: defaults, changeable modes, changelog, and directive descriptions.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-opcache-preloading",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_opcache_preloading",
+      "source_url": "https://www.php.net/manual/en/opcache.preloading.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "OPcache preloading: what is preloaded, opcache.preload and opcache.preload_user, and include versus opcache_compile_file().",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-opcache-get-status",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_opcache_get_status",
+      "source_url": "https://www.php.net/manual/en/function.opcache-get-status.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "opcache_get_status: description, return values, errors, and changelog (8.3.0).",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-opcache-invalidate",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_opcache_invalidate",
+      "source_url": "https://www.php.net/manual/en/function.opcache-invalidate.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "opcache_invalidate: description, warning, parameters, and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-opcache-reset",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_opcache_reset",
+      "source_url": "https://www.php.net/manual/en/function.opcache-reset.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "opcache_reset: description and return values.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-ini-core",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_ini_core",
+      "source_url": "https://www.php.net/manual/en/ini.core.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Core php.ini directives: memory_limit, max_memory_limit, memory_hard_limit_percent, post_max_size, and upload_max_filesize.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-info-configuration",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_info_configuration",
+      "source_url": "https://www.php.net/manual/en/info.configuration.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Options and information runtime configuration: max_execution_time and max_input_time.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-set-time-limit",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_set_time_limit",
+      "source_url": "https://www.php.net/manual/en/function.set-time-limit.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "set_time_limit: description, parameters, return values, and the note on measured time.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-faq-using",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_faq_using",
+      "source_url": "https://www.php.net/manual/en/faq.using.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Using PHP FAQ: the shorthand byte values K, M, and G.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-install-unix-apache2",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_install_unix_apache2",
+      "source_url": "https://www.php.net/manual/en/install.unix.apache2.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Apache 2.x on Unix systems: copying php.ini-development, and reading the changes in php.ini-production.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-pcntl-signal",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_pcntl_signal",
+      "source_url": "https://www.php.net/manual/en/function.pcntl-signal.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "pcntl_signal: parameters, errors, notes, and dispatch methods.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-pcntl-async-signals",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_pcntl_async_signals",
+      "source_url": "https://www.php.net/manual/en/function.pcntl-async-signals.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "pcntl_async_signals: parameters, return values, changelog (8.0.0), and notes.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-fn-pcntl-signal-dispatch",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_fn_pcntl_signal_dispatch",
+      "source_url": "https://www.php.net/manual/en/function.pcntl-signal-dispatch.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "pcntl_signal_dispatch: description and example.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-manual-pcntl-installation",
+      "source_type": "official_documentation",
+      "source_identifier": "php_manual_pcntl_installation",
+      "source_url": "https://www.php.net/manual/en/pcntl.installation.php",
+      "publisher": "The PHP Documentation Group",
+      "applicable_version": "8.5",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Process Control installation: not enabled by default, --enable-pcntl, and Unix only.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "CC-BY-3.0"
+    },
+    {
+      "evidence_id": "php-src-php-ini-production-830",
+      "source_type": "official_documentation",
+      "source_identifier": "php_src_php_ini_production_830",
+      "source_url": "https://github.com/php/php-src/blob/php-8.3.0/php.ini-production",
+      "publisher": "The PHP Group",
+      "applicable_version": "8.3",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "php.ini-production as PHP 8.3.0 ships it: error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "PHP-3.01"
+    },
+    {
+      "evidence_id": "php-src-php-ini-production-840",
+      "source_type": "official_documentation",
+      "source_identifier": "php_src_php_ini_production_840",
+      "source_url": "https://github.com/php/php-src/blob/php-8.4.0/php.ini-production",
+      "publisher": "The PHP Group",
+      "applicable_version": "8.4",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "php.ini-production as PHP 8.4.0 ships it: error_reporting = E_ALL & ~E_DEPRECATED.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "PHP-3.01"
+    },
+    {
+      "evidence_id": "composer-doc-cli",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_cli",
+      "source_url": "https://getcomposer.org/doc/03-cli.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Command-line interface: install options (--no-dev, --optimize-autoloader, --classmap-authoritative, --apcu-autoloader, --ignore-platform-reqs) and check-platform-reqs.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "composer-doc-config",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_config",
+      "source_url": "https://getcomposer.org/doc/06-config.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Config: platform-check.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "composer-doc-autoloader-optimization",
+      "source_type": "official_documentation",
+      "source_identifier": "composer_doc_autoloader_optimization",
+      "source_url": "https://getcomposer.org/doc/articles/autoloader-optimization.md",
+      "publisher": "Composer",
+      "applicable_version": null,
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "Autoloader optimization: class map generation, authoritative class maps, and the APCu cache.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "MIT"
+    },
+    {
+      "evidence_id": "php-fpm-image-8514",
+      "source_type": "toolchain_observation",
+      "source_identifier": "openapprentice_php_fpm_image",
+      "source_url": null,
+      "publisher": "OpenApprentice contributors",
+      "applicable_version": "8.5",
+      "toolchain_version": "PHP-FPM 8.5.14",
+      "retrieved_at": null,
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "PHP-FPM pool configuration, requests, and the bundled php.ini files in the FPM test image.",
+      "verification_method": "plugins/php/tests/php_fpm.py builds an image from docker.io/library/php:8.5.14-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c with pcntl built from the PHP source the image ships and Alpine's fcgi client, and plugins/php/tests/test_php_fpm_runs.py runs there offline, on 2026-12-29: php-fpm -tt prints the pool defaults the manual states (pm.max_spawn_rate 32, pm.process_idle_timeout 10 seconds, pm.max_requests 0, request_terminate_timeout and request_slowlog_timeout 0, request_slowlog_trace_depth 20, catch_workers_output no, clear_env yes, security.limit_extensions .php .phar); php-fpm -t refuses a pool whose pm.start_servers is outside pm.min_spare_servers to pm.max_spare_servers, or whose pm.max_spare_servers exceeds pm.max_children; opcache_reset() run in the CLI leaves PHP-FPM's cached script in place, while the same call in a PHP-FPM request removes it; a request to pm.status_path returns the pool, process manager, and accepted conn lines; a request running longer than request_slowlog_timeout is written to the slow log with its PHP backtrace; a request that exceeds max_execution_time is stopped with a fatal error; php-fpm -n -d memory_limit=256 warns that it failed to set the limit to 256 bytes and keeps memory_limit at 128M; fastcgi_finish_request() ends the response while the script continues; and the bundled php.ini-production sets display_errors Off, display_startup_errors Off, error_reporting E_ALL & ~E_DEPRECATED, zend.assertions -1, and mysqlnd.collect_memory_statistics Off, where php.ini-development sets On, On, E_ALL, 1, and On.",
       "verification_result": "passed",
       "license": "CC-BY-4.0"
     }
@@ -20922,6 +21306,1523 @@
       "type_refs": [],
       "replacement_ids": [],
       "tool_role": null
+    },
+    {
+      "entity_id": "tool-php-fpm",
+      "name": "PHP-FPM",
+      "kind": "toolchain",
+      "description": "The FastCGI Process Manager: PHP's FastCGI server for web servers. It runs pools of worker processes, each pool with its own user, group, listen address, process manager, and PHP settings, and offers a status page, a slow log, and fastcgi_finish_request(). A pool file sets PHP settings with php_value and php_flag, which ini_set() and .user.ini can still override, or php_admin_value and php_admin_flag, which they cannot.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-fpm",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-fpm",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-fpm",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-install-fpm",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": "A pool setting can give a default for an unset or empty environment variable, as in ${USER_NAME:-www-data}."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-fpm",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-fpm",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-install-fpm",
+        "php-manual-fpm-configuration",
+        "php-fpm-image-8514"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "php-fpm must not be reachable from an untrusted network: a client that can open a FastCGI connection chooses the configuration for its request, including auto_prepend_file, and so can run code. A TCP listen address accepts any client unless listen.allowed_clients lists them; a Unix socket is preferred when the web server is on the same host. php-fpm -t tests the configuration and -tt also prints it (observed in the FPM test image).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": "Serves PHP to a web server over FastCGI from managed pools of worker processes."
+    },
+    {
+      "entity_id": "concept-fpm-process-manager",
+      "name": "The FPM process manager",
+      "kind": "concept",
+      "description": "pm chooses how a pool's worker count is controlled: static keeps pm.max_children workers; dynamic starts pm.start_servers and keeps between pm.min_spare_servers and pm.max_spare_servers idle, up to pm.max_children; ondemand starts workers when requests arrive, up to pm.max_children, and stops idle ones after pm.process_idle_timeout (10 seconds by default). pm.max_children is the limit on requests served at the same time.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fpm-configuration",
+        "php-fpm-image-8514"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "pm and pm.max_children are mandatory, and dynamic also needs the spare-server limits. FPM refuses to start a dynamic pool unless pm.max_spare_servers is at most pm.max_children and pm.start_servers is between pm.min_spare_servers and pm.max_spare_servers (observed). pm.max_requests restarts a worker after that many requests, which works around memory leaks in libraries; 0, the default, never restarts it. A request that finds every worker busy waits in the listen queue.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-fpm-status-page",
+      "name": "The FPM status page",
+      "kind": "concept",
+      "description": "Setting pm.status_path makes that URI return the pool's status: the pool name, the process manager, accepted connections, the listen queue, idle, active, and total processes, max children reached, and slow requests. ?full adds one entry per worker, and ?json, ?xml, ?html, or ?openmetrics change the format.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-status",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fpm-status",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": "The openmetrics output format was added."
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-status",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-status",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-status",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-status",
+            "php-manual-fpm-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fpm-status",
+        "php-manual-fpm-configuration",
+        "php-fpm-image-8514"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The page reveals request URLs and resources, so it should be restricted to internal requests or known clients. A nonzero max children reached means requests waited for a free worker. pm.status_listen serves it from a separate address that answers while the pool is busy.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-fpm-slow-log",
+      "name": "The FPM slow log",
+      "kind": "concept",
+      "description": "When a request runs longer than request_slowlog_timeout, FPM writes the worker's PHP backtrace to the slowlog file, which shows the function the request was in. The timeout is 0 (off) by default; request_slowlog_trace_depth limits the backtrace to 20 frames by default.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fpm-configuration",
+        "php-manual-install-fpm",
+        "php-fpm-image-8514"
+      ],
+      "category": "compiler_and_toolchain",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It reads the backtrace from the worker with ptrace, so a container may need the capability for it when workers run as another user. request_terminate_timeout, also 0 by default, kills a worker whose request runs too long, for when max_execution_time does not stop the script.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-fastcgi-finish-request",
+      "name": "fastcgi_finish_request",
+      "kind": "api",
+      "description": "Under PHP-FPM, flushes the response to the client and finishes the request, so a slow task can run after the client has its answer. Returns true on success.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-fastcgi-finish-request",
+            "php-manual-install-fpm"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-fastcgi-finish-request",
+            "php-manual-install-fpm"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-fastcgi-finish-request",
+            "php-manual-install-fpm"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-fastcgi-finish-request",
+            "php-manual-install-fpm"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-fastcgi-finish-request",
+            "php-manual-install-fpm"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-fastcgi-finish-request",
+            "php-manual-install-fpm"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-fastcgi-finish-request",
+        "php-manual-install-fpm"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Output after the call is not sent, and the worker stays busy until the script ends. request_terminate_timeout does not apply after the call unless request_terminate_timeout_track_finished is set. The function does not exist in the CLI.",
+      "signature": "fastcgi_finish_request(): bool",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-opcache-production-settings",
+      "name": "OPcache settings for production",
+      "kind": "concept",
+      "description": "opcache.validate_timestamps (on by default) makes OPcache check scripts for changes every opcache.revalidate_freq seconds (2 by default). With it off, a changed file is not seen until OPcache is reset with opcache_reset() or opcache_invalidate(), or the server restarts; revalidate_freq is then ignored. opcache.memory_consumption (128 MB) sizes the shared memory, and opcache.max_accelerated_files (10000) the number of scripts it can hold.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": "Changing opcache.memory_consumption after OPcache is set up, for example with php_admin_value in an FPM pool, fails with a warning; it was silently ignored before."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-configuration"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "memory_consumption and max_accelerated_files are INI_SYSTEM settings, read at startup; validate_timestamps and revalidate_freq can be set anywhere (shown by the example). opcache.enable_cli is 0 by default, so the CLI does not cache.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "feature-opcache-preloading",
+      "name": "OPcache preloading",
+      "kind": "feature",
+      "description": "opcache.preload names a script that runs once when the server starts and loads files into OPcache's shared memory with include or opcache_compile_file(); their functions, classes, interfaces, and traits, but not constants, are then available to every request without being included.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-preloading",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-preloading",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-preloading",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-opcache-preloading",
+            "php-manual-opcache-configuration",
+            "php-migration-83-other"
+          ],
+          "notes": "In the CLI and phpdbg SAPIs, preloading as root no longer needs opcache.preload_user."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-preloading",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-preloading",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-preloading",
+        "php-manual-opcache-configuration",
+        "php-migration-83-other"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Changing a preloaded file needs a restart of the PHP process, so preloading suits production. It needs OPcache enabled, is not supported on Windows, and helps only a process that serves many requests. A server that starts as root runs it as opcache.preload_user.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-opcache-jit",
+      "name": "The OPcache JIT",
+      "kind": "concept",
+      "description": "OPcache can compile PHP code to machine code at run time. opcache.jit chooses the mode: disable (cannot be enabled at run time), off (can), tracing or on, the recommended mode, or function; opcache.jit_buffer_size reserves its memory, and 0 turns it off.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "introduced",
+          "evidence_refs": [
+            "php-manual-opcache-configuration",
+            "php-migration-80-other"
+          ],
+          "notes": "The JIT was added to OPcache."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-opcache-configuration",
+            "php-migration-84-incompatible"
+          ],
+          "notes": "The defaults changed from opcache.jit=tracing and opcache.jit_buffer_size=0 to disable and 64M; the JIT is still off, now through opcache.jit, and a JIT that fails to initialize is a fatal startup error."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-configuration",
+        "php-migration-80-other",
+        "php-migration-84-incompatible"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The JIT is off by default. Its buffer is part of OPcache's shared memory, added to opcache.memory_consumption.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-opcache-get-status",
+      "name": "opcache_get_status",
+      "kind": "api",
+      "description": "Returns the state of the in-memory cache: whether it is enabled or full, memory and interned string usage, statistics such as hits, misses, and restarts, the cached scripts unless include_scripts is false, and the JIT's state. Returns false on failure.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": "Each cached script's revalidate entry holds the Unix time of its next timestamp check."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-opcache-get-status",
+        "php-manual-opcache-configuration"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "It reports the cache of the process that calls it, so a CLI script, where opcache.enable_cli is 0 by default, gets false (shown by the example). It says nothing about the file cache.",
+      "signature": "opcache_get_status(bool $include_scripts = true): array|false",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-opcache-invalidate",
+      "name": "opcache_invalidate",
+      "kind": "api",
+      "description": "Removes one script from the opcode cache; without force, only if the file is newer than the cached code. opcache_reset() empties the whole cache, so every script is compiled again when next used. Both return false when the cache is disabled.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-invalidate",
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-invalidate",
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-invalidate",
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-invalidate",
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-invalidate",
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-opcache-invalidate",
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-opcache-invalidate",
+        "php-manual-fn-opcache-reset",
+        "php-fpm-image-8514"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "They act on the cache of the process that calls them: run from the CLI, they do not touch a web server's cache (observed: opcache_reset() in the CLI left PHP-FPM's cached script in place, and the same call in a PHP-FPM request removed it). opcache_invalidate() must not get an untrusted file name, which can delete files when the file cache is on.",
+      "signature": "opcache_invalidate(string $filename, bool $force = false): bool",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-memory-limit",
+      "name": "memory_limit and shorthand bytes",
+      "kind": "semantic",
+      "description": "memory_limit is the most memory a script may allocate (128M by default); -1 means no limit. Byte settings accept the shorthand K, M, and G, in either case, for 1024, 1048576, and 1073741824 bytes; anything else is bytes, and the number is cast to int, so 0.5M is 0.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core",
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core",
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core",
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core",
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core",
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-ini-core",
+            "php-manual-faq-using",
+            "php-fpm-image-8514"
+          ],
+          "notes": "max_memory_limit, a startup setting, caps the value memory_limit may be set to."
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-ini-core",
+        "php-manual-faq-using",
+        "php-fpm-image-8514"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "A bare number is bytes: memory_limit = 128 is 128 bytes, and ini_set() refuses a limit below what the script already uses (shown by the example). At startup, a value in php.ini or given with -d that is below what PHP already uses is refused too: PHP warns 'Failed to set memory limit' and keeps the default, 128M (observed in the FPM test image). As of PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, memory_limit is a soft limit and memory_hard_limit_percent sets a hard limit above it: by default twice memory_limit when that is 1G or less, and memory_limit plus 1G otherwise; past the hard limit the process exits at once with status 137.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-set-time-limit",
+      "name": "set_time_limit",
+      "kind": "api",
+      "description": "Sets how many seconds the script may run and restarts the count from zero; 0 means no limit. max_execution_time sets the same limit in php.ini: 30 by default, and 0 in the CLI. A script that reaches it ends with a fatal error.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ],
+          "notes": "ZTS builds on Linux use the max execution timers by default, which count elapsed time, including time spent waiting."
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-set-time-limit",
+        "php-manual-info-configuration"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Except on Windows and some platforms, and in builds with the max execution timers, the limit counts the CPU time PHP uses, not time spent waiting: sleep(), a blocked lock, waiting for a stream, or a program run by system() does not count (shown by the example). The web server can have its own timeout.",
+      "signature": "set_time_limit(int $seconds): bool",
+      "package_id": "stdlib-standard",
+      "standard_library": true,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "semantic-request-size-limits",
+      "name": "post_max_size and upload_max_filesize",
+      "kind": "semantic",
+      "description": "post_max_size (8M by default) limits the size of a request's POST data, uploads included; upload_max_filesize (2M) limits each uploaded file. post_max_size must be larger than upload_max_filesize, and memory_limit should generally be larger than post_max_size.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-ini-core"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-ini-core"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "When the POST data is larger than post_max_size, $_POST and $_FILES are empty. Both are INI_PERDIR settings, set in php.ini, a pool file, or .user.ini; ini_set() cannot change them (shown by the example).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-php-ini-production-files",
+      "name": "php.ini-production and php.ini-development",
+      "kind": "concept",
+      "description": "PHP ships two starting points for php.ini: php.ini-development, which shows errors, and php.ini-production, which hides them. In PHP 8.4 and 8.5 the production file sets display_errors and display_startup_errors Off, error_reporting to E_ALL & ~E_DEPRECATED, and zend.assertions to -1, where the development file sets On, On, E_ALL, and 1 (observed in the copies the official 8.5.14 image ships); in 8.0 to 8.3 the production file's error_reporting is E_ALL & ~E_DEPRECATED & ~E_STRICT. Each file lists the settings that differ in a Quick Reference section.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-unix-apache2",
+            "php-manual-error-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-unix-apache2",
+            "php-manual-error-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-unix-apache2",
+            "php-manual-error-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-unix-apache2",
+            "php-manual-error-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-install-unix-apache2",
+            "php-manual-error-configuration",
+            "php-fpm-image-8514",
+            "php-migration-84-incompatible",
+            "php-src-php-ini-production-830",
+            "php-src-php-ini-production-840"
+          ],
+          "notes": "php.ini-production's error_reporting no longer excludes E_STRICT, which 8.4 removed."
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-install-unix-apache2",
+            "php-manual-error-configuration",
+            "php-fpm-image-8514"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-install-unix-apache2",
+        "php-manual-error-configuration",
+        "php-fpm-image-8514",
+        "php-migration-84-incompatible",
+        "php-src-php-ini-production-830",
+        "php-src-php-ini-production-840"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "The manual asks for the list of changes in php.ini-production to be read before using it, because they change how PHP behaves. Both files keep log_errors On.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-pcntl-signal",
+      "name": "pcntl_signal",
+      "kind": "api",
+      "description": "Installs or replaces the handler for a signal: a callable, or SIG_IGN or SIG_DFL. A CLI worker uses it to finish its current job and exit on SIGTERM. Handlers run asynchronously with pcntl_async_signals(true), the recommended way, at ticks, or when pcntl_signal_dispatch() is called.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-signal",
+            "php-manual-fn-pcntl-signal-dispatch",
+            "php-manual-pcntl-installation"
+          ],
+          "notes": "Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-signal",
+            "php-manual-fn-pcntl-signal-dispatch",
+            "php-manual-pcntl-installation"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-signal",
+            "php-manual-fn-pcntl-signal-dispatch",
+            "php-manual-pcntl-installation"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-signal",
+            "php-manual-fn-pcntl-signal-dispatch",
+            "php-manual-pcntl-installation"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-signal",
+            "php-manual-fn-pcntl-signal-dispatch",
+            "php-manual-pcntl-installation"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-signal",
+            "php-manual-fn-pcntl-signal-dispatch",
+            "php-manual-pcntl-installation"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-pcntl-signal",
+        "php-manual-fn-pcntl-signal-dispatch",
+        "php-manual-pcntl-installation"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "Process control is not enabled by default: PHP must be built with --enable-pcntl, and it does not work on Windows. A new handler replaces the old one rather than stacking. A signal can interrupt a blocking call such as sleep().",
+      "signature": "pcntl_signal(int $signal, $handler, bool $restart_syscalls = true): bool",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "api-pcntl-async-signals",
+      "name": "pcntl_async_signals",
+      "kind": "api",
+      "description": "Turns asynchronous signal handling on or off and returns the previous setting; with no argument it returns the current setting. When it is on, a handler runs the next time PHP code runs after the signal, without pcntl_signal_dispatch().",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "changed",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-async-signals",
+            "php-manual-fn-pcntl-signal"
+          ],
+          "notes": "enable is nullable. Predates PHP 8.0; earlier versions are not modeled."
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-async-signals",
+            "php-manual-fn-pcntl-signal"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-async-signals",
+            "php-manual-fn-pcntl-signal"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-async-signals",
+            "php-manual-fn-pcntl-signal"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-async-signals",
+            "php-manual-fn-pcntl-signal"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "php-manual-fn-pcntl-async-signals",
+            "php-manual-fn-pcntl-signal"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "php-manual-fn-pcntl-async-signals",
+        "php-manual-fn-pcntl-signal"
+      ],
+      "category": "standard_library",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "A handler does not interrupt an internal function such as curl_exec() or a database query; it runs once the function returns, or earlier only if the function calls back into PHP code.",
+      "signature": "pcntl_async_signals(?bool $enable = null): bool",
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-composer-production-install",
+      "name": "A production Composer install",
+      "kind": "concept",
+      "description": "composer install installs the locked versions from composer.lock. For production add --no-dev, which skips the require-dev packages and the autoload-dev rules, and --optimize-autoloader, which converts PSR-4 and PSR-0 rules to a class map. Without --no-dev, development packages and test code are installed and loadable (shown with Composer 2.11.4 by the example).",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-cli",
+        "php-image-composer-2114"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "COMPOSER_NO_DEV sets --no-dev from the environment. Optimizing takes time, so it is not the default.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-composer-autoloader-optimization",
+      "name": "Composer autoloader optimization",
+      "kind": "concept",
+      "description": "Level 1, an optimized class map (-o), finds known classes without checking the file system and should always be on in production. Level 2/A, an authoritative class map (-a), also treats any class not in the map as missing. Level 2/B, the APCu cache (--apcu-autoloader), caches found and missing classes in APCu. 2/A and 2/B cannot be combined.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-autoloader-optimization",
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-autoloader-optimization",
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-autoloader-optimization",
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-autoloader-optimization",
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-autoloader-optimization",
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-autoloader-optimization",
+            "composer-doc-cli",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-autoloader-optimization",
+        "composer-doc-cli",
+        "php-image-composer-2114"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "With an authoritative class map, a class created after the map was built, or generated at run time, is never found (shown with Composer 2.11.4 by the example). None of the levels suits development, where classes are added and removed.",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
+    },
+    {
+      "entity_id": "concept-composer-platform-check",
+      "name": "Composer platform checks",
+      "kind": "concept",
+      "description": "Requirements on php and ext-* packages are checked by composer install and update, and by composer check-platform-reqs, which checks the real PHP and extensions, ignoring config.platform, so it can verify a production server; it exits 0 when all are met, 1 when a version does not match, and 2 when a package is missing. The autoloader also includes a generated platform_check.php: by default (php-only) it checks the PHP version, with platform-check true also the extensions, and false turns it off.",
+      "assertion_status": "documented",
+      "versions": [
+        {
+          "version_id": "8.0",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "composer-doc-config",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.1",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "composer-doc-config",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.2",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "composer-doc-config",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.3",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "composer-doc-config",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.4",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "composer-doc-config",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        },
+        {
+          "version_id": "8.5",
+          "state": "available",
+          "evidence_refs": [
+            "composer-doc-cli",
+            "composer-doc-config",
+            "php-image-composer-2114"
+          ],
+          "notes": null
+        }
+      ],
+      "evidence_refs": [
+        "composer-doc-cli",
+        "composer-doc-config",
+        "php-image-composer-2114"
+      ],
+      "category": "program_organization",
+      "syntax": null,
+      "grammar_reference": null,
+      "semantics": "--ignore-platform-reqs installs even when the machine does not meet the requirements. With Composer 2.11.4 the generated check then leaves the ignored requirement out, so the code loads, while check-platform-reqs still exits 2 (shown by the example).",
+      "signature": null,
+      "package_id": null,
+      "standard_library": null,
+      "type_refs": [],
+      "replacement_ids": [],
+      "tool_role": null
     }
   ],
   "relationships": [
@@ -23677,6 +25578,366 @@
       "verification_status": "documented",
       "confidence": null,
       "explanation": "Step debugging needs debug in xdebug.mode."
+    },
+    {
+      "source_id": "tool-php-fpm",
+      "target_id": "concept-sapi",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-install-fpm"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "PHP-FPM is PHP's FastCGI SAPI."
+    },
+    {
+      "source_id": "concept-fpm-process-manager",
+      "target_id": "tool-php-fpm",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fpm-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "pm and the pm.* directives are pool settings."
+    },
+    {
+      "source_id": "concept-fpm-status-page",
+      "target_id": "concept-fpm-process-manager",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fpm-status"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The status page reports the process manager's workers and listen queue."
+    },
+    {
+      "source_id": "concept-fpm-slow-log",
+      "target_id": "api-set-time-limit",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fpm-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "request_terminate_timeout is for when max_execution_time does not stop the script."
+    },
+    {
+      "source_id": "api-fastcgi-finish-request",
+      "target_id": "tool-php-fpm",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-install-fpm"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "fastcgi_finish_request() is a PHP-FPM feature."
+    },
+    {
+      "source_id": "concept-opcache-production-settings",
+      "target_id": "tool-opcache",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The settings configure OPcache."
+    },
+    {
+      "source_id": "api-opcache-invalidate",
+      "target_id": "concept-opcache-production-settings",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "With validate_timestamps off, changed files are seen only after opcache_reset() or opcache_invalidate()."
+    },
+    {
+      "source_id": "feature-opcache-preloading",
+      "target_id": "tool-opcache",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-preloading"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Preloading requires OPcache to be enabled."
+    },
+    {
+      "source_id": "concept-opcache-jit",
+      "target_id": "tool-opcache",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-opcache-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The JIT is part of OPcache and uses its shared memory."
+    },
+    {
+      "source_id": "api-opcache-get-status",
+      "target_id": "tool-opcache",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-opcache-get-status"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "It reports the state of OPcache's in-memory cache."
+    },
+    {
+      "source_id": "semantic-request-size-limits",
+      "target_id": "semantic-memory-limit",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-ini-core"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "memory_limit should generally be larger than post_max_size, and both take shorthand bytes."
+    },
+    {
+      "source_id": "concept-php-ini-production-files",
+      "target_id": "tool-php-ini",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-install-unix-apache2"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Either file is copied to become php.ini."
+    },
+    {
+      "source_id": "concept-php-ini-production-files",
+      "target_id": "semantic-error-display-settings",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-error-configuration"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "php.ini-development sets display_errors On and php.ini-production Off."
+    },
+    {
+      "source_id": "api-pcntl-async-signals",
+      "target_id": "api-pcntl-signal",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "php-manual-fn-pcntl-async-signals"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "Asynchronous handling decides when handlers installed with pcntl_signal() run."
+    },
+    {
+      "source_id": "concept-composer-production-install",
+      "target_id": "concept-composer-lock",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-cli"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "composer install installs the versions in composer.lock."
+    },
+    {
+      "source_id": "concept-composer-autoloader-optimization",
+      "target_id": "concept-composer-autoload",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-autoloader-optimization"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The optimizations change how the autoloader finds classes."
+    },
+    {
+      "source_id": "concept-composer-production-install",
+      "target_id": "concept-composer-autoloader-optimization",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-cli"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "install takes --optimize-autoloader and --classmap-authoritative."
+    },
+    {
+      "source_id": "concept-composer-platform-check",
+      "target_id": "concept-composer-json",
+      "relationship_type": "related_to",
+      "basis": "technical_dependency",
+      "versions": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5"
+      ],
+      "evidence_refs": [
+        "composer-doc-cli"
+      ],
+      "verification_status": "documented",
+      "confidence": null,
+      "explanation": "The platform requirements are php and ext-* entries in composer.json."
     }
   ],
   "changes": [
@@ -27086,6 +29347,187 @@
         "php-migration-84-deprecated"
       ],
       "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-php-fpm-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "tool-php-fpm",
+      "change_type": "modified",
+      "description": "A pool setting can give a default for an unset or empty environment variable.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-manual-fpm-configuration"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php81-fpm-status-page-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.1",
+      "affected_entity": "concept-fpm-status-page",
+      "change_type": "modified",
+      "description": "The openmetrics output format was added.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.1 or later.",
+      "evidence_refs": [
+        "php-manual-fpm-status"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-opcache-production-settings-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "concept-opcache-production-settings",
+      "change_type": "behavior_changed",
+      "description": "Changing opcache.memory_consumption after OPcache is set up fails with a warning instead of being silently ignored.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.5, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-opcache-configuration"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-opcache-preloading-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "feature-opcache-preloading",
+      "change_type": "modified",
+      "description": "In the CLI and phpdbg SAPIs, preloading as root no longer needs opcache.preload_user.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-manual-opcache-preloading",
+        "php-migration-83-other"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-opcache-jit-added",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "concept-opcache-jit",
+      "change_type": "added",
+      "description": "The JIT was added to OPcache.",
+      "technical_impact": "Adds a new runtime feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Optional to adopt; code that uses it requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-opcache-configuration",
+        "php-migration-80-other"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-opcache-jit-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "concept-opcache-jit",
+      "change_type": "behavior_changed",
+      "description": "The JIT defaults changed from opcache.jit=tracing and opcache.jit_buffer_size=0 to disable and 64M; setting only jit_buffer_size no longer enables it, and a JIT that fails to initialize stops PHP at startup.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible: listed among the PHP 8.4 migration guide's backward incompatible changes.",
+      "migration_relevance": "When upgrading to PHP 8.4, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-opcache-configuration",
+        "php-migration-84-incompatible"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-opcache-get-status-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-opcache-get-status",
+      "change_type": "modified",
+      "description": "Each cached script's revalidate entry holds the Unix time of its next timestamp check.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
+      "evidence_refs": [
+        "php-manual-fn-opcache-get-status"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php85-memory-limit-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.5",
+      "affected_entity": "semantic-memory-limit",
+      "change_type": "modified",
+      "description": "max_memory_limit caps the value memory_limit may be set to.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.5 or later.",
+      "evidence_refs": [
+        "php-manual-ini-core"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php83-set-time-limit-behavior-changed",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.3",
+      "affected_entity": "api-set-time-limit",
+      "change_type": "behavior_changed",
+      "description": "ZTS builds on Linux use the max execution timers by default, which count elapsed time.",
+      "technical_impact": "Changes the behavior of code that already ran on the previous version.",
+      "compatibility_impact": "Backward incompatible for code that relied on the previous behavior.",
+      "migration_relevance": "When upgrading to PHP 8.3, check code that relied on the previous behavior.",
+      "evidence_refs": [
+        "php-manual-fn-set-time-limit"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php80-pcntl-async-signals-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.0",
+      "affected_entity": "api-pcntl-async-signals",
+      "change_type": "modified",
+      "description": "enable is nullable.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
+      "evidence_refs": [
+        "php-manual-fn-pcntl-async-signals"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-php-ini-production-files-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "concept-php-ini-production-files",
+      "change_type": "modified",
+      "description": "php.ini-production sets error_reporting to E_ALL & ~E_DEPRECATED instead of E_ALL & ~E_DEPRECATED & ~E_STRICT, since the E_STRICT level was removed.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-incompatible",
+        "php-src-php-ini-production-830",
+        "php-src-php-ini-production-840"
+      ],
+      "verification_status": "documented"
     }
   ],
   "examples": [
@@ -30037,6 +32479,239 @@
         "xdebug-image-353",
         "xdebug-docs-all-functions"
       ]
+    },
+    {
+      "example_id": "example-api-opcache-get-status",
+      "version_id": "8.5",
+      "related_entity": "api-opcache-get-status",
+      "purpose": "Check whether OPcache is caching this process. Trap: OPcache is loaded but disabled for the CLI by default (opcache.enable_cli is 0), so opcache_get_status() returns false from a CLI script; ask the web server's SAPI, for instance from a protected page served by PHP-FPM.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(ini_get('opcache.enable_cli'));\nvar_dump(opcache_get_status(false));\n// Output:\n// string(1) \"0\"\n// bool(false)\n",
+      "expected_behavior": "opcache.enable_cli is 0, so the CLI has no cache and the status is false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-opcache-get-status",
+        "php-manual-opcache-configuration"
+      ]
+    },
+    {
+      "example_id": "example-api-opcache-invalidate",
+      "version_id": "8.5",
+      "related_entity": "api-opcache-invalidate",
+      "purpose": "Drop one cached script, or the whole cache, after a deploy. Trap: both return false when the cache is disabled, as it is here in the CLI, and opcache_reset() run from the CLI never resets the web server's cache, which lives in that server's memory.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(opcache_invalidate(__FILE__, true));\nvar_dump(opcache_reset());\n// Output:\n// bool(false)\n// bool(false)\n",
+      "expected_behavior": "With the opcode cache disabled, both functions return false.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-opcache-invalidate",
+        "php-manual-fn-opcache-reset"
+      ]
+    },
+    {
+      "example_id": "example-concept-opcache-production-settings",
+      "version_id": "8.5",
+      "related_entity": "concept-opcache-production-settings",
+      "purpose": "Read the settings that decide when OPcache notices changed files and how much it can hold. Trap: memory_consumption and max_accelerated_files are startup settings that ini_set() cannot change; validate_timestamps can be changed at run time.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nforeach (['validate_timestamps', 'revalidate_freq', 'memory_consumption', 'max_accelerated_files'] as $name) {\n    echo \"opcache.$name = \", ini_get(\"opcache.$name\"), PHP_EOL;\n}\nvar_dump(ini_set('opcache.memory_consumption', '256'));\nvar_dump(ini_set('opcache.validate_timestamps', '0'));\n// Output:\n// opcache.validate_timestamps = 1\n// opcache.revalidate_freq = 2\n// opcache.memory_consumption = 128\n// opcache.max_accelerated_files = 10000\n// bool(false)\n// string(1) \"1\"\n",
+      "expected_behavior": "The defaults print; ini_set() refuses the startup setting and returns the old value of the run-time one.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-opcache-configuration"
+      ]
+    },
+    {
+      "example_id": "example-concept-opcache-jit",
+      "version_id": "8.5",
+      "related_entity": "concept-opcache-jit",
+      "purpose": "See the JIT settings PHP 8.4 and later start with: opcache.jit is disable and the buffer is 64M. Trap: disable cannot be changed at run time; use off in php.ini to allow switching the JIT on later.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(ini_get('opcache.jit'), ini_get('opcache.jit_buffer_size'));\nvar_dump(ini_set('opcache.jit', 'tracing'));\n// Output:\n// string(7) \"disable\"\n// string(3) \"64M\"\n//\n// Warning: Cannot change opcache.jit setting at run-time (JIT is disabled) in /work/examples/concept-opcache-jit.php on line 5\n// bool(false)\n",
+      "expected_behavior": "The defaults are disable and 64M, and enabling the JIT at run time fails with a warning.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-opcache-configuration",
+        "php-migration-84-incompatible"
+      ]
+    },
+    {
+      "example_id": "example-semantic-memory-limit",
+      "version_id": "8.5",
+      "related_entity": "semantic-memory-limit",
+      "purpose": "Set a memory limit with the shorthand notation. Trap: a number with no K, M, or G is bytes, so memory_limit = 128 is 128 bytes, a limit no script can run under; PHP refuses it at run time and keeps the old limit.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nset_error_handler(function (int $level, string $message): bool {\n    echo 'warning: ', strstr($message, ' (', true), PHP_EOL;\n    return true;\n});\nini_set('memory_limit', '256M');\necho ini_get('memory_limit'), PHP_EOL;\nvar_dump(ini_set('memory_limit', '128'));\necho ini_get('memory_limit'), PHP_EOL;\n// Output:\n// 256M\n// warning: Failed to set memory limit to 128 bytes\n// bool(false)\n// 256M\n",
+      "expected_behavior": "256M is accepted; 128 means 128 bytes, below what the script already uses, so it is refused and the limit stays 256M.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-ini-core",
+        "php-manual-faq-using"
+      ]
+    },
+    {
+      "example_id": "example-api-set-time-limit",
+      "version_id": "8.5",
+      "related_entity": "api-set-time-limit",
+      "purpose": "Limit how long a script may run. Trap: on Linux the limit counts CPU time, not time spent waiting, so a script that sleeps or waits on a slow service is not stopped by it; set_time_limit() also sets max_execution_time, which is 0 (no limit) in the CLI.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho 'CLI default: ', ini_get('max_execution_time'), PHP_EOL;\nset_time_limit(1);\necho 'now: ', ini_get('max_execution_time'), PHP_EOL;\nsleep(2);\necho 'still running after sleeping 2 seconds', PHP_EOL;\n// Output:\n// CLI default: 0\n// now: 1\n// still running after sleeping 2 seconds\n",
+      "expected_behavior": "The one-second limit does not stop a script that sleeps for two seconds.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-fn-set-time-limit",
+        "php-manual-info-configuration"
+      ]
+    },
+    {
+      "example_id": "example-semantic-request-size-limits",
+      "version_id": "8.5",
+      "related_entity": "semantic-request-size-limits",
+      "purpose": "Read the request size limits. Trap: post_max_size limits the whole request body, so it must be larger than upload_max_filesize; both can be set only in php.ini, a pool file, or .user.ini, so ini_set() returns false.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho 'post_max_size = ', ini_get('post_max_size'), PHP_EOL;\necho 'upload_max_filesize = ', ini_get('upload_max_filesize'), PHP_EOL;\nvar_dump(ini_set('upload_max_filesize', '64M'));\n// Output:\n// post_max_size = 8M\n// upload_max_filesize = 2M\n// bool(false)\n",
+      "expected_behavior": "The defaults are 8M and 2M, and ini_set() cannot change them.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "php-manual-ini-core"
+      ]
+    },
+    {
+      "example_id": "example-concept-composer-production-install",
+      "version_id": "8.5",
+      "related_entity": "concept-composer-production-install",
+      "purpose": "Install for production with --no-dev. Trap: a plain composer install also installs require-dev packages and the autoload-dev rules, so test code is loadable on the production server.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction composer(string $dir, string ...$args): int\n{\n    $process = proc_open(\n        ['composer', '--no-interaction', '--quiet', ...$args],\n        [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],\n        $pipes,\n        $dir,\n    );\n    stream_get_contents($pipes[1]);\n    stream_get_contents($pipes[2]);\n    fclose($pipes[1]);\n    fclose($pipes[2]);\n    return proc_close($process);\n}\n\nfunction project(array $config): string\n{\n    $dir = sys_get_temp_dir() . '/app-' . getmypid();\n    mkdir(\"$dir/src\", 0777, true);\n    mkdir(\"$dir/tests\");\n    // No packages and no repositories: composer never needs the network.\n    $config['repositories'] = [['packagist.org' => false]];\n    $config['autoload'] = ['psr-4' => ['App\\\\' => 'src/']];\n    $config['autoload-dev'] = ['psr-4' => ['Tests\\\\' => 'tests/']];\n    file_put_contents(\"$dir/composer.json\", json_encode($config));\n    file_put_contents(\"$dir/src/Mailer.php\", \"<?php\\nnamespace App;\\nfinal class Mailer {}\\n\");\n    file_put_contents(\"$dir/tests/Fixture.php\", \"<?php\\nnamespace Tests;\\nfinal class Fixture {}\\n\");\n    return $dir;\n}\n\nfunction loads(string $dir, string $class): string\n{\n    $code = 'require \"vendor/autoload.php\"; echo class_exists($argv[1]) ? \"yes\" : \"no\";';\n    $process = proc_open(['php', '-r', $code, $class], [1 => ['pipe', 'w']], $pipes, $dir);\n    $found = stream_get_contents($pipes[1]);\n    fclose($pipes[1]);\n    proc_close($process);\n    return $found;\n}\n\n$dir = project([]);\ncomposer($dir, 'install');\necho 'composer install: Tests\\\\Fixture loads? ', loads($dir, 'Tests\\\\Fixture'), PHP_EOL;\ncomposer($dir, 'install', '--no-dev');\necho 'composer install --no-dev: Tests\\\\Fixture loads? ', loads($dir, 'Tests\\\\Fixture'), PHP_EOL;\necho 'App\\\\Mailer loads? ', loads($dir, 'App\\\\Mailer'), PHP_EOL;\n// Output:\n// composer install: Tests\\Fixture loads? yes\n// composer install --no-dev: Tests\\Fixture loads? no\n// App\\Mailer loads? yes\n",
+      "expected_behavior": "Only --no-dev leaves the autoload-dev classes out of the autoloader.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "composer-doc-cli",
+        "php-image-composer-2114"
+      ]
+    },
+    {
+      "example_id": "example-concept-composer-autoloader-optimization",
+      "version_id": "8.5",
+      "related_entity": "concept-composer-autoloader-optimization",
+      "purpose": "Make the autoloader trust its class map. Trap: with an authoritative class map, a class added after the map was built is never found, so rebuild the autoloader on every deploy and do not use it for classes generated at run time.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction composer(string $dir, string ...$args): int\n{\n    $process = proc_open(\n        ['composer', '--no-interaction', '--quiet', ...$args],\n        [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],\n        $pipes,\n        $dir,\n    );\n    stream_get_contents($pipes[1]);\n    stream_get_contents($pipes[2]);\n    fclose($pipes[1]);\n    fclose($pipes[2]);\n    return proc_close($process);\n}\n\nfunction project(array $config): string\n{\n    $dir = sys_get_temp_dir() . '/app-' . getmypid();\n    mkdir(\"$dir/src\", 0777, true);\n    mkdir(\"$dir/tests\");\n    // No packages and no repositories: composer never needs the network.\n    $config['repositories'] = [['packagist.org' => false]];\n    $config['autoload'] = ['psr-4' => ['App\\\\' => 'src/']];\n    $config['autoload-dev'] = ['psr-4' => ['Tests\\\\' => 'tests/']];\n    file_put_contents(\"$dir/composer.json\", json_encode($config));\n    file_put_contents(\"$dir/src/Mailer.php\", \"<?php\\nnamespace App;\\nfinal class Mailer {}\\n\");\n    file_put_contents(\"$dir/tests/Fixture.php\", \"<?php\\nnamespace Tests;\\nfinal class Fixture {}\\n\");\n    return $dir;\n}\n\nfunction loads(string $dir, string $class): string\n{\n    $code = 'require \"vendor/autoload.php\"; echo class_exists($argv[1]) ? \"yes\" : \"no\";';\n    $process = proc_open(['php', '-r', $code, $class], [1 => ['pipe', 'w']], $pipes, $dir);\n    $found = stream_get_contents($pipes[1]);\n    fclose($pipes[1]);\n    proc_close($process);\n    return $found;\n}\n\n$dir = project([]);\ncomposer($dir, 'dump-autoload', '--optimize');\nfile_put_contents(\"$dir/src/Invoice.php\", \"<?php\\nnamespace App;\\nfinal class Invoice {}\\n\");\necho 'optimized: Invoice added later loads? ', loads($dir, 'App\\\\Invoice'), PHP_EOL;\ncomposer($dir, 'dump-autoload', '--classmap-authoritative');\nfile_put_contents(\"$dir/src/Receipt.php\", \"<?php\\nnamespace App;\\nfinal class Receipt {}\\n\");\necho 'authoritative: Receipt added later loads? ', loads($dir, 'App\\\\Receipt'), PHP_EOL;\necho 'authoritative: Invoice, in the map, loads? ', loads($dir, 'App\\\\Invoice'), PHP_EOL;\n// Output:\n// optimized: Invoice added later loads? yes\n// authoritative: Receipt added later loads? no\n// authoritative: Invoice, in the map, loads? yes\n",
+      "expected_behavior": "An optimized class map falls back to PSR-4 for unknown classes; an authoritative one does not.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "composer-doc-autoloader-optimization",
+        "php-image-composer-2114"
+      ]
+    },
+    {
+      "example_id": "example-concept-composer-platform-check",
+      "version_id": "8.5",
+      "related_entity": "concept-composer-platform-check",
+      "purpose": "Check that a server has what the project requires. Trap: --ignore-platform-reqs installs anyway, and the autoloader's generated platform check then leaves the ignored requirement out, so the code loads and fails later; composer check-platform-reqs on the server still exits 2 for a missing extension.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nfunction composer(string $dir, string ...$args): int\n{\n    $process = proc_open(\n        ['composer', '--no-interaction', '--quiet', ...$args],\n        [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],\n        $pipes,\n        $dir,\n    );\n    stream_get_contents($pipes[1]);\n    stream_get_contents($pipes[2]);\n    fclose($pipes[1]);\n    fclose($pipes[2]);\n    return proc_close($process);\n}\n\nfunction project(array $config): string\n{\n    $dir = sys_get_temp_dir() . '/app-' . getmypid();\n    mkdir(\"$dir/src\", 0777, true);\n    mkdir(\"$dir/tests\");\n    // No packages and no repositories: composer never needs the network.\n    $config['repositories'] = [['packagist.org' => false]];\n    $config['autoload'] = ['psr-4' => ['App\\\\' => 'src/']];\n    $config['autoload-dev'] = ['psr-4' => ['Tests\\\\' => 'tests/']];\n    file_put_contents(\"$dir/composer.json\", json_encode($config));\n    file_put_contents(\"$dir/src/Mailer.php\", \"<?php\\nnamespace App;\\nfinal class Mailer {}\\n\");\n    file_put_contents(\"$dir/tests/Fixture.php\", \"<?php\\nnamespace Tests;\\nfinal class Fixture {}\\n\");\n    return $dir;\n}\n\nfunction loads(string $dir, string $class): string\n{\n    $code = 'require \"vendor/autoload.php\"; echo class_exists($argv[1]) ? \"yes\" : \"no\";';\n    $process = proc_open(['php', '-r', $code, $class], [1 => ['pipe', 'w']], $pipes, $dir);\n    $found = stream_get_contents($pipes[1]);\n    fclose($pipes[1]);\n    proc_close($process);\n    return $found;\n}\n\n$dir = project(['require' => ['ext-oa-missing' => '*'], 'config' => ['platform-check' => true]]);\necho 'install: exit ', composer($dir, 'install'), PHP_EOL;\necho 'install --ignore-platform-reqs: exit ', composer($dir, 'install', '--ignore-platform-reqs'), PHP_EOL;\necho 'autoloader loads? ', loads($dir, 'App\\\\Mailer'), PHP_EOL;\necho 'check-platform-reqs: exit ', composer($dir, 'check-platform-reqs'), PHP_EOL;\n// Output:\n// install: exit 2\n// install --ignore-platform-reqs: exit 0\n// autoloader loads? yes\n// check-platform-reqs: exit 2\n",
+      "expected_behavior": "The install refuses the missing extension unless told to ignore it; then only check-platform-reqs reports it.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_example_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-examples-8514",
+        "composer-doc-cli",
+        "composer-doc-config",
+        "php-image-composer-2114"
+      ]
+    },
+    {
+      "example_id": "example-api-fastcgi-finish-request",
+      "version_id": "8.5",
+      "related_entity": "api-fastcgi-finish-request",
+      "purpose": "Send the response, then keep working. Trap: anything echoed after the call is lost, and the worker stays busy until the script ends, so slow work still holds a process the pool could have used for the next request.",
+      "code": "<?php\ndeclare(strict_types=1);\n\necho \"Order received\\n\";\nfastcgi_finish_request();\necho \"never sent: the response is already finished\\n\";\nfile_put_contents(sys_get_temp_dir() . '/receipt.txt', \"receipt emailed\\n\");\n// Output:\n// Order received\n",
+      "expected_behavior": "The client receives only the line printed before fastcgi_finish_request().",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_fpm_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-fpm-image-8514",
+        "php-manual-fn-fastcgi-finish-request",
+        "php-manual-install-fpm"
+      ]
+    },
+    {
+      "example_id": "example-api-pcntl-signal",
+      "version_id": "8.5",
+      "related_entity": "api-pcntl-signal",
+      "purpose": "Handle SIGTERM in a long-running CLI worker so it can stop cleanly. Trap: without asynchronous signals the handler runs only when pcntl_signal_dispatch() is called.",
+      "code": "<?php\ndeclare(strict_types=1);\n\npcntl_signal(SIGTERM, function (int $signal): void {\n    echo \"caught SIGTERM ($signal)\\n\";\n});\nposix_kill(getmypid(), SIGTERM);\necho \"signal sent, not yet handled\\n\";\npcntl_signal_dispatch();\necho \"after dispatch\\n\";\n// Output:\n// signal sent, not yet handled\n// caught SIGTERM (15)\n// after dispatch\n",
+      "expected_behavior": "The handler runs at pcntl_signal_dispatch(), not when the signal arrives.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_fpm_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-fpm-image-8514",
+        "php-manual-fn-pcntl-signal",
+        "php-manual-fn-pcntl-signal-dispatch"
+      ]
+    },
+    {
+      "example_id": "example-api-pcntl-async-signals",
+      "version_id": "8.5",
+      "related_entity": "api-pcntl-async-signals",
+      "purpose": "Let signal handlers run without dispatching, so a worker loop can finish its current job and stop. Trap: the handler runs when PHP code resumes, so a long internal call, such as a database query, finishes first.",
+      "code": "<?php\ndeclare(strict_types=1);\n\nvar_dump(pcntl_async_signals());\nvar_dump(pcntl_async_signals(true));\n$stop = false;\npcntl_signal(SIGTERM, function () use (&$stop): void {\n    $stop = true;\n});\n$jobs = 0;\nwhile (!$stop) {\n    $jobs++;\n    if ($jobs === 3) {\n        posix_kill(getmypid(), SIGTERM);\n    }\n}\necho \"stopped cleanly after $jobs jobs\\n\";\n// Output:\n// bool(false)\n// bool(false)\n// stopped cleanly after 3 jobs\n",
+      "expected_behavior": "Asynchronous handling starts off; once on, the handler sets the flag right after posix_kill() returns, and the loop ends.",
+      "source_attribution": "Written for OpenApprentice with AI assistance; pending review by ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md).",
+      "ownership": "OpenApprentice contributors",
+      "verification_status": "passed",
+      "test_reference": "plugins/php/tests/test_php_fpm_runs.py",
+      "license": "CC-BY-4.0",
+      "evidence_refs": [
+        "php-fpm-image-8514",
+        "php-manual-fn-pcntl-async-signals",
+        "php-manual-fn-pcntl-signal"
+      ]
     }
   ],
   "conflicts": [],
@@ -30100,12 +32775,12 @@
       {
         "area_id": "toolchains",
         "status": "partially_represented",
-        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm as their own documentation describes them, with the releases that support each PHP version as stated on 2026-12-23. Other tools, such as PHP_CodeSniffer, PHP-CS-Fixer, Rector, Pest, Infection, and PCOV, are not modeled. phpdbg, PHP's bundled debugger, from the PHP Manual and a scripted session in the pinned image; Xdebug 3.5, observed in a test-only image (Xdebug 3.5.3 on PHP 8.5.14) and cited from xdebug.org, retrieved on 2026-12-28. Xdebug's profiler, function tracing, code coverage, and flame graphs are not modeled."
+        "notes": "The php CLI, php.ini, and OPcache as php.net documents them. Composer, PHPUnit, PHPStan, and Psalm as their own documentation describes them, with the releases that support each PHP version as stated on 2026-12-23. Other tools, such as PHP_CodeSniffer, PHP-CS-Fixer, Rector, Pest, Infection, and PCOV, are not modeled. phpdbg, PHP's bundled debugger, from the PHP Manual and a scripted session in the pinned image; Xdebug 3.5, observed in a test-only image (Xdebug 3.5.3 on PHP 8.5.14) and cited from xdebug.org, retrieved on 2026-12-28. Xdebug's profiler, function tracing, code coverage, and flame graphs are not modeled. PHP-FPM from the PHP Manual's FPM pages, retrieved on 2026-12-29, and observed in a test-only image built from the official PHP 8.5.14 FPM image; Composer's production install, autoloader optimization, and platform checks from getcomposer.org, retrieved the same day, and shown with Composer 2.11.4. FPM's access log, chroot, and web server configuration are not modeled."
       },
       {
         "area_id": "concepts_and_relationships",
         "status": "partially_represented",
-        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded. Security concepts from the PHP Manual's Security chapter, Sessions and Security, and Handling file uploads, retrieved on 2026-12-28; cross-site request forgery, login protection, and output encoding by context, which the manual does not cover, rest on the OWASP Cheat Sheet Series (CC BY-SA 4.0), a secondary source, and are marked inferred. Debugging concepts from the PHP Manual's error handling, exception, and variable handling pages, retrieved on 2026-12-28, and Xdebug's modes, develop mode, and step debugging."
+        "notes": "Technical dependencies, alternatives, and contrasts that a fetched php.net, Composer, PHP-FIG, or tool documentation page states, each scoped to the snapshots in which both entities are known. Composer's composer.json, lock file, version constraints, and autoloader, and PSR-1, 3, 4, 7, 11, 12, 15, 17, 18, and 20 are concepts. The accepted PSR-6, PSR-13, PSR-14, and PSR-16, the draft PSRs, PER Coding Style beyond naming it, and the deprecated PSR-0 and PSR-2 are not modeled. No learning sequence is encoded. Security concepts from the PHP Manual's Security chapter, Sessions and Security, and Handling file uploads, retrieved on 2026-12-28; cross-site request forgery, login protection, and output encoding by context, which the manual does not cover, rest on the OWASP Cheat Sheet Series (CC BY-SA 4.0), a secondary source, and are marked inferred. Debugging concepts from the PHP Manual's error handling, exception, and variable handling pages, retrieved on 2026-12-28, and Xdebug's modes, develop mode, and step debugging. Operations concepts from the PHP Manual's FPM, OPcache, core php.ini, and process control pages, retrieved on 2026-12-29: the process manager, the status page and slow log, OPcache settings for production, preloading, the JIT, resource limits, the bundled php.ini files, and signal handling in CLI workers."
       },
       {
         "area_id": "evidence",
@@ -30133,7 +32808,8 @@
       "Only the examples are run, on PHP 8.5.14; they verify what they show, and no entity is marked behaviorally verified.",
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
       "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
-      "Xdebug facts a run can show rest on Xdebug 3.5.3 observed on PHP 8.5.14 in a test-only image and cite xdebug.org, retrieved on 2026-12-28; xdebug.org states its contents are all rights reserved, so facts are paraphrased and nothing is quoted or copied. Step debugging rests on xdebug.org alone, because a test cannot be a debugging client."
+      "Xdebug facts a run can show rest on Xdebug 3.5.3 observed on PHP 8.5.14 in a test-only image and cite xdebug.org, retrieved on 2026-12-28; xdebug.org states its contents are all rights reserved, so facts are paraphrased and nothing is quoted or copied. Step debugging rests on xdebug.org alone, because a test cannot be a debugging client.",
+      "PHP-FPM and pcntl facts a run can show are observed on PHP 8.5.14 in a test-only image built from the official PHP FPM image pinned by digest, with pcntl and a FastCGI client added; the grading sandbox has neither. General deployment practice (zero-downtime deploys, health checks, container images) is not modeled, because no open-licensed authoritative source covers it."
     ]
   }
 }

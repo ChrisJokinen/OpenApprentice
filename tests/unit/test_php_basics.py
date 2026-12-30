@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
-SCRATCH = "curricula/php-8-5-curriculum-0.5.1.json"
+SCRATCH = "curricula/php-8-5-curriculum-0.6.0.json"
 OLD_SCRATCH = "content-packages/php/curricula/php-8-5-curriculum-0.1.0.json"
 SNAPSHOTS = ("8.0", "8.1", "8.2", "8.3", "8.4", "8.5")
 BASICS = (
@@ -196,10 +196,10 @@ def test_l4b_old_versions_removed() -> None:
     snapshots = list((PACKAGE / "curricula" / "snapshots").glob("*.json"))
 
     assert curricula == [
-        "php-8-0-to-8-5-upgrade-curriculum-0.5.1.json",
-        "php-8-5-curriculum-0.5.1.json",
+        "php-8-0-to-8-5-upgrade-curriculum-0.6.0.json",
+        "php-8-5-curriculum-0.6.0.json",
     ]
-    assert taxonomies == ["php-8-5-competencies-1.4.1.json"]
+    assert taxonomies == ["php-8-5-competencies-1.5.0.json"]
     assert len(snapshots) == 1
 
 

@@ -30,8 +30,8 @@ from open_apprentice_php.adapter import PHP_TEST_METHOD
 
 PACKAGE = Path(__file__).resolve().parents[2] / "content-packages" / "php"
 TAXONOMY_ID = "php-8-5-competencies"
-TAXONOMY = PACKAGE / "taxonomies" / "php-8-5-competencies-1.4.1.json"
-CURRICULUM = PACKAGE / "curricula" / "php-8-5-curriculum-0.5.1.json"
+TAXONOMY = PACKAGE / "taxonomies" / "php-8-5-competencies-1.5.0.json"
+CURRICULUM = PACKAGE / "curricula" / "php-8-5-curriculum-0.6.0.json"
 CORE = (
     "php-scalars-and-juggling",
     "php-language-basics",
@@ -105,7 +105,7 @@ def _competencies() -> dict[str, dict[str, object]]:
 
 def test_ac1_package_validates_with_the_twelve() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.13.1"
+    assert package.label == "php-content@0.14.0"
     ids = {item["assessment_id"] for item in _documents().values()}
     # Layer 5b (FEATURE-052) adds the other 14; the twelve stay.
     assert {f"{item}-practical" for item in CORE} <= ids

@@ -306,6 +306,65 @@ DEBUGGING_EXAMPLE_ATTRIBUTION = (
     "Written for OpenApprentice with AI assistance; pending review by "
     "ChrisJokinen (docs/reviews/php-debugging-knowledge-0.13.0.md)."
 )
+# FEATURE-059: the operations area. PHP-FPM and the bundled php.ini files
+# also rest on our own observation in the FPM test image; the Composer
+# entities cite getcomposer.org; FPM and pcntl examples run in the FPM image.
+FPM_OBSERVATION = "php-fpm-image-8514"
+FPM_EXAMPLE_TEST = "plugins/php/tests/test_php_fpm_runs.py"
+# The bundled php.ini-production of PHP 8.3.0 and 8.4.0, from php-src: the
+# basis of the 8.4 error_reporting change (FEATURE-059 final review).
+PHP_SRC_URL = "https://github.com/php/php-src/blob/php-"
+PHP_SRC_EVIDENCE = ("php-src-php-ini-production-830", "php-src-php-ini-production-840")
+OPERATIONS_COMPOSER = frozenset(
+    {
+        "concept-composer-production-install",
+        "concept-composer-autoloader-optimization",
+        "concept-composer-platform-check",
+    }
+)
+OPERATIONS_APIS = frozenset(
+    {
+        "api-fastcgi-finish-request",
+        "api-opcache-get-status",
+        "api-opcache-invalidate",
+        "api-set-time-limit",
+        "api-pcntl-signal",
+        "api-pcntl-async-signals",
+    }
+)
+OPERATIONS_TOOLS = frozenset({"tool-php-fpm"})
+OPERATIONS_ENTITY_IDS = (
+    OPERATIONS_APIS
+    | OPERATIONS_TOOLS
+    | OPERATIONS_COMPOSER
+    | {
+        "concept-fpm-process-manager",
+        "concept-fpm-status-page",
+        "concept-fpm-slow-log",
+        "concept-opcache-production-settings",
+        "feature-opcache-preloading",
+        "concept-opcache-jit",
+        "semantic-memory-limit",
+        "semantic-request-size-limits",
+        "concept-php-ini-production-files",
+    }
+)
+OPERATIONS_WITHOUT_EXAMPLES = frozenset(
+    {
+        "concept-fpm-process-manager",
+        "concept-fpm-status-page",
+        "concept-fpm-slow-log",
+        "concept-php-ini-production-files",
+        "feature-opcache-preloading",
+    }
+)
+FPM_EXAMPLES = frozenset(
+    {"api-fastcgi-finish-request", "api-pcntl-signal", "api-pcntl-async-signals"}
+)
+OPERATIONS_EXAMPLE_ATTRIBUTION = (
+    "Written for OpenApprentice with AI assistance; pending review by "
+    "ChrisJokinen (docs/reviews/php-operations-knowledge-0.14.0.md)."
+)
 SECURITY_PREFIXES = (
     "concept-untrusted-input",
     "concept-sql-injection",
@@ -345,7 +404,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.13.1"
+    assert package.label == "php-content@0.14.0"
     assert "knowledge" in {item.kind for item in package.files}
 
 
@@ -353,17 +412,17 @@ def test_ac1_cli_validate_passes(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["content", "validate", str(PACKAGE)]) == 0
     lines = capsys.readouterr().out.splitlines()
 
-    assert lines[0].startswith("php-content@0.13.1 is valid")
+    assert lines[0].startswith("php-content@0.14.0 is valid")
     assert lines[1:] == [
-        "php-8-5-competencies@1.4.1: engineering areas not covered: design, "
-        "implementation, operations, problem_solving."
+        "php-8-5-competencies@1.5.0: engineering areas not covered: design, "
+        "implementation, problem_solving."
     ]
 
 
 def test_php_taxonomy_engineering_areas() -> None:
     document = taxonomy_document_from_dict(
         json.loads(
-            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.4.1.json").read_text(
+            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.5.0.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -379,7 +438,6 @@ def test_php_taxonomy_engineering_areas() -> None:
     assert uncovered_engineering_areas(document) == (
         EngineeringArea.DESIGN,
         EngineeringArea.IMPLEMENTATION,
-        EngineeringArea.OPERATIONS,
         EngineeringArea.PROBLEM_SOLVING,
     )
 
@@ -402,7 +460,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.13.1"
+    assert model.language.metadata_version == "0.14.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"
@@ -434,10 +492,18 @@ def test_ac3_entities_cite_php_net() -> None:
         for ref in refs:
             if entity.entity_id in OWASP_ENTITIES and urls[ref].startswith(OWASP_URL):
                 continue
-            if ref in (XDEBUG_OBSERVATION, PHPDBG_OBSERVATION):
+            if ref in (XDEBUG_OBSERVATION, PHPDBG_OBSERVATION, FPM_OBSERVATION):
+                continue
+            if ref in PHP_SRC_EVIDENCE:
+                assert urls[ref].startswith(PHP_SRC_URL), ref
                 continue
             if entity.entity_id in XDEBUG_ENTITIES:
                 assert urls[ref].startswith(XDEBUG_URL), (entity.entity_id, ref)
+                continue
+            if entity.entity_id in OPERATIONS_COMPOSER:
+                if ref == COMPOSER_OBSERVATION:
+                    continue
+                assert urls[ref].startswith("https://getcomposer.org/"), ref
                 continue
             assert urls[ref].startswith("https://www.php.net/"), (entity.entity_id, ref)
 
@@ -461,9 +527,14 @@ def test_evidence_fields() -> None:
         *OWASP_EVIDENCE,
         XDEBUG_OBSERVATION,
         PHPDBG_OBSERVATION,
+        FPM_OBSERVATION,
     ]
     for item in evidence:  # type: ignore[attr-defined]
-        if item["evidence_id"] in (XDEBUG_OBSERVATION, PHPDBG_OBSERVATION):
+        if item["evidence_id"] in (
+            XDEBUG_OBSERVATION,
+            PHPDBG_OBSERVATION,
+            FPM_OBSERVATION,
+        ):
             assert item["source_type"] == "toolchain_observation"
             assert item["publisher"] == "OpenApprentice contributors"
             assert item["license"] == "CC-BY-4.0"
@@ -482,6 +553,11 @@ def test_evidence_fields() -> None:
             assert item["retrieved_at"] == "2026-12-28"
             continue
         if item["source_type"] != "official_documentation":
+            continue
+        if item["evidence_id"] in PHP_SRC_EVIDENCE:
+            assert item["source_url"].startswith(PHP_SRC_URL)
+            assert item["publisher"] == "The PHP Group"
+            assert item["license"] == "PHP-3.01"
             continue
         if item["source_url"].startswith(tuple(ECOSYSTEM_PUBLISHERS)):
             continue
@@ -525,11 +601,11 @@ def test_l3_expected_entities_by_kind() -> None:
     assert by_kind[EntityKind.LIBRARY_PACKAGE] == EXPECTED_PACKAGES
     assert (
         by_kind[EntityKind.TOOLCHAIN]
-        == EXPECTED_TOOLS | LAYER_3B_TOOLS | DEBUGGING_TOOLS
+        == EXPECTED_TOOLS | LAYER_3B_TOOLS | DEBUGGING_TOOLS | OPERATIONS_TOOLS
     )
     assert by_kind[EntityKind.API] == {
         _api_id(name) for name in EXPECTED_MEMBERS
-    } | set(SECURITY_APIS) | set(DEBUGGING_APIS)
+    } | set(SECURITY_APIS) | set(DEBUGGING_APIS) | set(OPERATIONS_APIS)
 
 
 def test_l3_members_name_their_extension_and_signature() -> None:
@@ -655,6 +731,8 @@ def test_ac2_relationships_are_documented_dependencies() -> None:
             hosts = ("https://www.php.net/", OWASP_URL)
         if item.source_id in XDEBUG_ENTITIES:
             hosts = (XDEBUG_URL,)
+        if item.source_id in OPERATIONS_COMPOSER:
+            hosts = ("https://getcomposer.org/",)
         for ref in item.evidence_refs:
             assert urls[ref].startswith(hosts), (name, ref)
 
@@ -770,6 +848,7 @@ def test_ac3_every_entity_has_one_example() -> None:
         and entity.entity_id not in LAYER_3B
         and entity.entity_id not in SECURITY_WITHOUT_EXAMPLES
         and entity.entity_id not in DEBUGGING_WITHOUT_EXAMPLES
+        and entity.entity_id not in OPERATIONS_WITHOUT_EXAMPLES
     )
     for item in model.examples:
         assert item.example_id == f"example-{item.related_entity}"
@@ -784,7 +863,9 @@ def test_ac3_example_fields() -> None:
         assert item.version_id == "8.5", item.example_id
         assert item.license == "CC-BY-4.0", item.example_id
         assert item.ownership == "OpenApprentice contributors", item.example_id
-        if item.source_attribution == DEBUGGING_EXAMPLE_ATTRIBUTION:
+        if item.related_entity in OPERATIONS_ENTITY_IDS:
+            attribution = OPERATIONS_EXAMPLE_ATTRIBUTION
+        elif item.source_attribution == DEBUGGING_EXAMPLE_ATTRIBUTION:
             assert item.related_entity in DEBUGGING_ENTITY_IDS, item.example_id
             attribution = DEBUGGING_EXAMPLE_ATTRIBUTION
         elif item.related_entity.startswith(SECURITY_PREFIXES):
@@ -802,6 +883,9 @@ def test_ac3_example_fields() -> None:
         if item.related_entity in XDEBUG_ENTITIES:
             assert item.test_reference == XDEBUG_EXAMPLE_TEST, item.example_id
             assert XDEBUG_OBSERVATION in item.evidence_refs, item.example_id
+        elif item.related_entity in FPM_EXAMPLES:
+            assert item.test_reference == FPM_EXAMPLE_TEST, item.example_id
+            assert FPM_OBSERVATION in item.evidence_refs, item.example_id
         else:
             assert item.test_reference == EXAMPLE_TEST, item.example_id
             assert "php-examples-8514" in item.evidence_refs, item.example_id
@@ -810,6 +894,8 @@ def test_ac3_example_fields() -> None:
             sources = ("https://www.php.net/", OWASP_URL)
         if item.related_entity in XDEBUG_ENTITIES:
             sources = (XDEBUG_URL,)
+        if item.related_entity in OPERATIONS_COMPOSER:
+            sources = ("https://getcomposer.org/",)
         official = [
             ref
             for ref in item.evidence_refs
@@ -976,6 +1062,8 @@ def test_ac4_changes_name_modeled_entities_and_versions() -> None:
         assert change.previous_version is None, change.change_id
         assert change.evidence_refs, change.change_id
         for ref in change.evidence_refs:
+            if ref in PHP_SRC_EVIDENCE:
+                continue
             assert urls[ref].startswith("https://www.php.net/"), (change.change_id, ref)
         if change.affected_entity in EXPECTED_ENTITIES:
             for ref in change.evidence_refs:

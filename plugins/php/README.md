@@ -35,8 +35,12 @@ skip when no container runtime is available. The Xdebug tests
 (`test_php_xdebug_runs.py`) also build a test-only image: the pinned image
 with Xdebug 3.5.3 from PECL, checked against a pinned SHA-256. The grading
 sandbox never uses it. Building it needs network access, to download Xdebug
-and Alpine's build tools; without network the tests skip. A skip is a
-missing reading, not a pass.
+and Alpine's build tools; without network the tests skip. The PHP-FPM
+tests (`test_php_fpm_runs.py`) build another test-only image, from the
+official `php:8.5.14-fpm-alpine` image pinned by digest, with pcntl and
+Alpine's `fcgi` client, and run pools and FastCGI requests in it offline.
+Building it also needs network access; without network those tests skip.
+A skip is a missing reading, not a pass.
 
 Licensed under the MIT License, as the rest of OpenApprentice's code
 ([LICENSE](../../LICENSE)).

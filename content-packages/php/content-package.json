@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "package_id": "php-content",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice: a knowledge model of PHP 8.0 to 8.5 cited from the PHP Manual and the tools' own documentation, with runnable examples checked on PHP 8.5.14 and standard-library signatures checked by Reflection; a PHP 8.5 curriculum from scratch and a PHP 8.0 to 8.5 upgrade curriculum; a PHP 8.5 competency taxonomy; and a practical assessment for every competency, with code-review assessments for security and debugging. Everything in it is pending maintainer review. Versions 0.1.0 to 0.11.0 built the language core, standard library, ecosystem tools, curricula, taxonomy, and assessments; 0.12.0 added the security engineering area, citing the OWASP Cheat Sheet Series where the PHP Manual is silent; 0.13.0 added the debugging area, with Xdebug. Version 0.13.1 corrects print_r: under strict_types, error_log(print_r($value)) throws TypeError instead of logging 1.",
+  "description": "PHP learning content for OpenApprentice: a knowledge model of PHP 8.0 to 8.5 cited from the PHP Manual and the tools' own documentation, with runnable examples checked on PHP 8.5.14 and standard-library signatures checked by Reflection; a PHP 8.5 curriculum from scratch and a PHP 8.0 to 8.5 upgrade curriculum; a PHP 8.5 competency taxonomy; and a practical assessment for every competency, with code-review assessments for security and debugging. Everything in it is pending maintainer review. Versions 0.1.0 to 0.11.0 built the language core, standard library, ecosystem tools, curricula, taxonomy, and assessments; 0.12.0 added the security engineering area, citing the OWASP Cheat Sheet Series where the PHP Manual is silent; 0.13.0 added the debugging area, with Xdebug. Version 0.13.1 corrects print_r: under strict_types, error_log(print_r($value)) throws TypeError instead of logging 1. Version 0.14.0 adds the operations area: PHP-FPM, OPcache in production, resource limits, the bundled php.ini files, signal handling in CLI workers, and a production Composer install, with FPM facts observed in a test-only PHP-FPM image.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
@@ -90,6 +90,14 @@
       "sha256": "cbc13f3d3c2117e4dc51b6d20246acac7f484cfa1627775704208773f0bcf469"
     },
     {
+      "path": "assessments/php-operations-practical-1.0.0.json",
+      "sha256": "79f1565f7e1707808ea85cfa6dcf3947355547392e4e48fd95a4b8c4ff9499b4"
+    },
+    {
+      "path": "assessments/php-operations-review-1.0.0.json",
+      "sha256": "5e538a44e752f162eb59e97a0583e1306fe3b68ed24a56a5bf917f740d50370c"
+    },
+    {
       "path": "assessments/php-references-and-memory-practical-1.0.0.json",
       "sha256": "87bf26463b54a96d4a5c118b895f62bcf5ead81f580cad1f75d5d1bc61dafa45"
     },
@@ -134,24 +142,24 @@
       "sha256": "d632bdd551cf779478ba55bea3f401e7f0ca2b45de89820a216edd1376090b11"
     },
     {
-      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.5.1.json",
-      "sha256": "b741aa81baea5912faa7ae8fcee454be89b770309b4e66529e54a90b86bcb70c"
+      "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.6.0.json",
+      "sha256": "27fff8779052bed860353b4b421ac0baa3121351bdc9d4c41a7fcccd3b5839fa"
     },
     {
-      "path": "curricula/php-8-5-curriculum-0.5.1.json",
-      "sha256": "0d87cc6996a3556c02004433851b0768d6c8549f9669828d6c6bea1b246c796a"
+      "path": "curricula/php-8-5-curriculum-0.6.0.json",
+      "sha256": "7f60364ab4e1ed4e0f9293c5b1e89f48ee561315ed2d098fccbd3d41ce686b36"
     },
     {
-      "path": "curricula/snapshots/3d4ef85bf97390f1df04cb4206d173ad7ce89b95dd8602ffd62fb021dd284015.json",
-      "sha256": "1609ba4b819e9031dac577edacbb119dd984b3797ea88fc089f36bfd80fe1a0a"
+      "path": "curricula/snapshots/b92c6ed541235ee6a92ae112a2c35040277b9c39f78095c30c54fb06ba8c1727.json",
+      "sha256": "46b96134694176febeaa1dfe2b9f80a36d09fed59bc06241bdef84c5769ad848"
     },
     {
       "path": "knowledge/php.json",
-      "sha256": "1609ba4b819e9031dac577edacbb119dd984b3797ea88fc089f36bfd80fe1a0a"
+      "sha256": "46b96134694176febeaa1dfe2b9f80a36d09fed59bc06241bdef84c5769ad848"
     },
     {
-      "path": "taxonomies/php-8-5-competencies-1.4.1.json",
-      "sha256": "463ed7027cba763f07e533157bc1c93ec943627ff8b381b825eeaff3c4d58bcb"
+      "path": "taxonomies/php-8-5-competencies-1.5.0.json",
+      "sha256": "44371f2e09bb4c7560bb02ef8224e41c5c8b5be9b87a64303abfedb9d98dd7a6"
     }
   ]
 }

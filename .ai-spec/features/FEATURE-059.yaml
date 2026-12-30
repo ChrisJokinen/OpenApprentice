@@ -1,0 +1,192 @@
+id: FEATURE-059
+name: "PHP engineering content: the operations area"
+status: implemented
+approval: approved
+created: "2026-12-29"
+work_item: WORK-030
+
+purpose: >
+  Teach and assess running PHP in production as a software engineering
+  skill, the next area after debugging (FEATURE-057, FEATURE-058).
+  php-content 0.13.1 names the SAPIs, the CLI, php.ini, and OPcache as
+  tools, and teaches the error display settings, production error
+  reporting, error_log, and Composer's composer.json, lock file, and
+  autoloader, but not how PHP is served, tuned, limited, and deployed:
+  PHP-FPM pools and their process manager, OPcache settings for
+  production, resource limits, the production php.ini, long-running CLI
+  workers that handle signals, and a production Composer install. A
+  learner who completes it can configure and deploy a PHP application
+  for production, check that a server meets the application's
+  requirements, and recognize a configuration or deploy script that
+  will fail under load or leak information. Sources: the PHP Manual,
+  plus Composer's documentation (developer, 2026-12-29, option B of 3).
+
+charter_success_criteria: [4, 5, 8]
+
+blocking_questions: []
+non_blocking_defaults:
+  - "Versions follow FEATURE-057: curricula 0.6.0 and taxonomy 1.5.0 replace 0.5.1 and 1.4.1 rather than shipping beside them, because all are unapproved drafts; existing assessments change only if the taxonomy change affects them; php-content becomes 0.14.0."
+  - "The FPM image is pinned at php:8.5.14-fpm-alpine, sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c (looked up 2026-12-29), the same PHP build as the pinned sandbox image."
+decided_by_questions: []
+review: "Scope and sources decided by the developer on 2026-12-29 (option B of 3): the PHP Manual, plus Composer's documentation (getcomposer.org, MIT, already cited in the package); general deployment practice (zero-downtime deploys, health checks, container images) is left out because no open-licensed authoritative source covers it. Verification decided by the developer on 2026-12-29 (option 2 of 3): PHP-FPM and pcntl facts are checked in a test-only image built from the official PHP 8.5.14 FPM image; the grading sandbox is unchanged. C-015 decided by the developer on 2026-12-29: amend the change-record sentence so a record may rest on the function's own manual changelog as well as a migration guide. Assessment shape proposed by the assistant on 2026-12-29 and not corrected: one engineering competency with a production-readiness practical and a configuration and deploy review assessment, as FEATURE-056 and FEATURE-057."
+
+applicable_rules:
+  business: [BUSINESS-005, BUSINESS-008, BUSINESS-010, BUSINESS-013]
+  security: []
+  architecture: [ARCH-005]
+
+approaches: >
+  Scope (developer, option B): A, PHP Manual only, every fact CC BY but
+  without the production Composer install, the most common PHP deploy
+  mistake; B (chosen), A plus Composer's documentation; C, B plus
+  general deployment practice, whose facts would be uncited or inferred.
+  Verification (developer, option 2): 1, cite FPM and pcntl without
+  running them, so a changed default would ship unnoticed; 2 (chosen), a
+  test-only image from the official FPM image with pcntl and a FastCGI
+  client; 3, add FPM and pcntl to the grading sandbox, ruled out because
+  it changes the image every learner's code runs in and grading needs
+  neither. Assessment shape follows FEATURE-056's approach A: one
+  competency, two assessments, one per skill.
+
+design: >
+  Knowledge (PHP Manual). New entities in
+  content-packages/php/knowledge/php.json, each cited for PHP 8.0 to 8.5
+  from the PHP Manual, with change records where an 8.0 to 8.5 migration
+  guide states a change or the entity's own manual page records it in
+  its changelog (C-015). Candidate topics, final list set by what the
+  fetched pages actually say: PHP-FPM as a tool, its pool process
+  manager (pm static, dynamic, ondemand, and the pm.* limits), its
+  status page, and its slow log; fastcgi_finish_request; OPcache
+  settings for production (validate_timestamps, revalidate_freq, memory
+  and file limits), preloading, and the JIT; opcache_get_status and
+  opcache_invalidate or opcache_reset; memory_limit, max_execution_time
+  and set_time_limit, and the request size limits (post_max_size,
+  upload_max_filesize); the php.ini-production and php.ini-development
+  files; pcntl_signal and pcntl_async_signals for long-running CLI
+  workers. Existing entities (tool-opcache, tool-php-ini, concept-sapi,
+  the error display settings) are related to, not duplicated.
+  Knowledge (Composer). Entities cited from getcomposer.org, MIT, as the
+  existing Composer entities: the production install (--no-dev, the
+  optimized and authoritative class maps, the APCu autoloader cache)
+  and the platform check (check-platform-reqs and the generated
+  platform check). Composer facts state the Composer release they
+  describe, as the existing ones do.
+  Verification. Each api, feature, semantic, or tool entity whose
+  behavior a command-line run can show has one example: Manual and
+  Composer examples run in the pinned image through
+  plugins/php/tests/test_php_example_runs.py (Composer offline, on a
+  local project with no dependencies); FPM and pcntl examples run in a
+  test-only image, plugins/php/tests/php_fpm.py and
+  test_php_fpm_runs.py, built from the pinned FPM image with pcntl from
+  the PHP source the image ships and Alpine's fcgi client, which, like
+  Xdebug's compiler, is an unpinned build tool and not what the tests
+  check. The FPM tests dump the pool configuration with php-fpm -tt,
+  send real requests through FPM to show the status page, the slow log,
+  and max_execution_time, and run the pcntl examples. Building needs
+  network access; when a download cannot be reached the tests skip, and
+  a skip is a missing reading. Each run names its container and removes
+  it afterwards (FEATURE-058). Signatures are checked by Reflection as
+  for every api entity, the pcntl ones in the FPM image.
+  Curricula and taxonomy. Curricula 0.6.0 add an objective per new
+  entity, with levels from intermediate to professional and authored
+  prerequisites; taxonomy 1.5.0 adds php-operations in the operations
+  engineering area, so content validate reports design, implementation,
+  and problem_solving as the uncovered areas.
+  Assessments. php-operations-practical 1.0.0: the learner builds a
+  production-readiness check, a class that compares ini settings, loaded
+  extensions, and limits against stated requirements and reports each
+  failure, tested under PHPUnit in the grading sandbox, with a reference
+  solution run there (not shipped). php-operations-review 1.0.0: the
+  learner reviews an FPM pool file, a php.ini, and a deploy script with
+  planted problems, each one a fact the knowledge teaches, and the
+  answer key names each plant, its line, its consequence, and its fix.
+  Review records docs/reviews/php-operations-knowledge-0.14.0.md and
+  php-operations-assessments-0.14.0.md, both pending maintainer review.
+  C-015. FEATURE-057's design sentence is amended to the rule above,
+  and C-015 is resolved.
+
+builder_calls: >
+  Settled by the assistant after a builder read the design, 2026-12-29.
+  (1) A probe build on 2026-12-29 confirmed that pcntl builds from the
+  source the pinned FPM image ships (docker-php-ext-install pcntl) and
+  that Alpine's fcgi package provides cgi-fcgi; the image stays Alpine.
+  (2) Each example runs where its behavior exists: an entity that needs
+  FPM or pcntl runs in the FPM image, every other entity in the pinned
+  image. Reflection follows the same split: fastcgi_finish_request
+  exists only under the FPM SAPI (function_exists is false in the
+  pinned CLI image), so its signature is read through an FPM request;
+  the opcache_* functions exist in the pinned image and are checked
+  there. (3) The practical's class takes the settings, extensions, and
+  limits to check as arguments, with ini_get and get_loaded_extensions
+  only as its defaults, so its tests are deterministic in the grading
+  sandbox and each requirement can be failed by a test. (4) The review
+  has eight plants, as FEATURE-056 and FEATURE-057, across three files:
+  an FPM pool file in its ini format, a php.ini excerpt, and a deploy
+  script in POSIX sh calling composer and php; lines are numbered as the
+  learner sees them. (5) Candidate topics a fetched page does not
+  support are dropped, and the curricula cover the entities that ship,
+  not the candidate list. (6) Adding php-operations changes no existing
+  competency, so existing assessments are unchanged; the snapshot is
+  regenerated because the knowledge changes. (7) The pinned image
+  includes Composer 2.11.4, so Composer examples run offline there.
+  Implementation rulings, 2026-12-29: (8) all nineteen candidate ids
+  shipped; opcache_reset is described with opcache_invalidate and
+  max_execution_time with set_time_limit. (9) Six entities without an
+  example (tool-php-fpm, the process manager, the status page, the slow
+  log, the bundled php.ini files, preloading) are checked by FPM tests,
+  except preloading, which needs OPcache at startup and is documented
+  only. (10) Intermediate and advanced operations objectives build on
+  tool-php-ini, because concept-sapi and tool-opcache are professional.
+  (11) The practical targets implementation and independence, the
+  dimensions php-operations defines; its class is
+  Practice\ReadinessCheck, as the shared setup fixes the namespace.
+  (12) Observed: PHP refuses a startup memory_limit below what it
+  already uses and keeps the default 128M, so the review's memory plant
+  is memory_limit = 256 and semantic-memory-limit states the refusal.
+  (13) The review's OPcache plant is a deploy that resets OPcache from
+  the CLI, whose cache is not PHP-FPM's; the fix restarts PHP-FPM with a
+  command the task names, since no fetched page documents FPM's reload
+  signal. (14) deploy.sh stays POSIX by updating a checkout in place; the
+  resulting checkout-before-install gap is an also-valid finding in the
+  key.
+  (15) Final review fixes: the 8.0 to 8.3 php.ini-production error_reporting
+  line is cited from php-src's bundled file (PHP License 3.01), a source
+  beyond the Manual and Composer, because no manual page states it.
+
+acceptance_criteria:
+  - id: AC-1
+    given: "content-packages/php 0.14.0"
+    when: "apprentice content validate runs"
+    then: "it passes, holds one from-scratch curriculum 0.6.0, one upgrade curriculum 0.6.0, one snapshot, and taxonomy 1.5.0, and reports exactly design, implementation, and problem_solving as uncovered"
+  - id: AC-2
+    given: "the new PHP Manual and Composer entities"
+    when: "the knowledge model is validated and the example-run test runs"
+    then: "each is cited from its PHP Manual or getcomposer.org page for every snapshot 8.0 to 8.5, and each api, feature, semantic, or tool entity whose behavior a command-line run can show has one example that prints exactly its stated output in the pinned image or the FPM image; the review record lists the entities without one and why"
+  - id: AC-3
+    given: "the FPM and pcntl entities"
+    when: "test_php_fpm_runs runs with network access"
+    then: "it builds the image from the pinned FPM image, every FPM and pcntl example prints exactly its stated output, the pool defaults the knowledge states match php-fpm -tt, and no container is left behind"
+  - id: AC-4
+    given: "every change record the area adds"
+    when: "the debugging-style citation test runs"
+    then: "each cites a migration guide that lists the change or the entity's own manual page whose changelog records it, and a record that names a migration guide cites it"
+  - id: AC-5
+    given: "php-operations-practical 1.0.0"
+    when: "its reference solution and given tests run under PHPUnit in the container sandbox"
+    then: "the reference solution passes, and each stated requirement has a test that fails on a solution that ignores it"
+  - id: AC-6
+    given: "php-operations-review 1.0.0"
+    when: "the answer key is checked against the review files"
+    then: "every plant is named with its file and line, rests on a fact in the knowledge model, and the generic rubric names none of them"
+  - id: AC-7
+    given: "C-015"
+    when: "check_ai_spec runs"
+    then: "C-015 is resolved and FEATURE-057's design sentence states the amended rule"
+
+out_of_scope:
+  - "General deployment practice without an open-licensed authoritative source: zero-downtime deploys, health checks, container images, environment configuration."
+  - "Web servers in front of FPM (nginx, Apache) beyond what the PHP Manual's FPM pages say."
+  - "Changing the grading sandbox image."
+  - "The FEATURE-057 deferred minors."
+dependencies: [FEATURE-057, FEATURE-058]
+decisions: []
