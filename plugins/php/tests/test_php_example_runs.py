@@ -45,14 +45,16 @@ SECURITY_WITHOUT_EXAMPLES = {
 # command-line run cannot be; the review record
 # docs/reviews/php-debugging-knowledge-0.13.0.md says so.
 DEBUGGING_WITHOUT_EXAMPLES = {"concept-xdebug-step-debugging"}
-# Operations concepts (FEATURE-059) checked by observation in the FPM test
-# image, or a file a run cannot show; the review record
+# Operations entities (FEATURE-059) checked by observation in the FPM test
+# image, or, for preloading, needing OPcache enabled when PHP starts, which
+# the example runner does not do; the review record
 # docs/reviews/php-operations-knowledge-0.14.0.md gives each reason.
 OPERATIONS_WITHOUT_EXAMPLES = {
     "concept-fpm-process-manager",
     "concept-fpm-status-page",
     "concept-fpm-slow-log",
     "concept-php-ini-production-files",
+    "feature-opcache-preloading",
 }
 # Composer concepts (FEATURE-059) whose behavior an offline Composer run shows.
 RUN_COMPOSER_CONCEPTS = {

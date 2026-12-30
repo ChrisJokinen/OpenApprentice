@@ -53,12 +53,28 @@ REQUEST_EXAMPLES = {"api-fastcgi-finish-request"}
 # Api entities that exist only in this image (test_php_signature_runs.py
 # skips them). fastcgi_finish_request exists only under the FPM SAPI.
 FPM_ONLY_APIS = ("api-fastcgi-finish-request", "api-pcntl-")
-REQUEST_APIS = {"fastcgi_finish_request"}
 
-# Pool defaults the PHP Manual's FPM configuration page states, as php-fpm
-# -tt prints them. Only built-in defaults: the www.conf the official image
-# ships sets other values (pm.max_children = 5 and so on).
-FPM_STATED_DEFAULTS: dict[str, str] = {}
+# Pool defaults the PHP Manual's FPM configuration page states
+# (install.fpm.configuration, retrieved 2026-12-29), as php-fpm -tt prints
+# them: a time the page gives as 10s prints as 10, and a timeout of 0 as 0s.
+# Only built-in defaults: the www.conf the official image ships sets other
+# values (pm.max_children = 5 and so on). listen.backlog is left out: the
+# page states the effective value (511 on Linux), and -tt prints the unset
+# setting (-1).
+FPM_STATED_DEFAULTS: dict[str, str] = {
+    "pm.max_spawn_rate": "32",
+    "pm.process_idle_timeout": "10",
+    "pm.max_requests": "0",
+    "request_terminate_timeout": "0s",
+    "request_terminate_timeout_track_finished": "no",
+    "request_slowlog_timeout": "0s",
+    "request_slowlog_trace_depth": "20",
+    "process.dumpable": "no",
+    "catch_workers_output": "no",
+    "decorate_workers_output": "yes",
+    "clear_env": "yes",
+    "security.limit_extensions": ".php .phar",
+}
 
 
 @pytest.fixture(scope="module", params=["docker", "podman"])
@@ -240,6 +256,8 @@ def test_every_fpm_example_prints_its_output(
 def test_fpm_and_pcntl_signatures_match_reflection(
     executable: str, fpm_image: str, tmp_path: Path
 ) -> None:
+    # One FPM request renders them all: fastcgi_finish_request exists only
+    # under the FPM SAPI, and pcntl is loaded there too.
     knowledge = LanguageKnowledge.from_dict(json.loads(MODEL.read_text("utf-8")))
     expected = {
         entity.name: entity.signature or ""
@@ -247,32 +265,62 @@ def test_fpm_and_pcntl_signatures_match_reflection(
         if entity.entity_id.startswith(FPM_ONLY_APIS)
     }
     assert expected, "the model has no FPM or pcntl api entities"
-    request_names = sorted(set(expected) & REQUEST_APIS)
-    cli_names = sorted(set(expected) - REQUEST_APIS)
-    output = ""
-    if cli_names:
-        project = _project(tmp_path / "cli", {})
-        write_names(project, [("function", name) for name in cli_names])
-        output += run_in_fpm_image(
-            executable,
-            fpm_image,
-            project,
-            "php -d display_errors=1 -d error_reporting=-1 signatures.php",
-        )
-    if request_names:
-        project = _project(tmp_path / "requests", {})
-        write_names(project, [("function", name) for name in request_names])
-        response = run_in_fpm_image(
-            executable,
-            fpm_image,
-            project,
-            FPM_START + fcgi_request("/work/signatures.php"),
-        )
-        output = _body(response) + output
-    summary = summarize_signatures(expected)(output)
+    project = _project(tmp_path, {})
+    write_names(project, [("function", name) for name in sorted(expected)])
+    response = run_in_fpm_image(
+        executable,
+        fpm_image,
+        project,
+        FPM_START + fcgi_request("/work/signatures.php"),
+    )
+    summary = summarize_signatures(expected)(_body(response))
 
     assert summary.status == TestOutcome.PASSED, summary.diagnostics
     assert set(summary.packages) == set(expected)
+
+
+# The settings the knowledge states for the bundled php.ini files
+# (concept-php-ini-production-files), as the official image ships them.
+BUNDLED_INI = {
+    "production": {
+        "display_errors": "Off",
+        "display_startup_errors": "Off",
+        "error_reporting": "E_ALL & ~E_DEPRECATED",
+        "zend.assertions": "-1",
+        "log_errors": "On",
+    },
+    "development": {
+        "display_errors": "On",
+        "display_startup_errors": "On",
+        "error_reporting": "E_ALL",
+        "zend.assertions": "1",
+        "log_errors": "On",
+    },
+}
+
+
+def test_bundled_php_ini_files_set_what_the_knowledge_states(
+    executable: str, fpm_image: str, tmp_path: Path
+) -> None:
+    for kind, settings in BUNDLED_INI.items():
+        output = run_in_fpm_image(
+            executable,
+            fpm_image,
+            tmp_path,
+            f'grep -E "^[a-z_.]+ = " "$PHP_INI_DIR/php.ini-{kind}"',
+        )
+        found = dict(
+            line.split(" = ", 1) for line in output.splitlines() if " = " in line
+        )
+        for name, value in settings.items():
+            assert found.get(name) == value, (kind, name, found.get(name))
+    quick = run_in_fpm_image(
+        executable,
+        fpm_image,
+        tmp_path,
+        'grep -c "Quick Reference" "$PHP_INI_DIR/php.ini-production"',
+    )
+    assert quick.strip() != "0"
 
 
 def test_fpm_runs_leave_no_container(executable: str, fpm_image: str) -> None:

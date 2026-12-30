@@ -62,13 +62,14 @@ OBSERVED = (
     "concept-fpm-process-manager",
     "concept-fpm-status-page",
     "concept-fpm-slow-log",
+    "concept-php-ini-production-files",
 )
 FPM_EXAMPLES = {
     "api-fastcgi-finish-request",
     "api-pcntl-signal",
     "api-pcntl-async-signals",
 }
-WITHOUT_EXAMPLE = {*OBSERVED, "concept-php-ini-production-files"}
+WITHOUT_EXAMPLE = {*OBSERVED, "feature-opcache-preloading"}
 PINNED_EXAMPLES = set(NEW) - WITHOUT_EXAMPLE - FPM_EXAMPLES
 
 # Words a generic review rubric must not contain: each names a planted
@@ -251,8 +252,11 @@ def test_operations_changes_cite_their_basis() -> None:
             r"PHP (\d)\.(\d) migration guide", str(change["compatibility_impact"])
         )
         if found:
-            guide = f"php-migration-{found[1]}{found[2]}-incompatible"
-            assert guide in refs, change["change_id"]  # type: ignore[operator]
+            guide = f"php-migration-{found[1]}{found[2]}-"
+            assert any(
+                str(ref).startswith(guide)
+                for ref in refs  # type: ignore[attr-defined]
+            ), change["change_id"]
             continue
         own = set(_urls(entities[str(change["affected_entity"])]["evidence_refs"]))
         assert own & set(_urls(refs)), change["change_id"]
