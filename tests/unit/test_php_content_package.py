@@ -345,7 +345,7 @@ def _evidence_urls() -> dict[str, str]:
 def test_ac1_package_validates() -> None:
     package = validate_package(PACKAGE)
 
-    assert package.label == "php-content@0.13.1"
+    assert package.label == "php-content@0.14.0"
     assert "knowledge" in {item.kind for item in package.files}
 
 
@@ -353,17 +353,17 @@ def test_ac1_cli_validate_passes(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["content", "validate", str(PACKAGE)]) == 0
     lines = capsys.readouterr().out.splitlines()
 
-    assert lines[0].startswith("php-content@0.13.1 is valid")
+    assert lines[0].startswith("php-content@0.14.0 is valid")
     assert lines[1:] == [
-        "php-8-5-competencies@1.4.1: engineering areas not covered: design, "
-        "implementation, operations, problem_solving."
+        "php-8-5-competencies@1.5.0: engineering areas not covered: design, "
+        "implementation, problem_solving."
     ]
 
 
 def test_php_taxonomy_engineering_areas() -> None:
     document = taxonomy_document_from_dict(
         json.loads(
-            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.4.1.json").read_text(
+            (PACKAGE / "taxonomies" / "php-8-5-competencies-1.5.0.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -379,7 +379,6 @@ def test_php_taxonomy_engineering_areas() -> None:
     assert uncovered_engineering_areas(document) == (
         EngineeringArea.DESIGN,
         EngineeringArea.IMPLEMENTATION,
-        EngineeringArea.OPERATIONS,
         EngineeringArea.PROBLEM_SOLVING,
     )
 
@@ -402,7 +401,7 @@ def test_metadata_and_versions() -> None:
     model = _model()
 
     assert model.language.language_id == "php"
-    assert model.language.metadata_version == "0.13.1"
+    assert model.language.metadata_version == "0.14.0"
     assert tuple(item.version_id for item in model.versions) == SNAPSHOTS
     assert "8.5" in model.language.current_versions
     assert model.version("8.5").support_status == "current"

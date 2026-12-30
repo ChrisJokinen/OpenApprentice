@@ -223,7 +223,7 @@ def test_debugging_competency() -> None:
     ]
     assert competency["tags"] == ["debugging"]
     assert len(competency["dimensions"]) == 6  # type: ignore[arg-type]
-    assert _taxonomy()["taxonomy_version"] == "1.4.1"
+    assert _taxonomy()["taxonomy_version"] == "1.5.0"
 
 
 def test_debugging_engineering_areas() -> None:
@@ -236,7 +236,6 @@ def test_debugging_engineering_areas() -> None:
     assert uncovered_engineering_areas(document) == (
         EngineeringArea.DESIGN,
         EngineeringArea.IMPLEMENTATION,
-        EngineeringArea.OPERATIONS,
         EngineeringArea.PROBLEM_SOLVING,
     )
 
@@ -402,10 +401,10 @@ def test_debugging_review_records_exist() -> None:
 
 def test_debugging_package() -> None:
     package = validate_package(PACKAGE)
-    assert package.label == "php-content@0.13.1"
+    assert package.label == "php-content@0.14.0"
     _one("curricula", "php-8-5-curriculum")
     _one("curricula", "php-8-0-to-8-5-upgrade-curriculum")
-    assert _one("taxonomies", "php-8-5-competencies").name.endswith("-1.4.1.json")
+    assert _one("taxonomies", "php-8-5-competencies").name.endswith("-1.5.0.json")
     assert len(list((PACKAGE / "curricula" / "snapshots").glob("*.json"))) == 1
 
 
