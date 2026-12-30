@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.14.0",
-    "fingerprint": "sha256:55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5",
-    "snapshot_ref": "sha256:55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5"
+    "fingerprint": "sha256:b92c6ed541235ee6a92ae112a2c35040277b9c39f78095c30c54fb06ba8c1727",
+    "snapshot_ref": "sha256:b92c6ed541235ee6a92ae112a2c35040277b9c39f78095c30c54fb06ba8c1727"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
@@ -2568,6 +2568,35 @@
       ],
       "prerequisites": [],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-php-ini-production-files",
+      "title": "php.ini-production and php.ini-development",
+      "outcome": "Start a server's php.ini from php.ini-production, and name the settings it changes from php.ini-development.",
+      "proficiency_level": "intermediate",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-php-ini-production-files",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-fpm-image-8514",
+            "php-manual-error-configuration",
+            "php-manual-install-unix-apache2",
+            "php-migration-84-incompatible",
+            "php-src-php-ini-production-830",
+            "php-src-php-ini-production-840"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-semantic-error-display-settings"
+      ],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -2580,6 +2609,7 @@
         "objective-concept-fpm-status-page",
         "objective-concept-opcache-jit",
         "objective-concept-opcache-production-settings",
+        "objective-concept-php-ini-production-files",
         "objective-concept-sapi",
         "objective-concept-session-security"
       ]
@@ -2727,6 +2757,7 @@
         "objective-concept-fpm-status-page",
         "objective-concept-opcache-jit",
         "objective-concept-opcache-production-settings",
+        "objective-concept-php-ini-production-files",
         "objective-concept-sapi",
         "objective-concept-session-security"
       ],
@@ -2735,6 +2766,7 @@
         "objective-concept-fpm-status-page",
         "objective-concept-opcache-jit",
         "objective-concept-opcache-production-settings",
+        "objective-concept-php-ini-production-files",
         "objective-concept-sapi",
         "objective-concept-session-security"
       ],
@@ -2742,6 +2774,9 @@
       "order_hint": 0,
       "estimated_minutes": null,
       "supporting_materials": [
+        "https://github.com/php/php-src/blob/php-8.3.0/php.ini-production",
+        "https://github.com/php/php-src/blob/php-8.4.0/php.ini-production",
+        "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/features.commandline.differences.php",
         "https://www.php.net/manual/en/features.file-upload.common-pitfalls.php",
         "https://www.php.net/manual/en/features.file-upload.post-method.php",
@@ -2749,6 +2784,7 @@
         "https://www.php.net/manual/en/fpm.status.php",
         "https://www.php.net/manual/en/install.fpm.configuration.php",
         "https://www.php.net/manual/en/install.general.php",
+        "https://www.php.net/manual/en/install.unix.apache2.php",
         "https://www.php.net/manual/en/migration80.other-changes.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
         "https://www.php.net/manual/en/migration84.deprecated.php",
@@ -3300,6 +3336,7 @@
         "objective-semantic-error-reporting-levels",
         "objective-semantic-memory-limit",
         "objective-api-set-time-limit",
+        "objective-concept-php-ini-production-files",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -3402,6 +3439,7 @@
         "objective-semantic-error-reporting-levels",
         "objective-semantic-memory-limit",
         "objective-api-set-time-limit",
+        "objective-concept-php-ini-production-files",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -3721,8 +3759,10 @@
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
         "objective-api-pdo",
+        "objective-semantic-error-display-settings",
         "objective-concept-session-security",
         "objective-semantic-error-reporting-levels",
+        "objective-concept-php-ini-production-files",
         "objective-feature-asymmetric-visibility",
         "objective-feature-property-hooks",
         "objective-semantic-engine-errors-in-8-0",
@@ -3757,8 +3797,10 @@
         "objective-api-datetimeimmutable",
         "objective-api-datetime",
         "objective-api-pdo",
+        "objective-semantic-error-display-settings",
         "objective-concept-session-security",
         "objective-semantic-error-reporting-levels",
+        "objective-concept-php-ini-production-files",
         "objective-feature-asymmetric-visibility",
         "objective-feature-property-hooks",
         "objective-semantic-engine-errors-in-8-0",
@@ -4385,6 +4427,18 @@
       ]
     },
     {
+      "relationship_id": "requires-concept-php-ini-production-files--semantic-error-display-settings",
+      "source_objective_id": "objective-concept-php-ini-production-files",
+      "target_objective_id": "objective-semantic-error-display-settings",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The files differ first in whether errors are displayed.",
+      "knowledge_relationship_ref": "68463638e07c7487",
+      "evidence_ids": [
+        "php-manual-error-configuration"
+      ]
+    },
+    {
       "relationship_id": "requires-type-never--type-void",
       "source_objective_id": "objective-type-never",
       "target_objective_id": "objective-type-void",
@@ -4743,6 +4797,7 @@
       "concept-fpm-status-page",
       "concept-opcache-jit",
       "concept-opcache-production-settings",
+      "concept-php-ini-production-files",
       "concept-sapi",
       "concept-session-security",
       "feature-abstract-final",
@@ -4824,6 +4879,7 @@
       "4dba3388e528f32d",
       "5174f13648ee5c29",
       "581d43c3593dd78e",
+      "58badfabed646b00",
       "596af0983c7cd7c1",
       "6209e9c3d21ffb0f",
       "63328aa11c0e4ab5",
@@ -4849,7 +4905,7 @@
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 100,
+    "denominator": 101,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",

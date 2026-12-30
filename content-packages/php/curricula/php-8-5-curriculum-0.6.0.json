@@ -22,8 +22,8 @@
   "knowledge_model": {
     "schema_version": 1,
     "metadata_version": "0.14.0",
-    "fingerprint": "sha256:55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5",
-    "snapshot_ref": "sha256:55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5"
+    "fingerprint": "sha256:b92c6ed541235ee6a92ae112a2c35040277b9c39f78095c30c54fb06ba8c1727",
+    "snapshot_ref": "sha256:b92c6ed541235ee6a92ae112a2c35040277b9c39f78095c30c54fb06ba8c1727"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
@@ -5635,6 +5635,7 @@
           "version_state": "available",
           "assertion_status": "documented",
           "evidence_ids": [
+            "php-fpm-image-8514",
             "php-manual-fn-opcache-invalidate",
             "php-manual-fn-opcache-reset"
           ]
@@ -5737,7 +5738,10 @@
           "evidence_ids": [
             "php-fpm-image-8514",
             "php-manual-error-configuration",
-            "php-manual-install-unix-apache2"
+            "php-manual-install-unix-apache2",
+            "php-migration-84-incompatible",
+            "php-src-php-ini-production-830",
+            "php-src-php-ini-production-840"
           ]
         }
       ],
@@ -6256,6 +6260,8 @@
         "https://getcomposer.org/doc/articles/autoloader-optimization.md",
         "https://getcomposer.org/doc/articles/resolving-merge-conflicts.md",
         "https://getcomposer.org/doc/articles/versions.md",
+        "https://github.com/php/php-src/blob/php-8.3.0/php.ini-production",
+        "https://github.com/php/php-src/blob/php-8.4.0/php.ini-production",
         "https://packagist.org/packages/psr/clock",
         "https://www.php-fig.org/per/coding-style/",
         "https://www.php-fig.org/psr/",

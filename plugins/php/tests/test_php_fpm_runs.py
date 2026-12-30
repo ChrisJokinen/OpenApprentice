@@ -5,7 +5,9 @@ local image from the official PHP 8.5.14 FPM image, pinned by digest in
 php_fpm, with pcntl and a FastCGI client, and checks there:
 
 - the pool defaults the knowledge states, against php-fpm -tt;
-- that FPM refuses a pool whose start_servers exceeds max_children;
+- that FPM refuses a pool whose start_servers is outside its spare-server
+  limits, or whose max_spare_servers exceeds max_children;
+- that the CLI's opcache_reset() leaves PHP-FPM's cache alone;
 - the status page, the slow log, and max_execution_time, by real requests;
 - the examples whose test_reference names this file, and the signatures of
   the api entities that exist only in this image.
@@ -142,39 +144,89 @@ def test_fpm_pool_defaults_match_the_manual(
         assert dumped.get(key) == value, (key, dumped.get(key), output)
 
 
-def test_fpm_rejects_start_servers_above_max_children(
+def test_fpm_requires_start_servers_within_the_spare_limits(
     executable: str, fpm_image: str, tmp_path: Path
 ) -> None:
-    pool = (
-        "[global]\nerror_log = /tmp/fpm.log\n\n[bad]\nuser = www-data\n"
-        "listen = 127.0.0.1:9000\npm = dynamic\npm.max_children = 2\n"
-        "pm.start_servers = 3\npm.min_spare_servers = 1\npm.max_spare_servers = 2\n"
-    )
-    project = _project(tmp_path, {"bad.conf": pool})
+    # pm.start_servers 8 is within pm.max_children 10 but above
+    # pm.max_spare_servers 6; pm.max_spare_servers 12 is above max_children.
+    pools = {
+        "start.conf": (10, 8, 2, 6),
+        "spare.conf": (10, 4, 2, 12),
+    }
+    files = {
+        name: (
+            f"[global]\nerror_log = /tmp/fpm.log\n\n[bad]\nuser = www-data\n"
+            f"listen = 127.0.0.1:9000\npm = dynamic\npm.max_children = {children}\n"
+            f"pm.start_servers = {start}\npm.min_spare_servers = {low}\n"
+            f"pm.max_spare_servers = {high}\n"
+        )
+        for name, (children, start, low, high) in pools.items()
+    }
+    project = _project(tmp_path, files)
     output = run_in_fpm_image(
         executable,
         fpm_image,
         project,
-        "php-fpm -t -y /work/bad.conf 2>&1; echo exit=$?",
+        "for f in start spare; do php-fpm -t -y /work/$f.conf 2>&1; echo exit=$?; done",
     )
-    assert "start_servers" in output
-    assert not output.rstrip().endswith("exit=0"), output
+    assert (
+        "pm.start_servers(8) must not be less than pm.min_spare_servers(2) "
+        "and not greater than pm.max_spare_servers(6)"
+    ) in output, output
+    assert (
+        "pm.min_spare_servers(2) and pm.max_spare_servers(12) cannot be greater "
+        "than pm.max_children(10)"
+    ) in output, output
+    assert "exit=0" not in output, output
 
 
-def test_fpm_refuses_a_memory_limit_below_its_use(
+def test_fpm_cli_opcache_reset_leaves_the_pool_cache(
     executable: str, fpm_image: str, tmp_path: Path
 ) -> None:
-    # A bare number is bytes: at startup PHP refuses 256 bytes, which is less
-    # than it already uses, and keeps the default, 128M.
-    project = _project(tmp_path, {})
+    # The CLI's opcache_reset() empties the CLI process's cache only; a reset
+    # in a request PHP-FPM serves empties the pool's.
+    status = (
+        "<?php\n$s = opcache_get_status();\n"
+        "echo isset($s['scripts']['/work/cached.php']) ? 'in cache' : 'not in cache', "
+        '"\\n";\n'
+    )
+    project = _project(
+        tmp_path,
+        {
+            "cached.php": '<?php\necho "cached\\n";\n',
+            "status.php": status,
+            "reset.php": "<?php\nvar_dump(opcache_reset());\n",
+            # Cache files just written: by default OPcache skips files
+            # changed in the last two seconds (opcache.file_update_protection).
+            "fpm.conf": FPM_CONF
+            + "php_admin_value[opcache.file_update_protection] = 0\n",
+        },
+    )
     output = run_in_fpm_image(
         executable,
         fpm_image,
         project,
-        "php-fpm -n -d memory_limit=256 -i 2>&1",
+        FPM_START
+        + fcgi_request("/work/cached.php")
+        + "\necho; echo STEP1; "
+        + fcgi_request("/work/status.php")
+        + "\necho; echo STEP2; "
+        + "php -d opcache.enable_cli=1 -r 'var_dump(opcache_reset());'"
+        + "\necho STEP3; "
+        + fcgi_request("/work/status.php")
+        + "\necho; echo STEP4; "
+        + fcgi_request("/work/reset.php")
+        + "\necho; echo STEP5; "
+        + fcgi_request("/work/status.php")
+        + "\n",
     )
-    assert "Failed to set memory limit to 256 bytes" in output, output
-    assert "memory_limit => 128M => 128M" in output, output
+    steps = re.split(r"^STEP\d$", output, flags=re.MULTILINE)
+    assert len(steps) == 6, output
+    assert "in cache" in steps[1] and "not in cache" not in steps[1], output
+    assert "bool(true)" in steps[2], output
+    assert "in cache" in steps[3] and "not in cache" not in steps[3], output
+    assert "bool(true)" in steps[4], output
+    assert "not in cache" in steps[5], output
 
 
 def test_fpm_status_page_reports_the_pool(

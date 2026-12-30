@@ -311,6 +311,10 @@ DEBUGGING_EXAMPLE_ATTRIBUTION = (
 # entities cite getcomposer.org; FPM and pcntl examples run in the FPM image.
 FPM_OBSERVATION = "php-fpm-image-8514"
 FPM_EXAMPLE_TEST = "plugins/php/tests/test_php_fpm_runs.py"
+# The bundled php.ini-production of PHP 8.3.0 and 8.4.0, from php-src: the
+# basis of the 8.4 error_reporting change (FEATURE-059 final review).
+PHP_SRC_URL = "https://github.com/php/php-src/blob/php-"
+PHP_SRC_EVIDENCE = ("php-src-php-ini-production-830", "php-src-php-ini-production-840")
 OPERATIONS_COMPOSER = frozenset(
     {
         "concept-composer-production-install",
@@ -490,6 +494,9 @@ def test_ac3_entities_cite_php_net() -> None:
                 continue
             if ref in (XDEBUG_OBSERVATION, PHPDBG_OBSERVATION, FPM_OBSERVATION):
                 continue
+            if ref in PHP_SRC_EVIDENCE:
+                assert urls[ref].startswith(PHP_SRC_URL), ref
+                continue
             if entity.entity_id in XDEBUG_ENTITIES:
                 assert urls[ref].startswith(XDEBUG_URL), (entity.entity_id, ref)
                 continue
@@ -546,6 +553,11 @@ def test_evidence_fields() -> None:
             assert item["retrieved_at"] == "2026-12-28"
             continue
         if item["source_type"] != "official_documentation":
+            continue
+        if item["evidence_id"] in PHP_SRC_EVIDENCE:
+            assert item["source_url"].startswith(PHP_SRC_URL)
+            assert item["publisher"] == "The PHP Group"
+            assert item["license"] == "PHP-3.01"
             continue
         if item["source_url"].startswith(tuple(ECOSYSTEM_PUBLISHERS)):
             continue
@@ -1050,6 +1062,8 @@ def test_ac4_changes_name_modeled_entities_and_versions() -> None:
         assert change.previous_version is None, change.change_id
         assert change.evidence_refs, change.change_id
         for ref in change.evidence_refs:
+            if ref in PHP_SRC_EVIDENCE:
+                continue
             assert urls[ref].startswith("https://www.php.net/"), (change.change_id, ref)
         if change.affected_entity in EXPECTED_ENTITIES:
             for ref in change.evidence_refs:

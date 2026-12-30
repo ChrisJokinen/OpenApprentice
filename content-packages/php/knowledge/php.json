@@ -5414,6 +5414,38 @@
       "license": "CC-BY-3.0"
     },
     {
+      "evidence_id": "php-src-php-ini-production-830",
+      "source_type": "official_documentation",
+      "source_identifier": "php_src_php_ini_production_830",
+      "source_url": "https://github.com/php/php-src/blob/php-8.3.0/php.ini-production",
+      "publisher": "The PHP Group",
+      "applicable_version": "8.3",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "php.ini-production as PHP 8.3.0 ships it: error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "PHP-3.01"
+    },
+    {
+      "evidence_id": "php-src-php-ini-production-840",
+      "source_type": "official_documentation",
+      "source_identifier": "php_src_php_ini_production_840",
+      "source_url": "https://github.com/php/php-src/blob/php-8.4.0/php.ini-production",
+      "publisher": "The PHP Group",
+      "applicable_version": "8.4",
+      "toolchain_version": null,
+      "retrieved_at": "2026-12-29",
+      "publication_date": null,
+      "content_hash": null,
+      "excerpt_reference": "php.ini-production as PHP 8.4.0 ships it: error_reporting = E_ALL & ~E_DEPRECATED.",
+      "verification_method": "Official source retrieved and inspected",
+      "verification_result": "passed",
+      "license": "PHP-3.01"
+    },
+    {
       "evidence_id": "composer-doc-cli",
       "source_type": "official_documentation",
       "source_identifier": "composer_doc_cli",
@@ -5473,7 +5505,7 @@
       "publication_date": null,
       "content_hash": null,
       "excerpt_reference": "PHP-FPM pool configuration, requests, and the bundled php.ini files in the FPM test image.",
-      "verification_method": "plugins/php/tests/php_fpm.py builds an image from docker.io/library/php:8.5.14-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c with pcntl built from the PHP source the image ships and Alpine's fcgi client, and plugins/php/tests/test_php_fpm_runs.py runs there offline, on 2026-12-29: php-fpm -tt prints the pool defaults the manual states (pm.max_spawn_rate 32, pm.process_idle_timeout 10 seconds, pm.max_requests 0, request_terminate_timeout and request_slowlog_timeout 0, request_slowlog_trace_depth 20, catch_workers_output no, clear_env yes, security.limit_extensions .php .phar); php-fpm -t refuses a pool whose pm.start_servers exceeds pm.max_children; a request to pm.status_path returns the pool, process manager, and accepted conn lines; a request running longer than request_slowlog_timeout is written to the slow log with its PHP backtrace; a request that exceeds max_execution_time is stopped with a fatal error; php-fpm -n -d memory_limit=256 warns that it failed to set the limit to 256 bytes and keeps memory_limit at 128M; fastcgi_finish_request() ends the response while the script continues; and the bundled php.ini-production sets display_errors Off, display_startup_errors Off, error_reporting E_ALL & ~E_DEPRECATED, zend.assertions -1, and mysqlnd.collect_memory_statistics Off, where php.ini-development sets On, On, E_ALL, 1, and On.",
+      "verification_method": "plugins/php/tests/php_fpm.py builds an image from docker.io/library/php:8.5.14-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c with pcntl built from the PHP source the image ships and Alpine's fcgi client, and plugins/php/tests/test_php_fpm_runs.py runs there offline, on 2026-12-29: php-fpm -tt prints the pool defaults the manual states (pm.max_spawn_rate 32, pm.process_idle_timeout 10 seconds, pm.max_requests 0, request_terminate_timeout and request_slowlog_timeout 0, request_slowlog_trace_depth 20, catch_workers_output no, clear_env yes, security.limit_extensions .php .phar); php-fpm -t refuses a pool whose pm.start_servers is outside pm.min_spare_servers to pm.max_spare_servers, or whose pm.max_spare_servers exceeds pm.max_children; opcache_reset() run in the CLI leaves PHP-FPM's cached script in place, while the same call in a PHP-FPM request removes it; a request to pm.status_path returns the pool, process manager, and accepted conn lines; a request running longer than request_slowlog_timeout is written to the slow log with its PHP backtrace; a request that exceeds max_execution_time is stopped with a fatal error; php-fpm -n -d memory_limit=256 warns that it failed to set the limit to 256 bytes and keeps memory_limit at 128M; fastcgi_finish_request() ends the response while the script continues; and the bundled php.ini-production sets display_errors Off, display_startup_errors Off, error_reporting E_ALL & ~E_DEPRECATED, zend.assertions -1, and mysqlnd.collect_memory_statistics Off, where php.ini-development sets On, On, E_ALL, 1, and On.",
       "verification_result": "passed",
       "license": "CC-BY-4.0"
     }
@@ -21428,7 +21460,7 @@
       "category": "compiler_and_toolchain",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": "pm and pm.max_children are mandatory, and dynamic also needs the spare-server limits; FPM refuses to start when pm.start_servers is greater than pm.max_children (observed). pm.max_requests restarts a worker after that many requests, which works around memory leaks in libraries; 0, the default, never restarts it. A request that finds every worker busy waits in the listen queue.",
+      "semantics": "pm and pm.max_children are mandatory, and dynamic also needs the spare-server limits. FPM refuses to start a dynamic pool unless pm.max_spare_servers is at most pm.max_children and pm.start_servers is between pm.min_spare_servers and pm.max_spare_servers (observed). pm.max_requests restarts a worker after that many requests, which works around memory leaks in libraries; 0, the default, never restarts it. A request that finds every worker busy waits in the listen queue.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -21993,7 +22025,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-fn-opcache-invalidate",
-            "php-manual-fn-opcache-reset"
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
           ],
           "notes": "Predates PHP 8.0; earlier versions are not modeled."
         },
@@ -22002,7 +22035,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-fn-opcache-invalidate",
-            "php-manual-fn-opcache-reset"
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22011,7 +22045,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-fn-opcache-invalidate",
-            "php-manual-fn-opcache-reset"
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22020,7 +22055,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-fn-opcache-invalidate",
-            "php-manual-fn-opcache-reset"
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22029,7 +22065,8 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-fn-opcache-invalidate",
-            "php-manual-fn-opcache-reset"
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
           ],
           "notes": null
         },
@@ -22038,19 +22075,21 @@
           "state": "available",
           "evidence_refs": [
             "php-manual-fn-opcache-invalidate",
-            "php-manual-fn-opcache-reset"
+            "php-manual-fn-opcache-reset",
+            "php-fpm-image-8514"
           ],
           "notes": null
         }
       ],
       "evidence_refs": [
         "php-manual-fn-opcache-invalidate",
-        "php-manual-fn-opcache-reset"
+        "php-manual-fn-opcache-reset",
+        "php-fpm-image-8514"
       ],
       "category": "standard_library",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": "They act on the cache of the process that calls them: run from the CLI, they do not touch a web server's cache. opcache_invalidate() must not get an untrusted file name, which can delete files when the file cache is on.",
+      "semantics": "They act on the cache of the process that calls them: run from the CLI, they do not touch a web server's cache (observed: opcache_reset() in the CLI left PHP-FPM's cached script in place, and the same call in a PHP-FPM request removed it). opcache_invalidate() must not get an untrusted file name, which can delete files when the file cache is on.",
       "signature": "opcache_invalidate(string $filename, bool $force = false): bool",
       "package_id": null,
       "standard_library": null,
@@ -22134,7 +22173,7 @@
       "category": "program_organization",
       "syntax": null,
       "grammar_reference": null,
-      "semantics": "A bare number is bytes: memory_limit = 128 is 128 bytes, and ini_set() refuses a limit below what the script already uses (shown by the example). At startup, a value in php.ini or given with -d that is below what PHP already uses is refused too: PHP warns 'Failed to set memory limit' and keeps the default, 128M (observed in the FPM test image). As of PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, memory_limit is a soft limit and memory_hard_limit_percent sets a hard limit above it, twice memory_limit up to 1G by default, past which the process exits at once with status 137.",
+      "semantics": "A bare number is bytes: memory_limit = 128 is 128 bytes, and ini_set() refuses a limit below what the script already uses (shown by the example). At startup, a value in php.ini or given with -d that is below what PHP already uses is refused too: PHP warns 'Failed to set memory limit' and keeps the default, 128M (observed in the FPM test image). As of PHP 8.5.12, 8.4.27, 8.3.36, and 8.2.35, memory_limit is a soft limit and memory_hard_limit_percent sets a hard limit above it: by default twice memory_limit when that is 1G or less, and memory_limit plus 1G otherwise; past the hard limit the process exits at once with status 137.",
       "signature": null,
       "package_id": null,
       "standard_library": null,
@@ -22293,7 +22332,7 @@
       "entity_id": "concept-php-ini-production-files",
       "name": "php.ini-production and php.ini-development",
       "kind": "concept",
-      "description": "PHP ships two starting points for php.ini: php.ini-development, which shows errors, and php.ini-production, which hides them. The production file sets display_errors and display_startup_errors Off, error_reporting to E_ALL & ~E_DEPRECATED, and zend.assertions to -1, where the development file sets On, On, E_ALL, and 1 (observed in the copies the official image ships). Each file lists the settings that differ in a Quick Reference section.",
+      "description": "PHP ships two starting points for php.ini: php.ini-development, which shows errors, and php.ini-production, which hides them. In PHP 8.4 and 8.5 the production file sets display_errors and display_startup_errors Off, error_reporting to E_ALL & ~E_DEPRECATED, and zend.assertions to -1, where the development file sets On, On, E_ALL, and 1 (observed in the copies the official 8.5.14 image ships); in 8.0 to 8.3 the production file's error_reporting is E_ALL & ~E_DEPRECATED & ~E_STRICT. Each file lists the settings that differ in a Quick Reference section.",
       "assertion_status": "documented",
       "versions": [
         {
@@ -22338,13 +22377,16 @@
         },
         {
           "version_id": "8.4",
-          "state": "available",
+          "state": "changed",
           "evidence_refs": [
             "php-manual-install-unix-apache2",
             "php-manual-error-configuration",
-            "php-fpm-image-8514"
+            "php-fpm-image-8514",
+            "php-migration-84-incompatible",
+            "php-src-php-ini-production-830",
+            "php-src-php-ini-production-840"
           ],
-          "notes": null
+          "notes": "php.ini-production's error_reporting no longer excludes E_STRICT, which 8.4 removed."
         },
         {
           "version_id": "8.5",
@@ -22360,7 +22402,10 @@
       "evidence_refs": [
         "php-manual-install-unix-apache2",
         "php-manual-error-configuration",
-        "php-fpm-image-8514"
+        "php-fpm-image-8514",
+        "php-migration-84-incompatible",
+        "php-src-php-ini-production-830",
+        "php-src-php-ini-production-840"
       ],
       "category": "program_organization",
       "syntax": null,
@@ -29315,7 +29360,7 @@
       "compatibility_impact": "Backward compatible for existing code.",
       "migration_relevance": "Code that relies on the extension requires PHP 8.3 or later.",
       "evidence_refs": [
-        "php-manual-install-fpm"
+        "php-manual-fpm-configuration"
       ],
       "verification_status": "documented"
     },
@@ -29463,6 +29508,24 @@
       "migration_relevance": "Code that relies on the extension requires PHP 8.0 or later.",
       "evidence_refs": [
         "php-manual-fn-pcntl-async-signals"
+      ],
+      "verification_status": "documented"
+    },
+    {
+      "change_id": "change-php84-php-ini-production-files-modified",
+      "language_id": "php",
+      "previous_version": null,
+      "target_version": "8.4",
+      "affected_entity": "concept-php-ini-production-files",
+      "change_type": "modified",
+      "description": "php.ini-production sets error_reporting to E_ALL & ~E_DEPRECATED instead of E_ALL & ~E_DEPRECATED & ~E_STRICT, since the E_STRICT level was removed.",
+      "technical_impact": "Extends an existing language feature.",
+      "compatibility_impact": "Backward compatible for existing code.",
+      "migration_relevance": "Code that relies on the extension requires PHP 8.4 or later.",
+      "evidence_refs": [
+        "php-migration-84-incompatible",
+        "php-src-php-ini-production-830",
+        "php-src-php-ini-production-840"
       ],
       "verification_status": "documented"
     }

@@ -20,7 +20,11 @@ deploys and health checks, is left out because no open-licensed
 authoritative source covers it. PHP-FPM facts are also our own
 observation in a test-only PHP-FPM image, recorded as
 `toolchain_observation` evidence `php-fpm-image-8514`; the grading
-sandbox is unchanged. No candidate topic was dropped: each had a
+sandbox is unchanged. One fact comes from neither: the error_reporting
+line of php.ini-production before PHP 8.4, cited from the file as
+php-src ships it at the 8.3.0 and 8.4.0 tags, after the final review
+found the 8.5 observation stated for every version. No candidate
+topic was dropped: each had a
 fetched page that states its facts. `opcache_reset()` is described
 with `opcache_invalidate()`, and `max_execution_time` with
 `set_time_limit()`, rather than as entities of their own.
@@ -38,11 +42,11 @@ with `opcache_invalidate()`, and `max_execution_time` with
 | `feature-opcache-preloading` | feature | documented | PHP Manual | `php-manual-opcache-preloading`, `php-manual-opcache-configuration`, `php-migration-83-other` | none |
 | `concept-opcache-jit` | concept | documented | PHP Manual | `php-manual-opcache-configuration`, `php-migration-80-other`, `php-migration-84-incompatible` | `example-concept-opcache-jit` |
 | `api-opcache-get-status` | api | documented | PHP Manual | `php-manual-fn-opcache-get-status`, `php-manual-opcache-configuration` | `example-api-opcache-get-status` |
-| `api-opcache-invalidate` | api | documented | PHP Manual | `php-manual-fn-opcache-invalidate`, `php-manual-fn-opcache-reset` | `example-api-opcache-invalidate` |
+| `api-opcache-invalidate` | api | documented | PHP Manual; observed in the FPM test image | `php-manual-fn-opcache-invalidate`, `php-manual-fn-opcache-reset`, `php-fpm-image-8514` | `example-api-opcache-invalidate` |
 | `semantic-memory-limit` | semantic | documented | PHP Manual; observed in the FPM test image | `php-manual-ini-core`, `php-manual-faq-using`, `php-fpm-image-8514` | `example-semantic-memory-limit` |
 | `api-set-time-limit` | api | documented | PHP Manual | `php-manual-fn-set-time-limit`, `php-manual-info-configuration` | `example-api-set-time-limit` |
 | `semantic-request-size-limits` | semantic | documented | PHP Manual | `php-manual-ini-core` | `example-semantic-request-size-limits` |
-| `concept-php-ini-production-files` | concept | documented | PHP Manual; observed in the FPM test image | `php-manual-install-unix-apache2`, `php-manual-error-configuration`, `php-fpm-image-8514` | none |
+| `concept-php-ini-production-files` | concept | documented | PHP Manual; observed in the FPM test image | `php-manual-install-unix-apache2`, `php-manual-error-configuration`, `php-fpm-image-8514`, `php-migration-84-incompatible`, `php-src-php-ini-production-830`, `php-src-php-ini-production-840` | none |
 | `api-pcntl-signal` | api | documented | PHP Manual | `php-manual-fn-pcntl-signal`, `php-manual-fn-pcntl-signal-dispatch`, `php-manual-pcntl-installation` | `example-api-pcntl-signal` |
 | `api-pcntl-async-signals` | api | documented | PHP Manual | `php-manual-fn-pcntl-async-signals`, `php-manual-fn-pcntl-signal` | `example-api-pcntl-async-signals` |
 | `concept-composer-production-install` | concept | documented | Composer documentation | `composer-doc-cli`, `php-image-composer-2114` | `example-concept-composer-production-install` |
@@ -77,7 +81,8 @@ test image, offline, and printed exactly theirs
 Observed in the FPM test image, PHP-FPM 8.5.14 (evidence `php-fpm-image-8514`):
 
 - `php-fpm -tt` prints the pool defaults the manual states: pm.max_spawn_rate 32, pm.process_idle_timeout 10 (printed without a unit), pm.max_requests 0, request_terminate_timeout and request_slowlog_timeout 0s, request_terminate_timeout_track_finished no, request_slowlog_trace_depth 20, process.dumpable no, catch_workers_output no, decorate_workers_output yes, clear_env yes, and security.limit_extensions `.php .phar`. listen.backlog prints -1, unset, where the manual states the effective 511, so it is not checked.
-- `php-fpm -t` refuses a pool whose pm.start_servers is above pm.max_children, and a pool run as root without `-R` or a `user`.
+- `php-fpm -t` refuses a dynamic pool whose pm.start_servers is outside pm.min_spare_servers to pm.max_spare_servers, or whose pm.max_spare_servers is above pm.max_children, and a pool run as root without `-R` or a `user`.
+- `opcache_reset()` run with the `php` command (with opcache.enable_cli on) returns true and leaves PHP-FPM's cached script in place; the same call in a PHP-FPM request removes it (`test_fpm_cli_opcache_reset_leaves_the_pool_cache`, which sets opcache.file_update_protection to 0 so that files just written are cached).
 - A request to pm.status_path returns the pool, process manager, and accepted conn lines.
 - A request longer than request_slowlog_timeout is written to the slow log with its PHP backtrace; this works with the pool's user root and `-R`, with no extra container capability.
 - A request past max_execution_time is stopped with a fatal error.
@@ -119,6 +124,8 @@ which is a missing reading, not a pass.
 | `php-manual-fn-pcntl-async-signals` | <https://www.php.net/manual/en/function.pcntl-async-signals.php> | CC-BY-3.0 |
 | `php-manual-fn-pcntl-signal-dispatch` | <https://www.php.net/manual/en/function.pcntl-signal-dispatch.php> | CC-BY-3.0 |
 | `php-manual-pcntl-installation` | <https://www.php.net/manual/en/pcntl.installation.php> | CC-BY-3.0 |
+| `php-src-php-ini-production-830` | <https://github.com/php/php-src/blob/php-8.3.0/php.ini-production> | PHP-3.01 |
+| `php-src-php-ini-production-840` | <https://github.com/php/php-src/blob/php-8.4.0/php.ini-production> | PHP-3.01 |
 | `composer-doc-cli` | <https://getcomposer.org/doc/03-cli.md> | MIT |
 | `composer-doc-config` | <https://getcomposer.org/doc/06-config.md> | MIT |
 | `composer-doc-autoloader-optimization` | <https://getcomposer.org/doc/articles/autoloader-optimization.md> | MIT |
@@ -136,9 +143,14 @@ which is a missing reading, not a pass.
 - `change-php85-memory-limit-modified` (PHP 8.5, modified): max_memory_limit caps the value memory_limit may be set to.
 - `change-php83-set-time-limit-behavior-changed` (PHP 8.3, behavior_changed): ZTS builds on Linux use the max execution timers by default, which count elapsed time.
 - `change-php80-pcntl-async-signals-modified` (PHP 8.0, modified): enable is nullable.
+- `change-php84-php-ini-production-files-modified` (PHP 8.4, modified): php.ini-production sets error_reporting to E_ALL & ~E_DEPRECATED instead of E_ALL & ~E_DEPRECATED & ~E_STRICT, since the E_STRICT level was removed.
 
 Records rest on an 8.0 to 8.5 migration guide or on the entity's own
-manual changelog, as FEATURE-057's amended rule allows (C-015).
+manual changelog, as FEATURE-057's amended rule allows (C-015). The
+8.4 php.ini-production record also cites the file itself as PHP
+8.3.0 and 8.4.0 ship it in php-src (PHP License 3.01), since no manual
+page states the file's error_reporting line; the migration guide
+states the removal of E_STRICT.
 
 ## Relationships
 
@@ -200,7 +212,7 @@ objective instead; the professional ones may build on both.
 New learning path: `path-php-8-5-operations`, the
 nineteen objectives and their prerequisites.
 
-The upgrade curriculum 0.6.0 adds `objective-api-opcache-get-status`, `objective-api-set-time-limit`, `objective-concept-fpm-status-page`, `objective-concept-opcache-jit`, `objective-concept-opcache-production-settings`, `objective-feature-opcache-preloading`, `objective-semantic-memory-limit`, `objective-tool-php-fpm`: the entities
+The upgrade curriculum 0.6.0 adds `objective-api-opcache-get-status`, `objective-api-set-time-limit`, `objective-concept-fpm-status-page`, `objective-concept-opcache-jit`, `objective-concept-opcache-production-settings`, `objective-concept-php-ini-production-files`, `objective-feature-opcache-preloading`, `objective-semantic-memory-limit`, `objective-tool-php-fpm`: the entities
 with a change between PHP 8.1 and 8.5. `pcntl_async_signals()`'s only
 change is at 8.0, so it is not in it.
 

@@ -179,6 +179,33 @@ def test_memory_limit_startup_refusal_observed() -> None:
     assert "keeps the default, 128M" in str(entity["semantics"])
 
 
+def test_final_review_facts() -> None:
+    # FEATURE-059 final review: each fact as the page or the run states it.
+    entities = _entities()
+    process = str(entities["concept-fpm-process-manager"]["semantics"])
+    assert "between pm.min_spare_servers and pm.max_spare_servers" in process
+    assert "greater than pm.max_children" not in process
+    memory = str(entities["semantic-memory-limit"]["semantics"])
+    assert "memory_limit plus 1G" in memory
+    invalidate = entities["api-opcache-invalidate"]
+    assert "php-fpm-image-8514" in invalidate["evidence_refs"]  # type: ignore[operator]
+    assert "(observed" in str(invalidate["semantics"])
+    files = entities["concept-php-ini-production-files"]
+    assert "PHP 8.4 and 8.5" in str(files["description"])
+    states = {row["version_id"]: row["state"] for row in files["versions"]}  # type: ignore[union-attr]
+    assert states["8.4"] == "changed"
+    changes = {
+        item["change_id"]: item
+        for item in _knowledge()["changes"]  # type: ignore[union-attr]
+    }
+    assert changes["change-php83-php-fpm-modified"]["evidence_refs"] == [
+        "php-manual-fpm-configuration"
+    ]
+    ini = changes["change-php84-php-ini-production-files-modified"]
+    assert "php-migration-84-incompatible" in ini["evidence_refs"]
+    assert "php-src-php-ini-production-830" in ini["evidence_refs"]
+
+
 def test_operations_examples() -> None:
     examples: dict[str, list[dict[str, object]]] = {}
     for item in _knowledge()["examples"]:

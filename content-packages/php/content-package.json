@@ -3,7 +3,7 @@
   "package_id": "php-content",
   "version": "0.14.0",
   "name": "PHP content",
-  "description": "PHP learning content for OpenApprentice: a knowledge model of PHP 8.0 to 8.5 cited from the PHP Manual and the tools' own documentation, with runnable examples checked on PHP 8.5.14 and standard-library signatures checked by Reflection; a PHP 8.5 curriculum from scratch and a PHP 8.0 to 8.5 upgrade curriculum; a PHP 8.5 competency taxonomy; and a practical assessment for every competency, with code-review assessments for security, debugging, and operations. Everything in it is pending maintainer review. Versions 0.1.0 to 0.11.0 built the language core, standard library, ecosystem tools, curricula, taxonomy, and assessments; 0.12.0 added the security engineering area, citing the OWASP Cheat Sheet Series where the PHP Manual is silent; 0.13.0 added the debugging area, with Xdebug. Version 0.13.1 corrects print_r: under strict_types, error_log(print_r($value)) throws TypeError instead of logging 1. Version 0.14.0 adds the operations area: PHP-FPM, OPcache in production, resource limits, the bundled php.ini files, signal handling in CLI workers, and a production Composer install, with FPM facts observed in a test-only PHP-FPM image.",
+  "description": "PHP learning content for OpenApprentice: a knowledge model of PHP 8.0 to 8.5 cited from the PHP Manual and the tools' own documentation, with runnable examples checked on PHP 8.5.14 and standard-library signatures checked by Reflection; a PHP 8.5 curriculum from scratch and a PHP 8.0 to 8.5 upgrade curriculum; a PHP 8.5 competency taxonomy; and a practical assessment for every competency, with code-review assessments for security and debugging. Everything in it is pending maintainer review. Versions 0.1.0 to 0.11.0 built the language core, standard library, ecosystem tools, curricula, taxonomy, and assessments; 0.12.0 added the security engineering area, citing the OWASP Cheat Sheet Series where the PHP Manual is silent; 0.13.0 added the debugging area, with Xdebug. Version 0.13.1 corrects print_r: under strict_types, error_log(print_r($value)) throws TypeError instead of logging 1. Version 0.14.0 adds the operations area: PHP-FPM, OPcache in production, resource limits, the bundled php.ini files, signal handling in CLI workers, and a production Composer install, with FPM facts observed in a test-only PHP-FPM image.",
   "license": "CC-BY-4.0",
   "attribution": [
     "Facts are paraphrased from, and cite, the PHP Manual, copyright 1997-2026 the PHP Documentation Group, distributed under the Creative Commons Attribution 3.0 License or later (https://www.php.net/manual/en/copyright.php).",
@@ -143,19 +143,19 @@
     },
     {
       "path": "curricula/php-8-0-to-8-5-upgrade-curriculum-0.6.0.json",
-      "sha256": "b00da79ef2b2c2acab359df45ab93b3b7e8c2cf41ecaecbc1a246a4561de5b8e"
+      "sha256": "27fff8779052bed860353b4b421ac0baa3121351bdc9d4c41a7fcccd3b5839fa"
     },
     {
       "path": "curricula/php-8-5-curriculum-0.6.0.json",
-      "sha256": "3afb7185d47df94181d2aba7b877bd57da1d4fa9cdaa39e75cafac95adef8061"
+      "sha256": "7f60364ab4e1ed4e0f9293c5b1e89f48ee561315ed2d098fccbd3d41ce686b36"
     },
     {
-      "path": "curricula/snapshots/55e015af95f29112c7b91bbbdedcc75f38c713c8f41c3588772d6a1a92d846f5.json",
-      "sha256": "25bc7dbeda68c2763ce0c063a7df8df28f630d022658c1097ff75d69346ef11c"
+      "path": "curricula/snapshots/b92c6ed541235ee6a92ae112a2c35040277b9c39f78095c30c54fb06ba8c1727.json",
+      "sha256": "46b96134694176febeaa1dfe2b9f80a36d09fed59bc06241bdef84c5769ad848"
     },
     {
       "path": "knowledge/php.json",
-      "sha256": "25bc7dbeda68c2763ce0c063a7df8df28f630d022658c1097ff75d69346ef11c"
+      "sha256": "46b96134694176febeaa1dfe2b9f80a36d09fed59bc06241bdef84c5769ad848"
     },
     {
       "path": "taxonomies/php-8-5-competencies-1.5.0.json",

@@ -149,6 +149,9 @@ builder_calls: >
   signal. (14) deploy.sh stays POSIX by updating a checkout in place; the
   resulting checkout-before-install gap is an also-valid finding in the
   key.
+  (15) Final review fixes: the 8.0 to 8.3 php.ini-production error_reporting
+  line is cited from php-src's bundled file (PHP License 3.01), a source
+  beyond the Manual and Composer, because no manual page states it.
 
 acceptance_criteria:
   - id: AC-1
