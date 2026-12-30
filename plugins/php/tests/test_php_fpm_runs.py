@@ -229,6 +229,22 @@ def test_fpm_cli_opcache_reset_leaves_the_pool_cache(
     assert "not in cache" in steps[5], output
 
 
+def test_fpm_refuses_a_memory_limit_below_its_use(
+    executable: str, fpm_image: str, tmp_path: Path
+) -> None:
+    # A bare number is bytes: at startup PHP refuses 256 bytes, which is less
+    # than it already uses, and keeps the default, 128M.
+    project = _project(tmp_path, {})
+    output = run_in_fpm_image(
+        executable,
+        fpm_image,
+        project,
+        "php-fpm -n -d memory_limit=256 -i 2>&1",
+    )
+    assert "Failed to set memory limit to 256 bytes" in output, output
+    assert "memory_limit => 128M => 128M" in output, output
+
+
 def test_fpm_status_page_reports_the_pool(
     executable: str, fpm_image: str, tmp_path: Path
 ) -> None:

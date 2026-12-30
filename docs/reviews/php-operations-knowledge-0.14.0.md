@@ -70,7 +70,7 @@ test image, offline, and printed exactly theirs
 ### Entities without an example
 
 - `tool-php-fpm`: A server, not a function: the FPM tests start it in the FPM test image, and `test_fpm_image_has_pcntl_and_the_fastcgi_client` checks the image.
-- `concept-fpm-process-manager`: Needs a running pool. `test_fpm_rejects_start_servers_above_max_children` and `test_fpm_pool_defaults_match_the_manual` check its facts in the FPM test image instead.
+- `concept-fpm-process-manager`: Needs a running pool. `test_fpm_requires_start_servers_within_the_spare_limits` and `test_fpm_pool_defaults_match_the_manual` check its facts in the FPM test image instead.
 - `concept-fpm-status-page`: Needs a running pool and a FastCGI request. `test_fpm_status_page_reports_the_pool` checks it in the FPM test image.
 - `concept-fpm-slow-log`: Needs a running pool and a slow request. `test_fpm_slow_log_records_a_slow_request` checks it in the FPM test image.
 - `feature-opcache-preloading`: Needs OPcache enabled with `opcache.preload` at PHP's startup, which the example runner cannot set. Documented from the manual only.

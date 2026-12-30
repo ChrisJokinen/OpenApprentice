@@ -206,6 +206,18 @@ def test_final_review_facts() -> None:
     assert "php-src-php-ini-production-830" in ini["evidence_refs"]
 
 
+def test_records_cite_existing_fpm_tests() -> None:
+    # Every FPM test a review record names must exist (PR #70 review).
+    suite = (ROOT / "plugins" / "php" / "tests" / "test_php_fpm_runs.py").read_text(
+        "utf-8"
+    )
+    defined = set(re.findall(r"^def (test_\w+)\(", suite, re.MULTILINE))
+    assert re.search(r"`test_fpm_\w+`", KNOWLEDGE_RECORD.read_text("utf-8"))
+    for record in (KNOWLEDGE_RECORD, ASSESSMENT_RECORD):
+        cited = set(re.findall(r"`(test_fpm_\w+)`", record.read_text("utf-8")))
+        assert cited <= defined, (record.name, sorted(cited - defined))
+
+
 def test_operations_examples() -> None:
     examples: dict[str, list[dict[str, object]]] = {}
     for item in _knowledge()["examples"]:
