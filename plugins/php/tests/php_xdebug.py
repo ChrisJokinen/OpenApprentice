@@ -106,7 +106,13 @@ def build_xdebug_image(
     return iidfile.read_text("utf-8").strip()
 
 
-def run_in_image(executable: str, image_id: str, project: Path, script: str) -> str:
+def run_in_image(
+    executable: str,
+    image_id: str,
+    project: Path,
+    script: str,
+    name_prefix: str = "openapprentice-xdebug",
+) -> str:
     """Run a shell script in /work, offline; return what it printed.
 
     The container is named and removed by name afterwards, whether the run
@@ -116,7 +122,7 @@ def run_in_image(executable: str, image_id: str, project: Path, script: str) -> 
     handle, so --rm alone could leave PHP running.
     """
     project.mkdir(parents=True, exist_ok=True)
-    name = f"openapprentice-xdebug-{uuid.uuid4().hex}"
+    name = f"{name_prefix}-{uuid.uuid4().hex}"
     try:
         code, output = _run(
             executable,

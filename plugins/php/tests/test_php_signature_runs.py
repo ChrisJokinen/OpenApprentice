@@ -30,6 +30,9 @@ MODEL = (
 # Xdebug functions (FEATURE-057) exist only in the Xdebug test image;
 # test_php_xdebug_runs.py checks their signatures there.
 XDEBUG_APIS = "api-xdebug-"
+# FastCGI and pcntl functions (FEATURE-059) exist only in the FPM test image;
+# test_php_fpm_runs.py checks their signatures there.
+FPM_ONLY_APIS = ("api-fastcgi-finish-request", "api-pcntl-")
 
 
 def test_every_api_signature_matches_reflection_in_the_pinned_image(
@@ -41,6 +44,7 @@ def test_every_api_signature_matches_reflection_in_the_pinned_image(
         for entity in knowledge.entities
         if entity.kind == EntityKind.API
         and not entity.entity_id.startswith(XDEBUG_APIS)
+        and not entity.entity_id.startswith(FPM_ONLY_APIS)
     }
     assert expected, "the model has no api entities"
     project = tmp_path / "project"
