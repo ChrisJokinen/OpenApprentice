@@ -1,6 +1,6 @@
 id: FEATURE-059
 name: "PHP engineering content: the operations area"
-status: approved
+status: implemented
 approval: approved
 created: "2026-12-29"
 work_item: WORK-030
@@ -129,6 +129,26 @@ builder_calls: >
   competency, so existing assessments are unchanged; the snapshot is
   regenerated because the knowledge changes. (7) The pinned image
   includes Composer 2.11.4, so Composer examples run offline there.
+  Implementation rulings, 2026-12-29: (8) all nineteen candidate ids
+  shipped; opcache_reset is described with opcache_invalidate and
+  max_execution_time with set_time_limit. (9) Six entities without an
+  example (tool-php-fpm, the process manager, the status page, the slow
+  log, the bundled php.ini files, preloading) are checked by FPM tests,
+  except preloading, which needs OPcache at startup and is documented
+  only. (10) Intermediate and advanced operations objectives build on
+  tool-php-ini, because concept-sapi and tool-opcache are professional.
+  (11) The practical targets implementation and independence, the
+  dimensions php-operations defines; its class is
+  Practice\ReadinessCheck, as the shared setup fixes the namespace.
+  (12) Observed: PHP refuses a startup memory_limit below what it
+  already uses and keeps the default 128M, so the review's memory plant
+  is memory_limit = 256 and semantic-memory-limit states the refusal.
+  (13) The review's OPcache plant is a deploy that resets OPcache from
+  the CLI, whose cache is not PHP-FPM's; the fix restarts PHP-FPM with a
+  command the task names, since no fetched page documents FPM's reload
+  signal. (14) deploy.sh stays POSIX by updating a checkout in place; the
+  resulting checkout-before-install gap is an also-valid finding in the
+  key.
 
 acceptance_criteria:
   - id: AC-1

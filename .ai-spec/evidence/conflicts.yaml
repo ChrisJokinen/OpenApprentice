@@ -254,7 +254,7 @@ conflicts:
       prerequisite of this one in taxonomy 1.1.0 ..."); the taxonomy is not
       changed.
     evidence:
-      - content-packages/php/taxonomies/php-8-5-competencies-1.4.1.json
+      - content-packages/php/taxonomies/php-8-5-competencies-1.5.0.json
       - content-packages/php/assessments/php-namespaces-and-autoloading-practical-1.1.0.json
       - tests/unit/test_php_assessments_rest.py
     confidence: confirmed
@@ -308,4 +308,6 @@ conflicts:
     confidence: confirmed
     severity: low
     proposed_outcome: update-spec
-    status: open
+    status: resolved
+    resolution: "The developer amended FEATURE-057's design sentence on 2026-12-29 (FEATURE-059): a change record may rest on an 8.0 to 8.5 migration guide or on the entity's own manual changelog. The existing records stand."
+    resolved_on: "2026-12-29"

@@ -52,7 +52,9 @@ design: >
   content-packages/php/knowledge/php.json, each cited for PHP 8.0 to 8.5
   from the PHP Manual with a runnable example checked on PHP 8.5.14 by
   plugins/php/tests/test_php_example_runs.py, and change records only
-  where an 8.0 to 8.5 migration guide states a change. Candidate topics,
+  where an 8.0 to 8.5 migration guide states a change or the entity's own
+  manual page records it in its changelog (amended 2026-12-29 by the
+  developer, C-015). Candidate topics,
   final list set by what the fetched pages actually say: debug_backtrace
   and debug_print_backtrace; exception chaining (the previous argument,
   getPrevious) and reading a trace (getTrace, getTraceAsString, getFile,
