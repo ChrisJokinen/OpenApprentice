@@ -2,8 +2,8 @@
   "schema_version": 1,
   "curriculum_id": "php-8-0-to-8-5-upgrade-curriculum",
   "name": "PHP 8.0 to 8.5 upgrade curriculum",
-  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, twice on 2026-12-28, and on 2026-12-29), not language facts, and are pending maintainer review.",
-  "curriculum_version": "0.5.1",
+  "description": "Move from PHP 8.0 to PHP 8.5: the modeled entities added or changed from PHP 8.1 to 8.5, with one path per release. Levels and prerequisites are those of php-8-5-curriculum. Levels, prerequisites, learning paths, and outcome wording are AI-drafted teaching judgments (Claude Code, 2026-12-23, revised 2026-12-24, 2026-12-26, twice on 2026-12-28, and twice on 2026-12-29), not language facts, and are pending maintainer review.",
+  "curriculum_version": "0.6.0",
   "status": "draft",
   "language": {
     "language_id": "php",
@@ -21,15 +21,15 @@
   },
   "knowledge_model": {
     "schema_version": 1,
-    "metadata_version": "0.13.1",
-    "fingerprint": "sha256:3d4ef85bf97390f1df04cb4206d173ad7ce89b95dd8602ffd62fb021dd284015",
-    "snapshot_ref": "sha256:3d4ef85bf97390f1df04cb4206d173ad7ce89b95dd8602ffd62fb021dd284015"
+    "metadata_version": "0.14.0",
+    "fingerprint": "sha256:ea3243cf7a122d977db899103276dab30453b41121ebe8896e74fd03d4a651a4",
+    "snapshot_ref": "sha256:ea3243cf7a122d977db899103276dab30453b41121ebe8896e74fd03d4a651a4"
   },
   "provenance": {
     "generator_version": "0.1.0+authored-2026-12-28",
     "created_at": "2026-12-23T00:00:00+00:00",
     "updated_at": "2026-12-29T00:00:00Z",
-    "previous_version": "0.5.0",
+    "previous_version": "0.5.1",
     "ai_assisted": true
   },
   "license": "CC-BY-4.0",
@@ -2373,6 +2373,200 @@
       ],
       "prerequisites": [],
       "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-tool-php-fpm",
+      "title": "PHP-FPM",
+      "outcome": "Configure a PHP-FPM pool's user, listen address, and PHP settings, keep FastCGI off untrusted networks, and test the configuration with php-fpm -t.",
+      "proficiency_level": "advanced",
+      "dimension": "toolchain_and_development_workflow",
+      "scope": "tooling",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "tool-php-fpm",
+          "entity_kind": "toolchain",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-fpm-image-8514",
+            "php-manual-fpm-configuration",
+            "php-manual-install-fpm"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-fpm-status-page",
+      "title": "The FPM status page",
+      "outcome": "Diagnose a saturated pool from the FPM status page's listen queue, active processes, and max children reached, with the page restricted to trusted clients.",
+      "proficiency_level": "professional",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-fpm-status-page",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-fpm-image-8514",
+            "php-manual-fpm-configuration",
+            "php-manual-fpm-status"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-opcache-production-settings",
+      "title": "OPcache settings for production",
+      "outcome": "Set OPcache for production: size its memory and script count, and turn off validate_timestamps with a deploy that resets the cache.",
+      "proficiency_level": "advanced",
+      "dimension": "design_and_engineering_judgment",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-opcache-production-settings",
+          "entity_kind": "concept",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-opcache-configuration"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-feature-opcache-preloading",
+      "title": "OPcache preloading",
+      "outcome": "Preload a framework's classes with opcache.preload, and plan the restart each change of preloaded code needs.",
+      "proficiency_level": "professional",
+      "dimension": "design_and_engineering_judgment",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "feature-opcache-preloading",
+          "entity_kind": "feature",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-opcache-configuration",
+            "php-manual-opcache-preloading",
+            "php-migration-83-other"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-opcache-production-settings",
+        "objective-tool-opcache"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-concept-opcache-jit",
+      "title": "The OPcache JIT",
+      "outcome": "Enable the JIT with opcache.jit and a buffer on PHP 8.4 and later, and explain why the JIT is off by default.",
+      "proficiency_level": "professional",
+      "dimension": "conceptual_understanding",
+      "scope": "shared_programming_concept",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "concept-opcache-jit",
+          "entity_kind": "concept",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-opcache-configuration",
+            "php-migration-80-other",
+            "php-migration-84-incompatible"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-tool-opcache"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-opcache-get-status",
+      "title": "opcache_get_status",
+      "outcome": "Read OPcache's memory, hit rate, and restarts with opcache_get_status() from the SAPI that serves requests.",
+      "proficiency_level": "advanced",
+      "dimension": "troubleshooting_and_debugging",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-opcache-get-status",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-opcache-get-status",
+            "php-manual-opcache-configuration"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "objective-concept-opcache-production-settings"
+      ],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-semantic-memory-limit",
+      "title": "memory_limit and shorthand bytes",
+      "outcome": "Set memory_limit with shorthand bytes, and explain why memory_limit = 128 is 128 bytes and -1 removes the limit.",
+      "proficiency_level": "intermediate",
+      "dimension": "conceptual_understanding",
+      "scope": "language_specific",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "semantic-memory-limit",
+          "entity_kind": "semantic",
+          "version_state": "changed",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-faq-using",
+            "php-manual-ini-core"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
+    },
+    {
+      "objective_id": "objective-api-set-time-limit",
+      "title": "set_time_limit",
+      "outcome": "Limit a script's run time with max_execution_time or set_time_limit(), and explain why time spent waiting does not count on Linux.",
+      "proficiency_level": "intermediate",
+      "dimension": "application_and_problem_solving",
+      "scope": "language_ecosystem",
+      "importance": "required",
+      "knowledge_refs": [
+        {
+          "entity_id": "api-set-time-limit",
+          "entity_kind": "api",
+          "version_state": "available",
+          "assertion_status": "documented",
+          "evidence_ids": [
+            "php-manual-fn-set-time-limit",
+            "php-manual-info-configuration"
+          ]
+        }
+      ],
+      "prerequisites": [],
+      "estimated_minutes": null
     }
   ],
   "topics": [
@@ -2382,6 +2576,9 @@
       "description": "Knowledge-model entities classified in the Shared programming concepts area.",
       "objective_ids": [
         "objective-concept-file-uploads",
+        "objective-concept-fpm-status-page",
+        "objective-concept-opcache-jit",
+        "objective-concept-opcache-production-settings",
         "objective-concept-sapi",
         "objective-concept-session-security"
       ]
@@ -2400,6 +2597,7 @@
         "objective-semantic-error-display-settings",
         "objective-semantic-error-reporting-levels",
         "objective-semantic-integer-float-limits",
+        "objective-semantic-memory-limit",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-syntax-arithmetic-operators",
@@ -2447,6 +2645,7 @@
         "objective-feature-named-arguments",
         "objective-feature-namespaces",
         "objective-feature-new-in-initializers",
+        "objective-feature-opcache-preloading",
         "objective-feature-override-attribute",
         "objective-feature-property-hooks",
         "objective-feature-readonly",
@@ -2480,6 +2679,7 @@
         "objective-api-json-validate",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-opcache-get-status",
         "objective-api-password-hash",
         "objective-api-pdo",
         "objective-api-print-r",
@@ -2488,6 +2688,7 @@
         "objective-api-register-shutdown-function",
         "objective-api-round",
         "objective-api-set-exception-handler",
+        "objective-api-set-time-limit",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-api-sprintf",
@@ -2507,7 +2708,8 @@
       "title": "Toolchain",
       "description": "Knowledge-model entities classified in the Toolchain area.",
       "objective_ids": [
-        "objective-tool-opcache"
+        "objective-tool-opcache",
+        "objective-tool-php-fpm"
       ]
     }
   ],
@@ -2521,11 +2723,17 @@
       ],
       "objective_ids": [
         "objective-concept-file-uploads",
+        "objective-concept-fpm-status-page",
+        "objective-concept-opcache-jit",
+        "objective-concept-opcache-production-settings",
         "objective-concept-sapi",
         "objective-concept-session-security"
       ],
       "required_objective_ids": [
         "objective-concept-file-uploads",
+        "objective-concept-fpm-status-page",
+        "objective-concept-opcache-jit",
+        "objective-concept-opcache-production-settings",
         "objective-concept-sapi",
         "objective-concept-session-security"
       ],
@@ -2537,10 +2745,15 @@
         "https://www.php.net/manual/en/features.file-upload.common-pitfalls.php",
         "https://www.php.net/manual/en/features.file-upload.post-method.php",
         "https://www.php.net/manual/en/features.session.security.management.php",
+        "https://www.php.net/manual/en/fpm.status.php",
+        "https://www.php.net/manual/en/install.fpm.configuration.php",
         "https://www.php.net/manual/en/install.general.php",
+        "https://www.php.net/manual/en/migration80.other-changes.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
         "https://www.php.net/manual/en/migration84.deprecated.php",
+        "https://www.php.net/manual/en/migration84.incompatible.php",
         "https://www.php.net/manual/en/migration85.deprecated.php",
+        "https://www.php.net/manual/en/opcache.configuration.php",
         "https://www.php.net/manual/en/session.security.ini.php"
       ]
     },
@@ -2561,6 +2774,7 @@
         "objective-semantic-error-display-settings",
         "objective-semantic-error-reporting-levels",
         "objective-semantic-integer-float-limits",
+        "objective-semantic-memory-limit",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-syntax-arithmetic-operators",
@@ -2580,6 +2794,7 @@
         "objective-semantic-error-display-settings",
         "objective-semantic-error-reporting-levels",
         "objective-semantic-integer-float-limits",
+        "objective-semantic-memory-limit",
         "objective-semantic-type-juggling",
         "objective-semantic-variable-scope",
         "objective-syntax-arithmetic-operators",
@@ -2598,11 +2813,13 @@
         "https://www.php.net/manual/en/control-structures.foreach.php",
         "https://www.php.net/manual/en/errorfunc.configuration.php",
         "https://www.php.net/manual/en/errorfunc.constants.php",
+        "https://www.php.net/manual/en/faq.using.php",
         "https://www.php.net/manual/en/function.error-reporting.php",
         "https://www.php.net/manual/en/function.set-error-handler.php",
         "https://www.php.net/manual/en/functions.anonymous.php",
         "https://www.php.net/manual/en/functions.arguments.php",
         "https://www.php.net/manual/en/functions.first_class_callable_syntax.php",
+        "https://www.php.net/manual/en/ini.core.php",
         "https://www.php.net/manual/en/language.error-handling.diagnostic.php",
         "https://www.php.net/manual/en/language.oop5.cloning.php",
         "https://www.php.net/manual/en/language.oop5.object-comparison.php",
@@ -2703,6 +2920,7 @@
         "objective-feature-named-arguments",
         "objective-feature-namespaces",
         "objective-feature-new-in-initializers",
+        "objective-feature-opcache-preloading",
         "objective-feature-override-attribute",
         "objective-feature-property-hooks",
         "objective-feature-readonly",
@@ -2729,6 +2947,7 @@
         "objective-feature-named-arguments",
         "objective-feature-namespaces",
         "objective-feature-new-in-initializers",
+        "objective-feature-opcache-preloading",
         "objective-feature-override-attribute",
         "objective-feature-property-hooks",
         "objective-feature-readonly",
@@ -2784,12 +3003,15 @@
         "https://www.php.net/manual/en/migration82.new-features.php",
         "https://www.php.net/manual/en/migration83.incompatible.php",
         "https://www.php.net/manual/en/migration83.new-features.php",
+        "https://www.php.net/manual/en/migration83.other-changes.php",
         "https://www.php.net/manual/en/migration84.deprecated.php",
         "https://www.php.net/manual/en/migration84.incompatible.php",
         "https://www.php.net/manual/en/migration84.new-features.php",
         "https://www.php.net/manual/en/migration85.deprecated.php",
         "https://www.php.net/manual/en/migration85.incompatible.php",
-        "https://www.php.net/manual/en/migration85.new-features.php"
+        "https://www.php.net/manual/en/migration85.new-features.php",
+        "https://www.php.net/manual/en/opcache.configuration.php",
+        "https://www.php.net/manual/en/opcache.preloading.php"
       ]
     },
     {
@@ -2818,6 +3040,7 @@
         "objective-api-json-validate",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-opcache-get-status",
         "objective-api-password-hash",
         "objective-api-pdo",
         "objective-api-print-r",
@@ -2826,6 +3049,7 @@
         "objective-api-register-shutdown-function",
         "objective-api-round",
         "objective-api-set-exception-handler",
+        "objective-api-set-time-limit",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-api-sprintf",
@@ -2858,6 +3082,7 @@
         "objective-api-json-validate",
         "objective-api-mb-str-pad",
         "objective-api-mb-strlen",
+        "objective-api-opcache-get-status",
         "objective-api-password-hash",
         "objective-api-pdo",
         "objective-api-print-r",
@@ -2866,6 +3091,7 @@
         "objective-api-register-shutdown-function",
         "objective-api-round",
         "objective-api-set-exception-handler",
+        "objective-api-set-time-limit",
         "objective-api-splobjectstorage",
         "objective-api-splpriorityqueue",
         "objective-api-sprintf",
@@ -2917,16 +3143,19 @@
         "https://www.php.net/manual/en/function.json-validate.php",
         "https://www.php.net/manual/en/function.mb-str-pad.php",
         "https://www.php.net/manual/en/function.mb-strlen.php",
+        "https://www.php.net/manual/en/function.opcache-get-status.php",
         "https://www.php.net/manual/en/function.password-hash.php",
         "https://www.php.net/manual/en/function.print-r.php",
         "https://www.php.net/manual/en/function.random-int.php",
         "https://www.php.net/manual/en/function.register-shutdown-function.php",
         "https://www.php.net/manual/en/function.round.php",
         "https://www.php.net/manual/en/function.set-exception-handler.php",
+        "https://www.php.net/manual/en/function.set-time-limit.php",
         "https://www.php.net/manual/en/function.sprintf.php",
         "https://www.php.net/manual/en/function.unserialize.php",
         "https://www.php.net/manual/en/function.usort.php",
         "https://www.php.net/manual/en/function.var-export.php",
+        "https://www.php.net/manual/en/info.configuration.php",
         "https://www.php.net/manual/en/migration80.incompatible.php",
         "https://www.php.net/manual/en/migration81.incompatible.php",
         "https://www.php.net/manual/en/migration81.new-features.php",
@@ -2948,6 +3177,7 @@
         "https://www.php.net/manual/en/migration85.new-classes.php",
         "https://www.php.net/manual/en/migration85.new-features.php",
         "https://www.php.net/manual/en/migration85.new-functions.php",
+        "https://www.php.net/manual/en/opcache.configuration.php",
         "https://www.php.net/manual/en/pdo.error-handling.php",
         "https://www.php.net/manual/en/pdo.transactions.php",
         "https://www.php.net/manual/en/random-randomizer.construct.php",
@@ -2965,16 +3195,20 @@
         "topic-toolchain"
       ],
       "objective_ids": [
-        "objective-tool-opcache"
+        "objective-tool-opcache",
+        "objective-tool-php-fpm"
       ],
       "required_objective_ids": [
-        "objective-tool-opcache"
+        "objective-tool-opcache",
+        "objective-tool-php-fpm"
       ],
       "optional_objective_ids": [],
       "order_hint": 5,
       "estimated_minutes": null,
       "supporting_materials": [
         "https://www.php.net/manual/en/book.opcache.php",
+        "https://www.php.net/manual/en/install.fpm.configuration.php",
+        "https://www.php.net/manual/en/install.fpm.php",
         "https://www.php.net/manual/en/migration85.incompatible.php",
         "https://www.php.net/manual/en/opcache.installation.php"
       ]
@@ -3063,6 +3297,8 @@
         "objective-api-var-export",
         "objective-api-assert",
         "objective-semantic-error-reporting-levels",
+        "objective-semantic-memory-limit",
+        "objective-api-set-time-limit",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -3084,10 +3320,16 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-set-exception-handler",
         "objective-api-register-shutdown-function",
+        "objective-tool-php-fpm",
+        "objective-concept-opcache-production-settings",
+        "objective-api-opcache-get-status",
         "objective-concept-sapi",
         "objective-tool-opcache",
         "objective-api-unserialize",
-        "objective-api-error-get-last"
+        "objective-api-error-get-last",
+        "objective-concept-fpm-status-page",
+        "objective-feature-opcache-preloading",
+        "objective-concept-opcache-jit"
       ],
       "required_objective_ids": [
         "objective-feature-constants",
@@ -3157,6 +3399,8 @@
         "objective-api-var-export",
         "objective-api-assert",
         "objective-semantic-error-reporting-levels",
+        "objective-semantic-memory-limit",
+        "objective-api-set-time-limit",
         "objective-type-never",
         "objective-type-intersection",
         "objective-type-dnf",
@@ -3178,10 +3422,16 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-set-exception-handler",
         "objective-api-register-shutdown-function",
+        "objective-tool-php-fpm",
+        "objective-concept-opcache-production-settings",
+        "objective-api-opcache-get-status",
         "objective-concept-sapi",
         "objective-tool-opcache",
         "objective-api-unserialize",
-        "objective-api-error-get-last"
+        "objective-api-error-get-last",
+        "objective-concept-fpm-status-page",
+        "objective-feature-opcache-preloading",
+        "objective-concept-opcache-jit"
       ],
       "optional_objective_ids": []
     },
@@ -3190,7 +3440,7 @@
       "title": "What changed in PHP 8.1",
       "description": "The objectives for what PHP 8.1 added or changed, with the objectives they require.",
       "learning_mode": "version_upgrade",
-      "proficiency_target": "advanced",
+      "proficiency_target": "professional",
       "module_ids": [
         "module-shared-concepts",
         "module-language-mechanics",
@@ -3230,7 +3480,8 @@
         "objective-type-intersection",
         "objective-feature-fibers",
         "objective-feature-attributes",
-        "objective-feature-new-in-initializers"
+        "objective-feature-new-in-initializers",
+        "objective-concept-fpm-status-page"
       ],
       "required_objective_ids": [
         "objective-syntax-arithmetic-operators",
@@ -3264,7 +3515,8 @@
         "objective-type-intersection",
         "objective-feature-fibers",
         "objective-feature-attributes",
-        "objective-feature-new-in-initializers"
+        "objective-feature-new-in-initializers",
+        "objective-concept-fpm-status-page"
       ],
       "optional_objective_ids": []
     },
@@ -3343,10 +3595,12 @@
       "learning_mode": "version_upgrade",
       "proficiency_target": "professional",
       "module_ids": [
+        "module-shared-concepts",
         "module-language-mechanics",
         "module-types",
         "module-language-features",
-        "module-standard-library"
+        "module-standard-library",
+        "module-toolchain"
       ],
       "objective_ids": [
         "objective-syntax-arithmetic-operators",
@@ -3374,13 +3628,19 @@
         "objective-api-mb-str-pad",
         "objective-api-datetimezone",
         "objective-api-assert",
+        "objective-api-set-time-limit",
         "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
         "objective-feature-attributes",
         "objective-feature-override-attribute",
         "objective-api-random-randomizer",
         "objective-api-set-exception-handler",
-        "objective-api-unserialize"
+        "objective-tool-php-fpm",
+        "objective-concept-opcache-production-settings",
+        "objective-api-opcache-get-status",
+        "objective-tool-opcache",
+        "objective-api-unserialize",
+        "objective-feature-opcache-preloading"
       ],
       "required_objective_ids": [
         "objective-syntax-arithmetic-operators",
@@ -3408,13 +3668,19 @@
         "objective-api-mb-str-pad",
         "objective-api-datetimezone",
         "objective-api-assert",
+        "objective-api-set-time-limit",
         "objective-feature-typed-class-constants",
         "objective-feature-anonymous-classes",
         "objective-feature-attributes",
         "objective-feature-override-attribute",
         "objective-api-random-randomizer",
         "objective-api-set-exception-handler",
-        "objective-api-unserialize"
+        "objective-tool-php-fpm",
+        "objective-concept-opcache-production-settings",
+        "objective-api-opcache-get-status",
+        "objective-tool-opcache",
+        "objective-api-unserialize",
+        "objective-feature-opcache-preloading"
       ],
       "optional_objective_ids": []
     },
@@ -3429,7 +3695,8 @@
         "module-language-mechanics",
         "module-types",
         "module-language-features",
-        "module-standard-library"
+        "module-standard-library",
+        "module-toolchain"
       ],
       "objective_ids": [
         "objective-syntax-arithmetic-operators",
@@ -3463,7 +3730,9 @@
         "objective-api-splpriorityqueue",
         "objective-api-set-exception-handler",
         "objective-api-register-shutdown-function",
-        "objective-api-unserialize"
+        "objective-tool-opcache",
+        "objective-api-unserialize",
+        "objective-concept-opcache-jit"
       ],
       "required_objective_ids": [
         "objective-syntax-arithmetic-operators",
@@ -3497,7 +3766,9 @@
         "objective-api-splpriorityqueue",
         "objective-api-set-exception-handler",
         "objective-api-register-shutdown-function",
-        "objective-api-unserialize"
+        "objective-tool-opcache",
+        "objective-api-unserialize",
+        "objective-concept-opcache-jit"
       ],
       "optional_objective_ids": []
     },
@@ -3548,6 +3819,7 @@
         "objective-api-pdo",
         "objective-api-filter-var",
         "objective-semantic-error-display-settings",
+        "objective-semantic-memory-limit",
         "objective-syntax-pipe-operator",
         "objective-semantic-closure-binding",
         "objective-feature-asymmetric-visibility",
@@ -3559,6 +3831,7 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-set-exception-handler",
         "objective-api-register-shutdown-function",
+        "objective-concept-opcache-production-settings",
         "objective-concept-sapi",
         "objective-tool-opcache",
         "objective-api-error-get-last"
@@ -3596,6 +3869,7 @@
         "objective-api-pdo",
         "objective-api-filter-var",
         "objective-semantic-error-display-settings",
+        "objective-semantic-memory-limit",
         "objective-syntax-pipe-operator",
         "objective-semantic-closure-binding",
         "objective-feature-asymmetric-visibility",
@@ -3607,6 +3881,7 @@
         "objective-api-uri-rfc3986-uri",
         "objective-api-set-exception-handler",
         "objective-api-register-shutdown-function",
+        "objective-concept-opcache-production-settings",
         "objective-concept-sapi",
         "objective-tool-opcache",
         "objective-api-error-get-last"
@@ -4348,6 +4623,19 @@
       ]
     },
     {
+      "relationship_id": "requires-api-opcache-get-status--concept-opcache-production-settings",
+      "source_objective_id": "objective-api-opcache-get-status",
+      "target_objective_id": "objective-concept-opcache-production-settings",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The status reports the memory and script limits those settings size.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-fn-opcache-get-status",
+        "php-manual-opcache-configuration"
+      ]
+    },
+    {
       "relationship_id": "requires-api-unserialize--type-object",
       "source_objective_id": "objective-api-unserialize",
       "target_objective_id": "objective-type-object",
@@ -4373,6 +4661,44 @@
         "php-manual-fn-error-get-last",
         "php-manual-fn-register-shutdown-function"
       ]
+    },
+    {
+      "relationship_id": "requires-feature-opcache-preloading--concept-opcache-production-settings",
+      "source_objective_id": "objective-feature-opcache-preloading",
+      "target_objective_id": "objective-concept-opcache-production-settings",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Preloaded code lives in OPcache's shared memory until a restart.",
+      "knowledge_relationship_ref": null,
+      "evidence_ids": [
+        "php-manual-opcache-configuration",
+        "php-manual-opcache-preloading",
+        "php-migration-83-other"
+      ]
+    },
+    {
+      "relationship_id": "requires-feature-opcache-preloading--tool-opcache",
+      "source_objective_id": "objective-feature-opcache-preloading",
+      "target_objective_id": "objective-tool-opcache",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "Preloading needs OPcache enabled.",
+      "knowledge_relationship_ref": "25000693536d44c2",
+      "evidence_ids": [
+        "php-manual-opcache-preloading"
+      ]
+    },
+    {
+      "relationship_id": "requires-concept-opcache-jit--tool-opcache",
+      "source_objective_id": "objective-concept-opcache-jit",
+      "target_objective_id": "objective-tool-opcache",
+      "relationship_type": "requires",
+      "basis": "authored_learning_sequence",
+      "justification": "The JIT is part of OPcache and uses its shared memory.",
+      "knowledge_relationship_ref": "78e9a5169130a154",
+      "evidence_ids": [
+        "php-manual-opcache-configuration"
+      ]
     }
   ],
   "coverage": {
@@ -4395,6 +4721,7 @@
       "api-json-validate",
       "api-mb-str-pad",
       "api-mb-strlen",
+      "api-opcache-get-status",
       "api-password-hash",
       "api-pdo",
       "api-print-r",
@@ -4403,6 +4730,7 @@
       "api-register-shutdown-function",
       "api-round",
       "api-set-exception-handler",
+      "api-set-time-limit",
       "api-splobjectstorage",
       "api-splpriorityqueue",
       "api-sprintf",
@@ -4411,6 +4739,9 @@
       "api-usort",
       "api-var-export",
       "concept-file-uploads",
+      "concept-fpm-status-page",
+      "concept-opcache-jit",
+      "concept-opcache-production-settings",
       "concept-sapi",
       "concept-session-security",
       "feature-abstract-final",
@@ -4429,6 +4760,7 @@
       "feature-named-arguments",
       "feature-namespaces",
       "feature-new-in-initializers",
+      "feature-opcache-preloading",
       "feature-override-attribute",
       "feature-property-hooks",
       "feature-readonly",
@@ -4446,6 +4778,7 @@
       "semantic-error-display-settings",
       "semantic-error-reporting-levels",
       "semantic-integer-float-limits",
+      "semantic-memory-limit",
       "semantic-type-juggling",
       "semantic-variable-scope",
       "stdlib-date",
@@ -4460,6 +4793,7 @@
       "syntax-pipe-operator",
       "syntax-spread-unpacking",
       "tool-opcache",
+      "tool-php-fpm",
       "type-array",
       "type-dnf",
       "type-intersection",
@@ -4475,11 +4809,14 @@
       "0397cae39236ea15",
       "03b8b766925770b5",
       "03e0e050b89f485b",
+      "042db3722861ded9",
       "09cebf78a36264b1",
+      "0a013dde5882b0fc",
       "16ce41715d1764c2",
       "18200dd0f4a4d898",
       "1fbd60e0a344047c",
       "24be6be912d1b69b",
+      "377a4c2467a3536a",
       "3ce46c13ade5e8bc",
       "44e2ae9d34d7ce3a",
       "48a64077f319892a",
@@ -4507,10 +4844,11 @@
       "df7ee34ac9713b4a",
       "e172ba71717755a9",
       "f2ea9e3b5c4ae25d",
+      "fc7fb4b9dab2ddff",
       "fe0c0ecdd4a40c25",
       "ff2eedbdefc7d50a"
     ],
-    "denominator": 92,
+    "denominator": 100,
     "gaps": [
       "This model is an explicitly scoped subset of the PHP language core, standard library, php.net tooling, and core ecosystem, not a complete description of PHP.",
       "PHP has no maintained formal specification; facts rest on the PHP Manual and the migration guides, retrieved on 2026-12-21, 2026-12-22, 2026-12-24, and 2026-12-26; ecosystem facts rest on getcomposer.org, php-fig.org, phpunit.de, phpstan.org, and psalm.dev, retrieved on 2026-12-23, with later Composer and PHP-FIG pages and packagist.org retrieved on 2026-12-26.",
@@ -4522,6 +4860,7 @@
       "There are no student records, course or assessment logic, or AI-generated canonical claims in this model.",
       "Facts marked inferred rest on the OWASP Cheat Sheet Series, retrieved on 2026-12-28, a secondary source paraphrased under CC BY-SA 4.0; OWASP updates it continuously.",
       "Xdebug facts a run can show rest on Xdebug 3.5.3 observed on PHP 8.5.14 in a test-only image and cite xdebug.org, retrieved on 2026-12-28; xdebug.org states its contents are all rights reserved, so facts are paraphrased and nothing is quoted or copied. Step debugging rests on xdebug.org alone, because a test cannot be a debugging client.",
+      "PHP-FPM and pcntl facts a run can show are observed on PHP 8.5.14 in a test-only image built from the official PHP FPM image pinned by digest, with pcntl and a FastCGI client added; the grading sandbox has neither. General deployment practice (zero-downtime deploys, health checks, container images) is not modeled, because no open-licensed authoritative source covers it.",
       "Objective wording and proficiency classifications are provisional and require educational review; modes do not personalize the content."
     ]
   },
